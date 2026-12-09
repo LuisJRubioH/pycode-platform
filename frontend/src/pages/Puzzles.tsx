@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, BrainCircuit, CheckCircle2 } from 'lucide-react'
 import { api } from '../services/api'
+import { getWithWake, WAKING_MESSAGE } from '../services/wake'
 import { saveTutorContext } from '../services/tutorContext'
 import EloResultModal, { EloAttemptResult } from '../components/EloResultModal'
 import PuzzleAttemptsList from '../components/PuzzleAttemptsList'
@@ -30,13 +31,15 @@ const Puzzles: React.FC = () => {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [attemptsRefresh, setAttemptsRefresh] = useState(0)
+  const [waking, setWaking] = useState(false)
 
   useEffect(() => {
     const loadPuzzles = async () => {
       setLoading(true)
+      setWaking(false)
       setError('')
       try {
-        const res = await api.get(`/elo/puzzles?category=${category}&limit=60`)
+        const res = await getWithWake(`/elo/puzzles?category=${category}&limit=60`, { onWaking: () => setWaking(true) })
         if (!res.ok) {
           setError('No se pudieron cargar los puzzles en este momento.')
           setItems([])
@@ -53,6 +56,7 @@ const Puzzles: React.FC = () => {
         setError('Hubo un problema cargando puzzles. Intenta nuevamente.')
       } finally {
         setLoading(false)
+        setWaking(false)
       }
     }
 
@@ -169,7 +173,7 @@ const Puzzles: React.FC = () => {
           </div>
 
           {loading ? (
-            <p className="text-sm text-slate-500">Cargando puzzles...</p>
+            <p className="text-sm text-slate-500">{waking ? WAKING_MESSAGE : 'Cargando puzzles...'}</p>
           ) : items.length === 0 ? (
             <div className="space-y-3">
               <p className="text-sm text-slate-500">No hay puzzles activos en la categoria {category.toUpperCase()}.</p>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BrainCircuit, Filter, Gauge, ArrowRight, CheckCircle2, TestTube2 } from 'lucide-react'
 import { api } from '../services/api'
+import { getWithWake, WAKING_MESSAGE } from '../services/wake'
 import Markdown from '../components/Markdown'
 
 // El resumen de la tarjeta corta el enunciado a mitad: renderizarlo como
@@ -65,16 +66,18 @@ const Challenges: React.FC = () => {
   const [selected, setSelected] = useState<ChallengeDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [waking, setWaking] = useState(false)
 
   useEffect(() => {
     const loadChallenges = async () => {
       setLoading(true)
+      setWaking(false)
       setError('')
       try {
         // /recommended admite como mucho limit=50 (le=50 en el endpoint): con 60
         // devolvia 422 y la pestaña por defecto, "Recomendados", salia en error.
         const query = filter === 'all' ? '/challenges/recommended?limit=50' : `/challenges?difficulty=${filter}&limit=60`
-        const listRes = await api.get(query)
+        const listRes = await getWithWake(query, { onWaking: () => setWaking(true) })
         if (!listRes.ok) {
           setItems([])
           setSelected(null)
@@ -98,6 +101,7 @@ const Challenges: React.FC = () => {
         setError('No se pudieron cargar los retos en este momento.')
       } finally {
         setLoading(false)
+        setWaking(false)
       }
     }
 
@@ -191,7 +195,7 @@ const Challenges: React.FC = () => {
           </div>
 
           {loading ? (
-            <p className="text-sm text-slate-500">Cargando retos...</p>
+            <p className="text-sm text-slate-500">{waking ? WAKING_MESSAGE : 'Cargando retos...'}</p>
           ) : filteredItems.length === 0 ? (
             <div className="space-y-3">
               <p className="text-sm text-slate-500">No encontramos retos para ese filtro.</p>
