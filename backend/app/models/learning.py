@@ -157,7 +157,9 @@ class AIFeedback(Base):
     __tablename__ = "ai_feedback"
 
     id = Column(Integer, primary_key=True)
-    session_id = Column(Integer, ForeignKey("tutor_sessions.id"), nullable=False)
+    session_id = Column(
+        Integer, ForeignKey("tutor_sessions.id", ondelete="CASCADE"), nullable=False
+    )
     message_index = Column(Integer, nullable=False)
     helpful_rating = Column(Integer)  # 1-5 rating
     feedback_text = Column(Text)

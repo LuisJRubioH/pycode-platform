@@ -152,10 +152,15 @@ class EloHistory(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_profile_id = Column(
-        Integer, ForeignKey("user_profiles.id"), nullable=False, index=True
+        Integer,
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     puzzle_id = Column(Integer, ForeignKey("puzzles.id"), nullable=False)
-    attempt_id = Column(Integer, ForeignKey("puzzle_attempts.id"), nullable=False)
+    attempt_id = Column(
+        Integer, ForeignKey("puzzle_attempts.id", ondelete="CASCADE"), nullable=False
+    )
     elo_value = Column(Integer, nullable=False)
     delta = Column(Integer, nullable=False)
     correct = Column(Boolean, nullable=False)

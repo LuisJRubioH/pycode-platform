@@ -3,6 +3,7 @@ AI Tutor endpoints.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel, Field
 
@@ -116,9 +117,24 @@ async def submit_feedback(
     current_user: User = Depends(get_current_active_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Submit feedback for a tutor response."""
-    # Store feedback in database
-    from app.models.learning import AIFeedback
+    """Guarda la valoración de una respuesta del tutor.
+
+    Solo acepta sesiones del usuario autenticado. Una sesión inexistente
+    devuelve el mismo 403 que una ajena, para no revelar qué ids existen.
+    """
+    from app.models.learning import AIFeedback, TutorSession
+
+    own_session_id = await db.scalar(
+        select(TutorSession.id).where(
+            TutorSession.id == session_id,
+            TutorSession.user_id == current_user.id,
+        )
+    )
+    if own_session_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="La sesión del tutor no pertenece al usuario",
+        )
 
     feedback = AIFeedback(
         session_id=session_id,
