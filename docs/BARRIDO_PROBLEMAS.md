@@ -40,10 +40,28 @@ Todo lo medible sale de comandos que se pueden repetir:
 | 13 | `CodeEditor.tsx` con 884 líneas | P3 | grande |
 | 14 | `/ws/code` sigue montado, deprecado | P3 | 10 min |
 | 15 | Desde un reto en el editor no se podía pasar al siguiente | **P2** | ✅ hecho |
+| 16 | Borrar la cuenta da 500 si el usuario intentó algún puzzle | **P1** | ✅ hecho (`d3871a4`, 0021) |
 
 ---
 
 ## P1 — llega al alumno hoy
+
+### 16. `DELETE /users/me` falla si hay historial de ELO — ✅ resuelto
+
+**Resuelto por el commit `d3871a4` (migración 0021):** cascadas en las claves de
+`elo_history` y `ai_feedback`, y `POST /tutor/feedback` solo acepta sesiones
+propias. Lo que sigue describe el fallo tal como se detectó.
+
+Detectado el 2026-12-24 al probar producción. **Es anterior a la migración 0018,
+no lo causa.** `delete_my_account` no borra `elo_history` antes que
+`puzzle_attempts` y `user_profiles`, y sus dos claves foráneas
+(`attempt_id`, la primera que falla, y `user_profile_id`) no tienen
+`ON DELETE CASCADE`: responde 500. Pasa igual con `ai_feedback.session_id` si
+hay valoraciones del tutor. Afecta al borrado de datos (GDPR). Se arreglará en
+su propia migración, todavía sin escribir.
+
+Relacionado: `POST /tutor/feedback` guarda cualquier `session_id` sin comprobar
+que la sesión sea del usuario que valora.
 
 ### 1. Catorce `hidden_tests` aprueban sin escribir una línea
 

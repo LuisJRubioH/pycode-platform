@@ -86,3 +86,10 @@ PARA_INTEGRAR/
 Nuevo Documento de texto*.txt
 # Guia operativa local para Claude Code: fuera del repositorio a peticion del autor.
 CLAUDE.md
+
+# Codigos de recuperacion: nunca al repositorio.
+twilio_2FA_recovery_code.txt
+*recovery_code*
+
+# Material de trabajo local: no se sube.
+docs/staging/
