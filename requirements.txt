@@ -43,6 +43,8 @@ idna>=3.15
 anyio>=4.14.2
 # 2026-11-03 (pip-audit sobre requirements.lock): certifi, dnspython (via
 # email-validator) y tornado (via flower; flower no corre en el contenedor).
+# 2026-12-25: suben los pisos de dnspython y tornado, y se fija uno para mako (via alembic).
 certifi>=2026.10.18
-dnspython>=2.9.0
-tornado>=6.6
+dnspython>=2.9.2
+tornado>=6.6.1
+mako>=1.4.2
