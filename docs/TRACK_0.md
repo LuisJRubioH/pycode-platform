@@ -16,7 +16,7 @@ capstone, donde el alumno implementa en Python algoritmos que ya trazó a mano.
 
 ## Ubicación en la ruta
 
-Track 0 → Track 1 (Python) → Track 2 (Data Science) → ... → Track 6 (MLOps).
+Track 0 → Track 1 (Python) → Track 2 (Análisis de datos) → ... → Track 6 (MLOps).
 
 **No es obligatorio.** Un alumno que ya programa en otro lenguaje no debe recorrer once
 lecciones de pseudocódigo para llegar a Pandas. Un diagnóstico corto (5-6 ejercicios de traza

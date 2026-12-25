@@ -28,6 +28,11 @@ async def test_export_returns_user_data(client):
     assert "submissions" in data
     assert "tutor_messages" in data
     assert "exported_at" in data
+    assert data["profile"]["active_route"] is None
+
+    await client.put("/api/v1/users/me/route", headers=h, json={"route": "python"})
+    r = await client.get("/api/v1/users/me/export", headers=h)
+    assert r.json()["profile"]["active_route"] == "python"
 
 
 @pytest.mark.asyncio

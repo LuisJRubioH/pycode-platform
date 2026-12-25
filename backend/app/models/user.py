@@ -47,6 +47,8 @@ class UserProfile(Base):
     xp_points = Column(Integer, default=0)
     badges = Column(Text, default="[]")  # JSON string
     preferences = Column(Text, default="{}")  # JSON string
+    # Slug de la ruta de estudio elegida (ver core/rutas.py); None = sin elegir.
+    active_route = Column(String(50), nullable=True)
     elo_rating = Column(Integer, default=1000, nullable=False)
     elo_peak = Column(Integer, default=1000, nullable=False)
     rank = Column(String(50), default="Beginner", nullable=False)

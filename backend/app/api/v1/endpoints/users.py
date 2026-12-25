@@ -12,6 +12,8 @@ from app.core.database import get_db
 from app.core.security import get_current_active_user
 from app.models.user import User, UserProfile
 from app.schemas.auth import UserResponse
+from app.schemas.rutas import RutaActivaIn, RutaActivaOut
+from app.services.profile_service import get_or_create_profile, get_profile
 
 router = APIRouter()
 
@@ -37,6 +39,31 @@ async def get_user_profile(
         },
         "profile": {"level": "beginner", "xp_points": 0, "badges": []},
     }
+
+
+@router.get("/me/route", response_model=RutaActivaOut)
+@router.get("/me/route/", response_model=RutaActivaOut, include_in_schema=False)
+async def get_active_route(
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Ruta de estudio elegida; `null` si no ha elegido (no crea el perfil)."""
+    profile = await get_profile(db, current_user.id)
+    return RutaActivaOut(route=profile.active_route if profile else None)
+
+
+@router.put("/me/route", response_model=RutaActivaOut)
+@router.put("/me/route/", response_model=RutaActivaOut, include_in_schema=False)
+async def set_active_route(
+    payload: RutaActivaIn,
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Elige (o borra) la ruta de estudio. No toca el progreso."""
+    profile = await get_or_create_profile(db, current_user.id)
+    profile.active_route = payload.route
+    await db.commit()
+    return RutaActivaOut(route=payload.route)
 
 
 def _row(o):

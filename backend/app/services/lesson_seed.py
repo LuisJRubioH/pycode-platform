@@ -11510,7 +11510,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
-            "Estadistica descriptiva",
+            "Estadistica descriptiva: resumir un dataset",
         ],
         exercises=[
             ExerciseTemplate(

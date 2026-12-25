@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.security import get_current_active_user
 from app.models.elo_models import EloHistory, EloRating, Puzzle, PuzzleAttempt
-from app.models.user import User, UserProfile
+from app.models.user import User
 from app.services.elo_rating_service import (
     DOMAIN_PUZZLE,
     apply_result_to_rating,
@@ -40,21 +40,10 @@ from app.services.elo_service import (
     process_attempt,
     win_probability_label,
 )
+from app.services.profile_service import get_or_create_profile
 from app.services.puzzle_seed import seed_interview_puzzles
 
 router = APIRouter()
-
-
-async def _get_or_create_profile(db: AsyncSession, user_id: int) -> UserProfile:
-    result = await db.execute(select(UserProfile).where(UserProfile.user_id == user_id))
-    profile = result.scalar_one_or_none()
-    if profile:
-        return profile
-
-    profile = UserProfile(user_id=user_id)
-    db.add(profile)
-    await db.flush()
-    return profile
 
 
 @router.get("/profile", response_model=EloProfileOut)
@@ -62,7 +51,7 @@ async def get_elo_profile(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     await db.commit()
     return EloProfileOut(
         elo_rating=profile.elo_rating,
@@ -84,7 +73,7 @@ async def get_elo_ratings(
 ):
     """ELO multidominio del usuario: overall global + agregados por dominio +
     todas las tracks hoja (puzzle:<categoria>, challenge:<dificultad>)."""
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     rows = (
         (
             await db.execute(
@@ -158,7 +147,7 @@ async def get_elo_history(
     """Timeline ELO del usuario. Opcionalmente filtra por track (`domain` +
     `scope`) para graficar la progresión de una categoría concreta. Sin
     filtros devuelve todos los puntos (compatibilidad con la UI anterior)."""
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     query = select(EloHistory).where(EloHistory.user_profile_id == profile.id)
     if domain is not None:
         query = query.where(EloHistory.domain == domain)
@@ -178,7 +167,7 @@ async def get_rank_table(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     user_elo = profile.elo_rating
     await db.commit()
 
@@ -262,7 +251,7 @@ async def get_next_puzzle(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     user_elo = profile.elo_rating
 
     target_min = max(0, user_elo - 200)
@@ -412,7 +401,7 @@ async def submit_puzzle_attempt(
     if not puzzle or not puzzle.is_active:
         raise HTTPException(status_code=404, detail="Puzzle not found")
 
-    profile = await _get_or_create_profile(db, current_user.id)
+    profile = await get_or_create_profile(db, current_user.id)
     user_answer = payload.user_answer.strip()
     correct_output = puzzle.correct_output.strip()
     is_correct = user_answer == correct_output

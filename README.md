@@ -12,7 +12,7 @@ Plataforma de aprendizaje que lleva de **Fundamentos → Python → Data Science
 | **Fase 1** — pulido Track 1 + ELO | ✅ Cerrada | Tutor evaluador+Q&A, tests ocultos, ELO multidominio, calidad de código, certificados PDF |
 | **Track 0** — Fundamentos de programación | ✅ Cerrado | 10 lecciones de pseudocódigo, trazas, condicionales, bucles, diagramas de flujo, descomposición, arreglos, algoritmos clásicos y coste · capstone `Del pseudocódigo al Python`. Ejercicios **no ejecutables** (ver abajo) |
 | **Track 1** — Python | ✅ Cerrado | 10 lecciones · capstone `CLI de ventas` |
-| **Track 2** — Data Science | ✅ Cerrado | 11 lecciones (NumPy/Pandas/Viz/EDA/Stats) · capstone `EDA cafecito` |
+| **Track 2** — Análisis de datos | ✅ Cerrado | 11 lecciones (NumPy/Pandas/Viz/EDA/Stats) · capstone `EDA cafecito` |
 | **Track 3** — ML Clásico | ✅ Cerrado | 11 lecciones sklearn · capstone `Diagnóstico ML` |
 | **Track 4** — Deep Learning | ✅ Cerrado | 5 lecciones **numpy puro** (backprop→MLP→XOR) · capstone `Red desde cero`. PyTorch real diferido |
 | **Track 5** — AI Engineering | ✅ Cerrado | 6 lecciones (embeddings, RAG, LLM real vía proxy, agentes, evals) · capstone `Nebula RAG` |

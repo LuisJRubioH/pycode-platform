@@ -91,7 +91,7 @@ const TRACK_INFO: Record<string, { title: string; subtitle: string }> = {
     subtitle: 'Fundamentos del lenguaje. Cimiento para Data Science y ML.',
   },
   'track-2': {
-    title: 'Track 2 · Data Science Foundations',
+    title: 'Track 2 · Analisis de datos',
     subtitle: 'NumPy, Pandas y visualización. La rampa hacia ML y Deep Learning.',
   },
   'track-3': {

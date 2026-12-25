@@ -41,7 +41,7 @@ para principiantes".
   entrada para quien parte de cero. Sus ejercicios son de un tipo distinto
   (trazas, ordenar pasos, hallar el error) y no requieren saber Python.
 - **Track 1 — Python**: la rampa hacia el resto del pipeline.
-- **Track 2 — Data Science**: NumPy, Pandas, visualización, EDA y estadística.
+- **Track 2 — Análisis de datos**: NumPy, Pandas, visualización, EDA y estadística.
 - **Track 3 — Machine Learning clásico**: scikit-learn.
 - **Track 4 — Deep Learning**: redes desde cero (backprop, MLP).
 - **Track 5 — AI Engineering**: embeddings, RAG, LLMs en aplicaciones.

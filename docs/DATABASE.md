@@ -1,6 +1,6 @@
 # Esquema de base de datos — PyCode Platform
 
-Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0017`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
+Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0023`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **23 tablas** de dominio + `alembic_version` (bookkeeping de migraciones).
 - Todas las PK son `id integer` autoincremental.
@@ -8,7 +8,7 @@ Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con *
 - **RLS** (Row-Level Security) habilitada por tabla en las de datos por-usuario (ver §5). El backend conecta con el rol Postgres directo (que *bypasea* RLS por ser owner) y **además** filtra por `user_id` en cada query; RLS es la segunda línea de defensa frente al rol `anon` de Supabase.
 - Contenido JSON: se usa `jsonb` para lo consultable y `json` para lo que solo se serializa.
 
-Última introspección: 2026-07 (migración `0014`). Revisado contra los modelos el **2026-11-03** (migraciones `0015`-`0017`).
+Última introspección: 2026-07 (migración `0014`). Revisado contra los modelos el **2026-11-03** (migraciones `0015`-`0017`). La columna `user_profiles.active_route` (`0023`) es posterior.
 
 ---
 
@@ -26,7 +26,7 @@ Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con *
 | created_at, last_login | timestamp | |
 
 ### `user_profiles` — perfil + ELO global (1:1 con user)
-`user_id` FK · `level`, `xp_points`, `badges`, `preferences` · **ELO global**: `elo_rating`, `elo_peak`, `rank`, `puzzles_attempted`, `puzzles_correct`, `streak_current`, `streak_best`, `last_activity`.
+`user_id` FK · `level`, `xp_points`, `badges`, `preferences` · **ELO global**: `elo_rating`, `elo_peak`, `rank`, `puzzles_attempted`, `puzzles_correct`, `streak_current`, `streak_best`, `last_activity` · **`active_route`** (varchar(50), nula; migración `0023`): slug de la ruta de estudio elegida. Las rutas se definen en `backend/app/core/rutas.py`, sin tabla ni CHECK.
 
 ### `refresh_tokens` — rotación de JWT
 `user_id` FK · `jti` (identificador del token) · `expires_at` · `revoked` (bool; `logout` lo marca). Habilita la rotación de refresh tokens y su revocación.
@@ -152,6 +152,12 @@ Tres capas conviven (backward-compatible):
 | 0015 | challenge_hidden_tests | Columna `coding_challenges.hidden_tests`: completar un reto exige pasar sus tests |
 | 0016 | exercise_types | `exercises.exercise_type` + `spec` + `answer_key` (ejercicios no ejecutables de Track 0) |
 | 0017 | password_reset_tokens | Tokens de recuperación de contraseña (sin RLS) |
+| 0018 | enable_rls_remaining_tables | RLS en las tablas restantes (Postgres-only) |
+| 0019 | close_exercises_puzzles_read | Cierra la lectura directa de `exercises` y `puzzles` |
+| 0020 | revoke_api_roles_privileges | Retira privilegios a los roles de API |
+| 0021 | cascade_elo_history_ai_feedback | Borrar la cuenta arrastra historial ELO y valoraciones |
+| 0022 | renombra_frecuencia_de_palabras | Renombra un ejercicio duplicado conservando su id |
+| 0023 | user_profiles_active_route | Columna `user_profiles.active_route` (ruta de estudio) |
 
 Los Tracks 3 a 6 (incluido el proxy LLM) **no añadieron migraciones**: el contenido nuevo son filas seedeadas y el proxy LLM no persiste datos. Track 0 solo necesitó la `0016`.
 

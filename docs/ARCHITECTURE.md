@@ -2,7 +2,7 @@
 
 Documento técnico de referencia. Describe cómo está construida la plataforma, cómo fluyen los datos y qué patrones se replican al crecer. Para la visión de producto ver [PROJECT_OVERVIEW.md](../PROJECT_OVERVIEW.md) y para el estado y las convenciones, el [README](../README.md).
 
-Última revisión: **2026-11-03** (los siete tracks cerrados, Track 0 a Track 6; migraciones `0001`→`0017`). Para el esquema de datos detallado ver [DATABASE.md](DATABASE.md); para Track 0, [TRACK_0.md](TRACK_0.md).
+Última revisión: **2026-11-03** (los siete tracks cerrados, Track 0 a Track 6; migraciones `0001`→`0023`). Para el esquema de datos detallado ver [DATABASE.md](DATABASE.md); para Track 0, [TRACK_0.md](TRACK_0.md).
 
 ---
 
@@ -62,7 +62,7 @@ FastAPI + SQLAlchemy 2.0 async + asyncpg. Entry point: [`backend/app/main.py`](.
 
 - Dev/test default: `sqlite+aiosqlite`. Prod: `postgresql+asyncpg://...?sslmode=require`.
 - `_get_engine_args(db_url, environment)` en [`core/database.py`](../backend/app/core/database.py) **rechaza SQLite si `ENVIRONMENT=production`** — sin fallback silencioso.
-- Migraciones Alembic `0001`→`0017` (monotónicas):
+- Migraciones Alembic `0001`→`0023` (monotónicas):
 
 | # | Migración | Contenido |
 |---|---|---|
@@ -83,6 +83,12 @@ FastAPI + SQLAlchemy 2.0 async + asyncpg. Entry point: [`backend/app/main.py`](.
 | 0015 | challenge_hidden_tests | Columna `coding_challenges.hidden_tests`: completar un reto exige pasar sus tests |
 | 0016 | exercise_types | `exercises.exercise_type` (default `code`) + `spec` (público) + `answer_key` (privada) para Track 0 |
 | 0017 | password_reset_tokens | Tokens de recuperación de contraseña (hash SHA-256, un solo uso, **sin RLS** a propósito) |
+| 0018 | enable_rls_remaining_tables | RLS en las tablas restantes (Postgres-only) |
+| 0019 | close_exercises_puzzles_read | Cierra la lectura directa de `exercises` y `puzzles` |
+| 0020 | revoke_api_roles_privileges | Retira privilegios a los roles de API |
+| 0021 | cascade_elo_history_ai_feedback | Borrar la cuenta arrastra historial ELO y valoraciones |
+| 0022 | renombra_frecuencia_de_palabras | Renombra un ejercicio duplicado conservando su id |
+| 0023 | user_profiles_active_route | Columna `user_profiles.active_route` (ruta de estudio) |
 
 - **Regla DDL Postgres-only** (RLS, constraints sin nombre estable): empezar el `upgrade()` con
   ```python
@@ -104,12 +110,13 @@ Tablas **sin RLS** por diseño: `certificates` (credencial compartible vía cód
 | Router | Endpoints clave |
 |---|---|
 | `auth` | register, login, refresh (rotation), logout (revoca jti), `password-reset/request` + `password-reset/confirm`, me |
-| `users` | me, profile, me/export (GDPR), DELETE me (GDPR) |
-| `lessons` | list (con `order` y `track`), `/{id}` (con `selectinload(exercises)`) |
+| `users` | me, profile, `me/route` (GET/PUT, ruta activa), me/export (GDPR), DELETE me (GDPR) |
+| `lessons` | list (con `order` y `track`; `?route=<slug>`), `/{id}` (con `selectinload(exercises)`) |
+| `routes` | rutas de estudio con avance y ruta sugerida |
 | `exercises` | por lección, `/{id}/submit`, `/{id}/check` (Track 0), `/{id}/hidden-tests` (auth, no leak), `/{id}/evaluations`, `/{id}/hints` |
 | `execute` | run → **410 Gone**, validate → `ast.parse` (sin ejecutar) |
 | `tutor` | `POST /evaluate` (REST atómico) + WS `/ws/tutor` (Q&A) |
-| `progress` | competencies, track-status, code-quality |
+| `progress` | competencies, track-status (`?route=<slug>`), code-quality |
 | `elo` | attempt, ratings, history, puzzle-of-the-day (público) |
 | `challenges` | list, detail (sin `reference_solution`), `/{id}/hidden-tests`, complete (exige tests aprobados) / uncomplete |
 | `capstones` | list, `/{slug}` detail (sin hidden_tests), submissions |
@@ -228,7 +235,22 @@ Un **tipo nuevo de ejercicio no ejecutable** (Track 0) es un validador en `track
 
 **Verificación de contenido**: los valores esperados de cada `hidden_test` se fijan ejecutando el snippet con las librerías reales antes de commitear. Los capstones se verifican en Pyodide real con el método solución / starter / mutación (10/10 con la referencia, 0/10 con el starter, y cada test falla si solo su módulo queda sin hacer). `check_hidden_tests_triviales.py` (en CI vía pytest) impide que un `hidden_test` apruebe con el starter.
 
-### 4.2 Un solo camino de completitud
+### 4.2 Rutas de estudio
+
+Una **ruta** es lo que el estudiante elige; sus **módulos** son tracks. Se definen en [`core/rutas.py`](../backend/app/core/rutas.py) (validadas al importar: cada track de `TRACK_TITLES` en exactamente una ruta) y no mueven ni renombran lecciones.
+
+| Slug | Módulos | Requiere |
+|---|---|---|
+| `python` | track-0 (opcional), track-1 | — |
+| `analisis-datos` | track-2 | `python` |
+| `data-science` | track-3, track-4 | `analisis-datos` |
+| `ingenieria-ia` | track-5, track-6 | `data-science` |
+
+- La ruta activa vive en `user_profiles.active_route` (nula = sin elegir). Cambiarla no toca `user_progress` ni bloquea ninguna lección.
+- `GET /lessons?route=` responde `{route, lessons, antes_de_empezar}`; `antes_de_empezar` son los prerrequisitos directos que quedan fuera de la ruta. Sin `route`, la respuesta es la lista de siempre.
+- **Ruta sugerida**: la más avanzada en la que hay progreso > 0 o una lección completada.
+
+### 4.3 Un solo camino de completitud
 
 Aprobar un ejercicio —de código o de Track 0— crea una `CodeSubmission` con `result="success"`. De ahí derivan, sin columnas propias: el flag "hecho" (`progress_service.completed_exercise_ids`), el progreso de la lección, el XP (1 punto = 10 XP), las competencias y el `track-status`. Así XP y progreso no se ramifican por tipo de ejercicio.
 
@@ -301,7 +323,7 @@ Middleware montado en `main.py`:
 
 ## 10. Roadmap técnico
 
-**Cerrado**: Fase 0, Fase 1 y los siete tracks: Track 0 (Fundamentos), 1 (Python), 2 (Data Science), 3 (ML Clásico), 4 (Deep Learning en numpy), 5 (AI Engineering) y 6 (MLOps). El pipeline Fundamentos → MLOps está completo de punta a punta.
+**Cerrado**: Fase 0, Fase 1 y los siete tracks: Track 0 (Fundamentos), 1 (Python), 2 (Análisis de datos), 3 (ML Clásico), 4 (Deep Learning en numpy), 5 (AI Engineering) y 6 (MLOps). El pipeline Fundamentos → MLOps está completo de punta a punta.
 
 Decisiones arquitectónicas resueltas en Tracks 0 y 4-6:
 - **Track 0**: los ejercicios que no son código se corrigen en el **backend**, no en el cliente, porque validar en el cliente obligaría a enviarle la solución.

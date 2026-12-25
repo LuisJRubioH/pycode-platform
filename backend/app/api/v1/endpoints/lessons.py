@@ -2,13 +2,14 @@
 Lessons endpoints.
 """
 
-from typing import List, Optional
+from typing import List, Optional, Union
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
+from app.core.rutas import ruta_por_slug
 from app.core.security import get_current_active_user
 from app.models.user import User
 from app.models.learning import Lesson, UserProgress
@@ -17,44 +18,23 @@ from app.schemas.learning import (
     LessonResponse,
     LessonListResponse,
 )
+from app.schemas.rutas import RutaLessonsOut
 from app.services.progress_service import (
     completed_exercise_ids,
     recompute_lesson_progress,
 )
+from app.services.rutas_service import antes_de_empezar, lecciones_de_ruta
 
 router = APIRouter()
 
 
-# Se sirve en ambas rutas (sin y con slash final): el rewrite de Vercel
-# (`/api/:path*`) NO proxea rutas con slash final y caían al fallback SPA
-# (devolvía index.html en vez del JSON). El frontend llama la versión sin
-# slash; la variante con slash se mantiene para compatibilidad/tests.
-@router.get("", response_model=List[LessonListResponse])
-@router.get("/", response_model=List[LessonListResponse], include_in_schema=False)
-async def list_lessons(
-    category: Optional[str] = None,
-    difficulty: Optional[str] = None,
-    track: Optional[str] = None,
-    db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_active_user),
-):
-    """List all lessons with optional filtering."""
-    query = select(Lesson).where(Lesson.is_active).order_by(Lesson.order)
-
-    if category:
-        query = query.where(Lesson.category == category)
-    if difficulty:
-        query = query.where(Lesson.difficulty == difficulty)
-    if track:
-        query = query.where(Lesson.track == track)
-
-    result = await db.execute(query)
-    lessons = result.scalars().all()
-
-    # Get user progress for each lesson
+async def _con_progreso(
+    db: AsyncSession, user_id: int, lessons: list[Lesson]
+) -> list[dict]:
+    """Serializa lecciones con el progreso del usuario."""
     lesson_ids = [lesson.id for lesson in lessons]
     progress_query = select(UserProgress).where(
-        UserProgress.user_id == current_user.id, UserProgress.lesson_id.in_(lesson_ids)
+        UserProgress.user_id == user_id, UserProgress.lesson_id.in_(lesson_ids)
     )
     progress_result = await db.execute(progress_query)
     progress_map = {p.lesson_id: p for p in progress_result.scalars().all()}
@@ -83,6 +63,67 @@ async def list_lessons(
         )
 
     return response_lessons
+
+
+# Se sirve en ambas rutas (sin y con slash final): el rewrite de Vercel
+# (`/api/:path*`) NO proxea rutas con slash final y caían al fallback SPA
+# (devolvía index.html en vez del JSON). El frontend llama la versión sin
+# slash; la variante con slash se mantiene para compatibilidad/tests.
+@router.get("", response_model=Union[List[LessonListResponse], RutaLessonsOut])
+@router.get(
+    "/",
+    response_model=Union[List[LessonListResponse], RutaLessonsOut],
+    include_in_schema=False,
+)
+async def list_lessons(
+    category: Optional[str] = None,
+    difficulty: Optional[str] = None,
+    track: Optional[str] = None,
+    route: Optional[str] = None,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """List all lessons with optional filtering.
+
+    Con `route=<slug>` devuelve las lecciones de esa ruta de estudio y, aparte,
+    los prerrequisitos directos que quedan fuera (`antes_de_empezar`).
+    """
+    if route is not None:
+        ruta = ruta_por_slug(route)
+        if ruta is None:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="ruta desconocida",
+            )
+        de_la_ruta = await lecciones_de_ruta(db, ruta)
+        # Sobre la ruta completa: los filtros solo recortan `lessons`.
+        previas = await antes_de_empezar(db, de_la_ruta)
+        filtradas = [
+            lesson
+            for lesson in de_la_ruta
+            if (not category or lesson.category == category)
+            and (not difficulty or lesson.difficulty == difficulty)
+            and (not track or lesson.track == track)
+        ]
+        return {
+            "route": ruta.slug,
+            "lessons": await _con_progreso(db, current_user.id, filtradas),
+            "antes_de_empezar": await _con_progreso(db, current_user.id, previas),
+        }
+
+    query = select(Lesson).where(Lesson.is_active).order_by(Lesson.order)
+
+    if category:
+        query = query.where(Lesson.category == category)
+    if difficulty:
+        query = query.where(Lesson.difficulty == difficulty)
+    if track:
+        query = query.where(Lesson.track == track)
+
+    result = await db.execute(query)
+    lessons = result.scalars().all()
+
+    return await _con_progreso(db, current_user.id, list(lessons))
 
 
 @router.get("/categories", response_model=List[str])

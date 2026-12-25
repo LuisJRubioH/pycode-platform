@@ -3,8 +3,8 @@ User progress endpoints.
 """
 
 from datetime import datetime
-from typing import List
-from fastapi import APIRouter, Depends
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
@@ -13,6 +13,7 @@ from app.services.progress_service import (
     XP_POR_PUNTO,
     completed_exercise_ids,
 )
+from app.core.rutas import ruta_por_slug
 from app.core.security import get_current_active_user
 from app.core.tracks import TRACK_TITLES
 from app.models.user import User
@@ -218,6 +219,7 @@ async def get_competencies(
 
 @router.get("/track-status", response_model=List[TrackStatusItem])
 async def get_track_status(
+    route: Optional[str] = None,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -233,7 +235,19 @@ async def get_track_status(
     El gate del certificado (`certificate_unlocked`) se computa server-side:
     queda True solo cuando existe una `CapstoneSubmission` del usuario
     actual con `status="passed"` para el capstone del track.
+
+    Con `route=<slug>` devuelve solo los tracks de esa ruta, en su orden.
     """
+    tracks = list(TRACK_TITLES)
+    if route is not None:
+        ruta = ruta_por_slug(route)
+        if ruta is None:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="ruta desconocida",
+            )
+        tracks = list(ruta.tracks)
+
     lessons_all = (
         (await db.execute(select(Lesson).where(Lesson.is_active.is_(True))))
         .scalars()
@@ -260,7 +274,8 @@ async def get_track_status(
         capstones_by_track.setdefault(cap.track, cap)
 
     items: list[TrackStatusItem] = []
-    for track_key, track_title_value in TRACK_TITLES.items():
+    for track_key in tracks:
+        track_title_value = TRACK_TITLES[track_key]
         lessons = lessons_by_track.get(track_key, [])
         capstone = capstones_by_track.get(track_key)
         if not lessons and capstone is None:

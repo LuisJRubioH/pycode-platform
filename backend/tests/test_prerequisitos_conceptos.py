@@ -185,3 +185,17 @@ def test_el_detector_no_es_vacuo(monkeypatch):
         ("Clases sin ejemplos", "Pide una clase", "class"),
         ("Clases sin ejemplos", "Pide una clase", "__init__"),
     }
+
+
+def test_prerequisitos_apuntan_a_lecciones_existentes():
+    """El seed resuelve `prerequisites_titles` por título exacto y descarta en
+    silencio el que no encuentra: una errata deja la lección sin prerrequisito.
+    """
+    titulos = {leccion.title for leccion in LESSON_TEMPLATES}
+    rotos = [
+        f"{leccion.title!r} -> {previo!r}"
+        for leccion in LESSON_TEMPLATES
+        for previo in leccion.prerequisites_titles
+        if previo not in titulos
+    ]
+    assert not rotos, "prerrequisitos sin lección:\n" + "\n".join(rotos)
