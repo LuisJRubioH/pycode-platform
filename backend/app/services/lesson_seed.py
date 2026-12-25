@@ -360,6 +360,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             '`b <- a` no deja a `b` "conectada" a `a`. Es el error que mas veces aparece en una traza mal hecha: cambiar una variable y cambiar tambien, sin querer, todas las que se copiaron de ella.\n'
             "\n"
+            "Por ahora las cajas guardan numeros, textos y valores logicos, y para ellos vale esto; en Fundamentos 8 veremos arreglos. En Python las listas se comportan distinto, y lo veras en la leccion de listas de Track 1.\n"
+            "\n"
             "## Tipos: numeros, texto y verdad\n"
             "\n"
             "El tipo dice **que se puede hacer** con un valor.\n"
@@ -387,6 +389,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    Escribir (2 + 3) * 4             // 20: los parentesis mandan\n"
             "    Escribir 10 / 4                  // 2.5\n"
             "    Escribir 7 - 2 - 1               // 4: de izquierda a derecha\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Dos operaciones mas trabajan solo con enteros. `a DIV b` es el **cociente entero**: el resultado de la division sin decimales. `a MOD b` es el **resto**. Van juntas porque `a = b * (a DIV b) + (a MOD b)`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Division\n"
+            "    Escribir 17 DIV 5                // 3: el 5 cabe 3 veces en 17\n"
+            "    Escribir 17 MOD 5                // 2: y sobran 2, porque 17 = 5 * 3 + 2\n"
+            "    Escribir 8 MOD 2                 // 0: resto 0 quiere decir que 8 es par\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
@@ -711,7 +723,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **La tabla**: una columna por variable, una fila por paso; `-` para lo que no existe todavia.\n"
             "- **Lo que no cambia se repite**, no se deja en blanco.\n"
             "- **Condicional**: se anota que rama se tomo; la otra no se ejecuta.\n"
-            "- **Bucle**: una fila por vuelta, con la condicion al lado; al salir, el contador vale uno mas que la ultima vuelta.\n"
+            "- **Bucle**: una fila por vuelta, con la condicion al lado; al salir de un `Mientras`, la variable tiene el primer valor que hace falsa la condicion (con paso 1, uno mas que el ultimo usado).\n"
             "- **Sirve para** contar vueltas, saber con que valor se sale y por que se salio.\n"
         ),
         difficulty="beginner",
@@ -1276,7 +1288,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        total <- total + i           // i vale 1, 2, 3 y 4\n"
             "    FinPara\n"
             "    Escribir total                   // 10\n"
-            "    Escribir i                       // 5: al salir, i ya se paso del final\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
@@ -1325,7 +1336,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **Inicializar el acumulador dentro del bucle.** Se reinicia en cada vuelta y acaba valiendo solo la ultima. Va antes.\n"
             "- **Empezar en 0 un acumulador que multiplica.** Todo por cero es cero. Para multiplicar se empieza en 1.\n"
             "- **Confundir `<` con `<=`.** Una vuelta de mas o de menos. Traza tres vueltas y lo ves.\n"
-            "- **Creer que el contador se queda en el ultimo valor util.** Al salir vale uno mas: por eso salio.\n"
+            "- **Usar la variable de un `Para` despues del bucle.** Al salir de un `Mientras`, la variable tiene el primer valor que hace falsa la condicion; con paso 1, es uno mas que el ultimo usado. Con `Para`, el valor al salir depende del lenguaje (en Python se queda en el de la ultima vuelta), asi que no la uses despues del bucle.\n"
             "- **Usar `Mientras` para algo contado.** Si sabes cuantas vueltas son, `Para` lo dice en una linea y no se te olvida el incremento.\n"
             "\n"
             "## Resumen\n"
@@ -1334,7 +1345,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **`Para i <- a Hasta b`**: vueltas contadas, con el limite incluido y el incremento automatico.\n"
             "- **Contador** cuenta vueltas; **acumulador** junta valores. Los dos se inicializan **antes** (en 0 para sumar, en 1 para multiplicar).\n"
             "- **No termina** si nada acerca la condicion a falsa: mira donde cambia la variable de la condicion.\n"
-            "- **Al salir**, la variable del bucle vale uno mas que la ultima vuelta.\n"
+            "- **Al salir de un `Mientras`**, la variable tiene el primer valor que hace falsa la condicion (con paso 1, uno mas que el ultimo usado); la variable de un `Para` no se usa despues del bucle.\n"
             "- **`<` frente a `<=`**: exactamente una vuelta de diferencia.\n"
         ),
         difficulty="beginner",
@@ -2069,7 +2080,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Y al reves: cambiar un parametro dentro no toca la variable de fuera, porque lo que llega es **una copia del valor**, como en la leccion 2.\n"
+            "Y al reves: cambiar un parametro dentro no toca la variable de fuera, porque lo que llega es **una copia del valor**, como en la leccion 2. Eso vale para numeros, textos y valores logicos. Con las listas de Python, modificar la que llega (con `append`) se ve afuera; reasignarla con `l = l + [1]` no. Lo veras en Track 1.\n"
             "\n"
             "```\n"
             "Funcion suma_diez(n)\n"
@@ -2643,7 +2654,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         content=(
             "# Algoritmos clasicos\n"
             "\n"
-            "Hay media docena de algoritmos que aparecen una y otra vez, dentro de cosas mucho mas grandes. Esta leccion los reune: intercambiar, contar con una condicion y ordenar. Ninguno es dificil por separado; lo que cuesta es verlos cuando estan escondidos dentro de otro problema.\n"
+            "Hay cuatro algoritmos que aparecen una y otra vez, dentro de cosas mucho mas grandes. Esta leccion los reune: intercambiar, contar con una condicion y ordenar. Ninguno es dificil por separado; lo que cuesta es verlos cuando estan escondidos dentro de otro problema.\n"
             "\n"
             "## Intercambiar dos valores: hace falta una tercera caja\n"
             "\n"
@@ -3042,9 +3053,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "| 100 | 100 | 10.000 |\n"
             "| 1.000 | 1.000 | 1.000.000 |\n"
             "\n"
-            "Con 1.000 datos, uno hace mil operaciones y el otro un millon. Si cada una costara un milisegundo, serian un segundo frente a **dieciseis minutos**. Ningun ordenador mas rapido arregla esa diferencia: solo la mueve un poco mas lejos.\n"
+            "Con 1.000 datos, uno hace mil operaciones y el otro un millon. Si cada una costara un milisegundo, serian un segundo frente a **casi diecisiete minutos**. Ningun ordenador mas rapido arregla esa diferencia: solo la mueve un poco mas lejos.\n"
             "\n"
-            "Los ordenamientos de la leccion 9 son los dos de la columna de la derecha: un bucle dentro de otro, `n²` comparaciones. Por eso ninguna de las dos se usa con datos de verdad.\n"
+            "Los ordenamientos de la leccion 9 tambien son un bucle dentro de otro: la burbuja hace `(n - 1)²` comparaciones y la seleccion `n(n - 1) / 2`. No son exactamente `n²`, pero crecen igual: al doblar `n`, el trabajo se multiplica aproximadamente por cuatro. Por eso no se usan con datos grandes.\n"
             "\n"
             "## El mejor y el peor caso\n"
             "\n"
@@ -3089,7 +3100,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **No se cronometra, se cuenta**: cuantas veces se ejecuta la operacion que se repite, en funcion de `n`.\n"
             "- **Un bucle simple** hace `n` operaciones; **doblar los datos dobla el trabajo**.\n"
             "- **Un bucle dentro de otro** hace `n²`; **doblar los datos lo cuadruplica**.\n"
-            "- Los ordenamientos de la leccion 9 son `n²`: por eso no se usan con datos de verdad.\n"
+            "- Los ordenamientos de la leccion 9 crecen como `n²` (`(n - 1)²` y `n(n - 1) / 2` comparaciones): por eso no se usan con datos grandes.\n"
             "- **Mejor y peor caso**: en la busqueda lineal, 1 y `n`. Se decide mirando el **peor**.\n"
             "- Salir antes, sacar del bucle lo que no depende de la vuelta, y desconfiar de los bucles anidados.\n"
         ),
@@ -5097,9 +5108,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(calcular())           # 42\n"
             "print(resultado)            # NameError: aqui fuera no existe\n"
             "```\n"
-            "Por eso una funcion se comunica con el exterior por dos sitios: los\n"
-            "parametros por donde entra la informacion, y el `return` por donde\n"
-            "sale.\n\n"
+            "Por eso la forma limpia de comunicar una funcion con el exterior es\n"
+            "esta: los parametros por donde entra la informacion, y el `return` por\n"
+            "donde sale. Hay una excepcion que conviene conocer: si le pasas una\n"
+            "lista y la funcion la modifica (por ejemplo con `append`), la cambia\n"
+            "tambien fuera. Lo ves en la leccion de listas.\n"
+            "\n"
             "## Errores comunes\n"
             "- Usar `print` donde hacia falta `return`. La funcion muestra el\n"
             "  numero pero devuelve `None`, y al operar con el resultado salta un\n"
@@ -5518,6 +5532,32 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "`.items()` devuelve tuplas, por eso funciona el desempaquetado\n"
             "`for nombre, edad in ...`: es el mismo de la seccion anterior.\n\n"
+            "## Dos nombres para la misma lista\n"
+            "\n"
+            "Con numeros y textos, `b = a` y despues cambiar `a` no toca a `b`. Con una lista no\n"
+            "pasa lo mismo: `b = a` no copia la lista, le pone un **segundo nombre** a la misma\n"
+            "lista. Lo que cambies por un nombre se ve por el otro.\n"
+            "\n"
+            "```python\n"
+            "a = [10, 20]\n"
+            "b = a                 # b y a son la MISMA lista\n"
+            "a.append(30)\n"
+            "print(b)              # [10, 20, 30]\n"
+            "print(a is b)         # True: un solo objeto con dos nombres\n"
+            "\n"
+            "c = a.copy()          # una lista nueva con los mismos elementos\n"
+            "a.append(40)\n"
+            "print(c)              # [10, 20, 30]: la copia no se entera\n"
+            "```\n"
+            "\n"
+            "Con las funciones pasa igual: el parametro es otro nombre para la lista que le\n"
+            "pasaste, asi que una funcion que hace `lista.append(...)` cambia la lista de quien la\n"
+            "llamo. Si no quieres eso, trabaja sobre una copia o construye una lista nueva.\n"
+            "\n"
+            "Esto es distinto de lo que viste en Fundamentos con `b <- a`, que copiaba el valor:\n"
+            "alli las cajas guardaban numeros y textos. Una lista de Python es un objeto que se\n"
+            "puede modificar, y una variable solo apunta a el.\n"
+            "\n"
             "## Cual elijo\n"
             "- **Lista**: muchos datos del mismo tipo, en orden, y la cosa cambia.\n"
             "  Recorrer, agregar, ordenar.\n"
@@ -5539,7 +5579,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  dato tiene que cambiar, ahi hacia falta una lista.\n"
             "- Usar una lista de listas para lo que es un diccionario. Si te\n"
             "  descubres recorriendo la lista entera para encontrar 'ana', esa\n"
-            "  busqueda es la que hace un diccionario en un paso.\n\n"
+            "  busqueda la hace un diccionario en tiempo constante en promedio, sin\n"
+            "  recorrer nada.\n"
+            "\n"
             "## Resumen\n"
             "- Lista `[...]`: ordenada y mutable. `len`, `append`, `remove`,\n"
             "  `pop`, `in`, `sorted`.\n"
@@ -5882,6 +5924,63 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "obtenido = boletin([('ana', 7)])\n"
                             "assert obtenido['podio'] == ['ana'], "
                             "f\"podio devolvio {obtenido['podio']!r}\""
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Descuento sin tocar la lista original",
+                description="Devolver una lista nueva en vez de modificar la que llega.",
+                instructions=(
+                    "Define `con_descuento(precios, pct)` que devuelva una **lista nueva** con cada precio rebajado un `pct` por ciento, usando division entera: `p - p * pct // 100`.\n"
+                    "\n"
+                    "La lista `precios` que recibes **no debe cambiar**.\n"
+                    "\n"
+                    "- `con_descuento([100, 250], 10)` devuelve `[90, 225]`.\n"
+                    "- Despues de la llamada, la lista original sigue siendo `[100, 250]`."
+                ),
+                starter_code=(
+                    "def con_descuento(precios, pct):\n"
+                    "    # Este codigo da los precios bien, pero estropea la lista original.\n"
+                    "    for i in range(len(precios)):\n"
+                    "        precios[i] = precios[i] - precios[i] * pct // 100\n"
+                    "    return precios\n"
+                ),
+                hints=[
+                    "Si haces `precios[i] = ...`, cambias la lista de quien te llamo.",
+                    "Construye una lista nueva con `append` sobre una lista vacia.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "precios rebajados",
+                        "code": (
+                            "orig = [100, 250]\n"
+                            "r = con_descuento(orig, 10)\n"
+                            "assert r == [90, 225] and orig == [100, 250]"
+                        ),
+                    },
+                    {
+                        "name": "no cambia la original",
+                        "code": (
+                            "orig = [100, 250]\n"
+                            "con_descuento(orig, 10)\n"
+                            "assert orig == [100, 250], 'La lista original cambio'"
+                        ),
+                    },
+                    {
+                        "name": "devuelve una lista nueva",
+                        "code": (
+                            "orig = [80]\n" "assert con_descuento(orig, 50) is not orig"
+                        ),
+                    },
+                    {
+                        "name": "lista vacia",
+                        "code": (
+                            "orig = []\n"
+                            "r = con_descuento(orig, 30)\n"
+                            "assert r == [] and r is not orig"
                         ),
                     },
                 ],

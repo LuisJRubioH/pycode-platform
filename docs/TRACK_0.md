@@ -156,6 +156,9 @@ Funcion <nombre>(<parámetros>)
 FinFuncion
 ```
 
+En las expresiones, además, hay dos operaciones para enteros: `a DIV b` (cociente entero) y
+`a MOD b` (resto).
+
 > **Confirmada por el autor (2026-09-14)**: esta es la convención del track, estilo PSeInt en
 > español. Las lecciones 1-3 ya están escritas con ella, así que cambiarla ahora obliga a
 > reescribir sus 18 enunciados (y los 40+ que faltan).
