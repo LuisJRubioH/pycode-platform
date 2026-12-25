@@ -8134,7 +8134,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Python puro es lento haciendo loops sobre numeros porque cada\n"
             "operacion pasa por el interprete. NumPy guarda los numeros en un\n"
             "buffer contiguo de memoria y opera en bloque con codigo C/Fortran:\n"
-            "un loop de 1 millon de sumas pasa de segundos a milisegundos.\n"
+            "un loop de Python que suma 1 millon de numeros tarda decenas de\n"
+            "milisegundos; `arr.sum()` tarda menos de uno (en una prueba, 70 ms\n"
+            "frente a 0,8 ms: unas 85 veces). La cifra exacta depende del equipo.\n"
             "Toda la pila de Data Science y ML (Pandas, scikit-learn, PyTorch)\n"
             "esta construida encima de arrays NumPy o de sus equivalentes.\n\n"
             "## Crear arrays\n"
@@ -8419,7 +8421,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "df = pd.read_csv('iris.csv')\n"
             "```\n"
-            "En PyCode tenes datasets curados accesibles via:\n"
+            "En PyCode tienes datasets curados accesibles via:\n"
             "```python\n"
             "import pycode\n"
             "df = await pycode.load_dataset('iris')\n"
@@ -8464,7 +8466,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "pd.Series acepta una lista de valores y un parametro `index=`.",
-                    "Tambien podes pasarle un dict directamente: pd.Series({'lun': 120, ...}).",
+                    "Tambien puedes pasarle un dict directamente: pd.Series({'lun': 120, ...}).",
                 ],
                 difficulty="easy",
                 points=10,
@@ -8504,7 +8506,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "df[df['nota'] >= 4] devuelve un DataFrame con esas filas.",
-                    "Recorda que el indice de las filas se preserva (no se reinicia).",
+                    "Recuerda que el indice de las filas se preserva (no se reinicia).",
                 ],
                 difficulty="medium",
                 points=15,
@@ -8658,7 +8660,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "sin merge manual.\n\n"
             "## pivot_table — reshape facil\n"
             "Cuando tu data esta en formato 'largo' (cada fila es una observacion)\n"
-            "y la queres en formato 'ancho' (filas y columnas con sus combinaciones):\n"
+            "y la quieres en formato 'ancho' (filas y columnas con sus combinaciones):\n"
             "```python\n"
             "df.pivot_table(\n"
             "    index='sucursal',\n"
@@ -8681,7 +8683,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  `agg` o `transform`. `apply` es la opcion mas lenta y mas\n"
             "  flexible — usala cuando las otras dos no alcancen.\n"
             "- En `pivot_table`, olvidar `fill_value` deja NaN en combinaciones\n"
-            "  inexistentes (sur no vendio te → NaN). Casi siempre queres 0.\n"
+            "  inexistentes (sur no vendio te → NaN). Casi siempre quieres 0.\n"
             "- Confundir `groupby` con `pivot_table`: `groupby` colapsa filas\n"
             "  manteniendo el orden tabular; `pivot_table` reshapea filas a\n"
             "  columnas.\n\n"
@@ -8783,7 +8785,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Named aggregation: agg(col_nueva=('col_origen','funcion')).",
-                    "Devolves un DataFrame con sucursal como indice y las 3 columnas.",
+                    "Devuelves un DataFrame con sucursal como indice y las 3 columnas.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -8939,7 +8941,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['fecha'] = pd.to_datetime(df['fecha'], format='%d/%m/%Y')  # explicit\n"
             "```\n"
             "Despues de esto, `df['fecha'].dtype` es `datetime64[ns]` y\n"
-            "podes hacer aritmetica de fechas y comparaciones.\n\n"
+            "puedes hacer aritmetica de fechas y comparaciones.\n\n"
             "## El accessor .dt — extraer componentes\n"
             "Sobre una columna datetime, `.dt` expone propiedades:\n"
             "```python\n"
@@ -8961,8 +8963,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  con el mismo nombre, lo que puede mezclar columnas\n"
             "  irrelevantes (`fecha` por ejemplo) o fallar silenciosamente.\n"
             "  **Siempre se explicito con `on=` o `left_on/right_on`**.\n"
-            "- Olvidar `how=` cuando queres preservar filas sin match: te\n"
-            "  perdes data sin darte cuenta.\n"
+            "- Olvidar `how=` cuando quieres preservar filas sin match: te\n"
+            "  pierdes data sin darte cuenta.\n"
             "- Hacer `.dt.year` sobre una columna que sigue siendo string:\n"
             "  da AttributeError. Llamar `pd.to_datetime` primero.\n"
             "- Mergear con duplicados en la clave: el resultado tiene\n"
@@ -9173,7 +9175,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['col'].notna()   # mascara inversa\n"
             "df.isna().any(axis=1).sum()  # cuantas FILAS tienen al menos un NaN\n"
             "```\n"
-            "Recorda: en pandas `NaN` vale `float('nan')` y `None` vale\n"
+            "Recuerda: en pandas `NaN` vale `float('nan')` y `None` vale\n"
             "`np.nan` cuando entra en una columna numerica. `isna` detecta\n"
             "ambos sin distinguir.\n\n"
             "## fillna — rellenar NaN\n"
@@ -9525,7 +9527,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  notebook Jupyter se muestra solo, pero aca explicitamente lo\n"
             "  necesitas para emitir el PNG.\n"
             "- Mezclar modo funcional con orientado a objetos en el mismo plot:\n"
-            "  decidi uno y manteneo. Si usas `subplots`, casi obligatorio el\n"
+            "  decide uno y mantenlo. Si usas `subplots`, casi obligatorio el\n"
             "  modo OO.\n"
             "- Hacer barras con muchas categorias (>15): se vuelve ilegible.\n"
             "  Mejor un horizontal bar (`plt.barh`) o un boxplot.\n"
@@ -9566,7 +9568,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "fig, ax = plt.subplots(); luego ax.hist(notas, bins=10).",
                     "ax.set_title('Distribucion de notas'); ax.set_ylabel('Frecuencia').",
-                    "Devolve ax al final para que los tests puedan inspeccionar el plot.",
+                    "Devuelve ax al final para que los tests puedan inspeccionar el plot.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -9871,7 +9873,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "fig, axes = plt.subplots(2, 1, sharex=True)",
                     "axes[0].plot(x, y1) — axes es array 1D porque hay una sola columna.",
-                    "Devolve (fig, axes).",
+                    "Devuelve (fig, axes).",
                 ],
                 difficulty="easy",
                 points=10,
@@ -10000,7 +10002,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "ax1.twinx() devuelve un nuevo Axes que comparte X con ax1.",
                     "Cada axes mantiene sus propias lineas y label de Y.",
-                    "Devolve la tupla (fig, ax1, ax2) en ese orden.",
+                    "Devuelve la tupla (fig, ax1, ax2) en ese orden.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -10087,8 +10089,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df.boxplot(column='edad')       # outliers visibles como puntos\n"
             "```\n"
             "El **boxplot** es perfecto para detectar outliers: la caja es Q1-Q3,\n"
-            "la linea del medio es la mediana, los 'bigotes' van hasta 1.5*IQR,\n"
-            "y los puntos fuera son candidatos a outlier.\n\n"
+            "la linea del medio es la mediana, y cada 'bigote' llega hasta el\n"
+            "dato mas extremo que esta a no mas de 1.5*IQR de la caja. Los\n"
+            "puntos que quedan fuera son candidatos a outlier.\n\n"
             "Para variables categoricas:\n"
             "```python\n"
             "df['pais'].value_counts()\n"
@@ -10113,9 +10116,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "Devuelve una matriz simetrica con coeficientes de Pearson\n"
             "(-1 a +1):\n"
-            "- **+1**: cuando una sube, la otra sube en la misma proporcion.\n"
-            "- **0**: no hay relacion lineal.\n"
-            "- **-1**: cuando una sube, la otra baja en la misma proporcion.\n\n"
+            "- **+1**: los puntos estan exactamente sobre una recta\n"
+            "  y = a + b x con pendiente b > 0 (por ejemplo y = 10 + 3x).\n"
+            "- **0**: no hay relacion lineal (puede haber otra).\n"
+            "- **-1**: exactamente sobre una recta con pendiente b < 0.\n\n"
             "Cuidado: Pearson solo captura relaciones **lineales**. Una relacion\n"
             "cuadratica puede dar correlacion casi cero y aun ser fuerte.\n\n"
             "Para visualizar la matriz, un heatmap:\n"
@@ -10134,7 +10138,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Saltarse el EDA por apuro: terminas entrenando con NaN, leaks\n"
             "  o columnas inutiles. **30 minutos de EDA ahorran horas de debug**.\n"
             "- Tirar outliers sin investigarlos: muchas veces son el problema\n"
-            "  que queres modelar.\n"
+            "  que quieres modelar.\n"
             "- Interpretar correlacion como causalidad. Una correlacion alta\n"
             "  entre 'ventas de helado' y 'ahogamientos' no significa que el\n"
             "  helado cause ahogamientos (hay una variable de confusion: verano).\n"
@@ -10303,7 +10307,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "corr.abs() te da magnitudes sin signo.",
                     "Para evitar la diagonal: mascara `corr.values[i, i] = 0` o usar `corr.where(...)`.",
-                    "Una vez encontradas col_a y col_b, devolve `(a, b, corr.loc[a, b])` con a, b ordenados.",
+                    "Una vez encontradas col_a y col_b, devuelve `(a, b, corr.loc[a, b])` con a, b ordenados.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -10394,7 +10398,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "pd.get_dummies(df['pais'], drop_first=True)  # 2 columnas en vez de 3\n"
             "```\n\n"
             "## Label encoding — orden manual\n"
-            "Cuando hay orden natural (ordinal), no uses one-hot — perdes la\n"
+            "Cuando hay orden natural (ordinal), no uses one-hot — pierdes la\n"
             "informacion del orden. Mapea a numeros con `map`:\n"
             "```python\n"
             "orden_plan = {'basico': 0, 'pro': 1, 'enterprise': 2}\n"
@@ -10443,11 +10447,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Hacer one-hot a una columna con miles de categorias: explosion\n"
             "  de columnas. Mejor usar target encoding o agrupar las raras en\n"
             "  'otros'.\n"
-            "- Normalizar TODO el dataset junto incluyendo el target: leak.\n"
-            "  Normaliza features, no el target.\n"
-            "- Calcular la normalizacion sobre el dataset COMPLETO y despues\n"
-            "  hacer split train/test: leak temporal. Lo correcto es fitear\n"
-            "  los stats en train y aplicarlos a test.\n"
+            "- Calcular media, std, min o max sobre el dataset COMPLETO y\n"
+            "  despues hacer el split train/test: fuga de datos (data leakage),\n"
+            "  porque el modelo ya vio informacion del test. Lo correcto es\n"
+            "  calcular esos valores solo con train y aplicarlos a test.\n"
+            "- Usar el target como si fuera una feature (o una feature calculada\n"
+            "  con el target): tambien es fuga. Escalar el target para entrenar\n"
+            "  no es fuga por si solo, pero hay que deshacer la escala al\n"
+            "  reportar las predicciones.\n"
             "- Usar log sobre una columna con ceros sin log1p: -inf en la\n"
             "  primera fila, modelo roto.\n\n"
             "## Resumen\n"
@@ -10541,7 +10548,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "pd.cut(serie, bins=[0,18,30,50,100], labels=['menor','joven','adulto','mayor'])",
-                    "Devolve una copia: out = df.copy(); out['grupo'] = ...",
+                    "Devuelve una copia: out = df.copy(); out['grupo'] = ...",
                 ],
                 difficulty="medium",
                 points=15,
@@ -10685,9 +10692,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Medidas de dispersion\n\n"
             "### Varianza y desviacion estandar\n"
             "```python\n"
-            "df['edad'].var()   # promedio de (x - mean)^2\n"
+            "df['edad'].var()   # suma de (x - media)^2 dividida entre n - 1\n"
             "df['edad'].std()   # raiz cuadrada de la varianza\n"
             "```\n"
+            "pandas calcula la **varianza muestral** (divide entre n - 1,\n"
+            "`ddof=1`). NumPy, por defecto, calcula la **poblacional** (divide\n"
+            "entre n, `ddof=0`). Con [2, 4, 4, 4, 5, 5, 7, 9]: `pd.Series(x).var()`\n"
+            "da 4.571... (32/7) y `np.var(x)` da 4.0. Para que coincidan:\n"
+            "`np.var(x, ddof=1)`. Lo mismo pasa con `std`.\n"
             "La std esta en las mismas unidades que la variable (edades en\n"
             "anios, std en anios). Por eso se prefiere para reportar.\n\n"
             "### Rango intercuartil (IQR)\n"
@@ -10701,7 +10713,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "df['precio'].skew()\n"
             "```\n"
-            "- **0**: simetrica.\n"
+            "- **0**: el mismo valor que una distribucion simetrica.\n"
+            "  Ojo: que valga 0 no prueba que la distribucion sea simetrica.\n"
             "- **>0**: cola a la derecha (salarios, precios).\n"
             "- **<0**: cola a la izquierda (edad de jubilacion).\n"
             "- **|skew| > 1**: muy sesgada — considera transformacion log.\n\n"
@@ -10709,7 +10722,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "df['precio'].kurt()\n"
             "```\n"
-            "- **0** (Fisher): igual a una normal.\n"
+            "- **0** (Fisher, exceso de curtosis): el mismo valor que la normal.\n"
+            "  Ojo: que valga 0 no prueba que la distribucion sea normal.\n"
             "- **>0**: leptokurtic — colas mas pesadas que normal, mas outliers.\n"
             "- **<0**: platykurtic — distribucion mas plana.\n\n"
             "## Regla 68-95-99.7 (solo para distribuciones casi normales)\n"
@@ -10719,13 +10733,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- 99.7% dentro de mean ± 3 std.\n\n"
             "Esta regla es como detectas outliers via z-score: |z| > 3 implica\n"
             "<0.3% de probabilidad si fuera realmente normal.\n\n"
-            "## Cuidado: estadisticas mienten con poca data\n"
-            "Calcular media y std sobre 3 puntos no te dice nada. Reglas\n"
-            "practicas:\n"
-            "- **n < 30**: usa mediana y rango, no media y std.\n"
-            "- **n < 5**: no calcules nada, mira los valores uno por uno.\n"
-            "- Siempre acompaña el resumen con n (count) para que el lector\n"
-            "  pondere la confianza.\n\n"
+            "## Cuidado: con pocos datos hay mucha incertidumbre\n"
+            "Con pocos datos, la media y la std que calculas pueden cambiar\n"
+            "mucho si tomas otra muestra. Por eso:\n"
+            "- Reporta siempre n (count) junto al resumen.\n"
+            "- Mira los valores y su grafico, no solo los numeros resumen.\n"
+            "- Cuando vayas a sacar conclusiones, acompaña la estimacion con\n"
+            "  un intervalo (lo ves en la leccion de bootstrap).\n\n"
             "## Errores comunes\n"
             "- Reportar 'el promedio de salario es 80k' cuando hay un CEO de\n"
             "  10M en la muestra: la mediana puede ser 45k. Usa mediana cuando\n"
@@ -10819,7 +10833,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "serie.skew() devuelve el coeficiente de asimetria (float).",
                     "Usa abs() y compara con 1.",
-                    "Devolve un bool, no un numpy bool. bool(serie.skew()) si hace falta.",
+                    "Devuelve un bool, no un numpy bool. bool(serie.skew()) si hace falta.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -10882,7 +10896,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "grupo_a.var() y grupo_b.var() dan las varianzas.",
                     "np.sqrt((var_a + var_b) / 2) es la formula de pooled std (version simple).",
-                    "Devolve floats convencionales, no numpy scalars (usa float(...) si necesario).",
+                    "Devuelve floats convencionales, no numpy scalars (usa float(...) si necesario).",
                 ],
                 difficulty="hard",
                 points=25,
@@ -10942,7 +10956,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Tres ideas que necesitas\n"
             "1. **Correlacion sirve para describir relaciones, pero hay dos\n"
             "   tipos** segun la forma de esa relacion.\n"
-            "2. **Cuando no podes derivar una probabilidad analiticamente,\n"
+            "2. **Cuando no puedes derivar una probabilidad analiticamente,\n"
             "   simulala** con muestreo (Monte Carlo).\n"
             "3. **Tus estimaciones tienen incertidumbre**; reportar un\n"
             "   intervalo en vez de un numero solo es lo profesional.\n\n"
@@ -10953,8 +10967,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['x'].corr(df['y'], method='pearson')\n"
             "```\n"
             "Mide que tan bien una **linea recta** ajusta los datos. Va de -1\n"
-            "a +1. Si la relacion entre X e Y es cuadratica (Y = X^2), Pearson\n"
-            "puede dar casi cero — y aun asi habria una relacion fortisima.\n\n"
+            "a +1. Si la relacion es cuadratica (Y = X^2) y X es simetrica\n"
+            "alrededor de 0 (por ejemplo X uniforme entre -1 y 1), la\n"
+            "correlacion de Pearson es 0 (en una muestra, cercana a 0) aunque Y\n"
+            "dependa por completo de X. Si X es uniforme entre 0 y 1, la misma\n"
+            "relacion da r ≈ 0.968: Pearson mide cuan cerca estan los puntos\n"
+            "de una recta, no si hay relacion.\n\n"
             "### Spearman — relacion monotona\n"
             "```python\n"
             "df['x'].corr(df['y'], method='spearman')\n"
@@ -10965,7 +10983,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Pearson: variables continuas con relacion aparentemente lineal.\n"
             "- Spearman: ordinales, distribuciones sesgadas, o cuando sospechas\n"
             "  relacion no lineal pero monotona.\n"
-            "- Si tenes outliers, Spearman es mas robusto (usa rankings).\n\n"
+            "- Si tienes outliers, Spearman es mas robusto (usa rankings).\n\n"
             "## Probabilidad — vocabulario minimo\n"
             "Para una variable aleatoria X:\n"
             "- **P(A)**: probabilidad del evento A.\n"
@@ -10973,9 +10991,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **P(A | B)**: probabilidad de A **dado que** ya paso B (condicional).\n"
             "- **Bayes**: P(A | B) = P(B | A) * P(A) / P(B).\n\n"
             "## Monte Carlo — simular probabilidades\n"
-            "Cuando no podes deducir una probabilidad analiticamente:\n"
+            "Cuando no puedes deducir una probabilidad analiticamente:\n"
             "1. Simulas N experimentos.\n"
-            "2. Contas cuantas veces ocurrio el evento.\n"
+            "2. Cuentas cuantas veces ocurrio el evento.\n"
             "3. P(evento) ≈ ocurrencias / N.\n\n"
             "Ejemplo: ¿que chance hay de que la suma de 2 dados sea 7?\n"
             "```python\n"
@@ -10992,7 +11010,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Bootstrap — intervalos de confianza para cualquier estadistica\n"
             "El bootstrap responde: '¿que tan confiable es mi estimacion?'.\n"
             "Estrategia:\n"
-            "1. Resampleas tu sample con reemplazo (mismo tamano).\n"
+            "1. Remuestreas tu sample con reemplazo (mismo tamano).\n"
             "2. Calculas la estadistica (media, mediana, etc.) sobre cada\n"
             "   resample.\n"
             "3. Despues de muchos resamples (1000-10000), tomas los percentiles\n"
@@ -11024,7 +11042,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Resumen\n"
             "- Pearson: relacion lineal. Spearman: relacion monotona (mas\n"
             "  robusta).\n"
-            "- Monte Carlo: simulas N veces y contas para estimar P. Error\n"
+            "- Monte Carlo: simulas N veces y cuentas para estimar P. Error\n"
             "  ~ 1/sqrt(N).\n"
             "- Bootstrap: resample con reemplazo y calcula percentiles para\n"
             "  obtener IC sin asumir distribucion.\n"
@@ -11117,7 +11135,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "rng.integers(low, high, size=n) — high es EXCLUSIVO. Para 1..6 usar (1, 7).",
                     "(d1 + d2 == valor).mean() te da la proporcion en un solo paso.",
-                    "Devolve un float Python (usa float(...) si pandas/numpy te devuelve scalar).",
+                    "Devuelve un float Python (usa float(...) si pandas/numpy te devuelve scalar).",
                 ],
                 difficulty="medium",
                 points=20,
@@ -11179,7 +11197,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "rng.choice(datos, size=n, replace=True) es el resampleo con reemplazo.",
                     "np.percentile(medias, 2.5) y np.percentile(medias, 97.5) dan los limites.",
-                    "Devolve una tupla (float, float), no un array.",
+                    "Devuelve una tupla (float, float), no un array.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -12360,9 +12378,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- **R2 = 1.0**: predicciones perfectas.\n"
             "- **R2 = 0.0**: el modelo no mejora sobre predecir la "
             "media de `y`.\n"
-            "- **R2 < 0**: el modelo es **peor** que predecir la media. "
-            "Casi siempre significa que tienes un bug o un problema muy "
-            "no-lineal para LinReg.\n\n"
+            "- **R2 < 0**: en datos de prueba, el modelo predice **peor** que "
+            "la media de `y`. Puede pasar sin ningun bug: un modelo que no "
+            "generaliza, un patron no lineal o un cambio entre train y test.\n\n"
             "```python\n"
             "from sklearn.metrics import mean_squared_error, r2_score\n"
             "import numpy as np\n\n"
@@ -12370,10 +12388,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "rmse = np.sqrt(mse)\n"
             "r2   = r2_score(y_test, y_pred)\n"
             "```\n\n"
-            "> Alternativa reciente: `root_mean_squared_error` te da "
-            "RMSE directo. El viejo flag `mean_squared_error(..., "
-            "squared=False)` esta deprecado en sklearn 1.6+; usa "
-            "`sqrt(mse)` o la nueva funcion.\n\n"
+            "> `root_mean_squared_error` te da el RMSE directo (existe desde "
+            "scikit-learn 1.4). El parametro `squared=False` de "
+            "`mean_squared_error` quedo obsoleto en la version 1.4 y se "
+            "elimino en la 1.6; en la version que usa la plataforma todavia "
+            "funciona, pero con aviso. Usa `np.sqrt(mse)` o "
+            "`root_mean_squared_error`.\n\n"
             "## Ridge: regresion con regularizacion\n\n"
             "Cuando dos features son casi identicas (**multicolinealidad**), "
             "LinearRegression puede asignar pesos absurdos (uno "
@@ -14518,7 +14538,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "(TPR=1, FPR=0). La diagonal es el azar.\n\n"
             "## AUC: un numero para resumir la curva\n\n"
             "El **AUC** (area bajo la ROC) resume la curva en un valor "
-            "entre 0.5 (azar) y 1.0 (perfecto). Interpretacion elegante: "
+            "entre 0 y 1: 1 es perfecto, 0.5 es azar y menos de 0.5 es peor "
+            "que el azar (con el orden totalmente invertido, el AUC vale 0). "
+            "Interpretacion elegante: "
             "es la probabilidad de que el modelo asigne mayor score a un "
             "positivo aleatorio que a un negativo aleatorio.\n\n"
             "```python\n"
@@ -14552,7 +14574,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Resumen\n\n"
             "- `roc_curve` da (fpr, tpr, thresholds); graficala para ver "
             "el trade-off.\n"
-            "- `roc_auc_score` resume la calidad en [0.5, 1.0], usando "
+            "- `roc_auc_score` resume la calidad en [0, 1] (0.5 = azar), usando "
             "**probabilidades**.\n"
             "- El **umbral** es una decision de negocio: bajalo para mas "
             "recall, subelo para mas precision.\n"
