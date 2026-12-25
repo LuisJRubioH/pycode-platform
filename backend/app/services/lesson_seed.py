@@ -3305,14 +3305,40 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         content=(
             "## Por que empezar por aqui\n"
-            "Esta es la primera leccion del camino, y esta escrita para alguien\n"
-            "que no ha programado nunca. Al terminarla vas a haber escrito y\n"
+            "Esta leccion sirve para quien empieza de cero, sin haber programado\n"
+            "nunca, y para quien viene de Fundamentos y ya razona algoritmos pero\n"
+            "todavia no los ha escrito en Python. Al terminarla vas a haber escrito y\n"
             "ejecutado programas de verdad: cosas que guardan datos, los\n"
             "combinan y los muestran. Lo que viene despues -bucles, funciones,\n"
             "datos, machine learning- son variaciones sobre lo que aprendes hoy.\n\n"
             "El codigo lo escribes en el editor y lo corres con el boton de\n"
             "ejecutar: se ejecuta **dentro de tu navegador**, asi que no tienes\n"
             "que instalar nada ni puedes romper nada.\n\n"
+            "> **Si vienes de Fundamentos**\n"
+            ">\n"
+            "> Asi se escribe en Python lo que ya sabes en pseudocodigo. Si empiezas\n"
+            "> de cero, salta este recuadro: todo se explica mas adelante.\n"
+            ">\n"
+            "> | Pseudocodigo | Python | Nota |\n"
+            "> |---|---|---|\n"
+            "> | `x <- 5` | `x = 5` | la flecha es un `=` |\n"
+            "> | `x = 5` (comparar) | `x == 5` | comparar son **dos** iguales |\n"
+            "> | `x <> 5` | `x != 5` | distinto |\n"
+            "> | `Escribir x` | `print(x)` | |\n"
+            "> | `Si c Entonces ... FinSi` | `if c:` + sangria | los `Fin...` desaparecen: manda la sangria |\n"
+            "> | `SiNo` | `else:` | |\n"
+            "> | `Y` / `O` / `NO` | `and` / `or` / `not` | |\n"
+            "> | `Verdadero` / `Falso` | `True` / `False` | con mayuscula |\n"
+            "> | `Mientras c Hacer ... FinMientras` | `while c:` | |\n"
+            "> | `Para i <- 0 Hasta n - 1 Hacer` | `for i in range(n):` | `range(n)` da 0, 1, ..., n-1 |\n"
+            "> | `Para i <- a Hasta b Hacer` | `for i in range(a, b + 1):` | ojo: el `b` hay que incluirlo a mano |\n"
+            "> | `Funcion f(x) ... Retornar v ... FinFuncion` | `def f(x):` + `return v` | |\n"
+            "> | `v <- [7, 4, 9]` | `v = [7, 4, 9]` | en Python se llama lista |\n"
+            "> | `v[0]`, `v[i]` | igual | tambien se cuenta desde 0 |\n"
+            "> | `Longitud(v)` | `len(v)` | |\n"
+            "> | `n MOD 2` | `n % 2` | |\n"
+            "> | `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una linea |\n"
+            "\n"
             "## print: hacer que el programa hable\n"
             "Un programa que no muestra nada parece un programa que no funciona.\n"
             "`print` es como le pides que te ensene algo:\n"
@@ -3565,7 +3591,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "para que al final `a` valga `'luna'` y `b` valga `'sol'`.\n\n"
                     "Usa una tercera variable llamada `temporal` para no perder "
                     "ninguno por el camino, y al final imprime una linea con "
-                    "`a` y `b` separados por un espacio."
+                    "`a` y `b` separados por un espacio.\n\n"
+                    "Cuando lo tengas: Python tambien sabe intercambiar en una "
+                    "sola linea, `a, b = b, a`. Aqui usa `temporal`, para ver "
+                    "el paso a paso."
                 ),
                 starter_code=(
                     "a = 'sol'\n"
@@ -5721,10 +5750,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Contar palabras",
+                title="Frecuencia de palabras",
                 description="El patron de conteo con get.",
                 instructions=(
-                    "Define `contar_palabras(texto)` que devuelva un diccionario "
+                    "Define `frecuencia_palabras(texto)` que devuelva un diccionario "
                     "con cuantas veces aparece cada palabra.\n\n"
                     "- Con `'sol luna sol'` devuelve `{'sol': 2, 'luna': 1}`.\n"
                     "- Con el texto vacio devuelve `{}`.\n"
@@ -5732,7 +5761,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "palabras."
                 ),
                 starter_code=(
-                    "def contar_palabras(texto):\n"
+                    "def frecuencia_palabras(texto):\n"
                     "    # TODO: recorre texto.split() y ve contando en un diccionario\n"
                     "    ...\n"
                 ),
@@ -5748,28 +5777,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "cuenta las repeticiones",
                         "code": (
-                            "obtenido = contar_palabras('sol luna sol')\n"
+                            "obtenido = frecuencia_palabras('sol luna sol')\n"
                             "assert obtenido == {'sol': 2, 'luna': 1}, f'devolvio {obtenido!r}'"
                         ),
                     },
                     {
                         "name": "el texto vacio da un diccionario vacio",
                         "code": (
-                            "obtenido = contar_palabras('')\n"
+                            "obtenido = frecuencia_palabras('')\n"
                             "assert obtenido == {}, f'devolvio {obtenido!r}'"
                         ),
                     },
                     {
                         "name": "aguanta un texto mas largo",
                         "code": (
-                            "obtenido = contar_palabras('a b a c b a')\n"
+                            "obtenido = frecuencia_palabras('a b a c b a')\n"
                             "assert obtenido == {'a': 3, 'b': 2, 'c': 1}, f'devolvio {obtenido!r}'"
                         ),
                     },
                     {
                         "name": "distingue mayusculas de minusculas",
                         "code": (
-                            "obtenido = contar_palabras('Sol sol')\n"
+                            "obtenido = frecuencia_palabras('Sol sol')\n"
                             "assert obtenido == {'Sol': 1, 'sol': 1}, "
                             "f'devolvio {obtenido!r}: no hay que normalizar nada'"
                         ),
