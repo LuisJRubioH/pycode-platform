@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Element } from 'hast'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import resaltarCodigo from './resaltado'
@@ -7,10 +8,40 @@ import resaltarCodigo from './resaltado'
 import 'highlight.js/styles/github-dark.css'
 import MarkdownCodeBlock from './MarkdownCodeBlock'
 
+// Solo imagenes propias, servidas desde public/lecciones/: el contenido no
+// hace que el navegador del alumno pida nada a otro sitio. `..` saldria de la
+// carpeta, asi que tampoco vale. Fondo blanco porque las graficas lo suponen.
+function Imagen({ src, alt = '' }: React.ImgHTMLAttributes<HTMLImageElement>) {
+  if (!src?.startsWith('/lecciones/') || src.includes('..')) return <span>{alt}</span>
+  return (
+    <figure>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="my-0 h-auto max-w-full rounded-lg border border-slate-200 bg-white"
+      />
+    </figure>
+  )
+}
+
+// Markdown mete cada imagen en un parrafo y <figure> no puede ir dentro de
+// <p>: ese parrafo pasa a ser un <div>.
+function Parrafo({
+  node,
+  ...props
+}: React.HTMLAttributes<HTMLParagraphElement> & { node?: Element }) {
+  const conImagen = node?.children.some((h) => h.type === 'element' && h.tagName === 'img')
+  return conImagen ? <div {...props} /> : <p {...props} />
+}
+
 // Las tablas de markdown no traen scroll propio: al estrechar la columna
 // pueden desbordar la tarjeta y hacer que scrollee la pagina entera. Se
 // envuelven para que scrollee solo la tabla.
 const COMPONENTES = {
+  img: Imagen,
+  p: Parrafo,
   pre: MarkdownCodeBlock,
   table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="overflow-x-auto">
