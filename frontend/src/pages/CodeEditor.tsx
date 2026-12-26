@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import Editor, { useMonaco } from '@monaco-editor/react'
 import {
   Play,
@@ -158,7 +158,9 @@ const recortarSalida = (texto: string) => {
 }
 
 const CodeEditor: React.FC = () => {
-  const [code, setCode] = useState(INITIAL_CODE)
+  // "Probar en el editor" (Referencia) llega al modo libre con el codigo puesto.
+  const codigoRecibido = (useLocation().state as { codigo?: string } | null)?.codigo
+  const [code, setCode] = useState(codigoRecibido ?? INITIAL_CODE)
   const [output, setOutput] = useState('')
   // stderr y warnings van aparte del stdout: mezclarlos hacia que un
   // DeprecationWarning pareciera un error del alumno.

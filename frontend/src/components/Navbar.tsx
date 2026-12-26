@@ -29,6 +29,9 @@ const Navbar: React.FC = () => {
             <Link to="/lessons" className="text-slate-600 hover:text-slate-900">
               Lecciones
             </Link>
+            <Link to="/referencia" className="text-slate-600 hover:text-slate-900">
+              Referencia
+            </Link>
             <Link to="/competencias" className="text-slate-600 hover:text-slate-900">
               Competencias
             </Link>
@@ -87,6 +90,9 @@ const Navbar: React.FC = () => {
             <div className="flex flex-col space-y-4">
               <Link to="/lessons" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
                 Lecciones
+              </Link>
+              <Link to="/referencia" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
+                Referencia
               </Link>
               <Link to="/competencias" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
                 Competencias

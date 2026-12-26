@@ -26,6 +26,7 @@ const Challenges = lazy(() => import('./pages/Challenges'))
 const Puzzles = lazy(() => import('./pages/Puzzles'))
 const InterviewProblems = lazy(() => import('./pages/InterviewProblems'))
 const EligeRuta = lazy(() => import('./pages/EligeRuta'))
+const Referencia = lazy(() => import('./pages/Referencia'))
 
 function CargandoPagina() {
   return (
@@ -71,7 +72,9 @@ class LimiteDePagina extends Component<{ children: ReactNode }, { error: boolean
 // editor, que cambia de ejercicio con ?lesson=, no se remonte.
 function LimiteConRuta({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
-  return <LimiteDePagina key={pathname}>{children}</LimiteDePagina>
+  // La Referencia tampoco se remonta al cambiar de entrada: su panel se cerraria.
+  const clave = pathname.startsWith('/referencia') ? '/referencia' : pathname
+  return <LimiteDePagina key={clave}>{children}</LimiteDePagina>
 }
 
 // El Suspense va dentro de cada ruta y no alrededor de <Routes>: asi la barra
@@ -111,6 +114,7 @@ function App() {
           <Route path="editor" element={pagina(CodeEditor)} />
           <Route path="lessons" element={paginaConRuta('lessons', Lessons)} />
           <Route path="lessons/:lessonId" element={pagina(LessonDetail)} />
+          <Route path="referencia/:tema?/:entrada?" element={pagina(Referencia)} />
           <Route path="competencias" element={pagina(Competencies)} />
           <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
           <Route path="verify/:code" element={pagina(CertificateVerify)} />

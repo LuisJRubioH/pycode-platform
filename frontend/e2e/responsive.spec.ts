@@ -23,6 +23,7 @@ const RUTAS = [
   '/lessons',
   '/dashboard',
   '/elige-ruta',
+  '/referencia/diccionarios/setdefault',
   '/register',
   '/forgot-password',
   '/reset-password?token=prueba',
@@ -76,12 +77,48 @@ const TRACK = {
   certificate_unlocked: false,
 }
 
+// Referencia con firma y salida largas, que es lo que puede desbordar.
+const ENTRADA = {
+  slug: 'setdefault',
+  titulo: 'setdefault()',
+  tipo: 'metodo',
+  firma: 'diccionario.setdefault(clave_con_un_nombre_bastante_largo, valor_por_defecto=None)',
+  resumen: 'Devuelve `d[clave]` y, si no existe, la **crea** con el valor por defecto.',
+  parametros: [{ nombre: 'clave', explicacion: 'La clave que se busca.' }],
+  devuelve: 'El valor de la clave.',
+  desde: '',
+  costo: 'O(1) en promedio',
+  ejemplos: [
+    {
+      titulo: 'Agrupar',
+      codigo: 'grupos = {}\nfor palabra in ["uno", "dos", "tres", "cuatro", "cinco", "seis"]:\n    grupos.setdefault(len(palabra), []).append(palabra)\n',
+      salida: "{3: ['uno', 'dos'], 4: ['tres', 'seis'], 6: ['cuatro'], 5: ['cinco'], 7: ['ninguna']}\n",
+    },
+  ],
+  notas: [],
+  ver_tambien: [],
+  usado_en: [{ tipo: 'proyecto', slug: 'p', titulo: TRACK.capstone_title }],
+}
+const TEMA = {
+  tema: { slug: 'diccionarios', titulo: 'Diccionarios (dict)', resumen: 'Pares clave valor.' },
+  entradas: [ENTRADA],
+}
+const INDICE = [
+  {
+    tema: 'diccionarios',
+    titulo: 'Diccionarios (dict)',
+    grupos: [{ titulo: 'Métodos', entradas: [ENTRADA] }],
+  },
+]
+
 async function prepararPagina(page: Page) {
   await page.route('**/api/v1/**', (route) => {
     const url = route.request().url()
     let body: unknown = {}
     if (url.includes('/users/me/route')) body = { route: RUTA.slug }
     else if (url.includes('/users/me')) body = USUARIO
+    else if (url.includes('/referencia/diccionarios')) body = TEMA
+    else if (url.includes('/referencia')) body = INDICE
     else if (url.includes('/routes')) body = { rutas: [RUTA], sugerida: RUTA.slug }
     else if (url.includes('/lessons?route='))
       body = { route: RUTA.slug, lessons: [LECCION], antes_de_empezar: [LECCION] }
@@ -140,6 +177,10 @@ for (const ruta of RUTAS) {
       // Sin esto se mediria una pagina rota o sin las tarjetas de track.
       if (ruta === '/dashboard') {
         await expect(page.getByText(TRACK.capstone_title)).toBeVisible()
+      }
+
+      if (ruta.startsWith('/referencia')) {
+        await expect(page.getByRole('heading', { name: ENTRADA.titulo })).toBeVisible()
       }
 
       const medida = await desbordes(page)
