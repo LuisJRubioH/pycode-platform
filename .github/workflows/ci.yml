@@ -16,6 +16,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pip install pytest pytest-asyncio httpx
       - run: cd backend && pytest
+      - name: Imagenes de las lecciones
+        run: cd backend && python scripts/check_imagenes_lecciones.py
 
   backend-lint:
     runs-on: ubuntu-latest
