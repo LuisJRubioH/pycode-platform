@@ -370,3 +370,14 @@ async def test_exige_autenticacion(client):
         await client.get("/api/v1/progress/track-status?route=python"),
     ]
     assert all(r.status_code in (401, 403) for r in respuestas)
+
+
+def test_los_titulos_visibles_llevan_tildes():
+    assert TRACK_TITLES["track-2"] == "Track 2 · Análisis de datos"
+    assert TRACK_TITLES["track-3"] == "Track 3 · ML Clásico"
+    python, analisis, _, ia = RUTAS
+    assert "pseudocódigo" in python.descripcion
+    assert analisis.titulo == "Análisis de datos"
+    assert "visualización, EDA y estadística" in analisis.descripcion
+    assert ia.titulo == "Ingeniería de IA"
+    assert "cómo llevarlos a producción" in ia.descripcion

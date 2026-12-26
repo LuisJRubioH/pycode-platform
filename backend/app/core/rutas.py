@@ -35,16 +35,16 @@ RUTAS: tuple[Ruta, ...] = (
         slug="python",
         titulo="Python",
         descripcion=(
-            "Para quien empieza a programar: algoritmos, pseudocodigo y Python."
+            "Para quien empieza a programar: algoritmos, pseudocódigo y Python."
         ),
         tracks=("track-0", "track-1"),
         tracks_opcionales=("track-0",),
     ),
     Ruta(
         slug="analisis-datos",
-        titulo="Analisis de datos",
+        titulo="Análisis de datos",
         descripcion=(
-            "NumPy, pandas, visualizacion, EDA y estadistica descriptiva "
+            "NumPy, pandas, visualización, EDA y estadística descriptiva "
             "para analizar datos con Python."
         ),
         tracks=("track-2",),
@@ -59,8 +59,8 @@ RUTAS: tuple[Ruta, ...] = (
     ),
     Ruta(
         slug="ingenieria-ia",
-        titulo="Ingenieria de IA",
-        descripcion="Sistemas con LLM y como llevarlos a produccion (MLOps).",
+        titulo="Ingeniería de IA",
+        descripcion="Sistemas con LLM y cómo llevarlos a producción (MLOps).",
         tracks=("track-5", "track-6"),
         requiere="data-science",
     ),

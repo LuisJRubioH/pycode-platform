@@ -82,7 +82,7 @@ test('certificado: gate -> descarga PDF -> verificacion publica', async ({
   await expect(
     page.getByRole('heading', { name: /Certificado válido/i }),
   ).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByText('e2erunner')).toBeVisible()
+  await expect(page.getByRole('main').getByText('e2erunner')).toBeVisible()
   await page.screenshot({ path: 'screenshots/cert-verify-valid.png' })
 
   // Codigo invalido: no encontrado

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { BookOpen, Code2, MessageSquare, Trophy, Flame, Target, TrendingUp, Award, BrainCircuit, CheckCircle2, Lock, Download } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { api } from '../services/api'
-import { getRutas, useRutaActiva } from '../services/rutas'
+import { getRutas, useRutaActiva, type RutasRespuesta } from '../services/rutas'
 import { useAuthStore } from '../stores/authStore'
 import ELODashboard from '../components/ELODashboard'
 import EloTracks from '../components/EloTracks'
@@ -32,6 +32,31 @@ interface Lesson {
   title: string
   progress: number
   status: string
+  track: string
+}
+
+// En curso primero; despues las no empezadas en el orden de la ruta. Los
+// modulos opcionales van al final si ya hay avance en uno obligatorio (abrir
+// una leccion sin resolver nada no cuenta, como en la ruta sugerida).
+function proximasLecciones(lessons: Lesson[], opcionales: Set<string>): Lesson[] {
+  const conAvance = lessons.some(
+    (l) => (l.progress > 0 || l.status === 'completed') && !opcionales.has(l.track)
+  )
+  const prioridad = (l: Lesson) => {
+    if (l.status === 'in_progress') return 0
+    return conAvance && opcionales.has(l.track) ? 2 : 1
+  }
+  return lessons
+    .filter((l) => l.status !== 'completed')
+    .sort((a, b) => prioridad(a) - prioridad(b))
+    .slice(0, 3)
+}
+
+function tracksOpcionales(rutas: RutasRespuesta | null, activa: string | null): Set<string> {
+  const delaRuta = rutas?.rutas.filter((r) => !activa || r.slug === activa) ?? []
+  return new Set(
+    delaRuta.flatMap((r) => r.tracks.filter((t) => t.opcional).map((t) => t.track))
+  )
 }
 
 interface TrackStatus {
@@ -66,12 +91,14 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [statsRes, activityRes, lessonsRes, tracksRes] = await Promise.all([
+        const [statsRes, activityRes, lessonsRes, tracksRes, rutas] = await Promise.all([
           api.get('/progress/stats'),
           api.get('/progress/recent-activity'),
           api.get(route ? `/lessons?route=${route}` : '/lessons'),
           api.get(route ? `/progress/track-status?route=${route}` : '/progress/track-status'),
+          getRutas(),
         ])
+        setRouteTitle(rutas?.rutas.find((r) => r.slug === route)?.titulo ?? '')
 
         if (statsRes.ok) {
           setStatsData(await statsRes.json())
@@ -82,9 +109,7 @@ const Dashboard: React.FC = () => {
         if (lessonsRes.ok) {
           const data = await lessonsRes.json()
           const lessons: Lesson[] = route ? data.lessons : data
-          // Only take lessons that are not fully completed for 'next Lessons'
-          const next = lessons.filter((l: Lesson) => l.status !== 'completed').slice(0, 3)
-          setNextLessons(next)
+          setNextLessons(proximasLecciones(lessons, tracksOpcionales(rutas, route)))
         }
         if (tracksRes.ok) {
           setTracks(await tracksRes.json())
@@ -97,13 +122,6 @@ const Dashboard: React.FC = () => {
     }
 
     fetchData()
-  }, [route])
-
-  useEffect(() => {
-    if (!route) return
-    getRutas().then((data) => {
-      setRouteTitle(data?.rutas.find((r) => r.slug === route)?.titulo ?? '')
-    })
   }, [route])
 
   const toggleAllTracks = async () => {
@@ -179,7 +197,7 @@ const Dashboard: React.FC = () => {
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-slate-600 mt-1">Bienvenido de vuelta {user?.username}, ¡sigue aprendiendo!</p>
+          <p className="text-slate-600 mt-1">Bienvenido de vuelta{user?.username ? ` ${user.username}` : ''}, ¡sigue aprendiendo!</p>
         </div>
         <div className="flex gap-3">
           <Link to="/editor" className="btn-primary">

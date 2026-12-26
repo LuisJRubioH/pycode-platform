@@ -1,8 +1,9 @@
-import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Layout from './components/Layout'
 import RequiereRuta from './components/RequiereRuta'
+import { useAuthStore } from './stores/authStore'
 import './index.css'
 
 // Cada pagina se descarga al visitarla. Antes todo iba en un unico JS de
@@ -90,6 +91,11 @@ const paginaConRuta = (clave: string, Pagina: React.ComponentType) => (
 )
 
 function App() {
+  // Tras recargar solo quedan los tokens: se pide el usuario una vez.
+  useEffect(() => {
+    void useAuthStore.getState().checkAuth()
+  }, [])
+
   return (
     <>
       <Toaster position="top-right" />

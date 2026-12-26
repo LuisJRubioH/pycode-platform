@@ -734,13 +734,13 @@ CAPSTONES: list[dict] = [
     {
         "slug": "track-3-diagnostico-ml",
         "track": "track-3",
-        "title": "Diagnostico asistido: clasificador de tumores end-to-end",
+        "title": "Diagnóstico asistido: clasificador de tumores end-to-end",
         "short_description": (
             "Construye un pipeline de ML completo sobre el dataset breast "
             "cancer: split estratificado, escalado, LogisticRegression, "
             "metricas honestas, cross-validation, tuning de regularizacion, "
             "umbral de decision e interpretabilidad. Cierra el Track 3 de "
-            "ML Clasico."
+            "ML Clásico."
         ),
         "description": (
             "## Contexto\n\n"

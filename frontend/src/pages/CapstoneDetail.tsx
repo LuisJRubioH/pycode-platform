@@ -65,8 +65,8 @@ const DIFFICULTY_LABEL: Record<string, string> = {
 
 const TRACK_LABEL: Record<string, string> = {
   'track-1': 'Track 1 · Python',
-  'track-2': 'Track 2 · Analisis de datos',
-  'track-3': 'Track 3 · ML Clasico',
+  'track-2': 'Track 2 · Análisis de datos',
+  'track-3': 'Track 3 · ML Clásico',
   'track-4': 'Track 4 · Deep Learning',
   'track-5': 'Track 5 · AI Engineering',
   'track-6': 'Track 6 · MLOps',

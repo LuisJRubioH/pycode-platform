@@ -23,7 +23,7 @@ interface Competency {
 
 const CATEGORY_LABELS: Record<string, string> = {
   // Track 0: pseudocodigo y trazas, antes de escribir Python.
-  algoritmos: 'Algoritmos y pseudocodigo',
+  algoritmos: 'Algoritmos y pseudocódigo',
   fundamentos: 'Fundamentos',
   'control-flujo': 'Control de flujo',
   'estructuras-datos': 'Estructuras de datos',
@@ -84,14 +84,14 @@ const CATEGORY_TO_TRACK: Record<string, string> = {
 const TRACK_INFO: Record<string, { title: string; subtitle: string }> = {
   'track-0': {
     title: 'Track 0 · Fundamentos',
-    subtitle: 'Algoritmos, pseudocodigo y trazas. La entrada para quien no ha programado nunca.',
+    subtitle: 'Algoritmos, pseudocódigo y trazas. La entrada para quien no ha programado nunca.',
   },
   'track-1': {
     title: 'Track 1 · Python Mastery',
     subtitle: 'Fundamentos del lenguaje. Cimiento para Data Science y ML.',
   },
   'track-2': {
-    title: 'Track 2 · Analisis de datos',
+    title: 'Track 2 · Análisis de datos',
     subtitle: 'NumPy, Pandas y visualización. La rampa hacia ML y Deep Learning.',
   },
   'track-3': {
