@@ -1,0 +1,373 @@
+{
+ "tema": {
+  "slug": "tuplas",
+  "titulo": "Tuplas (tuple)",
+  "resumen": "Una tupla es una secuencia **ordenada e inmutable**: una vez creada no se le agrega, quita ni cambia nada. Se usa cuando el número de elementos es fijo y cada posición significa algo (un punto `(x, y)`, un registro `(nombre, edad)`), y como clave de diccionario."
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "crear",
+    "indices",
+    "inmutable"
+   ]
+  },
+  {
+   "titulo": "Desempaquetar",
+   "entradas": [
+    "desempaquetar"
+   ]
+  },
+  {
+   "titulo": "Métodos",
+   "entradas": [
+    "count",
+    "index"
+   ]
+  },
+  {
+   "titulo": "Relacionados y cuándo usarla",
+   "entradas": [
+    "namedtuple",
+    "vs-lista"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "crear",
+   "tipo": "concepto",
+   "titulo": "Crear una tupla",
+   "resumen": "Lo que hace la tupla es la **coma**, no el paréntesis. Una tupla de un solo elemento necesita la coma final.",
+   "ejemplos": [
+    {
+     "titulo": "Con y sin paréntesis, y la de un elemento",
+     "codigo": "punto = (3, 8)\notra = 3, 8\nvacia = ()\nuno = (5,)\nno_es = (5)\nprint(punto == otra, type(otra).__name__)\nprint(vacia, uno, type(uno).__name__, type(no_es).__name__)\nprint(tuple([1, 2, 3]), tuple('ab'))\n",
+     "salida": "True tuple\n() (5,) tuple int\n(1, 2, 3) ('a', 'b')\n"
+    }
+   ],
+   "ver_tambien": [
+    "desempaquetar",
+    "inmutable"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "indices",
+   "tipo": "operacion",
+   "titulo": "Índices, slicing y recorrido",
+   "resumen": "Se indexa, se corta y se recorre igual que una lista. Un corte de una tupla es otra tupla.",
+   "ejemplos": [
+    {
+     "titulo": "Igual que una lista, para leer",
+     "codigo": "t = ('a', 'b', 'c', 'd')\nprint(t[0], t[-1], t[1:3], t[::-1])\nfor i, x in enumerate(t):\n    print(i, x)\nprint(len(t), 'c' in t, t + ('e',), t * 2)\n",
+     "salida": "a d ('b', 'c') ('d', 'c', 'b', 'a')\n0 a\n1 b\n2 c\n3 d\n4 True ('a', 'b', 'c', 'd', 'e') ('a', 'b', 'c', 'd', 'a', 'b', 'c', 'd')\n"
+    }
+   ],
+   "ver_tambien": [
+    "count",
+    "index"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "inmutable",
+   "tipo": "concepto",
+   "titulo": "Inmutable, pero no congelada por dentro",
+   "resumen": "No se pueden cambiar sus posiciones. Pero si una posición guarda algo mutable, como una lista, esa lista sí puede cambiar. Por eso una tupla que contiene listas no sirve como clave de diccionario.",
+   "ejemplos": [
+    {
+     "titulo": "Lo que se puede y lo que no",
+     "codigo": "t = (1, [2, 3])\ntry:\n    t[0] = 9\nexcept TypeError as error:\n    print('TypeError:', error)\nt[1].append(4)\nprint(t)\nprint({(0, 0): 'origen'}[(0, 0)])\ntry:\n    {(1, [2]): 'x'}\nexcept TypeError as error:\n    print('TypeError:', error)\n",
+     "salida": "TypeError: 'tuple' object does not support item assignment\n(1, [2, 3, 4])\norigen\nTypeError: unhashable type: 'list'\n"
+    }
+   ],
+   "ver_tambien": [
+    "vs-lista"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "desempaquetar",
+   "tipo": "concepto",
+   "titulo": "Empaquetar y desempaquetar",
+   "resumen": "Asignar varias variables a la vez desde una tupla (o cualquier secuencia del mismo largo). Con `*` una variable recoge «el resto». Así se intercambian dos variables sin auxiliar y una función devuelve varios valores.",
+   "ejemplos": [
+    {
+     "titulo": "Asignación múltiple, * y swap",
+     "codigo": "x, y = (3, 8)\nprint(x, y)\nprimero, *resto = [10, 20, 30, 40]\nprint(primero, resto)\n*inicio, ultimo = 'hola'\nprint(inicio, ultimo)\na, b = 1, 2\na, b = b, a\nprint(a, b)\ndef min_max(l):\n    return min(l), max(l)\nbajo, alto = min_max([4, 9, 1])\nprint(bajo, alto)\n",
+     "salida": "3 8\n10 [20, 30, 40]\n['h', 'o', 'l'] a\n2 1\n1 9\n"
+    },
+    {
+     "titulo": "Si los largos no coinciden, falla",
+     "codigo": "try:\n    a, b = (1, 2, 3)\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "ValueError: too many values to unpack (expected 2)\n"
+    }
+   ],
+   "notas": [
+    "En un `for`, `for nombre, nota in pares:` desempaqueta cada tupla en cada vuelta."
+   ],
+   "ver_tambien": [
+    "crear",
+    "namedtuple"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-medio-1",
+     "titulo": "Palindromo Robusto (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-dificil-1",
+     "titulo": "Palindromo Robusto (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-rotacion-medio-1",
+     "titulo": "Rotacion de Arreglo (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-facil-1",
+     "titulo": "Busqueda Binaria (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-medio-1",
+     "titulo": "Busqueda Binaria (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-dificil-1",
+     "titulo": "Busqueda Binaria (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-facil-1",
+     "titulo": "Fibonacci Eficiente (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-dificil-1",
+     "titulo": "Fibonacci Eficiente (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-dificil-1",
+     "titulo": "Simulador de Cola (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-dificil-1",
+     "titulo": "Reportes por Fecha (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-medio-1",
+     "titulo": "Deteccion de Anomalias (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-dificil-1",
+     "titulo": "Deteccion de Anomalias (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-outliers-iqr",
+     "titulo": "Detección de outliers (IQR)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-normalizacion-minmax",
+     "titulo": "Normalización min-max"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-starred-unpacking",
+     "titulo": "Unpacking con asterisco"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-divmod-builtin",
+     "titulo": "divmod retorna (cociente, residuo)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-numpy-unique-counts",
+     "titulo": "np.unique con return_counts"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-binary-search",
+     "titulo": "Búsqueda binaria"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-anagrams-counter",
+     "titulo": "Detectar anagramas con Counter"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-reverse-two-pointers",
+     "titulo": "Invertir string in-place con dos punteros"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-climbing-stairs-dp",
+     "titulo": "Climbing Stairs (DP iterativa)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-gcd-euclid",
+     "titulo": "MCD con el algoritmo de Euclides"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-binary-search-mid-value",
+     "titulo": "Binary Search Mid Value"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-3-diagnostico-ml",
+     "titulo": "Diagnóstico asistido: clasificador de tumores end-to-end"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-4-mlp-desde-cero",
+     "titulo": "Red neuronal desde cero: tu propia mini-libreria de deep learning"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de produccion: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "count",
+   "metodo": "count",
+   "tipo": "metodo",
+   "titulo": "count()",
+   "firma": "t.count(x)",
+   "resumen": "Cuántos elementos son iguales a `x`.",
+   "ejemplos": [
+    {
+     "titulo": "Contar en una tupla",
+     "codigo": "dados = (6, 2, 6, 6, 1)\nprint(dados.count(6), dados.count(5))\n",
+     "salida": "3 0\n"
+    }
+   ],
+   "devuelve": "Un `int`.",
+   "costo": "O(n)",
+   "ver_tambien": [
+    "index"
+   ],
+   "parametros": [],
+   "notas": [],
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "index",
+   "metodo": "index",
+   "tipo": "metodo",
+   "titulo": "index()",
+   "firma": "t.index(x[, inicio[, fin]])",
+   "resumen": "Posición de la primera aparición de `x`; si no está, lanza `ValueError`.",
+   "ejemplos": [
+    {
+     "titulo": "Buscar posición",
+     "codigo": "meses = ('ene', 'feb', 'mar', 'abr')\nprint(meses.index('mar') + 1)\ntry:\n    meses.index('dic')\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "3\nValueError: tuple.index(x): x not in tuple\n"
+    }
+   ],
+   "devuelve": "Un `int`.",
+   "costo": "O(n)",
+   "ver_tambien": [
+    "count"
+   ],
+   "parametros": [],
+   "notas": [],
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "namedtuple",
+   "tipo": "relacionado",
+   "titulo": "collections.namedtuple",
+   "firma": "namedtuple('Nombre', ['campo1', 'campo2'])",
+   "resumen": "Una tupla cuyas posiciones también tienen nombre: se lee `p.x` en vez de `p[0]`. Sigue siendo inmutable; `_replace` devuelve una copia con un campo cambiado.",
+   "ejemplos": [
+    {
+     "titulo": "Registros legibles",
+     "codigo": "from collections import namedtuple\nPunto = namedtuple('Punto', ['x', 'y'])\np = Punto(3, 4)\nprint(p, p.x, p[1])\nprint((p.x ** 2 + p.y ** 2) ** 0.5)\nq = p._replace(y=10)\nprint(p, q)\nx, y = q\nprint(x, y)\n",
+     "salida": "Punto(x=3, y=4) 3 4\n5.0\nPunto(x=3, y=4) Punto(x=3, y=10)\n3 10\n"
+    }
+   ],
+   "ver_tambien": [
+    "desempaquetar"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "vs-lista",
+   "tipo": "concepto",
+   "titulo": "¿Tupla o lista?",
+   "resumen": "Lista: una colección de cosas del mismo tipo que crece o cambia (las notas de un curso). Tupla: un registro de largo fijo donde cada posición significa algo (una coordenada, una pareja clave–valor), o una clave de diccionario o elemento de conjunto.",
+   "ejemplos": [
+    {
+     "titulo": "Una tupla como clave, una lista como colección",
+     "codigo": "distancias = {('BOG', 'MDE'): 240, ('BOG', 'CTG'): 660}\nprint(distancias[('BOG', 'MDE')])\nvisitas = []\nvisitas.append(('BOG', 'MDE'))\nvisitas.append(('MDE', 'CTG'))\nprint(visitas)\nprint(sorted([(2, 'b'), (1, 'z'), (2, 'a')]))\n",
+     "salida": "240\n[('BOG', 'MDE'), ('MDE', 'CTG')]\n[(1, 'z'), (2, 'a'), (2, 'b')]\n"
+    }
+   ],
+   "notas": [
+    "Las tuplas se comparan posición por posición: por eso ordenar una lista de tuplas ordena por el primer campo y, si empata, por el segundo."
+   ],
+   "ver_tambien": [
+    "inmutable"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  }
+ ]
+}

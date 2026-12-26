@@ -43,6 +43,7 @@ from app.services.generated_bank import (
 )
 from app.services.lesson_seed import seed_lessons_with_exercises
 from app.services.puzzle_seed import seed_interview_puzzles, seed_puzzles_if_empty
+from app.services.referencia_service import obtener_referencia
 from app.websockets.code_execution import code_execution_ws
 from app.websockets.tutor_chat import tutor_chat_ws
 
@@ -54,6 +55,8 @@ init_sentry()
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     # Startup
+    # Un JSON de la referencia mal armado detiene el arranque.
+    obtener_referencia()
     # Schema gestionado por Alembic. Aplica `alembic upgrade head` antes del startup.
     from app.core.database import async_session_maker
 

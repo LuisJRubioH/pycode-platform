@@ -1,0 +1,1118 @@
+{
+ "tema": {
+  "slug": "listas",
+  "titulo": "Listas (list)",
+  "resumen": "Una lista es una secuencia **ordenada y modificable**: se le agregan, quitan y cambian elementos después de creada. Los elementos se ubican por su posición, desde 0. Los métodos que la modifican (`append`, `sort`, `reverse`…) la cambian en su lugar y devuelven `None`."
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "crear",
+    "indices",
+    "modificar",
+    "recorrer",
+    "operadores"
+   ]
+  },
+  {
+   "titulo": "Copias y listas anidadas",
+   "entradas": [
+    "copiar",
+    "anidadas"
+   ]
+  },
+  {
+   "titulo": "Comprensión, orden y funciones integradas",
+   "entradas": [
+    "comprension",
+    "ordenar",
+    "integradas"
+   ]
+  },
+  {
+   "titulo": "Métodos",
+   "entradas": [
+    "append",
+    "clear",
+    "copy",
+    "count",
+    "extend",
+    "index",
+    "insert",
+    "pop",
+    "remove",
+    "reverse",
+    "sort"
+   ]
+  },
+  {
+   "titulo": "Patrones de los retos",
+   "entradas": [
+    "patron-pila",
+    "patron-cola",
+    "patron-sin-repetidos",
+    "patron-aplanar",
+    "patron-rotar",
+    "patron-ventana",
+    "patron-punteros"
+   ]
+  },
+  {
+   "titulo": "Errores comunes y costo",
+   "entradas": [
+    "errores",
+    "costo"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "crear",
+   "tipo": "concepto",
+   "titulo": "Crear una lista",
+   "resumen": "Con corchetes, con `list(...)` a partir de cualquier iterable, con `range`, o repitiendo con `*`.",
+   "ejemplos": [
+    {
+     "titulo": "Las formas más usadas",
+     "codigo": "vacia = []\nnotas = [4.5, 3.8, 5.0]\nmezcla = ['ana', 30, True]\nletras = list('sol')\npares = list(range(0, 10, 2))\nceros = [0] * 4\nprint(vacia, notas, mezcla)\nprint(letras, pares, ceros)\nprint(len(notas))\n",
+     "salida": "[] [4.5, 3.8, 5.0] ['ana', 30, True]\n['s', 'o', 'l'] [0, 2, 4, 6, 8] [0, 0, 0, 0]\n3\n"
+    }
+   ],
+   "ver_tambien": [
+    "indices",
+    "comprension",
+    "copiar"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "indices",
+   "tipo": "operacion",
+   "titulo": "Índices y slicing: l[i], l[a:b:p]",
+   "firma": "l[i]   l[inicio:fin:paso]",
+   "resumen": "La posición empieza en 0 y los negativos cuentan desde el final. Un corte `[a:b]` incluye `a`, excluye `b` y devuelve una lista **nueva**.",
+   "ejemplos": [
+    {
+     "titulo": "Leer posiciones y trozos",
+     "codigo": "dias = ['lun', 'mar', 'mie', 'jue', 'vie']\nprint(dias[0], dias[-1])\nprint(dias[1:3], dias[:2], dias[3:])\nprint(dias[::2], dias[::-1])\ntry:\n    dias[9]\nexcept IndexError as error:\n    print('IndexError:', error)\n",
+     "salida": "lun vie\n['mar', 'mie'] ['lun', 'mar'] ['jue', 'vie']\n['lun', 'mie', 'vie'] ['vie', 'jue', 'mie', 'mar', 'lun']\nIndexError: list index out of range\n"
+    }
+   ],
+   "ver_tambien": [
+    "modificar",
+    "patron-ventana"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "modificar",
+   "tipo": "operacion",
+   "titulo": "Cambiar y borrar: l[i] = x, l[a:b] = ..., del",
+   "resumen": "Se puede reemplazar un elemento, reemplazar un tramo entero (aunque cambie el largo) o borrarlo con `del`.",
+   "ejemplos": [
+    {
+     "titulo": "Por posición y por tramo",
+     "codigo": "l = [10, 20, 30, 40, 50]\nl[0] = 11\nprint(l)\nl[1:3] = ['a', 'b', 'c']\nprint(l)\ndel l[-1]\nprint(l)\ndel l[1:4]\nprint(l)\n",
+     "salida": "[11, 20, 30, 40, 50]\n[11, 'a', 'b', 'c', 40, 50]\n[11, 'a', 'b', 'c', 40]\n[11, 40]\n"
+    }
+   ],
+   "ver_tambien": [
+    "remove",
+    "pop"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "recorrer",
+   "tipo": "concepto",
+   "titulo": "Recorrer una lista",
+   "resumen": "Un `for` recorre los elementos. Con `enumerate` tienes la posición; con `zip` recorres dos listas a la par.",
+   "ejemplos": [
+    {
+     "titulo": "for, enumerate y zip",
+     "codigo": "nombres = ['ana', 'luis', 'eva']\nnotas = [4.5, 3.8, 5.0]\nfor i, n in enumerate(nombres, start=1):\n    print(i, n)\nfor n, nota in zip(nombres, notas):\n    print(n, nota)\n",
+     "salida": "1 ana\n2 luis\n3 eva\nana 4.5\nluis 3.8\neva 5.0\n"
+    }
+   ],
+   "notas": [
+    "`zip` se detiene en la lista más corta. No uses `for i in range(len(l))` si solo necesitas los elementos."
+   ],
+   "ver_tambien": [
+    "integradas"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "operadores",
+   "tipo": "operacion",
+   "titulo": "Operadores: + * in == < len",
+   "resumen": "`+` crea una lista nueva uniendo dos; `*` repite; `in` busca un elemento (recorriendo); `==` compara elemento a elemento; `<` compara en orden de diccionario.",
+   "ejemplos": [
+    {
+     "titulo": "Unir, repetir, buscar y comparar",
+     "codigo": "a = [1, 2]\nb = [3]\nprint(a + b, a * 3)\nprint(2 in a, 5 in a)\nprint([1, 2] == [1, 2], [1, 2] == [2, 1])\nprint([1, 2, 9] < [1, 3], len(a + b))\n",
+     "salida": "[1, 2, 3] [1, 2, 1, 2, 1, 2]\nTrue False\nTrue False\nTrue 3\n"
+    }
+   ],
+   "ver_tambien": [
+    "extend",
+    "costo"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "copiar",
+   "tipo": "concepto",
+   "titulo": "Asignar no es copiar",
+   "resumen": "`b = a` da otro nombre a la **misma** lista. `a.copy()`, `a[:]` y `list(a)` hacen una copia superficial: las listas internas siguen compartidas. `copy.deepcopy` copia todo.",
+   "ejemplos": [
+    {
+     "titulo": "Alias, copia y copia profunda",
+     "codigo": "import copy\na = [1, [2, 3]]\nalias = a\nsup = a.copy()\nprof = copy.deepcopy(a)\na[0] = 100\na[1].append(4)\nprint(alias)\nprint(sup)\nprint(prof)\n",
+     "salida": "[100, [2, 3, 4]]\n[1, [2, 3, 4]]\n[1, [2, 3]]\n"
+    },
+    {
+     "titulo": "La trampa de multiplicar listas de listas",
+     "codigo": "mal = [[0] * 3] * 2\nmal[0][0] = 9\nprint(mal)\nbien = [[0] * 3 for _ in range(2)]\nbien[0][0] = 9\nprint(bien)\n",
+     "salida": "[[9, 0, 0], [9, 0, 0]]\n[[9, 0, 0], [0, 0, 0]]\n"
+    }
+   ],
+   "notas": [
+    "`[[0] * 3] * 2` repite **la misma** fila dos veces. Para una matriz, crea cada fila con una comprensión."
+   ],
+   "ver_tambien": [
+    "copy",
+    "anidadas"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "anidadas",
+   "tipo": "concepto",
+   "titulo": "Listas anidadas (matrices)",
+   "resumen": "Una lista de listas representa una tabla: `m[fila][columna]`. Se recorre con dos `for`; `zip(*m)` da las columnas.",
+   "ejemplos": [
+    {
+     "titulo": "Filas, columnas y transpuesta",
+     "codigo": "m = [[1, 2, 3],\n     [4, 5, 6]]\nprint(m[1][2])\nfor fila in m:\n    print(sum(fila))\nprint([list(col) for col in zip(*m)])\nprint([x for fila in m for x in fila])\n",
+     "salida": "6\n6\n15\n[[1, 4], [2, 5], [3, 6]]\n[1, 2, 3, 4, 5, 6]\n"
+    }
+   ],
+   "ver_tambien": [
+    "copiar",
+    "patron-aplanar"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "comprension",
+   "tipo": "concepto",
+   "titulo": "Comprensión de lista",
+   "firma": "[expresion for elemento in iterable if condicion]",
+   "resumen": "Construye una lista nueva en una línea a partir de un recorrido; el `if` del final filtra. Con `if…else` antes del `for` se transforma cada elemento según una condición.",
+   "ejemplos": [
+    {
+     "titulo": "Transformar, filtrar y elegir",
+     "codigo": "nums = [3, -1, 4, -5, 9]\nprint([n * n for n in nums])\nprint([n for n in nums if n > 0])\nprint(['par' if n % 2 == 0 else 'impar' for n in nums])\nprint([(x, y) for x in 'ab' for y in [1, 2]])\n",
+     "salida": "[9, 1, 16, 25, 81]\n[3, 4, 9]\n['impar', 'impar', 'par', 'impar', 'impar']\n[('a', 1), ('a', 2), ('b', 1), ('b', 2)]\n"
+    }
+   ],
+   "notas": [
+    "El `if` que filtra va **al final**; el `if…else` que transforma va **antes** del `for`."
+   ],
+   "ver_tambien": [
+    "integradas"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-dificil-1",
+     "titulo": "Factorial y Memoizacion (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-dificil-1",
+     "titulo": "Metricas de Clasificacion (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-facil-1",
+     "titulo": "Deteccion de Anomalias (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-media-movil",
+     "titulo": "Media móvil"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-outliers-iqr",
+     "titulo": "Detección de outliers (IQR)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-normalizacion-minmax",
+     "titulo": "Normalización min-max"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-list-comprehension",
+     "titulo": "List comprehension con filtro"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-nested-list-comprehension",
+     "titulo": "Nested list comprehension (matriz)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-zip-star-transpose",
+     "titulo": "Transponer con zip(*)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-valid-palindrome-alnum",
+     "titulo": "Palindrome ignorando no-alfanuméricos"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de produccion: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "ordenar",
+   "tipo": "concepto",
+   "titulo": "Ordenar: sort, sorted y key",
+   "resumen": "`l.sort()` ordena la lista en su lugar y devuelve `None`; `sorted(l)` devuelve una lista nueva y deja la original. Con `key=` se ordena por lo que devuelva esa función; con `reverse=True`, de mayor a menor. El orden es **estable**: los empatados conservan su orden.",
+   "ejemplos": [
+    {
+     "titulo": "Por clave, al revés y por dos criterios",
+     "codigo": "personas = [('eva', 31), ('ana', 20), ('luis', 31), ('bea', 25)]\nprint(sorted(personas, key=lambda p: p[1]))\nprint(sorted(personas, key=lambda p: p[1], reverse=True))\nprint(sorted(personas, key=lambda p: (-p[1], p[0])))\nprint(sorted(['b', 'A', 'c'], key=str.lower))\nprint(sorted(['ccc', 'a', 'bb'], key=len))\n",
+     "salida": "[('ana', 20), ('bea', 25), ('eva', 31), ('luis', 31)]\n[('eva', 31), ('luis', 31), ('bea', 25), ('ana', 20)]\n[('eva', 31), ('luis', 31), ('bea', 25), ('ana', 20)]\n['A', 'b', 'c']\n['a', 'bb', 'ccc']\n"
+    }
+   ],
+   "notas": [
+    "Para «mayor edad primero y, si empatan, por nombre» se ordena por la tupla `(-edad, nombre)`."
+   ],
+   "ver_tambien": [
+    "sort",
+    "integradas"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-facil-1",
+     "titulo": "Ordenamiento Personalizado (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-medio-1",
+     "titulo": "Ordenamiento Personalizado (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-dificil-1",
+     "titulo": "Ordenamiento Personalizado (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-sorted-key-lambda",
+     "titulo": "sorted con key=lambda"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-max-key-len",
+     "titulo": "max con key=len"
+    }
+   ]
+  },
+  {
+   "slug": "integradas",
+   "tipo": "funcion",
+   "titulo": "Funciones integradas con listas",
+   "resumen": "`len`, `sum`, `min`, `max` (también con `key=`), `sorted`, `reversed`, `enumerate`, `zip`, `any`, `all`, `map` y `filter` trabajan con cualquier lista.",
+   "ejemplos": [
+    {
+     "titulo": "Las que más piden los retos",
+     "codigo": "nums = [4, 8, 15, 16, 23, 42]\nprint(len(nums), sum(nums), min(nums), max(nums))\nprint(sum(nums) / len(nums))\nprint(list(reversed(nums)))\nprint(any(n > 40 for n in nums), all(n > 0 for n in nums))\nprint(list(map(str, nums[:3])), list(filter(lambda n: n % 2, nums)))\npalabras = ['sol', 'universo', 'mar']\nprint(max(palabras, key=len))\n",
+     "salida": "6 108 4 42\n18.0\n[42, 23, 16, 15, 8, 4]\nTrue True\n['4', '8', '15'] [15, 23]\nuniverso\n"
+    }
+   ],
+   "ver_tambien": [
+    "ordenar",
+    "recorrer",
+    "comprension"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "append",
+   "metodo": "append",
+   "tipo": "metodo",
+   "titulo": "append()",
+   "firma": "l.append(x)",
+   "resumen": "Agrega `x` al **final** como un solo elemento.",
+   "ejemplos": [
+    {
+     "titulo": "Acumular resultados",
+     "codigo": "pares = []\nfor n in range(7):\n    if n % 2 == 0:\n        pares.append(n)\nprint(pares)\nl = [1, 2]\nl.append([3, 4])\nprint(l, len(l))\n",
+     "salida": "[0, 2, 4, 6]\n[1, 2, [3, 4]] 3\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [
+    "`append([3, 4])` mete la lista entera como un elemento; para agregar sus elementos uno por uno, `extend`."
+   ],
+   "ver_tambien": [
+    "extend",
+    "insert",
+    "patron-pila"
+   ],
+   "costo": "O(1) amortizado",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-dificil-1",
+     "titulo": "Two Sum (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-dificil-1",
+     "titulo": "Factorial y Memoizacion (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-medio-1",
+     "titulo": "Parentesis Balanceados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-dificil-1",
+     "titulo": "Parentesis Balanceados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-facil-1",
+     "titulo": "Simulador de Cola (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-medio-1",
+     "titulo": "Simulador de Cola (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-dificil-1",
+     "titulo": "Simulador de Cola (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-medio-1",
+     "titulo": "Cuenta Bancaria OOP (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-dificil-1",
+     "titulo": "Cuenta Bancaria OOP (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-medio-1",
+     "titulo": "Deteccion de Anomalias (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-dificil-1",
+     "titulo": "Deteccion de Anomalias (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-fizzbuzz-lista",
+     "titulo": "FizzBuzz como lista"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-one-hot-encoding",
+     "titulo": "One-hot encoding"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-defaultdict-list",
+     "titulo": "defaultdict para agrupar"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-walrus-while",
+     "titulo": "Operador morsa en while"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-merge-two-sorted",
+     "titulo": "Merge de dos listas ordenadas"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-valid-parentheses-stack",
+     "titulo": "Paréntesis balanceados con pila"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-valid-parentheses",
+     "titulo": "Valid Parentheses"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-merge-intervals-count",
+     "titulo": "Merge Intervals Count"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de produccion: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "clear",
+   "metodo": "clear",
+   "tipo": "metodo",
+   "titulo": "clear()",
+   "firma": "l.clear()",
+   "resumen": "Quita todos los elementos. Todos los nombres que apuntan a esa lista la ven vacía.",
+   "ejemplos": [
+    {
+     "titulo": "Vaciar en el sitio",
+     "codigo": "carrito = ['pan', 'leche']\notro_nombre = carrito\ncarrito.clear()\nprint(carrito, otro_nombre)\n",
+     "salida": "[] []\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "copy",
+   "metodo": "copy",
+   "tipo": "metodo",
+   "titulo": "copy()",
+   "firma": "l.copy()",
+   "resumen": "Devuelve una copia superficial (igual que `l[:]` o `list(l)`).",
+   "ejemplos": [
+    {
+     "titulo": "La copia es otra lista",
+     "codigo": "a = [3, 1, 2]\nb = a.copy()\nb.sort()\nprint(a, b, a is b)\n",
+     "salida": "[3, 1, 2] [1, 2, 3] False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una lista nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "copiar"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "count",
+   "metodo": "count",
+   "tipo": "metodo",
+   "titulo": "count()",
+   "firma": "l.count(x)",
+   "resumen": "Cuántos elementos son iguales a `x`.",
+   "ejemplos": [
+    {
+     "titulo": "Contar apariciones",
+     "codigo": "votos = ['si', 'no', 'si', 'si', 'nulo']\nprint(votos.count('si'), votos.count('quizas'))\nprint([1, 1.0, True].count(1))\n",
+     "salida": "3 0\n3\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "notas": [
+    "Compara con `==`, por eso `1`, `1.0` y `True` cuentan igual. Para contar todos los elementos a la vez, `collections.Counter`."
+   ],
+   "ver_tambien": [
+    "index"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "extend",
+   "metodo": "extend",
+   "tipo": "metodo",
+   "titulo": "extend()",
+   "firma": "l.extend(iterable)",
+   "resumen": "Agrega al final, uno por uno, los elementos de otro iterable.",
+   "ejemplos": [
+    {
+     "titulo": "extend frente a append",
+     "codigo": "a = [1, 2]\na.extend([3, 4])\nprint(a)\na.extend('xy')\nprint(a)\nb = [1, 2]\nb += [3]\nprint(b)\n",
+     "salida": "[1, 2, 3, 4]\n[1, 2, 3, 4, 'x', 'y']\n[1, 2, 3]\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [
+    "`l += otra` hace lo mismo que `l.extend(otra)`, y cambia la lista en su lugar."
+   ],
+   "ver_tambien": [
+    "append",
+    "operadores"
+   ],
+   "costo": "O(k), con k el largo de lo que se agrega",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-merge-two-sorted",
+     "titulo": "Merge de dos listas ordenadas"
+    }
+   ]
+  },
+  {
+   "slug": "index",
+   "metodo": "index",
+   "tipo": "metodo",
+   "titulo": "index()",
+   "firma": "l.index(x[, inicio[, fin]])",
+   "resumen": "Posición de la **primera** aparición de `x`. Si no está, lanza `ValueError`.",
+   "ejemplos": [
+    {
+     "titulo": "Buscar posición con red de seguridad",
+     "codigo": "colores = ['rojo', 'verde', 'azul', 'verde']\nprint(colores.index('verde'))\nprint(colores.index('verde', 2))\nbuscado = 'negro'\nprint(colores.index(buscado) if buscado in colores else -1)\ntry:\n    colores.index('negro')\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "1\n3\n-1\nValueError: 'negro' is not in list\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "notas": [],
+   "ver_tambien": [
+    "count"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "insert",
+   "metodo": "insert",
+   "tipo": "metodo",
+   "titulo": "insert()",
+   "firma": "l.insert(i, x)",
+   "resumen": "Mete `x` **antes** de la posición `i`. Si `i` pasa del largo, lo agrega al final.",
+   "ejemplos": [
+    {
+     "titulo": "Insertar en posiciones",
+     "codigo": "l = ['a', 'c']\nl.insert(1, 'b')\nprint(l)\nl.insert(0, 'inicio')\nl.insert(99, 'fin')\nprint(l)\n",
+     "salida": "['a', 'b', 'c']\n['inicio', 'a', 'b', 'c', 'fin']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [
+    "Si insertas mucho al inicio, usa `collections.deque` con `appendleft`, que es O(1)."
+   ],
+   "ver_tambien": [
+    "append",
+    "patron-cola"
+   ],
+   "costo": "O(n − i): insertar al inicio mueve todos los elementos",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "pop",
+   "metodo": "pop",
+   "tipo": "metodo",
+   "titulo": "pop()",
+   "firma": "l.pop([i])",
+   "resumen": "Quita y devuelve el elemento de la posición `i` (por defecto, el **último**). Con la lista vacía o un índice fuera de rango lanza `IndexError`.",
+   "ejemplos": [
+    {
+     "titulo": "Sacar del final y de una posición",
+     "codigo": "pila = ['a', 'b', 'c']\nprint(pila.pop())\nprint(pila.pop(0))\nprint(pila)\ntry:\n    [].pop()\nexcept IndexError as error:\n    print('IndexError:', error)\n",
+     "salida": "c\na\n['b']\nIndexError: pop from empty list\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "El elemento quitado.",
+   "notas": [],
+   "ver_tambien": [
+    "patron-pila",
+    "remove"
+   ],
+   "costo": "`pop()`: O(1). `pop(0)`: O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "remove",
+   "metodo": "remove",
+   "tipo": "metodo",
+   "titulo": "remove()",
+   "firma": "l.remove(x)",
+   "resumen": "Quita la **primera** aparición de `x`, por valor. Si no está, lanza `ValueError`.",
+   "ejemplos": [
+    {
+     "titulo": "Quitar por valor",
+     "codigo": "l = [3, 1, 3, 2]\nl.remove(3)\nprint(l)\ntry:\n    l.remove(9)\nexcept ValueError as error:\n    print('ValueError:', error)\nsin_tres = [x for x in [3, 1, 3, 2] if x != 3]\nprint(sin_tres)\n",
+     "salida": "[1, 3, 2]\nValueError: list.remove(x): x not in list\n[1, 2]\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [
+    "Solo quita la primera; para quitar todas, una comprensión con filtro."
+   ],
+   "ver_tambien": [
+    "pop",
+    "modificar"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "reverse",
+   "metodo": "reverse",
+   "tipo": "metodo",
+   "titulo": "reverse()",
+   "firma": "l.reverse()",
+   "resumen": "Invierte el orden **en su lugar**.",
+   "ejemplos": [
+    {
+     "titulo": "En su lugar frente a copia invertida",
+     "codigo": "l = [1, 2, 3]\nl.reverse()\nprint(l)\nm = [1, 2, 3]\nprint(m[::-1], list(reversed(m)), m)\n",
+     "salida": "[3, 2, 1]\n[3, 2, 1] [3, 2, 1] [1, 2, 3]\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "indices",
+    "integradas"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "sort",
+   "metodo": "sort",
+   "tipo": "metodo",
+   "titulo": "sort()",
+   "firma": "l.sort(*, key=None, reverse=False)",
+   "resumen": "Ordena la lista **en su lugar**. `key` es una función que da el criterio; `reverse=True` ordena de mayor a menor.",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar en su lugar",
+     "codigo": "precios = [30, 10, 20]\nprecios.sort()\nprint(precios)\nprecios.sort(reverse=True)\nprint(precios)\nnombres = ['eva', 'Ana', 'luis']\nnombres.sort(key=str.lower)\nprint(nombres)\nresultado = precios.sort()\nprint(resultado)\n",
+     "salida": "[10, 20, 30]\n[30, 20, 10]\n['Ana', 'eva', 'luis']\nNone\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "key",
+     "explicacion": "Opcional, por nombre. Función que recibe un elemento y devuelve el valor por el que se ordena."
+    },
+    {
+     "nombre": "reverse",
+     "explicacion": "Opcional, por nombre. `True` para orden descendente."
+    }
+   ],
+   "devuelve": "`None`.",
+   "notas": [
+    "`precios = precios.sort()` deja `precios` valiendo `None`. Si quieres una lista nueva, `sorted(precios)`."
+   ],
+   "ver_tambien": [
+    "ordenar"
+   ],
+   "costo": "O(n log n)",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-dificil-1",
+     "titulo": "Ordenamiento Personalizado (hard)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-merge-intervals-count",
+     "titulo": "Merge Intervals Count"
+    }
+   ]
+  },
+  {
+   "slug": "patron-pila",
+   "tipo": "patron",
+   "titulo": "La lista como pila",
+   "resumen": "Una pila saca primero lo último que entró: `append` para meter y `pop()` para sacar, las dos O(1).",
+   "ejemplos": [
+    {
+     "titulo": "Paréntesis balanceados",
+     "codigo": "def balanceado(texto):\n    pares = {')': '(', ']': '[', '}': '{'}\n    pila = []\n    for c in texto:\n        if c in '([{':\n            pila.append(c)\n        elif c in pares:\n            if not pila or pila.pop() != pares[c]:\n                return False\n    return not pila\n\nprint(balanceado('(a[b]{c})'), balanceado('(]'), balanceado('(('))\n",
+     "salida": "True False False\n"
+    }
+   ],
+   "ver_tambien": [
+    "append",
+    "pop"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-cola",
+   "tipo": "patron",
+   "titulo": "Cola: mejor collections.deque",
+   "resumen": "Una cola saca primero lo primero que entró. Con una lista, `pop(0)` mueve todo (O(n)); `deque` agrega y saca por los dos extremos en tiempo constante.",
+   "ejemplos": [
+    {
+     "titulo": "Atender en orden de llegada",
+     "codigo": "from collections import deque\ncola = deque(['ana', 'luis'])\ncola.append('eva')\nprint(cola.popleft())\nprint(cola)\ncola.appendleft('urgente')\nprint(list(cola))\nultimos = deque(maxlen=3)\nfor n in range(6):\n    ultimos.append(n)\nprint(list(ultimos))\n",
+     "salida": "ana\ndeque(['luis', 'eva'])\n['urgente', 'luis', 'eva']\n[3, 4, 5]\n"
+    }
+   ],
+   "notas": [
+    "`deque(maxlen=k)` guarda solo los últimos `k`: sirve para ventanas e historiales."
+   ],
+   "ver_tambien": [
+    "insert",
+    "pop"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-facil-1",
+     "titulo": "Simulador de Cola (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-dificil-1",
+     "titulo": "Simulador de Cola (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "patron-sin-repetidos",
+   "tipo": "patron",
+   "titulo": "Quitar repetidos conservando el orden",
+   "resumen": "`set` quita repetidos pero no conserva el orden; `dict.fromkeys` sí lo conserva.",
+   "ejemplos": [
+    {
+     "titulo": "Dos formas",
+     "codigo": "l = [3, 1, 3, 2, 1]\nprint(sorted(set(l)))\nprint(list(dict.fromkeys(l)))\nvistos, salida = set(), []\nfor x in l:\n    if x not in vistos:\n        vistos.add(x)\n        salida.append(x)\nprint(salida)\n",
+     "salida": "[1, 2, 3]\n[3, 1, 2]\n[3, 1, 2]\n"
+    }
+   ],
+   "ver_tambien": [
+    "comprension"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-aplanar",
+   "tipo": "patron",
+   "titulo": "Aplanar una lista de listas",
+   "resumen": "Pasar de `[[1, 2], [3]]` a `[1, 2, 3]`: comprensión con dos `for` (un nivel) o recursión (cualquier profundidad).",
+   "ejemplos": [
+    {
+     "titulo": "Un nivel y varios niveles",
+     "codigo": "anidada = [[1, 2], [3], [], [4, 5]]\nprint([x for sub in anidada for x in sub])\n\ndef aplanar(l):\n    salida = []\n    for x in l:\n        if isinstance(x, list):\n            salida.extend(aplanar(x))\n        else:\n            salida.append(x)\n    return salida\n\nprint(aplanar([1, [2, [3, [4]]], 5]))\n",
+     "salida": "[1, 2, 3, 4, 5]\n[1, 2, 3, 4, 5]\n"
+    }
+   ],
+   "ver_tambien": [
+    "anidadas",
+    "extend"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-rotar",
+   "tipo": "patron",
+   "titulo": "Rotar una lista k posiciones",
+   "resumen": "Con cortes: los últimos `k` pasan adelante. `k % n` hace que funcione con `k` mayor que el largo.",
+   "ejemplos": [
+    {
+     "titulo": "Rotar a la derecha",
+     "codigo": "def rotar(l, k):\n    if not l:\n        return []\n    k %= len(l)\n    return l[-k:] + l[:-k]\n\nprint(rotar([1, 2, 3, 4, 5], 2))\nprint(rotar([1, 2, 3], 7))\nprint(rotar([], 3))\n",
+     "salida": "[4, 5, 1, 2, 3]\n[3, 1, 2]\n[]\n"
+    }
+   ],
+   "notas": [
+    "Ojo con `k = 0`: `l[-0:]` es toda la lista y `l[:-0]` es vacía, así que el resultado es correcto (la lista igual)."
+   ],
+   "ver_tambien": [
+    "indices"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-ventana",
+   "tipo": "patron",
+   "titulo": "Ventana deslizante",
+   "resumen": "Para la mejor suma de `k` elementos seguidos: se calcula la primera ventana y luego se suma el que entra y se resta el que sale, en una sola pasada (O(n)).",
+   "ejemplos": [
+    {
+     "titulo": "Máxima suma de k seguidos",
+     "codigo": "def max_ventana(l, k):\n    actual = sum(l[:k])\n    mejor = actual\n    for i in range(k, len(l)):\n        actual += l[i] - l[i - k]\n        mejor = max(mejor, actual)\n    return mejor\n\nprint(max_ventana([2, 1, 5, 1, 3, 2], 3))\nprint(max_ventana([-1, -2, -3], 2))\n",
+     "salida": "9\n-3\n"
+    }
+   ],
+   "ver_tambien": [
+    "indices",
+    "patron-punteros"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-punteros",
+   "tipo": "patron",
+   "titulo": "Dos punteros",
+   "resumen": "En una lista **ordenada**, un índice al inicio y otro al final que se acercan según la comparación: encuentra un par con suma dada en O(n) sin diccionario.",
+   "ejemplos": [
+    {
+     "titulo": "Par que suma el objetivo",
+     "codigo": "def par_con_suma(ordenada, objetivo):\n    izq, der = 0, len(ordenada) - 1\n    while izq < der:\n        s = ordenada[izq] + ordenada[der]\n        if s == objetivo:\n            return ordenada[izq], ordenada[der]\n        if s < objetivo:\n            izq += 1\n        else:\n            der -= 1\n    return None\n\nprint(par_con_suma([1, 3, 4, 6, 8, 11], 10))\nprint(par_con_suma([1, 2, 3], 7))\n",
+     "salida": "(4, 6)\nNone\n"
+    }
+   ],
+   "ver_tambien": [
+    "patron-ventana",
+    "ordenar"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes",
+   "resumen": "Los tropiezos que más aparecen con listas en los retos.",
+   "ejemplos": [
+    {
+     "titulo": "1. Borrar mientras se recorre",
+     "codigo": "l = [1, 2, 2, 3]\nfor x in l:\n    if x == 2:\n        l.remove(x)\nprint(l)\nl = [1, 2, 2, 3]\nl = [x for x in l if x != 2]\nprint(l)\n",
+     "salida": "[1, 2, 3]\n[1, 3]\n"
+    },
+    {
+     "titulo": "2. Guardar lo que devuelve sort o append",
+     "codigo": "l = [3, 1, 2]\nl = l.sort()\nprint(l)\n",
+     "salida": "None\n"
+    },
+    {
+     "titulo": "3. Lista como valor por defecto",
+     "codigo": "def agregar(x, l=[]):\n    l.append(x)\n    return l\n\nprint(agregar(1), agregar(2))\n\ndef agregar_bien(x, l=None):\n    if l is None:\n        l = []\n    l.append(x)\n    return l\n\nprint(agregar_bien(1), agregar_bien(2))\n",
+     "salida": "[1, 2] [1, 2]\n[1] [2]\n"
+    },
+    {
+     "titulo": "4. Salirse del rango en un bucle",
+     "codigo": "l = [10, 20, 30]\ntry:\n    for i in range(len(l) + 1):\n        print(l[i])\nexcept IndexError as error:\n    print('IndexError:', error)\n",
+     "salida": "10\n20\n30\nIndexError: list index out of range\n"
+    }
+   ],
+   "notas": [
+    "En el ejemplo 1 el `for` se salta un elemento: al quitar el primer 2, todo se corre una posición y el segundo 2 nunca se revisa."
+   ],
+   "ver_tambien": [
+    "remove",
+    "sort",
+    "comprension"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "costo",
+   "tipo": "concepto",
+   "titulo": "Cuánto cuesta cada operación",
+   "resumen": "Leer o cambiar `l[i]`, `len`, `append` y `pop()` son O(1). `insert`, `pop(i)`, `del l[i]` y `remove` mueven los elementos de la derecha: O(n). `x in l`, `index`, `count`, `min` y `max` recorren: O(n). `sort` es O(n log n).",
+   "ejemplos": [
+    {
+     "titulo": "Buscar en lista frente a conjunto (mismo resultado)",
+     "codigo": "nums = list(range(100_000))\ncomo_set = set(nums)\nconsultas = [5, 99_999, -1]\nprint([q in nums for q in consultas])\nprint([q in como_set for q in consultas])\n",
+     "salida": "[True, True, False]\n[True, True, False]\n"
+    }
+   ],
+   "notas": [
+    "Si vas a preguntar `in` muchas veces sobre los mismos datos, conviértelos primero en `set`: cada consulta pasa de O(n) a O(1) en promedio."
+   ],
+   "ver_tambien": [
+    "patron-cola",
+    "operadores"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  }
+ ]
+}

@@ -1,0 +1,1939 @@
+{
+ "tema": {
+  "slug": "cadenas",
+  "titulo": "Cadenas (str)",
+  "resumen": "Una cadena es una secuencia **inmutable** de caracteres Unicode. Se indexa y se corta como una lista, pero ningún método la cambia: todos devuelven una cadena **nueva**. Por eso siempre hay que guardar el resultado: `s = s.upper()`."
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "crear",
+    "indices",
+    "inmutable",
+    "recorrer",
+    "operadores",
+    "convertir"
+   ]
+  },
+  {
+   "titulo": "Formatear",
+   "entradas": [
+    "fstrings",
+    "format",
+    "format_map"
+   ]
+  },
+  {
+   "titulo": "Mayúsculas y minúsculas",
+   "entradas": [
+    "capitalize",
+    "casefold",
+    "lower",
+    "swapcase",
+    "title",
+    "upper"
+   ]
+  },
+  {
+   "titulo": "Buscar y contar",
+   "entradas": [
+    "count",
+    "endswith",
+    "find",
+    "index",
+    "rfind",
+    "rindex",
+    "startswith"
+   ]
+  },
+  {
+   "titulo": "Preguntar por el contenido (is…)",
+   "entradas": [
+    "isalnum",
+    "isalpha",
+    "isascii",
+    "isdecimal",
+    "isdigit",
+    "isidentifier",
+    "islower",
+    "isnumeric",
+    "isprintable",
+    "isspace",
+    "istitle",
+    "isupper"
+   ]
+  },
+  {
+   "titulo": "Partir y unir",
+   "entradas": [
+    "join",
+    "partition",
+    "rpartition",
+    "rsplit",
+    "split",
+    "splitlines"
+   ]
+  },
+  {
+   "titulo": "Limpiar y recortar",
+   "entradas": [
+    "lstrip",
+    "removeprefix",
+    "removesuffix",
+    "rstrip",
+    "strip"
+   ]
+  },
+  {
+   "titulo": "Alinear y rellenar",
+   "entradas": [
+    "center",
+    "expandtabs",
+    "ljust",
+    "rjust",
+    "zfill"
+   ]
+  },
+  {
+   "titulo": "Reemplazar, traducir y codificar",
+   "entradas": [
+    "maketrans",
+    "replace",
+    "translate",
+    "encode"
+   ]
+  },
+  {
+   "titulo": "Patrones de los retos",
+   "entradas": [
+    "patron-palindromo",
+    "patron-anagrama",
+    "patron-normalizar",
+    "patron-contar",
+    "patron-invertir",
+    "patron-validar"
+   ]
+  },
+  {
+   "titulo": "Errores comunes y costo",
+   "entradas": [
+    "errores",
+    "costo"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "crear",
+   "tipo": "concepto",
+   "titulo": "Crear una cadena",
+   "resumen": "Con comillas simples o dobles; con triple comilla para varias líneas; con `\\` para caracteres especiales (`\\n` salto de línea, `\\t` tabulación); con prefijo `r` para que la barra no sea especial.",
+   "ejemplos": [
+    {
+     "titulo": "Comillas, varias líneas y escapes",
+     "codigo": "a = 'hola'\nb = \"it's\"\nc = \"\"\"línea 1\nlínea 2\"\"\"\nprint(a, b)\nprint(c)\nprint('col1\\tcol2')\nprint(len('a\\nb'))\nprint(r'C:\\nuevo\\texto')\n",
+     "salida": "hola it's\nlínea 1\nlínea 2\ncol1\tcol2\n3\nC:\\nuevo\\texto\n"
+    }
+   ],
+   "notas": [
+    "Las comillas simples y dobles son iguales; se elige la que evite escapar la otra.",
+    "`len('a\\nb')` es 3: el salto de línea es **un** carácter."
+   ],
+   "ver_tambien": [
+    "indices",
+    "fstrings"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "indices",
+   "tipo": "operacion",
+   "titulo": "Índices y slicing: s[i], s[a:b:p]",
+   "firma": "s[i]   s[inicio:fin:paso]",
+   "resumen": "Cada carácter tiene una posición desde 0; los índices negativos cuentan desde el final. El corte `[a:b]` incluye `a` y excluye `b`; el paso puede ser negativo.",
+   "ejemplos": [
+    {
+     "titulo": "Leer posiciones y trozos",
+     "codigo": "s = 'Python'\nprint(s[0], s[-1])\nprint(s[1:4])\nprint(s[:2], s[2:])\nprint(s[::2])\nprint(s[::-1])\nprint(s[10:20] == '')\n",
+     "salida": "P n\nyth\nPy thon\nPto\nnohtyP\nTrue\n"
+    },
+    {
+     "titulo": "Un índice fuera de rango falla; un corte no",
+     "codigo": "s = 'abc'\ntry:\n    s[5]\nexcept IndexError as error:\n    print('IndexError:', error)\nprint(repr(s[1:99]))\n",
+     "salida": "IndexError: string index out of range\n'bc'\n"
+    }
+   ],
+   "ver_tambien": [
+    "inmutable",
+    "patron-palindromo"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "inmutable",
+   "tipo": "concepto",
+   "titulo": "Las cadenas no se modifican",
+   "resumen": "No se puede cambiar un carácter en su lugar. Para «cambiar» una cadena se construye otra, con cortes, `replace` o `join`.",
+   "ejemplos": [
+    {
+     "titulo": "Construir otra en vez de modificar",
+     "codigo": "s = 'gato'\ntry:\n    s[0] = 'p'\nexcept TypeError as error:\n    print('TypeError:', error)\ns = 'p' + s[1:]\nprint(s)\nt = s.upper()\nprint(s, t)\n",
+     "salida": "TypeError: 'str' object does not support item assignment\npato\npato PATO\n"
+    }
+   ],
+   "notas": [
+    "Un método como `s.upper()` no cambia `s`: si no guardas el resultado, se pierde."
+   ],
+   "ver_tambien": [
+    "replace",
+    "join",
+    "errores"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "recorrer",
+   "tipo": "concepto",
+   "titulo": "Recorrer una cadena",
+   "resumen": "Un `for` recorre los caracteres uno por uno; con `enumerate` tienes además la posición.",
+   "ejemplos": [
+    {
+     "titulo": "Caracteres y posiciones",
+     "codigo": "for letra in 'sol':\n    print(letra)\nfor i, letra in enumerate('sol'):\n    print(i, letra)\nvocales = sum(1 for c in 'murcielago' if c in 'aeiou')\nprint(vocales)\n",
+     "salida": "s\no\nl\n0 s\n1 o\n2 l\n5\n"
+    }
+   ],
+   "ver_tambien": [
+    "count"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "operadores",
+   "tipo": "operacion",
+   "titulo": "Operadores: + * in == < len",
+   "resumen": "`+` une, `*` repite, `in` busca una subcadena, `==` compara exacto (distingue mayúsculas) y `<` compara en orden de diccionario según el código de cada carácter.",
+   "ejemplos": [
+    {
+     "titulo": "Unir, repetir, buscar y comparar",
+     "codigo": "print('ab' + 'cd')\nprint('-' * 10)\nprint('mar' in 'amarillo')\nprint('Hola' == 'hola')\nprint('apple' < 'banana', 'Zeta' < 'alfa')\nprint(len('canción'))\n",
+     "salida": "abcd\n----------\nTrue\nFalse\nTrue True\n7\n"
+    }
+   ],
+   "notas": [
+    "`'Zeta' < 'alfa'` es `True` porque las mayúsculas tienen códigos menores que las minúsculas (`ord('Z')` es 90, `ord('a')` es 97). Para ordenar sin importar mayúsculas usa `key=str.lower`."
+   ],
+   "ver_tambien": [
+    "convertir",
+    "lower"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "convertir",
+   "tipo": "funcion",
+   "titulo": "Convertir: str, int, float, ord, chr",
+   "resumen": "`str(x)` convierte cualquier valor en texto; `int(s)` y `float(s)` convierten texto en número (y fallan con `ValueError` si no se puede); `ord(c)` da el código Unicode de un carácter y `chr(n)` hace lo contrario.",
+   "ejemplos": [
+    {
+     "titulo": "Ida y vuelta entre texto y números",
+     "codigo": "print(str(42) + '!')\nprint(int(' 17 ') + 1)\nprint(float('3.5') * 2)\nprint(ord('A'), chr(66), ord('ñ'))\ntry:\n    int('3.5')\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "42!\n18\n7.0\n65 B 241\nValueError: invalid literal for int() with base 10: '3.5'\n"
+    }
+   ],
+   "ver_tambien": [
+    "isdigit",
+    "fstrings"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "fstrings",
+   "tipo": "concepto",
+   "titulo": "f-strings y especificadores de formato",
+   "firma": "f'{valor:especificador}'",
+   "resumen": "Una cadena con `f` delante evalúa lo que hay entre llaves. Después de `:` va el formato: decimales (`.2f`), ancho y alineación (`>8`, `<8`, `^8`), separador de miles (`,`), porcentaje (`%`), ceros a la izquierda (`05d`).",
+   "ejemplos": [
+    {
+     "titulo": "Los especificadores más usados",
+     "codigo": "precio = 1234567.891\nnombre = 'Ana'\nprint(f'{nombre} paga {precio:,.2f}')\nprint(f'[{nombre:>6}] [{nombre:<6}] [{nombre:^7}]')\nprint(f'{0.256:.1%}')\nprint(f'{7:03d}')\nx = 5\nprint(f'{x = }, {x * 2 = }')\n",
+     "salida": "Ana paga 1,234,567.89\n[   Ana] [Ana   ] [  Ana  ]\n25.6%\n007\nx = 5, x * 2 = 10\n"
+    }
+   ],
+   "notas": [
+    "`f'{x = }'` muestra el nombre y el valor; existe desde Python 3.8 y sirve para depurar."
+   ],
+   "ver_tambien": [
+    "format",
+    "format_map",
+    "zfill"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "format",
+   "metodo": "format",
+   "tipo": "metodo",
+   "titulo": "format()",
+   "firma": "s.format(*args, **kwargs)",
+   "resumen": "Rellena los `{}` de la cadena con los argumentos, por posición o por nombre, con los mismos especificadores de las f-strings. Es útil cuando la plantilla está guardada antes de tener los datos.",
+   "ejemplos": [
+    {
+     "titulo": "Por posición, por nombre y con formato",
+     "codigo": "plantilla = '{} tiene {} años'\nprint(plantilla.format('Eva', 31))\nprint('{1} antes que {0}'.format('b', 'a'))\nprint('{nombre}: {nota:.1f}'.format(nombre='Luis', nota=4.27))\n",
+     "salida": "Eva tiene 31 años\na antes que b\nLuis: 4.3\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "fstrings",
+    "format_map"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "format_map",
+   "metodo": "format_map",
+   "tipo": "metodo",
+   "titulo": "format_map()",
+   "firma": "s.format_map(mapa)",
+   "resumen": "Como `format`, pero toma los valores de un diccionario sin copiarlo.",
+   "ejemplos": [
+    {
+     "titulo": "Plantilla con un diccionario",
+     "codigo": "datos = {'producto': 'café', 'precio': 3200}\nprint('{producto} a ${precio}'.format_map(datos))\n",
+     "salida": "café a $3200\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "mapa",
+     "explicacion": "Un diccionario (o cualquier objeto tipo mapa) con las claves que usa la plantilla."
+    }
+   ],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "format"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "capitalize",
+   "metodo": "capitalize",
+   "tipo": "metodo",
+   "titulo": "capitalize()",
+   "firma": "s.capitalize()",
+   "resumen": "Primera letra en mayúscula y **todo lo demás en minúscula**.",
+   "ejemplos": [
+    {
+     "titulo": "Ojo con el resto de la frase",
+     "codigo": "print('hOLA mUNDO'.capitalize())\nprint('python es genial'.capitalize())\n",
+     "salida": "Hola mundo\nPython es genial\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "title"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "casefold",
+   "metodo": "casefold",
+   "tipo": "metodo",
+   "titulo": "casefold()",
+   "firma": "s.casefold()",
+   "resumen": "Como `lower`, pero más agresivo: está pensado para comparar textos sin importar mayúsculas en cualquier idioma (por ejemplo, la ß alemana pasa a «ss»).",
+   "ejemplos": [
+    {
+     "titulo": "lower frente a casefold",
+     "codigo": "print('Straße'.lower(), 'Straße'.casefold())\nprint('STRASSE'.casefold() == 'Straße'.casefold())\n",
+     "salida": "straße strasse\nTrue\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "lower"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "lower",
+   "metodo": "lower",
+   "tipo": "metodo",
+   "titulo": "lower()",
+   "firma": "s.lower()",
+   "resumen": "Todo en minúscula. Es el primer paso de casi toda comparación o conteo de palabras.",
+   "ejemplos": [
+    {
+     "titulo": "Comparar sin importar mayúsculas",
+     "codigo": "print('PyCode'.lower())\nprint('ROMA'.lower() == 'roma')\npalabras = ['Sol', 'sol', 'SOL', 'mar']\nprint(len(set(p.lower() for p in palabras)))\n",
+     "salida": "pycode\nTrue\n2\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "upper",
+    "casefold",
+    "patron-anagrama"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-facil-1",
+     "titulo": "Anagramas Normalizados (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-medio-1",
+     "titulo": "Anagramas Normalizados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-facil-1",
+     "titulo": "Palindromo Robusto (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-medio-1",
+     "titulo": "Palindromo Robusto (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-dificil-1",
+     "titulo": "Palindromo Robusto (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-medio-1",
+     "titulo": "Frecuencia de Tokens (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-conteo-palabras",
+     "titulo": "Conteo de palabras"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-tf-term-frequency",
+     "titulo": "Term Frequency (TF)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-valid-palindrome-alnum",
+     "titulo": "Palindrome ignorando no-alfanuméricos"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de produccion: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "swapcase",
+   "metodo": "swapcase",
+   "tipo": "metodo",
+   "titulo": "swapcase()",
+   "firma": "s.swapcase()",
+   "resumen": "Cambia mayúsculas por minúsculas y al revés.",
+   "ejemplos": [
+    {
+     "titulo": "Invertir el uso de mayúsculas",
+     "codigo": "print('Hola MUNDO'.swapcase())\n",
+     "salida": "hOLA mundo\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "title",
+   "metodo": "title",
+   "tipo": "metodo",
+   "titulo": "title()",
+   "firma": "s.title()",
+   "resumen": "Cada palabra con su primera letra en mayúscula y el resto en minúscula.",
+   "ejemplos": [
+    {
+     "titulo": "Títulos, y la trampa del apóstrofo",
+     "codigo": "print('la vida es bella'.title())\nprint(\"it's ok\".title())\n",
+     "salida": "La Vida Es Bella\nIt'S Ok\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [
+    "`title` considera palabra todo lo que sigue a algo que no es letra, por eso `\"it's\"` queda `\"It'S\"`."
+   ],
+   "ver_tambien": [
+    "capitalize",
+    "istitle"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "upper",
+   "metodo": "upper",
+   "tipo": "metodo",
+   "titulo": "upper()",
+   "firma": "s.upper()",
+   "resumen": "Todo en mayúscula.",
+   "ejemplos": [
+    {
+     "titulo": "Gritar o normalizar códigos",
+     "codigo": "print('bog'.upper())\ncodigo = ' ab-12 '\nprint(codigo.strip().upper())\n",
+     "salida": "BOG\nAB-12\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "lower",
+    "isupper"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "count",
+   "metodo": "count",
+   "tipo": "metodo",
+   "titulo": "count()",
+   "firma": "s.count(sub[, inicio[, fin]])",
+   "resumen": "Cuántas veces aparece `sub` sin solaparse.",
+   "ejemplos": [
+    {
+     "titulo": "Contar letras y subcadenas",
+     "codigo": "print('banana'.count('a'))\nprint('banana'.count('an'))\nprint('aaaa'.count('aa'))\nprint('banana'.count('a', 2))\n",
+     "salida": "3\n2\n2\n2\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "sub",
+     "explicacion": "La subcadena a contar."
+    },
+    {
+     "nombre": "inicio, fin",
+     "explicacion": "Opcionales. Limitan la búsqueda como un corte `s[inicio:fin]`."
+    }
+   ],
+   "devuelve": "Un `int`.",
+   "notas": [
+    "No cuenta solapamientos: en `'aaaa'` hay 2 apariciones de `'aa'`, no 3."
+   ],
+   "ver_tambien": [
+    "find"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "endswith",
+   "metodo": "endswith",
+   "tipo": "metodo",
+   "titulo": "endswith()",
+   "firma": "s.endswith(sufijo[, inicio[, fin]])",
+   "resumen": "¿Termina la cadena con `sufijo`? Acepta una tupla para preguntar por varios a la vez.",
+   "ejemplos": [
+    {
+     "titulo": "Filtrar archivos por extensión",
+     "codigo": "archivos = ['datos.csv', 'foto.PNG', 'notas.txt', 'tabla.CSV']\nprint([a for a in archivos if a.lower().endswith(('.csv', '.txt'))])\n",
+     "salida": "['datos.csv', 'notas.txt', 'tabla.CSV']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "startswith",
+    "removesuffix"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "find",
+   "metodo": "find",
+   "tipo": "metodo",
+   "titulo": "find()",
+   "firma": "s.find(sub[, inicio[, fin]])",
+   "resumen": "Posición de la primera aparición de `sub`, o `-1` si no está (no lanza error).",
+   "ejemplos": [
+    {
+     "titulo": "Buscar sin riesgo",
+     "codigo": "correo = 'ana@pycode.co'\narroba = correo.find('@')\nprint(arroba, correo[:arroba], correo[arroba + 1:])\nprint(correo.find('#'))\n",
+     "salida": "3 ana pycode.co\n-1\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int` (posición o -1).",
+   "notas": [
+    "`if s.find(x):` es un error común: si `x` está en la posición 0, `find` da 0, que es falso. Para preguntar si está, usa `x in s`."
+   ],
+   "ver_tambien": [
+    "index",
+    "rfind",
+    "partition"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "index",
+   "metodo": "index",
+   "tipo": "metodo",
+   "titulo": "index()",
+   "firma": "s.index(sub[, inicio[, fin]])",
+   "resumen": "Como `find`, pero si `sub` no está lanza `ValueError`.",
+   "ejemplos": [
+    {
+     "titulo": "Cuando no encontrar es un error",
+     "codigo": "print('python'.index('h'))\ntry:\n    'python'.index('z')\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "3\nValueError: substring not found\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "notas": [],
+   "ver_tambien": [
+    "find"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "rfind",
+   "metodo": "rfind",
+   "tipo": "metodo",
+   "titulo": "rfind()",
+   "firma": "s.rfind(sub[, inicio[, fin]])",
+   "resumen": "Como `find`, pero busca la **última** aparición.",
+   "ejemplos": [
+    {
+     "titulo": "La extensión de un archivo",
+     "codigo": "nombre = 'reporte.final.pdf'\npunto = nombre.rfind('.')\nprint(punto, nombre[punto + 1:])\nprint('abc'.rfind('z'))\n",
+     "salida": "13 pdf\n-1\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int` (posición o -1).",
+   "notas": [],
+   "ver_tambien": [
+    "find",
+    "rpartition"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "rindex",
+   "metodo": "rindex",
+   "tipo": "metodo",
+   "titulo": "rindex()",
+   "firma": "s.rindex(sub[, inicio[, fin]])",
+   "resumen": "Como `rfind`, pero lanza `ValueError` si no encuentra.",
+   "ejemplos": [
+    {
+     "titulo": "Última aparición o error",
+     "codigo": "print('a/b/c'.rindex('/'))\ntry:\n    'abc'.rindex('/')\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "3\nValueError: substring not found\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "notas": [],
+   "ver_tambien": [
+    "rfind"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "startswith",
+   "metodo": "startswith",
+   "tipo": "metodo",
+   "titulo": "startswith()",
+   "firma": "s.startswith(prefijo[, inicio[, fin]])",
+   "resumen": "¿Empieza la cadena con `prefijo`? También acepta una tupla.",
+   "ejemplos": [
+    {
+     "titulo": "Clasificar líneas de un log",
+     "codigo": "lineas = ['ERROR disco lleno', 'INFO inicio', 'WARN memoria', 'ERROR red']\nerrores = [l for l in lineas if l.startswith('ERROR')]\nprint(errores)\nprint('https://x.co'.startswith(('http://', 'https://')))\n",
+     "salida": "['ERROR disco lleno', 'ERROR red']\nTrue\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "endswith",
+    "removeprefix"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isalnum",
+   "metodo": "isalnum",
+   "tipo": "metodo",
+   "titulo": "isalnum()",
+   "firma": "s.isalnum()",
+   "resumen": "`True` si la cadena no está vacía y **todos** sus caracteres son letras o dígitos.",
+   "ejemplos": [
+    {
+     "titulo": "Limpiar un texto antes de comparar",
+     "codigo": "print('abc123'.isalnum(), 'abc 123'.isalnum(), ''.isalnum())\nfrase = 'Anita, lava la tina!'\nlimpia = ''.join(c.lower() for c in frase if c.isalnum())\nprint(limpia)\n",
+     "salida": "True False False\nanitalavalatina\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "isalpha",
+    "patron-palindromo"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-medio-1",
+     "titulo": "Palindromo Robusto (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-dificil-1",
+     "titulo": "Palindromo Robusto (hard)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-valid-palindrome-alnum",
+     "titulo": "Palindrome ignorando no-alfanuméricos"
+    }
+   ]
+  },
+  {
+   "slug": "isalpha",
+   "metodo": "isalpha",
+   "tipo": "metodo",
+   "titulo": "isalpha()",
+   "firma": "s.isalpha()",
+   "resumen": "`True` si no está vacía y todos sus caracteres son letras (incluye letras con tilde y ñ).",
+   "ejemplos": [
+    {
+     "titulo": "Solo letras",
+     "codigo": "print('canción'.isalpha(), 'c3po'.isalpha(), 'dos palabras'.isalpha())\n",
+     "salida": "True False False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "isalnum"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isascii",
+   "metodo": "isascii",
+   "tipo": "metodo",
+   "titulo": "isascii()",
+   "firma": "s.isascii()",
+   "resumen": "`True` si todos los caracteres son ASCII (código menor que 128). La cadena vacía da `True`.",
+   "ejemplos": [
+    {
+     "titulo": "Detectar tildes y símbolos",
+     "codigo": "print('hola'.isascii(), 'canción'.isascii(), ''.isascii())\n",
+     "salida": "True False True\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "patron-normalizar"
+   ],
+   "costo": "",
+   "desde": "Python 3.7.",
+   "usado_en": []
+  },
+  {
+   "slug": "isdecimal",
+   "metodo": "isdecimal",
+   "tipo": "metodo",
+   "titulo": "isdecimal()",
+   "firma": "s.isdecimal()",
+   "resumen": "`True` si todos son dígitos decimales (0–9 de cualquier escritura). Es la más estricta de las tres preguntas por números.",
+   "ejemplos": [
+    {
+     "titulo": "isdecimal, isdigit e isnumeric",
+     "codigo": "for s in ['123', '²', '½', '٣', '-5', '3.5']:\n    print(repr(s), s.isdecimal(), s.isdigit(), s.isnumeric())\n",
+     "salida": "'123' True True True\n'²' False True True\n'½' False False True\n'٣' True True True\n'-5' False False False\n'3.5' False False False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [
+    "Ninguna de las tres acepta signo ni punto: `'-5'` y `'3.5'` dan `False`. Para saber si un texto es un número, intenta `int(s)` o `float(s)` dentro de `try`."
+   ],
+   "ver_tambien": [
+    "isdigit",
+    "isnumeric",
+    "convertir"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isdigit",
+   "metodo": "isdigit",
+   "tipo": "metodo",
+   "titulo": "isdigit()",
+   "firma": "s.isdigit()",
+   "resumen": "`True` si todos son dígitos, incluidos los superíndices como `²` y los dígitos de ancho completo como `７`.",
+   "ejemplos": [
+    {
+     "titulo": "Validar un código numérico",
+     "codigo": "codigos = ['0042', '12a', '', '７']\nprint([c for c in codigos if c.isdigit()])\n",
+     "salida": "['0042', '７']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "isdecimal",
+    "isnumeric"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-validador-password",
+     "titulo": "Validador de contraseña"
+    }
+   ]
+  },
+  {
+   "slug": "isidentifier",
+   "metodo": "isidentifier",
+   "tipo": "metodo",
+   "titulo": "isidentifier()",
+   "firma": "s.isidentifier()",
+   "resumen": "`True` si la cadena sirve como nombre de variable en Python.",
+   "ejemplos": [
+    {
+     "titulo": "Nombres válidos, y las palabras reservadas",
+     "codigo": "for n in ['edad', 'mi_var2', '2x', 'con-guion', 'class']:\n    print(n, n.isidentifier())\nimport keyword\nprint(keyword.iskeyword('class'))\n",
+     "salida": "edad True\nmi_var2 True\n2x False\ncon-guion False\nclass True\nTrue\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [
+    "`'class'.isidentifier()` es `True` aunque `class` no se pueda usar como variable: para eso, `keyword.iskeyword`."
+   ],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "islower",
+   "metodo": "islower",
+   "tipo": "metodo",
+   "titulo": "islower()",
+   "firma": "s.islower()",
+   "resumen": "`True` si tiene al menos una letra y todas sus letras están en minúscula (lo que no es letra no cuenta).",
+   "ejemplos": [
+    {
+     "titulo": "Lo que no es letra no cuenta",
+     "codigo": "print('hola'.islower(), 'hola 123'.islower(), 'Hola'.islower(), '123'.islower())\n",
+     "salida": "True True False False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "isupper",
+    "lower"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-validador-password",
+     "titulo": "Validador de contraseña"
+    }
+   ]
+  },
+  {
+   "slug": "isnumeric",
+   "metodo": "isnumeric",
+   "tipo": "metodo",
+   "titulo": "isnumeric()",
+   "firma": "s.isnumeric()",
+   "resumen": "`True` si todos son caracteres numéricos en sentido amplio: dígitos, fracciones como `½`, números romanos de Unicode.",
+   "ejemplos": [
+    {
+     "titulo": "Fracciones y otros números",
+     "codigo": "print('½'.isnumeric(), '½'.isdigit())\nprint('Ⅻ'.isnumeric())\n",
+     "salida": "True False\nTrue\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "isdecimal"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isprintable",
+   "metodo": "isprintable",
+   "tipo": "metodo",
+   "titulo": "isprintable()",
+   "firma": "s.isprintable()",
+   "resumen": "`True` si ningún carácter es de control (como el salto de línea o la tabulación). La cadena vacía da `True`.",
+   "ejemplos": [
+    {
+     "titulo": "Detectar saltos y tabulaciones",
+     "codigo": "print('hola mundo'.isprintable(), 'hola\\n'.isprintable(), 'a\\tb'.isprintable())\n",
+     "salida": "True False False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isspace",
+   "metodo": "isspace",
+   "tipo": "metodo",
+   "titulo": "isspace()",
+   "firma": "s.isspace()",
+   "resumen": "`True` si no está vacía y todo es espacio en blanco (espacios, tabulaciones, saltos de línea).",
+   "ejemplos": [
+    {
+     "titulo": "Saltar líneas en blanco",
+     "codigo": "lineas = ['uno', '   ', '', '\\t', 'dos']\nprint([l for l in lineas if l and not l.isspace()])\n",
+     "salida": "['uno', 'dos']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "strip"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-medio-1",
+     "titulo": "Anagramas Normalizados (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "istitle",
+   "metodo": "istitle",
+   "tipo": "metodo",
+   "titulo": "istitle()",
+   "firma": "s.istitle()",
+   "resumen": "`True` si cada palabra empieza en mayúscula y sigue en minúscula.",
+   "ejemplos": [
+    {
+     "titulo": "Formato de título",
+     "codigo": "print('Hola Mundo'.istitle(), 'Hola mundo'.istitle(), 'HOLA'.istitle())\n",
+     "salida": "True False False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "title"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isupper",
+   "metodo": "isupper",
+   "tipo": "metodo",
+   "titulo": "isupper()",
+   "firma": "s.isupper()",
+   "resumen": "`True` si tiene al menos una letra y todas sus letras están en mayúscula.",
+   "ejemplos": [
+    {
+     "titulo": "Revisar reglas de una contraseña",
+     "codigo": "clave = 'Segura123'\nprint(any(c.isupper() for c in clave), any(c.islower() for c in clave), any(c.isdigit() for c in clave))\nprint('ABC-9'.isupper())\n",
+     "salida": "True True True\nTrue\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "islower",
+    "patron-validar"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-validador-password",
+     "titulo": "Validador de contraseña"
+    }
+   ]
+  },
+  {
+   "slug": "join",
+   "metodo": "join",
+   "tipo": "metodo",
+   "titulo": "join()",
+   "firma": "separador.join(iterable)",
+   "resumen": "Une los textos de una lista (o cualquier iterable de cadenas) poniendo `separador` entre ellos. Se llama sobre el **separador**, no sobre la lista.",
+   "ejemplos": [
+    {
+     "titulo": "Unir con distintos separadores",
+     "codigo": "palabras = ['el', 'sol', 'sale']\nprint(' '.join(palabras))\nprint('-'.join(palabras))\nprint(''.join(reversed('hola')))\nprint(', '.join(str(n) for n in [1, 2, 3]))\n",
+     "salida": "el sol sale\nel-sol-sale\naloh\n1, 2, 3\n"
+    },
+    {
+     "titulo": "Solo une cadenas",
+     "codigo": "try:\n    ', '.join([1, 2])\nexcept TypeError as error:\n    print('TypeError:', error)\n",
+     "salida": "TypeError: sequence item 0: expected str instance, int found\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "iterable",
+     "explicacion": "Una lista, tupla o generador de cadenas."
+    }
+   ],
+   "devuelve": "Una cadena nueva.",
+   "notas": [
+    "Para construir un texto largo en un bucle, acumula las partes en una lista y únelas al final con `join`: sumar cadenas con `+` en un bucle vuelve a copiar todo en cada vuelta."
+   ],
+   "ver_tambien": [
+    "split",
+    "errores"
+   ],
+   "costo": "O(longitud total)",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-strip-split-join",
+     "titulo": "strip + split + join"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-reverse-two-pointers",
+     "titulo": "Invertir string in-place con dos punteros"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    }
+   ]
+  },
+  {
+   "slug": "partition",
+   "metodo": "partition",
+   "tipo": "metodo",
+   "titulo": "partition()",
+   "firma": "s.partition(sep)",
+   "resumen": "Parte en la **primera** aparición de `sep` y devuelve siempre tres partes: lo de antes, el separador y lo de después. Si no lo encuentra, `(s, '', '')`.",
+   "ejemplos": [
+    {
+     "titulo": "Separar clave y valor",
+     "codigo": "print('clave=valor=extra'.partition('='))\nprint('sin_separador'.partition('='))\nclave, _, valor = 'usuario=ana'.partition('=')\nprint(clave, valor)\n",
+     "salida": "('clave', '=', 'valor=extra')\n('sin_separador', '', '')\nusuario ana\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una tupla de 3 cadenas.",
+   "notas": [],
+   "ver_tambien": [
+    "rpartition",
+    "split"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "rpartition",
+   "metodo": "rpartition",
+   "tipo": "metodo",
+   "titulo": "rpartition()",
+   "firma": "s.rpartition(sep)",
+   "resumen": "Como `partition`, pero en la **última** aparición. Si no lo encuentra, `('', '', s)`.",
+   "ejemplos": [
+    {
+     "titulo": "Nombre y extensión",
+     "codigo": "print('foto.de.viaje.jpg'.rpartition('.'))\nprint('sin_punto'.rpartition('.'))\n",
+     "salida": "('foto.de.viaje', '.', 'jpg')\n('', '', 'sin_punto')\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una tupla de 3 cadenas.",
+   "notas": [],
+   "ver_tambien": [
+    "partition",
+    "rfind"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "rsplit",
+   "metodo": "rsplit",
+   "tipo": "metodo",
+   "titulo": "rsplit()",
+   "firma": "s.rsplit(sep=None, maxsplit=-1)",
+   "resumen": "Como `split`, pero cuenta los cortes desde la derecha; solo se nota con `maxsplit`.",
+   "ejemplos": [
+    {
+     "titulo": "Quedarse con el último campo",
+     "codigo": "ruta = 'usr/local/lib/python'\nprint(ruta.split('/', 1))\nprint(ruta.rsplit('/', 1))\n",
+     "salida": "['usr', 'local/lib/python']\n['usr/local/lib', 'python']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una lista de cadenas.",
+   "notas": [],
+   "ver_tambien": [
+    "split"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "split",
+   "metodo": "split",
+   "tipo": "metodo",
+   "titulo": "split()",
+   "firma": "s.split(sep=None, maxsplit=-1)",
+   "resumen": "Parte la cadena en una lista. Sin argumento corta por cualquier espacio en blanco y descarta los vacíos; con `sep` corta exactamente en ese texto.",
+   "ejemplos": [
+    {
+     "titulo": "Sin separador frente a separador explícito",
+     "codigo": "texto = '  el   sol  '\nprint(texto.split())\nprint(texto.split(' '))\nprint('a,b,,c'.split(','))\nprint('a,b,c,d'.split(',', 2))\n",
+     "salida": "['el', 'sol']\n['', '', 'el', '', '', 'sol', '', '']\n['a', 'b', '', 'c']\n['a', 'b', 'c,d']\n"
+    },
+    {
+     "titulo": "Contar palabras de una frase",
+     "codigo": "frase = 'el perro y el gato y el loro'\nprint(len(frase.split()))\nprint(frase.split().count('el'))\n",
+     "salida": "8\n3\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "sep",
+     "explicacion": "Opcional. El separador; si se omite, cualquier espacio en blanco."
+    },
+    {
+     "nombre": "maxsplit",
+     "explicacion": "Opcional. Máximo de cortes; -1 es sin límite."
+    }
+   ],
+   "devuelve": "Una lista de cadenas.",
+   "notas": [],
+   "ver_tambien": [
+    "join",
+    "rsplit",
+    "splitlines",
+    "patron-contar"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-facil-1",
+     "titulo": "Frecuencia de Tokens (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-medio-1",
+     "titulo": "Frecuencia de Tokens (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-facil-1",
+     "titulo": "Procesador de Logs (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-dificil-1",
+     "titulo": "Procesador de Logs (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-conteo-palabras",
+     "titulo": "Conteo de palabras"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-tf-term-frequency",
+     "titulo": "Term Frequency (TF)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-strip-split-join",
+     "titulo": "strip + split + join"
+    }
+   ]
+  },
+  {
+   "slug": "splitlines",
+   "metodo": "splitlines",
+   "tipo": "metodo",
+   "titulo": "splitlines()",
+   "firma": "s.splitlines(keepends=False)",
+   "resumen": "Parte en líneas, sea cual sea el salto (`\\n`, `\\r\\n`…). A diferencia de `split('\\n')`, no deja una cadena vacía al final.",
+   "ejemplos": [
+    {
+     "titulo": "Leer líneas de un texto",
+     "codigo": "texto = 'uno\\ndos\\r\\ntres\\n'\nprint(texto.splitlines())\nprint(texto.split('\\n'))\n",
+     "salida": "['uno', 'dos', 'tres']\n['uno', 'dos\\r', 'tres', '']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una lista de cadenas.",
+   "notas": [],
+   "ver_tambien": [
+    "split"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "lstrip",
+   "metodo": "lstrip",
+   "tipo": "metodo",
+   "titulo": "lstrip()",
+   "firma": "s.lstrip([caracteres])",
+   "resumen": "Quita del **inicio** los caracteres indicados (por defecto, espacios en blanco).",
+   "ejemplos": [
+    {
+     "titulo": "Quitar ceros o espacios a la izquierda",
+     "codigo": "print('[' + '   hola  '.lstrip() + ']')\nprint('000120'.lstrip('0'))\n",
+     "salida": "[hola  ]\n120\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "strip",
+    "removeprefix"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "removeprefix",
+   "metodo": "removeprefix",
+   "tipo": "metodo",
+   "titulo": "removeprefix()",
+   "firma": "s.removeprefix(prefijo)",
+   "resumen": "Quita `prefijo` **una vez** si la cadena empieza con él; si no, la devuelve igual.",
+   "ejemplos": [
+    {
+     "titulo": "removeprefix frente a lstrip",
+     "codigo": "print('https://pycode.co'.removeprefix('https://'))\nprint('www.wow.co'.removeprefix('www.'))\nprint('www.wow.co'.lstrip('w.'))\n",
+     "salida": "pycode.co\nwow.co\now.co\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "lstrip",
+    "startswith"
+   ],
+   "costo": "",
+   "desde": "Python 3.9.",
+   "usado_en": []
+  },
+  {
+   "slug": "removesuffix",
+   "metodo": "removesuffix",
+   "tipo": "metodo",
+   "titulo": "removesuffix()",
+   "firma": "s.removesuffix(sufijo)",
+   "resumen": "Quita `sufijo` una vez si la cadena termina con él.",
+   "ejemplos": [
+    {
+     "titulo": "Quitar una extensión",
+     "codigo": "print('informe.csv'.removesuffix('.csv'))\nprint('informe.txt'.removesuffix('.csv'))\n",
+     "salida": "informe\ninforme.txt\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "rstrip",
+    "endswith"
+   ],
+   "costo": "",
+   "desde": "Python 3.9.",
+   "usado_en": []
+  },
+  {
+   "slug": "rstrip",
+   "metodo": "rstrip",
+   "tipo": "metodo",
+   "titulo": "rstrip()",
+   "firma": "s.rstrip([caracteres])",
+   "resumen": "Quita del **final** los caracteres indicados (por defecto, espacios y saltos de línea).",
+   "ejemplos": [
+    {
+     "titulo": "Quitar el salto de línea final",
+     "codigo": "linea = 'precio: 30\\n'\nprint(repr(linea.rstrip()))\nprint('hola!!!'.rstrip('!'))\n",
+     "salida": "'precio: 30'\nhola\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "strip",
+    "removesuffix"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "strip",
+   "metodo": "strip",
+   "tipo": "metodo",
+   "titulo": "strip()",
+   "firma": "s.strip([caracteres])",
+   "resumen": "Quita de **ambos extremos** los caracteres indicados (por defecto, espacios en blanco). El argumento es un **conjunto de caracteres**, no una palabra.",
+   "ejemplos": [
+    {
+     "titulo": "Limpiar entradas del usuario",
+     "codigo": "entrada = '   Bogotá \\n'\nprint('[' + entrada.strip() + ']')\nprint('--==titulo==--'.strip('-='))\nprint('xxholaxx'.strip('x'))\n",
+     "salida": "[Bogotá]\ntitulo\nhola\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [
+    "`'tolerante'.strip('te')` da `'oleran'`: quita cualquier `t` o `e` de las dos puntas hasta encontrar otro carácter. Para quitar un texto exacto, usa `removeprefix` y `removesuffix`."
+   ],
+   "ver_tambien": [
+    "lstrip",
+    "rstrip",
+    "removeprefix"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-strip-split-join",
+     "titulo": "strip + split + join"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de produccion: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "center",
+   "metodo": "center",
+   "tipo": "metodo",
+   "titulo": "center()",
+   "firma": "s.center(ancho[, relleno])",
+   "resumen": "Centra la cadena en `ancho` caracteres, rellenando a los lados (por defecto con espacios).",
+   "ejemplos": [
+    {
+     "titulo": "Encabezados centrados",
+     "codigo": "print('[' + 'menú'.center(10) + ']')\nprint('menú'.center(12, '*'))\nprint('demasiado largo'.center(4))\n",
+     "salida": "[   menú   ]\n****menú****\ndemasiado largo\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "ljust",
+    "rjust",
+    "fstrings"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "expandtabs",
+   "metodo": "expandtabs",
+   "tipo": "metodo",
+   "titulo": "expandtabs()",
+   "firma": "s.expandtabs(tamano=8)",
+   "resumen": "Cambia cada tabulación por los espacios que faltan hasta la siguiente columna múltiplo de `tamano`.",
+   "ejemplos": [
+    {
+     "titulo": "Tabulaciones a columnas de 4",
+     "codigo": "print('[' + 'a\\tbb\\tccc'.expandtabs(4) + ']')\n",
+     "salida": "[a   bb  ccc]\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "ljust",
+   "metodo": "ljust",
+   "tipo": "metodo",
+   "titulo": "ljust()",
+   "firma": "s.ljust(ancho[, relleno])",
+   "resumen": "Alinea a la izquierda en `ancho` caracteres, rellenando a la derecha.",
+   "ejemplos": [
+    {
+     "titulo": "Una tabla en texto",
+     "codigo": "for nombre, nota in [('Ana', 4.5), ('Luis', 3.8)]:\n    print(nombre.ljust(6, '.') + str(nota))\n",
+     "salida": "Ana...4.5\nLuis..3.8\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "rjust",
+    "fstrings"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "rjust",
+   "metodo": "rjust",
+   "tipo": "metodo",
+   "titulo": "rjust()",
+   "firma": "s.rjust(ancho[, relleno])",
+   "resumen": "Alinea a la derecha en `ancho` caracteres, rellenando a la izquierda.",
+   "ejemplos": [
+    {
+     "titulo": "Números alineados",
+     "codigo": "for n in [5, 120, 42]:\n    print(str(n).rjust(5))\n",
+     "salida": "    5\n  120\n   42\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "ljust",
+    "zfill"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "zfill",
+   "metodo": "zfill",
+   "tipo": "metodo",
+   "titulo": "zfill()",
+   "firma": "s.zfill(ancho)",
+   "resumen": "Rellena con ceros a la izquierda hasta `ancho`, respetando el signo.",
+   "ejemplos": [
+    {
+     "titulo": "Códigos de largo fijo",
+     "codigo": "print('42'.zfill(5))\nprint('-42'.zfill(5))\nprint(str(7).zfill(3))\n",
+     "salida": "00042\n-0042\n007\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "rjust",
+    "fstrings"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "maketrans",
+   "metodo": "maketrans",
+   "tipo": "metodo",
+   "titulo": "maketrans()",
+   "firma": "str.maketrans(x[, y[, z]])",
+   "resumen": "Fabrica la tabla que usa `translate`. Con dos cadenas del mismo largo, cambia cada carácter de `x` por el de `y` en la misma posición; la tercera cadena lista caracteres a borrar. Se llama sobre `str`.",
+   "ejemplos": [
+    {
+     "titulo": "Quitar tildes y signos",
+     "codigo": "sin_tildes = str.maketrans('áéíóú', 'aeiou')\nprint('canción ácida'.translate(sin_tildes))\nsin_signos = str.maketrans('', '', ',.!¿?')\nprint('¿Hola, mundo!'.translate(sin_signos))\n",
+     "salida": "cancion acida\nHola mundo\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un diccionario de códigos, para `translate`.",
+   "notas": [],
+   "ver_tambien": [
+    "translate",
+    "patron-normalizar"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "replace",
+   "metodo": "replace",
+   "tipo": "metodo",
+   "titulo": "replace()",
+   "firma": "s.replace(viejo, nuevo[, cuantas])",
+   "resumen": "Cambia todas las apariciones de `viejo` por `nuevo` (o solo las primeras `cuantas`).",
+   "ejemplos": [
+    {
+     "titulo": "Reemplazar todo o solo algunas",
+     "codigo": "print('1.234.567'.replace('.', ''))\nprint('a-b-c-d'.replace('-', '+', 2))\nprint('hola'.replace('z', 'x'))\n",
+     "salida": "1234567\na+b+c-d\nhola\n"
+    }
+   ],
+   "parametros": [
+    {
+     "nombre": "viejo",
+     "explicacion": "El texto a buscar."
+    },
+    {
+     "nombre": "nuevo",
+     "explicacion": "Con qué reemplazarlo."
+    },
+    {
+     "nombre": "cuantas",
+     "explicacion": "Opcional, posicional. Cuántas apariciones cambiar, desde la izquierda."
+    }
+   ],
+   "devuelve": "Una cadena nueva.",
+   "notas": [
+    "Pásale `cuantas` como tercer argumento sin nombre: escribirlo como `count=` solo funciona desde Python 3.13, y la plataforma corre 3.12."
+   ],
+   "ver_tambien": [
+    "translate"
+   ],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "translate",
+   "metodo": "translate",
+   "tipo": "metodo",
+   "titulo": "translate()",
+   "firma": "s.translate(tabla)",
+   "resumen": "Cambia o borra caracteres sueltos según una tabla hecha con `str.maketrans` (o un diccionario de códigos).",
+   "ejemplos": [
+    {
+     "titulo": "Cifrado de César de 3 posiciones",
+     "codigo": "import string\nletras = string.ascii_lowercase\ntabla = str.maketrans(letras, letras[3:] + letras[:3])\nprint('hola zorro'.translate(tabla))\n",
+     "salida": "krod cruur\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Una cadena nueva.",
+   "notas": [],
+   "ver_tambien": [
+    "maketrans",
+    "replace"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "encode",
+   "metodo": "encode",
+   "tipo": "metodo",
+   "titulo": "encode()",
+   "firma": "s.encode(encoding='utf-8', errors='strict')",
+   "resumen": "Convierte el texto en bytes con una codificación. En UTF-8, la ñ y las tildes ocupan 2 bytes.",
+   "ejemplos": [
+    {
+     "titulo": "Texto y bytes",
+     "codigo": "b = 'año'.encode('utf-8')\nprint(b, len('año'), len(b))\nprint(b.decode('utf-8'))\nprint('año'.encode('ascii', errors='replace'))\n",
+     "salida": "b'a\\xc3\\xb1o' 3 4\naño\nb'a?o'\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un objeto `bytes`.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-palindromo",
+   "tipo": "patron",
+   "titulo": "¿Es palíndromo?",
+   "resumen": "Se limpia el texto (minúsculas, solo letras y dígitos) y se compara con su reverso.",
+   "ejemplos": [
+    {
+     "titulo": "Con limpieza previa",
+     "codigo": "def es_palindromo(texto):\n    limpio = ''.join(c.lower() for c in texto if c.isalnum())\n    return limpio == limpio[::-1]\n\nprint(es_palindromo('Anita lava la tina'))\nprint(es_palindromo('No es'))\nprint(es_palindromo(''))\n",
+     "salida": "True\nFalse\nTrue\n"
+    }
+   ],
+   "ver_tambien": [
+    "isalnum",
+    "indices"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-anagrama",
+   "tipo": "patron",
+   "titulo": "¿Son anagramas?",
+   "resumen": "Dos textos son anagramas si tienen las mismas letras con la misma frecuencia: comparar sus letras ordenadas o sus conteos.",
+   "ejemplos": [
+    {
+     "titulo": "Ordenando y contando",
+     "codigo": "from collections import Counter\n\ndef anagramas(a, b):\n    a, b = a.lower().replace(' ', ''), b.lower().replace(' ', '')\n    return sorted(a) == sorted(b)\n\nprint(anagramas('Roma', 'amor'), anagramas('hola', 'hoja'))\nprint(Counter('listen') == Counter('silent'))\n",
+     "salida": "True False\nTrue\n"
+    }
+   ],
+   "ver_tambien": [
+    "lower",
+    "replace"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-normalizar",
+   "tipo": "patron",
+   "titulo": "Normalizar texto: tildes y mayúsculas",
+   "resumen": "Para comparar textos escritos por personas: minúsculas, quitar tildes con `unicodedata` (descomponer y descartar las marcas) y espacios sobrantes.",
+   "ejemplos": [
+    {
+     "titulo": "Quitar tildes de cualquier letra",
+     "codigo": "import unicodedata\n\ndef normalizar(texto):\n    descompuesto = unicodedata.normalize('NFD', texto.casefold())\n    sin_marcas = ''.join(c for c in descompuesto if not unicodedata.combining(c))\n    return ' '.join(sin_marcas.split())\n\nprint(normalizar('  Árbol   Ñandú '))\nprint(normalizar('CANCIÓN') == normalizar('cancion'))\n",
+     "salida": "arbol nandu\nTrue\n"
+    }
+   ],
+   "notas": [
+    "Esto también convierte la ñ en n (la ñ es una n con una marca encima). Si la ñ importa, usa `maketrans` con las vocales tildadas solamente."
+   ],
+   "ver_tambien": [
+    "casefold",
+    "maketrans",
+    "split",
+    "join"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-contar",
+   "tipo": "patron",
+   "titulo": "Contar palabras y la más frecuente",
+   "resumen": "Partir con `split`, normalizar con `lower` y `strip` de signos, y contar con `Counter`.",
+   "ejemplos": [
+    {
+     "titulo": "Frecuencia de palabras",
+     "codigo": "from collections import Counter\ntexto = 'El sol. El mar, el cielo; y el sol.'\npalabras = [p.strip('.,;').lower() for p in texto.split()]\nconteo = Counter(palabras)\nprint(conteo.most_common(2))\n",
+     "salida": "[('el', 4), ('sol', 2)]\n"
+    }
+   ],
+   "ver_tambien": [
+    "split",
+    "strip",
+    "lower"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-invertir",
+   "tipo": "patron",
+   "titulo": "Invertir caracteres o palabras",
+   "resumen": "`s[::-1]` invierte los caracteres; `' '.join(reversed(s.split()))` invierte el orden de las palabras.",
+   "ejemplos": [
+    {
+     "titulo": "Dos inversiones distintas",
+     "codigo": "frase = 'hola mundo feliz'\nprint(frase[::-1])\nprint(' '.join(reversed(frase.split())))\nprint(' '.join(p[::-1] for p in frase.split()))\n",
+     "salida": "zilef odnum aloh\nfeliz mundo hola\naloh odnum zilef\n"
+    }
+   ],
+   "ver_tambien": [
+    "indices",
+    "join",
+    "split"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-validar",
+   "tipo": "patron",
+   "titulo": "Validar una contraseña",
+   "resumen": "Combinar `len` con `any` y los métodos `is…` para revisar cada regla por separado.",
+   "ejemplos": [
+    {
+     "titulo": "Reglas independientes",
+     "codigo": "def problemas(clave):\n    reglas = {\n        'al menos 8 caracteres': len(clave) >= 8,\n        'una mayúscula': any(c.isupper() for c in clave),\n        'una minúscula': any(c.islower() for c in clave),\n        'un dígito': any(c.isdigit() for c in clave),\n        'sin espacios': not any(c.isspace() for c in clave),\n    }\n    return [regla for regla, cumple in reglas.items() if not cumple]\n\nprint(problemas('Segura123'))\nprint(problemas('corta 1'))\n",
+     "salida": "[]\n['al menos 8 caracteres', 'una mayúscula', 'sin espacios']\n"
+    }
+   ],
+   "ver_tambien": [
+    "isupper",
+    "islower",
+    "isdigit",
+    "isspace"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes",
+   "resumen": "Los tropiezos que más aparecen en los retos de texto.",
+   "ejemplos": [
+    {
+     "titulo": "1. Olvidar guardar el resultado",
+     "codigo": "s = 'hola'\ns.upper()\nprint(s)\ns = s.upper()\nprint(s)\n",
+     "salida": "hola\nHOLA\n"
+    },
+    {
+     "titulo": "2. Sumar texto y número",
+     "codigo": "edad = 30\ntry:\n    'Edad: ' + edad\nexcept TypeError as error:\n    print('TypeError:', error)\nprint('Edad: ' + str(edad), f'Edad: {edad}')\n",
+     "salida": "TypeError: can only concatenate str (not \"int\") to str\nEdad: 30 Edad: 30\n"
+    },
+    {
+     "titulo": "3. Confundir find con in",
+     "codigo": "s = 'abc'\nprint(bool(s.find('a')), 'a' in s)\n",
+     "salida": "False True\n"
+    },
+    {
+     "titulo": "4. Esperar que strip quite una palabra",
+     "codigo": "print('tolerante'.strip('te'))\nprint('tolerante'.removesuffix('te'))\n",
+     "salida": "oleran\ntoleran\n"
+    },
+    {
+     "titulo": "5. split(' ') con espacios repetidos",
+     "codigo": "print('a  b'.split(' '))\nprint('a  b'.split())\n",
+     "salida": "['a', '', 'b']\n['a', 'b']\n"
+    }
+   ],
+   "ver_tambien": [
+    "inmutable",
+    "convertir",
+    "find",
+    "strip",
+    "split"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "costo",
+   "tipo": "concepto",
+   "titulo": "Cuánto cuesta cada operación",
+   "resumen": "`len(s)` y `s[i]` son O(1). Buscar (`in`, `find`, `count`, `replace`) y cortar recorren la cadena: O(n). Como las cadenas son inmutables, `s = s + x` en un bucle copia todo cada vez; con `join` se copia una sola vez.",
+   "ejemplos": [
+    {
+     "titulo": "join frente a + en un bucle (mismo resultado)",
+     "codigo": "partes = []\nfor i in range(5):\n    partes.append(str(i))\ncon_join = ''.join(partes)\n\ncon_suma = ''\nfor i in range(5):\n    con_suma = con_suma + str(i)\nprint(con_join, con_suma, con_join == con_suma)\n",
+     "salida": "01234 01234 True\n"
+    }
+   ],
+   "notas": [
+    "CPython a veces optimiza `s += x`, pero no está garantizado (la documentación lo dice) y no conviene depender de eso."
+   ],
+   "ver_tambien": [
+    "join"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  }
+ ]
+}

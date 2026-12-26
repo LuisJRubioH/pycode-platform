@@ -19,6 +19,7 @@ from app.api.v1.endpoints import (
     datasets,
     ai,
     routes,
+    referencia,
 )
 
 api_router = APIRouter()
@@ -28,6 +29,7 @@ api_router.include_router(auth.router, prefix="/auth", tags=["authentication"])
 api_router.include_router(users.router, prefix="/users", tags=["users"])
 api_router.include_router(lessons.router, prefix="/lessons", tags=["lessons"])
 api_router.include_router(routes.router, prefix="/routes", tags=["routes"])
+api_router.include_router(referencia.router, prefix="/referencia", tags=["referencia"])
 api_router.include_router(exercises.router, prefix="/exercises", tags=["exercises"])
 api_router.include_router(
     code_execution.router, prefix="/execute", tags=["code execution"]

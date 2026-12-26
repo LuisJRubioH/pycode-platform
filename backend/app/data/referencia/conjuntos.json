@@ -1,0 +1,743 @@
+{
+ "tema": {
+  "slug": "conjuntos",
+  "titulo": "Conjuntos (set)",
+  "resumen": "Un conjunto guarda elementos **sin repetir y sin orden**. Preguntar si algo está (`x in s`) cuesta lo mismo con 10 que con un millón de elementos, y trae las operaciones de la teoría de conjuntos: unión, intersección y diferencia. Sus elementos deben ser *hashables* (inmutables)."
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "crear",
+    "pertenencia",
+    "recorrer",
+    "operadores",
+    "comprension"
+   ]
+  },
+  {
+   "titulo": "Métodos",
+   "entradas": [
+    "add",
+    "clear",
+    "copy",
+    "difference",
+    "difference_update",
+    "discard",
+    "intersection",
+    "intersection_update",
+    "isdisjoint",
+    "issubset",
+    "issuperset",
+    "pop",
+    "remove",
+    "symmetric_difference",
+    "symmetric_difference_update",
+    "union",
+    "update"
+   ]
+  },
+  {
+   "titulo": "frozenset",
+   "entradas": [
+    "frozenset"
+   ]
+  },
+  {
+   "titulo": "Patrones de los retos",
+   "entradas": [
+    "patron-duplicados",
+    "patron-faltantes"
+   ]
+  },
+  {
+   "titulo": "Errores comunes y costo",
+   "entradas": [
+    "errores",
+    "costo"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "crear",
+   "tipo": "concepto",
+   "titulo": "Crear un conjunto",
+   "resumen": "Con llaves y elementos, o con `set(...)` a partir de cualquier iterable (los repetidos desaparecen). El conjunto vacío es `set()`, porque `{}` es un diccionario.",
+   "ejemplos": [
+    {
+     "titulo": "Llaves, set() y el vacío",
+     "codigo": "primos = {2, 3, 5, 7, 3}\nprint(primos, len(primos))\nletras = set('banana')\nprint(sorted(letras))\nprint(type({}).__name__, type(set()).__name__)\ntry:\n    {[1, 2]}\nexcept TypeError as error:\n    print('TypeError:', error)\n",
+     "salida": "{2, 3, 5, 7} 4\n['a', 'b', 'n']\ndict set\nTypeError: unhashable type: 'list'\n"
+    }
+   ],
+   "notas": [
+    "Un conjunto no tiene posiciones: `s[0]` da `TypeError`. Si necesitas orden, conviértelo con `sorted(s)`."
+   ],
+   "ver_tambien": [
+    "pertenencia",
+    "frozenset"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "pertenencia",
+   "tipo": "operacion",
+   "titulo": "Pertenencia: x in s",
+   "resumen": "La operación estrella: saber si un elemento está, en tiempo constante en promedio. Es la razón para convertir una lista en conjunto antes de muchas búsquedas.",
+   "ejemplos": [
+    {
+     "titulo": "Buscar rápido entre muchos",
+     "codigo": "prohibidas = {'spam', 'oferta', 'gratis'}\nmensaje = 'oferta gratis solo hoy'\nprint([p for p in mensaje.split() if p in prohibidas])\nprint(4 in {1, 2, 3}, 4 not in {1, 2, 3})\n",
+     "salida": "['oferta', 'gratis']\nFalse True\n"
+    }
+   ],
+   "costo": "O(1) en promedio",
+   "ver_tambien": [
+    "costo",
+    "patron-duplicados"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "recorrer",
+   "tipo": "concepto",
+   "titulo": "Recorrer y ordenar",
+   "resumen": "Un `for` recorre los elementos en un orden que no debes suponer. Para un orden fijo, recorre `sorted(s)`.",
+   "ejemplos": [
+    {
+     "titulo": "Siempre en el mismo orden",
+     "codigo": "colores = {'rojo', 'azul', 'verde'}\nfor c in sorted(colores):\n    print(c)\nprint(sum({1, 2, 3}), max({4, 9, 1}), len(colores))\n",
+     "salida": "azul\nrojo\nverde\n6 9 3\n"
+    }
+   ],
+   "ver_tambien": [
+    "crear"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "operadores",
+   "tipo": "operacion",
+   "titulo": "Operaciones: | & - ^ y comparaciones",
+   "resumen": "`a | b` unión, `a & b` intersección, `a - b` lo de `a` que no está en `b`, `a ^ b` lo que está en uno solo. `<=` pregunta «es subconjunto» y `<` «subconjunto propio».",
+   "ejemplos": [
+    {
+     "titulo": "Las cuatro operaciones",
+     "codigo": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(a | b)\nprint(a & b)\nprint(a - b, b - a)\nprint(a ^ b)\nprint({1, 2} <= a, {1, 2} < {1, 2}, a == {4, 3, 2, 1})\n",
+     "salida": "{1, 2, 3, 4, 5}\n{3, 4}\n{1, 2} {5}\n{1, 2, 5}\nTrue False True\n"
+    }
+   ],
+   "notas": [
+    "Los operadores exigen conjuntos a ambos lados; los métodos (`union`, `intersection`…) aceptan cualquier iterable."
+   ],
+   "ver_tambien": [
+    "union",
+    "intersection",
+    "difference",
+    "symmetric_difference",
+    "issubset"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "comprension",
+   "tipo": "concepto",
+   "titulo": "Comprensión de conjunto",
+   "firma": "{expresion for elemento in iterable if condicion}",
+   "resumen": "Como la de lista, pero con llaves y sin repetidos.",
+   "ejemplos": [
+    {
+     "titulo": "Valores distintos",
+     "codigo": "palabras = ['Sol', 'sol', 'Mar', 'luna', 'MAR']\nprint(sorted({p.lower() for p in palabras}))\nprint({n % 3 for n in range(10)})\n",
+     "salida": "['luna', 'mar', 'sol']\n{0, 1, 2}\n"
+    }
+   ],
+   "ver_tambien": [
+    "crear"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "add",
+   "metodo": "add",
+   "tipo": "metodo",
+   "titulo": "add()",
+   "firma": "s.add(x)",
+   "resumen": "Agrega `x`. Si ya estaba, no pasa nada.",
+   "ejemplos": [
+    {
+     "titulo": "Agregar sin duplicar",
+     "codigo": "vistos = set()\nfor n in [3, 1, 3, 2, 1]:\n    vistos.add(n)\nprint(vistos, len(vistos))\n",
+     "salida": "{1, 2, 3} 3\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "update",
+    "remove"
+   ],
+   "costo": "O(1) en promedio",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "clear",
+   "metodo": "clear",
+   "tipo": "metodo",
+   "titulo": "clear()",
+   "firma": "s.clear()",
+   "resumen": "Quita todos los elementos.",
+   "ejemplos": [
+    {
+     "titulo": "Vaciar",
+     "codigo": "s = {1, 2, 3}\ns.clear()\nprint(s, len(s))\n",
+     "salida": "set() 0\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "copy",
+   "metodo": "copy",
+   "tipo": "metodo",
+   "titulo": "copy()",
+   "firma": "s.copy()",
+   "resumen": "Devuelve una copia superficial.",
+   "ejemplos": [
+    {
+     "titulo": "Copia independiente",
+     "codigo": "a = {1, 2}\nb = a.copy()\nb.add(3)\nprint(a, b)\n",
+     "salida": "{1, 2} {1, 2, 3}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `set` nuevo.",
+   "notas": [],
+   "ver_tambien": [],
+   "costo": "O(n)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "difference",
+   "metodo": "difference",
+   "tipo": "metodo",
+   "titulo": "difference()",
+   "firma": "s.difference(*otros)",
+   "resumen": "Lo que está en `s` y en ninguno de los otros. Igual que `s - otro`, pero acepta cualquier iterable.",
+   "ejemplos": [
+    {
+     "titulo": "Qué falta entregar",
+     "codigo": "inscritos = {'ana', 'luis', 'eva', 'bea'}\nentregaron = ['luis', 'bea']\nprint(sorted(inscritos.difference(entregaron)))\nprint(sorted(inscritos - set(entregaron)))\n",
+     "salida": "['ana', 'eva']\n['ana', 'eva']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `set` nuevo.",
+   "notas": [],
+   "ver_tambien": [
+    "difference_update",
+    "operadores"
+   ],
+   "costo": "O(len(s))",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "difference_update",
+   "metodo": "difference_update",
+   "tipo": "metodo",
+   "titulo": "difference_update()",
+   "firma": "s.difference_update(*otros)",
+   "resumen": "Como `difference`, pero cambia `s` en su lugar (igual que `s -= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "Quitar en el sitio",
+     "codigo": "pendientes = {1, 2, 3, 4}\npendientes.difference_update([2, 4])\nprint(pendientes)\n",
+     "salida": "{1, 3}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "difference"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "discard",
+   "metodo": "discard",
+   "tipo": "metodo",
+   "titulo": "discard()",
+   "firma": "s.discard(x)",
+   "resumen": "Quita `x` si está; si no está, **no** lanza error.",
+   "ejemplos": [
+    {
+     "titulo": "discard frente a remove",
+     "codigo": "s = {1, 2, 3}\ns.discard(2)\ns.discard(99)\nprint(s)\n",
+     "salida": "{1, 3}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "remove"
+   ],
+   "costo": "O(1) en promedio",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "intersection",
+   "metodo": "intersection",
+   "tipo": "metodo",
+   "titulo": "intersection()",
+   "firma": "s.intersection(*otros)",
+   "resumen": "Lo que está en `s` y en **todos** los otros. Igual que `s & otro`.",
+   "ejemplos": [
+    {
+     "titulo": "Lo que tienen en común",
+     "codigo": "python = {'ana', 'luis', 'eva'}\nestadistica = {'eva', 'bea', 'ana'}\nprint(sorted(python.intersection(estadistica)))\nprint({1, 2, 3}.intersection([2, 3, 4], (3, 9)))\n",
+     "salida": "['ana', 'eva']\n{3}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `set` nuevo.",
+   "notas": [],
+   "ver_tambien": [
+    "intersection_update",
+    "isdisjoint"
+   ],
+   "costo": "O(min(len(s), len(otro)))",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "intersection_update",
+   "metodo": "intersection_update",
+   "tipo": "metodo",
+   "titulo": "intersection_update()",
+   "firma": "s.intersection_update(*otros)",
+   "resumen": "Deja en `s` solo lo que también está en los otros (igual que `s &= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "Filtrar en el sitio",
+     "codigo": "candidatos = {1, 2, 3, 4, 5}\ncandidatos.intersection_update(range(3, 10))\nprint(candidatos)\n",
+     "salida": "{3, 4, 5}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "intersection"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "isdisjoint",
+   "metodo": "isdisjoint",
+   "tipo": "metodo",
+   "titulo": "isdisjoint()",
+   "firma": "s.isdisjoint(otro)",
+   "resumen": "`True` si no comparten ningún elemento.",
+   "ejemplos": [
+    {
+     "titulo": "¿Choca el horario?",
+     "codigo": "lunes = {8, 9, 10}\nprint(lunes.isdisjoint({14, 15}), lunes.isdisjoint([10, 11]))\n",
+     "salida": "True False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "intersection"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "issubset",
+   "metodo": "issubset",
+   "tipo": "metodo",
+   "titulo": "issubset()",
+   "firma": "s.issubset(otro)",
+   "resumen": "`True` si todos los elementos de `s` están en `otro` (igual que `s <= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "¿Cumple los requisitos?",
+     "codigo": "requisitos = {'python', 'sql'}\nhabilidades = {'python', 'sql', 'excel'}\nprint(requisitos.issubset(habilidades), {'r'}.issubset(habilidades))\n",
+     "salida": "True False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "issuperset",
+    "operadores"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "issuperset",
+   "metodo": "issuperset",
+   "tipo": "metodo",
+   "titulo": "issuperset()",
+   "firma": "s.issuperset(otro)",
+   "resumen": "`True` si `s` contiene todos los elementos de `otro` (igual que `s >= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "Al revés que issubset",
+     "codigo": "habilidades = {'python', 'sql', 'excel'}\nprint(habilidades.issuperset(['python', 'sql']), habilidades.issuperset({'java'}))\n",
+     "salida": "True False\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`True` o `False`.",
+   "notas": [],
+   "ver_tambien": [
+    "issubset"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "pop",
+   "metodo": "pop",
+   "tipo": "metodo",
+   "titulo": "pop()",
+   "firma": "s.pop()",
+   "resumen": "Quita y devuelve **algún** elemento: no se sabe cuál, porque el conjunto no tiene orden. Con el conjunto vacío lanza `KeyError`.",
+   "ejemplos": [
+    {
+     "titulo": "Sacar hasta vaciar",
+     "codigo": "s = {'a', 'b', 'c'}\nsacados = []\nwhile s:\n    sacados.append(s.pop())\nprint(sorted(sacados), s)\ntry:\n    s.pop()\nexcept KeyError as error:\n    print('KeyError:', error)\n",
+     "salida": "['a', 'b', 'c'] set()\nKeyError: 'pop from an empty set'\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un elemento del conjunto.",
+   "notas": [
+    "No uses `pop` si necesitas un elemento concreto: para eso, `remove` o `discard`."
+   ],
+   "ver_tambien": [
+    "remove",
+    "discard"
+   ],
+   "costo": "O(1)",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "remove",
+   "metodo": "remove",
+   "tipo": "metodo",
+   "titulo": "remove()",
+   "firma": "s.remove(x)",
+   "resumen": "Quita `x`. Si no está, lanza `KeyError`.",
+   "ejemplos": [
+    {
+     "titulo": "Quitar lo que debe estar",
+     "codigo": "s = {1, 2, 3}\ns.remove(1)\nprint(s)\ntry:\n    s.remove(99)\nexcept KeyError as error:\n    print('KeyError:', error)\n",
+     "salida": "{2, 3}\nKeyError: 99\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "discard",
+    "pop"
+   ],
+   "costo": "O(1) en promedio",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "symmetric_difference",
+   "metodo": "symmetric_difference",
+   "tipo": "metodo",
+   "titulo": "symmetric_difference()",
+   "firma": "s.symmetric_difference(otro)",
+   "resumen": "Lo que está en uno de los dos pero no en ambos. Igual que `s ^ otro`.",
+   "ejemplos": [
+    {
+     "titulo": "Diferencias entre dos inventarios",
+     "codigo": "ayer = {'pan', 'leche', 'huevos'}\nhoy = {'pan', 'queso', 'huevos'}\nprint(sorted(ayer.symmetric_difference(hoy)))\n",
+     "salida": "['leche', 'queso']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `set` nuevo.",
+   "notas": [],
+   "ver_tambien": [
+    "symmetric_difference_update"
+   ],
+   "costo": "O(len(s) + len(otro))",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "symmetric_difference_update",
+   "metodo": "symmetric_difference_update",
+   "tipo": "metodo",
+   "titulo": "symmetric_difference_update()",
+   "firma": "s.symmetric_difference_update(otro)",
+   "resumen": "Como `symmetric_difference`, pero cambia `s` en su lugar (igual que `s ^= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "Alternar elementos",
+     "codigo": "activos = {1, 2, 3}\nactivos.symmetric_difference_update({3, 4})\nprint(activos)\n",
+     "salida": "{1, 2, 4}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "symmetric_difference"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "union",
+   "metodo": "union",
+   "tipo": "metodo",
+   "titulo": "union()",
+   "firma": "s.union(*otros)",
+   "resumen": "Todo lo que está en `s` o en alguno de los otros. Igual que `s | otro`, pero acepta cualquier iterable.",
+   "ejemplos": [
+    {
+     "titulo": "Juntar sin repetir",
+     "codigo": "a = {1, 2}\nprint(a.union([2, 3], (4,)))\nprint(a)\n",
+     "salida": "{1, 2, 3, 4}\n{1, 2}\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "Un `set` nuevo.",
+   "notas": [],
+   "ver_tambien": [
+    "update",
+    "operadores"
+   ],
+   "costo": "O(len(s) + len(otros))",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "update",
+   "metodo": "update",
+   "tipo": "metodo",
+   "titulo": "update()",
+   "firma": "s.update(*otros)",
+   "resumen": "Agrega a `s` todos los elementos de los otros (igual que `s |= otro`).",
+   "ejemplos": [
+    {
+     "titulo": "Agregar muchos de una vez",
+     "codigo": "etiquetas = {'python'}\netiquetas.update(['datos', 'python'], {'ml'})\nprint(sorted(etiquetas))\n",
+     "salida": "['datos', 'ml', 'python']\n"
+    }
+   ],
+   "parametros": [],
+   "devuelve": "`None`.",
+   "notas": [],
+   "ver_tambien": [
+    "add",
+    "union"
+   ],
+   "costo": "",
+   "desde": "",
+   "usado_en": []
+  },
+  {
+   "slug": "frozenset",
+   "tipo": "relacionado",
+   "titulo": "frozenset: el conjunto inmutable",
+   "resumen": "Igual que `set` pero no se puede modificar, así que es hashable: sirve como clave de diccionario o como elemento de otro conjunto. Tiene los métodos que no modifican (`union`, `intersection`, `issubset`…).",
+   "ejemplos": [
+    {
+     "titulo": "Conjuntos como claves",
+     "codigo": "par = frozenset({'ana', 'luis'})\nequipos = {par: 'grupo 1'}\nprint(equipos[frozenset({'luis', 'ana'})])\nprint({frozenset({1, 2}), frozenset({2, 1})})\ntry:\n    par.add('eva')\nexcept AttributeError as error:\n    print('AttributeError:', error)\n",
+     "salida": "grupo 1\n{frozenset({1, 2})}\nAttributeError: 'frozenset' object has no attribute 'add'\n"
+    }
+   ],
+   "ver_tambien": [
+    "crear"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-duplicados",
+   "tipo": "patron",
+   "titulo": "¿Hay repetidos?",
+   "resumen": "Comparar el largo de la lista con el de su conjunto; o recorrer guardando lo visto para encontrar el primer repetido en una sola pasada.",
+   "ejemplos": [
+    {
+     "titulo": "Detectar y encontrar el primero",
+     "codigo": "def tiene_repetidos(l):\n    return len(l) != len(set(l))\n\ndef primer_repetido(l):\n    vistos = set()\n    for x in l:\n        if x in vistos:\n            return x\n        vistos.add(x)\n    return None\n\nprint(tiene_repetidos([1, 2, 3]), tiene_repetidos([1, 2, 1]))\nprint(primer_repetido([5, 3, 4, 3, 5]))\n",
+     "salida": "False True\n3\n"
+    }
+   ],
+   "ver_tambien": [
+    "pertenencia",
+    "add"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-faltantes",
+   "tipo": "patron",
+   "titulo": "Qué falta y qué sobra",
+   "resumen": "Con la diferencia en los dos sentidos se comparan dos listas: lo esperado que no llegó y lo que llegó sin esperarse.",
+   "ejemplos": [
+    {
+     "titulo": "Comparar pedido y entrega",
+     "codigo": "pedido = ['pan', 'leche', 'huevos', 'café']\nentrega = ['pan', 'café', 'azúcar']\np, e = set(pedido), set(entrega)\nprint('faltan:', sorted(p - e))\nprint('sobran:', sorted(e - p))\nprint('número que falta en 1..6:', set(range(1, 7)) - {1, 2, 4, 5, 6})\n",
+     "salida": "faltan: ['huevos', 'leche']\nsobran: ['azúcar']\nnúmero que falta en 1..6: {3}\n"
+    }
+   ],
+   "ver_tambien": [
+    "difference",
+    "symmetric_difference"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes",
+   "resumen": "Los tropiezos más frecuentes con conjuntos.",
+   "ejemplos": [
+    {
+     "titulo": "1. {} no es un conjunto vacío",
+     "codigo": "s = {}\ntry:\n    s.add(1)\nexcept AttributeError as error:\n    print('AttributeError:', error)\ns = set()\ns.add(1)\nprint(s)\n",
+     "salida": "AttributeError: 'dict' object has no attribute 'add'\n{1}\n"
+    },
+    {
+     "titulo": "2. Indexar un conjunto",
+     "codigo": "s = {1, 2, 3}\ntry:\n    s[0]\nexcept TypeError as error:\n    print('TypeError:', error)\nprint(sorted({3, 1, 2})[0])\n",
+     "salida": "TypeError: 'set' object is not subscriptable\n1\n"
+    },
+    {
+     "titulo": "3. set('palabra') separa en letras",
+     "codigo": "print(sorted(set('hola')))\nprint({'hola'}, set(['hola']))\n",
+     "salida": "['a', 'h', 'l', 'o']\n{'hola'} {'hola'}\n"
+    },
+    {
+     "titulo": "4. Esperar que se conserve el orden",
+     "codigo": "l = [3, 1, 3, 2]\nprint(list(dict.fromkeys(l)))\nprint(sorted(set(l)))\n",
+     "salida": "[3, 1, 2]\n[1, 2, 3]\n"
+    }
+   ],
+   "ver_tambien": [
+    "crear",
+    "recorrer"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "costo",
+   "tipo": "concepto",
+   "titulo": "Cuánto cuesta cada operación",
+   "resumen": "`x in s`, `add`, `remove` y `discard`: O(1) en promedio. Unión: O(len(a) + len(b)). Intersección: O(min(len(a), len(b))). Diferencia: O(len(a)). Construir `set(l)`: O(n).",
+   "ejemplos": [
+    {
+     "titulo": "Una lista larga convertida una vez",
+     "codigo": "datos = list(range(50_000))\nbuscados = [10, 49_999, 70_000]\nconjunto = set(datos)\nprint([b in conjunto for b in buscados])\n",
+     "salida": "[True, True, False]\n"
+    }
+   ],
+   "notas": [
+    "«En promedio» porque, en el peor caso, muchas colisiones de hash pueden llevarlo a O(n)."
+   ],
+   "ver_tambien": [
+    "pertenencia"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  }
+ ]
+}

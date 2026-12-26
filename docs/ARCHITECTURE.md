@@ -122,6 +122,7 @@ Tablas **sin RLS** por diseño: `certificates` (credencial compartible vía cód
 | `capstones` | list, `/{slug}` detail (sin hidden_tests), submissions |
 | `certificates` | issue (gate 403), download (PDF), verify/{code} (público) |
 | `datasets` | `/{slug}/csv` |
+| `referencia` | `/` (árbol de temas), `/{tema}` — Referencia de Python, pública y sin base de datos (JSON en `app/data/referencia/`, validados al arrancar; límite explícito de 100/min) |
 | `ai` | `/complete` — proxy LLM (Track 5): auth + rate limit 40/día + tope de tokens |
 
 Fuera de `/api/v1`, en `main.py`: `GET /health` (vivo), `GET /health/db` (`SELECT 1`, lo usa el keepalive) y **`GET /health/llm`** (`?ping=1` hace una llamada real al modelo). Este último es público y sin secretos: `degraded` = sin key, `unhealthy` = el modelo falla o **responde vacío** (y dice por qué), `healthy` = contestó.

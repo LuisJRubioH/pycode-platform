@@ -1,0 +1,56 @@
+"""
+Referencia de Python: material de consulta, publico y de solo lectura.
+
+El limite va escrito en cada endpoint: el `default_limits` del limiter no se
+aplica a las rutas incluidas bajo `/api/v1`.
+"""
+
+from fastapi import APIRouter, HTTPException, Request
+
+from app.core.rate_limit import limiter
+from app.schemas.referencia import EntradaIndice, GrupoIndice, TemaIndice
+from app.services.referencia_service import obtener_referencia
+
+router = APIRouter()
+
+
+# Sin y con slash final, por el rewrite de Vercel (ver endpoints/lessons.py).
+@router.get("", response_model=list[TemaIndice])
+@router.get("/", response_model=list[TemaIndice], include_in_schema=False)
+@limiter.limit("100/minute")
+async def listar_referencia(request: Request):
+    """Temas con sus grupos y entradas, para el panel lateral."""
+    indice = []
+    for slug, datos in obtener_referencia().items():
+        entradas = {e["slug"]: e for e in datos["entradas"]}
+        indice.append(
+            TemaIndice(
+                tema=slug,
+                titulo=datos["tema"]["titulo"],
+                grupos=[
+                    GrupoIndice(
+                        titulo=grupo["titulo"],
+                        entradas=[
+                            EntradaIndice(
+                                slug=s,
+                                titulo=entradas[s]["titulo"],
+                                tipo=entradas[s]["tipo"],
+                            )
+                            for s in grupo["entradas"]
+                        ],
+                    )
+                    for grupo in datos["grupos"]
+                ],
+            )
+        )
+    return indice
+
+
+@router.get("/{tema}")
+@limiter.limit("100/minute")
+async def ver_tema(tema: str, request: Request) -> dict:
+    """Un tema completo, tal como esta en su JSON."""
+    datos = obtener_referencia().get(tema)
+    if datos is None:
+        raise HTTPException(status_code=404, detail="Tema no encontrado")
+    return datos
