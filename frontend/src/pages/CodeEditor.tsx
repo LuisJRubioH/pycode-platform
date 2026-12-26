@@ -38,10 +38,24 @@ import EvaluationHistoryModal from '../components/EvaluationHistoryModal'
 import EvaluacionSocratica from '../components/EvaluacionSocratica'
 import Markdown from '../components/Markdown'
 import type { HiddenTest, RunStatus, RunTestsResult } from '@/sandbox'
+import { PYTHON_ID } from '../editor/python'
+import {
+  TEMAS_EDITOR,
+  buscarTema,
+  cargarTema,
+  guardarTema,
+  prepararMonaco,
+} from '../editor/temas'
 
 // El modo libre arranca vacio: es para el codigo propio del alumno (ejemplos
 // suyos o ejercicios de fuera de la plataforma), no para un ejemplo nuestro.
 const INITIAL_CODE = ''
+
+// Los colores por nivel de parentesis de Monaco taparian las llaves de las
+// f-strings, que tienen color propio en cada tema. Con la clave plana: la forma
+// anidada no llega al modelo, que ya esta creado. Va aparte porque los tipos de
+// Monaco solo declaran la anidada.
+const SIN_COLORES_POR_NIVEL = { 'bracketPairColorization.enabled': false }
 
 const CLAVE_CONTEXTO_PLEGADO = 'pycode:editor:contexto-plegado'
 
@@ -155,7 +169,8 @@ const CodeEditor: React.FC = () => {
   const [expectedOutput, setExpectedOutput] = useState('')
   const [isRunning, setIsRunning] = useState(false)
   const [sandboxStatus, setSandboxStatus] = useState<RunStatus>('idle')
-  const [theme, setTheme] = useState('vs-dark')
+  const [theme, setTheme] = useState(cargarTema)
+  const paleta = buscarTema(theme).paleta
   const [fontSize, setFontSize] = useState(14)
   const [minimap, setMinimap] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
@@ -977,15 +992,26 @@ const CodeEditor: React.FC = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Tema</label>
+                    <label
+                      htmlFor="tema-editor"
+                      className="block text-xs font-medium text-slate-600 mb-1"
+                    >
+                      Tema
+                    </label>
                     <select
+                      id="tema-editor"
                       value={theme}
-                      onChange={(e) => setTheme(e.target.value)}
+                      onChange={(e) => {
+                        setTheme(e.target.value)
+                        guardarTema(e.target.value)
+                      }}
                       className="w-full text-sm border-slate-300 rounded focus:ring-primary-500 focus:border-primary-500 p-1.5 border"
                     >
-                      <option value="vs-dark">Oscuro (vs-dark)</option>
-                      <option value="light">Claro (light)</option>
-                      <option value="hc-black">Alto contraste</option>
+                      {TEMAS_EDITOR.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.nombre}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -1275,14 +1301,22 @@ const CodeEditor: React.FC = () => {
             flex-1 SOLO desde lg (incidente 2026-11-03): apilados, flex-1 pone
             la base en 0 y anula el alto, y el editor medía 5px en movil y
             tablet; no se veia en absoluto. En fila es lo que reparte el ancho. */}
-        <div className="h-[60dvh] min-h-[18rem] min-w-0 lg:h-auto lg:min-h-0 lg:flex-1">
+        {/* El fondo del tema desde antes de que cargue Monaco: sin el, el
+            hueco salia en blanco hasta que llegaba el editor oscuro. */}
+        <div
+          className="h-[60dvh] min-h-[18rem] min-w-0 lg:h-auto lg:min-h-0 lg:flex-1"
+          style={{ backgroundColor: paleta.fondo }}
+        >
           <Editor
             height="100%"
-            defaultLanguage="python"
+            defaultLanguage={PYTHON_ID}
             value={code}
             onChange={(value) => setCode(value || '')}
             theme={theme}
+            beforeMount={prepararMonaco}
+            loading={<span style={{ color: paleta.texto }}>Cargando editor...</span>}
             options={{
+              ...SIN_COLORES_POR_NIVEL,
               minimap: { enabled: minimap },
               fontSize,
               fontFamily: 'JetBrains Mono, monospace',

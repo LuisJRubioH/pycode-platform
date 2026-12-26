@@ -8,8 +8,22 @@ import CodeEditor from './CodeEditor'
 // valor del editor para poder afirmar que el starter code cambia.
 vi.mock('@monaco-editor/react', () => ({
   __esModule: true,
-  default: ({ value }: { value: string }) => (
-    <textarea data-testid="monaco" value={value} readOnly />
+  default: ({
+    value,
+    theme,
+    defaultLanguage,
+  }: {
+    value: string
+    theme?: string
+    defaultLanguage?: string
+  }) => (
+    <textarea
+      data-testid="monaco"
+      data-tema={theme}
+      data-lenguaje={defaultLanguage}
+      value={value}
+      readOnly
+    />
   ),
   useMonaco: () => null,
 }))
@@ -631,5 +645,44 @@ describe('CodeEditor — salida en vivo (issue #32)', () => {
     act(() => emitir(['rezagada']))
     await new Promise((r) => setTimeout(r, 150))
     expect(screen.queryByText(/rezagada/)).not.toBeInTheDocument()
+  })
+})
+
+describe('CodeEditor — tema del editor', () => {
+  beforeEach(() => {
+    getMock.mockReset()
+    localStorage.clear()
+  })
+
+  const temaActivo = () => screen.getByTestId('monaco').getAttribute('data-tema')
+
+  it('usa One Dark y el resaltador propio por defecto', () => {
+    renderEditor('/editor')
+    expect(temaActivo()).toBe('pycode-one-dark')
+    expect(screen.getByTestId('monaco')).toHaveAttribute('data-lenguaje', 'python-pycode')
+  })
+
+  it('el selector ofrece los cinco temas y recuerda el elegido', async () => {
+    const user = userEvent.setup()
+    const primera = renderEditor('/editor')
+    await user.click(screen.getByTitle('Configuracion'))
+
+    const selector = screen.getByLabelText('Tema')
+    expect(
+      Array.from((selector as HTMLSelectElement).options).map((o) => o.textContent)
+    ).toEqual(['One Dark', 'Monokai', 'Dracula', 'Claro', 'Alto contraste'])
+    await user.selectOptions(selector, 'Dracula')
+    expect(temaActivo()).toBe('pycode-dracula')
+    expect(localStorage.getItem('pycode:editor:tema')).toBe('pycode-dracula')
+
+    primera.unmount()
+    renderEditor('/editor')
+    expect(temaActivo()).toBe('pycode-dracula')
+  })
+
+  it('un valor guardado que ya no existe vuelve a One Dark', () => {
+    localStorage.setItem('pycode:editor:tema', 'vs-dark')
+    renderEditor('/editor')
+    expect(temaActivo()).toBe('pycode-one-dark')
   })
 })
