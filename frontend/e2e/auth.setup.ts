@@ -1,4 +1,4 @@
-import { test as setup } from '@playwright/test'
+import { test as setup, expect } from '@playwright/test'
 
 /**
  * Global setup que registra (idempotente) y logea un user E2E y guarda
@@ -28,7 +28,16 @@ setup('authenticate E2E user once', async ({ page }) => {
   await page.fill('input[type=email]', E2E_USER.email)
   await page.fill('input[type=password]', E2E_USER.password)
   await page.click('button[type=submit]')
-  await page.waitForURL(/\/(dashboard|$)/, { timeout: 15_000 })
+  await page.waitForURL(/\/(dashboard|elige-ruta|$)/, { timeout: 15_000 })
+
+  // Con ruta elegida, /dashboard y /lessons no redirigen a /elige-ruta. Se usa
+  // "python" porque los demas specs trabajan con el Track 1.
+  const token = await page.evaluate(() => localStorage.getItem('pycode_access_token'))
+  const elegida = await page.request.put(`${API_BASE}/users/me/route`, {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { route: 'python' },
+  })
+  expect(elegida.ok()).toBeTruthy()
 
   // Persiste cookies + localStorage al archivo
   await page.context().storageState({ path: AUTH_FILE })

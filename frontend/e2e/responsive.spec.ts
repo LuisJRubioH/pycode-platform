@@ -22,6 +22,7 @@ const RUTAS = [
   '/editor',
   '/lessons',
   '/dashboard',
+  '/elige-ruta',
   '/register',
   '/forgot-password',
   '/reset-password?token=prueba',
@@ -36,13 +37,60 @@ const USUARIO = {
   last_login: null,
 }
 
+// Titulos largos a proposito: son los que pueden desbordar en movil.
+const RUTA = {
+  slug: 'analisis-datos',
+  titulo: 'Analisis de datos',
+  descripcion: 'NumPy, pandas, visualizacion, EDA y estadistica descriptiva con Python.',
+  requiere: 'python',
+  tracks: [{ track: 'track-2', titulo: 'Track 2 · Analisis de datos', opcional: false }],
+  lecciones_total: 1,
+  lecciones_completadas: 0,
+}
+const LECCION = {
+  id: 1,
+  title: 'Comprensiones y Manejo de Errores',
+  description: 'Descripcion de una leccion de prueba para medir el ancho de la pagina.',
+  difficulty: 'intermediate',
+  category: 'data-science',
+  track: 'track-2',
+  order: 1,
+  estimated_duration: 20,
+  progress: 50,
+  status: 'in_progress',
+}
+
+// Con un capstone de titulo largo: es lo que desbordaba la tarjeta en movil.
+const TRACK = {
+  track: 'track-2',
+  title: 'Track 2 · Analisis de datos',
+  lessons_total: 11,
+  lessons_completed: 1,
+  exercises_total: 33,
+  exercises_completed: 3,
+  capstone_slug: 'track-2-eda-cafecito',
+  capstone_title: 'EDA del cafecito: ventas, sucursales y productos de toda la cadena',
+  capstone_status: null,
+  capstone_tests_passed: null,
+  capstone_tests_total: null,
+  certificate_unlocked: false,
+}
+
 async function prepararPagina(page: Page) {
   await page.route('**/api/v1/**', (route) => {
     const url = route.request().url()
     let body: unknown = {}
-    if (url.includes('/users/me')) body = USUARIO
+    if (url.includes('/users/me/route')) body = { route: RUTA.slug }
+    else if (url.includes('/users/me')) body = USUARIO
+    else if (url.includes('/routes')) body = { rutas: [RUTA], sugerida: RUTA.slug }
+    else if (url.includes('/lessons?route='))
+      body = { route: RUTA.slug, lessons: [LECCION], antes_de_empezar: [LECCION] }
     else if (url.includes('/lessons')) body = []
-    else if (url.includes('/progress')) body = { items: [], tracks: [] }
+    else if (url.includes('/progress/track-status')) body = [TRACK]
+    else if (url.includes('/progress/recent-activity')) body = []
+    else if (url.includes('/progress/code-quality')) body = { points: [], summary: { count: 0 } }
+    else if (url.includes('/elo/ratings')) body = { tracks: [], domains: [] }
+    else if (url.includes('/progress')) body = {}
     return route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -89,6 +137,10 @@ for (const ruta of RUTAS) {
       await page.goto(ruta, { waitUntil: 'networkidle' })
       // Monaco se carga del CDN; medir antes de que monte da un falso verde.
       await page.waitForTimeout(2500)
+      // Sin esto se mediria una pagina rota o sin las tarjetas de track.
+      if (ruta === '/dashboard') {
+        await expect(page.getByText(TRACK.capstone_title)).toBeVisible()
+      }
 
       const medida = await desbordes(page)
       expect(

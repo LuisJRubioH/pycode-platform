@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { BookOpen, Code2, MessageSquare, Trophy, Flame, Target, TrendingUp, Award, BrainCircuit, CheckCircle2, Lock, Download } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { api } from '../services/api'
+import { getRutas, useRutaActiva } from '../services/rutas'
 import { useAuthStore } from '../stores/authStore'
 import ELODashboard from '../components/ELODashboard'
 import EloTracks from '../components/EloTracks'
@@ -56,6 +57,11 @@ const Dashboard: React.FC = () => {
   const [tracks, setTracks] = useState<TrackStatus[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [downloadingTrack, setDownloadingTrack] = useState<string | null>(null)
+  const route = useRutaActiva()
+  const [routeTitle, setRouteTitle] = useState('')
+  // Los 7 tracks: se piden solo si el usuario quiere verlos.
+  const [allTracks, setAllTracks] = useState<TrackStatus[] | null>(null)
+  const [showAllTracks, setShowAllTracks] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -63,8 +69,8 @@ const Dashboard: React.FC = () => {
         const [statsRes, activityRes, lessonsRes, tracksRes] = await Promise.all([
           api.get('/progress/stats'),
           api.get('/progress/recent-activity'),
-          api.get('/lessons'),
-          api.get('/progress/track-status'),
+          api.get(route ? `/lessons?route=${route}` : '/lessons'),
+          api.get(route ? `/progress/track-status?route=${route}` : '/progress/track-status'),
         ])
 
         if (statsRes.ok) {
@@ -74,7 +80,8 @@ const Dashboard: React.FC = () => {
           setRecentActivity(await activityRes.json())
         }
         if (lessonsRes.ok) {
-          const lessons = await lessonsRes.json()
+          const data = await lessonsRes.json()
+          const lessons: Lesson[] = route ? data.lessons : data
           // Only take lessons that are not fully completed for 'next Lessons'
           const next = lessons.filter((l: Lesson) => l.status !== 'completed').slice(0, 3)
           setNextLessons(next)
@@ -90,7 +97,30 @@ const Dashboard: React.FC = () => {
     }
 
     fetchData()
-  }, [])
+  }, [route])
+
+  useEffect(() => {
+    if (!route) return
+    getRutas().then((data) => {
+      setRouteTitle(data?.rutas.find((r) => r.slug === route)?.titulo ?? '')
+    })
+  }, [route])
+
+  const toggleAllTracks = async () => {
+    if (!showAllTracks && !allTracks) {
+      try {
+        const res = await api.get('/progress/track-status')
+        if (!res.ok) throw new Error('track-status')
+        setAllTracks(await res.json())
+      } catch {
+        toast.error('No se pudieron cargar todos los tracks')
+        return
+      }
+    }
+    setShowAllTracks(!showAllTracks)
+  }
+
+  const visibleTracks = showAllTracks && allTracks ? allTracks : tracks
 
   const handleDownloadCertificate = async (track: string) => {
     setDownloadingTrack(track)
@@ -135,8 +165,18 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-8">
+      {route && (
+        <p className="text-sm text-slate-600">
+          Ruta: <span className="font-semibold text-slate-900">{routeTitle || route}</span>
+          {' · '}
+          <Link to="/elige-ruta" className="text-primary-600 hover:text-primary-500 font-medium">
+            Cambiar
+          </Link>
+        </p>
+      )}
+
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
           <p className="text-slate-600 mt-1">Bienvenido de vuelta {user?.username}, ¡sigue aprendiendo!</p>
@@ -238,14 +278,25 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {tracks.length > 0 && (
+      {visibleTracks.length > 0 && (
         <section className="space-y-4">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900">Tu Track</h2>
-            <p className="text-slate-600">Progreso global y estado del capstone que desbloquea el certificado.</p>
+          <div className="flex items-end justify-between flex-wrap gap-2">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">Tu Track</h2>
+              <p className="text-slate-600">Progreso global y estado del capstone que desbloquea el certificado.</p>
+            </div>
+            {route && (
+              <button
+                type="button"
+                onClick={toggleAllTracks}
+                className="text-sm font-medium text-primary-600 hover:text-primary-500"
+              >
+                {showAllTracks ? 'Ver solo mi ruta' : 'Ver todos los tracks'}
+              </button>
+            )}
           </div>
           <div className="grid md:grid-cols-2 gap-4">
-            {tracks.map((track) => {
+            {visibleTracks.map((track) => {
               const lessonsPct = track.lessons_total
                 ? Math.round((track.lessons_completed / track.lessons_total) * 100)
                 : 0
@@ -253,7 +304,7 @@ const Dashboard: React.FC = () => {
                 ? Math.round((track.exercises_completed / track.exercises_total) * 100)
                 : 0
               return (
-                <article key={track.track} className="card p-6 space-y-4">
+                <article key={track.track} className="card p-6 space-y-4 min-w-0">
                   <div className="flex items-start justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-semibold text-slate-900">{track.title}</h3>
                     {track.certificate_unlocked ? (

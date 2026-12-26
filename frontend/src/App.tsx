@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Layout from './components/Layout'
+import RequiereRuta from './components/RequiereRuta'
 import './index.css'
 
 // Cada pagina se descarga al visitarla. Antes todo iba en un unico JS de
@@ -23,6 +24,7 @@ const TutorChat = lazy(() => import('./pages/TutorChat'))
 const Challenges = lazy(() => import('./pages/Challenges'))
 const Puzzles = lazy(() => import('./pages/Puzzles'))
 const InterviewProblems = lazy(() => import('./pages/InterviewProblems'))
+const EligeRuta = lazy(() => import('./pages/EligeRuta'))
 
 function CargandoPagina() {
   return (
@@ -81,6 +83,12 @@ const pagina = (Pagina: React.ComponentType) => (
   </LimiteConRuta>
 )
 
+// Con clave propia: sin ella React reutilizaria el guardia al pasar de una
+// pagina a otra y no volveria a consultar la ruta.
+const paginaConRuta = (clave: string, Pagina: React.ComponentType) => (
+  <RequiereRuta key={clave}>{pagina(Pagina)}</RequiereRuta>
+)
+
 function App() {
   return (
     <>
@@ -92,9 +100,10 @@ function App() {
           <Route path="register" element={pagina(Register)} />
           <Route path="forgot-password" element={pagina(ForgotPassword)} />
           <Route path="reset-password" element={pagina(ResetPassword)} />
-          <Route path="dashboard" element={pagina(Dashboard)} />
+          <Route path="dashboard" element={paginaConRuta('dashboard', Dashboard)} />
+          <Route path="elige-ruta" element={pagina(EligeRuta)} />
           <Route path="editor" element={pagina(CodeEditor)} />
-          <Route path="lessons" element={pagina(Lessons)} />
+          <Route path="lessons" element={paginaConRuta('lessons', Lessons)} />
           <Route path="lessons/:lessonId" element={pagina(LessonDetail)} />
           <Route path="competencias" element={pagina(Competencies)} />
           <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
