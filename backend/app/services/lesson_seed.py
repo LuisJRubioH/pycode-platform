@@ -17782,88 +17782,202 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "funciones de activacion dan no-linealidad."
         ),
         content=(
-            "# DL 1: la neurona y el forward pass\n\n"
-            "Bienvenido al **Track 4 (Deep Learning)**. Antes de tocar "
-            "PyTorch vas a entender que hace una red neuronal por "
-            "dentro, y lo vas a construir con **numpy puro** (el mismo "
-            "que ya usaste en Data Science). Una red no es magia: es "
-            "multiplicacion de matrices + una funcion no lineal, "
-            "repetido en capas.\n\n"
-            "## La neurona\n\n"
-            "Una **neurona** toma un vector de entradas `x`, lo combina "
-            "linealmente con unos **pesos** `w` y un **sesgo** `b`, y "
-            "pasa el resultado por una **funcion de activacion** `f`:\n\n"
-            "```\n"
-            "z = w . x + b        (combinacion lineal, un escalar)\n"
-            "a = f(z)             (activacion)\n"
-            "```\n\n"
-            "Con varias neuronas en paralelo (una **capa**), los pesos "
-            "pasan a ser una matriz `W` y el calculo se vectoriza para "
-            "un **batch** de muestras `X` de una sola vez:\n\n"
+            "## La neurona y la capa densa\n"
+            "\n"
+            "Una **neurona** recibe un vector x ∈ ℝᵈ, calcula una combinación lineal\n"
+            "z = wᵀx + b (w son los **pesos** y b el **sesgo**) y le aplica una función de\n"
+            "**activación** g: a = g(z). Una **capa densa** son m neuronas en paralelo; con los\n"
+            "pesos en una matriz W de tamaño d × m y los sesgos en b ∈ ℝᵐ, para un lote de n casos\n"
+            "en la matriz X (n × d):\n"
+            "\n"
+            "    Z = XW + b   (n × m),     A = g(Z),\n"
+            "\n"
+            "donde b se suma a cada fila (difusión de NumPy) y g se aplica entrada por entrada.\n"
+            "Ese XW + b es la operación más repetida del aprendizaje profundo.\n"
+            "\n"
+            "**Proposición 1.** Sin activaciones no lineales, apilar capas no agrega nada: la\n"
+            "composición de capas afines es una capa afín.\n"
+            "\n"
+            "*Demostración.* (XW₁ + b₁)W₂ + b₂ = X(W₁W₂) + (b₁W₂ + b₂), que es de la forma XW + b con\n"
+            "W = W₁W₂ y b = b₁W₂ + b₂. Por inducción, vale para cualquier número de capas. ∎\n"
+            "\n"
+            "Por eso entre capa y capa va una activación no lineal: sin ella, una red de cien\n"
+            "capas solo puede dibujar fronteras rectas.\n"
+            "\n"
             "```python\n"
             "import numpy as np\n"
-            "Z = X @ W + b        # X: (n_muestras, n_features)\n"
-            "                     # W: (n_features, n_units)\n"
-            "                     # b: (n_units,)  -> broadcasting\n"
-            "                     # Z: (n_muestras, n_units)\n"
-            "A = f(Z)\n"
-            "```\n\n"
-            "El operador `@` es el producto matricial. Ese `X @ W + b` "
-            "es **el forward pass de una capa densa**, la operacion mas "
-            "repetida en todo el deep learning.\n\n"
-            "## Funciones de activacion\n\n"
-            "Sin activacion, apilar capas seria inutil: la composicion "
-            "de funciones lineales es otra funcion lineal. La "
-            "**no-linealidad** es lo que permite a la red aprender "
-            "relaciones complejas.\n\n"
-            "### Sigmoid\n\n"
-            "Aplasta cualquier numero al rango `(0, 1)`. Util para "
-            "probabilidades en la capa de salida.\n\n"
+            "\n"
+            "rng = np.random.default_rng(0)\n"
+            "X = rng.normal(size=(5, 3))                    # 5 casos, 3 variables\n"
+            "W1, b1 = rng.normal(size=(3, 4)), rng.normal(size=4)\n"
+            "W2, b2 = rng.normal(size=(4, 2)), rng.normal(size=2)\n"
+            "dos_capas = (X @ W1 + b1) @ W2 + b2            # sin activación\n"
+            "una_capa = X @ (W1 @ W2) + (b1 @ W2 + b2)\n"
+            "print(\"forma de la salida:\", dos_capas.shape)\n"
+            "print(\"dos capas lineales = una capa:\", np.allclose(dos_capas, una_capa))\n"
             "```\n"
-            "sigmoid(z) = 1 / (1 + e^-z)\n"
-            "  sigmoid(0)   = 0.5\n"
-            "  sigmoid(+inf) -> 1\n"
-            "  sigmoid(-inf) -> 0\n"
-            "```\n\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "forma de la salida: (5, 2)\n"
+            "dos capas lineales = una capa: True\n"
+            "```\n"
+            "\n"
+            "## Sigmoide y tanh\n"
+            "\n"
+            "La **sigmoide** σ(z) = 1/(1 + e⁻ᶻ) lleva ℝ al intervalo (0, 1); se usa en la salida\n"
+            "de un clasificador binario para dar una probabilidad. La **tangente hiperbólica**\n"
+            "tanh(z) = (eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ) lleva ℝ a (−1, 1).\n"
+            "\n"
+            "**Proposición 2.** σ′(z) = σ(z)(1 − σ(z)), su máximo es σ′(0) = 1/4, y\n"
+            "tanh(z) = 2σ(2z) − 1.\n"
+            "\n"
+            "*Demostración.* σ(z) = (1 + e⁻ᶻ)⁻¹, así que σ′(z) = e⁻ᶻ/(1 + e⁻ᶻ)². Como\n"
+            "1 − σ(z) = e⁻ᶻ/(1 + e⁻ᶻ), el producto σ(z)(1 − σ(z)) es exactamente esa expresión. El\n"
+            "producto s(1 − s) con s ∈ (0, 1) es máximo en s = 1/2, es decir en z = 0, y vale 1/4.\n"
+            "Para la tercera: 2σ(2z) − 1 = (2 − 1 − e⁻²ᶻ)/(1 + e⁻²ᶻ) = (1 − e⁻²ᶻ)/(1 + e⁻²ᶻ);\n"
+            "multiplicando arriba y abajo por eᶻ queda (eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ) = tanh(z). ∎\n"
+            "\n"
+            "Con |z| grande las dos se **saturan**: la curva se aplana y la derivada se acerca a\n"
+            "0. En el cómputo hay otro detalle: con z muy negativo, e⁻ᶻ desborda a infinito. En la\n"
+            "sigmoide el resultado todavía sale 0, pero en otros cálculos, como la softmax de la\n"
+            "última sección, el desborde termina en nan. Una forma estable usa σ(z) = eᶻ/(1 + eᶻ) cuando z < 0, que da el mismo valor sin calcular\n"
+            "exponenciales enormes.\n"
+            "\n"
             "```python\n"
-            "def sigmoid(z):\n"
-            "    return 1.0 / (1.0 + np.exp(-z))\n"
-            "```\n\n"
-            "### ReLU\n\n"
-            "`relu(z) = max(0, z)`. Cero para negativos, identidad para "
-            "positivos. Es la activacion por defecto en las capas "
-            "ocultas modernas: barata y no satura para valores "
-            "positivos.\n\n"
+            "import numpy as np\n"
+            "\n"
+            "def sigmoide(z):\n"
+            "    return 1 / (1 + np.exp(-z))\n"
+            "\n"
+            "z = np.array([-2.0, 0.0, 2.0])\n"
+            "s = sigmoide(z)\n"
+            "h = 1e-6\n"
+            "print(\"sigma:\", s.round(4))\n"
+            "print(\"derivada numérica:\", ((sigmoide(z + h) - sigmoide(z - h)) / (2 * h)).round(6))\n"
+            "print(\"sigma (1 - sigma):\", (s * (1 - s)).round(6))\n"
+            "print(\"tanh = 2 sigma(2z) - 1:\", np.allclose(np.tanh(z), 2 * sigmoide(2 * z) - 1))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "sigma: [0.1192 0.5    0.8808]\n"
+            "derivada numérica: [0.104994 0.25     0.104994]\n"
+            "sigma (1 - sigma): [0.104994 0.25     0.104994]\n"
+            "tanh = 2 sigma(2z) - 1: True\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Sigmoide numéricamente estable.** Calcula σ(z) sin desbordes para cualquier z.\n"
+            "\n"
+            "## ReLU y el gradiente que se desvanece\n"
+            "\n"
+            "La **ReLU**, g(z) = max(0, z), es la activación por defecto en capas ocultas. Su\n"
+            "derivada es 1 si z > 0 y 0 si z < 0 (en z = 0 no es derivable; por convención se usa\n"
+            "0). No se satura para z positivo y es baratísima de calcular.\n"
+            "\n"
+            "¿Por qué importa la saturación? En una red de k capas, el gradiente respecto a los\n"
+            "pesos de las primeras capas incluye, por la regla de la cadena (DL 3), un producto\n"
+            "de k derivadas de activaciones. Con sigmoide, cada una es a lo sumo 1/4, así que ese\n"
+            "factor es a lo sumo (1/4)ᵏ: con 10 capas, menos de 10⁻⁶. Es el **problema del\n"
+            "gradiente que se desvanece** (Hochreiter, 1991; Glorot y Bengio, 2010): las primeras\n"
+            "capas casi no aprenden. Con ReLU, las unidades activas tienen derivada exactamente 1.\n"
+            "El precio es que una unidad con z < 0 para todos los casos tiene derivada 0 siempre\n"
+            "y deja de aprender (una «ReLU muerta»).\n"
+            "\n"
+            "![Sigmoide, tanh y ReLU con sus derivadas](/lecciones/dl-01-neurona/dl01_activaciones.png)\n"
+            "\n"
+            "*La derivada de la sigmoide alcanza su máximo, 1/4, en z = 0 y se acerca a 0 cuando |z| crece; la de tanh llega a 1 en z = 0; la de ReLU vale 1 para todo z positivo.*\n"
+            "\n"
+            "![Cota del producto de derivadas de la sigmoide según el número de capas, en escala logarítmica](/lecciones/dl-01-neurona/dl01_desvanecimiento.png)\n"
+            "\n"
+            "*Cada capa con sigmoide multiplica el gradiente por un número no mayor que 1/4. Con 10 capas el factor es menor que una millonésima.*\n"
+            "\n"
             "```python\n"
-            "def relu(z):\n"
-            "    return np.maximum(0.0, z)\n"
-            "```\n\n"
-            "### tanh\n\n"
-            "Parecida a sigmoid pero centrada en 0, rango `(-1, 1)`. "
-            "`np.tanh(z)` ya viene en numpy.\n\n"
-            "## Por que numpy y no PyTorch (todavia)\n\n"
-            "PyTorch automatiza el calculo de gradientes (lo veras "
-            "pronto), pero **el forward pass es exactamente esto**: "
-            "`X @ W + b` y una activacion. Construirlo a mano en numpy "
-            "te da la intuicion que despues PyTorch te esconde. Cuando "
-            "pasemos al framework, no sera una caja negra.\n\n"
-            "## Errores comunes\n\n"
-            "1. **Dimensiones de W al reves** — si `X` es `(n, features)`, "
-            "entonces `W` debe ser `(features, units)`. Si las inviertes, "
-            "`@` lanza un error de shapes.\n"
-            "2. **Olvidar el sesgo** — `b` se suma por broadcasting sobre "
-            "cada muestra del batch; su shape es `(units,)`.\n"
-            "3. **Aplicar la activacion antes de sumar b** — el orden es "
-            "`f(X @ W + b)`, no `f(X @ W) + b`.\n"
-            "4. **Creer que sin activacion la red es mas potente** — sin "
-            "no-linealidad, 10 capas equivalen a 1.\n\n"
-            "## Resumen\n\n"
-            "- Una neurona: `a = f(w . x + b)`.\n"
-            "- Una capa densa vectorizada: `A = f(X @ W + b)`.\n"
-            "- `sigmoid` -> (0,1), `relu` -> max(0, z), `tanh` -> "
-            "(-1,1).\n"
-            "- La activacion aporta la no-linealidad; sin ella apilar "
-            "capas no sirve.\n"
+            "import numpy as np\n"
+            "\n"
+            "relu = lambda z: np.maximum(0.0, z)\n"
+            "drelu = lambda z: (z > 0).astype(float)\n"
+            "z = np.array([-3.0, -0.5, 0.0, 0.5, 3.0])\n"
+            "print(\"ReLU:     \", relu(z))\n"
+            "print(\"derivada: \", drelu(z))\n"
+            "print(\"(1/4)^10 =\", 0.25 ** 10)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "ReLU:      [0.  0.  0.  0.5 3. ]\n"
+            "derivada:  [0. 0. 0. 1. 1.]\n"
+            "(1/4)^10 = 9.5367431640625e-07\n"
+            "```\n"
+            "\n"
+            "## Softmax para varias clases\n"
+            "\n"
+            "Con K clases, la capa de salida produce K números z₁, …, z_K (los **logits**) y la\n"
+            "**softmax** los convierte en probabilidades:\n"
+            "\n"
+            "    softmax(z)ₖ = exp(zₖ) / Σⱼ exp(zⱼ).\n"
+            "\n"
+            "Son positivas y suman 1. Con K = 2 equivale a la sigmoide aplicada a z₁ − z₂.\n"
+            "\n"
+            "**Proposición 3.** softmax(z + c·1) = softmax(z) para cualquier constante c.\n"
+            "\n"
+            "*Demostración.* exp(zₖ + c)/Σⱼ exp(zⱼ + c) = eᶜ exp(zₖ)/(eᶜ Σⱼ exp(zⱼ)), y eᶜ se\n"
+            "cancela. ∎\n"
+            "\n"
+            "Esa invariancia es la clave del cálculo estable: se resta el máximo, m = maxⱼ zⱼ,\n"
+            "antes de exponenciar. Así el mayor exponente es 0 y ningún exp desborda, sin\n"
+            "cambiar el resultado.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "def softmax_ingenua(z):\n"
+            "    e = np.exp(z)\n"
+            "    return e / e.sum()\n"
+            "\n"
+            "def softmax(z):\n"
+            "    e = np.exp(z - z.max())\n"
+            "    return e / e.sum()\n"
+            "\n"
+            "z = np.array([2.0, 1.0, 0.1])\n"
+            "print(\"softmax:\", softmax(z).round(4), \"| suma:\", softmax(z).sum())\n"
+            "print(\"igual tras sumar 100:\", np.allclose(softmax(z), softmax(z + 100)))\n"
+            "grande = np.array([1000.0, 999.0, 998.0])\n"
+            "with np.errstate(over=\"ignore\", invalid=\"ignore\"):\n"
+            "    print(\"ingenua con logits grandes:\", softmax_ingenua(grande))\n"
+            "print(\"estable con logits grandes:\", softmax(grande).round(4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "softmax: [0.659  0.2424 0.0986] | suma: 1.0\n"
+            "igual tras sumar 100: True\n"
+            "ingenua con logits grandes: [nan nan nan]\n"
+            "estable con logits grandes: [0.6652 0.2447 0.09  ]\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Softmax estable por filas.** Convierte una matriz de logits en probabilidades, fila por fila, sin desbordes.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **Apilar capas sin activación** esperando un modelo no lineal: el resultado sigue siendo XW + b.\n"
+            "2. **Calcular la sigmoide o la softmax de forma ingenua**: con logits grandes aparecen inf y nan.\n"
+            "3. **Usar sigmoide en capas ocultas profundas**: el gradiente se desvanece; ReLU es la opción por defecto.\n"
+            "4. **Confundir las formas**: X es n × d, W es d × m y b tiene m entradas; el resultado es n × m.\n"
+            "5. **Olvidar que la derivada de la sigmoide se escribe con su salida**: σ′ = a(1 − a) con a = σ(z).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Una capa densa calcula Z = XW + b y A = g(Z); sin activaciones no lineales, varias capas equivalen a una.\n"
+            "- σ′ = σ(1 − σ) ≤ 1/4 y tanh(z) = 2σ(2z) − 1; las dos se saturan para |z| grande.\n"
+            "- El producto de derivadas de sigmoide en k capas es a lo sumo (1/4)ᵏ: el gradiente se desvanece; ReLU lo evita en las unidades activas.\n"
+            "- La softmax es invariante a sumar una constante; restar el máximo la hace estable.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Goodfellow, I., Bengio, Y. y Courville, A. (2016). *Deep Learning*. MIT Press. Secciones 6.2–6.3 (unidades de salida y ocultas).\n"
+            "- Glorot, X. y Bengio, Y. (2010). Understanding the difficulty of training deep feedforward neural networks. *Proceedings of AISTATS 2010*, 249–256.\n"
+            "- Nair, V. y Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. *Proceedings of ICML 2010*, 807–814.\n"
         ),
         difficulty="intermediate",
         category="dl-fundamentos",
@@ -18017,6 +18131,103 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="Sigmoide numéricamente estable",
+                description=(
+                    "Calcula σ(z) sin desbordes para cualquier z."
+                ),
+                instructions=(
+                    "Implementa `sigmoide_estable(z)` que recibe un número o un arreglo y devuelve σ(z) como arreglo de NumPy de floats, usando 1/(1 + e⁻ᶻ) donde z ≥ 0 y eᶻ/(1 + eᶻ) donde z < 0, de modo que nunca se calcule la exponencial de un número positivo grande (no deben aparecer advertencias de desborde)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def sigmoide_estable(z):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Separa con una máscara z >= 0.",
+                    "Con z < 0, e^z está entre 0 y 1: nunca desborda.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(sigmoide_estable([-2, 0, 2]), [0.11920292, 0.5, 0.88079708])"
+                        ),
+                    },
+                    {
+                        "name": "extremos sin advertencias",
+                        "code": (
+                            "import numpy as np, warnings\n"
+                            "with warnings.catch_warnings():\n"
+                            "    warnings.simplefilter('error')\n"
+                            "    r = sigmoide_estable(np.array([-1000.0, 1000.0]))\n"
+                            "assert r[0] == 0.0 and r[1] == 1.0"
+                        ),
+                    },
+                    {
+                        "name": "simetría",
+                        "code": (
+                            "import numpy as np\n"
+                            "z = np.linspace(-30, 30, 61)\n"
+                            "assert np.allclose(sigmoide_estable(z) + sigmoide_estable(-z), 1)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="Softmax estable por filas",
+                description=(
+                    "Convierte una matriz de logits en probabilidades, fila por fila, sin desbordes."
+                ),
+                instructions=(
+                    "Implementa `softmax_filas(Z)` que recibe una matriz n × K y devuelve otra del mismo tamaño en la que cada fila es la softmax de la fila correspondiente. Resta el máximo de cada fila antes de exponenciar."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def softmax_filas(Z):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Usa axis=1 y keepdims=True para que la resta y la división se difundan por filas.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "filas suman 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "P = softmax_filas([[1, 2, 3], [0, 0, 0]])\n"
+                            "assert np.allclose(P.sum(axis=1), 1) and np.allclose(P[1], 1/3)"
+                        ),
+                    },
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(softmax_filas([[2.0, 1.0, 0.1]]), [[0.65900114, 0.24243297, 0.09856589]])"
+                        ),
+                    },
+                    {
+                        "name": "logits enormes",
+                        "code": (
+                            "import numpy as np, warnings\n"
+                            "with warnings.catch_warnings():\n"
+                            "    warnings.simplefilter('error')\n"
+                            "    P = softmax_filas([[1000.0, 999.0], [-1000.0, -1001.0]])\n"
+                            "assert np.allclose(P, [[0.73105858, 0.26894142], [0.73105858, 0.26894142]])"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
