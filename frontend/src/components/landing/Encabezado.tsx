@@ -47,11 +47,11 @@ const Encabezado: React.FC<{ conSesion: boolean }> = ({ conSesion }) => {
         aria-label="Principal"
         className={`${CONTENEDOR} flex h-[72px] items-center justify-between gap-3`}
       >
-        <a href="#inicio" className="flex items-center">
-          <Logo className="h-14" />
+        <a href="#inicio" className="flex shrink-0 items-center">
+          <Logo className="h-16 min-[861px]:h-14 min-[1024px]:h-16" />
         </a>
         <div className="flex items-center gap-7">
-          <div className="hidden items-center gap-7 min-[861px]:flex">{enlaces}</div>
+          <div className="hidden items-center gap-5 whitespace-nowrap min-[861px]:flex min-[1024px]:gap-7">{enlaces}</div>
           <div className="flex items-center gap-2">
             <BotonTema />
             <button

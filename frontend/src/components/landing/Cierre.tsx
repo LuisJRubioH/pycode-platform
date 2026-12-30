@@ -31,7 +31,7 @@ export const Cierre: React.FC<{ conSesion: boolean }> = ({ conSesion }) => (
 export const Pie: React.FC<{ conSesion: boolean }> = ({ conSesion }) => (
   <footer className="bg-tablero text-[15px] text-texto-tablero">
     <div className={`${CONTENEDOR} flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 py-6`}>
-      <img src="/brand/pycode_logo_oscuro.svg" alt="PyCode" width={83} height={36} className="h-9 w-auto" />
+      <img src="/brand/pycode_logo_oscuro.svg" alt="PyCode" width={144} height={48} className="h-12 aspect-[3/1] object-cover" />
       <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2.5">
         <Link to={conSesion ? '/elige-ruta' : '/register'} className="underline">
           Rutas
