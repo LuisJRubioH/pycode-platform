@@ -16326,69 +16326,206 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "el escalado y los support vectors importan."
         ),
         content=(
-            "# ML 9: Support Vector Machines\n\n"
-            "Una **SVM** busca la frontera que separa las clases dejando "
-            "el **margen mas ancho posible** entre ellas. No cualquier "
-            "recta que separe: la que queda mas lejos de los puntos de "
-            "ambos lados. Esos puntos criticos que tocan el margen son "
-            "los **support vectors**, y son los unicos que definen la "
-            "frontera (si mueves un punto lejano, la frontera no cambia).\n\n"
-            "## Tres ideas clave\n\n"
-            "### 1. Margen maximo\n\n"
-            "Entre todas las fronteras que separan las clases, la SVM "
-            "elige la de mayor margen. Un margen ancho generaliza mejor: "
-            "deja mas 'colchon' antes de equivocarse con datos nuevos.\n\n"
+            "## Distancia a un hiperplano y margen\n"
+            "\n"
+            "Con dos clases codificadas como y ∈ {−1, +1}, un clasificador lineal usa\n"
+            "f(x) = wᵀx + b y predice el signo de f(x). La frontera es el hiperplano\n"
+            "H = {x : wᵀx + b = 0}.\n"
+            "\n"
+            "**Lema.** La distancia (con signo) de un punto x₀ a H es (wᵀx₀ + b) / ‖w‖.\n"
+            "\n"
+            "*Demostración.* El vector w es normal a H: si x₁ y x₂ están en H, wᵀ(x₁ − x₂) = 0. La\n"
+            "distancia de x₀ a H es la longitud de la proyección de x₀ − x₁ (con x₁ ∈ H) sobre la\n"
+            "dirección unitaria w/‖w‖: wᵀ(x₀ − x₁)/‖w‖ = (wᵀx₀ − wᵀx₁)/‖w‖ = (wᵀx₀ + b)/‖w‖,\n"
+            "porque wᵀx₁ = −b. ∎\n"
+            "\n"
+            "Si los datos son separables, muchos hiperplanos separan. La **SVM de margen duro**\n"
+            "elige el que deja la mayor distancia al punto más cercano. Como (w, b) y (cw, cb)\n"
+            "definen el mismo hiperplano, se fija la escala pidiendo yᵢ(wᵀxᵢ + b) ≥ 1 para todos,\n"
+            "con igualdad en los más cercanos. Entonces la distancia de esos puntos es 1/‖w‖, el\n"
+            "**margen** mide 2/‖w‖, y maximizarlo equivale a\n"
+            "\n"
+            "    minimizar ½‖w‖²   sujeto a   yᵢ(wᵀxᵢ + b) ≥ 1,  i = 1, …, n,\n"
+            "\n"
+            "un problema convexo (objetivo cuadrático, restricciones lineales) con solución\n"
+            "única.\n"
+            "\n"
             "```python\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import make_blobs\n"
             "from sklearn.svm import SVC\n"
-            "clf = SVC(kernel='linear', C=1.0, random_state=42)\n"
-            "clf.fit(X_train, y_train)\n"
-            "print(clf.support_vectors_.shape)  # cuantos SV definen la frontera\n"
-            "```\n\n"
-            "### 2. El kernel trick: separar lo no separable\n\n"
-            "Muchos datos **no** se separan con una recta. El kernel "
-            "**rbf** proyecta los datos a un espacio de mas dimensiones "
-            "donde si son linealmente separables, sin calcularlo "
-            "explicitamente. Sobre datos con forma de lunas o circulos, "
-            "`kernel='rbf'` supera claramente a `kernel='linear'`:\n\n"
+            "\n"
+            "X, y = make_blobs(n_samples=60, centers=[[-2, -1], [2, 1.5]], cluster_std=0.8, random_state=3)\n"
+            "svm = SVC(kernel=\"linear\", C=1e6).fit(X, y)          # C enorme: casi margen duro\n"
+            "w, b = svm.coef_[0], svm.intercept_[0]\n"
+            "dist = (X @ w + b) / np.linalg.norm(w)                # distancias con signo al hiperplano\n"
+            "print(\"w =\", w.round(4), \"| b =\", round(b, 4))\n"
+            "print(f\"ancho del margen 2/||w||: {2 / np.linalg.norm(w):.4f}\")\n"
+            "print(f\"menor |distancia|: {np.abs(dist).min():.4f}  (la mitad del margen)\")\n"
+            "print(\"vectores de soporte:\", len(svm.support_))\n"
             "```\n"
-            "make_moons (no lineal):\n"
-            "  kernel linear:  CV accuracy ~0.85\n"
-            "  kernel rbf:     CV accuracy ~0.96\n"
-            "```\n\n"
-            "### 3. C y gamma\n\n"
-            "- **C** controla el trade-off margen vs errores. C grande = "
-            "menos tolerante a errores (margen estrecho, riesgo de "
-            "overfit); C pequeno = margen ancho, mas tolerante.\n"
-            "- **gamma** (solo rbf) controla el alcance de cada punto. "
-            "Gamma grande = fronteras muy locales (overfit); `gamma="
-            "'scale'` es el default sensato.\n\n"
-            "## Escalado obligatorio\n\n"
-            "La SVM mide **distancias**, asi que es sensible a la escala "
-            "igual que KNN. **Siempre** `StandardScaler` antes (dentro de "
-            "un `Pipeline`), o una feature de rango grande dominara.\n\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "w = [1.7129 1.1613] | b = 0.7305\n"
+            "ancho del margen 2/||w||: 0.9664\n"
+            "menor |distancia|: 0.4831  (la mitad del margen)\n"
+            "vectores de soporte: 3\n"
+            "```\n"
+            "\n"
+            "![SVM lineal de margen máximo con el hiperplano, los bordes del margen y los vectores de soporte](/lecciones/ml-09-svm/ml09_margen.png)\n"
+            "\n"
+            "*La franja entre las líneas punteadas es el margen. Los puntos con círculo la tocan: son los vectores de soporte, y son los únicos que fijan la frontera.*\n"
+            "\n"
+            "**Práctica 1 · Distancias con signo a un hiperplano.** Aplica el Lema para medir qué tan lejos está cada punto de la frontera.\n"
+            "\n"
+            "## Margen blando: el papel de C\n"
+            "\n"
+            "Con clases que se solapan no hay hiperplano que separe. La **SVM de margen blando**\n"
+            "(Cortes y Vapnik, 1995) permite violaciones ξᵢ ≥ 0 y las cobra:\n"
+            "\n"
+            "    minimizar ½‖w‖² + C Σᵢ ξᵢ   sujeto a   yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ,  ξᵢ ≥ 0.\n"
+            "\n"
+            "En el óptimo, ξᵢ = max(0, 1 − yᵢ f(xᵢ)), así que el problema es\n"
+            "\n"
+            "    minimizar  ½‖w‖² + C Σᵢ max(0, 1 − yᵢ f(xᵢ)),\n"
+            "\n"
+            "la **pérdida bisagra** (hinge) más una penalización l2: la misma estructura que la\n"
+            "regresión logística regularizada, con otra pérdida. La bisagra vale 0 para los\n"
+            "puntos bien clasificados fuera del margen; por eso esos puntos no influyen en la\n"
+            "solución.\n"
+            "\n"
+            "C regula el compromiso: con C pequeño importa más un margen ancho y se toleran\n"
+            "violaciones (más sesgo, menos varianza); con C grande se castiga cada violación y\n"
+            "el margen se angosta (menos sesgo, más varianza). Se elige con validación cruzada.\n"
+            "\n"
             "```python\n"
-            "from sklearn.pipeline import Pipeline\n"
-            "from sklearn.preprocessing import StandardScaler\n"
-            "pipe = Pipeline([('sc', StandardScaler()),\n"
-            "                 ('svc', SVC(kernel='rbf', gamma='scale'))])\n"
-            "```\n\n"
-            "## Cuando usar SVM\n\n"
-            "- **Datasets pequenos/medianos** con frontera compleja: rbf "
-            "brilla.\n"
-            "- **Muchas features, pocas muestras** (texto, genomica): SVM "
-            "lineal es fuerte.\n"
-            "- **Evitala** en datasets enormes (millones de filas): "
-            "escala mal con n (usa modelos lineales o arboles).\n"
-            "- **No da probabilidades** de forma natural (necesita "
-            "`probability=True`, que la hace mas lenta).\n\n"
-            "## Resumen\n\n"
-            "- SVM maximiza el margen; solo los **support vectors** "
-            "cuentan.\n"
-            "- `kernel='rbf'` separa datos no lineales; `linear` para "
-            "alta dimension.\n"
-            "- **Escala siempre** antes con `StandardScaler`.\n"
-            "- Ajusta `C` (y `gamma` en rbf); usa `gamma='scale'` de "
-            "base.\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import make_blobs\n"
+            "from sklearn.svm import SVC\n"
+            "\n"
+            "X, y = make_blobs(n_samples=100, centers=[[-1, -0.5], [1, 0.8]], cluster_std=1.0, random_state=6)\n"
+            "for C in [0.01, 1, 100]:\n"
+            "    m = SVC(kernel=\"linear\", C=C).fit(X, y)\n"
+            "    print(f\"C = {C:<5} margen {2 / np.linalg.norm(m.coef_[0]):.3f}   vectores de soporte {len(m.support_):>3}   entrenamiento {m.score(X, y):.2f}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "C = 0.01  margen 3.355   vectores de soporte  83   entrenamiento 0.88\n"
+            "C = 1     margen 1.479   vectores de soporte  36   entrenamiento 0.89\n"
+            "C = 100   margen 1.211   vectores de soporte  34   entrenamiento 0.89\n"
+            "```\n"
+            "\n"
+            "![SVM lineal con C = 0,01 y con C = 100 sobre clases solapadas](/lecciones/ml-09-svm/ml09_c.png)\n"
+            "\n"
+            "*Con C = 0,01 el margen es ancho (3,36) y 83 de los 100 puntos son vectores de soporte; con C = 100 el margen se angosta (1,21) y la frontera depende de 34 puntos.*\n"
+            "\n"
+            "## Los vectores de soporte\n"
+            "\n"
+            "El problema tiene una forma dual (por los multiplicadores de Lagrange αᵢ de las\n"
+            "restricciones). De las condiciones de Karush–Kuhn–Tucker salen dos hechos:\n"
+            "\n"
+            "    w = Σᵢ αᵢ yᵢ xᵢ,   con 0 ≤ αᵢ ≤ C,\n"
+            "\n"
+            "y αᵢ = 0 para todo punto que está fuera del margen y bien clasificado. Los puntos\n"
+            "con αᵢ > 0 —los que tocan el margen, lo invaden o están mal clasificados— son los\n"
+            "**vectores de soporte**. Por eso la frontera depende solo de ellos: si se borran los\n"
+            "demás puntos y se vuelve a entrenar, el resultado es el mismo. scikit-learn guarda\n"
+            "los índices en `support_`, los puntos en `support_vectors_` y los productos αᵢyᵢ en\n"
+            "`dual_coef_`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import make_blobs\n"
+            "from sklearn.svm import SVC\n"
+            "\n"
+            "X, y = make_blobs(n_samples=100, centers=[[-1, -0.5], [1, 0.8]], cluster_std=1.0, random_state=6)\n"
+            "m = SVC(kernel=\"linear\", C=1).fit(X, y)\n"
+            "w_dual = m.dual_coef_[0] @ m.support_vectors_          # w = suma de alfa_i y_i x_i\n"
+            "print(\"w de coef_:      \", m.coef_[0].round(4))\n"
+            "print(\"w desde el dual: \", w_dual.round(4))\n"
+            "solo_sv = SVC(kernel=\"linear\", C=1).fit(X[m.support_], y[m.support_])\n"
+            "print(\"mismo w entrenando solo con los vectores de soporte:\", np.allclose(solo_sv.coef_, m.coef_, atol=1e-3))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "w de coef_:       [1.0914 0.7984]\n"
+            "w desde el dual:  [1.0914 0.7984]\n"
+            "mismo w entrenando solo con los vectores de soporte: True\n"
+            "```\n"
+            "\n"
+            "## El truco del kernel\n"
+            "\n"
+            "En el problema dual los datos aparecen solo a través de productos internos xᵢᵀxⱼ, y\n"
+            "la predicción es f(x) = Σᵢ αᵢyᵢ xᵢᵀx + b. Si se reemplaza cada xᵀz por\n"
+            "K(x, z) = φ(x)ᵀφ(z) para alguna transformación φ, la SVM es lineal en el espacio de\n"
+            "φ(x) —que puede tener muchas más dimensiones— sin calcular nunca φ. Eso es el\n"
+            "**truco del kernel**. K debe ser un kernel válido: simétrico y con matrices\n"
+            "[K(xᵢ, xⱼ)] semidefinidas positivas (teorema de Mercer).\n"
+            "\n"
+            "Ejemplo: en el plano, con φ(x) = (x₁², √2·x₁x₂, x₂²), se cumple φ(x)ᵀφ(z) = (xᵀz)²: el\n"
+            "kernel polinómico de grado 2 calcula un producto en tres dimensiones con una\n"
+            "operación en dos. El kernel más usado es el **RBF** (gaussiano):\n"
+            "\n"
+            "    K(x, z) = exp(−γ‖x − z‖²),\n"
+            "\n"
+            "que corresponde a un φ de dimensión infinita. γ fija el alcance: con γ grande cada\n"
+            "punto solo influye muy cerca de sí y la frontera puede rodear puntos sueltos\n"
+            "(sobreajuste); con γ pequeño la frontera es suave. C y γ se ajustan juntos con\n"
+            "validación cruzada, y las variables deben estar estandarizadas porque K usa\n"
+            "distancias (ML 3).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import make_moons\n"
+            "from sklearn.model_selection import cross_val_score\n"
+            "from sklearn.svm import SVC\n"
+            "\n"
+            "x, z = np.array([1.0, 2.0]), np.array([3.0, -1.0])\n"
+            "phi = lambda v: np.array([v[0] ** 2, np.sqrt(2) * v[0] * v[1], v[1] ** 2])\n"
+            "print(\"(x.z)^2 =\", (x @ z) ** 2, \"| phi(x).phi(z) =\", round(phi(x) @ phi(z), 10))\n"
+            "\n"
+            "X, y = make_moons(n_samples=200, noise=0.2, random_state=0)\n"
+            "for kernel in [\"linear\", \"rbf\"]:\n"
+            "    print(f\"{kernel:<6} exactitud de validación cruzada: {cross_val_score(SVC(kernel=kernel), X, y, cv=5).mean():.3f}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "(x.z)^2 = 1.0 | phi(x).phi(z) = 1.0\n"
+            "linear exactitud de validación cruzada: 0.850\n"
+            "rbf    exactitud de validación cruzada: 0.945\n"
+            "```\n"
+            "\n"
+            "![Fronteras de una SVM con kernel RBF para tres valores de gamma en datos de medias lunas](/lecciones/ml-09-svm/ml09_gamma.png)\n"
+            "\n"
+            "*Con γ = 0,1 la frontera es suave, casi recta; con γ = 1 sigue la forma de las lunas; con γ = 30 encierra grupos de puntos y acierta 0,985 en el entrenamiento. En 2000 casos nuevos, γ = 30 todavía acierta 0,964 (γ = 1: 0,952); con γ = 300 el entrenamiento llega a 1 y la prueba cae a 0,851: eso es sobreajuste.*\n"
+            "\n"
+            "**Práctica 2 · La matriz del kernel RBF.** Calcula K(xᵢ, zⱼ) = exp(−γ‖xᵢ − zⱼ‖²) para todas las parejas.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **No estandarizar**: el kernel RBF y el margen usan distancias.\n"
+            "2. **Ajustar C y γ por separado** o con la prueba: se buscan juntos con validación cruzada.\n"
+            "3. **Pedir probabilidades sin advertir el costo**: `probability=True` agrega una calibración interna con validación cruzada (escalado de Platt) y hace el entrenamiento más lento.\n"
+            "4. **Usar SVC con cientos de miles de casos**: el entrenamiento crece entre n² y n³; para datos grandes hay `LinearSVC` o `SGDClassifier`.\n"
+            "5. **Interpretar los coeficientes de un kernel RBF**: no hay un w en el espacio original.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- La distancia de x a wᵀx + b = 0 es (wᵀx + b)/‖w‖; el margen duro mide 2/‖w‖ y se maximiza minimizando ½‖w‖².\n"
+            "- El margen blando suma C·Σ max(0, 1 − yf(x)): pérdida bisagra más penalización l2.\n"
+            "- w = Σ αᵢyᵢxᵢ y solo los vectores de soporte tienen αᵢ > 0.\n"
+            "- El dual usa solo productos internos; un kernel K(x, z) = φ(x)ᵀφ(z) da fronteras no lineales sin calcular φ.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Cortes, C. y Vapnik, V. (1995). Support-vector networks. *Machine Learning*, 20(3), 273–297.\n"
+            "- Hastie, T., Tibshirani, R. y Friedman, J. (2009). *The Elements of Statistical Learning* (2.ª ed.). Springer. Secciones 4.5.2 y 12.2–12.3.\n"
+            "- James, G., Witten, D., Hastie, T. y Tibshirani, R. (2021). *An Introduction to Statistical Learning* (2.ª ed.). Springer. Cap. 9.\n"
+            "- Schölkopf, B. y Smola, A. J. (2002). *Learning with Kernels*. MIT Press.\n"
         ),
         difficulty="intermediate",
         category="ml-svm",
@@ -16545,6 +16682,102 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="Distancias con signo a un hiperplano",
+                description=(
+                    "Aplica el Lema para medir qué tan lejos está cada punto de la frontera."
+                ),
+                instructions=(
+                    "Implementa `distancias(w, b, X)` que devuelve un arreglo con (wᵀxᵢ + b)/‖w‖ para cada fila de `X`, redondeado a 4 decimales, y `margen(w)` que devuelve 2/‖w‖ redondeado a 4 decimales."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def distancias(w, b, X):\n"
+                    "    pass\n"
+                    "\n"
+                    "def margen(w):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "‖w‖ es np.linalg.norm(w).",
+                    "X @ w calcula wᵀxᵢ para todas las filas a la vez.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "recta x = 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(distancias([1, 0], -1, [[3, 5], [0, 0]]), [2, -1])"
+                        ),
+                    },
+                    {
+                        "name": "escala",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(distancias([3, 4], 0, [[3, 4]]), [5]) and np.allclose(distancias([6, 8], 0, [[3, 4]]), [5])"
+                        ),
+                    },
+                    {
+                        "name": "margen",
+                        "code": (
+                            "assert margen([3, 4]) == 0.4 and margen([0.5, 0]) == 4.0"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="La matriz del kernel RBF",
+                description=(
+                    "Calcula K(xᵢ, zⱼ) = exp(−γ‖xᵢ − zⱼ‖²) para todas las parejas."
+                ),
+                instructions=(
+                    "Implementa `kernel_rbf(X, Z, gamma)` que devuelve la matriz de tamaño len(X) × len(Z) con K[i, j] = exp(−γ‖X[i] − Z[j]‖²). Hazlo sin bucles de Python, con difusión (broadcasting) de NumPy."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def kernel_rbf(X, Z, gamma):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "X[:, None, :] - Z[None, :, :] tiene forma (n, m, d).",
+                    "Suma los cuadrados en el último eje.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "diagonal 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "K = kernel_rbf([[0, 0], [1, 1]], [[0, 0], [1, 1]], 0.5)\n"
+                            "assert np.allclose(np.diag(K), 1) and np.isclose(K[0, 1], np.exp(-1))"
+                        ),
+                    },
+                    {
+                        "name": "forma",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert kernel_rbf(np.zeros((3, 2)), np.ones((5, 2)), 1.0).shape == (3, 5)"
+                        ),
+                    },
+                    {
+                        "name": "igual que sklearn",
+                        "code": (
+                            "import numpy as np\n"
+                            "from sklearn.metrics.pairwise import rbf_kernel\n"
+                            "rng = np.random.default_rng(0)\n"
+                            "A = rng.normal(size=(6, 3)); B = rng.normal(size=(4, 3))\n"
+                            "assert np.allclose(kernel_rbf(A, B, 0.7), rbf_kernel(A, B, gamma=0.7))"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
