@@ -16789,66 +16789,223 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "baseline."
         ),
         content=(
-            "# ML 10: Naive Bayes\n\n"
-            "**Naive Bayes** es un clasificador probabilistico que aplica "
-            "el **teorema de Bayes** asumiendo que las features son "
-            "**independientes entre si** dada la clase. Esa suposicion "
-            "casi nunca es literalmente cierta (por eso 'naive', "
-            "ingenua), pero funciona sorprendentemente bien y es "
-            "**rapidisimo** de entrenar.\n\n"
-            "## La idea\n\n"
-            "Para cada clase, calcula la probabilidad de que la muestra "
-            "pertenezca a ella y elige la mayor:\n\n"
-            "```\n"
-            "P(clase | features) proporcional a P(clase) * prod P(feature_i | clase)\n"
-            "```\n\n"
-            "El termino `prod P(feature_i | clase)` es donde entra la "
-            "suposicion naive: multiplica las probabilidades de cada "
-            "feature como si fueran independientes.\n\n"
-            "## Variantes\n\n"
-            "- **GaussianNB**: features continuas; asume que cada feature "
-            "sigue una normal por clase. Es la que usaras con datos como "
-            "iris.\n"
-            "- **MultinomialNB**: conteos (bolsa de palabras en texto).\n"
-            "- **BernoulliNB**: features binarias (presencia/ausencia).\n\n"
+            "## El clasificador de Bayes\n"
+            "\n"
+            "Si conociéramos P(Y = k | x) para cada clase k, ¿qué clase convendría predecir?\n"
+            "\n"
+            "**Proposición 1.** Con la pérdida 0-1, el clasificador f*(x) = argmax_k P(Y = k | x)\n"
+            "tiene el menor riesgo posible entre todos los clasificadores. Se llama\n"
+            "**clasificador de Bayes**.\n"
+            "\n"
+            "*Demostración.* Para un clasificador f, condicionando en X = x, la probabilidad de\n"
+            "error es P(Y ≠ f(x) | x) = 1 − P(Y = f(x) | x). Esa cantidad es mínima, punto por\n"
+            "punto, cuando f(x) es la clase con mayor P(Y = k | x). Integrando sobre x, el riesgo\n"
+            "R(f) = E[1 − P(Y = f(X) | X)] también es mínimo con f*. ∎\n"
+            "\n"
+            "Por el teorema de Bayes, P(Y = k | x) = πₖ p(x | k) / Σⱼ πⱼ p(x | j), con πₖ = P(Y = k)\n"
+            "la probabilidad previa de la clase. El denominador no depende de k, así que\n"
+            "\n"
+            "    f*(x) = argmax_k πₖ p(x | k).\n"
+            "\n"
+            "Los **modelos generativos** estiman πₖ y la densidad p(x | k) de cada clase y\n"
+            "aplican esa regla. Naive Bayes es el más simple de ellos.\n"
+            "\n"
+            "## El supuesto ingenuo y GaussianNB\n"
+            "\n"
+            "Estimar p(x | k) en d dimensiones es difícil: con d variables binarias, una tabla\n"
+            "completa por clase tiene 2ᵈ − 1 parámetros. **Naive Bayes** supone que, **dentro de\n"
+            "cada clase**, las variables son independientes:\n"
+            "\n"
+            "    p(x | k) = Πⱼ p(xⱼ | k).\n"
+            "\n"
+            "Así basta estimar d densidades de una variable por clase. En **GaussianNB** cada\n"
+            "p(xⱼ | k) es normal, con media μⱼₖ y varianza σ²ⱼₖ estimadas con los casos de la\n"
+            "clase k (por máxima verosimilitud, con divisor n), y πₖ es la frecuencia de la clase.\n"
+            "Para evitar productos de números diminutos se trabaja con logaritmos:\n"
+            "\n"
+            "    log πₖ p(x | k) = log πₖ − Σⱼ [ ½ log(2πσ²ⱼₖ) + (xⱼ − μⱼₖ)² / (2σ²ⱼₖ) ].\n"
+            "\n"
+            "Las probabilidades posteriores se obtienen normalizando con la función\n"
+            "log-suma-exp. scikit-learn guarda μ en `theta_`, σ² en `var_` (sumándoles una\n"
+            "pequeña constante, `var_smoothing`, para estabilidad numérica) y π en\n"
+            "`class_prior_`.\n"
+            "\n"
             "```python\n"
+            "import numpy as np\n"
+            "from scipy.special import logsumexp\n"
+            "from sklearn.datasets import load_breast_cancer\n"
+            "from sklearn.model_selection import train_test_split\n"
             "from sklearn.naive_bayes import GaussianNB\n"
-            "clf = GaussianNB()\n"
-            "clf.fit(X_train, y_train)\n"
-            "print(clf.predict_proba(X_test)[:3])  # probabilidades por clase\n"
-            "```\n\n"
-            "## Da probabilidades calibradas-ish\n\n"
-            "A diferencia de la SVM, Naive Bayes entrega `predict_proba` "
-            "de forma natural: cada fila suma 1 (una distribucion sobre "
-            "las clases). Util cuando necesitas confianza, no solo la "
-            "etiqueta.\n\n"
-            "## Baseline fuerte y barato\n\n"
-            "Sobre iris, GaussianNB (~0.95 CV) queda a un pelo de "
-            "LogisticRegression (~0.97), sin tuning y entrenando en "
-            "milisegundos:\n\n"
+            "\n"
+            "X, y = load_breast_cancer(return_X_y=True)\n"
+            "y = 1 - y                                         # 1 = maligno\n"
+            "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
+            "nb = GaussianNB().fit(X_train, y_train)\n"
+            "print(f\"exactitud en prueba: {nb.score(X_test, y_test):.3f}\")\n"
+            "x = X_test[53]                                     # un caso dudoso\n"
+            "log_conj = np.log(nb.class_prior_) - 0.5 * np.sum(np.log(2 * np.pi * nb.var_) + (x - nb.theta_) ** 2 / nb.var_, axis=1)\n"
+            "post = np.exp(log_conj - logsumexp(log_conj))\n"
+            "print(\"posterior a mano:  \", post.round(6))\n"
+            "print(\"predict_proba:     \", nb.predict_proba(x[None, :])[0].round(6))\n"
             "```\n"
-            "iris (CV 5-fold):\n"
-            "  GaussianNB:          ~0.953\n"
-            "  LogisticRegression:  ~0.973\n"
-            "```\n\n"
-            "Por eso Naive Bayes es un **baseline** que deberias probar "
-            "antes de sacar la artilleria: si tu modelo complejo no lo "
-            "supera, algo esta mal.\n\n"
-            "## Cuando usar Naive Bayes\n\n"
-            "- **Clasificacion de texto / spam** — MultinomialNB es un "
-            "clasico que sigue vigente.\n"
-            "- **Baseline rapido** en cualquier problema de "
-            "clasificacion.\n"
-            "- **Muchisimas features** — como asume independencia, no "
-            "sufre tanto la maldicion de la dimensionalidad.\n"
-            "- **Evitalo** cuando las features estan muy correlacionadas "
-            "(la suposicion naive se rompe) y necesitas exprimir "
-            "accuracy.\n\n"
-            "## Resumen\n\n"
-            "- Aplica Bayes asumiendo independencia entre features.\n"
-            "- `GaussianNB` para continuas, `MultinomialNB` para conteos.\n"
-            "- Entrega `predict_proba` (filas suman 1).\n"
-            "- Rapido, sin hiperparametros, gran baseline.\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exactitud en prueba: 0.912\n"
+            "posterior a mano:   [0.691442 0.308558]\n"
+            "predict_proba:      [0.691442 0.308558]\n"
+            "```\n"
+            "\n"
+            "![Regiones de decisión de GaussianNB con dos clases de varianzas distintas](/lecciones/ml-10-naive-bayes/ml10_frontera.png)\n"
+            "\n"
+            "*Cada clase tiene su propia varianza en cada eje, así que la frontera, donde las dos posteriores valen 0,5, es una cónica (aquí, con dos ramas) y no una recta.*\n"
+            "\n"
+            "**Práctica 1 · La posterior de GaussianNB a mano.** Combina previas y densidades normales independientes en logaritmos.\n"
+            "\n"
+            "## Por qué sus probabilidades salen extremas\n"
+            "\n"
+            "Naive Bayes suele **clasificar** bien aunque el supuesto sea falso, pero sus\n"
+            "**probabilidades** suelen estar mal calibradas, casi siempre demasiado cerca de 0 o\n"
+            "de 1. La razón se ve en el logaritmo de la razón de posteriores entre dos clases:\n"
+            "\n"
+            "    log [P(1 | x) / P(0 | x)] = log(π₁/π₀) + Σⱼ log [p(xⱼ | 1) / p(xⱼ | 0)].\n"
+            "\n"
+            "Cada variable aporta un término. Si dos variables dicen casi lo mismo (están muy\n"
+            "correlacionadas, como el radio, el perímetro y el área de un tumor), Naive Bayes\n"
+            "suma la misma evidencia dos o tres veces.\n"
+            "\n"
+            "**Proposición 2.** Si una variable se copia m veces, su término en el log-odds se\n"
+            "multiplica por m.\n"
+            "\n"
+            "*Demostración.* Con m copias idénticas, el producto incluye m factores iguales\n"
+            "p(xⱼ | k), y el logaritmo de la razón suma m términos iguales. ∎\n"
+            "\n"
+            "La decisión (el signo del log-odds) puede seguir siendo la misma, pero la confianza\n"
+            "se exagera. Si se necesitan probabilidades, se calibran después (por ejemplo con\n"
+            "`CalibratedClassifierCV`) o se usa otro modelo.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import load_breast_cancer\n"
+            "from sklearn.model_selection import train_test_split\n"
+            "from sklearn.naive_bayes import GaussianNB\n"
+            "from sklearn.metrics import brier_score_loss\n"
+            "\n"
+            "X, y = load_breast_cancer(return_X_y=True)\n"
+            "y = 1 - y\n"
+            "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
+            "for copias in [1, 3]:\n"
+            "    Xa, Xb = np.tile(X_train[:, :10], copias), np.tile(X_test[:, :10], copias)\n"
+            "    p = GaussianNB().fit(Xa, y_train).predict_proba(Xb)[:, 1]\n"
+            "    extremas = np.mean((p < 0.001) | (p > 0.999))\n"
+            "    print(f\"{copias} copia(s): exactitud {np.mean((p >= 0.5) == y_test):.3f}  Brier {brier_score_loss(y_test, p):.4f}  probabilidades extremas {extremas:.2f}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "1 copia(s): exactitud 0.906  Brier 0.0875  probabilidades extremas 0.80\n"
+            "3 copia(s): exactitud 0.906  Brier 0.0929  probabilidades extremas 0.97\n"
+            "```\n"
+            "\n"
+            "![Histograma de las probabilidades de Naive Bayes y diagrama de confiabilidad frente a la regresión logística](/lecciones/ml-10-naive-bayes/ml10_calibracion.png)\n"
+            "\n"
+            "*Izquierda: 94 % de las probabilidades de Naive Bayes están por debajo de 0,01 o por encima de 0,99. Derecha: la línea punteada es la calibración perfecta. En el grupo de casos al que Naive Bayes da, en promedio, 0,4 % de probabilidad de maligno, resultó maligno el 15 %: dice «casi seguro que no» donde no debería.*\n"
+            "\n"
+            "## Generativo contra discriminativo\n"
+            "\n"
+            "La regresión logística modela P(Y | x) directamente (es **discriminativa**); Naive\n"
+            "Bayes modela p(x | Y) y P(Y) (es **generativa**). Con variables normales de igual\n"
+            "varianza por clase, GaussianNB y la logística tienen la misma forma de frontera\n"
+            "(lineal), pero se estiman distinto. Ng y Jordan (2002) mostraron un compromiso: Naive\n"
+            "Bayes se acerca a **su** error límite con muchos menos casos (del orden de log d),\n"
+            "mientras que la logística necesita del orden de d casos, pero si el supuesto de\n"
+            "independencia es falso, el error límite de la logística es menor. En la práctica:\n"
+            "con pocos datos Naive Bayes puede ganar; con muchos, suele ganar la logística.\n"
+            "\n"
+            "```python\n"
+            "from sklearn.datasets import load_breast_cancer\n"
+            "from sklearn.model_selection import cross_val_score, StratifiedKFold\n"
+            "from sklearn.pipeline import make_pipeline\n"
+            "from sklearn.preprocessing import StandardScaler\n"
+            "from sklearn.naive_bayes import GaussianNB\n"
+            "from sklearn.linear_model import LogisticRegression\n"
+            "\n"
+            "X, y = load_breast_cancer(return_X_y=True)\n"
+            "cv = StratifiedKFold(5, shuffle=True, random_state=0)\n"
+            "for nombre, m in [(\"GaussianNB\", GaussianNB()),\n"
+            "                  (\"Regresión logística\", make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)))]:\n"
+            "    print(f\"{nombre:<20} exactitud {cross_val_score(m, X, y, cv=cv).mean():.3f}   log-pérdida {-cross_val_score(m, X, y, cv=cv, scoring='neg_log_loss').mean():.3f}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "GaussianNB           exactitud 0.939   log-pérdida 0.604\n"
+            "Regresión logística  exactitud 0.979   log-pérdida 0.074\n"
+            "```\n"
+            "\n"
+            "![Error de prueba de Naive Bayes y de regresión logística según el número de casos de entrenamiento](/lecciones/ml-10-naive-bayes/ml10_aprendizaje.png)\n"
+            "\n"
+            "*Con 10 casos los dos modelos quedan casi iguales. Naive Bayes llega a su nivel con unos 20 casos y ahí se queda; la logística sigue bajando y termina con menos error, como predice el resultado de Ng y Jordan.*\n"
+            "\n"
+            "## Conteos de palabras: MultinomialNB y el suavizado\n"
+            "\n"
+            "Para texto, x son conteos de palabras y **MultinomialNB** estima, para cada clase c y\n"
+            "palabra w, la probabilidad de que una palabra de un documento de clase c sea w. Por\n"
+            "máxima verosimilitud sería n_wc / n_c (conteo de w en los documentos de c entre el\n"
+            "total de palabras de c), pero una palabra que no apareció en la clase recibiría\n"
+            "probabilidad 0 y anularía todo el producto. El **suavizado de Laplace** (o de Lidstone,\n"
+            "con α ≠ 1) suma α a cada conteo:\n"
+            "\n"
+            "    P̂(w | c) = (n_wc + α) / (n_c + α·|V|),\n"
+            "\n"
+            "con |V| el tamaño del vocabulario. Es la media posterior de una previa de Dirichlet\n"
+            "con parámetro α; el caso de dos categorías, la Beta, se tratará en el curso de\n"
+            "Estadística (próximamente). En scikit-learn es el argumento `alpha` (por defecto 1).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from sklearn.naive_bayes import MultinomialNB\n"
+            "\n"
+            "# vocabulario: [gratis, oferta, reunión, informe]; clase 1 = spam\n"
+            "X = np.array([[3, 2, 0, 0], [2, 1, 0, 0], [0, 0, 2, 1], [0, 1, 1, 2]])\n"
+            "y = np.array([1, 1, 0, 0])\n"
+            "nb = MultinomialNB(alpha=1.0).fit(X, y)\n"
+            "print(\"P(palabra | spam):   \", np.exp(nb.feature_log_prob_[1]).round(4))\n"
+            "print(\"a mano:              \", ((X[y == 1].sum(0) + 1) / (X[y == 1].sum() + 4)).round(4))\n"
+            "print(\"P(spam | 'gratis reunión'):\", nb.predict_proba([[1, 0, 1, 0]])[0, 1].round(4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(palabra | spam):    [0.5    0.3333 0.0833 0.0833]\n"
+            "a mano:               [0.5    0.3333 0.0833 0.0833]\n"
+            "P(spam | 'gratis reunión'): 0.5576\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Probabilidades suavizadas de MultinomialNB.** Aplica el suavizado de Laplace a una matriz de conteos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **Usar las probabilidades de Naive Bayes como si fueran confiables**: la decisión puede ser buena y la confianza exagerada.\n"
+            "2. **Alimentarlo con variables casi duplicadas**: la misma evidencia se cuenta varias veces.\n"
+            "3. **Quitar el suavizado** (`alpha=0`): una palabra nueva en una clase anula su probabilidad.\n"
+            "4. **Usar GaussianNB con conteos o MultinomialNB con valores negativos**: cada variante supone un tipo de dato.\n"
+            "5. **Descartarlo sin probarlo**: con pocos datos es un punto de comparación difícil de superar.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- El clasificador de Bayes, argmax P(Y = k | x) = argmax πₖ p(x | k), minimiza el riesgo con pérdida 0-1.\n"
+            "- Naive Bayes supone independencia dentro de cada clase: p(x | k) = Πⱼ p(xⱼ | k); se calcula con logaritmos.\n"
+            "- Con variables correlacionadas suma la misma evidencia varias veces y sus probabilidades se vuelven extremas.\n"
+            "- Generativo contra discriminativo: Naive Bayes aprende rápido; la logística suele terminar con menor error.\n"
+            "- MultinomialNB usa suavizado de Laplace: (n_wc + α)/(n_c + α|V|).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Hastie, T., Tibshirani, R. y Friedman, J. (2009). *The Elements of Statistical Learning* (2.ª ed.). Springer. Secciones 2.4 (clasificador de Bayes) y 6.6.3.\n"
+            "- Ng, A. Y. y Jordan, M. I. (2002). On discriminative vs. generative classifiers: a comparison of logistic regression and naive Bayes. *Advances in Neural Information Processing Systems 14*, 841–848.\n"
+            "- Manning, C. D., Raghavan, P. y Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press. Cap. 13.\n"
+            "- Murphy, K. P. (2012). *Machine Learning: A Probabilistic Perspective*. MIT Press. Sección 3.5.\n"
         ),
         difficulty="intermediate",
         category="ml-naive-bayes",
@@ -16993,6 +17150,117 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="La posterior de GaussianNB a mano",
+                description=(
+                    "Combina previas y densidades normales independientes en logaritmos."
+                ),
+                instructions=(
+                    "Implementa `posterior_gauss(x, medias, varianzas, previas)`. `medias` y `varianzas` son arreglos K × d (una fila por clase) y `previas` tiene K valores. Devuelve el arreglo de las K probabilidades posteriores, redondeadas a 6 decimales, calculadas con logaritmos y normalizadas con log-suma-exp (puedes usar `scipy.special.logsumexp`)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def posterior_gauss(x, medias, varianzas, previas):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Suma los logaritmos de las densidades sobre las variables (axis=1).",
+                    "Resta logsumexp antes de exponenciar para que la suma sea 1 sin desbordes.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "simétrico",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = posterior_gauss([0.0], [[-1.0], [1.0]], [[1.0], [1.0]], [0.5, 0.5])\n"
+                            "assert np.allclose(r, [0.5, 0.5])"
+                        ),
+                    },
+                    {
+                        "name": "previas desiguales",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = posterior_gauss([0.0], [[-1.0], [1.0]], [[1.0], [1.0]], [0.8, 0.2])\n"
+                            "assert np.allclose(r, [0.8, 0.2])"
+                        ),
+                    },
+                    {
+                        "name": "sin desborde",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = posterior_gauss([50.0] * 30, np.zeros((2, 30)), np.full((2, 30), 0.5), [0.5, 0.5])\n"
+                            "assert np.allclose(r, [0.5, 0.5]) and np.isfinite(r).all()"
+                        ),
+                    },
+                    {
+                        "name": "igual que GaussianNB",
+                        "code": (
+                            "import numpy as np\n"
+                            "from sklearn.naive_bayes import GaussianNB\n"
+                            "from sklearn.datasets import load_wine\n"
+                            "X, y = load_wine(return_X_y=True)\n"
+                            "nb = GaussianNB().fit(X, y)\n"
+                            "for i in [0, 70, 150]:\n"
+                            "    assert np.allclose(posterior_gauss(X[i], nb.theta_, nb.var_, nb.class_prior_), nb.predict_proba(X[i:i+1])[0], atol=1e-6)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="Probabilidades suavizadas de MultinomialNB",
+                description=(
+                    "Aplica el suavizado de Laplace a una matriz de conteos."
+                ),
+                instructions=(
+                    "Implementa `prob_suavizadas(X, y, clase, alpha=1.0)` que devuelve el arreglo de P̂(w | clase) = (n_w + α)/(n + α·|V|), donde n_w suma los conteos de la palabra w en las filas de esa clase, n suma todos los conteos de esas filas y |V| es el número de columnas. Redondea a 4 decimales."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_suavizadas(X, y, clase, alpha=1.0):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Filtra las filas de la clase con X[y == clase].",
+                    "|V| es X.shape[1].",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "spam",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = [[3, 2, 0, 0], [2, 1, 0, 0], [0, 0, 2, 1], [0, 1, 1, 2]]\n"
+                            "assert np.allclose(prob_suavizadas(X, [1, 1, 0, 0], 1), [0.5, 0.3333, 0.0833, 0.0833])"
+                        ),
+                    },
+                    {
+                        "name": "suman 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = prob_suavizadas([[1, 0, 5], [2, 2, 0]], [0, 0], 0, alpha=0.5)\n"
+                            "assert abs(r.sum() - 1) < 1e-3"
+                        ),
+                    },
+                    {
+                        "name": "igual que MultinomialNB",
+                        "code": (
+                            "import numpy as np\n"
+                            "from sklearn.naive_bayes import MultinomialNB\n"
+                            "rng = np.random.default_rng(3)\n"
+                            "X = rng.integers(0, 5, size=(20, 6)); y = rng.integers(0, 2, 20)\n"
+                            "nb = MultinomialNB(alpha=0.7).fit(X, y)\n"
+                            "assert np.allclose(prob_suavizadas(X, y, 1, 0.7), np.exp(nb.feature_log_prob_[1]).round(4))"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
