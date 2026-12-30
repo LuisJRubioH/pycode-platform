@@ -144,6 +144,7 @@ def _casos_retos():
     """(problema, nivel, starter, solucion, tests) de cada reto."""
     from app.services.curated_retos import CURATED_RETOS
     from app.services.generated_bank import CHALLENGE_TEMPLATES, NIVELES
+    from app.services.logica_retos import LOGICA_RETOS
     from app.services.retos_validacion import TESTS_CURADOS, VALIDACION_GENERADOS
 
     for template in CHALLENGE_TEMPLATES:
@@ -163,6 +164,14 @@ def _casos_retos():
             reto.starter_code,
             reto.reference_solution,
             TESTS_CURADOS[reto.slug_suffix],
+        )
+    for reto in LOGICA_RETOS:
+        yield (
+            reto["title"],
+            reto["difficulty"],
+            reto["starter_code"],
+            reto["reference_solution"],
+            reto["hidden_tests"],
         )
 
 

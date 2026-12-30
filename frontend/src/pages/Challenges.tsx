@@ -335,6 +335,10 @@ const Challenges: React.FC = () => {
           )}
         </div>
       </div>
+
+      <p className="text-center text-xs text-slate-400">
+        Algunos temas se inspiran en retosdeprogramacion.com de MoureDev.
+      </p>
     </div>
   )
 }

@@ -42,6 +42,7 @@ from app.services.generated_bank import (
     seed_generated_puzzles,
 )
 from app.services.lesson_seed import seed_lessons_with_exercises
+from app.services.logica_retos import seed_logica_retos
 from app.services.puzzle_seed import seed_interview_puzzles, seed_puzzles_if_empty
 from app.services.referencia_service import obtener_referencia
 from app.websockets.code_execution import code_execution_ws
@@ -67,6 +68,7 @@ async def lifespan(app: FastAPI):
         await import_external_challenges(session)
         await seed_generated_challenges(session)
         await seed_curated_retos(session)
+        await seed_logica_retos(session)
         await seed_lessons_with_exercises(session)
         await seed_capstones_if_empty(session)
         await seed_datasets_if_empty(session)

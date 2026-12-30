@@ -131,6 +131,20 @@ describe('Retos — progresion por niveles', () => {
     expect(screen.queryByText('Resuelto')).not.toBeInTheDocument()
   })
 
+  it('acredita al pie el origen de algunos temas, sin enlazarlo', async () => {
+    render(
+      <MemoryRouter>
+        <Challenges />
+      </MemoryRouter>
+    )
+    await screen.findByText('Nivel medio: en O(n).')
+    const credito = screen.getByText(
+      'Algunos temas se inspiran en retosdeprogramacion.com de MoureDev.'
+    )
+    expect(credito.querySelector('a')).toBeNull()
+    expect(credito.closest('a')).toBeNull()
+  })
+
   it('"Resolver en el editor" lleva el reto en la URL', async () => {
     const user = userEvent.setup()
     render(
