@@ -110,13 +110,13 @@ const LessonDetail: React.FC = () => {
   }
 
   if (loading) {
-    return <div className="card p-6 text-sm text-slate-500">Cargando leccion...</div>
+    return <div className="card p-6 text-sm text-texto-suave">Cargando leccion...</div>
   }
 
   if (error || !lesson) {
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">
           {error || 'Leccion no disponible.'}
         </div>
         <Link to="/lessons" className="btn-secondary inline-flex">
@@ -131,14 +131,14 @@ const LessonDetail: React.FC = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-500">{lesson.category}</p>
-          <h1 className="text-3xl font-bold text-slate-900">{lesson.title}</h1>
-          <p className="text-slate-600 mt-2">{lesson.description}</p>
+          <p className="text-xs uppercase tracking-wide text-texto-suave">{lesson.category}</p>
+          <h1 className="text-3xl font-bold text-texto">{lesson.title}</h1>
+          <p className="text-texto-suave mt-2">{lesson.description}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-slate-500">Progreso</p>
-          <p className="text-2xl font-bold text-primary-700">{lesson.progress}%</p>
-          <p className="text-xs text-slate-500 flex items-center justify-end gap-1 mt-1">
+          <p className="text-xs text-texto-suave">Progreso</p>
+          <p className="text-2xl font-bold text-enlace">{lesson.progress}%</p>
+          <p className="text-xs text-texto-suave flex items-center justify-end gap-1 mt-1">
             <Clock className="h-3 w-3" />
             {lesson.estimated_duration} min
           </p>
@@ -168,33 +168,33 @@ const LessonDetail: React.FC = () => {
           </div>
 
           <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
-            <h2 className="text-xl font-semibold text-slate-900">Ejercicios de esta leccion</h2>
+            <h2 className="text-xl font-semibold text-texto">Ejercicios de esta leccion</h2>
 
             {lesson.exercises.length === 0 ? (
-              <p className="text-sm text-slate-500">No hay ejercicios asociados todavia.</p>
+              <p className="text-sm text-texto-suave">No hay ejercicios asociados todavia.</p>
             ) : (
               <div className="space-y-4">
                 {lesson.exercises.map((exercise) => (
-                  <div key={exercise.id} className="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                  <div key={exercise.id} className="rounded-xl border border-linea p-4 bg-fondo">
                     <div className="flex items-center justify-between flex-wrap gap-2">
-                      <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-primary-600" />
+                      <h3 className="text-lg font-semibold text-texto flex items-center gap-2">
+                        <BookOpen className="h-4 w-4 text-enlace" />
                         {exercise.title}
                       </h3>
                       <div className="flex items-center gap-2">
                         {exercise.completed && (
-                          <span className="text-[10px] uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
+                          <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
                             <CheckCircle2 className="h-3 w-3" />
                             Hecho
                           </span>
                         )}
-                        <span className="text-xs px-2 py-1 rounded-full bg-primary-100 text-primary-700">
+                        <span className="text-xs px-2 py-1 rounded-full bg-superficie-2 text-enlace">
                           {exercise.difficulty} · {exercise.points} pts
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-sm text-slate-600 mt-2">{exercise.description}</p>
+                    <p className="text-sm text-texto-suave mt-2">{exercise.description}</p>
                     {/* El enunciado es Markdown, como la leccion: antes salian los
                         backticks y los ** literales. */}
                     <Markdown className="prose prose-sm prose-slate max-w-none mt-2">
@@ -202,7 +202,7 @@ const LessonDetail: React.FC = () => {
                     </Markdown>
 
                     {exercise.hints?.length > 0 && (
-                      <div className="mt-3 text-xs text-slate-500 break-words">
+                      <div className="mt-3 text-xs text-texto-suave break-words">
                         Pistas: {exercise.hints.join(' · ')}
                       </div>
                     )}

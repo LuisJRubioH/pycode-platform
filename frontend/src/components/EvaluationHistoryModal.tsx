@@ -88,19 +88,19 @@ const EvaluationHistoryModal: React.FC<EvaluationHistoryModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col"
+        className="bg-superficie rounded-lg shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 p-4">
+        <div className="flex items-center justify-between border-b border-linea p-4">
           <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-slate-500" />
-            <h2 id="eval-history-title" className="text-lg font-semibold text-slate-900">
+            <History className="h-5 w-5 text-texto-suave" />
+            <h2 id="eval-history-title" className="text-lg font-semibold text-texto">
               Historial de evaluaciones
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-texto-suave hover:text-texto"
             aria-label="Cerrar"
           >
             <X className="h-5 w-5" />
@@ -108,16 +108,16 @@ const EvaluationHistoryModal: React.FC<EvaluationHistoryModalProps> = ({
         </div>
 
         <div className="flex-1 overflow-auto p-4">
-          {loading && <p className="text-sm text-slate-500">Cargando historial...</p>}
+          {loading && <p className="text-sm text-texto-suave">Cargando historial...</p>}
 
           {error && (
-            <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded p-3">
+            <p className="text-sm text-error bg-error-fondo border border-error rounded p-3">
               {error}
             </p>
           )}
 
           {!loading && !error && items.length === 0 && (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-texto-suave">
               Aún no hay evaluaciones para este ejercicio. Pulsa "Evaluar mi código"
               para guardar tu primer intento.
             </p>
@@ -130,23 +130,23 @@ const EvaluationHistoryModal: React.FC<EvaluationHistoryModalProps> = ({
                 return (
                   <li
                     key={item.id}
-                    className="rounded-lg border border-slate-200 overflow-hidden"
+                    className="rounded-lg border border-linea overflow-hidden"
                   >
                     <button
                       onClick={() => toggle(item.id)}
-                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-slate-50"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-superficie-2"
                     >
                       <div className="flex items-center gap-3 text-left">
                         {isOpen ? (
-                          <ChevronDown className="h-4 w-4 text-slate-500" />
+                          <ChevronDown className="h-4 w-4 text-texto-suave" />
                         ) : (
-                          <ChevronRight className="h-4 w-4 text-slate-500" />
+                          <ChevronRight className="h-4 w-4 text-texto-suave" />
                         )}
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">
+                          <p className="text-sm font-semibold text-texto">
                             #{item.id} · {new Date(item.created_at).toLocaleString()}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-texto-suave">
                             Lógica: {item.verdict.logic_score ?? '—'}/100 · General:{' '}
                             {item.verdict.general_score ?? '—'}/100
                             {item.model_used ? ` · ${item.model_used}` : ''}
@@ -156,20 +156,20 @@ const EvaluationHistoryModal: React.FC<EvaluationHistoryModalProps> = ({
                     </button>
 
                     {isOpen && (
-                      <div className="border-t border-slate-200 bg-slate-50 p-4 space-y-3">
+                      <div className="border-t border-linea bg-fondo p-4 space-y-3">
                         <div>
-                          <p className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">
+                          <p className="text-[11px] uppercase tracking-wide text-texto-suave mb-1">
                             Código enviado
                           </p>
-                          <pre className="text-xs font-mono whitespace-pre-wrap bg-white border border-slate-200 rounded p-3 text-slate-800 max-h-60 overflow-auto">
+                          <pre className="text-xs font-mono whitespace-pre-wrap bg-superficie border border-linea rounded p-3 text-texto max-h-60 overflow-auto">
                             {item.code}
                           </pre>
                         </div>
                         <div>
-                          <p className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">
+                          <p className="text-[11px] uppercase tracking-wide text-texto-suave mb-1">
                             Veredicto
                           </p>
-                          <div className="max-h-96 overflow-auto rounded border border-slate-200 bg-white p-3">
+                          <div className="max-h-96 overflow-auto rounded border border-linea bg-superficie p-3">
                             <EvaluacionSocratica
                               raw={item.verdict.raw}
                               logicScore={item.verdict.logic_score}

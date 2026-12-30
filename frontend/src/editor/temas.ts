@@ -206,6 +206,20 @@ export const CLAVE_TEMA = 'pycode:editor:tema'
 export const buscarTema = (id: string | null): TemaEditor =>
   TEMAS_EDITOR.find((t) => t.id === id) ?? ONE_DARK
 
+/** El tema que la persona eligio, o `null` si no ha elegido ninguno. */
+export function temaElegido(): string | null {
+  try {
+    const id = localStorage.getItem(CLAVE_TEMA)
+    return TEMAS_EDITOR.some((t) => t.id === id) ? id : null
+  } catch {
+    return null
+  }
+}
+
+/** Sin eleccion propia, el editor acompana al modo de la pagina. */
+export const temaPorModo = (modo: 'claro' | 'oscuro'): string =>
+  modo === 'oscuro' ? ONE_DARK.id : CLARO.id
+
 export function cargarTema(): string {
   try {
     return buscarTema(localStorage.getItem(CLAVE_TEMA)).id

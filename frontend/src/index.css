@@ -2,17 +2,114 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tema "Tablero". Los valores salen de tokens_tablero.json; el contraste de
+   cada par esta verificado en contraste_verificado.md. `.tema-claro` fija la
+   paleta clara en las paginas que todavia no se han convertido. */
 @layer base {
-  * {
-    @apply border-slate-200;
+  :root,
+  .tema-claro {
+    color-scheme: light;
+    --fondo: #F6F6F2;
+    --superficie: #FFFFFF;
+    --superficie-2: #ECEFE9;
+    --tablero: #163A2E;
+    --texto: #17211C;
+    --texto-suave: #4A564F;
+    --texto-tablero: #EEF2EC;
+    --texto-tablero-suave: #B9C7BE;
+    --linea: #D6DAD2;
+    --borde-control: #6F7D75;
+    --principal: #1E5B47;
+    --principal-hover: #164536;
+    --sobre-principal: #FFFFFF;
+    --enlace: #1E5B47;
+    --acento: #E3A81D;
+    --foco: #1E5B47;
+    --exito: #18663F;
+    --exito-fondo: #DCEFE3;
+    --error: #B42318;
+    --error-fondo: #FBE4E1;
+    --aviso: #8A5A00;
+    --aviso-fondo: #FBEFD2;
+    --info: #1D5B85;
+    --info-fondo: #E2EEF7;
+    --grafica-contexto: #D4D4D4;
+    --grafica-1: #0073B1;
+    --grafica-2: #C26420;
+    --grafica-3: #1E5B47;
+    --grafica-texto: #4A564F;
   }
-  
+
+  .dark {
+    color-scheme: dark;
+    --fondo: #10201A;
+    --superficie: #172C24;
+    --superficie-2: #1F382E;
+    --tablero: #0B1712;
+    --texto: #ECEEE6;
+    --texto-suave: #A3B18A;
+    --texto-tablero: #ECEEE6;
+    --texto-tablero-suave: #A3B18A;
+    --linea: #2C463B;
+    --borde-control: #7E978B;
+    --principal: #A1E0AD;
+    --principal-hover: #BDEBC6;
+    --sobre-principal: #0B1712;
+    --enlace: #A1E0AD;
+    --acento: #C9A541;
+    --foco: #C9A541;
+    --exito: #A1E0AD;
+    --exito-fondo: #17392A;
+    --error: #E0898D;
+    --error-fondo: #3A1C1E;
+    --aviso: #C9A541;
+    --aviso-fondo: #33290F;
+    --info: #9CC7E0;
+    --info-fondo: #16324A;
+    --grafica-contexto: #5E7A6E;
+    --grafica-1: #A1E0AD;
+    --grafica-2: #C9A541;
+    --grafica-3: #D0ADA1;
+    --grafica-texto: #A3B18A;
+  }
+
+  * {
+    @apply border-linea;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    @apply bg-fondo text-texto font-sans antialiased;
+  }
+
+  /* Foco visible en todos los controles. */
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  /* Sobre los bloques "tablero" el foco normal no se ve: va en acento. */
+  .bg-tablero:focus-visible,
+  .bg-tablero :focus-visible {
+    outline-color: var(--acento);
+  }
+
+  ::placeholder {
+    color: var(--texto-suave);
+  }
+
+  /* Gana al tema de highlight.js, que no llega a 4.5:1 sobre tablero. */
+  .prose pre .hljs-comment,
+  pre code.hljs .hljs-comment {
+    color: var(--texto-tablero-suave);
   }
 }
 
 @layer components {
+  .tema-claro {
+    color: var(--texto);
+    background: var(--fondo);
+  }
+
   /* El tema de highlight.js pinta fondo y padding propios en `code.hljs`.
      El contenedor del bloque ya los aporta, asi que le dejamos al tema solo
      los colores de los tokens: evita el doble padding y que los bloques sin
@@ -22,22 +119,44 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors;
+    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-bold rounded-md transition-colors;
   }
-  
+
   .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+    @apply btn bg-principal text-sobre-principal hover:bg-principal-hover;
   }
-  
+
   .btn-secondary {
-    @apply btn bg-white text-slate-700 border-slate-300 hover:bg-slate-50 focus:ring-primary-500;
+    @apply btn bg-superficie text-texto border-borde-control hover:bg-superficie-2;
   }
-  
+
   .input {
-    @apply block w-full rounded-md border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm;
+    @apply block w-full rounded-md border border-borde-control bg-superficie px-3 py-2 text-texto placeholder:text-texto-suave sm:text-sm;
   }
-  
+
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-slate-200;
+    @apply bg-superficie rounded-lg border border-linea;
+  }
+}
+
+/* Markdown (@tailwindcss/typography) con los tokens, en los dos modos. */
+@layer utilities {
+  .prose {
+    --tw-prose-body: var(--texto);
+    --tw-prose-headings: var(--texto);
+    --tw-prose-lead: var(--texto-suave);
+    --tw-prose-links: var(--enlace);
+    --tw-prose-bold: var(--texto);
+    --tw-prose-counters: var(--texto-suave);
+    --tw-prose-bullets: var(--texto-suave);
+    --tw-prose-hr: var(--linea);
+    --tw-prose-quotes: var(--texto);
+    --tw-prose-quote-borders: var(--acento);
+    --tw-prose-captions: var(--texto-suave);
+    --tw-prose-code: var(--texto);
+    --tw-prose-pre-code: var(--texto-tablero);
+    --tw-prose-pre-bg: var(--tablero);
+    --tw-prose-th-borders: var(--borde-control);
+    --tw-prose-td-borders: var(--linea);
   }
 }

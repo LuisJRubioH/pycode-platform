@@ -60,7 +60,7 @@ const CodeQualityPanel: React.FC = () => {
   if (loading) return null
   if (!data || data.summary.count === 0) {
     return (
-      <div className="card p-6 text-sm text-slate-500">
+      <div className="card p-6 text-sm text-texto-suave">
         Aún no tienes evaluaciones. Usa “Evaluar mi código” en el editor para
         empezar a medir tu progreso en lógica y calidad.
       </div>
@@ -86,17 +86,17 @@ const CodeQualityPanel: React.FC = () => {
   return (
     <div className="card p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Gauge className="h-5 w-5 text-primary-600" />
-        <h3 className="text-lg font-semibold text-slate-900">
+        <Gauge className="h-5 w-5 text-enlace" />
+        <h3 className="text-lg font-semibold text-texto">
           Calidad de código y lógica
         </h3>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-slate-200 p-3">
-            <p className="text-xs text-slate-500">{s.label}</p>
-            <p className="text-2xl font-bold text-slate-900">{s.value}</p>
+          <div key={s.label} className="rounded-xl border border-linea p-3">
+            <p className="text-xs text-texto-suave">{s.label}</p>
+            <p className="text-2xl font-bold text-texto">{s.value}</p>
           </div>
         ))}
       </div>
@@ -104,16 +104,16 @@ const CodeQualityPanel: React.FC = () => {
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-            <XAxis dataKey="name" stroke="#64748b" />
-            <YAxis domain={[0, 100]} stroke="#64748b" />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--linea)" />
+            <XAxis dataKey="name" stroke="var(--grafica-texto)" />
+            <YAxis domain={[0, 100]} stroke="var(--grafica-texto)" />
+            <Tooltip contentStyle={{ background: 'var(--superficie)', borderColor: 'var(--linea)', color: 'var(--texto)' }} />
+            <Legend formatter={(v) => <span style={{ color: 'var(--texto)' }}>{v}</span>} />
             <Line
               type="monotone"
               dataKey="static"
               name="Calidad estática"
-              stroke="#4f46e5"
+              stroke="var(--grafica-1)"
               strokeWidth={3}
               connectNulls
               dot
@@ -123,7 +123,7 @@ const CodeQualityPanel: React.FC = () => {
                 type="monotone"
                 dataKey="logic"
                 name="Lógica"
-                stroke="#10b981"
+                stroke="var(--grafica-3)"
                 strokeWidth={2}
                 connectNulls
                 dot
@@ -134,7 +134,7 @@ const CodeQualityPanel: React.FC = () => {
                 type="monotone"
                 dataKey="general"
                 name="Solución"
-                stroke="#f59e0b"
+                stroke="var(--grafica-2)"
                 strokeWidth={2}
                 connectNulls
                 dot

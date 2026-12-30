@@ -166,10 +166,10 @@ const Dashboard: React.FC = () => {
   }
 
   const stats = [
-    { label: 'Días de racha', value: statsData?.streak_days?.toString() || '0', icon: Flame, color: 'text-orange-500' },
-    { label: 'Ejercicios', value: statsData?.total_submissions?.toString() || '0', icon: Code2, color: 'text-primary-600' },
-    { label: 'Lecciones', value: statsData?.completed_lessons?.toString() || '0', icon: BookOpen, color: 'text-green-500' },
-    { label: 'XP Total', value: statsData?.xp_points?.toString() || '0', icon: Trophy, color: 'text-yellow-500' },
+    { label: 'Días de racha', value: statsData?.streak_days?.toString() || '0', icon: Flame, color: 'text-aviso' },
+    { label: 'Ejercicios', value: statsData?.total_submissions?.toString() || '0', icon: Code2, color: 'text-enlace' },
+    { label: 'Lecciones', value: statsData?.completed_lessons?.toString() || '0', icon: BookOpen, color: 'text-exito' },
+    { label: 'XP Total', value: statsData?.xp_points?.toString() || '0', icon: Trophy, color: 'text-aviso' },
   ]
 
   const formatDate = (dateString: string) => {
@@ -178,16 +178,16 @@ const Dashboard: React.FC = () => {
   }
 
   if (isLoading) {
-    return <div className="p-8 text-center text-slate-500">Cargando tu progreso...</div>
+    return <div className="p-8 text-center text-texto-suave">Cargando tu progreso...</div>
   }
 
   return (
     <div className="space-y-8">
       {route && (
-        <p className="text-sm text-slate-600">
-          Ruta: <span className="font-semibold text-slate-900">{routeTitle || route}</span>
+        <p className="text-sm text-texto-suave">
+          Ruta: <span className="font-semibold text-texto">{routeTitle || route}</span>
           {' · '}
-          <Link to="/elige-ruta" className="text-primary-600 hover:text-primary-500 font-medium">
+          <Link to="/elige-ruta" className="text-enlace hover:text-enlace font-medium">
             Cambiar
           </Link>
         </p>
@@ -196,8 +196,8 @@ const Dashboard: React.FC = () => {
       {/* Header */}
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-slate-600 mt-1">Bienvenido de vuelta{user?.username ? ` ${user.username}` : ''}, ¡sigue aprendiendo!</p>
+          <h1 className="text-3xl font-bold text-texto">Dashboard</h1>
+          <p className="text-texto-suave mt-1">Bienvenido de vuelta{user?.username ? ` ${user.username}` : ''}, ¡sigue aprendiendo!</p>
         </div>
         <div className="flex gap-3">
           <Link to="/editor" className="btn-primary">
@@ -217,8 +217,8 @@ const Dashboard: React.FC = () => {
           <div key={stat.label} className="card p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600">{stat.label}</p>
-                <p className="text-2xl font-bold text-slate-900">{stat.value}</p>
+                <p className="text-sm text-texto-suave">{stat.label}</p>
+                <p className="text-2xl font-bold text-texto">{stat.value}</p>
               </div>
               <stat.icon className={`h-8 w-8 ${stat.color}`} />
             </div>
@@ -230,28 +230,28 @@ const Dashboard: React.FC = () => {
         {/* Recent Activity */}
         <div className="card p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900">Actividad Reciente</h2>
-            <TrendingUp className="h-5 w-5 text-slate-400" />
+            <h2 className="text-lg font-semibold text-texto">Actividad Reciente</h2>
+            <TrendingUp className="h-5 w-5 text-texto-suave" />
           </div>
           <div className="space-y-4">
             {recentActivity.length === 0 ? (
-              <p className="text-sm text-slate-500 py-4 text-center">Aún no hay actividad. ¡Empieza tu primera lección!</p>
+              <p className="text-sm text-texto-suave py-4 text-center">Aún no hay actividad. ¡Empieza tu primera lección!</p>
             ) : (
               recentActivity.map((activity, index) => (
-                <div key={index} className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
+                <div key={index} className="flex items-center justify-between py-3 border-b border-linea last:border-0">
                   <div className="flex items-center gap-3">
                     <div className={`w-2 h-2 rounded-full ${
-                      activity.result === 'success' ? 'bg-green-500' : 'bg-primary-500'
+                      activity.result === 'success' ? 'bg-exito' : 'bg-principal'
                     }`} />
                     <div>
-                      <p className="text-sm font-medium text-slate-900">{activity.title}</p>
-                      <p className="text-xs text-slate-500">{formatDate(activity.created_at)}</p>
+                      <p className="text-sm font-medium text-texto">{activity.title}</p>
+                      <p className="text-xs text-texto-suave">{formatDate(activity.created_at)}</p>
                     </div>
                   </div>
                   <span className={`text-xs px-2 py-1 rounded-full ${
                     activity.result === 'success' 
-                      ? 'bg-green-100 text-green-700' 
-                      : 'bg-primary-100 text-primary-700'
+                      ? 'bg-exito-fondo text-exito' 
+                      : 'bg-superficie-2 text-enlace'
                   }`}>
                     {activity.result === 'success' ? 'Completado' : 'Intentado'}
                   </span>
@@ -264,33 +264,33 @@ const Dashboard: React.FC = () => {
         {/* Next Lessons */}
         <div className="card p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900">Próximas Lecciones</h2>
-            <Target className="h-5 w-5 text-slate-400" />
+            <h2 className="text-lg font-semibold text-texto">Próximas Lecciones</h2>
+            <Target className="h-5 w-5 text-texto-suave" />
           </div>
           <div className="space-y-4">
             {nextLessons.length === 0 ? (
-              <p className="text-sm text-slate-500 py-4 text-center">¡Genial! Has completado todo por ahora.</p>
+              <p className="text-sm text-texto-suave py-4 text-center">¡Genial! Has completado todo por ahora.</p>
             ) : (
               nextLessons.map((lesson, index) => (
-                <div key={index} className="py-3 border-b border-slate-100 last:border-0">
+                <div key={index} className="py-3 border-b border-linea last:border-0">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm font-medium text-slate-900">{lesson.title}</p>
-                    <Award className="h-4 w-4 text-slate-400" />
+                    <p className="text-sm font-medium text-texto">{lesson.title}</p>
+                    <Award className="h-4 w-4 text-texto-suave" />
                   </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
+                  <div className="w-full bg-superficie-2 rounded-full h-2">
                     <div 
-                      className="bg-primary-600 h-2 rounded-full transition-all"
+                      className="bg-principal h-2 rounded-full transition-all"
                       style={{ width: `${lesson.progress}%` }}
                     />
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-texto-suave mt-1">
                     {lesson.progress}% completado
                   </p>
                 </div>
               ))
             )}
           </div>
-          <Link to="/lessons" className="block text-center text-primary-600 hover:text-primary-500 text-sm mt-4">
+          <Link to="/lessons" className="block text-center text-enlace hover:text-enlace text-sm mt-4">
             Ver todas las lecciones →
           </Link>
         </div>
@@ -300,14 +300,14 @@ const Dashboard: React.FC = () => {
         <section className="space-y-4">
           <div className="flex items-end justify-between flex-wrap gap-2">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">Tu Track</h2>
-              <p className="text-slate-600">Progreso global y estado del capstone que desbloquea el certificado.</p>
+              <h2 className="text-2xl font-bold text-texto">Tu Track</h2>
+              <p className="text-texto-suave">Progreso global y estado del capstone que desbloquea el certificado.</p>
             </div>
             {route && (
               <button
                 type="button"
                 onClick={toggleAllTracks}
-                className="text-sm font-medium text-primary-600 hover:text-primary-500"
+                className="text-sm font-medium text-enlace hover:text-enlace"
               >
                 {showAllTracks ? 'Ver solo mi ruta' : 'Ver todos los tracks'}
               </button>
@@ -324,14 +324,14 @@ const Dashboard: React.FC = () => {
               return (
                 <article key={track.track} className="card p-6 space-y-4 min-w-0">
                   <div className="flex items-start justify-between flex-wrap gap-2">
-                    <h3 className="text-lg font-semibold text-slate-900">{track.title}</h3>
+                    <h3 className="text-lg font-semibold text-texto">{track.title}</h3>
                     {track.certificate_unlocked ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full bg-exito-fondo text-exito">
                         <CheckCircle2 className="h-3 w-3" />
                         Certificado desbloqueado
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full bg-slate-100 text-slate-600">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full bg-superficie-2 text-texto-suave">
                         <Lock className="h-3 w-3" />
                         Certificado bloqueado
                       </span>
@@ -340,33 +340,33 @@ const Dashboard: React.FC = () => {
 
                   <div className="space-y-2">
                     <div>
-                      <div className="flex justify-between text-xs text-slate-600 mb-1">
+                      <div className="flex justify-between text-xs text-texto-suave mb-1">
                         <span>Lecciones</span>
                         <span>{track.lessons_completed}/{track.lessons_total}</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div className="h-1.5 bg-primary-500 transition-all" style={{ width: `${lessonsPct}%` }} />
+                      <div className="w-full h-1.5 bg-superficie-2 rounded-full overflow-hidden">
+                        <div className="h-1.5 bg-principal transition-all" style={{ width: `${lessonsPct}%` }} />
                       </div>
                     </div>
                     <div>
-                      <div className="flex justify-between text-xs text-slate-600 mb-1">
+                      <div className="flex justify-between text-xs text-texto-suave mb-1">
                         <span>Ejercicios</span>
                         <span>{track.exercises_completed}/{track.exercises_total}</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div className="h-1.5 bg-emerald-500 transition-all" style={{ width: `${exercisesPct}%` }} />
+                      <div className="w-full h-1.5 bg-superficie-2 rounded-full overflow-hidden">
+                        <div className="h-1.5 bg-exito transition-all" style={{ width: `${exercisesPct}%` }} />
                       </div>
                     </div>
                   </div>
 
                   {track.capstone_slug && (
-                    <div className="border-t border-slate-200 pt-3 flex items-center justify-between flex-wrap gap-2">
+                    <div className="border-t border-linea pt-3 flex items-center justify-between flex-wrap gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs text-slate-500 uppercase tracking-wide">Capstone</p>
-                        <p className="text-sm font-medium text-slate-900 truncate">{track.capstone_title}</p>
+                        <p className="text-xs text-texto-suave uppercase tracking-wide">Capstone</p>
+                        <p className="text-sm font-medium text-texto truncate">{track.capstone_title}</p>
                         {track.capstone_status && (
                           <p className={`text-xs ${
-                            track.capstone_status === 'passed' ? 'text-emerald-700' : 'text-rose-700'
+                            track.capstone_status === 'passed' ? 'text-exito' : 'text-error'
                           }`}>
                             {track.capstone_status === 'passed' ? 'Aprobado' : 'En progreso'} ·{' '}
                             {track.capstone_tests_passed}/{track.capstone_tests_total} tests
@@ -375,7 +375,7 @@ const Dashboard: React.FC = () => {
                       </div>
                       <Link
                         to={`/capstones/${track.capstone_slug}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-aviso hover:underline text-superficie text-sm font-medium"
                       >
                         <Trophy className="h-3.5 w-3.5" />
                         {track.capstone_status === 'passed' ? 'Ver capstone' : 'Ir al capstone'}
@@ -388,7 +388,7 @@ const Dashboard: React.FC = () => {
                       type="button"
                       onClick={() => handleDownloadCertificate(track.track)}
                       disabled={downloadingTrack === track.track}
-                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-sm font-semibold"
+                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-exito hover:underline disabled:opacity-60 text-superficie text-sm font-semibold"
                     >
                       <Download className="h-4 w-4" />
                       {downloadingTrack === track.track
@@ -405,8 +405,8 @@ const Dashboard: React.FC = () => {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Motor ELO</h2>
-          <p className="text-slate-600">Cada actividad y categoría mide su propio rating, rango y racha.</p>
+          <h2 className="text-2xl font-bold text-texto">Motor ELO</h2>
+          <p className="text-texto-suave">Cada actividad y categoría mide su propio rating, rango y racha.</p>
         </div>
         <EloTracks />
         <ELODashboard />
@@ -414,35 +414,35 @@ const Dashboard: React.FC = () => {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Calidad de código</h2>
-          <p className="text-slate-600">Tu progreso en lógica y calidad del código a medida que avanzas.</p>
+          <h2 className="text-2xl font-bold text-texto">Calidad de código</h2>
+          <p className="text-texto-suave">Tu progreso en lógica y calidad del código a medida que avanzas.</p>
         </div>
         <CodeQualityPanel />
       </section>
 
       {/* Quick Actions */}
       <div className="card p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Acciones Rápidas</h2>
+        <h2 className="text-lg font-semibold text-texto mb-4">Acciones Rápidas</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Link to="/lessons" className="p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-center">
-            <BookOpen className="h-6 w-6 mx-auto mb-2 text-primary-600" />
-            <p className="text-sm font-medium text-slate-900">Continuar Lección</p>
+          <Link to="/lessons" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+            <BookOpen className="h-6 w-6 mx-auto mb-2 text-enlace" />
+            <p className="text-sm font-medium text-texto">Continuar Lección</p>
           </Link>
-          <Link to="/editor" className="p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-center">
-            <Code2 className="h-6 w-6 mx-auto mb-2 text-green-600" />
-            <p className="text-sm font-medium text-slate-900">Practicar Código</p>
+          <Link to="/editor" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+            <Code2 className="h-6 w-6 mx-auto mb-2 text-exito" />
+            <p className="text-sm font-medium text-texto">Practicar Código</p>
           </Link>
-          <Link to="/tutor" className="p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-center">
-            <MessageSquare className="h-6 w-6 mx-auto mb-2 text-purple-600" />
-            <p className="text-sm font-medium text-slate-900">Preguntar al Tutor</p>
+          <Link to="/tutor" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+            <MessageSquare className="h-6 w-6 mx-auto mb-2 text-info" />
+            <p className="text-sm font-medium text-texto">Preguntar al Tutor</p>
           </Link>
-          <Link to="/puzzles" className="p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-center">
-            <BrainCircuit className="h-6 w-6 mx-auto mb-2 text-yellow-600" />
-            <p className="text-sm font-medium text-slate-900">Puzzles ELO</p>
+          <Link to="/puzzles" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+            <BrainCircuit className="h-6 w-6 mx-auto mb-2 text-aviso" />
+            <p className="text-sm font-medium text-texto">Puzzles ELO</p>
           </Link>
-          <Link to="/interview" className="p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-center">
-            <Award className="h-6 w-6 mx-auto mb-2 text-indigo-600" />
-            <p className="text-sm font-medium text-slate-900">Entrevista</p>
+          <Link to="/interview" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+            <Award className="h-6 w-6 mx-auto mb-2 text-info" />
+            <p className="text-sm font-medium text-texto">Entrevista</p>
           </Link>
         </div>
       </div>

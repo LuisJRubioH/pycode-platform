@@ -19,14 +19,14 @@ const PredictOutput: React.FC<PropsTipo<SpecPredictOutput>> = ({
   return (
     <div className="mt-3">
       {spec.pseudocodigo && (
-        <pre className="text-xs bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto">
+        <pre className="text-xs bg-tablero text-texto-tablero rounded-lg p-3 overflow-x-auto">
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
-      {spec.ayuda && <p className="text-xs text-slate-500 mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
 
       <label className="block mt-3">
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-texto-suave">
           Lo que aparece en pantalla (una línea por cada Escribir)
         </span>
         <textarea
@@ -35,13 +35,13 @@ const PredictOutput: React.FC<PropsTipo<SpecPredictOutput>> = ({
           onChange={(e) => onChange({ salida: e.target.value })}
           disabled={deshabilitado}
           rows={5}
-          className={`mt-1 w-full rounded-lg border px-3 py-2 font-mono text-sm ${
-            detalle?.linea != null ? 'border-rose-400 bg-rose-50' : 'border-slate-300'
-          } disabled:bg-slate-100`}
+          className={`mt-1 w-full rounded-lg border bg-superficie px-3 py-2 font-mono text-sm ${
+            detalle?.linea != null ? 'border-error bg-error-fondo' : 'border-borde-control'
+          } disabled:bg-superficie-2`}
         />
       </label>
       {detalle?.linea != null && (
-        <p className="text-xs text-rose-700">
+        <p className="text-xs text-error">
           Revisa la línea {detalle.linea + 1} de tu respuesta.
         </p>
       )}

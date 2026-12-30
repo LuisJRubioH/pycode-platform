@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useTemaStore } from '../stores/temaStore'
 import CodeEditor from './CodeEditor'
 
 // Monaco no corre en jsdom: lo sustituimos por un textarea que expone el
@@ -656,9 +657,9 @@ describe('CodeEditor — tema del editor', () => {
 
   const temaActivo = () => screen.getByTestId('monaco').getAttribute('data-tema')
 
-  it('usa One Dark y el resaltador propio por defecto', () => {
+  it('sin tema elegido usa Claro en modo claro, con el resaltador propio', () => {
     renderEditor('/editor')
-    expect(temaActivo()).toBe('pycode-one-dark')
+    expect(temaActivo()).toBe('pycode-claro')
     expect(screen.getByTestId('monaco')).toHaveAttribute('data-lenguaje', 'python-pycode')
   })
 
@@ -680,9 +681,16 @@ describe('CodeEditor — tema del editor', () => {
     expect(temaActivo()).toBe('pycode-dracula')
   })
 
-  it('un valor guardado que ya no existe vuelve a One Dark', () => {
-    localStorage.setItem('pycode:editor:tema', 'vs-dark')
+  it('sin tema elegido usa One Dark en modo oscuro', () => {
+    useTemaStore.setState({ modo: 'oscuro' })
     renderEditor('/editor')
     expect(temaActivo()).toBe('pycode-one-dark')
+    useTemaStore.setState({ modo: 'claro' })
+  })
+
+  it('un valor guardado que ya no existe cuenta como sin elegir', () => {
+    localStorage.setItem('pycode:editor:tema', 'vs-dark')
+    renderEditor('/editor')
+    expect(temaActivo()).toBe('pycode-claro')
   })
 })

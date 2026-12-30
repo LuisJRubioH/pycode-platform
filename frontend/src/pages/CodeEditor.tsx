@@ -42,10 +42,12 @@ import { PYTHON_ID } from '../editor/python'
 import {
   TEMAS_EDITOR,
   buscarTema,
-  cargarTema,
+  temaElegido,
+  temaPorModo,
   guardarTema,
   prepararMonaco,
 } from '../editor/temas'
+import { useTemaStore } from '../stores/temaStore'
 
 // El modo libre arranca vacio: es para el codigo propio del alumno (ejemplos
 // suyos o ejercicios de fuera de la plataforma), no para un ejemplo nuestro.
@@ -171,7 +173,9 @@ const CodeEditor: React.FC = () => {
   const [expectedOutput, setExpectedOutput] = useState('')
   const [isRunning, setIsRunning] = useState(false)
   const [sandboxStatus, setSandboxStatus] = useState<RunStatus>('idle')
-  const [theme, setTheme] = useState(cargarTema)
+  const modo = useTemaStore((s) => s.modo)
+  const [temaPropio, setTheme] = useState(temaElegido)
+  const theme = temaPropio ?? temaPorModo(modo)
   const paleta = buscarTema(theme).paleta
   const [fontSize, setFontSize] = useState(14)
   const [minimap, setMinimap] = useState(false)
@@ -764,10 +768,10 @@ const CodeEditor: React.FC = () => {
   // a todo el ancho le quitaban al editor ~150px justo al ejecutarlos.
   const panelTests = testsResult && (
     <div
-      className={`rounded-lg border px-3 py-2 text-slate-800 ${
+      className={`rounded-lg border px-3 py-2 text-texto ${
         testsResult.passed === testsResult.total
-          ? 'bg-emerald-50 border-emerald-200'
-          : 'bg-rose-50 border-rose-200'
+          ? 'bg-exito-fondo border-exito'
+          : 'bg-error-fondo border-error'
       }`}
     >
       <div className="flex items-center justify-between">
@@ -775,20 +779,20 @@ const CodeEditor: React.FC = () => {
           <TestTube2
             className={`h-4 w-4 ${
               testsResult.passed === testsResult.total
-                ? 'text-emerald-600'
-                : 'text-rose-600'
+                ? 'text-exito'
+                : 'text-error'
             }`}
           />
-          <span className="text-sm font-semibold text-slate-800">
+          <span className="text-sm font-semibold text-texto">
             Tests: {testsResult.passed} / {testsResult.total} pasaron
-            <span className="text-slate-500 font-normal ml-2">
+            <span className="text-texto-suave font-normal ml-2">
               ({testsResult.durationMs.toFixed(0)} ms)
             </span>
           </span>
         </div>
         <button
           onClick={() => setTestsResult(null)}
-          className="text-slate-400 hover:text-slate-600"
+          className="text-texto-suave hover:text-texto"
           aria-label="Cerrar"
         >
           <X className="h-4 w-4" />
@@ -798,14 +802,14 @@ const CodeEditor: React.FC = () => {
         {testsResult.verdicts.map((v, i) => (
           <li key={i} className="flex items-start gap-2">
             {v.passed ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-exito mt-0.5 flex-shrink-0" />
             ) : (
-              <XCircle className="h-4 w-4 text-rose-600 mt-0.5 flex-shrink-0" />
+              <XCircle className="h-4 w-4 text-error mt-0.5 flex-shrink-0" />
             )}
             <div className="flex-1">
-              <span className="text-slate-800">{v.name || `Test ${i + 1}`}</span>
+              <span className="text-texto">{v.name || `Test ${i + 1}`}</span>
               {!v.passed && v.errorMessage && (
-                <pre className="mt-1 text-xs font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-rose-700 bg-white/60 rounded px-2 py-1">
+                <pre className="mt-1 text-xs font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-error bg-superficie rounded px-2 py-1">
                   {v.errorMessage}
                 </pre>
               )}
@@ -814,8 +818,8 @@ const CodeEditor: React.FC = () => {
         ))}
       </ul>
       {retoResuelto && challenge && (
-        <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-emerald-200 pt-3">
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
+        <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-exito pt-3">
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-exito">
             <Trophy className="h-4 w-4" />
             Reto resuelto: queda marcado como hecho y suma a tu ELO de retos.
           </span>
@@ -846,7 +850,7 @@ const CodeEditor: React.FC = () => {
     <div
       className={
         pantallaCompleta
-          ? 'fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white'
+          ? 'fixed inset-0 z-40 flex flex-col overflow-y-auto bg-superficie'
           : // Solo a partir de lg se ata el alto a la ventana. Por debajo no
             // caben las dos columnas ni con calzador: se apilan y la pagina
             // scrollea, en vez de repartir una pantalla de movil entre barra,
@@ -855,21 +859,21 @@ const CodeEditor: React.FC = () => {
             'flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-[36rem]'
       }
     >
-      <div className="bg-white border-b border-slate-200 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-superficie border-b border-linea px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
-          <h1 className="text-lg font-semibold text-slate-900">Editor de Codigo</h1>
+          <h1 className="text-lg font-semibold text-texto">Editor de Codigo</h1>
           <div
             className={`w-2 h-2 rounded-full ${
               sandboxStatus === 'ready' || sandboxStatus === 'running'
-                ? 'bg-green-500'
+                ? 'bg-exito'
                 : sandboxStatus === 'error'
-                ? 'bg-red-500'
+                ? 'bg-error'
                 : sandboxStatus === 'loading'
-                ? 'bg-yellow-500 animate-pulse'
-                : 'bg-slate-400'
+                ? 'bg-aviso animate-pulse'
+                : 'bg-linea'
             }`}
           />
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-texto-suave">
             {sandboxStatus === 'idle' && 'Sandbox sin iniciar'}
             {sandboxStatus === 'loading' && 'Cargando Pyodide...'}
             {sandboxStatus === 'ready' && 'Listo (Pyodide)'}
@@ -900,7 +904,7 @@ const CodeEditor: React.FC = () => {
           {sandboxStatus === 'running' && (
             <button
               onClick={abortExecution}
-              className="btn-secondary text-red-700"
+              className="btn-secondary text-error"
               title="Detener la ejecucion y reiniciar el sandbox"
             >
               <Square className="h-4 w-4 mr-2" />
@@ -932,7 +936,7 @@ const CodeEditor: React.FC = () => {
                 {isRunningTests ? 'Ejecutando tests...' : 'Ejecutar tests'}
               </button>
               {isRunningTests && usesHeavyImport(code) && (
-                <span className="text-xs text-amber-700 italic">
+                <span className="text-xs text-aviso italic">
                   Primera vez: ~5s mientras Pyodide carga numpy/pandas del CDN
                 </span>
               )}
@@ -980,15 +984,15 @@ const CodeEditor: React.FC = () => {
           <div className="relative">
             <button
               onClick={() => setShowSettings(!showSettings)}
-              className={`btn-secondary ${showSettings ? 'ring-2 ring-primary-500' : ''}`}
+              className={`btn-secondary ${showSettings ? 'ring-2 ring-foco' : ''}`}
               title="Configuracion"
             >
               <Settings className="h-4 w-4" />
             </button>
 
             {showSettings && (
-              <div className="absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-lg shadow-lg z-10 p-4">
-                <h3 className="text-sm font-semibold text-slate-800 mb-3 border-b border-slate-100 pb-2">
+              <div className="absolute right-0 mt-2 w-64 bg-superficie border border-linea rounded-lg shadow-lg z-10 p-4">
+                <h3 className="text-sm font-semibold text-texto mb-3 border-b border-linea pb-2">
                   Configurar editor
                 </h3>
 
@@ -996,7 +1000,7 @@ const CodeEditor: React.FC = () => {
                   <div>
                     <label
                       htmlFor="tema-editor"
-                      className="block text-xs font-medium text-slate-600 mb-1"
+                      className="block text-xs font-medium text-texto-suave mb-1"
                     >
                       Tema
                     </label>
@@ -1007,7 +1011,7 @@ const CodeEditor: React.FC = () => {
                         setTheme(e.target.value)
                         guardarTema(e.target.value)
                       }}
-                      className="w-full text-sm border-slate-300 rounded focus:ring-primary-500 focus:border-primary-500 p-1.5 border"
+                      className="bg-superficie w-full text-sm border-borde-control rounded focus:ring-foco focus:border-principal p-1.5 border"
                     >
                       {TEMAS_EDITOR.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -1018,16 +1022,17 @@ const CodeEditor: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">
+                    <label htmlFor="tamano-fuente" className="block text-xs font-medium text-texto-suave mb-1">
                       Tamaño de fuente: {fontSize}px
                     </label>
                     <input
+                      id="tamano-fuente"
                       type="range"
                       min="10"
                       max="24"
                       value={fontSize}
                       onChange={(e) => setFontSize(Number(e.target.value))}
-                      className="w-full accent-primary-600"
+                      className="w-full accent-principal"
                     />
                   </div>
 
@@ -1037,9 +1042,9 @@ const CodeEditor: React.FC = () => {
                       type="checkbox"
                       checked={minimap}
                       onChange={(e) => setMinimap(e.target.checked)}
-                      className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-slate-300 rounded"
+                      className="h-4 w-4 text-enlace focus:ring-foco border-borde-control rounded"
                     />
-                    <label htmlFor="minimap-toggle" className="ml-2 block text-xs text-slate-600 cursor-pointer">
+                    <label htmlFor="minimap-toggle" className="ml-2 block text-xs text-texto-suave cursor-pointer">
                       Mostrar minimapa
                     </label>
                   </div>
@@ -1054,33 +1059,33 @@ const CodeEditor: React.FC = () => {
           es lo que de verdad ocupa, va aparte en la zona principal (abajo). */}
       <div className="shrink-0">
       {lessonError && (
-        <div className="bg-rose-50 border-b border-rose-200 px-4 py-2 text-sm text-rose-700">
+        <div className="bg-error-fondo border-b border-error px-4 py-2 text-sm text-error">
           {lessonError}
         </div>
       )}
 
       {challengeError && (
-        <div className="bg-rose-50 border-b border-rose-200 px-4 py-2 text-sm text-rose-700">
+        <div className="bg-error-fondo border-b border-error px-4 py-2 text-sm text-error">
           {challengeError}
         </div>
       )}
 
       {challenge && (
-        <div className="bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-superficie border-b border-linea px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Trophy className="h-3.5 w-3.5 text-amber-600 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-texto-suave">
+              <Trophy className="h-3.5 w-3.5 text-aviso flex-shrink-0" />
               <span>
                 Reto · {challenge.topic}
                 {challenge.level ? <> · Nivel {challenge.level} de 3</> : null}
               </span>
             </div>
             <div className="mt-1 flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-texto">
                 {retoIndex >= 0 ? `Reto ${retoIndex + 1} de ${retosLista.length} — ` : ''}
                 {challenge.title}
               </h2>
-              <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700">
+              <span className="text-xs px-2 py-1 rounded-full bg-aviso-fondo text-aviso">
                 {DIFICULTAD_RETO[challenge.difficulty] || challenge.difficulty}
               </span>
             </div>
@@ -1116,13 +1121,13 @@ const CodeEditor: React.FC = () => {
       )}
 
       {lesson && activeExercise && (
-        <div className="bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-superficie border-b border-linea px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <BookOpen className="h-3.5 w-3.5 text-primary-600 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-texto-suave">
+              <BookOpen className="h-3.5 w-3.5 text-enlace flex-shrink-0" />
               <Link
                 to={`/lessons/${lesson.id}`}
-                className="truncate hover:text-primary-700 hover:underline"
+                className="truncate hover:text-enlace hover:underline"
               >
                 {lesson.title}
               </Link>
@@ -1130,14 +1135,14 @@ const CodeEditor: React.FC = () => {
               <span>{lesson.progress}% de la lección</span>
             </div>
             <div className="mt-1 flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-texto">
                 Ejercicio {activeIndex + 1} de {exercises.length} — {activeExercise.title}
               </h2>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary-100 text-primary-700">
+              <span className="text-xs px-2 py-1 rounded-full bg-superficie-2 text-enlace">
                 {activeExercise.difficulty} · {activeExercise.points} pts
               </span>
               {activeExercise.completed && (
-                <span className="text-[10px] uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
+                <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" />
                   Hecho
                 </span>
@@ -1182,13 +1187,13 @@ const CodeEditor: React.FC = () => {
       )}
 
       {evaluationError && (
-        <div className="bg-red-50 border-y border-red-200 px-4 py-2 text-sm text-red-700">
+        <div className="bg-error-fondo border-y border-error px-4 py-2 text-sm text-error">
           {evaluationError}
         </div>
       )}
 
       {testsError && (
-        <div className="bg-amber-50 border-y border-amber-200 px-4 py-2 text-sm text-amber-800">
+        <div className="bg-aviso-fondo border-y border-aviso px-4 py-2 text-sm text-aviso">
           {testsError}
         </div>
       )}
@@ -1207,14 +1212,14 @@ const CodeEditor: React.FC = () => {
           de competir con el enunciado por el alto. Plegarlo sigue
           devolviendole el espacio al codigo sin pantalla completa. */}
       <div
-        className={`shrink-0 border-b border-slate-200 bg-slate-50 lg:max-h-[38%] lg:overflow-y-auto xl:max-h-none xl:border-b-0 xl:border-r ${
+        className={`shrink-0 border-b border-linea bg-fondo lg:max-h-[38%] lg:overflow-y-auto xl:max-h-none xl:border-b-0 xl:border-r ${
           contextoPlegado ? 'xl:w-auto' : 'xl:w-[clamp(18rem,28%,28rem)]'
         }`}
       >
         <button
           onClick={() => setContextoPlegado((v) => !v)}
           aria-expanded={!contextoPlegado}
-          className="flex w-full items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600 hover:bg-slate-100"
+          className="flex w-full items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-texto-suave hover:bg-superficie-2"
         >
           {contextoPlegado ? (
             <ChevronDown className="h-4 w-4" />
@@ -1225,27 +1230,27 @@ const CodeEditor: React.FC = () => {
         </button>
 
         <div
-          className={`grid gap-0 border-t border-slate-200 ${
+          className={`grid gap-0 border-t border-linea ${
             verCriterio ? 'lg:grid-cols-[1.4fr,1fr] xl:grid-cols-1' : ''
           } ${contextoPlegado ? 'hidden' : ''}`}
         >
-        <div className={`px-4 py-3 ${verCriterio ? 'lg:border-r xl:border-r-0 border-slate-200' : ''}`}>
+        <div className={`px-4 py-3 ${verCriterio ? 'lg:border-r xl:border-r-0 border-linea' : ''}`}>
           {enunciadoFijo !== null ? (
             <>
               {/* Lección o reto: el enunciado es del ejercicio, no del alumno.
                   Se muestra como Markdown y no se puede editar, que antes era
                   un textarea que el alumno podia reescribir antes de pedir la
                   evaluacion. */}
-              <p className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">
+              <p className="block text-xs font-semibold text-texto uppercase tracking-wide mb-2">
                 Enunciado del ejercicio
               </p>
-              <Markdown className="prose prose-sm prose-slate max-w-none max-h-32 xl:max-h-none overflow-auto rounded-lg border border-slate-300 bg-white px-3 py-2">
+              <Markdown className="prose prose-sm prose-slate max-w-none max-h-32 xl:max-h-none overflow-auto rounded-lg border border-borde-control bg-superficie px-3 py-2">
                 {enunciadoFijo}
               </Markdown>
               {!verCriterio && (
                 <button
                   onClick={() => setMostrarCriterio(true)}
-                  className="mt-2 text-xs font-medium text-primary-700 hover:underline"
+                  className="mt-2 text-xs font-medium text-enlace hover:underline"
                 >
                   + Añadir salida esperada para el evaluador (opcional)
                 </button>
@@ -1255,7 +1260,7 @@ const CodeEditor: React.FC = () => {
             <>
               <label
                 htmlFor="enunciado-libre"
-                className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2"
+                className="block text-xs font-semibold text-texto uppercase tracking-wide mb-2"
               >
                 Enunciado del ejercicio (requerido para evaluar)
               </label>
@@ -1264,7 +1269,7 @@ const CodeEditor: React.FC = () => {
                 value={problemDescription}
                 onChange={(e) => setProblemDescription(e.target.value)}
                 placeholder={PLACEHOLDER_PROBLEM}
-                className="w-full p-3 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
+                className="w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent bg-superficie"
                 rows={3}
               />
             </>
@@ -1275,7 +1280,7 @@ const CodeEditor: React.FC = () => {
           <div className="px-4 py-3">
             <label
               htmlFor="salida-esperada"
-              className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2"
+              className="block text-xs font-semibold text-texto uppercase tracking-wide mb-2"
             >
               Salida esperada o criterio correcto (opcional)
             </label>
@@ -1284,7 +1289,7 @@ const CodeEditor: React.FC = () => {
               value={expectedOutput}
               onChange={(e) => setExpectedOutput(e.target.value)}
               placeholder="Ejemplo: debe imprimir la suma total, o devolver una lista ordenada..."
-              className="w-full p-3 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
+              className="w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent bg-superficie"
               rows={3}
             />
           </div>
@@ -1321,7 +1326,7 @@ const CodeEditor: React.FC = () => {
               ...SIN_COLORES_POR_NIVEL,
               minimap: { enabled: minimap },
               fontSize,
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'IBM Plex Mono, monospace',
               lineNumbers: 'on',
               roundedSelection: false,
               scrollBeyondLastLine: false,
@@ -1333,8 +1338,8 @@ const CodeEditor: React.FC = () => {
 
         {/* El ancho de la Salida crece con la pantalla (30%, entre 20 y 36rem):
             fija en 24rem se quedaba estrecha en un monitor grande. */}
-        <div className="flex h-[45dvh] min-h-[15rem] w-full min-w-0 flex-col bg-slate-900 text-white lg:h-auto lg:min-h-0 lg:w-[clamp(20rem,30%,36rem)] lg:shrink-0">
-          <div className="p-3 bg-slate-800 border-b border-slate-700 flex items-center gap-2">
+        <div data-panel="salida" className="flex h-[45dvh] min-h-[15rem] w-full min-w-0 flex-col bg-superficie text-texto border-linea border-t lg:border-t-0 lg:border-l lg:h-auto lg:min-h-0 lg:w-[clamp(20rem,30%,36rem)] lg:shrink-0">
+          <div className="p-3 bg-superficie-2 border-b border-linea flex items-center gap-2">
             <Terminal className="h-4 w-4" />
             <span className="text-sm font-medium">Salida</span>
             {/* Ejecutar tambien aqui, junto al resultado (idea del usuario,
@@ -1347,7 +1352,7 @@ const CodeEditor: React.FC = () => {
               {sandboxStatus === 'running' ? (
                 <button
                   onClick={abortExecution}
-                  className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow hover:bg-red-500"
+                  className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-error px-3 py-1 text-xs font-bold text-superficie hover:underline"
                   title="Detener la ejecucion y reiniciar el sandbox"
                 >
                   <Square className="h-3.5 w-3.5" />
@@ -1358,7 +1363,7 @@ const CodeEditor: React.FC = () => {
                   onClick={runCode}
                   disabled={isRunning}
                   aria-label="Ejecutar el codigo y ver la salida"
-                  className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-primary-600 px-3 py-1 text-xs font-semibold text-white shadow hover:bg-primary-500 disabled:opacity-50"
+                  className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-principal px-3 py-1 text-xs font-semibold text-sobre-principal shadow hover:bg-principal-hover disabled:opacity-50"
                   title={`Ejecutar (${ATAJO_EJECUTAR})`}
                 >
                   <Play className="h-3.5 w-3.5" />
@@ -1371,8 +1376,8 @@ const CodeEditor: React.FC = () => {
               disabled={!haySalida}
               className={`inline-flex min-h-[2rem] items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                 haySalida
-                  ? 'bg-amber-400 text-slate-900 shadow hover:bg-amber-300'
-                  : 'text-slate-500 cursor-not-allowed'
+                  ? 'bg-acento text-tablero hover:underline'
+                  : 'text-texto-suave cursor-not-allowed'
               }`}
               title="Borrar la salida del panel (el codigo no se toca)"
             >
@@ -1388,7 +1393,7 @@ const CodeEditor: React.FC = () => {
               <div className="space-y-3">
                 {output && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wide text-slate-400 mb-1">
+                    <p className="text-[10px] uppercase tracking-wide text-texto-suave mb-1">
                       stdout
                     </p>
                     <pre className="text-sm font-mono whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
@@ -1396,28 +1401,28 @@ const CodeEditor: React.FC = () => {
                 )}
                 {errorOutput && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wide text-amber-400 mb-1">
+                    <p className="text-[10px] uppercase tracking-wide text-aviso mb-1">
                       stderr / warnings
                     </p>
-                    <pre className="text-sm font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-amber-300 bg-amber-950/40 border-l-2 border-amber-500 rounded-r px-2 py-1">
+                    <pre className="text-sm font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-aviso bg-aviso-fondo border-l-2 border-aviso rounded-r px-2 py-1">
                       {errorOutput}
                     </pre>
                   </div>
                 )}
                 {outputNote && (
-                  <p className="text-sm font-mono text-slate-400">{outputNote}</p>
+                  <p className="text-sm font-mono text-texto-suave">{outputNote}</p>
                 )}
                 {outputImages.map((b64, i) => (
                   <img
                     key={i}
                     src={`data:image/png;base64,${b64}`}
                     alt={`Plot ${i + 1}`}
-                    className="max-w-full bg-white rounded shadow"
+                    className="max-w-full bg-superficie rounded shadow"
                   />
                 ))}
               </div>
             ) : testsResult ? null : (
-              <p className="text-slate-400 text-sm">
+              <p className="text-texto-suave text-sm">
                 {isRunning
                   ? 'Ejecutando... lo que imprima tu codigo aparecera aqui en cuanto lo imprima.'
                   : `La salida aparecera aqui despues de ejecutar el codigo (boton Ejecutar o ${ATAJO_EJECUTAR}). Para una calificacion socratica, pulsa Evaluar mi codigo.`}
@@ -1425,8 +1430,8 @@ const CodeEditor: React.FC = () => {
             )}
           </div>
 
-          <div className="p-3 bg-slate-800 border-t border-slate-700">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="p-3 bg-superficie-2 border-t border-linea">
+            <div className="flex items-center justify-between text-xs text-texto-suave">
               <span>Estado: {isRunning ? 'Ejecutando...' : 'Listo'}</span>
               <span>Python 3.11</span>
             </div>
@@ -1449,22 +1454,22 @@ const CodeEditor: React.FC = () => {
           onClick={() => setEvaluation(null)}
         >
           <div
-            className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col"
+            className="bg-superficie rounded-lg shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 p-4">
+            <div className="flex items-center justify-between border-b border-linea p-4">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-texto">
                   Evaluación socrática
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-texto-suave mt-1">
                   Evaluación #{evaluation.id} · {new Date(evaluation.created_at).toLocaleString()}
                   {evaluation.model_used ? ` · ${evaluation.model_used}` : ''}
                 </p>
               </div>
               <button
                 onClick={() => setEvaluation(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-texto-suave hover:text-texto"
                 aria-label="Cerrar"
               >
                 <X className="h-5 w-5" />

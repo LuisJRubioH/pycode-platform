@@ -28,7 +28,7 @@ const RequiereRuta: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
   if (!estado) {
     return (
-      <div role="status" className="card p-6 text-sm text-slate-500">
+      <div role="status" className="card p-6 text-sm text-texto-suave">
         Cargando...
       </div>
     )

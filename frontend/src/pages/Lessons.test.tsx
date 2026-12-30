@@ -48,7 +48,7 @@ describe('Lessons — barra de progreso', () => {
 
     // La barra de la tarjeta usa width inline = `${progress}%`.
     const bar = document.querySelector<HTMLElement>(
-      '.bg-primary-600[style*="width"]'
+      '.bg-principal[style*="width"]'
     )
     expect(bar).not.toBeNull()
     expect(bar!.style.width).toBe('100%')

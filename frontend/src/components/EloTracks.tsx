@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { colorRango } from './colorRango'
 import { Layers, Flame } from 'lucide-react'
 import { api } from '../services/api'
 
@@ -78,7 +79,7 @@ const EloTracks: React.FC = () => {
   if (loading) return null
   if (!data || data.tracks.length === 0) {
     return (
-      <div className="card p-6 text-sm text-slate-500">
+      <div className="card p-6 text-sm text-texto-suave">
         Aún no tienes ratings por categoría. Resuelve puzzles o marca retos
         para empezar a medir tu ELO en cada área.
       </div>
@@ -94,14 +95,14 @@ const EloTracks: React.FC = () => {
         <div key={dom.domain} className="card p-6">
           <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-slate-400" />
-              <h3 className="text-lg font-semibold text-slate-900">
+              <Layers className="h-5 w-5 text-texto-suave" />
+              <h3 className="text-lg font-semibold text-texto">
                 {label(DOMAIN_LABEL, dom.domain)}
               </h3>
             </div>
             <span
               className="text-xs font-bold px-2 py-1 rounded-full"
-              style={{ backgroundColor: `${dom.rank_color}22`, color: dom.rank_color }}
+              style={{ backgroundColor: `${dom.rank_color}22`, color: colorRango(dom.rank_color) }}
             >
               {dom.rank} · {dom.overall_elo}
             </span>
@@ -110,24 +111,24 @@ const EloTracks: React.FC = () => {
             {tracksByDomain(dom.domain).map((t) => (
               <div
                 key={`${t.domain}:${t.scope}`}
-                className="rounded-xl border border-slate-200 p-4"
+                className="rounded-xl border border-linea p-4"
               >
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-medium text-texto">
                   {label(SCOPE_LABEL, t.scope)}
                 </p>
-                <p className="text-2xl font-bold text-slate-900 mt-1">
+                <p className="text-2xl font-bold text-texto mt-1">
                   {t.elo_rating}
                 </p>
                 <span
                   className="inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded mt-1"
-                  style={{ backgroundColor: `${t.rank_color}22`, color: t.rank_color }}
+                  style={{ backgroundColor: `${t.rank_color}22`, color: colorRango(t.rank_color) }}
                 >
                   {t.rank}
                 </span>
-                <div className="flex items-center justify-between text-xs text-slate-500 mt-2">
+                <div className="flex items-center justify-between text-xs text-texto-suave mt-2">
                   <span>{t.accuracy}% acierto</span>
                   {t.streak_current > 0 && (
-                    <span className="inline-flex items-center gap-0.5 text-orange-500">
+                    <span className="inline-flex items-center gap-0.5 text-aviso">
                       <Flame className="h-3 w-3" />
                       {t.streak_current}
                     </span>

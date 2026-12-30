@@ -57,7 +57,7 @@ const ExerciseRunner: React.FC<Props> = ({
   const Componente = TIPOS[exerciseType]
   if (!Componente || !spec) {
     return (
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-texto-suave">
         Este tipo de ejercicio ({exerciseType}) todavia no esta disponible en tu version.
       </p>
     )
@@ -104,7 +104,7 @@ const ExerciseRunner: React.FC<Props> = ({
         {feedback && (
           <span
             className={`inline-flex items-center gap-1 text-sm ${
-              ultimoOk ? 'text-emerald-700' : 'text-rose-700'
+              ultimoOk ? 'text-exito' : 'text-error'
             }`}
           >
             {ultimoOk ? (
@@ -116,7 +116,7 @@ const ExerciseRunner: React.FC<Props> = ({
           </span>
         )}
       </div>
-      {error && <p className="mt-2 text-sm text-rose-700">{error}</p>}
+      {error && <p className="mt-2 text-sm text-error">{error}</p>}
     </div>
   )
 }

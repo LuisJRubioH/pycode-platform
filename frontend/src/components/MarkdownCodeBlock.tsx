@@ -32,7 +32,7 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
       <pre
         ref={preRef}
         {...props}
-        className="overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm leading-relaxed text-slate-100"
+        className="overflow-x-auto rounded-lg bg-tablero p-4 text-sm leading-relaxed text-texto-tablero"
       >
         {children}
       </pre>
@@ -40,10 +40,10 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
         onClick={copy}
         aria-label={copied ? 'Codigo copiado' : 'Copiar codigo'}
         title={copied ? 'Copiado' : 'Copiar'}
-        className="absolute right-2 top-2 rounded-md border border-slate-600 bg-slate-800/90 p-1.5 text-slate-300 opacity-0 transition hover:bg-slate-700 hover:text-white focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary-500 group-hover:opacity-100"
+        className="absolute right-2 top-2 rounded-md border border-white/20 bg-tablero p-1.5 text-texto-tablero-suave opacity-0 transition hover:text-texto-tablero focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-acento group-hover:opacity-100"
       >
         {copied ? (
-          <Check className="h-4 w-4 text-emerald-400" />
+          <Check className="h-4 w-4 text-exito" />
         ) : (
           <Copy className="h-4 w-4" />
         )}

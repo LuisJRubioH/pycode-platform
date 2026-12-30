@@ -11,7 +11,7 @@ interface Props {
 }
 
 const BOTON =
-  'flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-700'
+  'flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-superficie-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-principal'
 
 /** Arbol tema > grupo > entrada. */
 export default function PanelReferencia({ indice, tema, entrada, onElegir }: Props) {
@@ -39,7 +39,7 @@ export default function PanelReferencia({ indice, tema, entrada, onElegir }: Pro
 
   const flecha = (abierto: boolean) => {
     const Icono = abierto ? ChevronDown : ChevronRight
-    return <Icono aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-700" />
+    return <Icono aria-hidden="true" className="h-4 w-4 shrink-0 text-enlace" />
   }
 
   return (
@@ -48,7 +48,7 @@ export default function PanelReferencia({ indice, tema, entrada, onElegir }: Pro
         <li key={t.tema}>
           <button
             type="button"
-            className={`${BOTON} font-medium text-slate-900`}
+            className={`${BOTON} font-medium text-texto`}
             aria-expanded={abiertos.has(t.tema)}
             onClick={() => alternar(t.tema)}
           >
@@ -56,21 +56,21 @@ export default function PanelReferencia({ indice, tema, entrada, onElegir }: Pro
             {t.titulo}
           </button>
           {abiertos.has(t.tema) && (
-            <ul className="ml-4 border-l-2 border-sky-200 pl-2">
+            <ul className="ml-4 border-l-2 border-info pl-2">
               {t.grupos.map((grupo, n) => {
                 const clave = `${t.tema}/${n}`
                 return (
                   <li key={clave}>
                     <button
                       type="button"
-                      className={`${BOTON} font-semibold text-slate-700`}
+                      className={`${BOTON} font-semibold text-texto`}
                       aria-expanded={abiertos.has(clave)}
                       onClick={() => alternar(clave)}
                     >
                       {flecha(abiertos.has(clave))}
                       <span>
                         {grupo.titulo}{' '}
-                        <span className="font-normal text-slate-500">
+                        <span className="font-normal text-texto-suave">
                           ({grupo.entradas.length})
                         </span>
                       </span>
@@ -87,8 +87,8 @@ export default function PanelReferencia({ indice, tema, entrada, onElegir }: Pro
                                 onClick={onElegir}
                                 className={`block break-words rounded px-2 py-1.5 ${
                                   actual
-                                    ? 'bg-sky-100 font-semibold text-sky-900'
-                                    : 'text-slate-700 hover:bg-slate-100'
+                                    ? 'bg-info-fondo font-semibold text-info'
+                                    : 'text-texto hover:bg-superficie-2'
                                 }`}
                               >
                                 {e.titulo}

@@ -220,7 +220,7 @@ for (const v of VENTANAS) {
       const limpiar = Array.from(document.querySelectorAll('button')).find((b) =>
         b.textContent?.includes('Limpiar salida')
       )
-      const salida = limpiar?.closest('.bg-slate-900')?.getBoundingClientRect()
+      const salida = limpiar?.closest('[data-panel="salida"]')?.getBoundingClientRect()
       return { editor: editor?.height ?? 0, salida: salida?.height ?? 0 }
     })
     expect(alto.editor, `el editor mide ${Math.round(alto.editor)}px de alto`).toBeGreaterThanOrEqual(280)

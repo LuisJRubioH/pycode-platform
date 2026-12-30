@@ -7,6 +7,36 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Tokens del tema Tablero (variables en src/index.css).
+        fondo: 'var(--fondo)',
+        superficie: 'var(--superficie)',
+        'superficie-2': 'var(--superficie-2)',
+        tablero: 'var(--tablero)',
+        texto: 'var(--texto)',
+        'texto-suave': 'var(--texto-suave)',
+        'texto-tablero': 'var(--texto-tablero)',
+        'texto-tablero-suave': 'var(--texto-tablero-suave)',
+        linea: 'var(--linea)',
+        'borde-control': 'var(--borde-control)',
+        principal: 'var(--principal)',
+        'principal-hover': 'var(--principal-hover)',
+        'sobre-principal': 'var(--sobre-principal)',
+        enlace: 'var(--enlace)',
+        acento: 'var(--acento)',
+        foco: 'var(--foco)',
+        exito: 'var(--exito)',
+        'exito-fondo': 'var(--exito-fondo)',
+        error: 'var(--error)',
+        'error-fondo': 'var(--error-fondo)',
+        aviso: 'var(--aviso)',
+        'aviso-fondo': 'var(--aviso-fondo)',
+        info: 'var(--info)',
+        'info-fondo': 'var(--info-fondo)',
+        'grafica-contexto': 'var(--grafica-contexto)',
+        'grafica-1': 'var(--grafica-1)',
+        'grafica-2': 'var(--grafica-2)',
+        'grafica-3': 'var(--grafica-3)',
+        'grafica-texto': 'var(--grafica-texto)',
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -33,8 +63,8 @@ export default {
         }
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+        sans: ['Atkinson Hyperlegible Next', 'system-ui', 'sans-serif'],
       },
     },
   },

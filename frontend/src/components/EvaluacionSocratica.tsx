@@ -22,34 +22,34 @@ interface Props {
 // lleva sus clases completas escritas.
 const COLOR_TONO: Record<Tono, { texto: string; barra: string; fondo: string; borde: string }> = {
   excelente: {
-    texto: 'text-emerald-700',
-    barra: 'bg-emerald-500',
-    fondo: 'bg-emerald-50',
-    borde: 'border-emerald-200',
+    texto: 'text-exito',
+    barra: 'bg-exito',
+    fondo: 'bg-exito-fondo',
+    borde: 'border-exito',
   },
   bien: {
-    texto: 'text-sky-700',
-    barra: 'bg-sky-500',
-    fondo: 'bg-sky-50',
-    borde: 'border-sky-200',
+    texto: 'text-info',
+    barra: 'bg-info',
+    fondo: 'bg-info-fondo',
+    borde: 'border-info',
   },
   regular: {
-    texto: 'text-amber-700',
-    barra: 'bg-amber-500',
-    fondo: 'bg-amber-50',
-    borde: 'border-amber-200',
+    texto: 'text-aviso',
+    barra: 'bg-aviso',
+    fondo: 'bg-aviso-fondo',
+    borde: 'border-aviso',
   },
   flojo: {
-    texto: 'text-rose-700',
-    barra: 'bg-rose-500',
-    fondo: 'bg-rose-50',
-    borde: 'border-rose-200',
+    texto: 'text-error',
+    barra: 'bg-error',
+    fondo: 'bg-error-fondo',
+    borde: 'border-error',
   },
   'sin-nota': {
-    texto: 'text-slate-500',
-    barra: 'bg-slate-300',
-    fondo: 'bg-slate-50',
-    borde: 'border-slate-200',
+    texto: 'text-texto-suave',
+    barra: 'bg-linea',
+    fondo: 'bg-fondo',
+    borde: 'border-linea',
   },
 }
 
@@ -62,19 +62,19 @@ const TarjetaNota: React.FC<{ etiqueta: string; nota: number | null }> = ({
   return (
     <div className={`rounded-lg border p-3 ${color.fondo} ${color.borde}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-xs uppercase tracking-wide text-slate-500">{etiqueta}</p>
+        <p className="text-xs uppercase tracking-wide text-texto-suave">{etiqueta}</p>
         <span className={`text-[11px] font-semibold ${color.texto}`}>
           {ETIQUETA_TONO[tono]}
         </span>
       </div>
       <p className={`text-3xl font-bold leading-tight ${color.texto}`}>
         {nota ?? '—'}
-        <span className="text-sm font-normal text-slate-500"> /100</span>
+        <span className="text-sm font-normal text-texto-suave"> /100</span>
       </p>
       {/* La barra repite la nota de forma no numerica: de un vistazo se ve
           cuanto falta sin leer la cifra. */}
       <div
-        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/70"
+        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-superficie"
         role="img"
         aria-label={nota === null ? 'Sin nota' : `${nota} de 100`}
       >
@@ -94,23 +94,23 @@ const ESTILO_BLOQUE: Record<
   fuertes: {
     icono: CheckCircle2,
     titulo: 'Lo que ya hiciste bien',
-    texto: 'text-emerald-800',
-    fondo: 'bg-emerald-50',
-    borde: 'border-emerald-200',
+    texto: 'text-exito',
+    fondo: 'bg-exito-fondo',
+    borde: 'border-exito',
   },
   mejora: {
     icono: AlertTriangle,
     titulo: 'Qué mejorar',
-    texto: 'text-amber-800',
-    fondo: 'bg-amber-50',
-    borde: 'border-amber-200',
+    texto: 'text-aviso',
+    fondo: 'bg-aviso-fondo',
+    borde: 'border-aviso',
   },
   recomendaciones: {
     icono: Lightbulb,
     titulo: 'Para pensar',
-    texto: 'text-indigo-800',
-    fondo: 'bg-indigo-50',
-    borde: 'border-indigo-200',
+    texto: 'text-info',
+    fondo: 'bg-info-fondo',
+    borde: 'border-info',
   },
 }
 
@@ -130,8 +130,8 @@ const Bloque: React.FC<{ bloque: BloqueVeredicto }> = ({ bloque }) => {
     // Solo se llega aqui cuando alguna nota no se pudo extraer: el desglose en
     // texto es entonces la unica forma de verla, asi que no se descarta.
     return (
-      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-        <div className="mb-1 flex items-center gap-2 text-slate-700">
+      <div className="rounded-lg border border-linea bg-fondo p-3">
+        <div className="mb-1 flex items-center gap-2 text-texto">
           <ClipboardCheck className="h-4 w-4 flex-shrink-0" />
           <h3 className="text-xs font-semibold uppercase tracking-wide">Calificación</h3>
         </div>

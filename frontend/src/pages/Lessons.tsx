@@ -34,17 +34,17 @@ const porOrden = (a: LessonSummary, b: LessonSummary) => (a.order ?? 0) - (b.ord
 const LessonCard: React.FC<{ lesson: LessonSummary }> = ({ lesson }) => (
   <div
     className={`card p-6 hover:shadow-md transition-shadow ${
-      lesson.status === 'completed' ? 'border-emerald-200 bg-emerald-50/40' : ''
+      lesson.status === 'completed' ? 'border-exito bg-exito-fondo' : ''
     }`}
   >
     <div className="flex items-start justify-between mb-4">
       <div
         className={`w-10 h-10 rounded-lg flex items-center justify-center ${
           lesson.status === 'completed'
-            ? 'bg-emerald-100 text-emerald-600'
+            ? 'bg-exito-fondo text-exito'
             : lesson.status === 'in_progress'
-              ? 'bg-primary-100 text-primary-600'
-              : 'bg-slate-100 text-slate-600'
+              ? 'bg-superficie-2 text-enlace'
+              : 'bg-superficie-2 text-texto-suave'
         }`}
       >
         {lesson.status === 'completed' ? (
@@ -57,26 +57,26 @@ const LessonCard: React.FC<{ lesson: LessonSummary }> = ({ lesson }) => (
       </div>
       <div className="flex items-center gap-2">
         {lesson.status === 'completed' && (
-          <span className="text-[10px] uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5 font-semibold">
+          <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5 font-semibold">
             Hecho
           </span>
         )}
         {lesson.status === 'in_progress' && (
-          <span className="text-[10px] uppercase tracking-wide text-primary-700 bg-primary-100 rounded px-1.5 py-0.5 font-semibold">
+          <span className="text-[10px] uppercase tracking-wide text-enlace bg-superficie-2 rounded px-1.5 py-0.5 font-semibold">
             En curso
           </span>
         )}
-        <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-1 rounded-full">
+        <span className="text-xs font-medium text-texto-suave bg-superficie-2 px-2 py-1 rounded-full">
           {difficultyLabel[lesson.difficulty] || lesson.difficulty}
         </span>
       </div>
     </div>
 
-    <h3 className="text-lg font-semibold text-slate-900 mb-2">{lesson.title}</h3>
-    <p className="text-sm text-slate-600 mb-4 line-clamp-3">{lesson.description}</p>
+    <h3 className="text-lg font-semibold text-texto mb-2">{lesson.title}</h3>
+    <p className="text-sm text-texto-suave mb-4 line-clamp-3">{lesson.description}</p>
 
-    <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
-      <span className="bg-slate-100 px-2 py-1 rounded-md">{lesson.category}</span>
+    <div className="flex items-center justify-between text-xs text-texto-suave mb-4">
+      <span className="bg-superficie-2 px-2 py-1 rounded-md">{lesson.category}</span>
       <span className="flex items-center gap-1">
         <Clock className="h-3 w-3" />
         {lesson.estimated_duration} min
@@ -93,8 +93,8 @@ const LessonCard: React.FC<{ lesson: LessonSummary }> = ({ lesson }) => (
 
     {lesson.progress > 0 && (
       <div className="mt-4">
-        <div className="w-full bg-slate-200 rounded-full h-2">
-          <div className="bg-primary-600 h-2 rounded-full" style={{ width: `${lesson.progress}%` }} />
+        <div className="w-full bg-superficie-2 rounded-full h-2">
+          <div className="bg-principal h-2 rounded-full" style={{ width: `${lesson.progress}%` }} />
         </div>
       </div>
     )}
@@ -210,10 +210,10 @@ const Lessons: React.FC = () => {
     <div className="space-y-8">
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-3xl font-bold text-texto">
             {ruta ? `Ruta: ${ruta.titulo}` : 'Lecciones'}
           </h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-texto-suave mt-2">
             {ruta ? ruta.descripcion : 'Ruta guiada con teoria de Python y ejercicios para practicar cada tema.'}
           </p>
         </div>
@@ -225,35 +225,35 @@ const Lessons: React.FC = () => {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>
+        <div className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">{error}</div>
       )}
 
       {!loading && !error && (
         <div className="card p-6">
-          <h2 className="text-lg font-semibold text-slate-900 mb-3">
+          <h2 className="text-lg font-semibold text-texto mb-3">
             {route ? 'Tu avance en la ruta' : 'Tu progreso general'}
           </h2>
           <div className="flex items-center gap-3">
-            <div className="flex-1 bg-slate-200 rounded-full h-3">
+            <div className="flex-1 bg-superficie-2 rounded-full h-3">
               <div
-                className="bg-gradient-to-r from-primary-500 to-emerald-500 h-3 rounded-full transition-all"
+                className="bg-principal h-3 rounded-full transition-all"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <span className="text-sm font-semibold text-slate-700">{progressPercent}%</span>
+            <span className="text-sm font-semibold text-texto">{progressPercent}%</span>
           </div>
-          <p className="text-sm text-slate-600 mt-2">
+          <p className="text-sm text-texto-suave mt-2">
             Has completado {completed} de {items.length || 0} lecciones.
           </p>
         </div>
       )}
 
       {previas.length > 0 && (
-        <section aria-labelledby="antes-de-empezar" className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <h2 id="antes-de-empezar" className="text-lg font-semibold text-slate-900">
+        <section aria-labelledby="antes-de-empezar" className="rounded-xl border border-aviso bg-aviso-fondo p-4">
+          <h2 id="antes-de-empezar" className="text-lg font-semibold text-texto">
             Antes de empezar
           </h2>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-texto-suave mt-1">
             Esta ruta se apoya en estas lecciones. Repásalas si lo necesitas; no es obligatorio.
           </p>
           <ul className="mt-3 space-y-2">
@@ -261,13 +261,13 @@ const Lessons: React.FC = () => {
               <li key={lesson.id} className="flex items-center justify-between flex-wrap gap-2">
                 <Link
                   to={`/lessons/${lesson.id}`}
-                  className="text-sm font-medium text-primary-600 hover:text-primary-500"
+                  className="text-sm font-medium text-enlace hover:text-enlace"
                 >
                   {lesson.title}
                 </Link>
                 <span
                   className={`text-xs rounded-full px-2 py-1 ${
-                    lesson.status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-slate-600'
+                    lesson.status === 'completed' ? 'bg-exito-fondo text-exito' : 'bg-superficie text-texto-suave'
                   }`}
                 >
                   {statusLabel[lesson.status]}
@@ -280,21 +280,22 @@ const Lessons: React.FC = () => {
 
       <div className="card p-4 grid md:grid-cols-[1fr,auto,auto] gap-3">
         <div className="relative">
-          <Search className="h-4 w-4 absolute left-3 top-3.5 text-slate-400" />
+          <Search className="h-4 w-4 absolute left-3 top-3.5 text-texto-suave" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            aria-label="Buscar lecciones"
             placeholder="Buscar por titulo, descripcion o categoria..."
-            className="w-full pl-9 p-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full bg-superficie pl-9 p-3 border border-borde-control rounded-lg focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <Filter className="h-4 w-4 text-slate-500" />
-          <select
+          <Filter className="h-4 w-4 text-texto-suave" />
+          <select aria-label="Nivel"
             value={difficulty}
             onChange={(event) => setDifficulty(event.target.value as typeof difficulty)}
-            className="p-3 border border-slate-300 rounded-lg bg-white"
+            className="p-3 border border-borde-control rounded-lg bg-superficie"
           >
             <option value="all">Todos los niveles</option>
             <option value="beginner">Principiante</option>
@@ -303,10 +304,10 @@ const Lessons: React.FC = () => {
           </select>
         </div>
 
-        <select
+        <select aria-label="Categoría"
           value={category}
           onChange={(event) => setCategory(event.target.value)}
-          className="p-3 border border-slate-300 rounded-lg bg-white"
+          className="p-3 border border-borde-control rounded-lg bg-superficie"
         >
           {categories.map((value) => (
             <option key={value} value={value}>
@@ -317,9 +318,9 @@ const Lessons: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="card p-6 text-sm text-slate-500">Cargando lecciones...</div>
+        <div className="card p-6 text-sm text-texto-suave">Cargando lecciones...</div>
       ) : !error && filtered.length === 0 ? (
-        <div className="card p-6 text-sm text-slate-500">
+        <div className="card p-6 text-sm text-texto-suave">
           No hay lecciones que coincidan con la búsqueda.
         </div>
       ) : ruta ? (
@@ -333,14 +334,14 @@ const Lessons: React.FC = () => {
                 }}
                 className="card p-4 mb-4 flex items-center justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-center flex-wrap gap-2 min-w-0">
-                  <h2 className="text-xl font-semibold text-slate-900">{bloque.titulo}</h2>
+                  <h2 className="text-xl font-semibold text-texto">{bloque.titulo}</h2>
                   {bloque.opcional && (
-                    <span className="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-600">
+                    <span className="text-xs font-semibold px-2 py-1 rounded-full bg-superficie-2 text-texto-suave">
                       Opcional
                     </span>
                   )}
                 </span>
-                <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 shrink-0 text-texto-suave transition-transform group-open:rotate-180" />
               </summary>
               <Rejilla lessons={bloque.lessons} />
             </details>
@@ -352,7 +353,7 @@ const Lessons: React.FC = () => {
 
       {route && (
         <p className="text-center">
-          <Link to="/elige-ruta" className="text-primary-600 hover:text-primary-500 text-sm font-medium">
+          <Link to="/elige-ruta" className="text-enlace hover:text-enlace text-sm font-medium">
             Explorar otras rutas
           </Link>
         </p>

@@ -20,7 +20,7 @@ function Imagen({ src, alt = '' }: React.ImgHTMLAttributes<HTMLImageElement>) {
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="my-0 h-auto max-w-full rounded-lg border border-slate-200 bg-white"
+        className="my-0 h-auto max-w-full rounded-lg border border-linea bg-superficie"
       />
     </figure>
   )
@@ -69,7 +69,7 @@ interface MarkdownProps {
 // `break-words`: una llamada larga sin espacios (`RandomForestClassifier(...`)
 // ensanchaba la pagina en el celular.
 const CODIGO_INLINE =
-  'prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-slate-100 prose-code:px-1 prose-code:py-0.5 prose-code:font-medium prose-code:break-words'
+  'prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-superficie-2 prose-code:px-1 prose-code:py-0.5 prose-code:font-medium prose-code:break-words'
 
 const Markdown: React.FC<MarkdownProps> = ({ children, className = 'prose prose-slate' }) => (
   <div className={`${className} ${CODIGO_INLINE}`}>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { KeyRound, Mail, MailCheck } from 'lucide-react'
 
 const ForgotPassword: React.FC = () => {
   const [email, setEmail] = useState('')
@@ -38,16 +37,13 @@ const ForgotPassword: React.FC = () => {
   if (enviado) {
     return (
       <div className="max-w-md mx-auto">
-        <div className="card p-8 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
-            <MailCheck className="h-6 w-6 text-green-600" />
-          </div>
+        <div className="card p-6 sm:p-8">
           <h1 className="text-2xl font-bold">Revisa tu correo</h1>
-          <p className="text-slate-600 mt-3">
+          <p className="text-texto-suave mt-3">
             Si hay una cuenta registrada con <strong>{email}</strong>, acabas de
             recibir un enlace para elegir una contraseña nueva.
           </p>
-          <p className="text-sm text-slate-500 mt-3">
+          <p className="text-sm text-texto-suave mt-3">
             El enlace caduca en una hora y solo se puede usar una vez. Si no lo
             ves, mira en la carpeta de spam.
           </p>
@@ -61,13 +57,10 @@ const ForgotPassword: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto">
-      <div className="card p-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-full mb-4">
-            <KeyRound className="h-6 w-6 text-primary-600" />
-          </div>
+      <div className="card p-6 sm:p-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold">Recuperar contraseña</h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-texto-suave mt-2">
             Escribe el email con el que te registraste y te mandamos un enlace
             para elegir una nueva.
           </p>
@@ -76,7 +69,7 @@ const ForgotPassword: React.FC = () => {
         {error && (
           <div
             role="alert"
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-6"
+            className="bg-error-fondo border border-error text-error px-4 py-3 rounded-md mb-6"
           >
             {error}
           </div>
@@ -86,10 +79,9 @@ const ForgotPassword: React.FC = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
                 Email
               </span>
             </label>
@@ -114,9 +106,9 @@ const ForgotPassword: React.FC = () => {
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-600 mt-6">
+        <p className="text-sm text-texto-suave mt-6">
           ¿Te acordaste?{' '}
-          <Link to="/login" className="text-primary-600 hover:text-primary-500 font-medium">
+          <Link to="/login" className="text-enlace underline-offset-2 hover:underline font-bold">
             Inicia sesión
           </Link>
         </p>

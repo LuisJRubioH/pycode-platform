@@ -1,73 +1,71 @@
 import React from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Code2, Menu, X, LogOut } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Menu, X, LogOut } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
+import BotonTema from './BotonTema'
+import Logo from './Logo'
+
+const ENLACES = [
+  { to: '/lessons', texto: 'Lecciones' },
+  { to: '/referencia', texto: 'Referencia' },
+  { to: '/competencias', texto: 'Competencias' },
+  { to: '/editor', texto: 'Editor' },
+  { to: '/challenges', texto: 'Retos' },
+  { to: '/puzzles', texto: 'Puzzles' },
+  { to: '/interview', texto: 'Entrevista' },
+  { to: '/tutor', texto: 'Tutor IA' },
+]
+
+const claseEnlace = ({ isActive }: { isActive: boolean }) =>
+  isActive
+    ? 'text-texto font-bold underline decoration-principal decoration-2 underline-offset-8'
+    : 'text-texto-suave hover:text-texto'
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false)
   const { isAuthenticated, user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const cerrar = () => setIsOpen(false)
 
   const handleLogout = () => {
     logout()
     navigate('/')
-    setIsOpen(false)
+    cerrar()
   }
 
   return (
-    <nav className="bg-white shadow-sm border-b border-slate-200">
+    <nav className="bg-superficie border-b border-linea">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <Code2 className="h-8 w-8 text-primary-600" />
-            <span className="text-xl font-bold text-slate-900">PyCode</span>
+        <div className="flex justify-between items-center gap-3 h-16">
+          <Link to="/" className="flex shrink-0 items-center">
+            <Logo />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-            <Link to="/lessons" className="text-slate-600 hover:text-slate-900">
-              Lecciones
-            </Link>
-            <Link to="/referencia" className="text-slate-600 hover:text-slate-900">
-              Referencia
-            </Link>
-            <Link to="/competencias" className="text-slate-600 hover:text-slate-900">
-              Competencias
-            </Link>
-            <Link to="/editor" className="text-slate-600 hover:text-slate-900">
-              Editor
-            </Link>
-            <Link to="/challenges" className="text-slate-600 hover:text-slate-900">
-              Retos
-            </Link>
-            <Link to="/puzzles" className="text-slate-600 hover:text-slate-900">
-              Puzzles
-            </Link>
-            <Link to="/interview" className="text-slate-600 hover:text-slate-900">
-              Entrevista
-            </Link>
-            <Link to="/tutor" className="text-slate-600 hover:text-slate-900">
-              Tutor IA
-            </Link>
+          <div className="hidden lg:flex items-center gap-3 xl:gap-6">
+            {ENLACES.map(({ to, texto }) => (
+              <NavLink key={to} to={to} className={claseEnlace}>
+                {texto}
+              </NavLink>
+            ))}
             {isAuthenticated ? (
               <>
-                <Link to="/dashboard" className="text-slate-600 hover:text-slate-900">
+                <NavLink to="/dashboard" className={claseEnlace}>
                   Dashboard
-                </Link>
-                <span className="text-sm text-slate-500">
-                  {user?.username}
-                </span>
-                <button onClick={handleLogout} className="flex items-center gap-1 text-slate-600 hover:text-red-600">
-                  <LogOut className="h-4 w-4" />
+                </NavLink>
+                <span className="hidden xl:inline text-sm text-texto-suave">{user?.username}</span>
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-1 text-texto-suave hover:text-error"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
                   Salir
                 </button>
               </>
             ) : (
               <>
-                <Link to="/login" className="text-slate-600 hover:text-slate-900">
+                <NavLink to="/login" className={claseEnlace}>
                   Iniciar Sesión
-                </Link>
+                </NavLink>
                 <Link to="/register" className="btn-primary">
                   Registrarse
                 </Link>
@@ -75,59 +73,47 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-slate-600 hover:text-slate-900"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center gap-2">
+            <BotonTema />
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isOpen}
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md border border-borde-control text-texto"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-slate-200">
-            <div className="flex flex-col space-y-4">
-              <Link to="/lessons" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Lecciones
-              </Link>
-              <Link to="/referencia" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Referencia
-              </Link>
-              <Link to="/competencias" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Competencias
-              </Link>
-              <Link to="/editor" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Editor
-              </Link>
-              <Link to="/challenges" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Retos
-              </Link>
-              <Link to="/puzzles" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Puzzles
-              </Link>
-              <Link to="/interview" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Entrevista
-              </Link>
-              <Link to="/tutor" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
-                Tutor IA
-              </Link>
+          <div className="lg:hidden py-4 border-t border-linea">
+            <div className="flex flex-col items-start space-y-4">
+              {ENLACES.map(({ to, texto }) => (
+                <NavLink key={to} to={to} className={claseEnlace} onClick={cerrar}>
+                  {texto}
+                </NavLink>
+              ))}
               {isAuthenticated ? (
                 <>
-                  <Link to="/dashboard" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
+                  <NavLink to="/dashboard" className={claseEnlace} onClick={cerrar}>
                     Dashboard
-                  </Link>
-                  <button onClick={handleLogout} className="flex items-center gap-1 text-slate-600 hover:text-red-600 text-left">
-                    <LogOut className="h-4 w-4" />
+                  </NavLink>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-1 text-texto-suave hover:text-error"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
                     Cerrar Sesión
                   </button>
                 </>
               ) : (
                 <>
-                  <Link to="/login" className="text-slate-600 hover:text-slate-900" onClick={() => setIsOpen(false)}>
+                  <NavLink to="/login" className={claseEnlace} onClick={cerrar}>
                     Iniciar Sesión
-                  </Link>
-                  <Link to="/register" className="btn-primary text-center" onClick={() => setIsOpen(false)}>
+                  </NavLink>
+                  <Link to="/register" className="btn-primary" onClick={cerrar}>
                     Registrarse
                   </Link>
                 </>
