@@ -241,3 +241,26 @@ de `vitest`, que no corre en CI: lanzarlo en local). `jsdom` 29 exige Node
 
 `npm audit` tras el cambio: 2 avisos, `react-router` y `react-router-dom`. La
 cadena de ESLint 8 del 2026-11-03 ya no aparece en la auditoría.
+
+## Cambio 2026-12-29: el frontend pasa de npm a pnpm 12.31.0
+
+Las secciones anteriores son historial y hablan de npm. Desde ahora:
+
+- Lockfile `frontend/pnpm-lock.yaml` (un solo documento YAML, por
+  `pmOnFail: ignore`: algunos escáneres pueden no leer bien dos). Ya no hay
+  `package-lock.json`.
+- Los `overrides` (`dompurify` y `postcss-selector-parser` de typography) viven en
+  `frontend/pnpm-workspace.yaml`, no en `package.json`.
+- `strictDepBuilds` (activo por defecto): ningún script de instalación se ejecuta;
+  `esbuild` y `fsevents` figuran en `allowBuilds` como `false`. Si una dependencia
+  nueva trae un script, la instalación falla hasta decidirlo ahí.
+- `minimumReleaseAge: 1440`, `trustPolicy: no-downgrade` y `blockExoticSubdeps: true`.
+  `trustPolicy` rechazó `tailwind-merge` 2.6.1 (publicada con menos garantías que
+  versiones anteriores); queda la 2.6.2, sin excepciones.
+- Auditoría: `pnpm audit --audit-level=high`, no bloqueante, igual que antes.
+
+**`minimatch`** (#194, GHSA-p9q2-3w37-w9wr, complejidad superlineal): la copia 11.x
+que usa `@typescript-eslint/typescript-estree` (solo lint) pasa de 11.0.24 a 11.0.30
+(corregida desde 11.0.25). El rango declarado (`^11.0.1`) ya la admitía, así que
+basta el lockfile, sin override. La 3.1.5 de la cadena de ESLint 8 no está afectada
+por ese aviso.

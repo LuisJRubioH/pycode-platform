@@ -1,0 +1,26 @@
+# Ajustes de pnpm (https://pnpm.io/settings). La versión de pnpm se fija en
+# package.json (packageManager) y en los comandos de CI y de vercel.json.
+
+# No registrar el propio pnpm en el lockfile: con pnpm 12 añade un segundo
+# documento YAML, que algunos escáneres pueden no leer bien.
+pmOnFail: ignore
+
+# Versiones publicadas hace menos de un día no se instalan.
+minimumReleaseAge: 1440
+# Falla si un paquete se publicó con menos garantías que versiones anteriores.
+trustPolicy: no-downgrade
+# Las dependencias transitivas no pueden venir de git ni de URLs sueltas.
+blockExoticSubdeps: true
+
+overrides:
+  dompurify: ^3.5.2
+  "@tailwindcss/typography>postcss-selector-parser": ^6.1.6
+
+# Scripts de instalación de dependencias. Con strictDepBuilds (activo por
+# defecto) un paquete con script que no figure aquí hace fallar la instalación.
+# Ninguno se ejecuta: el binario de esbuild llega como dependencia opcional por
+# plataforma (@esbuild/<so>-<cpu>) y vite funciona sin su postinstall;
+# fsevents es solo de macOS y trae su binario ya compilado.
+allowBuilds:
+  esbuild: false
+  fsevents: false

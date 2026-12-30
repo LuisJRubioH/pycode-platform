@@ -30,7 +30,7 @@ Revisado: 2026-11-03. Un push a `main` dispara la CI y los despliegues automáti
 ## Frontend (Vercel)
 
 1. [vercel.com](https://vercel.com) → New Project → import repo.
-2. Root directory: la **raíz del repo**. El `vercel.json` de la raíz fija el build (`cd frontend && npm ci && npm run build`), la salida (`frontend/dist`) y las cabeceras de seguridad; no hace falta configurarlos en el dashboard.
+2. Root directory: la **raíz del repo**. El `vercel.json` de la raíz fija el build (`cd frontend && npx --yes pnpm@12.31.0 install --frozen-lockfile && npx --yes pnpm@12.31.0 run build`), la salida (`frontend/dist`) y las cabeceras de seguridad; no hace falta configurarlos en el dashboard. La versión de pnpm va escrita en el comando porque Vercel la deduce del `lockfileVersion` y solo respeta `packageManager` con Corepack.
 3. Environment Variables: ninguna. Los rewrites del `vercel.json` redirigen `/api` al backend Render y el resto a `index.html`. Dos salvedades:
    - El WebSocket del tutor **no** pasa por el rewrite: en producción `TutorChat.tsx` conecta directo a `wss://pycode-backend.onrender.com/ws/tutor`.
    - El rewrite no proxea rutas con **slash final** (devuelve `index.html` con 200): el front nunca debe llamarlas.

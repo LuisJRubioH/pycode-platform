@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -58,11 +59,5 @@
     "typescript": "^5.2.2",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
-  },
-  "overrides": {
-    "dompurify": "^3.5.2",
-    "@tailwindcss/typography": {
-      "postcss-selector-parser": "^6.1.6"
-    }
   }
 }

@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 /**
  * Config minima de Playwright para smoke tests E2E del frontend.
  *
- * - Asume que el servidor dev ya esta corriendo (`npm run dev`) en :5173.
+ * - Asume que el servidor dev ya esta corriendo (`pnpm run dev`) en :5173.
  *   Si no lo esta, descomenta el bloque `webServer` para que Playwright lo
  *   levante automaticamente.
  * - Por defecto corre solo en Chromium (headless) para minimizar tiempo.
@@ -40,7 +40,7 @@ export default defineConfig({
     },
     // El guard rail de responsive solo mide layout: stubea /api e inyecta el
     // token a mano, asi que no necesita backend ni el proyecto `setup`. Corre
-    // con `npx playwright test --project=responsive` y basta con `npm run dev`.
+    // con `pnpm exec playwright test --project=responsive` y basta con `pnpm run dev`.
     {
       name: 'responsive',
       testMatch: /responsive\.spec\.ts/,
@@ -48,7 +48,7 @@ export default defineConfig({
     },
   ],
   // webServer: {
-  //   command: 'npm run dev',
+  //   command: 'pnpm run dev',
   //   url: 'http://localhost:5173',
   //   reuseExistingServer: true,
   //   timeout: 60_000,
