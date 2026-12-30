@@ -69,9 +69,9 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "encuentra todos los de Armstrong menores que 10 000",
                 "code": (
-                    "encontrados = [n for n in range(10000) if is_armstrong(n)]\n"
-                    "esperados = [n for n in range(10000) if sum(int(d) ** len(str(n)) for d in str(n)) == n]\n"
-                    "assert encontrados == esperados, encontrados\n"
+                    "_ref_encontrados = [n for n in range(10000) if is_armstrong(n)]\n"
+                    "_ref_esperados = [n for n in range(10000) if sum(int(d) ** len(str(n)) for d in str(n)) == n]\n"
+                    "assert _ref_encontrados == _ref_esperados, _ref_encontrados\n"
                 ),
             },
             {
@@ -209,9 +209,9 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "coincide con división por tentativa hasta 2000",
                 "code": (
-                    "def es_primo(m):\n"
+                    "def _ref_es_primo(m):\n"
                     "    return m >= 2 and all(m % d for d in range(2, int(m ** 0.5) + 1))\n"
-                    "assert primes_up_to(2000) == [m for m in range(2001) if es_primo(m)]\n"
+                    "assert primes_up_to(2000) == [m for m in range(2001) if _ref_es_primo(m)]\n"
                 ),
             },
             {
@@ -272,10 +272,10 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "coincide con fuerza bruta hasta 3000",
                 "code": (
-                    "def es_primo(m):\n"
+                    "def _ref_es_primo(m):\n"
                     "    return m >= 2 and all(m % d for d in range(2, int(m ** 0.5) + 1))\n"
-                    "esperado = [(p, p + 2) for p in range(2, 2999) if es_primo(p) and es_primo(p + 2)]\n"
-                    "assert twin_primes(3000) == esperado\n"
+                    "_ref_esperado = [(p, p + 2) for p in range(2, 2999) if _ref_es_primo(p) and _ref_es_primo(p + 2)]\n"
+                    "assert twin_primes(3000) == _ref_esperado\n"
                 ),
             },
             {
@@ -476,8 +476,8 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "los cambios de longitud",
                 "code": (
-                    'pares = {1: "A", 26: "Z", 27: "AA", 52: "AZ", 53: "BA", 702: "ZZ", 703: "AAA", 18278: "ZZZ", 18279: "AAAA"}\n'
-                    "for n, s in pares.items():\n"
+                    '_ref_pares = {1: "A", 26: "Z", 27: "AA", 52: "AZ", 53: "BA", 702: "ZZ", 703: "AAA", 18278: "ZZZ", 18279: "AAAA"}\n'
+                    "for n, s in _ref_pares.items():\n"
                     "    assert excel_column(n) == s, (n, excel_column(n))\n"
                     "    assert column_number(s) == n, s\n"
                 ),
@@ -485,12 +485,12 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "ida y vuelta y orden de las columnas",
                 "code": (
-                    'anterior = ""\n'
+                    '_ref_anterior = ""\n'
                     "for n in range(1, 20000):\n"
                     "    s = excel_column(n)\n"
                     "    assert column_number(s) == n\n"
-                    "    assert (len(s), s) > (len(anterior), anterior)\n"
-                    "    anterior = s\n"
+                    "    assert (len(s), s) > (len(_ref_anterior), _ref_anterior)\n"
+                    "    _ref_anterior = s\n"
                     'assert column_number("xfd") == 16384\n'
                 ),
             },
@@ -638,14 +638,14 @@ LOGICA_RETOS: list[dict] = [
                 "name": "coincide con una búsqueda exhaustiva hasta c = 300",
                 "code": (
                     "import math\n"
-                    "esperado = []\n"
+                    "_ref_esperado = []\n"
                     "for c in range(1, 301):\n"
                     "    for a in range(1, c):\n"
                     "        b2 = c * c - a * a\n"
                     "        b = math.isqrt(b2)\n"
                     "        if a < b and b * b == b2 and math.gcd(math.gcd(a, b), c) == 1:\n"
-                    "            esperado.append((a, b, c))\n"
-                    "assert primitive_triples(300) == esperado\n"
+                    "            _ref_esperado.append((a, b, c))\n"
+                    "assert primitive_triples(300) == _ref_esperado\n"
                 ),
             },
             {
@@ -844,9 +844,9 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "todas las letras tienen su código",
                 "code": (
-                    "for tecla, letras in TECLAS.items():\n"
-                    "    for i, letra in enumerate(letras, start=1):\n"
-                    "        assert t9_decode(tecla * i) == letra\n"
+                    "for _ref_tecla, _ref_letras in TECLAS.items():\n"
+                    "    for i, _ref_letra in enumerate(_ref_letras, start=1):\n"
+                    "        assert t9_decode(_ref_tecla * i) == _ref_letra\n"
                 ),
             },
             {
@@ -930,9 +930,9 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "la ñ cuenta y las tildes no",
                 "code": (
-                    'frase = "El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja."\n'
-                    'assert classify_word(frase)["pangrama"] is True\n'
-                    'assert classify_word(frase.replace("ñ", "n"))["pangrama"] is False\n'
+                    '_ref_frase = "El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja."\n'
+                    'assert classify_word(_ref_frase)["pangrama"] is True\n'
+                    'assert classify_word(_ref_frase.replace("ñ", "n"))["pangrama"] is False\n'
                     'assert classify_word("Ññ")["isograma"] is True and classify_word("Ññ")["heterograma"] is False\n'
                 ),
             },
@@ -1241,9 +1241,9 @@ LOGICA_RETOS: list[dict] = [
                 "name": "cada línea mide n y tiene i símbolos",
                 "code": (
                     "for n in range(1, 30):\n"
-                    '    lineas = staircase(n).split("\\n")\n'
-                    "    assert len(lineas) == n\n"
-                    "    for i, l in enumerate(lineas, start=1):\n"
+                    '    _ref_lineas = staircase(n).split("\\n")\n'
+                    "    assert len(_ref_lineas) == n\n"
+                    "    for i, l in enumerate(_ref_lineas, start=1):\n"
                     '        assert l == " " * (n - i) + "#" * i\n'
                 ),
             },
@@ -1332,7 +1332,7 @@ LOGICA_RETOS: list[dict] = [
                 "name": "coincide con el método de quitar la primera fila y rotar",
                 "code": (
                     "import random\n"
-                    "def espiral_rotando(m):\n"
+                    "def _ref_espiral_rotando(m):\n"
                     "    m = [list(f) for f in m]\n"
                     "    salida = []\n"
                     "    while m:\n"
@@ -1343,9 +1343,9 @@ LOGICA_RETOS: list[dict] = [
                     "for _ in range(200):\n"
                     "    f, c = random.randint(1, 8), random.randint(1, 8)\n"
                     "    m = [[random.randint(0, 99) for _ in range(c)] for _ in range(f)]\n"
-                    "    copia = [list(x) for x in m]\n"
-                    "    assert spiral_order(m) == espiral_rotando(m), m\n"
-                    "    assert m == copia\n"
+                    "    _ref_copia = [list(x) for x in m]\n"
+                    "    assert spiral_order(m) == _ref_espiral_rotando(m), m\n"
+                    "    assert m == _ref_copia\n"
                 ),
             },
             {
@@ -1516,32 +1516,32 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "coincide con todos los tableros alcanzables jugando",
                 "code": (
-                    "def ganador(t):\n"
+                    "def _ref_ganador(t):\n"
                     "    L = [t[0:3], t[3:6], t[6:9], t[0::3], t[1::3], t[2::3], t[0::4], t[2:7:2]]\n"
                     '    for p in "XO":\n'
                     "        if p * 3 in L:\n"
                     "            return p\n"
                     "    return None\n"
-                    "alcanzables = {}\n"
-                    "def jugar(t, turno):\n"
-                    '    tablero = ["".join(t[0:3]), "".join(t[3:6]), "".join(t[6:9])]\n'
-                    '    g = ganador("".join(t))\n'
-                    '    alcanzables[tuple(tablero)] = g or ("empate" if "." not in t else "en curso")\n'
+                    "_ref_alcanzables = {}\n"
+                    "def _ref_jugar(t, turno):\n"
+                    '    _ref_tablero = ["".join(t[0:3]), "".join(t[3:6]), "".join(t[6:9])]\n'
+                    '    g = _ref_ganador("".join(t))\n'
+                    '    _ref_alcanzables[tuple(_ref_tablero)] = g or ("empate" if "." not in t else "en curso")\n'
                     "    if g:\n"
                     "        return\n"
                     "    for i in range(9):\n"
                     '        if t[i] == ".":\n'
                     "            t[i] = turno\n"
-                    '            jugar(t, "O" if turno == "X" else "X")\n'
+                    '            _ref_jugar(t, "O" if turno == "X" else "X")\n'
                     '            t[i] = "."\n'
-                    'jugar(list("........."), "X")\n'
-                    "assert len(alcanzables) == 5478\n"
-                    "for tablero, esperado in alcanzables.items():\n"
-                    "    assert tic_tac_toe(list(tablero)) == esperado, tablero\n"
+                    '_ref_jugar(list("........."), "X")\n'
+                    "assert len(_ref_alcanzables) == 5478\n"
+                    "for _ref_tablero, _ref_esperado in _ref_alcanzables.items():\n"
+                    "    assert tic_tac_toe(list(_ref_tablero)) == _ref_esperado, _ref_tablero\n"
                     "import itertools\n"
-                    'for celdas in itertools.product("XO.", repeat=9):\n'
-                    '    t = ("".join(celdas[0:3]), "".join(celdas[3:6]), "".join(celdas[6:9]))\n'
-                    "    if t not in alcanzables:\n"
+                    'for _ref_celdas in itertools.product("XO.", repeat=9):\n'
+                    '    t = ("".join(_ref_celdas[0:3]), "".join(_ref_celdas[3:6]), "".join(_ref_celdas[6:9]))\n'
+                    "    if t not in _ref_alcanzables:\n"
                     '        assert tic_tac_toe(list(t)) == "imposible", t\n'
                 ),
             },
@@ -1618,12 +1618,12 @@ LOGICA_RETOS: list[dict] = [
                     "for _ in range(300):\n"
                     "    w, h = random.randint(1, 6), random.randint(1, 10)\n"
                     '    g = ["".join(random.choice("##.") for _ in range(w)) for _ in range(h)]\n'
-                    "    copia = list(g)\n"
-                    "    nuevo, b = clear_rows(g)\n"
-                    "    assert g == copia\n"
-                    '    assert len(nuevo) == h and b == g.count("#" * w)\n'
-                    '    assert nuevo[b:] == [f for f in g if f != "#" * w]\n'
-                    '    assert all(f == "." * w for f in nuevo[:b])\n'
+                    "    _ref_copia = list(g)\n"
+                    "    _ref_nuevo, b = clear_rows(g)\n"
+                    "    assert g == _ref_copia\n"
+                    '    assert len(_ref_nuevo) == h and b == g.count("#" * w)\n'
+                    '    assert _ref_nuevo[b:] == [f for f in g if f != "#" * w]\n'
+                    '    assert all(f == "." * w for f in _ref_nuevo[:b])\n'
                 ),
             },
             {
@@ -1786,8 +1786,8 @@ LOGICA_RETOS: list[dict] = [
             "`datetime.date` que caen viernes 13 en ese año. Recorre los 12 meses y revisa el\n"
             "día 13 con `date.weekday()`, que devuelve 0 para el lunes y 4 para el viernes.\n"
             "\n"
-            "Todo año tiene al menos un viernes 13 y como mucho tres. Si `year` no está entre 1\n"
-            "y 9999 (el rango de `datetime.date`), lanza `ValueError`.\n"
+            "Todo año tiene al menos un viernes 13 y como mucho tres. Si `year` no es un entero\n"
+            "o no está entre 1 y 9999 (el rango de `datetime.date`), lanza `ValueError`.\n"
             "\n"
             "Ejemplo: `fridays_13(2026)` →\n"
             "`[date(2026, 2, 13), date(2026, 3, 13), date(2026, 11, 13)]`.\n"
@@ -1815,12 +1815,12 @@ LOGICA_RETOS: list[dict] = [
                 "code": (
                     "from datetime import date, timedelta\n"
                     "for y in range(1990, 2061):\n"
-                    "    d, esperado = date(y, 1, 1), []\n"
+                    "    d, _ref_esperado = date(y, 1, 1), []\n"
                     "    while d.year == y:\n"
                     "        if d.day == 13 and d.weekday() == 4:\n"
-                    "            esperado.append(d)\n"
+                    "            _ref_esperado.append(d)\n"
                     "        d += timedelta(days=1)\n"
-                    "    assert fridays_13(y) == esperado, y\n"
+                    "    assert fridays_13(y) == _ref_esperado, y\n"
                 ),
             },
             {
@@ -1955,8 +1955,8 @@ LOGICA_RETOS: list[dict] = [
                     "random.seed(8)\n"
                     "for _ in range(300):\n"
                     "    xs = [random.randint(-50, 50) for _ in range(random.randint(1, 40))]\n"
-                    "    esperado = [k for k in range(min(xs), max(xs) + 1) if k not in xs]\n"
-                    "    assert missing_numbers(xs) == esperado\n"
+                    "    _ref_esperado = [k for k in range(min(xs), max(xs) + 1) if k not in xs]\n"
+                    "    assert missing_numbers(xs) == _ref_esperado\n"
                 ),
             },
             {
@@ -2018,8 +2018,8 @@ LOGICA_RETOS: list[dict] = [
                     "random.seed(6)\n"
                     "for _ in range(300):\n"
                     "    xs = [random.randint(0, 3) for _ in range(random.randint(0, 25))]\n"
-                    "    esperado = len([t for t in zip(xs, xs[1:], xs[2:]) if t[0] == t[2] != t[1]])\n"
-                    "    assert count_boomerangs(xs) == esperado\n"
+                    "    _ref_esperado = len([t for t in zip(xs, xs[1:], xs[2:]) if t[0] == t[2] != t[1]])\n"
+                    "    assert count_boomerangs(xs) == _ref_esperado\n"
                 ),
             },
         ],
@@ -2083,14 +2083,14 @@ LOGICA_RETOS: list[dict] = [
                 "code": (
                     "import random\n"
                     "random.seed(9)\n"
-                    "casos = [[random.randint(-100, 100) for _ in range(random.randint(0, 60))] for _ in range(200)]\n"
-                    "esperados = [sorted(c) for c in casos]\n"
-                    "copias = [list(c) for c in casos]\n"
-                    "def prohibido(*a, **k):\n"
+                    "_ref_casos = [[random.randint(-100, 100) for _ in range(random.randint(0, 60))] for _ in range(200)]\n"
+                    "_ref_esperados = [sorted(c) for c in _ref_casos]\n"
+                    "_ref_copias = [list(c) for c in _ref_casos]\n"
+                    "def _ref_prohibido(*a, **k):\n"
                     '    raise AssertionError("no uses sorted")\n'
-                    "sorted = prohibido\n"
+                    "sorted = _ref_prohibido\n"
                     "try:\n"
-                    "    for c, e, cp in zip(casos, esperados, copias):\n"
+                    "    for c, e, cp in zip(_ref_casos, _ref_esperados, _ref_copias):\n"
                     "        assert merge_sort(c) == e\n"
                     "        assert c == cp\n"
                     "finally:\n"
@@ -2100,8 +2100,8 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "es estable con key",
                 "code": (
-                    'datos = [("Ana", 3), ("Luis", 1), ("Eva", 3), ("Teo", 2), ("Ida", 1), ("Bo", 3)]\n'
-                    'assert merge_sort(datos, key=lambda t: t[1]) == [("Luis", 1), ("Ida", 1), ("Teo", 2), ("Ana", 3), ("Eva", 3), ("Bo", 3)]\n'
+                    '_ref_datos = [("Ana", 3), ("Luis", 1), ("Eva", 3), ("Teo", 2), ("Ida", 1), ("Bo", 3)]\n'
+                    'assert merge_sort(_ref_datos, key=lambda t: t[1]) == [("Luis", 1), ("Ida", 1), ("Teo", 2), ("Ana", 3), ("Eva", 3), ("Bo", 3)]\n'
                     'assert merge_sort(["bb", "a", "ccc", "d"], key=len) == ["a", "d", "bb", "ccc"]\n'
                 ),
             },
@@ -2258,8 +2258,8 @@ LOGICA_RETOS: list[dict] = [
                     "for _ in range(60):\n"
                     "    xs = random.sample(range(1, 40), random.randint(1, 12))\n"
                     "    t = random.randint(1, 80)\n"
-                    "    esperado = sorted(sorted(c) for r in range(1, len(xs) + 1) for c in itertools.combinations(xs, r) if sum(c) == t)\n"
-                    "    assert subsets_with_sum(xs, t) == esperado, (xs, t)\n"
+                    "    _ref_esperado = sorted(sorted(c) for r in range(1, len(xs) + 1) for c in itertools.combinations(xs, r) if sum(c) == t)\n"
+                    "    assert subsets_with_sum(xs, t) == _ref_esperado, (xs, t)\n"
                 ),
             },
             {
@@ -2336,8 +2336,8 @@ LOGICA_RETOS: list[dict] = [
                     "random.seed(13)\n"
                     "for _ in range(400):\n"
                     "    h = [random.randint(0, 9) for _ in range(random.randint(0, 30))]\n"
-                    "    esperado = sum(min(max(h[:k + 1]), max(h[k:])) - h[k] for k in range(len(h)))\n"
-                    "    assert trapped_water(h) == esperado, h\n"
+                    "    _ref_esperado = sum(min(max(h[:k + 1]), max(h[k:])) - h[k] for k in range(len(h)))\n"
+                    "    assert trapped_water(h) == _ref_esperado, h\n"
                 ),
             },
             {
@@ -2412,10 +2412,10 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "las 10 reglas en los dos sentidos",
                 "code": (
-                    'reglas = [("piedra", "tijera"), ("piedra", "lagarto"), ("papel", "piedra"), ("papel", "spock"),\n'
+                    '_ref_reglas = [("piedra", "tijera"), ("piedra", "lagarto"), ("papel", "piedra"), ("papel", "spock"),\n'
                     '          ("tijera", "papel"), ("tijera", "lagarto"), ("lagarto", "spock"), ("lagarto", "papel"),\n'
                     '          ("spock", "tijera"), ("spock", "piedra")]\n'
-                    "for a, b in reglas:\n"
+                    "for a, b in _ref_reglas:\n"
                     '    assert rpsls_winner([(a, b)]) == "Jugador 1", (a, b)\n'
                     '    assert rpsls_winner([(b, a)]) == "Jugador 2", (b, a)\n'
                     'for a in ["piedra", "papel", "tijera", "lagarto", "spock"]:\n'
@@ -2592,18 +2592,18 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "el cambio suma lo debido y usa el mínimo de monedas",
                 "code": (
-                    'INF = float("inf")\n'
-                    "monedas = (1000, 500, 200, 100, 50)\n"
-                    "tope = 20000\n"
-                    "minimo = [0] + [INF] * (tope // 50)\n"
-                    "for v in range(1, tope // 50 + 1):\n"
-                    "    for m in monedas:\n"
+                    '_ref_INF = float("inf")\n'
+                    "_ref_monedas = (1000, 500, 200, 100, 50)\n"
+                    "_ref_tope = 20000\n"
+                    "_ref_minimo = [0] + [_ref_INF] * (_ref_tope // 50)\n"
+                    "for v in range(1, _ref_tope // 50 + 1):\n"
+                    "    for m in _ref_monedas:\n"
                     "        if m // 50 <= v:\n"
-                    "            minimo[v] = min(minimo[v], minimo[v - m // 50] + 1)\n"
-                    "for debido in range(0, tope + 1, 50):\n"
-                    "    c = make_change(0, debido)\n"
-                    "    assert sum(m * n for m, n in c.items()) == debido\n"
-                    "    assert sum(c.values()) == minimo[debido // 50], debido\n"
+                    "            _ref_minimo[v] = min(_ref_minimo[v], _ref_minimo[v - m // 50] + 1)\n"
+                    "for _ref_debido in range(0, _ref_tope + 1, 50):\n"
+                    "    c = make_change(0, _ref_debido)\n"
+                    "    assert sum(m * n for m, n in c.items()) == _ref_debido\n"
+                    "    assert sum(c.values()) == _ref_minimo[_ref_debido // 50], _ref_debido\n"
                 ),
             },
             {
@@ -2858,41 +2858,41 @@ LOGICA_RETOS: list[dict] = [
                     "import random\n"
                     "from fractions import Fraction\n"
                     "random.seed(15)\n"
-                    "def generar(prof):\n"
+                    "def _ref_generar(prof):\n"
                     "    if prof == 0 or random.random() < 0.3:\n"
                     '        n = str(random.randint(0, 20)) if random.random() < 0.8 else f"{random.randint(0, 9)}.{random.randint(0, 99)}"\n'
                     "        return n, f\"Fraction('{n}')\"\n"
-                    "    a, fa = generar(prof - 1)\n"
-                    "    b, fb = generar(prof - 1)\n"
+                    "    a, fa = _ref_generar(prof - 1)\n"
+                    "    b, fb = _ref_generar(prof - 1)\n"
                     '    op = random.choice("+-*/")\n'
                     "    if random.random() < 0.5:\n"
                     '        return f"({a} {op} {b})", f"({fa} {op} {fb})"\n'
                     '    return f"{a} {op} {b}", f"{fa} {op} {fb}"\n'
-                    "probados = 0\n"
-                    "while probados < 300:\n"
-                    "    texto, con_fraction = generar(4)\n"
+                    "_ref_probados = 0\n"
+                    "while _ref_probados < 300:\n"
+                    "    _ref_texto, _ref_con_fraction = _ref_generar(4)\n"
                     "    try:\n"
-                    '        esperado = eval(con_fraction, {"Fraction": Fraction})\n'
+                    '        _ref_esperado = eval(_ref_con_fraction, {"Fraction": Fraction})\n'
                     "    except ZeroDivisionError:\n"
                     "        try:\n"
-                    "            evaluate(texto)\n"
+                    "            evaluate(_ref_texto)\n"
                     "        except ZeroDivisionError:\n"
                     "            continue\n"
-                    '        raise AssertionError("debía lanzar ZeroDivisionError: " + texto)\n'
-                    "    assert evaluate(texto) == esperado, texto\n"
-                    "    probados += 1\n"
+                    '        raise AssertionError("debía lanzar ZeroDivisionError: " + _ref_texto)\n'
+                    "    assert evaluate(_ref_texto) == _ref_esperado, _ref_texto\n"
+                    "    _ref_probados += 1\n"
                 ),
             },
             {
                 "name": "expresiones mal formadas",
                 "code": (
-                    'for mala in ["", "   ", "2 +", "* 3", "2 ** 3", "(1 + 2", "1 + 2)", "()", "2 (3)", "-3", "2 * -1", "1..2", "3 % 2", "abc", "1 2"]:\n'
+                    'for _ref_mala in ["", "   ", "2 +", "* 3", "2 ** 3", "(1 + 2", "1 + 2)", "()", "2 (3)", "-3", "2 * -1", "1..2", "3 % 2", "abc", "1 2"]:\n'
                     "    try:\n"
-                    "        evaluate(mala)\n"
+                    "        evaluate(_ref_mala)\n"
                     "    except ValueError:\n"
                     "        pass\n"
                     "    else:\n"
-                    '        raise AssertionError(f"evaluate({mala!r}) debía lanzar ValueError")\n'
+                    '        raise AssertionError(f"evaluate({_ref_mala!r}) debía lanzar ValueError")\n'
                     "try:\n"
                     '    evaluate("1 / (2 - 2)")\n'
                     "except ZeroDivisionError:\n"
@@ -3013,8 +3013,8 @@ LOGICA_RETOS: list[dict] = [
             {
                 "name": "ignora anclas sin href y otras etiquetas",
                 "code": (
-                    'html = \'<a name="x">x</a><a href="">vacío</a><link href="/estilo.css"><img src="/i.png"><a href="https://pycode.dev/?a=1&amp;b=2">c</a>\'\n'
-                    'assert extract_links(html) == ["https://pycode.dev/?a=1&b=2"]\n'
+                    '_ref_html = \'<a name="x">x</a><a href="">vacío</a><link href="/estilo.css"><img src="/i.png"><a href="https://pycode.dev/?a=1&amp;b=2">c</a>\'\n'
+                    'assert extract_links(_ref_html) == ["https://pycode.dev/?a=1&b=2"]\n'
                 ),
             },
             {
