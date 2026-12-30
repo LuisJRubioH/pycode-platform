@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Code2 } from 'luc
 import Markdown from '../components/Markdown'
 import { LessonIndex, LessonSections } from '../components/LessonContent'
 import { partirEnSecciones } from '../components/lessonSecciones'
+import { useIrAlAncla } from '../services/useIrAlAncla'
 import { api } from '../services/api'
 import { saveTutorContext } from '../services/tutorContext'
 import ExerciseRunner from '../components/track0/ExerciseRunner'
@@ -82,6 +83,9 @@ const LessonDetail: React.FC = () => {
     loadLesson()
   }, [loadLesson])
 
+  // Al volver del editor: hasta el ejemplo o el ejercicio del que se salio.
+  useIrAlAncla(!loading && lesson?.id)
+
   // Guarda el contexto que consume la página del tutor. El editor ya no lo
   // necesita: recibe la lección y el ejercicio activo por la URL.
   const rememberForTutor = (exercise: LessonExercise) => {
@@ -101,12 +105,6 @@ const LessonDetail: React.FC = () => {
       exercise_id: exercise.id,
       track: lesson.track,
     })
-  }
-
-  const practiceExercise = (exercise: LessonExercise) => {
-    if (!lesson) return
-    rememberForTutor(exercise)
-    navigate(`/editor?lesson=${lesson.id}&exercise=${exercise.id}`)
   }
 
   if (loading) {
@@ -164,7 +162,7 @@ const LessonDetail: React.FC = () => {
         />
         <div className="space-y-8 min-w-0">
           <div className="card p-6 sm:p-8">
-            <LessonSections intro={partes.intro} secciones={partes.secciones} />
+            <LessonSections leccionId={lesson.id} intro={partes.intro} secciones={partes.secciones} />
           </div>
 
           <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
@@ -175,7 +173,10 @@ const LessonDetail: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 {lesson.exercises.map((exercise) => (
-                  <div key={exercise.id} className="rounded-xl border border-linea p-4 bg-fondo">
+                  <div
+                    key={exercise.id}
+                    id={`ejercicio-${exercise.id}`}
+                    className="scroll-mt-6 rounded-xl border border-linea p-4 bg-fondo">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <h3 className="text-lg font-semibold text-texto flex items-center gap-2">
                         <BookOpen className="h-4 w-4 text-enlace" />
@@ -231,13 +232,16 @@ const LessonDetail: React.FC = () => {
                       </div>
                     ) : (
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button
-                          onClick={() => practiceExercise(exercise)}
+                        <Link
+                          to={`/editor?lesson=${lesson.id}&exercise=${exercise.id}`}
+                          // Tambien con el clic de la rueda, que abre otra pestana.
+                          onClick={() => rememberForTutor(exercise)}
+                          onAuxClick={() => rememberForTutor(exercise)}
                           className={exercise.completed ? 'btn-secondary' : 'btn-primary'}
                         >
                           <Code2 className="h-4 w-4 mr-2" />
                           {exercise.completed ? 'Revisar' : 'Practicar en editor'}
-                        </button>
+                        </Link>
                         <button
                           onClick={() => {
                             rememberForTutor(exercise)

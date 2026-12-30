@@ -1,6 +1,9 @@
 import React from 'react'
-import { AlertTriangle, ListChecks, Target } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AlertTriangle, ListChecks, Play, Target } from 'lucide-react'
 import Markdown from './Markdown'
+import { AccionBloque } from './accionBloque'
+import { idEjemplo, lineasPython, urlEditor } from '../services/ejemplos'
 import { type Seccion, type TipoSeccion, useSeccionVisible } from './lessonSecciones'
 
 const ESTILO: Record<TipoSeccion, { caja: string; icono: React.ReactNode }> = {
@@ -19,33 +22,77 @@ const ESTILO: Record<TipoSeccion, { caja: string; icono: React.ReactNode }> = {
   normal: { caja: '', icono: null },
 }
 
-/** El contenido de la leccion, una `<section>` con ancla por cada `##`. */
-export const LessonSections: React.FC<{ intro: string; secciones: Seccion[] }> = ({
-  intro,
-  secciones,
-}) => (
-  <div className="mx-auto max-w-prose space-y-10">
-    {intro && <Markdown>{intro}</Markdown>}
-    {secciones.map((s) => (
-      <section
-        key={s.id}
-        id={s.id}
-        data-tipo={s.tipo}
-        aria-labelledby={`${s.id}-titulo`}
-        className={`scroll-mt-6 ${ESTILO[s.tipo].caja}`}
-      >
-        <h2
-          id={`${s.id}-titulo`}
-          className="mt-5 mb-3 flex items-center gap-2 text-2xl font-bold text-texto"
+/** "Probar en el editor" bajo cada bloque Python; `base` numera a traves de las partes. */
+const ConEjemplos: React.FC<{
+  leccionId: number
+  base: number
+  texto: string
+  children: React.ReactNode
+}> = ({ leccionId, base, texto, children }) => {
+  const lineas = lineasPython(texto)
+  const accion = (linea: number) => {
+    const i = lineas.indexOf(linea)
+    if (i < 0) return null
+    const n = base + i
+    return {
+      id: idEjemplo(n),
+      contenido: (
+        <Link
+          to={urlEditor({ tipo: 'leccion', id: leccionId, n })}
+          className="btn-secondary mt-2 gap-2"
         >
-          {ESTILO[s.tipo].icono}
-          {s.titulo}
-        </h2>
-        <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
-      </section>
-    ))}
-  </div>
-)
+          <Play className="h-4 w-4" aria-hidden="true" />
+          Probar en el editor
+        </Link>
+      ),
+    }
+  }
+  return <AccionBloque.Provider value={accion}>{children}</AccionBloque.Provider>
+}
+
+/** El contenido de la leccion, una `<section>` con ancla por cada `##`. */
+export const LessonSections: React.FC<{
+  leccionId: number
+  intro: string
+  secciones: Seccion[]
+}> = ({ leccionId, intro, secciones }) => {
+  // Cuantos ejemplos van antes de cada parte.
+  const bases: number[] = []
+  secciones.reduce((total, s) => {
+    bases.push(total)
+    return total + lineasPython(s.cuerpo).length
+  }, lineasPython(intro).length)
+
+  return (
+    <div className="mx-auto max-w-prose space-y-10">
+      {intro && (
+        <ConEjemplos leccionId={leccionId} base={0} texto={intro}>
+          <Markdown>{intro}</Markdown>
+        </ConEjemplos>
+      )}
+      {secciones.map((s, i) => (
+        <section
+          key={s.id}
+          id={s.id}
+          data-tipo={s.tipo}
+          aria-labelledby={`${s.id}-titulo`}
+          className={`scroll-mt-6 ${ESTILO[s.tipo].caja}`}
+        >
+          <h2
+            id={`${s.id}-titulo`}
+            className="mt-5 mb-3 flex items-center gap-2 text-2xl font-bold text-texto"
+          >
+            {ESTILO[s.tipo].icono}
+            {s.titulo}
+          </h2>
+          <ConEjemplos leccionId={leccionId} base={bases[i]} texto={s.cuerpo}>
+            <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
+          </ConEjemplos>
+        </section>
+      ))}
+    </div>
+  )
+}
 
 interface EntradaIndice {
   id: string

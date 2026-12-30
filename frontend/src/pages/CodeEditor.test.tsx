@@ -694,3 +694,46 @@ describe('CodeEditor — tema del editor', () => {
     expect(temaActivo()).toBe('pycode-claro')
   })
 })
+
+describe('CodeEditor — ejemplos de la leccion y la referencia', () => {
+  beforeEach(() => {
+    getMock.mockReset()
+    localStorage.clear()
+    getMock.mockImplementation((path: string) => {
+      if (path === '/referencia/diccionarios') {
+        const entradas = [{ slug: 'get', titulo: 'get()', ejemplos: [{ codigo: 'print("get")' }] }]
+        return Promise.resolve({ ok: true, json: async () => ({ entradas }) })
+      }
+      if (path === '/lessons/7') {
+        const content = '## A\n```python\nx = 1\n```\n```python\nx = 2\n```'
+        return Promise.resolve({ ok: true, json: async () => ({ ...lesson, content }) })
+      }
+      return Promise.resolve({ ok: false, status: 404, json: async () => ({}) })
+    })
+  })
+
+  it('carga el ejemplo de la referencia y ofrece volver a el', async () => {
+    renderEditor('/editor?ref=diccionarios/get&ejemplo=0')
+    await waitFor(() => expect(screen.getByTestId('monaco')).toHaveValue('print("get")'))
+    expect(screen.getByRole('link', { name: /Volver a la referencia/ })).toHaveAttribute(
+      'href',
+      '/referencia/diccionarios/get#ejemplo-0'
+    )
+  })
+
+  it('carga el ejemplo de una leccion sin entrar en el modo ejercicio', async () => {
+    renderEditor('/editor?leccion=7&ejemplo=1')
+    await waitFor(() => expect(screen.getByTestId('monaco')).toHaveValue('x = 2'))
+    expect(screen.getByRole('link', { name: /Volver a la lección/ })).toHaveAttribute(
+      'href',
+      '/lessons/7#ejemplo-1'
+    )
+    expect(screen.queryByText(/Ejercicio 1 de/)).not.toBeInTheDocument()
+  })
+
+  it('avisa si el ejemplo no existe y deja volver', async () => {
+    renderEditor('/editor?ref=diccionarios/get&ejemplo=9')
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar el ejemplo')
+    expect(screen.getByRole('link', { name: /Volver a la referencia/ })).toBeInTheDocument()
+  })
+})

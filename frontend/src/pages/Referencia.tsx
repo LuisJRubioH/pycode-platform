@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useIrAlAncla } from '../services/useIrAlAncla'
 import { api } from '../services/api'
 import BuscadorReferencia from '../components/referencia/BuscadorReferencia'
 import EntradaReferencia from '../components/referencia/EntradaReferencia'
@@ -59,6 +60,8 @@ export default function Referencia() {
   useEffect(() => {
     if (entrada) inicio.current?.scrollIntoView?.({ block: 'nearest' })
   }, [tema, entrada])
+  // Al volver del editor: hasta el ejemplo del que se salio.
+  useIrAlAncla(temas[tema ?? '']?.entradas.find((e) => e.slug === entrada) && indice)
 
   const reintentar = () => {
     setError(false)

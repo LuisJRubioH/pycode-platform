@@ -12,7 +12,8 @@ vi.mock('../services/api', () => ({
 // Monaco no corre en jsdom: basta saber que el codigo llego al editor.
 vi.mock('./CodeEditor', () => ({
   default: function Editor() {
-    return <pre>{`editor: ${(useLocation().state as { codigo: string }).codigo}`}</pre>
+    const { pathname, search } = useLocation()
+    return <pre>{`editor: ${pathname}${search}`}</pre>
   },
 }))
 
@@ -120,13 +121,17 @@ describe('Referencia', () => {
     ).toBeInTheDocument()
   })
 
-  it('"Probar en el editor" lleva el codigo del ejemplo', async () => {
+  it('"Probar en el editor" es un enlace que identifica el ejemplo', async () => {
     const user = userEvent.setup()
     abrir('/referencia/diccionarios/get')
 
-    await user.click(await screen.findByRole('link', { name: 'Probar en el editor' }))
+    const enlace = await screen.findByRole('link', { name: 'Probar en el editor' })
+    expect(enlace).toHaveAttribute('href', '/editor?ref=diccionarios/get&ejemplo=0')
+    await user.click(enlace)
 
-    expect(await screen.findByText(/editor: print\("get"\)/)).toBeInTheDocument()
+    expect(
+      await screen.findByText('editor: /editor?ref=diccionarios/get&ejemplo=0')
+    ).toBeInTheDocument()
   })
 
   it('avisa si la entrada no existe', async () => {
