@@ -211,7 +211,7 @@ const Lessons: React.FC = () => {
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div className="min-w-0">
           <h1 className="text-3xl font-bold text-texto">
-            {ruta ? `Ruta: ${ruta.titulo}` : 'Lecciones'}
+            {ruta ? `Ruta: ${ruta.titulo}` : 'Rutas'}
           </h1>
           <p className="text-texto-suave mt-2">
             {ruta ? ruta.descripcion : 'Ruta guiada con teoria de Python y ejercicios para practicar cada tema.'}

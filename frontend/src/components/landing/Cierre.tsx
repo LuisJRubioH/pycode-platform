@@ -37,7 +37,7 @@ export const Pie: React.FC<{ conSesion: boolean }> = ({ conSesion }) => (
           Rutas
         </Link>
         <Link to="/referencia" className="underline">
-          Referencia de Python
+          Documentación de Python
         </Link>
         <Link to="/editor" className="underline">
           Editor

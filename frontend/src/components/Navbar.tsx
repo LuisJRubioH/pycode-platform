@@ -6,8 +6,8 @@ import BotonTema from './BotonTema'
 import Logo from './Logo'
 
 const ENLACES = [
-  { to: '/lessons', texto: 'Lecciones' },
-  { to: '/referencia', texto: 'Referencia' },
+  { to: '/lessons', texto: 'Rutas' },
+  { to: '/referencia', texto: 'Documentación' },
   { to: '/competencias', texto: 'Competencias' },
   { to: '/editor', texto: 'Editor' },
   { to: '/challenges', texto: 'Retos' },
@@ -38,10 +38,10 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center gap-3 h-16">
           <Link to="/" className="flex shrink-0 items-center">
-            <Logo />
+            <Logo className="h-14 lg:h-12 xl:h-14" />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-3 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-2.5 whitespace-nowrap text-sm xl:gap-6 xl:text-base">
             {ENLACES.map(({ to, texto }) => (
               <NavLink key={to} to={to} className={claseEnlace}>
                 {texto}

@@ -121,7 +121,7 @@ const LessonDetail: React.FC = () => {
         </div>
         <Link to="/lessons" className="btn-secondary inline-flex">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Volver a lecciones
+          Volver a rutas
         </Link>
       </div>
     )

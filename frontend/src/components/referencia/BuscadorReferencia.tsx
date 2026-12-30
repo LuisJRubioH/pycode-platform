@@ -39,7 +39,7 @@ export default function BuscadorReferencia({
   return (
     <div className="mb-3">
       <label htmlFor="buscar-referencia" className="mb-1 block text-xs font-semibold text-texto-suave">
-        Buscar en la referencia
+        Buscar en la documentación
       </label>
       <input
         id="buscar-referencia"

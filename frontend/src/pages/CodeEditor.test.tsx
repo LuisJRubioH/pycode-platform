@@ -715,7 +715,7 @@ describe('CodeEditor — ejemplos de la leccion y la referencia', () => {
   it('carga el ejemplo de la referencia y ofrece volver a el', async () => {
     renderEditor('/editor?ref=diccionarios/get&ejemplo=0')
     await waitFor(() => expect(screen.getByTestId('monaco')).toHaveValue('print("get")'))
-    expect(screen.getByRole('link', { name: /Volver a la referencia/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Volver a la documentación/ })).toHaveAttribute(
       'href',
       '/referencia/diccionarios/get#ejemplo-0'
     )
@@ -734,6 +734,6 @@ describe('CodeEditor — ejemplos de la leccion y la referencia', () => {
   it('avisa si el ejemplo no existe y deja volver', async () => {
     renderEditor('/editor?ref=diccionarios/get&ejemplo=9')
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar el ejemplo')
-    expect(screen.getByRole('link', { name: /Volver a la referencia/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Volver a la documentación/ })).toBeInTheDocument()
   })
 })
