@@ -222,15 +222,15 @@ const Competencies: React.FC = () => {
     <div className="space-y-8">
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Mapa de competencias</h1>
-          <p className="text-slate-600 mt-2">
+          <h1 className="text-3xl font-bold text-texto">Mapa de competencias</h1>
+          <p className="text-texto-suave mt-2">
             Tus avances agrupados por track y por área. Cada tarjeta muestra cuántas
             lecciones y ejercicios llevas resueltos.
           </p>
         </div>
         <Link
           to={conDesde('/capstones/track-1-cli-ventas', '/competencias')}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-medium shadow-sm transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-aviso hover:underline text-superficie font-medium shadow-sm transition-colors"
         >
           <Trophy className="h-4 w-4" />
           Capstone Track 1
@@ -239,7 +239,7 @@ const Competencies: React.FC = () => {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">
           {error}
         </div>
       )}
@@ -247,36 +247,36 @@ const Competencies: React.FC = () => {
       {!error && (
         <div className="card p-5">
           <div className="flex items-center gap-3 mb-3">
-            <Trophy className="h-5 w-5 text-amber-500" />
-            <h2 className="text-lg font-semibold text-slate-900">Progreso global</h2>
+            <Trophy className="h-5 w-5 text-aviso" />
+            <h2 className="text-lg font-semibold text-texto">Progreso global</h2>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-sm text-slate-600">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-sm text-texto-suave">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Lecciones</p>
-              <p className="text-2xl font-bold text-slate-900">
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Lecciones</p>
+              <p className="text-2xl font-bold text-texto">
                 {totals.lessons_completed}
-                <span className="text-base text-slate-500"> / {totals.lessons_total}</span>
+                <span className="text-base text-texto-suave"> / {totals.lessons_total}</span>
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Ejercicios</p>
-              <p className="text-2xl font-bold text-slate-900">
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Ejercicios</p>
+              <p className="text-2xl font-bold text-texto">
                 {totals.exercises_completed}
-                <span className="text-base text-slate-500"> / {totals.exercises_total}</span>
+                <span className="text-base text-texto-suave"> / {totals.exercises_total}</span>
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Competencias</p>
-              <p className="text-2xl font-bold text-slate-900">{items.length}</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Competencias</p>
+              <p className="text-2xl font-bold text-texto">{items.length}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Avance global</p>
-              <p className="text-2xl font-bold text-slate-900">{overallPct}%</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Avance global</p>
+              <p className="text-2xl font-bold text-texto">{overallPct}%</p>
             </div>
           </div>
-          <div className="mt-4 w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div className="mt-4 w-full h-2 bg-superficie-2 rounded-full overflow-hidden">
             <div
-              className="h-2 bg-emerald-500 transition-all"
+              className="h-2 bg-exito transition-all"
               style={{ width: `${overallPct}%` }}
             />
           </div>
@@ -284,17 +284,17 @@ const Competencies: React.FC = () => {
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500">Cargando competencias...</p>
+        <p role="status" className="text-sm text-texto-suave">Cargando competencias...</p>
       ) : sorted.length === 0 && !error ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-texto-suave">
           Aún no hay categorías disponibles. Carga lecciones desde el backend.
         </p>
       ) : (
         groupedByTrack.map(({ track, info, comps }) => (
           <section key={track} className="space-y-4">
             <header>
-              <h2 className="text-xl font-semibold text-slate-900">{info.title}</h2>
-              <p className="text-sm text-slate-500">{info.subtitle}</p>
+              <h2 className="text-xl font-semibold text-texto">{info.title}</h2>
+              <p className="text-sm text-texto-suave">{info.subtitle}</p>
             </header>
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {comps.map((comp) => {
@@ -305,24 +305,24 @@ const Competencies: React.FC = () => {
               <article
                 key={comp.category}
                 id={`competencia-${comp.category}`}
-                className="card p-5 flex flex-col scroll-mt-4"
+                className="card p-5 flex min-w-0 flex-col scroll-mt-4"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-lg font-semibold text-slate-900">
+                  <h3 className="text-lg font-semibold text-texto">
                     {labelFor(comp.category)}
                   </h3>
-                  <span className="text-xs font-medium text-slate-500">
+                  <span className="text-xs font-medium text-texto-suave">
                     {lessonsPct}%
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mb-3">
+                <p className="text-xs text-texto-suave mb-3">
                   {comp.lessons_completed}/{comp.lessons_total} lecciones ·{' '}
                   {comp.exercises_completed}/{comp.exercises_total} ejercicios
                 </p>
-                <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+                <div className="w-full h-1.5 bg-superficie-2 rounded-full overflow-hidden mb-4">
                   <div
                     className={`h-1.5 transition-all ${
-                      lessonsPct === 100 ? 'bg-emerald-500' : 'bg-primary-500'
+                      lessonsPct === 100 ? 'bg-exito' : 'bg-principal'
                     }`}
                     style={{ width: `${lessonsPct}%` }}
                   />
@@ -333,18 +333,18 @@ const Competencies: React.FC = () => {
                     <li key={lesson.id}>
                       <Link
                         to={conDesde(`/lessons/${lesson.id}`, `/competencias#competencia-${comp.category}`)}
-                        className="flex items-start gap-2 group rounded p-1 -m-1 hover:bg-slate-50"
+                        className="flex items-start gap-2 group rounded p-1 -m-1 hover:bg-superficie-2"
                       >
                         {lesson.completed ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-exito mt-0.5 flex-shrink-0" aria-label="Completada" />
                         ) : (
-                          <Circle className="h-4 w-4 text-slate-300 mt-0.5 flex-shrink-0" />
+                          <Circle className="h-4 w-4 text-borde-control mt-0.5 flex-shrink-0" aria-label="Pendiente" />
                         )}
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm text-slate-800 group-hover:text-primary-700 truncate">
+                          <p className="text-sm text-texto group-hover:underline truncate">
                             {lesson.title}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-texto-suave">
                             {DIFFICULTY_LABEL[lesson.difficulty] || lesson.difficulty}
                             {lesson.exercises_total > 0 &&
                               ` · ${lesson.exercises_completed}/${lesson.exercises_total} ej.`}
@@ -361,7 +361,7 @@ const Competencies: React.FC = () => {
                       `/lessons/${comp.lessons.find((l) => !l.completed)?.id ?? comp.lessons[0].id}`,
                       `/competencias#competencia-${comp.category}`
                     )}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:text-primary-800"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-enlace hover:underline"
                   >
                     {comp.lessons_completed === comp.lessons_total
                       ? 'Repasar competencia'

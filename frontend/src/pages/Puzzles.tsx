@@ -141,19 +141,20 @@ const Puzzles: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Puzzles ELO</h1>
-        <p className="text-slate-600 mt-2">
+        <h1 className="text-3xl font-bold text-texto">Puzzles ELO</h1>
+        <p className="text-texto-suave mt-2">
           Selecciona un puzzle, responde y sube de rating segun tu resultado.
         </p>
         <div className="flex flex-wrap gap-2 mt-4">
           {(['python', 'numpy', 'pandas'] as const).map((value) => (
             <button
               key={value}
+              aria-pressed={category === value}
               onClick={() => setCategory(value)}
               className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${
                 category === value
-                  ? 'bg-primary-600 text-white border-primary-600'
-                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                  ? 'bg-principal text-sobre-principal border-principal'
+                  : 'bg-superficie text-texto border-borde-control hover:bg-superficie-2'
               }`}
             >
               {value.toUpperCase()}
@@ -163,25 +164,25 @@ const Puzzles: React.FC = () => {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">
           {error}
         </div>
       )}
 
       <div className="grid lg:grid-cols-[0.95fr,1.3fr] gap-6">
-        <div className="card p-5">
+        <div className="card min-w-0 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900">Lista de puzzles</h2>
-            <span className="text-xs text-slate-500">
+            <h2 className="text-lg font-semibold text-texto">Lista de puzzles</h2>
+            <span className="text-xs text-texto-suave">
               {items.filter((p) => p.solved).length}/{items.length} resueltos
             </span>
           </div>
 
           {loading ? (
-            <p className="text-sm text-slate-500">{waking ? WAKING_MESSAGE : 'Cargando puzzles...'}</p>
+            <p role="status" className="text-sm text-texto-suave">{waking ? WAKING_MESSAGE : 'Cargando puzzles...'}</p>
           ) : items.length === 0 ? (
             <div className="space-y-3">
-              <p className="text-sm text-slate-500">No hay puzzles activos en la categoria {category.toUpperCase()}.</p>
+              <p className="text-sm text-texto-suave">No hay puzzles activos en la categoria {category.toUpperCase()}.</p>
               <Link to="/challenges" className="btn-secondary inline-flex">
                 Ir a retos
               </Link>
@@ -191,39 +192,41 @@ const Puzzles: React.FC = () => {
               {items.map((puzzle) => (
                 <button
                   key={puzzle.id}
+                  aria-current={selected?.id === puzzle.id ? 'true' : undefined}
                   onClick={() => {
                     setSelected(puzzle)
                     setResult(null)
                     setAnswer('')
                   }}
-                  className={`w-full text-left rounded-xl border p-4 transition-colors flex items-start gap-3 ${
+                  className={`w-full text-left rounded-xl border p-4 outline-offset-[-3px] transition-colors flex items-start gap-3 ${
                     selected?.id === puzzle.id
-                      ? 'border-primary-500 bg-primary-50'
+                      ? 'border-principal bg-superficie-2'
                       : puzzle.solved
-                      ? 'border-emerald-200 bg-emerald-50/50 hover:border-emerald-300'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-exito bg-exito-fondo hover:border-borde-control'
+                      : 'border-linea bg-superficie hover:border-borde-control'
                   }`}
                 >
                   <span className="mt-0.5 flex-shrink-0" aria-hidden>
                     {puzzle.solved ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                      <CheckCircle2 className="h-5 w-5 text-exito" />
                     ) : puzzle.attempted ? (
-                      <span className="block w-5 h-5 rounded-full border-2 border-amber-400 bg-amber-50" />
+                      <span className="block w-5 h-5 rounded-full border-2 border-aviso bg-aviso-fondo" />
                     ) : (
-                      <span className="block w-5 h-5 rounded-full border-2 border-slate-300" />
+                      <span className="block w-5 h-5 rounded-full border-2 border-borde-control" />
                     )}
                   </span>
                   <span className="flex-1">
-                    <p className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                    <p className="text-sm font-semibold text-texto flex items-center gap-2">
                       {puzzle.title}
                       {puzzle.solved && (
-                        <span className="text-[10px] uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5">
+                        <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5">
                           Hecho
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-texto-suave mt-1">
                       {puzzle.topic} · {puzzle.difficulty_label} · ELO {puzzle.elo_rating}
+                      {puzzle.attempted && !puzzle.solved && ' · Intentado'}
                     </p>
                   </span>
                 </button>
@@ -232,30 +235,31 @@ const Puzzles: React.FC = () => {
           )}
         </div>
 
-        <div className="card p-6">
+        <div className="card min-w-0 p-6">
           {!selected ? (
-            <p className="text-sm text-slate-500">Selecciona un puzzle para comenzar.</p>
+            <p className="text-sm text-texto-suave">Selecciona un puzzle para comenzar.</p>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-slate-500">
+              <div className="flex items-center gap-2 text-texto-suave">
                 <BrainCircuit className="h-4 w-4" />
                 <p className="text-sm">
                   {selected.topic} · {selected.difficulty_label} · ELO {selected.elo_rating}
                 </p>
               </div>
 
-              <h2 className="text-2xl font-bold text-slate-900">{selected.title}</h2>
+              <h2 className="text-2xl font-bold text-texto">{selected.title}</h2>
 
-              <pre className="bg-slate-950 text-slate-100 text-sm rounded-xl p-4 overflow-auto whitespace-pre-wrap">
+              <pre className="bg-tablero text-texto-tablero text-sm rounded-xl p-4 overflow-auto whitespace-pre-wrap">
                 {selected.code_snippet}
               </pre>
 
               <textarea
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
+                aria-label="Tu respuesta: salida esperada"
                 placeholder="Escribe la salida esperada de este fragmento..."
                 rows={4}
-                className="w-full p-3 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
               />
 
               <div className="flex flex-wrap gap-3">

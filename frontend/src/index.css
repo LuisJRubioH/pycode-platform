@@ -3,11 +3,9 @@
 @tailwind utilities;
 
 /* Tema "Tablero". Los valores salen de tokens_tablero.json; el contraste de
-   cada par esta verificado en contraste_verificado.md. `.tema-claro` fija la
-   paleta clara en las paginas que todavia no se han convertido. */
+   cada par esta verificado en contraste_verificado.md. */
 @layer base {
-  :root,
-  .tema-claro {
+  :root {
     color-scheme: light;
     --fondo: #F6F6F2;
     --superficie: #FFFFFF;
@@ -93,7 +91,8 @@
     outline-color: var(--acento);
   }
 
-  ::placeholder {
+  input::placeholder,
+  textarea::placeholder {
     color: var(--texto-suave);
   }
 
@@ -105,11 +104,6 @@
 }
 
 @layer components {
-  .tema-claro {
-    color: var(--texto);
-    background: var(--fondo);
-  }
-
   /* El tema de highlight.js pinta fondo y padding propios en `code.hljs`.
      El contenedor del bloque ya los aporta, asi que le dejamos al tema solo
      los colores de los tokens: evita el doble padding y que los bloques sin

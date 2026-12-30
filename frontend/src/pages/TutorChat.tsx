@@ -148,28 +148,33 @@ const TutorChat: React.FC = () => {
 
   return (
     <div className="h-[calc(100vh-8rem)] flex flex-col">
-      <div className="bg-white border-b border-slate-200 p-4">
+      <div className="bg-superficie border-b border-linea p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full flex items-center justify-center">
-              <Bot className="h-5 w-5 text-white" />
+            <div className="w-10 h-10 bg-tablero rounded-full flex items-center justify-center">
+              <Bot className="h-5 w-5 text-texto-tablero" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-slate-900">Tutor IA</h1>
+              <h1 className="text-lg font-semibold text-texto">Tutor IA</h1>
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${wsConnected ? 'bg-green-500' : 'bg-red-500'}`} />
-                <span className="text-xs text-slate-500">{wsConnected ? 'En linea' : 'Desconectado'}</span>
+                <div className={`w-2 h-2 rounded-full ${wsConnected ? 'bg-exito' : 'bg-error'}`} />
+                <span role="status" className="text-xs text-texto-suave">{wsConnected ? 'En linea' : 'Desconectado'}</span>
               </div>
             </div>
           </div>
 
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-texto-suave">
             Modo: preguntas conceptuales · ¿Quieres evaluar código? Usa el editor.
           </div>
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+      <div
+        role="log"
+        aria-label="Conversación"
+        tabIndex={0}
+        className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4"
+      >
         {messages.map((message) => (
           <div
             key={message.id}
@@ -183,28 +188,28 @@ const TutorChat: React.FC = () => {
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
                   message.role === 'user'
-                    ? 'bg-primary-600'
-                    : 'bg-gradient-to-br from-primary-500 to-purple-600'
+                    ? 'bg-principal'
+                    : 'bg-tablero'
                 }`}
               >
                 {message.role === 'user' ? (
-                  <User className="h-4 w-4 text-white" />
+                  <User className="h-4 w-4 text-sobre-principal" />
                 ) : (
-                  <Bot className="h-4 w-4 text-white" />
+                  <Bot className="h-4 w-4 text-texto-tablero" />
                 )}
               </div>
 
               <div
-                className={`p-3 rounded-lg ${
+                className={`min-w-0 break-words p-3 rounded-lg ${
                   message.role === 'user'
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-slate-100 text-slate-900'
+                    ? 'bg-principal text-sobre-principal'
+                    : 'bg-superficie-2 text-texto'
                 }`}
               >
                 <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 <span
                   className={`text-xs mt-1 block ${
-                    message.role === 'user' ? 'text-primary-100' : 'text-slate-400'
+                    message.role === 'user' ? 'text-sobre-principal' : 'text-texto-suave'
                   }`}
                 >
                   {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -217,14 +222,15 @@ const TutorChat: React.FC = () => {
         {isTyping && (
           <div className="flex justify-start">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full flex items-center justify-center">
-                <Bot className="h-4 w-4 text-white" />
+              <div className="w-8 h-8 bg-tablero rounded-full flex items-center justify-center">
+                <Bot className="h-4 w-4 text-texto-tablero" />
               </div>
-              <div className="bg-slate-100 p-3 rounded-lg">
+              <div role="status" className="bg-superficie-2 p-3 rounded-lg">
+                <span className="sr-only">El tutor está escribiendo</span>
                 <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" />
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce delay-100" />
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce delay-200" />
+                  <div className="w-2 h-2 bg-borde-control rounded-full animate-bounce" />
+                  <div className="w-2 h-2 bg-borde-control rounded-full animate-bounce delay-100" />
+                  <div className="w-2 h-2 bg-borde-control rounded-full animate-bounce delay-200" />
                 </div>
               </div>
             </div>
@@ -235,8 +241,8 @@ const TutorChat: React.FC = () => {
       </div>
 
       {messages.length < 3 && (
-        <div className="p-4 border-t border-slate-200 bg-slate-50">
-          <p className="text-xs text-slate-500 mb-2 flex items-center gap-1">
+        <div className="p-4 border-t border-linea bg-fondo">
+          <p className="text-xs text-texto-suave mb-2 flex items-center gap-1">
             <HelpCircle className="h-3 w-3" />
             Preguntas sugeridas:
           </p>
@@ -245,7 +251,7 @@ const TutorChat: React.FC = () => {
               <button
                 key={index}
                 onClick={() => setInput(question)}
-                className="text-xs px-3 py-1 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                className="text-xs px-3 py-1 rounded-full border border-borde-control bg-superficie text-texto hover:bg-superficie-2"
               >
                 {question}
               </button>
@@ -254,15 +260,16 @@ const TutorChat: React.FC = () => {
         </div>
       )}
 
-      <div className="p-4 border-t border-slate-200 bg-white">
+      <div className="p-4 border-t border-linea bg-superficie">
         <div className="flex items-end gap-2">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyPress}
+            aria-label="Mensaje para el tutor"
             placeholder="Pregunta lo que quieras aprender de Python..."
             rows={2}
-            className="flex-1 p-3 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="bg-superficie text-texto flex-1 p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
             disabled={!wsConnected}
           />
           <button
@@ -274,7 +281,7 @@ const TutorChat: React.FC = () => {
             <Send className="h-4 w-4" />
           </button>
         </div>
-        <p className="text-xs text-slate-400 mt-2">
+        <p className="text-xs text-texto-suave mt-2">
           El tutor responde dudas conceptuales. Para calificar tu código, vuelve al editor.
         </p>
       </div>

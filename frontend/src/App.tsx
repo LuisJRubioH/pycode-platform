@@ -94,12 +94,6 @@ const paginaConRuta = (clave: string, Pagina: React.ComponentType) => (
   <RequiereRuta key={clave}>{pagina(Pagina)}</RequiereRuta>
 )
 
-// Paginas que aun usan colores fijos: se muestran siempre en claro para que en
-// modo oscuro no queden ilegibles. Quitar de aqui al convertirlas.
-const paginaClara = (Pagina: React.ComponentType) => (
-  <div className="tema-claro rounded-lg p-2 sm:p-4">{pagina(Pagina)}</div>
-)
-
 function App() {
   useEffect(() => iniciarTema(), [])
   const modo = useTemaStore((s) => s.modo)
@@ -133,13 +127,13 @@ function App() {
           <Route path="lessons" element={paginaConRuta('lessons', Lessons)} />
           <Route path="lessons/:lessonId" element={pagina(LessonDetail)} />
           <Route path="referencia/:tema?/:entrada?" element={pagina(Referencia)} />
-          <Route path="competencias" element={paginaClara(Competencies)} />
-          <Route path="capstones/:slug" element={paginaClara(CapstoneDetail)} />
-          <Route path="verify/:code" element={paginaClara(CertificateVerify)} />
-          <Route path="challenges" element={paginaClara(Challenges)} />
-          <Route path="puzzles" element={paginaClara(Puzzles)} />
-          <Route path="interview" element={paginaClara(InterviewProblems)} />
-          <Route path="tutor" element={paginaClara(TutorChat)} />
+          <Route path="competencias" element={pagina(Competencies)} />
+          <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
+          <Route path="verify/:code" element={pagina(CertificateVerify)} />
+          <Route path="challenges" element={pagina(Challenges)} />
+          <Route path="puzzles" element={pagina(Puzzles)} />
+          <Route path="interview" element={pagina(InterviewProblems)} />
+          <Route path="tutor" element={pagina(TutorChat)} />
         </Route>
       </Routes>
     </>

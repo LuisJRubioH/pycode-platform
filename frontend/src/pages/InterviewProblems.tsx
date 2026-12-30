@@ -115,47 +115,48 @@ const InterviewProblems: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Problemas de Entrevista Tecnica</h1>
-        <p className="text-slate-600 mt-2">
+        <h1 className="text-3xl font-bold text-texto">Problemas de Entrevista Tecnica</h1>
+        <p className="text-texto-suave mt-2">
           Seccion separada para practicar patrones de entrevista, con puntuacion ELO en cada intento.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">
           {error}
         </div>
       )}
 
       <div className="grid lg:grid-cols-[0.95fr,1.3fr] gap-6">
-        <div className="card p-5">
+        <div className="card min-w-0 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900">Banco entrevista</h2>
-            <span className="text-xs text-slate-500">{items.length} disponibles</span>
+            <h2 className="text-lg font-semibold text-texto">Banco entrevista</h2>
+            <span className="text-xs text-texto-suave">{items.length} disponibles</span>
           </div>
 
           {loading ? (
-            <p className="text-sm text-slate-500">Cargando ejercicios...</p>
+            <p role="status" className="text-sm text-texto-suave">Cargando ejercicios...</p>
           ) : items.length === 0 ? (
-            <p className="text-sm text-slate-500">Aun no hay ejercicios de entrevista disponibles.</p>
+            <p className="text-sm text-texto-suave">Aun no hay ejercicios de entrevista disponibles.</p>
           ) : (
             <div className="space-y-3 max-h-[70vh] overflow-auto pr-1">
               {items.map((item) => (
                 <button
                   key={item.id}
+                  aria-current={selected?.id === item.id ? 'true' : undefined}
                   onClick={() => {
                     setSelected(item)
                     setAnswer('')
                     setResult(null)
                   }}
-                  className={`w-full text-left rounded-xl border p-4 transition-colors ${
+                  className={`w-full text-left rounded-xl border p-4 outline-offset-[-3px] transition-colors ${
                     selected?.id === item.id
-                      ? 'border-primary-500 bg-primary-50'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-principal bg-superficie-2'
+                      : 'border-linea bg-superficie hover:border-borde-control'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{item.title}</p>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-sm font-semibold text-texto">{item.title}</p>
+                  <p className="text-xs text-texto-suave mt-1">
                     {item.topic} · {item.difficulty_label} · ELO {item.elo_rating}
                   </p>
                 </button>
@@ -164,30 +165,31 @@ const InterviewProblems: React.FC = () => {
           )}
         </div>
 
-        <div className="card p-6">
+        <div className="card min-w-0 p-6">
           {!selected ? (
-            <p className="text-sm text-slate-500">Selecciona un ejercicio para comenzar.</p>
+            <p className="text-sm text-texto-suave">Selecciona un ejercicio para comenzar.</p>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-slate-600">
+              <div className="flex items-center gap-2 text-texto-suave">
                 <Briefcase className="h-4 w-4" />
                 <p className="text-sm">
                   Entrevista · {selected.topic} · ELO {selected.elo_rating}
                 </p>
               </div>
 
-              <h2 className="text-2xl font-bold text-slate-900">{selected.title}</h2>
+              <h2 className="text-2xl font-bold text-texto">{selected.title}</h2>
 
-              <pre className="bg-slate-950 text-slate-100 text-sm rounded-xl p-4 overflow-auto whitespace-pre-wrap">
+              <pre className="bg-tablero text-texto-tablero text-sm rounded-xl p-4 overflow-auto whitespace-pre-wrap">
                 {selected.code_snippet}
               </pre>
 
               <textarea
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
+                aria-label="Tu respuesta: salida esperada"
                 placeholder="Escribe la salida que esperas para este caso..."
                 rows={4}
-                className="w-full p-3 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
               />
 
               <div className="flex flex-wrap gap-3">
