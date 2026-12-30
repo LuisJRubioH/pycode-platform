@@ -202,7 +202,7 @@ const LessonDetail: React.FC = () => {
                     </Markdown>
 
                     {exercise.hints?.length > 0 && (
-                      <div className="mt-3 text-xs text-slate-500">
+                      <div className="mt-3 text-xs text-slate-500 break-words">
                         Pistas: {exercise.hints.join(' · ')}
                       </div>
                     )}
