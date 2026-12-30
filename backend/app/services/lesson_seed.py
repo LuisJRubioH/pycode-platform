@@ -11414,8 +11414,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "y_real = np.array([0, 1, 1, 0, 2, 2, 1, 0])\n"
             "y_pred = np.array([0, 1, 2, 0, 2, 1, 1, 0])\n"
             "perdidas = (y_real != y_pred).astype(int)     # pérdida 0-1 caso por caso\n"
-            "print(\"pérdidas:\", perdidas)\n"
-            "print(\"riesgo empírico:\", perdidas.mean(), \"| exactitud:\", 1 - perdidas.mean())\n"
+            'print("pérdidas:", perdidas)\n'
+            'print("riesgo empírico:", perdidas.mean(), "| exactitud:", 1 - perdidas.mean())\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -11458,8 +11458,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, y = load_iris(return_X_y=True)\n"
             "X_train, X_test, y_train, y_test = train_test_split(\n"
             "    X, y, test_size=0.3, random_state=42, stratify=y)\n"
-            "print(\"entrenamiento:\", X_train.shape, \"| prueba:\", X_test.shape)\n"
-            "print(\"casos por clase en prueba:\", np.bincount(y_test))\n"
+            'print("entrenamiento:", X_train.shape, "| prueba:", X_test.shape)\n'
+            'print("casos por clase en prueba:", np.bincount(y_test))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -11500,9 +11500,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "modelo = LogisticRegression(max_iter=1000).fit(X_train, y_train)\n"
             "acc = modelo.score(X_test, y_test)\n"
             "m = len(y_test)\n"
-            "print(f\"exactitud en prueba: {acc:.3f}\")\n"
-            "print(f\"error estándar: {(acc * (1 - acc) / m) ** 0.5:.3f}\")\n"
-            "print(\"probabilidades del primer caso de prueba:\", modelo.predict_proba(X_test[:1]).round(3))\n"
+            'print(f"exactitud en prueba: {acc:.3f}")\n'
+            'print(f"error estándar: {(acc * (1 - acc) / m) ** 0.5:.3f}")\n'
+            'print("probabilidades del primer caso de prueba:", modelo.predict_proba(X_test[:1]).round(3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -11543,7 +11543,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    X, y, test_size=0.3, random_state=42, stratify=y)\n"
             "for k in [1, 5, 15]:\n"
             "    knn = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)\n"
-            "    print(f\"k = {k:<2}  entrenamiento {knn.score(X_train, y_train):.3f}   prueba {knn.score(X_test, y_test):.3f}\")\n"
+            '    print(f"k = {k:<2}  entrenamiento {knn.score(X_train, y_train):.3f}   prueba {knn.score(X_test, y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -11895,10 +11895,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `ic_exactitud(aciertos, m, z=1.96)` que devuelve una tupla `(p, bajo, alto)` con la exactitud p = aciertos/m y el intervalo aproximado p ± z·√(p(1 − p)/m), recortado al intervalo [0, 1]. Redondea los tres valores a 4 decimales."
                 ),
-                starter_code=(
-                    "def ic_exactitud(aciertos, m, z=1.96):\n"
-                    "    pass\n"
-                ),
+                starter_code=("def ic_exactitud(aciertos, m, z=1.96):\n" "    pass\n"),
                 hints=[
                     "El error estándar es la raíz de p(1 − p)/m.",
                     "Usa max(0, …) y min(1, …) para recortar.",
@@ -11914,9 +11911,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     },
                     {
                         "name": "mitad",
-                        "code": (
-                            "assert ic_exactitud(50, 100) == (0.5, 0.402, 0.598)"
-                        ),
+                        "code": ("assert ic_exactitud(50, 100) == (0.5, 0.402, 0.598)"),
                     },
                     {
                         "name": "z = 2,576",
@@ -11926,9 +11921,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     },
                     {
                         "name": "todos mal",
-                        "code": (
-                            "assert ic_exactitud(0, 30) == (0.0, 0.0, 0.0)"
-                        ),
+                        "code": ("assert ic_exactitud(0, 30) == (0.0, 0.0, 0.0)"),
                     },
                 ],
                 exercise_type="code",
@@ -13022,14 +13015,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "from sklearn.datasets import load_wine\n"
             "\n"
             "X, y = load_wine(return_X_y=True)\n"
-            "print(\"rango del alcohol:\", X[:, 0].min(), \"a\", X[:, 0].max())\n"
-            "print(\"rango de la prolina:\", X[:, 12].min(), \"a\", X[:, 12].max())\n"
+            'print("rango del alcohol:", X[:, 0].min(), "a", X[:, 0].max())\n'
+            'print("rango de la prolina:", X[:, 12].min(), "a", X[:, 12].max())\n'
             "D2 = (X[:, None, :] - X[None, :, :]) ** 2           # diferencias al cuadrado, todas las parejas\n"
             "i, j = np.triu_indices(len(X), k=1)\n"
             "frac = D2[i, j, 12] / D2[i, j].sum(axis=1)          # parte de d² que viene de la prolina\n"
-            "print(\"parejas de vinos:\", frac.size)\n"
-            "print(\"mediana de la fracción que aporta la prolina:\", round(np.median(frac), 4))\n"
-            "print(\"parejas donde aporta más del 90 %:\", round(np.mean(frac > 0.9), 3))\n"
+            'print("parejas de vinos:", frac.size)\n'
+            'print("mediana de la fracción que aporta la prolina:", round(np.median(frac), 4))\n'
+            'print("parejas donde aporta más del 90 %:", round(np.mean(frac > 0.9), 3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13074,8 +13067,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, y = load_wine(return_X_y=True)\n"
             "crudo = cross_val_score(KNeighborsClassifier(n_neighbors=5), X, y, cv=5).mean()\n"
             "escalado = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)), X, y, cv=5).mean()\n"
-            "print(f\"KNN sin escalar: {crudo:.3f}\")\n"
-            "print(f\"KNN estandarizado: {escalado:.3f}\")\n"
+            'print(f"KNN sin escalar: {crudo:.3f}")\n'
+            'print(f"KNN estandarizado: {escalado:.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13123,9 +13116,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, y = load_wine(return_X_y=True)\n"
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_train, y_train)\n"
-            "print(\"pasos:\", list(pipe.named_steps))\n"
-            "print(\"media aprendida del alcohol:\", round(pipe.named_steps[\"standardscaler\"].mean_[0], 3))\n"
-            "print(f\"exactitud en prueba: {pipe.score(X_test, y_test):.3f}\")\n"
+            'print("pasos:", list(pipe.named_steps))\n'
+            'print("media aprendida del alcohol:", round(pipe.named_steps["standardscaler"].mean_[0], 3))\n'
+            'print(f"exactitud en prueba: {pipe.score(X_test, y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13163,8 +13156,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "mal = cross_val_score(LogisticRegression(max_iter=1000), X_sel, y, cv=cv).mean()\n"
             "pipe = make_pipeline(SelectKBest(f_classif, k=20), LogisticRegression(max_iter=1000))\n"
             "bien = cross_val_score(pipe, X, y, cv=cv).mean()              # BIEN: elige dentro de cada pliegue\n"
-            "print(f\"selección fuera de la validación: {mal:.3f}\")\n"
-            "print(f\"selección dentro del pipeline:    {bien:.3f}\")\n"
+            'print(f"selección fuera de la validación: {mal:.3f}")\n'
+            'print(f"selección dentro del pipeline:    {bien:.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13182,7 +13175,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Los datos reales mezclan tipos. `ColumnTransformer` aplica una transformación a\n"
             "cada grupo de columnas: por ejemplo, estandarizar las numéricas y codificar las\n"
             "categóricas con variables indicadoras (one-hot: una columna 0/1 por categoría).\n"
-            "Con `handle_unknown=\"ignore\"`, una categoría que no apareció en el entrenamiento\n"
+            'Con `handle_unknown="ignore"`, una categoría que no apareció en el entrenamiento\n'
             "se codifica con todas las indicadoras en 0 en vez de dar error. Metido en un\n"
             "pipeline, todo se ajusta con el entrenamiento.\n"
             "\n"
@@ -13191,15 +13184,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "from sklearn.compose import ColumnTransformer\n"
             "from sklearn.preprocessing import StandardScaler, OneHotEncoder\n"
             "\n"
-            "df = pd.DataFrame({\"edad\": [25, 40, 33, 58], \"ingreso\": [1.2, 3.5, 2.0, 4.1],\n"
-            "                   \"ciudad\": [\"Cali\", \"Bogotá\", \"Cali\", \"Medellín\"]})\n"
-            "ct = ColumnTransformer([(\"num\", StandardScaler(), [\"edad\", \"ingreso\"]),\n"
-            "                        (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), [\"ciudad\"])])\n"
+            'df = pd.DataFrame({"edad": [25, 40, 33, 58], "ingreso": [1.2, 3.5, 2.0, 4.1],\n'
+            '                   "ciudad": ["Cali", "Bogotá", "Cali", "Medellín"]})\n'
+            'ct = ColumnTransformer([("num", StandardScaler(), ["edad", "ingreso"]),\n'
+            '                        ("cat", OneHotEncoder(handle_unknown="ignore"), ["ciudad"])])\n'
             "Z = ct.fit_transform(df)\n"
-            "print(\"columnas:\", list(ct.get_feature_names_out()))\n"
+            'print("columnas:", list(ct.get_feature_names_out()))\n'
             "print(Z.round(3))\n"
-            "nuevo = pd.DataFrame({\"edad\": [30], \"ingreso\": [2.5], \"ciudad\": [\"Turbo\"]})\n"
-            "print(\"ciudad nueva:\", ct.transform(nuevo).round(3))\n"
+            'nuevo = pd.DataFrame({"edad": [30], "ingreso": [2.5], "ciudad": ["Turbo"]})\n'
+            'print("ciudad nueva:", ct.transform(nuevo).round(3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13636,10 +13629,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X1 = np.column_stack([np.ones(len(X)), X])               # columna de unos para el intercepto\n"
             "beta = np.linalg.solve(X1.T @ X1, X1.T @ y)              # ecuaciones normales\n"
             "lr = LinearRegression().fit(X, y)\n"
-            "print(\"intercepto:\", round(beta[0], 3), \"| sklearn:\", round(lr.intercept_, 3))\n"
-            "print(\"misma solución:\", np.allclose(beta[1:], lr.coef_))\n"
+            'print("intercepto:", round(beta[0], 3), "| sklearn:", round(lr.intercept_, 3))\n'
+            'print("misma solución:", np.allclose(beta[1:], lr.coef_))\n'
             "e = y - X1 @ beta\n"
-            "print(\"X^T e casi 0:\", np.allclose(X1.T @ e, 0, atol=1e-6), \"| residuos suman 0:\", np.isclose(e.sum(), 0, atol=1e-6))\n"
+            'print("X^T e casi 0:", np.allclose(X1.T @ e, 0, atol=1e-6), "| residuos suman 0:", np.isclose(e.sum(), 0, atol=1e-6))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13690,10 +13683,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "lr = LinearRegression().fit(X_train, y_train)\n"
             "pred = lr.predict(X_test)\n"
             "mse = mean_squared_error(y_test, pred)\n"
-            "print(f\"MSE {mse:.1f} | RMSE {mse ** 0.5:.1f} | MAE {mean_absolute_error(y_test, pred):.1f}\")\n"
-            "print(f\"R2 entrenamiento {lr.score(X_train, y_train):.3f} | R2 prueba {r2_score(y_test, pred):.3f}\")\n"
+            'print(f"MSE {mse:.1f} | RMSE {mse ** 0.5:.1f} | MAE {mean_absolute_error(y_test, pred):.1f}")\n'
+            'print(f"R2 entrenamiento {lr.score(X_train, y_train):.3f} | R2 prueba {r2_score(y_test, pred):.3f}")\n'
             "malo = np.full_like(y_test, y_train.mean() + 80.0)      # predecir siempre algo lejano\n"
-            "print(f\"R2 de una predicción constante mala: {r2_score(y_test, malo):.3f}\")\n"
+            'print(f"R2 de una predicción constante mala: {r2_score(y_test, malo):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13728,9 +13721,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n"
             "lr = LinearRegression().fit(X_train, y_train)\n"
             "nuevos = X_test[:3]\n"
-            "print(\"predicciones:\", lr.predict(nuevos).round(1))\n"
-            "print(\"valores reales:\", y_test[:3])\n"
-            "print(\"a mano:\", (lr.intercept_ + nuevos @ lr.coef_).round(1))\n"
+            'print("predicciones:", lr.predict(nuevos).round(1))\n'
+            'print("valores reales:", y_test[:3])\n'
+            'print("a mano:", (lr.intercept_ + nuevos @ lr.coef_).round(1))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -13779,9 +13772,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "x3 = rng.normal(size=n)\n"
             "X = np.c_[x1, x2, x3]\n"
             "y = 3 * x1 + 2 * x3 + rng.normal(size=n)\n"
-            "print(\"MCO:  \", LinearRegression().fit(X, y).coef_.round(2))\n"
-            "print(\"Ridge:\", Ridge(alpha=1.0).fit(X, y).coef_.round(2))\n"
-            "print(\"número de condición de X^T X:\", round(np.linalg.cond(X.T @ X)))\n"
+            'print("MCO:  ", LinearRegression().fit(X, y).coef_.round(2))\n'
+            'print("Ridge:", Ridge(alpha=1.0).fit(X, y).coef_.round(2))\n'
+            'print("número de condición de X^T X:", round(np.linalg.cond(X.T @ X)))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14049,9 +14042,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Mínimos cuadrados con las ecuaciones normales",
-                description=(
-                    "Resuelve XᵀXβ = Xᵀy con NumPy, incluido el intercepto."
-                ),
+                description=("Resuelve XᵀXβ = Xᵀy con NumPy, incluido el intercepto."),
                 instructions=(
                     "Implementa `minimos_cuadrados(X, y)` que agrega una columna de unos al comienzo de `X`, resuelve las ecuaciones normales con `np.linalg.solve` y devuelve el vector β (intercepto primero) como arreglo de NumPy."
                 ),
@@ -14101,9 +14092,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Las cuatro métricas de regresión",
-                description=(
-                    "Calcula MSE, RMSE, MAE y R² con sus fórmulas."
-                ),
+                description=("Calcula MSE, RMSE, MAE y R² con sus fórmulas."),
                 instructions=(
                     "Implementa `metricas_regresion(y, y_pred)` que devuelve un diccionario con las claves `'mse'`, `'rmse'`, `'mae'` y `'r2'`, cada una redondeada a 4 decimales. Usa ȳ, la media de `y`, en SC_tot."
                 ),
@@ -14193,7 +14182,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    iris.data, iris.target, test_size=0.3, random_state=42, stratify=iris.target)\n"
             "arbol = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_train, y_train)\n"
             "print(export_text(arbol, feature_names=list(iris.feature_names)))\n"
-            "print(f\"exactitud en prueba: {arbol.score(X_test, y_test):.3f}\")\n"
+            'print(f"exactitud en prueba: {arbol.score(X_test, y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14261,8 +14250,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "x = X[:, 3]                                     # ancho del pétalo\n"
             "izq, der = y[x <= 0.8], y[x > 0.8]\n"
             "ganancia = gini(y) - len(izq) / len(y) * gini(izq) - len(der) / len(y) * gini(der)\n"
-            "print(\"Gini del padre:\", round(gini(y), 4))\n"
-            "print(\"Gini de los hijos:\", round(gini(izq), 4), round(gini(der), 4))\n"
+            'print("Gini del padre:", round(gini(y), 4))\n'
+            'print("Gini de los hijos:", round(gini(izq), 4), round(gini(der), 4))\n'
             "print(\"ganancia del corte 'ancho <= 0.8':\", round(ganancia, 4))\n"
             "```\n"
             "\n"
@@ -14293,7 +14282,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "for d in [1, 3, 5, None]:\n"
             "    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_train, y_train)\n"
-            "    print(f\"max_depth = {str(d):<4}  hojas {t.get_n_leaves():>2}   entrenamiento {t.score(X_train, y_train):.3f}   prueba {t.score(X_test, y_test):.3f}\")\n"
+            '    print(f"max_depth = {str(d):<4}  hojas {t.get_n_leaves():>2}   entrenamiento {t.score(X_train, y_train):.3f}   prueba {t.score(X_test, y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14341,7 +14330,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "for B in [1, 10, 100, 300]:\n"
             "    rf = RandomForestClassifier(n_estimators=B, random_state=0).fit(X_train, y_train)\n"
-            "    print(f\"B = {B:<3}  prueba {rf.score(X_test, y_test):.3f}\")\n"
+            '    print(f"B = {B:<3}  prueba {rf.score(X_test, y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14387,9 +14376,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "rf = RandomForestClassifier(n_estimators=300, random_state=0).fit(X_train, y_train)\n"
             "mdi = rf.feature_importances_\n"
             "perm = permutation_importance(rf, X_test, y_test, n_repeats=20, random_state=0).importances_mean\n"
-            "print(\"puesto del ruido en MDI:\", int(np.sum(mdi > mdi[30])) + 1, \"de 31\")\n"
-            "print(f\"MDI del ruido: {mdi[30]:.4f} | permutación del ruido: {perm[30]:.4f}\")\n"
-            "print(\"las 3 variables con más MDI:\", np.argsort(mdi)[::-1][:3])\n"
+            'print("puesto del ruido en MDI:", int(np.sum(mdi > mdi[30])) + 1, "de 31")\n'
+            'print(f"MDI del ruido: {mdi[30]:.4f} | permutación del ruido: {perm[30]:.4f}")\n'
+            'print("las 3 variables con más MDI:", np.argsort(mdi)[::-1][:3])\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14650,10 +14639,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `mejor_umbral(x, y)` que devuelve una tupla `(t, ganancia)`. Prueba como umbrales los puntos medios entre valores distintos consecutivos de `x` ordenada; cada corte manda a la izquierda los casos con x ≤ t. Devuelve el umbral con mayor ganancia de Gini (si empatan, el más pequeño), con t y la ganancia redondeados a 4 decimales."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def mejor_umbral(x, y):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def mejor_umbral(x, y):\n" "    pass\n"
                 ),
                 hints=[
                     "np.unique(x) ordena y quita repetidos; los puntos medios son (v[:-1] + v[1:]) / 2.",
@@ -14723,15 +14709,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hidden_tests=[
                     {
                         "name": "independientes",
-                        "code": (
-                            "assert varianza_promedio(4.0, 0.0, 100) == 0.04"
-                        ),
+                        "code": ("assert varianza_promedio(4.0, 0.0, 100) == 0.04"),
                     },
                     {
                         "name": "correlacionados",
-                        "code": (
-                            "assert varianza_promedio(4.0, 0.5, 100) == 2.02"
-                        ),
+                        "code": ("assert varianza_promedio(4.0, 0.5, 100) == 2.02"),
                     },
                     {
                         "name": "árboles necesarios",
@@ -14747,9 +14729,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     },
                     {
                         "name": "basta uno",
-                        "code": (
-                            "assert arboles_necesarios(0.3, 1.0) == 1"
-                        ),
+                        "code": ("assert arboles_necesarios(0.3, 1.0) == 1"),
                     },
                 ],
                 exercise_type="code",
@@ -14800,8 +14780,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\n"
             "cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\n"
             "puntajes = cross_val_score(modelo, X, y, cv=cv)\n"
-            "print(\"puntajes por pliegue:\", puntajes.round(3))\n"
-            "print(f\"media {puntajes.mean():.4f} | desviación entre pliegues {puntajes.std(ddof=1):.4f}\")\n"
+            'print("puntajes por pliegue:", puntajes.round(3))\n'
+            'print(f"media {puntajes.mean():.4f} | desviación entre pliegues {puntajes.std(ddof=1):.4f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14838,8 +14818,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\n"
             "medias = [cross_val_score(modelo, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=s)).mean()\n"
             "          for s in range(20)]\n"
-            "print(f\"CV_5 con 20 repartos: de {min(medias):.4f} a {max(medias):.4f}\")\n"
-            "print(f\"desviación entre repartos: {np.std(medias, ddof=1):.4f}\")\n"
+            'print(f"CV_5 con 20 repartos: de {min(medias):.4f} a {max(medias):.4f}")\n'
+            'print(f"desviación entre repartos: {np.std(medias, ddof=1):.4f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14873,7 +14853,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "cv = StratifiedKFold(10, shuffle=True, random_state=0)\n"
             "for k in [1, 5, 15, 40]:\n"
             "    p = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)), X, y, cv=cv)\n"
-            "    print(f\"k = {k:<3} media {p.mean():.4f}   EE aproximado {p.std(ddof=1) / np.sqrt(10):.4f}\")\n"
+            '    print(f"k = {k:<3} media {p.mean():.4f}   EE aproximado {p.std(ddof=1) / np.sqrt(10):.4f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -14913,14 +14893,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "rng = np.random.default_rng(0)\n"
             "X = rng.normal(size=(80, 30))\n"
             "y = rng.integers(0, 2, 80)                       # ruido: la exactitud real es 0,5\n"
-            "grid = {\"max_depth\": [1, 2, 3, 4, 5, 6, 8, None], \"min_samples_leaf\": [1, 3, 5, 10]}\n"
+            'grid = {"max_depth": [1, 2, 3, 4, 5, 6, 8, None], "min_samples_leaf": [1, 3, 5, 10]}\n'
             "interna = StratifiedKFold(5, shuffle=True, random_state=1)\n"
             "gs = GridSearchCV(DecisionTreeClassifier(random_state=0), grid, cv=interna).fit(X, y)\n"
-            "print(\"combinaciones probadas:\", len(gs.cv_results_[\"params\"]))\n"
-            "print(f\"best_score_: {gs.best_score_:.3f} con {gs.best_params_}\")\n"
+            'print("combinaciones probadas:", len(gs.cv_results_["params"]))\n'
+            'print(f"best_score_: {gs.best_score_:.3f} con {gs.best_params_}")\n'
             "externa = StratifiedKFold(5, shuffle=True, random_state=2)\n"
             "anidada = cross_val_score(GridSearchCV(DecisionTreeClassifier(random_state=0), grid, cv=interna), X, y, cv=externa)\n"
-            "print(f\"validación anidada: {anidada.mean():.3f}\")\n"
+            'print(f"validación anidada: {anidada.mean():.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15161,10 +15141,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `pliegues(n, K)` que devuelve una lista de K listas de índices de validación. Los pliegues son contiguos y cubren 0, …, n − 1 en orden; los primeros n % K pliegues tienen n // K + 1 casos y los demás n // K (así lo hace KFold de scikit-learn)."
                 ),
-                starter_code=(
-                    "def pliegues(n, K):\n"
-                    "    pass\n"
-                ),
+                starter_code=("def pliegues(n, K):\n" "    pass\n"),
                 hints=[
                     "Calcula primero el tamaño de cada pliegue.",
                     "Avanza un índice de inicio sumando los tamaños.",
@@ -15174,9 +15151,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hidden_tests=[
                     {
                         "name": "exacto",
-                        "code": (
-                            "assert pliegues(6, 3) == [[0, 1], [2, 3], [4, 5]]"
-                        ),
+                        "code": ("assert pliegues(6, 3) == [[0, 1], [2, 3], [4, 5]]"),
                     },
                     {
                         "name": "sobrantes al comienzo",
@@ -15205,10 +15180,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `regla_un_ee(valores, medias, ees)`. Las tres listas tienen la misma longitud y `valores` está ordenada **del modelo más simple al más complejo**. Sea i* el índice de la media más alta (si hay empate, el primero). Devuelve el **primer** valor (el más simple) cuya media es mayor o igual que `medias[i*] - ees[i*]`."
                 ),
-                starter_code=(
-                    "def regla_un_ee(valores, medias, ees):\n"
-                    "    pass\n"
-                ),
+                starter_code=("def regla_un_ee(valores, medias, ees):\n" "    pass\n"),
                 hints=[
                     "Primero encuentra la media más alta y su error estándar.",
                     "Recorre los valores desde el más simple.",
@@ -15281,9 +15253,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(X)\n"
             "etiquetas, centros = km.labels_, km.cluster_centers_\n"
             "W = sum(np.sum((X[etiquetas == k] - centros[k]) ** 2) for k in range(4))\n"
-            "print(f\"inercia de sklearn: {km.inertia_:.2f}\")\n"
-            "print(f\"inercia a mano:     {W:.2f}\")\n"
-            "print(\"tamaños de los grupos:\", np.bincount(etiquetas))\n"
+            'print(f"inercia de sklearn: {km.inertia_:.2f}")\n'
+            'print(f"inercia a mano:     {W:.2f}")\n'
+            'print("tamaños de los grupos:", np.bincount(etiquetas))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15335,7 +15307,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    d = ((X[:, None, :] - centros[None, :, :]) ** 2).sum(axis=2)\n"
             "    et = d.argmin(axis=1)                    # paso 1: asignar\n"
             "    W = d[np.arange(len(X)), et].sum()\n"
-            "    print(f\"iteración {it}: inercia {W:.2f}\")\n"
+            '    print(f"iteración {it}: inercia {W:.2f}")\n'
             "    centros = np.array([X[et == k].mean(axis=0) for k in range(4)])   # paso 2: actualizar\n"
             "```\n"
             "\n"
@@ -15388,7 +15360,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, _ = make_blobs(n_samples=300, centers=4, cluster_std=1.0, random_state=0)\n"
             "for K in range(1, 8):\n"
             "    W = KMeans(n_clusters=K, n_init=10, random_state=0).fit(X).inertia_\n"
-            "    print(f\"K = {K}: inercia {W:9.2f}\")\n"
+            '    print(f"K = {K}: inercia {W:9.2f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15432,9 +15404,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, _ = make_blobs(n_samples=300, centers=4, cluster_std=1.0, random_state=0)\n"
             "for K in [2, 3, 4, 5, 6]:\n"
             "    et = KMeans(n_clusters=K, n_init=10, random_state=0).fit_predict(X)\n"
-            "    print(f\"K = {K}: silueta media {silhouette_score(X, et):.4f}\")\n"
+            '    print(f"K = {K}: silueta media {silhouette_score(X, et):.4f}")\n'
             "et = KMeans(n_clusters=4, n_init=10, random_state=0).fit_predict(X)\n"
-            "print(\"puntos con silueta negativa con K = 4:\", int((silhouette_samples(X, et) < 0).sum()))\n"
+            'print("puntos con silueta negativa con K = 4:", int((silhouette_samples(X, et) < 0).sum()))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15674,9 +15646,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Un paso de Lloyd",
-                description=(
-                    "Programa una iteración completa de k-medias con NumPy."
-                ),
+                description=("Programa una iteración completa de k-medias con NumPy."),
                 instructions=(
                     "Implementa `paso_lloyd(X, centros)` que devuelve `(etiquetas, nuevos, inercia)`: `etiquetas[i]` es el índice del centro más cercano a la fila i (en empate, el menor índice), `inercia` es la suma de distancias al cuadrado de cada punto a su centro **antes** de actualizar, redondeada a 4 decimales, y `nuevos` son las medias de cada grupo (si un grupo queda vacío, su centro no cambia)."
                 ),
@@ -15725,9 +15695,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="La silueta de un punto",
-                description=(
-                    "Calcula s(i) con su definición."
-                ),
+                description=("Calcula s(i) con su definición."),
                 instructions=(
                     "Implementa `silueta_punto(X, etiquetas, i)` que devuelve s(i) redondeada a 4 decimales, usando distancia euclidiana. a(i) promedia las distancias a los **otros** puntos del grupo de i; si i está solo en su grupo, devuelve 0.0."
                 ),
@@ -15823,13 +15791,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "lam, V = np.linalg.eigh(Sigma)                  # eigh: valores en orden creciente\n"
             "lam, V = lam[::-1], V[:, ::-1]\n"
             "pca = PCA().fit(X)\n"
-            "print(\"valores propios:\", lam[:3].round(4))\n"
-            "print(\"varianzas de sklearn:\", pca.explained_variance_[:3].round(4))\n"
-            "print(\"misma CP1 salvo el signo:\", np.allclose(np.abs(V[:, 0]), np.abs(pca.components_[0])))\n"
+            'print("valores propios:", lam[:3].round(4))\n'
+            'print("varianzas de sklearn:", pca.explained_variance_[:3].round(4))\n'
+            'print("misma CP1 salvo el signo:", np.allclose(np.abs(V[:, 0]), np.abs(pca.components_[0])))\n'
             "Zc = pca.transform(X)[:, :3]\n"
             "Cz = np.cov(Zc, rowvar=False)\n"
-            "print(\"varianzas de los puntajes:\", np.diag(Cz).round(4))\n"
-            "print(\"covarianzas entre puntajes casi 0:\", np.allclose(Cz - np.diag(np.diag(Cz)), 0, atol=1e-10))\n"
+            'print("varianzas de los puntajes:", np.diag(Cz).round(4))\n'
+            'print("covarianzas entre puntajes casi 0:", np.allclose(Cz - np.diag(np.diag(Cz)), 0, atol=1e-10))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15868,10 +15836,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, _ = load_digits(return_X_y=True)\n"
             "pca = PCA().fit(X)\n"
             "acum = np.cumsum(pca.explained_variance_ratio_)\n"
-            "print(\"varianza total = suma de valores propios:\", np.isclose(X.var(axis=0, ddof=1).sum(), pca.explained_variance_.sum()))\n"
+            'print("varianza total = suma de valores propios:", np.isclose(X.var(axis=0, ddof=1).sum(), pca.explained_variance_.sum()))\n'
             "for umbral in [0.80, 0.90, 0.95, 0.99]:\n"
-            "    print(f\"para {umbral:.0%}: {int(np.searchsorted(acum, umbral) + 1)} componentes\")\n"
-            "print(\"PCA(n_components=0.95) elige:\", PCA(n_components=0.95).fit(X).n_components_)\n"
+            '    print(f"para {umbral:.0%}: {int(np.searchsorted(acum, umbral) + 1)} componentes")\n'
+            'print("PCA(n_components=0.95) elige:", PCA(n_components=0.95).fit(X).n_components_)\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15909,12 +15877,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "from sklearn.decomposition import PCA\n"
             "\n"
             "X, _ = load_digits(return_X_y=True)\n"
-            "lam = PCA(svd_solver=\"full\").fit(X).explained_variance_\n"
+            'lam = PCA(svd_solver="full").fit(X).explained_variance_\n'
             "for m in [2, 10, 30]:\n"
-            "    p = PCA(n_components=m, svd_solver=\"full\").fit(X)\n"
+            '    p = PCA(n_components=m, svd_solver="full").fit(X)\n'
             "    Xr = p.inverse_transform(p.transform(X))\n"
             "    err = np.sum((X - Xr) ** 2) / (len(X) - 1)\n"
-            "    print(f\"m = {m:<2}  error {err:8.2f}   suma de valores propios descartados {lam[m:].sum():8.2f}\")\n"
+            '    print(f"m = {m:<2}  error {err:8.2f}   suma de valores propios descartados {lam[m:].sum():8.2f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15945,9 +15913,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X = load_wine().data\n"
             "crudo = PCA(2).fit(X)\n"
             "escalado = PCA(2).fit(StandardScaler().fit_transform(X))\n"
-            "print(\"sin escalar, fracción de CP1:\", crudo.explained_variance_ratio_[0].round(4))\n"
-            "print(\"peso de la prolina en CP1 sin escalar:\", abs(crudo.components_[0, 12]).round(4))\n"
-            "print(\"estandarizado, fracciones de CP1 y CP2:\", escalado.explained_variance_ratio_.round(4))\n"
+            'print("sin escalar, fracción de CP1:", crudo.explained_variance_ratio_[0].round(4))\n'
+            'print("peso de la prolina en CP1 sin escalar:", abs(crudo.components_[0, 12]).round(4))\n'
+            'print("estandarizado, fracciones de CP1 y CP2:", escalado.explained_variance_ratio_.round(4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -15976,7 +15944,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X, y = load_digits(return_X_y=True)\n"
             "cv = StratifiedKFold(5, shuffle=True, random_state=0)\n"
             "for m in [5, 10, 20, None]:\n"
-            "    pasos = [StandardScaler()] + ([PCA(n_components=m, svd_solver=\"full\")] if m else []) + [LogisticRegression(max_iter=3000)]\n"
+            '    pasos = [StandardScaler()] + ([PCA(n_components=m, svd_solver="full")] if m else []) + [LogisticRegression(max_iter=3000)]\n'
             "    p = cross_val_score(make_pipeline(*pasos), X, y, cv=cv).mean()\n"
             "    print(f\"{'sin PCA' if m is None else f'PCA con {m} componentes':<24} exactitud {p:.3f}\")\n"
             "```\n"
@@ -16219,10 +16187,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `pca_propio(X, k)` que centra las columnas de `X`, calcula la covarianza con divisor n − 1, y devuelve `(componentes, razon)`: `componentes` es un arreglo k × d con los k vectores propios de mayor valor propio en las filas, cada uno con el signo elegido para que su entrada de mayor valor absoluto sea positiva; `razon` es el arreglo de las k fracciones λₖ / Σλ, redondeadas a 4 decimales."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def pca_propio(X, k):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def pca_propio(X, k):\n" "    pass\n"
                 ),
                 hints=[
                     "np.linalg.eigh devuelve los valores propios en orden creciente.",
@@ -16274,10 +16239,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `componentes_para(razones, umbral)` que recibe las fracciones de varianza de cada componente (en orden decreciente) y devuelve el menor m tal que la suma de las primeras m es mayor o igual que `umbral`. Para evitar problemas de redondeo, compara con una tolerancia de 1e-12."
                 ),
-                starter_code=(
-                    "def componentes_para(razones, umbral):\n"
-                    "    pass\n"
-                ),
+                starter_code=("def componentes_para(razones, umbral):\n" "    pass\n"),
                 hints=[
                     "Acumula las fracciones una por una.",
                     "Devuelve m apenas la suma alcance el umbral.",
@@ -16293,9 +16255,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     },
                     {
                         "name": "exacto",
-                        "code": (
-                            "assert componentes_para([0.5, 0.3, 0.2], 0.8) == 2"
-                        ),
+                        "code": ("assert componentes_para([0.5, 0.3, 0.2], 0.8) == 2"),
                     },
                     {
                         "name": "todo",
@@ -16356,13 +16316,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "from sklearn.svm import SVC\n"
             "\n"
             "X, y = make_blobs(n_samples=60, centers=[[-2, -1], [2, 1.5]], cluster_std=0.8, random_state=3)\n"
-            "svm = SVC(kernel=\"linear\", C=1e6).fit(X, y)          # C enorme: casi margen duro\n"
+            'svm = SVC(kernel="linear", C=1e6).fit(X, y)          # C enorme: casi margen duro\n'
             "w, b = svm.coef_[0], svm.intercept_[0]\n"
             "dist = (X @ w + b) / np.linalg.norm(w)                # distancias con signo al hiperplano\n"
-            "print(\"w =\", w.round(4), \"| b =\", round(b, 4))\n"
-            "print(f\"ancho del margen 2/||w||: {2 / np.linalg.norm(w):.4f}\")\n"
-            "print(f\"menor |distancia|: {np.abs(dist).min():.4f}  (la mitad del margen)\")\n"
-            "print(\"vectores de soporte:\", len(svm.support_))\n"
+            'print("w =", w.round(4), "| b =", round(b, 4))\n'
+            'print(f"ancho del margen 2/||w||: {2 / np.linalg.norm(w):.4f}")\n'
+            'print(f"menor |distancia|: {np.abs(dist).min():.4f}  (la mitad del margen)")\n'
+            'print("vectores de soporte:", len(svm.support_))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16406,8 +16366,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "X, y = make_blobs(n_samples=100, centers=[[-1, -0.5], [1, 0.8]], cluster_std=1.0, random_state=6)\n"
             "for C in [0.01, 1, 100]:\n"
-            "    m = SVC(kernel=\"linear\", C=C).fit(X, y)\n"
-            "    print(f\"C = {C:<5} margen {2 / np.linalg.norm(m.coef_[0]):.3f}   vectores de soporte {len(m.support_):>3}   entrenamiento {m.score(X, y):.2f}\")\n"
+            '    m = SVC(kernel="linear", C=C).fit(X, y)\n'
+            '    print(f"C = {C:<5} margen {2 / np.linalg.norm(m.coef_[0]):.3f}   vectores de soporte {len(m.support_):>3}   entrenamiento {m.score(X, y):.2f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16441,12 +16401,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "from sklearn.svm import SVC\n"
             "\n"
             "X, y = make_blobs(n_samples=100, centers=[[-1, -0.5], [1, 0.8]], cluster_std=1.0, random_state=6)\n"
-            "m = SVC(kernel=\"linear\", C=1).fit(X, y)\n"
+            'm = SVC(kernel="linear", C=1).fit(X, y)\n'
             "w_dual = m.dual_coef_[0] @ m.support_vectors_          # w = suma de alfa_i y_i x_i\n"
-            "print(\"w de coef_:      \", m.coef_[0].round(4))\n"
-            "print(\"w desde el dual: \", w_dual.round(4))\n"
-            "solo_sv = SVC(kernel=\"linear\", C=1).fit(X[m.support_], y[m.support_])\n"
-            "print(\"mismo w entrenando solo con los vectores de soporte:\", np.allclose(solo_sv.coef_, m.coef_, atol=1e-3))\n"
+            'print("w de coef_:      ", m.coef_[0].round(4))\n'
+            'print("w desde el dual: ", w_dual.round(4))\n'
+            'solo_sv = SVC(kernel="linear", C=1).fit(X[m.support_], y[m.support_])\n'
+            'print("mismo w entrenando solo con los vectores de soporte:", np.allclose(solo_sv.coef_, m.coef_, atol=1e-3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16485,11 +16445,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "x, z = np.array([1.0, 2.0]), np.array([3.0, -1.0])\n"
             "phi = lambda v: np.array([v[0] ** 2, np.sqrt(2) * v[0] * v[1], v[1] ** 2])\n"
-            "print(\"(x.z)^2 =\", (x @ z) ** 2, \"| phi(x).phi(z) =\", round(phi(x) @ phi(z), 10))\n"
+            'print("(x.z)^2 =", (x @ z) ** 2, "| phi(x).phi(z) =", round(phi(x) @ phi(z), 10))\n'
             "\n"
             "X, y = make_moons(n_samples=200, noise=0.2, random_state=0)\n"
-            "for kernel in [\"linear\", \"rbf\"]:\n"
-            "    print(f\"{kernel:<6} exactitud de validación cruzada: {cross_val_score(SVC(kernel=kernel), X, y, cv=5).mean():.3f}\")\n"
+            'for kernel in ["linear", "rbf"]:\n'
+            '    print(f"{kernel:<6} exactitud de validación cruzada: {cross_val_score(SVC(kernel=kernel), X, y, cv=5).mean():.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16841,12 +16801,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "y = 1 - y                                         # 1 = maligno\n"
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "nb = GaussianNB().fit(X_train, y_train)\n"
-            "print(f\"exactitud en prueba: {nb.score(X_test, y_test):.3f}\")\n"
+            'print(f"exactitud en prueba: {nb.score(X_test, y_test):.3f}")\n'
             "x = X_test[53]                                     # un caso dudoso\n"
             "log_conj = np.log(nb.class_prior_) - 0.5 * np.sum(np.log(2 * np.pi * nb.var_) + (x - nb.theta_) ** 2 / nb.var_, axis=1)\n"
             "post = np.exp(log_conj - logsumexp(log_conj))\n"
-            "print(\"posterior a mano:  \", post.round(6))\n"
-            "print(\"predict_proba:     \", nb.predict_proba(x[None, :])[0].round(6))\n"
+            'print("posterior a mano:  ", post.round(6))\n'
+            'print("predict_proba:     ", nb.predict_proba(x[None, :])[0].round(6))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16898,7 +16858,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    Xa, Xb = np.tile(X_train[:, :10], copias), np.tile(X_test[:, :10], copias)\n"
             "    p = GaussianNB().fit(Xa, y_train).predict_proba(Xb)[:, 1]\n"
             "    extremas = np.mean((p < 0.001) | (p > 0.999))\n"
-            "    print(f\"{copias} copia(s): exactitud {np.mean((p >= 0.5) == y_test):.3f}  Brier {brier_score_loss(y_test, p):.4f}  probabilidades extremas {extremas:.2f}\")\n"
+            '    print(f"{copias} copia(s): exactitud {np.mean((p >= 0.5) == y_test):.3f}  Brier {brier_score_loss(y_test, p):.4f}  probabilidades extremas {extremas:.2f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -16932,8 +16892,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "X, y = load_breast_cancer(return_X_y=True)\n"
             "cv = StratifiedKFold(5, shuffle=True, random_state=0)\n"
-            "for nombre, m in [(\"GaussianNB\", GaussianNB()),\n"
-            "                  (\"Regresión logística\", make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)))]:\n"
+            'for nombre, m in [("GaussianNB", GaussianNB()),\n'
+            '                  ("Regresión logística", make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)))]:\n'
             "    print(f\"{nombre:<20} exactitud {cross_val_score(m, X, y, cv=cv).mean():.3f}   log-pérdida {-cross_val_score(m, X, y, cv=cv, scoring='neg_log_loss').mean():.3f}\")\n"
             "```\n"
             "\n"
@@ -16970,8 +16930,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X = np.array([[3, 2, 0, 0], [2, 1, 0, 0], [0, 0, 2, 1], [0, 1, 1, 2]])\n"
             "y = np.array([1, 1, 0, 0])\n"
             "nb = MultinomialNB(alpha=1.0).fit(X, y)\n"
-            "print(\"P(palabra | spam):   \", np.exp(nb.feature_log_prob_[1]).round(4))\n"
-            "print(\"a mano:              \", ((X[y == 1].sum(0) + 1) / (X[y == 1].sum() + 4)).round(4))\n"
+            'print("P(palabra | spam):   ", np.exp(nb.feature_log_prob_[1]).round(4))\n'
+            'print("a mano:              ", ((X[y == 1].sum(0) + 1) / (X[y == 1].sum() + 4)).round(4))\n'
             "print(\"P(spam | 'gratis reunión'):\", nb.predict_proba([[1, 0, 1, 0]])[0, 1].round(4))\n"
             "```\n"
             "\n"
@@ -17213,9 +17173,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Probabilidades suavizadas de MultinomialNB",
-                description=(
-                    "Aplica el suavizado de Laplace a una matriz de conteos."
-                ),
+                description=("Aplica el suavizado de Laplace a una matriz de conteos."),
                 instructions=(
                     "Implementa `prob_suavizadas(X, y, clase, alpha=1.0)` que devuelve el arreglo de P̂(w | clase) = (n_w + α)/(n + α·|V|), donde n_w suma los conteos de la palabra w en las filas de esa clase, n suma todos los conteos de esas filas y |V| es el número de columnas. Redondea a 4 decimales."
                 ),
@@ -17306,9 +17264,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(X_train, y_train)\n"
             "p = pipe.predict_proba(X_test)[:, 1]\n"
-            "print(f\"AUC con probabilidades: {roc_auc_score(y_test, p):.4f}\")\n"
-            "print(f\"AUC con log-odds:       {roc_auc_score(y_test, pipe.decision_function(X_test)):.4f}\")\n"
-            "print(f\"AUC con p al cubo:      {roc_auc_score(y_test, p ** 3):.4f}\")\n"
+            'print(f"AUC con probabilidades: {roc_auc_score(y_test, p):.4f}")\n'
+            'print(f"AUC con log-odds:       {roc_auc_score(y_test, pipe.decision_function(X_test)):.4f}")\n'
+            'print(f"AUC con p al cubo:      {roc_auc_score(y_test, p ** 3):.4f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17336,7 +17294,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "s = np.array([0.1, 0.35, 0.4, 0.8, 0.5, 0.9, 0.5, 0.2])\n"
             "fpr, tpr, umbrales = roc_curve(y, s, drop_intermediate=False)\n"
             "for f, t, u in zip(fpr, tpr, umbrales):\n"
-            "    print(f\"umbral {u:>4}: FPR {f:.2f}  TPR {t:.2f}\")\n"
+            '    print(f"umbral {u:>4}: FPR {f:.2f}  TPR {t:.2f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17403,16 +17361,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\n"
             "pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))\n"
             "s_oof = cross_val_predict(pipe, X_train, y_train, cv=StratifiedKFold(5, shuffle=True, random_state=0),\n"
-            "                          method=\"predict_proba\")[:, 1]\n"
+            '                          method="predict_proba")[:, 1]\n'
             "umbrales = np.linspace(0.01, 0.99, 197)\n"
             "costo = [(10 * np.sum((s_oof < t) & (y_train == 1)) + np.sum((s_oof >= t) & (y_train == 0))) / len(y_train)\n"
             "         for t in umbrales]\n"
             "t = umbrales[int(np.argmin(costo))]\n"
-            "print(f\"umbral elegido con el entrenamiento: {t:.2f}\")\n"
+            'print(f"umbral elegido con el entrenamiento: {t:.2f}")\n'
             "p = pipe.fit(X_train, y_train).predict_proba(X_test)[:, 1]\n"
-            "for nombre, u in [(\"0,5\", 0.5), (\"elegido\", t)]:\n"
+            'for nombre, u in [("0,5", 0.5), ("elegido", t)]:\n'
             "    fn = np.sum((p < u) & (y_test == 1)); fp = np.sum((p >= u) & (y_test == 0))\n"
-            "    print(f\"umbral {nombre:<8} en prueba: FN = {fn}, FP = {fp}, costo medio {(10 * fn + fp) / len(y_test):.3f}\")\n"
+            '    print(f"umbral {nombre:<8} en prueba: FN = {fn}, FP = {fp}, costo medio {(10 * fn + fp) / len(y_test):.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17459,8 +17417,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    if y_test[i].min() == y_test[i].max():\n"
             "        continue                                   # una remuestra sin las dos clases no da AUC\n"
             "    dif.append(roc_auc_score(y_test[i], pa[i]) - roc_auc_score(y_test[i], pb[i]))\n"
-            "print(f\"AUC logística {roc_auc_score(y_test, pa):.3f} | Naive Bayes {roc_auc_score(y_test, pb):.3f}\")\n"
-            "print(\"IC 95 % de la diferencia:\", np.round(np.percentile(dif, [2.5, 97.5]), 4))\n"
+            'print(f"AUC logística {roc_auc_score(y_test, pa):.3f} | Naive Bayes {roc_auc_score(y_test, pb):.3f}")\n'
+            'print("IC 95 % de la diferencia:", np.round(np.percentile(dif, [2.5, 97.5]), 4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17474,7 +17432,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Con K clases se calcula una ROC por clase, tratando esa clase como positiva y las\n"
             "demás como negativas (**uno contra el resto**), y se promedian los K valores de AUC:\n"
             "el promedio simple es el **macro**; ponderado por la frecuencia de cada clase, el\n"
-            "**weighted**. En scikit-learn: `roc_auc_score(y, P, multi_class=\"ovr\")` con P la\n"
+            '**weighted**. En scikit-learn: `roc_auc_score(y, P, multi_class="ovr")` con P la\n'
             "matriz de probabilidades (una columna por clase).\n"
             "\n"
             "```python\n"
@@ -17487,7 +17445,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=0, stratify=y)\n"
             "P = GaussianNB().fit(X_train, y_train).predict_proba(X_test)\n"
             "por_clase = [roc_auc_score(y_test == k, P[:, k]) for k in range(3)]\n"
-            "print(\"AUC por clase:\", [round(a, 4) for a in por_clase])\n"
+            'print("AUC por clase:", [round(a, 4) for a in por_clase])\n'
             "print(f\"macro a mano: {sum(por_clase) / 3:.4f} | sklearn: {roc_auc_score(y_test, P, multi_class='ovr'):.4f}\")\n"
             "```\n"
             "\n"
@@ -17692,10 +17650,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `puntos_roc(y, s)` que devuelve una lista de tuplas `(fpr, tpr)`, redondeadas a 4 decimales, empezando en `(0.0, 0.0)` y siguiendo con un punto por cada valor distinto de `s` tomado de mayor a menor (con el umbral t, se marcan los casos con s ≥ t). `y` tiene ceros y unos y al menos uno de cada uno."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def puntos_roc(y, s):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def puntos_roc(y, s):\n" "    pass\n"
                 ),
                 hints=[
                     "np.unique(s)[::-1] da los puntajes distintos de mayor a menor.",
@@ -17732,9 +17687,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="El umbral de Youden",
-                description=(
-                    "Elige el umbral que maximiza TPR − FPR."
-                ),
+                description=("Elige el umbral que maximiza TPR − FPR."),
                 instructions=(
                     "Implementa `umbral_youden(y, s)` que prueba como umbrales los valores distintos de `s` (marca positivo si s ≥ t) y devuelve `(t, J)` con el umbral que da el mayor J = TPR − FPR; si hay empate, el umbral más alto. Redondea J a 4 decimales; t se devuelve tal como está en `s`."
                 ),
@@ -17813,8 +17766,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "W2, b2 = rng.normal(size=(4, 2)), rng.normal(size=2)\n"
             "dos_capas = (X @ W1 + b1) @ W2 + b2            # sin activación\n"
             "una_capa = X @ (W1 @ W2) + (b1 @ W2 + b2)\n"
-            "print(\"forma de la salida:\", dos_capas.shape)\n"
-            "print(\"dos capas lineales = una capa:\", np.allclose(dos_capas, una_capa))\n"
+            'print("forma de la salida:", dos_capas.shape)\n'
+            'print("dos capas lineales = una capa:", np.allclose(dos_capas, una_capa))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17853,10 +17806,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "z = np.array([-2.0, 0.0, 2.0])\n"
             "s = sigmoide(z)\n"
             "h = 1e-6\n"
-            "print(\"sigma:\", s.round(4))\n"
-            "print(\"derivada numérica:\", ((sigmoide(z + h) - sigmoide(z - h)) / (2 * h)).round(6))\n"
-            "print(\"sigma (1 - sigma):\", (s * (1 - s)).round(6))\n"
-            "print(\"tanh = 2 sigma(2z) - 1:\", np.allclose(np.tanh(z), 2 * sigmoide(2 * z) - 1))\n"
+            'print("sigma:", s.round(4))\n'
+            'print("derivada numérica:", ((sigmoide(z + h) - sigmoide(z - h)) / (2 * h)).round(6))\n'
+            'print("sigma (1 - sigma):", (s * (1 - s)).round(6))\n'
+            'print("tanh = 2 sigma(2z) - 1:", np.allclose(np.tanh(z), 2 * sigmoide(2 * z) - 1))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17898,9 +17851,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "relu = lambda z: np.maximum(0.0, z)\n"
             "drelu = lambda z: (z > 0).astype(float)\n"
             "z = np.array([-3.0, -0.5, 0.0, 0.5, 3.0])\n"
-            "print(\"ReLU:     \", relu(z))\n"
-            "print(\"derivada: \", drelu(z))\n"
-            "print(\"(1/4)^10 =\", 0.25 ** 10)\n"
+            'print("ReLU:     ", relu(z))\n'
+            'print("derivada: ", drelu(z))\n'
+            'print("(1/4)^10 =", 0.25 ** 10)\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -17940,12 +17893,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    return e / e.sum()\n"
             "\n"
             "z = np.array([2.0, 1.0, 0.1])\n"
-            "print(\"softmax:\", softmax(z).round(4), \"| suma:\", softmax(z).sum())\n"
-            "print(\"igual tras sumar 100:\", np.allclose(softmax(z), softmax(z + 100)))\n"
+            'print("softmax:", softmax(z).round(4), "| suma:", softmax(z).sum())\n'
+            'print("igual tras sumar 100:", np.allclose(softmax(z), softmax(z + 100)))\n'
             "grande = np.array([1000.0, 999.0, 998.0])\n"
-            "with np.errstate(over=\"ignore\", invalid=\"ignore\"):\n"
-            "    print(\"ingenua con logits grandes:\", softmax_ingenua(grande))\n"
-            "print(\"estable con logits grandes:\", softmax(grande).round(4))\n"
+            'with np.errstate(over="ignore", invalid="ignore"):\n'
+            '    print("ingenua con logits grandes:", softmax_ingenua(grande))\n'
+            'print("estable con logits grandes:", softmax(grande).round(4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18134,9 +18087,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Sigmoide numéricamente estable",
-                description=(
-                    "Calcula σ(z) sin desbordes para cualquier z."
-                ),
+                description=("Calcula σ(z) sin desbordes para cualquier z."),
                 instructions=(
                     "Implementa `sigmoide_estable(z)` que recibe un número o un arreglo y devuelve σ(z) como arreglo de NumPy de floats, usando 1/(1 + e⁻ᶻ) donde z ≥ 0 y eᶻ/(1 + eᶻ) donde z < 0, de modo que nunca se calcule la exponencial de un número positivo grande (no deben aparecer advertencias de desborde)."
                 ),
@@ -18190,10 +18141,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `softmax_filas(Z)` que recibe una matriz n × K y devuelve otra del mismo tamaño en la que cada fila es la softmax de la fila correspondiente. Resta el máximo de cada fila antes de exponenciar."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def softmax_filas(Z):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def softmax_filas(Z):\n" "    pass\n"
                 ),
                 hints=[
                     "Usa axis=1 y keepdims=True para que la resta y la división se difundan por filas.",
@@ -18263,8 +18211,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "y_hat = np.array([2.5, 0.0, 2.0, 8.0])\n"
             "mse = np.mean((y_hat - y) ** 2)\n"
             "grad = 2 * (y_hat - y) / y.size\n"
-            "print(\"MSE:\", mse)\n"
-            "print(\"gradiente respecto a y_hat:\", grad)\n"
+            'print("MSE:", mse)\n'
+            'print("gradiente respecto a y_hat:", grad)\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18310,10 +18258,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "z = np.array([2.0, -1.0, 0.5, -3.0])\n"
             "p = 1 / (1 + np.exp(-z))\n"
             "por_logits = np.mean(np.logaddexp(0, z) - y * z)\n"
-            "print(\"BCE con probabilidades:\", round(bce(y, p), 6))\n"
-            "print(\"BCE con logits:        \", round(por_logits, 6))\n"
-            "print(\"derivada por caso (sigma(z) - y):\", (p - y).round(4))\n"
-            "print(\"pérdida de y = 1 con p = 0,01:\", round(-np.log(0.01), 4))\n"
+            'print("BCE con probabilidades:", round(bce(y, p), 6))\n'
+            'print("BCE con logits:        ", round(por_logits, 6))\n'
+            'print("derivada por caso (sigma(z) - y):", (p - y).round(4))\n'
+            'print("pérdida de y = 1 con p = 0,01:", round(-np.log(0.01), 4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18369,7 +18317,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "for h in [1e-1, 1e-2, 1e-3]:\n"
             "    adelante = (np.sin(x + h) - np.sin(x)) / h\n"
             "    central = (np.sin(x + h) - np.sin(x - h)) / (2 * h)\n"
-            "    print(f\"h = {h:.0e}:  error hacia adelante {abs(adelante - real):.2e}   error central {abs(central - real):.2e}\")\n"
+            '    print(f"h = {h:.0e}:  error hacia adelante {abs(adelante - real):.2e}   error central {abs(central - real):.2e}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18556,10 +18504,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `bce_logits(z, y)` que devuelve una tupla `(perdida, grad)`: la pérdida promedio (1/n) Σ [log(1 + e^zᵢ) − yᵢzᵢ] calculada con `np.logaddexp(0, z)` y redondeada a 6 decimales, y el gradiente respecto a cada zᵢ de esa pérdida promedio, (σ(zᵢ) − yᵢ)/n, como arreglo."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def bce_logits(z, y):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def bce_logits(z, y):\n" "    pass\n"
                 ),
                 hints=[
                     "σ(z) = exp(−log(1 + e^(−z))) = np.exp(-np.logaddexp(0, -z)) es estable.",
@@ -18692,11 +18637,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "dL_da = 2 * (a - y)               # atrás: de la salida a la entrada\n"
             "dL_dz = dL_da * a * (1 - a)\n"
             "dL_dw, dL_db = dL_dz * x, dL_dz * 1.0\n"
-            "print(f\"z = {z}, a = {a:.4f}, L = {L:.4f}\")\n"
-            "print(f\"dL/dw = {dL_dw:.4f}   dL/db = {dL_db:.4f}\")\n"
+            'print(f"z = {z}, a = {a:.4f}, L = {L:.4f}")\n'
+            'print(f"dL/dw = {dL_dw:.4f}   dL/db = {dL_db:.4f}")\n'
             "h = 1e-6\n"
             "f = lambda w_: (1 / (1 + np.exp(-(w_ * x + b))) - y) ** 2\n"
-            "print(f\"dL/dw numérica = {(f(w + h) - f(w - h)) / (2 * h):.4f}\")\n"
+            'print(f"dL/dw numérica = {(f(w + h) - f(w - h)) / (2 * h):.4f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18746,9 +18691,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    for k in range(2):\n"
             "        E_ = np.zeros_like(W); E_[j, k] = h\n"
             "        num[j, k] = (L(W + E_) - L(W - E_)) / (2 * h)\n"
-            "print(\"formas: X\", X.shape, \"| G\", G.shape, \"| dW\", dW.shape)\n"
-            "print(\"X^T G coincide con la derivada numérica:\", np.allclose(dW, num, atol=1e-6))\n"
-            "print(\"db = suma de filas de G:\", G.sum(axis=0).round(4))\n"
+            'print("formas: X", X.shape, "| G", G.shape, "| dW", dW.shape)\n'
+            'print("X^T G coincide con la derivada numérica:", np.allclose(dW, num, atol=1e-6))\n'
+            'print("db = suma de filas de G:", G.sum(axis=0).round(4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18796,10 +18741,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        E_ = np.zeros_like(W1); E_[j, k] = h\n"
             "        num[j, k] = (perdida(W1 + E_, W2) - perdida(W1 - E_, W2)) / (2 * h)\n"
             "err = np.linalg.norm(dW1 - num) / (np.linalg.norm(dW1) + np.linalg.norm(num))\n"
-            "print(\"error relativo en W1 menor que 1e-7:\", err < 1e-7)\n"
+            'print("error relativo en W1 menor que 1e-7:", err < 1e-7)\n'
             "malo = X.T @ (G @ W2.T)                           # olvidamos la derivada de tanh\n"
             "err_malo = np.linalg.norm(malo - num) / (np.linalg.norm(malo) + np.linalg.norm(num))\n"
-            "print(f\"error relativo si se olvida tanh': {err_malo:.3f}\")\n"
+            'print(f"error relativo si se olvida tanh\': {err_malo:.3f}")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -18825,10 +18770,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "```python\n"
             "P = 3 * 4 + 4 * 1                      # pesos de la red de la sección anterior\n"
-            "print(\"evaluaciones de la pérdida con gradiente numérico:\", 2 * P)\n"
-            "print(\"pasadas con retropropagación: 1 hacia adelante + 1 hacia atrás\")\n"
+            'print("evaluaciones de la pérdida con gradiente numérico:", 2 * P)\n'
+            'print("pasadas con retropropagación: 1 hacia adelante + 1 hacia atrás")\n'
             "P_grande = 784 * 256 + 256 * 10       # una red pequeña para imágenes de 28 x 28\n"
-            "print(\"con\", P_grande, \"parámetros, el numérico necesitaría\", 2 * P_grande, \"evaluaciones por paso\")\n"
+            'print("con", P_grande, "parámetros, el numérico necesitaría", 2 * P_grande, "evaluaciones por paso")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19081,9 +19026,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Backward de una capa densa",
-                description=(
-                    "Devuelve los tres gradientes de Z = XW + b."
-                ),
+                description=("Devuelve los tres gradientes de Z = XW + b."),
                 instructions=(
                     "Implementa `backward_densa(X, W, G)` que devuelve la tupla `(dX, dW, db)` con dX = GWᵀ, dW = XᵀG y db = suma de las filas de G (un vector)."
                 ),
@@ -19183,7 +19126,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    th = np.array([1.0, 1.0])\n"
             "    for _ in range(50):\n"
             "        th = th - eta * A @ th                # theta* = 0\n"
-            "    print(f\"eta = {eta}: |theta| tras 50 pasos = {np.linalg.norm(th):.3e}  (2/lambda_max = 0.2)\")\n"
+            '    print(f"eta = {eta}: |theta| tras 50 pasos = {np.linalg.norm(th):.3e}  (2/lambda_max = 0.2)")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19221,9 +19164,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "for t in range(500):\n"
             "    r = X1 @ theta - y                                    # adelante y residuos\n"
             "    theta = theta - eta * (2 / n) * X1.T @ r              # atrás y actualizar\n"
-            "print(f\"2/lambda_max = {2 / lam_max:.4f} | eta = {eta:.4f}\")\n"
-            "print(\"descenso de gradiente:\", theta.round(4))\n"
-            "print(\"mínimos cuadrados:    \", np.linalg.lstsq(X1, y, rcond=None)[0].round(4))\n"
+            'print(f"2/lambda_max = {2 / lam_max:.4f} | eta = {eta:.4f}")\n'
+            'print("descenso de gradiente:", theta.round(4))\n'
+            'print("mínimos cuadrados:    ", np.linalg.lstsq(X1, y, rcond=None)[0].round(4))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19265,8 +19208,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    p = 1 / (1 + np.exp(-X1 @ newton))\n"
             "    H = X1.T @ (X1 * (p * (1 - p))[:, None]) / n\n"
             "    newton = newton - np.linalg.solve(H, X1.T @ (p - y) / n)\n"
-            "print(\"descenso de gradiente:\", theta.round(3))\n"
-            "print(\"método de Newton:     \", newton.round(3))\n"
+            'print("descenso de gradiente:", theta.round(3))\n'
+            'print("método de Newton:     ", newton.round(3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19301,8 +19244,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "w = np.array([0.3, 0.3, 0.3])\n"
             "completo = 2 / 1000 * X.T @ (X @ w - y)\n"
             "estim = [2 / 50 * X[j].T @ (X[j] @ w - y[j]) for j in (rng.choice(1000, 50, replace=False) for _ in range(20000))]\n"
-            "print(\"gradiente completo:         \", completo.round(3))\n"
-            "print(\"promedio de 20000 minilotes:\", np.mean(estim, axis=0).round(3))\n"
+            'print("gradiente completo:         ", completo.round(3))\n'
+            'print("promedio de 20000 minilotes:", np.mean(estim, axis=0).round(3))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19502,10 +19445,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `tasa_maxima(X)` que agrega una columna de unos a `X` (para el intercepto), calcula la matriz hessiana del MSE, H = (2/n)·X₁ᵀX₁, y devuelve 2/λ_máx(H) redondeado a 6 decimales. Usa `np.linalg.eigvalsh`."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def tasa_maxima(X):\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def tasa_maxima(X):\n" "    pass\n"
                 ),
                 hints=[
                     "eigvalsh devuelve los valores propios de una matriz simétrica en orden creciente.",
@@ -19629,8 +19569,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], float)\n"
             "y = np.array([0, 1, 1, 0])\n"
             "lr = LogisticRegression().fit(X, y)\n"
-            "print(\"predicciones de la regresión logística:\", lr.predict(X))\n"
-            "print(\"aciertos:\", int((lr.predict(X) == y).sum()), \"de 4\")\n"
+            'print("predicciones de la regresión logística:", lr.predict(X))\n'
+            'print("aciertos:", int((lr.predict(X) == y).sum()), "de 4")\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19667,9 +19607,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "W2 = np.array([[1.0], [-2.0]]); b2 = np.array([0.0])\n"
             "H = np.maximum(0, X @ W1 + b1)            # capa oculta\n"
             "y_hat = H @ W2 + b2                        # salida\n"
-            "print(\"capa oculta:\")\n"
+            'print("capa oculta:")\n'
             "print(H)\n"
-            "print(\"salida:\", y_hat.ravel())\n"
+            'print("salida:", y_hat.ravel())\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19713,9 +19653,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "G2 = (1 / (1 + np.exp(-Z2)) - Y) / 4\n"
             "G1 = (G2 @ W2.T) * (1 - H ** 2)\n"
             "dW1, dW2 = X.T @ G1, H.T @ G2\n"
-            "print(f\"pérdida inicial: {perdida:.4f}\")\n"
-            "print(\"dW1:\", dW1.round(4).tolist())\n"
-            "print(\"dW2:\", dW2.round(4).ravel().tolist())\n"
+            'print(f"pérdida inicial: {perdida:.4f}")\n'
+            'print("dW1:", dW1.round(4).tolist())\n'
+            'print("dW2:", dW2.round(4).ravel().tolist())\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -19766,11 +19706,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    return W1, (1 / (1 + np.exp(-(np.tanh(X @ W1 + b1) @ W2 + b2)))).ravel()\n"
             "\n"
             "W1, p = entrenar(np.full((2, 2), 0.3), np.full((2, 1), 0.3))\n"
-            "print(\"inicio simétrico: columnas de W1 iguales:\", np.allclose(W1[:, 0], W1[:, 1]), \"| predicciones:\", p.round(2))\n"
+            'print("inicio simétrico: columnas de W1 iguales:", np.allclose(W1[:, 0], W1[:, 1]), "| predicciones:", p.round(2))\n'
             "for semilla in [3, 0]:\n"
             "    rng = np.random.default_rng(semilla)\n"
             "    W1, p = entrenar(rng.normal(size=(2, 2)), rng.normal(size=(2, 1)))\n"
-            "    print(f\"inicio al azar (semilla {semilla}): predicciones:\", p.round(2))\n"
+            '    print(f"inicio al azar (semilla {semilla}): predicciones:", p.round(2))\n'
             "```\n"
             "\n"
             "Salida:\n"
@@ -20026,10 +19966,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `pesos_xnor()` que devuelve una tupla `(W1, b1, W2, b2)` de arreglos de NumPy con W1 de forma (2, 2), b1 de forma (2,), W2 de forma (2, 1) y b2 de forma (1,), tales que la red ŷ = ReLU(XW₁ + b₁)W₂ + b₂ dé exactamente 1, 0, 0, 1 para las entradas (0, 0), (0, 1), (1, 0), (1, 1). Pista: XNOR = 1 − XOR."
                 ),
                 starter_code=(
-                    "import numpy as np\n"
-                    "\n"
-                    "def pesos_xnor():\n"
-                    "    pass\n"
+                    "import numpy as np\n" "\n" "def pesos_xnor():\n" "    pass\n"
                 ),
                 hints=[
                     "Usa la misma capa oculta que para XOR.",
