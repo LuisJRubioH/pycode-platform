@@ -91,7 +91,8 @@ critical ni high. Plan de lo que queda en
 - **Auth JWT** (PyJWT) con refresh token rotation, `/auth/logout` que revoca el `jti`, errores de registro por campo y **recuperación de contraseña por email** (token de un solo uso; Brevo, SendGrid o Mailjet por API HTTP). **GDPR**: `DELETE /users/me` + `GET /users/me/export`.
 - **Seguridad transversal**: HSTS/CSP/XCTO/XFO/Referrer-Policy/Permissions-Policy, CORS whitelist, rate limiting por user_id, structlog con redaction de PII, Sentry con scrubbing.
 - **Postgres + Alembic + RLS** por tabla con `current_setting('app.current_user_id')`.
-- **CI**: pytest + black + flake8 + lint anti-SQLi, pip-audit + npm audit, Dependabot semanal.
+- **CI**: pytest + black + flake8 + lint anti-SQLi, pip-audit + pnpm audit, Dependabot semanal.
+- **Dependencias del frontend con pnpm**: estrictas (solo se puede importar lo declarado), sin scripts de instalación no autorizados y sin versiones publicadas hace menos de un día (`frontend/pnpm-workspace.yaml`).
 
 ## Stack
 
@@ -101,7 +102,7 @@ critical ni high. Plan de lo que queda en
 
 ## Requisitos
 
-- Python 3.11 · Node.js 20 (el de CI; también probado con Node 24) · Postgres 16 local (opcional; los tests corren contra SQLite, pero Postgres es necesario para autogenerar migraciones y validar RLS).
+- Python 3.11 · Node.js 20 (el de CI; también probado con Node 24) · pnpm 12.31.0 para el frontend (no hace falta instalarlo: `npx --yes pnpm@12.31.0`) · Postgres 16 local (opcional; los tests corren contra SQLite, pero Postgres es necesario para autogenerar migraciones y validar RLS).
 
 ## Instalación
 
@@ -133,8 +134,8 @@ a la que apunte. Sin `GROQ_API_KEY` el tutor responde con su texto de reserva
 
 ```bash
 cd frontend
-npm install
-npm run dev   # vite en localhost:5173 con proxy /api y /ws hacia :8000
+npx --yes pnpm@12.31.0 install --frozen-lockfile
+npx --yes pnpm@12.31.0 run dev   # vite en localhost:5173 con proxy /api y /ws hacia :8000
 ```
 
 App en `http://localhost:5173`. Full stack alternativo: `docker-compose up`.
@@ -153,11 +154,12 @@ alembic revision --autogenerate -m "descripcion"   # contra Postgres limpio
 
 # Frontend
 cd frontend
-npm run build       # tsc + vite build (errores de TS fallan el build)
-npm run lint        # eslint --max-warnings 0
-npm run test        # vitest (no corre en CI: lánzalo antes de subir)
-npm run test:e2e    # Playwright (Chromium headless) — necesita backend + usuario E2E
-npx playwright test --project=responsive   # guard rail de responsive; no necesita backend
+# "pnpm" = npx --yes pnpm@12.31.0 (o una instalación propia de esa versión)
+pnpm run build      # tsc + vite build (errores de TS fallan el build)
+pnpm run lint       # eslint --max-warnings 0
+pnpm run test       # vitest (no corre en CI: lánzalo antes de subir)
+pnpm run test:e2e   # Playwright (Chromium headless) — necesita backend + usuario E2E
+pnpm exec playwright test --project=responsive   # guard rail de responsive; no necesita backend
 ```
 
 Las migraciones se renombran a `NNNN_descripcion.py` con orden monotónico. Las que tocan DDL Postgres-only (RLS) empiezan con:

@@ -298,7 +298,7 @@ Middleware montado en `main.py`:
 - **`check_no_sqli.py`** — lint que rechaza `text(f"...")` (corre en CI).
 - **No-leak**: `hidden_tests`, `reference_solution`, `correct_output` y `answer_key` tienen cada uno un test que verifica que ningún endpoint público los expone.
 - **Recuperación de contraseña**: token de 32 bytes guardado como SHA-256, de un solo uso y con caducidad; la petición responde igual exista o no el email.
-- **Dependencias**: Dependabot semanal + `pip-audit` (sobre `requirements.txt` **y** `requirements.lock`, que es lo que instala el Dockerfile) + `npm audit` en CI. Triaje por alcance real, no por CVSS: [SEGURIDAD_DEPENDENCIAS.md](SEGURIDAD_DEPENDENCIAS.md).
+- **Dependencias**: Dependabot semanal + `pip-audit` (sobre `requirements.txt` **y** `requirements.lock`, que es lo que instala el Dockerfile) + `pnpm audit` en CI. El frontend se instala con pnpm 12.31.0 (`pnpm-lock.yaml`; ajustes en `frontend/pnpm-workspace.yaml`): dependencias estrictas, sin scripts de instalación no autorizados, `minimumReleaseAge` de un día y `trustPolicy: no-downgrade`. La versión está fijada en `packageManager`, `ci.yml` y `vercel.json`: se cambia en los tres. Triaje por alcance real, no por CVSS: [SEGURIDAD_DEPENDENCIAS.md](SEGURIDAD_DEPENDENCIAS.md).
 
 ---
 
@@ -318,7 +318,7 @@ Middleware montado en `main.py`:
 
 - **Backend**: ~290 tests (pytest-asyncio mode=auto). El `conftest` aplica `alembic upgrade head` sobre SQLite y resetea SlowAPI. Guard rails de no-leak para todo lo oculto a la UI y de hidden_tests triviales. El contenido de lecciones/capstones se verifica aparte con solución de referencia porque sus `hidden_tests` corren en Pyodide, no en pytest.
 - **Frontend**: vitest (~75 tests unitarios: editor, registro, recuperación, tracebacks, watchdog, resaltado, veredicto...) + Playwright (Chromium headless). El proyecto `responsive` (`e2e/responsive.spec.ts`) no necesita backend: stubea `/api` y mide **ancho y alto** (ninguna página más ancha que la ventana; editor ≥ 280 px y Salida ≥ 200 px) en 6 ventanas, incluida 1366×650, y encogiendo una ventana de 1920.
-- **CI** (`.github/workflows/ci.yml`): `backend-tests`, `backend-lint` (black + flake8 + mypy + check_no_sqli), `frontend-build` (lint + build; **vitest no corre en CI**, hay que lanzarlo en local), `audit` (pip-audit sobre txt y lock + npm audit). Dependabot semanal. Un push a `main` dispara además los despliegues de Render y Vercel.
+- **CI** (`.github/workflows/ci.yml`): `backend-tests`, `backend-lint` (black + flake8 + mypy + check_no_sqli), `frontend-build` (lint + build; **vitest no corre en CI**, hay que lanzarlo en local), `audit` (pip-audit sobre txt y lock + pnpm audit). Dependabot semanal. Un push a `main` dispara además los despliegues de Render y Vercel.
 
 ---
 
