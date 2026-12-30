@@ -19140,83 +19140,202 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "logistica desde cero, viendo bajar la perdida."
         ),
         content=(
-            "# DL 4: el bucle de entrenamiento\n\n"
-            "Ya tienes todas las piezas: forward (DL 1), perdida (DL 2) "
-            "y gradientes (DL 3). **Entrenar** es repetirlas en un bucle "
-            "y, en cada vuelta, empujar los pesos un pasito en la "
-            "direccion que reduce la perdida. Eso es el **descenso de "
-            "gradiente**.\n\n"
-            "## El paso de descenso\n\n"
-            "El gradiente apunta hacia donde la perdida **crece**. Para "
-            "minimizar, te mueves en direccion **contraria**, escalado "
-            "por el **learning rate** `lr`:\n\n"
-            "```\n"
-            "W <- W - lr * dW\n"
-            "```\n\n"
+            "## El paso de descenso y la tasa de aprendizaje\n"
+            "\n"
+            "El gradiente ∇L(θ) apunta hacia donde la pérdida crece más rápido. El **descenso de\n"
+            "gradiente** da pasos en sentido contrario:\n"
+            "\n"
+            "    θ_{t+1} = θ_t − η ∇L(θ_t),\n"
+            "\n"
+            "con η > 0 la **tasa de aprendizaje**. ¿Qué tan grande puede ser η? La respuesta exacta\n"
+            "se ve en una pérdida cuadrática, que además describe cualquier pérdida suave cerca\n"
+            "de un mínimo (por Taylor).\n"
+            "\n"
+            "**Proposición 1.** Sea L(θ) = ½(θ − θ*)ᵀA(θ − θ*) con A simétrica definida positiva y\n"
+            "valores propios 0 < λ_mín ≤ … ≤ λ_máx. El descenso de gradiente converge a θ* para\n"
+            "todo punto inicial si y solo si 0 < η < 2/λ_máx.\n"
+            "\n"
+            "*Demostración.* ∇L(θ) = A(θ − θ*), así que el error eₜ = θₜ − θ* cumple\n"
+            "e_{t+1} = (I − ηA)eₜ, y eₜ = (I − ηA)ᵗ e₀. En la base de vectores propios de A, cada\n"
+            "componente se multiplica en cada paso por 1 − ηλᵢ. Todas tienden a 0 si y solo si\n"
+            "|1 − ηλᵢ| < 1 para todo i, es decir 0 < ηλᵢ < 2, y la condición más exigente es la de\n"
+            "λ_máx. ∎\n"
+            "\n"
+            "La componente más lenta es la de mayor |1 − ηλᵢ|, y ese máximo siempre está en un\n"
+            "extremo: en λ_mín o en λ_máx. Si η ≤ 2/(λ_mín + λ_máx), es la de λ_mín, con factor\n"
+            "1 − ηλ_mín; si η es mayor, es la de λ_máx, que en cada paso cambia de signo y\n"
+            "cuyo tamaño se multiplica por ηλ_máx − 1. El mejor η es 2/(λ_mín + λ_máx), donde los dos\n"
+            "factores se igualan. En el ejemplo de abajo ese valor es 2/11 ≈ 0,18: con η = 0,05\n"
+            "la más lenta es la de λ_mín (factor 0,95) y con η = 0,19 ya es la de λ_máx\n"
+            "(0,9 contra 0,81).\n"
+            "\n"
+            "Cuando κ = λ_máx/λ_mín (el **número de condición**) es grande, ningún η sirve para todas\n"
+            "las direcciones a la vez: el η que no hace diverger la dirección de λ_máx avanza muy\n"
+            "despacio en la de λ_mín. Por eso estandarizar las variables (ML 3) acelera el\n"
+            "entrenamiento: acerca los valores propios.\n"
+            "\n"
             "```python\n"
-            "def paso_sgd(param, grad, lr):\n"
-            "    return param - lr * grad\n"
-            "```\n\n"
-            "- `lr` muy chico -> entrena lentisimo.\n"
-            "- `lr` muy grande -> la perdida oscila o **diverge** (se "
-            "va a infinito).\n"
-            "- El punto justo hace bajar la perdida de forma estable.\n\n"
-            "## El bucle completo\n\n"
-            "Un entrenamiento no es mas que esto, repetido N **epocas**:\n\n"
+            "import numpy as np\n"
+            "\n"
+            "A = np.diag([10.0, 1.0])                  # lambda_max = 10, lambda_min = 1\n"
+            "for eta in [0.05, 0.19, 0.21]:\n"
+            "    th = np.array([1.0, 1.0])\n"
+            "    for _ in range(50):\n"
+            "        th = th - eta * A @ th                # theta* = 0\n"
+            "    print(f\"eta = {eta}: |theta| tras 50 pasos = {np.linalg.norm(th):.3e}  (2/lambda_max = 0.2)\")\n"
             "```\n"
-            "inicializa W, b\n"
-            "repite epocas veces:\n"
-            "    z = forward(X, W, b)          # 1. forward\n"
-            "    perdida = loss(z, y)          # 2. medir error\n"
-            "    dW, db = backward(...)        # 3. gradientes\n"
-            "    W = W - lr * dW               # 4. actualizar\n"
-            "    b = b - lr * db\n"
-            "```\n\n"
-            "Para **regresion lineal** (`z = X @ W + b`, perdida MSE) el "
-            "gradiente ya lo dedujiste en DL 3:\n\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "eta = 0.05: |theta| tras 50 pasos = 7.694e-02  (2/lambda_max = 0.2)\n"
+            "eta = 0.19: |theta| tras 50 pasos = 5.154e-03  (2/lambda_max = 0.2)\n"
+            "eta = 0.21: |theta| tras 50 pasos = 1.174e+02  (2/lambda_max = 0.2)\n"
+            "```\n"
+            "\n"
+            "![Pérdida por iteración del descenso de gradiente con tres tasas de aprendizaje](/lecciones/dl-04-entrenamiento/dl04_tasa.png)\n"
+            "\n"
+            "*Con una tasa pequeña la pérdida baja despacio; con 0,9 veces el límite 2/λ_máx baja rápido; un poco por encima del límite crece sin control.*\n"
+            "\n"
+            "**Práctica 1 · La tasa de aprendizaje máxima para regresión lineal.** Calcula el límite 2/λ_máx para el descenso de gradiente sobre el MSE.\n"
+            "\n"
+            "## Entrenar una regresión lineal\n"
+            "\n"
+            "El bucle de entrenamiento repite cuatro pasos: calcular las predicciones (adelante),\n"
+            "la pérdida, el gradiente (atrás) y actualizar. Para ŷ = Xw + b con MSE, el gradiente\n"
+            "es (2/n)Xᵀ(ŷ − y) para w y (2/n)Σ(ŷᵢ − yᵢ) para b (DL 3). El MSE es exactamente\n"
+            "cuadrático, con hessiana H = (2/n)X₁ᵀX₁, así que la Proposición 1 se aplica tal cual:\n"
+            "hay que usar η < 2/λ_máx(H). El resultado debe coincidir con mínimos cuadrados (ML 4).\n"
+            "\n"
             "```python\n"
-            "z = X @ W + b\n"
-            "dz = 2 * (z - y) / z.size\n"
-            "W = W - lr * (X.T @ dz)\n"
-            "b = b - lr * dz.sum(axis=0)\n"
-            "```\n\n"
-            "Si guardas la perdida de cada epoca, veras una curva que "
-            "**baja** hasta estabilizarse. Esa curva es tu mejor amiga "
-            "para diagnosticar el entrenamiento.\n\n"
-            "## El mismo bucle sirve para clasificar\n\n"
-            "Cambia la activacion y la perdida y ya tienes **regresion "
-            "logistica**: `p = sigmoid(X @ W + b)`, perdida BCE. Y aqui "
-            "pasa algo precioso: al combinar sigmoid + BCE, el gradiente "
-            "se simplifica al **mismo** que en regresion lineal:\n\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(0)\n"
+            "n = 200\n"
+            "X = rng.normal(size=(n, 2)) * [1.0, 3.0]                 # segunda variable con más escala\n"
+            "y = 4 + 2 * X[:, 0] - 1 * X[:, 1] + rng.normal(size=n)\n"
+            "X1 = np.column_stack([np.ones(n), X])\n"
+            "lam_max = np.linalg.eigvalsh(2 / n * X1.T @ X1).max()\n"
+            "eta = 0.9 * 2 / lam_max\n"
+            "theta = np.zeros(3)\n"
+            "for t in range(500):\n"
+            "    r = X1 @ theta - y                                    # adelante y residuos\n"
+            "    theta = theta - eta * (2 / n) * X1.T @ r              # atrás y actualizar\n"
+            "print(f\"2/lambda_max = {2 / lam_max:.4f} | eta = {eta:.4f}\")\n"
+            "print(\"descenso de gradiente:\", theta.round(4))\n"
+            "print(\"mínimos cuadrados:    \", np.linalg.lstsq(X1, y, rcond=None)[0].round(4))\n"
             "```\n"
-            "dz = (p - y) / N        # p = sigmoid(z), N = numero de muestras\n"
-            "```\n\n"
-            "Es decir: **el bucle es identico**, solo cambian la "
-            "activacion del forward y la formula de la perdida que "
-            "registras. Esa uniformidad es lo que hace que las redes "
-            "escalen a arquitecturas enormes.\n\n"
-            "## Errores comunes\n\n"
-            "1. **Learning rate mal elegido** — si la perdida sube o se "
-            "vuelve `nan`, bajalo (prueba /10). Si baja lentisimo, "
-            "subelo.\n"
-            "2. **No normalizar las features** — con features de escalas "
-            "muy distintas, un `lr` unico no sirve para todas; el "
-            "descenso zigzaguea (recuerda `StandardScaler` de Track 3).\n"
-            "3. **Actualizar W usando el z ya actualizado** — calcula "
-            "todos los gradientes con los pesos actuales, *despues* "
-            "actualiza.\n"
-            "4. **Olvidar sumar el bias sobre el batch** — `db` es "
-            "`dz.sum(axis=0)`, no `dz`.\n\n"
-            "## Resumen\n\n"
-            "- Descenso de gradiente: `W <- W - lr * dW`, repetido por "
-            "epocas.\n"
-            "- El bucle es forward -> perdida -> backward -> "
-            "actualizar.\n"
-            "- La **curva de perdida** debe bajar; si sube, el `lr` es "
-            "muy grande.\n"
-            "- El mismo bucle entrena regresion (MSE) y clasificacion "
-            "(sigmoid + BCE); en ambos `dz` termina siendo `(pred - y)` "
-            "normalizado.\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "2/lambda_max = 0.1095 | eta = 0.0985\n"
+            "descenso de gradiente: [ 3.9972  1.9498 -0.9602]\n"
+            "mínimos cuadrados:     [ 3.9972  1.9498 -0.9602]\n"
+            "```\n"
+            "\n"
+            "## Entrenar una regresión logística\n"
+            "\n"
+            "Para clasificación binaria se cambian la activación de salida (sigmoide) y la\n"
+            "pérdida (entropía cruzada, DL 2). El gradiente promedio respecto a los parámetros es\n"
+            "\n"
+            "    ∇L = (1/n) X₁ᵀ(σ(X₁θ) − y),\n"
+            "\n"
+            "la misma forma que en regresión lineal con «probabilidad menos etiqueta» en lugar\n"
+            "del residuo. La pérdida es convexa: su hessiana, (1/n)X₁ᵀ diag(pᵢ(1 − pᵢ)) X₁, es\n"
+            "semidefinida positiva. Como pᵢ(1 − pᵢ) ≤ 1/4, esa hessiana está acotada por\n"
+            "(1/(4n))X₁ᵀX₁, y cualquier η < 8/λ_máx(X₁ᵀX₁/n) es seguro. Sin penalización, el\n"
+            "resultado debe coincidir con el estimador de máxima verosimilitud, que aquí calculamos\n"
+            "también con el método de Newton (θ ← θ − H⁻¹∇L), que converge en pocas iteraciones.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(1)\n"
+            "n = 300\n"
+            "X = rng.normal(size=(n, 2))\n"
+            "y = (rng.random(n) < 1 / (1 + np.exp(-(0.5 + 2 * X[:, 0] - X[:, 1])))).astype(float)\n"
+            "X1 = np.column_stack([np.ones(n), X])\n"
+            "eta = 0.9 * 8 / np.linalg.eigvalsh(X1.T @ X1 / n).max()\n"
+            "theta = np.zeros(3)\n"
+            "for t in range(3000):\n"
+            "    p = 1 / (1 + np.exp(-X1 @ theta))\n"
+            "    theta = theta - eta * X1.T @ (p - y) / n\n"
+            "newton = np.zeros(3)\n"
+            "for t in range(25):\n"
+            "    p = 1 / (1 + np.exp(-X1 @ newton))\n"
+            "    H = X1.T @ (X1 * (p * (1 - p))[:, None]) / n\n"
+            "    newton = newton - np.linalg.solve(H, X1.T @ (p - y) / n)\n"
+            "print(\"descenso de gradiente:\", theta.round(3))\n"
+            "print(\"método de Newton:     \", newton.round(3))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "descenso de gradiente: [ 0.401  1.829 -0.781]\n"
+            "método de Newton:      [ 0.401  1.829 -0.781]\n"
+            "```\n"
+            "\n"
+            "## Minilotes y descenso de gradiente estocástico\n"
+            "\n"
+            "Con millones de casos, calcular el gradiente completo en cada paso es caro. El\n"
+            "**descenso de gradiente estocástico** (SGD) usa en cada paso un **minilote** B de b\n"
+            "casos elegidos al azar y el gradiente promedio sobre ellos, g_B = (1/b) Σ_{i∈B} ∇ℓᵢ.\n"
+            "\n"
+            "**Proposición 2.** Si B es una muestra uniforme de b casos sin reemplazo, g_B es un\n"
+            "estimador insesgado del gradiente completo: E[g_B] = (1/n) Σᵢ ∇ℓᵢ.\n"
+            "\n"
+            "*Demostración.* Cada caso i aparece en B con probabilidad b/n. Entonces\n"
+            "E[g_B] = (1/b) Σᵢ ∇ℓᵢ · P(i ∈ B) = (1/b) Σᵢ ∇ℓᵢ · (b/n) = (1/n) Σᵢ ∇ℓᵢ. ∎\n"
+            "\n"
+            "Cada paso apunta, en promedio, en la dirección correcta, con un ruido cuya varianza\n"
+            "baja como 1/b. En la práctica se baraja el conjunto en cada **época** (una pasada\n"
+            "completa por los datos) y se recorre en minilotes consecutivos. Con el ruido, la\n"
+            "pérdida ya no baja de forma monótona; para converger del todo se reduce η a lo\n"
+            "largo del entrenamiento.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(2)\n"
+            "X = rng.normal(size=(1000, 3)); y = X @ [1.0, -2.0, 0.5] + rng.normal(size=1000)\n"
+            "w = np.array([0.3, 0.3, 0.3])\n"
+            "completo = 2 / 1000 * X.T @ (X @ w - y)\n"
+            "estim = [2 / 50 * X[j].T @ (X[j] @ w - y[j]) for j in (rng.choice(1000, 50, replace=False) for _ in range(20000))]\n"
+            "print(\"gradiente completo:         \", completo.round(3))\n"
+            "print(\"promedio de 20000 minilotes:\", np.mean(estim, axis=0).round(3))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "gradiente completo:          [-1.243  4.799 -0.577]\n"
+            "promedio de 20000 minilotes: [-1.244  4.799 -0.57 ]\n"
+            "```\n"
+            "\n"
+            "![MSE de entrenamiento por época con lote completo y con minilotes de 32](/lecciones/dl-04-entrenamiento/dl04_minilotes.png)\n"
+            "\n"
+            "*Con la misma tasa, los minilotes dan 32 pasos por época y llegan cerca del mínimo antes de terminar la primera pasada; la curva es más irregular por el ruido de cada minilote.*\n"
+            "\n"
+            "**Práctica 2 · Repartir una época en minilotes.** Baraja los índices y córtalos en grupos del tamaño pedido.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **Usar una tasa demasiado grande**: la pérdida oscila o crece; revisa la curva de pérdida antes que nada.\n"
+            "2. **No estandarizar**: un número de condición grande obliga a un η pequeño y el entrenamiento se arrastra.\n"
+            "3. **Olvidar el 1/n o el 1/b** en el gradiente: cambiar el tamaño del lote cambia la tasa efectiva.\n"
+            "4. **No barajar** en cada época: los minilotes quedan correlacionados con el orden de los datos.\n"
+            "5. **Mirar solo la pérdida de entrenamiento**: para detectar sobreajuste hay que seguir también una pérdida de validación.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- θ ← θ − η∇L. En una pérdida cuadrática converge si y solo si 0 < η < 2/λ_máx; la componente más lenta es la de λ_mín o la de λ_máx según η, y con el mejor η, 2/(λ_mín + λ_máx), su factor es (κ − 1)/(κ + 1), con κ = λ_máx/λ_mín.\n"
+            "- Regresión lineal y logística se entrenan con el mismo bucle; sus gradientes son X₁ᵀ(residuo)/n con factor 2 o sin él.\n"
+            "- El gradiente de un minilote uniforme es insesgado; su varianza baja como 1/b.\n"
+            "- Una época es una pasada completa por los datos; se baraja en cada una.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Goodfellow, I., Bengio, Y. y Courville, A. (2016). *Deep Learning*. MIT Press. Secciones 4.3 y 8.1–8.3.\n"
+            "- Boyd, S. y Vandenberghe, L. (2004). *Convex Optimization*. Cambridge University Press. Sección 9.3.\n"
+            "- Bottou, L., Curtis, F. E. y Nocedal, J. (2018). Optimization methods for large-scale machine learning. *SIAM Review*, 60(2), 223–311.\n"
         ),
         difficulty="advanced",
         category="dl-fundamentos",
@@ -19372,6 +19491,109 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="La tasa de aprendizaje máxima para regresión lineal",
+                description=(
+                    "Calcula el límite 2/λ_máx para el descenso de gradiente sobre el MSE."
+                ),
+                instructions=(
+                    "Implementa `tasa_maxima(X)` que agrega una columna de unos a `X` (para el intercepto), calcula la matriz hessiana del MSE, H = (2/n)·X₁ᵀX₁, y devuelve 2/λ_máx(H) redondeado a 6 decimales. Usa `np.linalg.eigvalsh`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def tasa_maxima(X):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "eigvalsh devuelve los valores propios de una matriz simétrica en orden creciente.",
+                    "No olvides la columna de unos: el intercepto también se entrena.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "variable centrada de varianza 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([-1.0, 1.0, -1.0, 1.0])\n"
+                            "assert tasa_maxima(x) == 1.0"
+                        ),
+                    },
+                    {
+                        "name": "escala grande baja el límite",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(0)\n"
+                            "X = rng.normal(size=(100, 2))\n"
+                            "assert tasa_maxima(X * [1, 10]) < tasa_maxima(X) / 50"
+                        ),
+                    },
+                    {
+                        "name": "converge justo debajo y diverge justo encima",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(2)\n"
+                            "X = rng.normal(size=(80, 2)); y = X @ [1., 2.] + 3\n"
+                            "X1 = np.c_[np.ones(80), X]\n"
+                            "def corre(eta):\n"
+                            "    th = np.zeros(3)\n"
+                            "    for _ in range(3000):\n"
+                            "        th = th - eta * 2 / 80 * X1.T @ (X1 @ th - y)\n"
+                            "    return np.linalg.norm(X1 @ th - y)\n"
+                            "m = tasa_maxima(X)\n"
+                            "assert corre(0.98 * m) < 1e-6 and not (corre(1.02 * m) < 1e3)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="Repartir una época en minilotes",
+                description=(
+                    "Baraja los índices y córtalos en grupos del tamaño pedido."
+                ),
+                instructions=(
+                    "Implementa `minilotes(n, tam, semilla)` que crea `rng = np.random.default_rng(semilla)`, baraja los índices 0, …, n − 1 con `rng.permutation(n)` y devuelve una lista de arreglos con los índices de cada minilote, en orden, de tamaño `tam` (el último puede ser más pequeño)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def minilotes(n, tam, semilla):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Recorre con range(0, n, tam) y corta idx[i:i + tam].",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "tamaños",
+                        "code": (
+                            "r = minilotes(10, 4, 0)\n"
+                            "assert [len(b) for b in r] == [4, 4, 2]"
+                        ),
+                    },
+                    {
+                        "name": "cubre todo una vez",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = minilotes(103, 10, 5)\n"
+                            "assert sorted(np.concatenate(r).tolist()) == list(range(103))"
+                        ),
+                    },
+                    {
+                        "name": "usa la semilla",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = minilotes(8, 3, 7)\n"
+                            "assert np.array_equal(np.concatenate(r), np.random.default_rng(7).permutation(8))"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
