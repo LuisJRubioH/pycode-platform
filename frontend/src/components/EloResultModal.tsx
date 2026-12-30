@@ -4,8 +4,15 @@ import { colorRango } from './colorRango'
 
 export interface EloAttemptResult {
   correct: boolean
-  correct_output: string
-  explanation: string
+  /** null mientras queden intentos. */
+  correct_output: string | null
+  explanation: string | null
+  mismatch: string | null
+  hints: string[]
+  revealed: boolean
+  attempts_left: number
+  /** false: este intento no movió el ELO. */
+  counted: boolean
   user_elo_before: number
   user_elo_after: number
   elo_delta_user: number
@@ -24,6 +31,8 @@ interface EloResultModalProps {
   onClose: () => void
   onNext?: () => void
   nextLabel?: string
+  /** Presente mientras queden intentos. */
+  onReveal?: () => void
 }
 
 const EloResultModal: React.FC<EloResultModalProps> = ({
@@ -31,7 +40,10 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
   onClose,
   onNext,
   nextLabel = 'Siguiente puzzle',
+  onReveal,
 }) => {
+  const [pistas, setPistas] = useState(0)
+  const abierto = !result.correct && !result.correct_output
   const [displayElo, setDisplayElo] = useState(result.user_elo_before)
 
   useEffect(() => {
@@ -107,7 +119,7 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
       <div
         ref={panel}
         tabIndex={-1}
-        className="w-full max-w-md rounded-2xl bg-superficie shadow-xl border border-linea overflow-hidden"
+        className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-superficie shadow-xl border border-linea"
         onClick={(event) => event.stopPropagation()}
       >
         <div
@@ -192,6 +204,47 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
             </div>
           )}
 
+          {!result.counted && (
+            <p className="text-xs text-texto-suave text-center">
+              El ELO solo cuenta en tu primer intento.
+            </p>
+          )}
+
+          {!result.correct && result.mismatch && (
+            <p className="text-sm font-medium text-texto">{result.mismatch}</p>
+          )}
+
+          {abierto && (
+            <div className="space-y-2">
+              <p className="text-sm text-texto-suave">
+                {result.attempts_left === 1
+                  ? 'Te queda 1 intento antes de ver la solución.'
+                  : `Te quedan ${result.attempts_left} intentos antes de ver la solución.`}
+              </p>
+              {result.hints.slice(0, pistas).map((pista, i) => (
+                <p key={pista} className="rounded-lg bg-aviso-fondo p-3 text-sm text-aviso">
+                  <strong>Pista {i + 1}:</strong> {pista}
+                </p>
+              ))}
+              <div className="flex flex-wrap gap-4 text-sm">
+                {pistas < result.hints.length && (
+                  <button
+                    type="button"
+                    onClick={() => setPistas(pistas + 1)}
+                    className="underline text-texto"
+                  >
+                    {pistas === 0 ? 'Ver una pista' : 'Ver otra pista'}
+                  </button>
+                )}
+                {onReveal && (
+                  <button type="button" onClick={onReveal} className="underline text-texto-suave">
+                    Ver solución (no quedará como «Hecho»)
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {result.explanation && (
             <p className="text-sm text-texto-suave leading-relaxed">{result.explanation}</p>
           )}
@@ -201,13 +254,16 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
           </div>
 
           <div className="flex gap-3 pt-1">
-            <button onClick={onClose} className="btn-secondary flex-1">
-              Ver editor
+            <button
+              onClick={onClose}
+              className={abierto ? 'btn-primary flex-1' : 'btn-secondary flex-1'}
+            >
+              {abierto ? 'Intentar de nuevo' : 'Ver editor'}
             </button>
             {onNext && (
               <button
                 onClick={onNext}
-                className="btn-primary flex-[1.4] inline-flex items-center justify-center gap-2"
+                className={`${abierto ? 'btn-secondary' : 'btn-primary'} flex-[1.4] inline-flex items-center justify-center gap-2`}
               >
                 {nextLabel}
                 <ArrowRight className="h-4 w-4" />

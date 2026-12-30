@@ -38,6 +38,8 @@ class PuzzleOut(BaseModel):
     # correcto? Usadas por el frontend para pintar los checks de progreso.
     attempted: bool = False
     solved: bool = False
+    # Vio la solución (la pidió o agotó los intentos).
+    revealed: bool = False
 
     model_config = {"from_attributes": True}
 
@@ -55,8 +57,15 @@ class PuzzleAttemptIn(BaseModel):
 
 class PuzzleAttemptOut(BaseModel):
     correct: bool
-    correct_output: str
-    explanation: str
+    # None mientras queden intentos: el navegador no recibe la respuesta.
+    correct_output: Optional[str] = None
+    explanation: Optional[str] = None
+    mismatch: Optional[str] = None
+    hints: list[str] = []
+    revealed: bool = False
+    attempts_left: int = 0
+    # False si este intento no movió el ELO (no era el primero).
+    counted: bool = True
     user_elo_before: int
     user_elo_after: int
     elo_delta_user: int
@@ -149,6 +158,13 @@ class EloRankTableOut(BaseModel):
     rows: list[EloTableRow]
     user_elo: int
     user_rank: str
+
+
+class PuzzleSolutionOut(BaseModel):
+    correct_output: str
+    explanation: str
+    elo_delta_user: int
+    user_elo_after: int
 
 
 class PuzzleAttemptHistoryItem(BaseModel):

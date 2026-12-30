@@ -105,3 +105,36 @@ test('una respuesta muy larga en el historial no ensancha la pagina', async ({ p
   )
   expect(sobra).toBeLessThanOrEqual(1)
 })
+
+for (const modo of ['light', 'dark'] as const) {
+  test(`contraste de las pistas y de ver solucion (${modo})`, async ({ page }) => {
+    const puzzle = { id: 1, title: 'Suma', category: 'python', topic: 'lists', code_snippet: 'print([4, 9])',
+      difficulty_label: 'Easy', elo_rating: 1000, solve_rate: 50, attempted: false, solved: false, revealed: false }
+    await page.route('**/api/v1/elo/puzzles?**', (r) => r.fulfill({ json: { items: [puzzle], total: 1 } }))
+    await page.route('**/api/v1/elo/puzzles/1/attempts**', (r) => r.fulfill({ json: { items: [] } }))
+    await page.route('**/api/v1/elo/puzzles/1/solution', (r) =>
+      r.fulfill({ json: { correct_output: '[4, 9]', explanation: 'Imprime la lista.', elo_delta_user: -16, user_elo_after: 984 } })
+    )
+    await page.route('**/api/v1/elo/attempt', (r) =>
+      r.fulfill({ json: { correct: false, correct_output: null, explanation: null, mismatch: 'No coincide.',
+        hints: ['Mira los corchetes.'], revealed: false, attempts_left: 2, counted: false, user_elo_before: 1000,
+        user_elo_after: 1000, elo_delta_user: 0, puzzle_elo_before: 1000, puzzle_elo_after: 1000,
+        rank_before: 'Beginner', rank_after: 'Beginner', rank_changed: false, rank_color: '#94A3B8',
+        expected_probability: 0.5, win_probability_label: 'Pareja' } })
+    )
+    await page.emulateMedia({ colorScheme: modo })
+    await page.goto('/puzzles')
+    await page.getByRole('textbox').fill('[4]')
+    await page.getByRole('button', { name: 'Evaluar respuesta' }).click()
+    await page.getByRole('button', { name: 'Ver una pista' }).click()
+    await page.waitForTimeout(800)
+    expect(await medir(page, modo === 'dark')).toEqual([])
+    await page.keyboard.press('Escape')
+
+    await page.getByRole('button', { name: 'Ver solución' }).click()
+    expect(await medir(page, modo === 'dark')).toEqual([])
+    await page.getByRole('button', { name: 'Sí, mostrar' }).click()
+    await expect(page.getByText('Imprime la lista.')).toBeVisible()
+    expect(await medir(page, modo === 'dark')).toEqual([])
+  })
+}

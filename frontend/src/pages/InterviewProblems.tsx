@@ -6,6 +6,8 @@ import { api } from '../services/api'
 import { saveTutorContext } from '../services/tutorContext'
 import EloResultModal, { EloAttemptResult } from '../components/EloResultModal'
 import PuzzleAttemptsList from '../components/PuzzleAttemptsList'
+import VerSolucion from '../components/VerSolucion'
+import { pedirSolucion } from '../services/solucion'
 
 interface InterviewPuzzle {
   id: number
@@ -16,6 +18,9 @@ interface InterviewPuzzle {
   difficulty_label: string
   elo_rating: number
   solve_rate: number
+  attempted: boolean
+  solved: boolean
+  revealed: boolean
 }
 
 const InterviewProblems: React.FC = () => {
@@ -63,6 +68,34 @@ const InterviewProblems: React.FC = () => {
     load()
   }, [pedido])
 
+  const marcar = (id: number, cambio: (p: InterviewPuzzle) => InterviewPuzzle) => {
+    setItems((prev) => prev.map((p) => (p.id === id ? cambio(p) : p)))
+    setSelected((prev) => (prev && prev.id === id ? cambio(prev) : prev))
+  }
+
+  const marcarSolucionVista = (id: number) => {
+    marcar(id, (p) => ({ ...p, attempted: true, revealed: p.revealed || !p.solved }))
+    setAttemptsRefresh((n) => n + 1)
+  }
+
+  const revelarDesdeResultado = async () => {
+    if (!selected) return
+    const datos = await pedirSolucion(selected.id)
+    if (!datos) {
+      setResult(null)
+      setError('No pudimos cargar la solución. Vuelve a intentarlo.')
+      return
+    }
+    setResult((prev) =>
+      prev && {
+        ...prev,
+        correct_output: datos.correct_output,
+        explanation: datos.explanation,
+      }
+    )
+    marcarSolucionVista(selected.id)
+  }
+
   const submitAttempt = async () => {
     if (!selected || !answer.trim()) return
     setSending(true)
@@ -77,7 +110,14 @@ const InterviewProblems: React.FC = () => {
         setError('No se pudo evaluar tu intento. Intenta nuevamente.')
         return
       }
-      setResult(await res.json())
+      const attemptResult: EloAttemptResult = await res.json()
+      setResult(attemptResult)
+      marcar(selected.id, (p) => ({
+        ...p,
+        attempted: true,
+        solved: p.solved || (attemptResult.correct && !p.revealed),
+        revealed: p.revealed || attemptResult.revealed,
+      }))
       setAttemptsRefresh((n) => n + 1)
     } catch (submitError) {
       console.error('Error evaluating interview attempt:', submitError)
@@ -117,7 +157,7 @@ const InterviewProblems: React.FC = () => {
       <div>
         <h1 className="text-3xl font-bold text-texto">Problemas de Entrevista Tecnica</h1>
         <p className="text-texto-suave mt-2">
-          Seccion separada para practicar patrones de entrevista, con puntuacion ELO en cada intento.
+          Sección separada para practicar patrones de entrevista. El ELO cuenta en tu primer intento de cada problema.
         </p>
       </div>
 
@@ -211,6 +251,14 @@ const InterviewProblems: React.FC = () => {
                 </Link>
               </div>
 
+              <VerSolucion
+                key={selected.id}
+                puzzleId={selected.id}
+                intentado={selected.attempted}
+                cerrado={selected.solved || selected.revealed}
+                onRevealed={() => marcarSolucionVista(selected.id)}
+              />
+
               <PuzzleAttemptsList
                 puzzleId={selected.id}
                 refreshKey={attemptsRefresh}
@@ -226,6 +274,7 @@ const InterviewProblems: React.FC = () => {
           onClose={() => setResult(null)}
           onNext={goToNext}
           nextLabel="Siguiente ejercicio"
+          onReveal={revelarDesdeResultado}
         />
       )}
     </div>
