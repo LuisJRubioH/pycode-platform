@@ -2,7 +2,7 @@
 # package.json (packageManager) y en los comandos de CI y de vercel.json.
 
 # No registrar el propio pnpm en el lockfile: con pnpm 12 añade un segundo
-# documento YAML y Dependabot no crea alertas para un pnpm-lock.yaml así.
+# documento YAML, que algunos escáneres pueden no leer bien.
 pmOnFail: ignore
 
 # Versiones publicadas hace menos de un día no se instalan.

@@ -247,7 +247,7 @@ cadena de ESLint 8 del 2026-11-03 ya no aparece en la auditoría.
 Las secciones anteriores son historial y hablan de npm. Desde ahora:
 
 - Lockfile `frontend/pnpm-lock.yaml` (un solo documento YAML, por
-  `pmOnFail: ignore`: con dos, Dependabot no crea alertas). Ya no hay
+  `pmOnFail: ignore`: algunos escáneres pueden no leer bien dos). Ya no hay
   `package-lock.json`.
 - Los `overrides` (`dompurify` y `postcss-selector-parser` de typography) viven en
   `frontend/pnpm-workspace.yaml`, no en `package.json`.
