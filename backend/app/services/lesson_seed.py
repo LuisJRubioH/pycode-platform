@@ -11384,125 +11384,218 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "y un KNN sobre iris."
         ),
         content=(
-            "# ML 1: tu primer clasificador con scikit-learn\n\n"
-            "Los tracks anteriores te dieron Python solido y la caja de "
-            "herramientas de Data Science (NumPy, Pandas, matplotlib, "
-            "estadistica). En este bloque empieza el Track 3: **Machine "
-            "Learning clasico** con `scikit-learn`.\n\n"
-            "## Tres ideas para empezar\n\n"
-            "### 1. Aprendizaje supervisado = mapear X a y\n\n"
-            "Un problema de aprendizaje supervisado tiene dos piezas:\n\n"
-            "- **X** (features / caracteristicas): una matriz `n_samples x n_features` "
-            "con lo que **observas** de cada ejemplo. En iris: 4 columnas numericas "
-            "(largo y ancho del sepalo y del petalo).\n"
-            "- **y** (target / etiqueta): un vector de longitud `n_samples` con "
-            "lo que **quieres predecir**. Puede ser una categoria (clasificacion) "
-            "o un numero (regresion). En iris: la especie (setosa / versicolor / "
-            "virginica).\n\n"
-            "Un modelo de ML es una funcion `f` tal que `y_estimado = f(X)`. El "
-            "**entrenamiento** aprende los parametros de `f` a partir de datos "
-            "vistos.\n\n"
-            "> Regla mental: si no puedes describir X e y en una frase, no tienes "
-            "un problema de ML todavia — tienes un problema de definicion de "
-            "producto.\n\n"
-            "### 2. Train / test split evita autoengano\n\n"
-            "Si evaluas el modelo sobre los mismos datos con los que lo "
-            "entrenaste, el modelo puede memorizar y darte 100% de accuracy sin "
-            "haber aprendido nada generalizable. Por eso se separa el dataset:\n\n"
-            "- **train**: 70-80% del dataset. El modelo lo ve y ajusta sus "
-            "parametros.\n"
-            "- **test**: 20-30% del dataset. Se guarda escondido; solo se usa al "
-            "final para medir performance.\n\n"
+            "## Aprender es minimizar un riesgo\n"
+            "\n"
+            "En aprendizaje supervisado hay una variable de entrada X (un vector de\n"
+            "características) y una salida Y que queremos predecir. Suponemos que los pares\n"
+            "(X, Y) salen de una distribución conjunta desconocida 𝒫 y que tenemos n de ellos,\n"
+            "independientes: la **muestra de entrenamiento**.\n"
+            "\n"
+            "Un **clasificador** es una función f que a cada x le asigna una clase f(x). Para\n"
+            "medir qué tan bien funciona se fija una **pérdida** ℓ(y, ŷ); en clasificación la\n"
+            "usual es la pérdida 0-1: vale 1 si ŷ ≠ y y 0 si acierta.\n"
+            "\n"
+            "**Definición (riesgo).** El riesgo de f es su pérdida esperada sobre casos nuevos:\n"
+            "\n"
+            "    R(f) = E[ ℓ(Y, f(X)) ],   que con la pérdida 0-1 es   R(f) = P(f(X) ≠ Y).\n"
+            "\n"
+            "El **riesgo empírico** en una muestra de m casos es el promedio de las pérdidas:\n"
+            "\n"
+            "    R̂(f) = (1/m) · Σᵢ ℓ(yᵢ, f(xᵢ)).\n"
+            "\n"
+            "Lo que importa es R(f), el error con datos que el modelo no ha visto: el **error de\n"
+            "generalización**. Pero 𝒫 es desconocida, así que solo podemos estimarlo. Entrenar\n"
+            "un modelo es buscar, dentro de una familia de funciones, una f con R̂ pequeño en el\n"
+            "entrenamiento; evaluarlo bien es estimar R(f) sin hacerse trampa.\n"
+            "\n"
             "```python\n"
-            "from sklearn.model_selection import train_test_split\n\n"
+            "import numpy as np\n"
+            "\n"
+            "y_real = np.array([0, 1, 1, 0, 2, 2, 1, 0])\n"
+            "y_pred = np.array([0, 1, 2, 0, 2, 1, 1, 0])\n"
+            "perdidas = (y_real != y_pred).astype(int)     # pérdida 0-1 caso por caso\n"
+            "print(\"pérdidas:\", perdidas)\n"
+            "print(\"riesgo empírico:\", perdidas.mean(), \"| exactitud:\", 1 - perdidas.mean())\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "pérdidas: [0 0 1 0 0 1 0 0]\n"
+            "riesgo empírico: 0.25 | exactitud: 0.75\n"
+            "```\n"
+            "\n"
+            "## El conjunto de prueba estima el riesgo sin sesgo\n"
+            "\n"
+            "Si usamos los mismos datos para entrenar y para medir, R̂ es optimista: el modelo\n"
+            "se adaptó a esos casos. La solución es separar una parte de los datos que el\n"
+            "entrenamiento no toca: el **conjunto de prueba**.\n"
+            "\n"
+            "**Proposición 1.** Sea f un clasificador que depende solo de la muestra de\n"
+            "entrenamiento, y sean (x₁, y₁), …, (x_m, y_m) casos de prueba independientes de\n"
+            "ella y con distribución 𝒫. Entonces, condicionando en f,\n"
+            "\n"
+            "    E[R̂_prueba(f)] = R(f)   y   Var[R̂_prueba(f)] = R(f)(1 − R(f)) / m.\n"
+            "\n"
+            "*Demostración.* Fijada f, las pérdidas Lᵢ = 1{f(xᵢ) ≠ yᵢ} son variables de\n"
+            "Bernoulli independientes con P(Lᵢ = 1) = P(f(X) ≠ Y) = R(f). El promedio de m\n"
+            "Bernoulli(R) independientes tiene media R y varianza R(1 − R)/m. ∎\n"
+            "\n"
+            "Dos consecuencias prácticas. Primera: la independencia es la clave; si un caso de\n"
+            "prueba influyó en el entrenamiento (por ejemplo, al elegir hiperparámetros\n"
+            "mirando la prueba), la proposición deja de valer. Segunda: la estimación tiene\n"
+            "error estándar √(R̂(1 − R̂)/m); con 45 casos de prueba y exactitud alrededor de\n"
+            "0,95, ese error es de unos 3 puntos porcentuales.\n"
+            "\n"
+            "`train_test_split` hace la separación. Con `stratify=y` cada clase conserva su\n"
+            "proporción en los dos lados, y `random_state` fija la semilla para que el\n"
+            "resultado se pueda repetir.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from sklearn.datasets import load_iris\n"
+            "from sklearn.model_selection import train_test_split\n"
+            "\n"
+            "X, y = load_iris(return_X_y=True)\n"
             "X_train, X_test, y_train, y_test = train_test_split(\n"
-            "    X, y,\n"
-            "    test_size=0.3,       # 30% para test\n"
-            "    random_state=42,     # reproducible\n"
-            "    stratify=y,          # mantiene proporcion de clases\n"
-            ")\n"
-            "```\n\n"
-            "**Notas clave:**\n\n"
-            "- `random_state=42` fija la semilla del RNG interno; sin esto cada "
-            "corrida da un split distinto y no puedes reproducir resultados.\n"
-            "- `stratify=y` es crucial en clasificacion desbalanceada: garantiza "
-            "que la proporcion de cada clase en train y test sea la misma que en "
-            "el dataset original. Sin esto, un split puede dejarte con 0 muestras "
-            "de una clase en test.\n\n"
-            "### 3. sklearn expone una API uniforme fit/predict\n\n"
-            "Cualquier modelo de sklearn (`LogisticRegression`, `KNeighborsClassifier`, "
-            "`DecisionTreeClassifier`, `RandomForestClassifier`, ...) implementa el "
-            "mismo trio de metodos:\n\n"
-            "1. `modelo.fit(X_train, y_train)` — aprende parametros.\n"
-            "2. `modelo.predict(X_test)` — genera predicciones.\n"
-            "3. `modelo.score(X_test, y_test)` — retorna la metrica por defecto "
-            "(accuracy para clasificadores).\n\n"
-            "Esta uniformidad es la que hace potente a sklearn: cambiar de modelo "
-            "es literalmente cambiar una linea.\n\n"
-            "## Tu primer clasificador: LogisticRegression\n\n"
-            "A pesar del nombre, `LogisticRegression` es un **clasificador** — "
-            "modela la probabilidad de cada clase con una funcion sigmoide sobre "
-            "una combinacion lineal de features.\n\n"
+            "    X, y, test_size=0.3, random_state=42, stratify=y)\n"
+            "print(\"entrenamiento:\", X_train.shape, \"| prueba:\", X_test.shape)\n"
+            "print(\"casos por clase en prueba:\", np.bincount(y_test))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "entrenamiento: (105, 4) | prueba: (45, 4)\n"
+            "casos por clase en prueba: [15 15 15]\n"
+            "```\n"
+            "\n"
+            "## Regresión logística: un clasificador lineal\n"
+            "\n"
+            "A pesar del nombre, la **regresión logística** es un clasificador. Con dos clases\n"
+            "modela la probabilidad de la clase 1 como\n"
+            "\n"
+            "    P(Y = 1 | x) = σ(β₀ + βᵀx),   con   σ(z) = 1 / (1 + e⁻ᶻ),\n"
+            "\n"
+            "y predice 1 cuando esa probabilidad es al menos 0,5, es decir, cuando\n"
+            "β₀ + βᵀx ≥ 0. La frontera {x : β₀ + βᵀx = 0} es un hiperplano: por eso se dice que\n"
+            "el modelo es **lineal**. Con K clases usa una función softmax,\n"
+            "P(Y = k | x) = exp(β₀ₖ + βₖᵀx) / Σⱼ exp(β₀ⱼ + βⱼᵀx), y las fronteras entre cada\n"
+            "par de clases siguen siendo rectas (hiperplanos).\n"
+            "\n"
+            "Los coeficientes se estiman por máxima verosimilitud; la demostración estará en la\n"
+            "lección de GLM del curso de Estadística (próximamente). scikit-learn además **penaliza** por defecto\n"
+            "los coeficientes con C = 1; lo veremos en ML 3.\n"
+            "\n"
+            "Toda la API de scikit-learn tiene la misma forma: `fit` aprende con el\n"
+            "entrenamiento, `predict` da la clase, `predict_proba` da las probabilidades y\n"
+            "`score` da la exactitud.\n"
+            "\n"
             "```python\n"
+            "from sklearn.datasets import load_iris\n"
+            "from sklearn.model_selection import train_test_split\n"
             "from sklearn.linear_model import LogisticRegression\n"
-            "from sklearn.metrics import accuracy_score\n\n"
-            "modelo = LogisticRegression(random_state=42, max_iter=500)\n"
-            "modelo.fit(X_train, y_train)\n"
-            "predicciones = modelo.predict(X_test)\n"
-            "acc = accuracy_score(y_test, predicciones)\n"
-            "print(f'accuracy = {acc:.3f}')\n"
-            "```\n\n"
-            "**Por que `max_iter=500`?** El default es 100; para datasets pequenos "
-            "o mal escalados el optimizador puede no converger en 100 iteraciones "
-            "y te sale un `ConvergenceWarning`. Subirlo es mas simple que "
-            "estandarizar features en este primer contacto.\n\n"
-            "## Otro modelo con la misma API: KNN\n\n"
-            "`KNeighborsClassifier` no aprende parametros — memoriza el train y "
-            "para cada punto de test busca los `k` vecinos mas cercanos, votando "
-            "la clase mayoritaria.\n\n"
+            "\n"
+            "X, y = load_iris(return_X_y=True)\n"
+            "X_train, X_test, y_train, y_test = train_test_split(\n"
+            "    X, y, test_size=0.3, random_state=42, stratify=y)\n"
+            "modelo = LogisticRegression(max_iter=1000).fit(X_train, y_train)\n"
+            "acc = modelo.score(X_test, y_test)\n"
+            "m = len(y_test)\n"
+            "print(f\"exactitud en prueba: {acc:.3f}\")\n"
+            "print(f\"error estándar: {(acc * (1 - acc) / m) ** 0.5:.3f}\")\n"
+            "print(\"probabilidades del primer caso de prueba:\", modelo.predict_proba(X_test[:1]).round(3))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exactitud en prueba: 0.933\n"
+            "error estándar: 0.037\n"
+            "probabilidades del primer caso de prueba: [[0.    0.032 0.968]]\n"
+            "```\n"
+            "\n"
+            "![Fronteras de decisión de la regresión logística y de KNN con k = 1 en iris](/lecciones/ml-01-primer-clasificador/ml01_fronteras.png)\n"
+            "\n"
+            "*Con las dos medidas del pétalo, la regresión logística divide el plano con rectas; KNN con k = 1 rodea cada punto de entrenamiento y deja fronteras quebradas. Con datos tan separados, las dos aciertan casi todo en la prueba.*\n"
+            "\n"
+            "## KNN: predecir con los vecinos\n"
+            "\n"
+            "El clasificador de los **k vecinos más cercanos** (KNN) no estima parámetros:\n"
+            "guarda el entrenamiento y, para un caso nuevo x, busca los k puntos de\n"
+            "entrenamiento más cercanos (en distancia euclidiana) y predice la clase más\n"
+            "frecuente entre ellos.\n"
+            "\n"
+            "Formalmente, si N_k(x) son los índices de esos k vecinos,\n"
+            "\n"
+            "    p̂_c(x) = (1/k) · Σ_{i ∈ N_k(x)} 1{yᵢ = c}   y   f(x) = argmax_c p̂_c(x).\n"
+            "\n"
+            "p̂_c(x) es una estimación local de P(Y = c | x). El número k controla la\n"
+            "**flexibilidad**: con k = 1 la frontera sigue a cada punto y el error de\n"
+            "entrenamiento es 0 (cada punto es su propio vecino); con k grande el promedio\n"
+            "abarca puntos lejanos y la frontera se suaviza. Que KNN use distancias tiene una\n"
+            "consecuencia que veremos en ML 3: las variables deben estar en escalas comparables.\n"
+            "\n"
             "```python\n"
-            "from sklearn.neighbors import KNeighborsClassifier\n\n"
-            "knn = KNeighborsClassifier(n_neighbors=3)\n"
-            "knn.fit(X_train, y_train)\n"
-            "acc_knn = knn.score(X_test, y_test)\n"
-            "```\n\n"
-            "**Elegir `k`:**\n\n"
-            "- `k=1`: sensible al ruido (memoriza un solo vecino).\n"
-            "- `k` grande: promedia mucho, puede perder patrones locales.\n"
-            "- Regla intuitiva: `k` impar y pequeno (3, 5, 7). En produccion se "
-            "elige con cross-validation.\n\n"
-            "## Metrica: accuracy\n\n"
-            "`accuracy = predicciones correctas / total`. Es la metrica default "
-            "de `score()` en clasificadores. Es simple e intuitiva pero **enganosa "
-            "en desbalance**: si el 95% de los datos son de una clase, predecir "
-            "siempre esa clase te da 95% de accuracy sin haber aprendido nada. "
-            "Para esos casos existen precision, recall y f1 — los veras en la "
-            "proxima leccion.\n\n"
-            "## Errores comunes de la primera semana en ML\n\n"
-            "1. **Entrenar y evaluar sobre el mismo split** — el clasico "
-            '"tengo 100% de accuracy". Casi siempre significa que estas '
-            "midiendo sobre train, o que la variable objetivo se filtro en X "
-            "(data leakage).\n"
-            "2. **Olvidar `random_state`** — sin semilla, cada corrida da un "
-            "resultado distinto y no puedes comparar experimentos.\n"
-            "3. **No estratificar** — con clases desbalanceadas o datasets "
-            "pequenos, `stratify=y` puede ser la diferencia entre un split "
-            "aprovechable y uno inutil.\n"
-            "4. **Confundir `predict` con `predict_proba`** — el primero devuelve "
-            "la clase (0/1/2 en iris), el segundo la probabilidad de cada clase "
-            "(matriz n x n_clases).\n"
-            "5. **Comparar accuracies sin test comun** — LogReg 0.90 y KNN 0.88 "
-            "no significa nada si se corrieron sobre splits distintos. Fija "
-            "`X_train, X_test, y_train, y_test` una vez y reusalos.\n\n"
-            "## Resumen\n\n"
-            "- ML supervisado = `f(X) -> y`, entrenada sobre datos historicos.\n"
-            "- `train_test_split(random_state=42, stratify=y)` es tu punto de "
-            "partida siempre. Sin split limpio no hay conclusion valida.\n"
-            "- sklearn expone `fit`, `predict` y `score` en todos sus modelos. "
-            "Cambiar de LogReg a KNN son 2 imports y una linea.\n"
-            "- accuracy es el primer contacto con metricas de clasificacion; en "
-            "la proxima leccion apareceran precision, recall y confusion matrix "
-            "para escenarios reales.\n"
+            "from sklearn.datasets import load_iris\n"
+            "from sklearn.model_selection import train_test_split\n"
+            "from sklearn.neighbors import KNeighborsClassifier\n"
+            "\n"
+            "X, y = load_iris(return_X_y=True)\n"
+            "X_train, X_test, y_train, y_test = train_test_split(\n"
+            "    X, y, test_size=0.3, random_state=42, stratify=y)\n"
+            "for k in [1, 5, 15]:\n"
+            "    knn = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)\n"
+            "    print(f\"k = {k:<2}  entrenamiento {knn.score(X_train, y_train):.3f}   prueba {knn.score(X_test, y_test):.3f}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "k = 1   entrenamiento 1.000   prueba 0.933\n"
+            "k = 5   entrenamiento 0.971   prueba 0.978\n"
+            "k = 15  entrenamiento 0.981   prueba 0.956\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · KNN a mano con NumPy.** Programa la regla de los k vecinos más cercanos sin scikit-learn.\n"
+            "\n"
+            "## Entrenamiento contra prueba: la curva en U\n"
+            "\n"
+            "El error de entrenamiento no sirve para elegir k: tiende a bajar cuando el modelo\n"
+            "se vuelve más flexible, y con k = 1 llega a 0. El error de prueba, en cambio,\n"
+            "primero baja (el modelo deja de ser demasiado rígido) y luego sube (el modelo\n"
+            "empieza a seguir el ruido de la muestra). Ese comportamiento se llama\n"
+            "**sobreajuste** y es la cara práctica del compromiso entre sesgo y varianza.\n"
+            "\n"
+            "En iris las clases están tan separadas que casi cualquier k acierta todo; para\n"
+            "ver la U hace falta un problema con ruido, como `make_moons`.\n"
+            "\n"
+            "![Error de entrenamiento y de prueba de KNN según la flexibilidad 1/k](/lecciones/ml-01-primer-clasificador/ml01_error_vs_k.png)\n"
+            "\n"
+            "*A la derecha están los k pequeños. El error de entrenamiento cae hasta 0 con k = 1, pero el de prueba sube: el modelo memoriza el ruido. Con k muy grande los dos errores suben porque la frontera se vuelve demasiado rígida. El mejor k para estos datos está en la zona media.*\n"
+            "\n"
+            "Ojo con una trampa: si eliges k mirando el error de prueba, esa prueba ya influyó\n"
+            "en el modelo y la Proposición 1 deja de aplicarse al valor mínimo. Para elegir\n"
+            "hiperparámetros se usa validación cruzada sobre el entrenamiento (ML 6) y la\n"
+            "prueba se reserva para el final.\n"
+            "\n"
+            "**Práctica 2 · Intervalo para la exactitud de prueba.** Usa la Proposición 1 para dar la exactitud con su incertidumbre.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **Medir en el entrenamiento.** Un 100 % de exactitud con KNN de k = 1 no dice nada: cada punto es su propio vecino.\n"
+            "2. **Elegir hiperparámetros con la prueba.** El mínimo del error de prueba sobre varios k es una estimación optimista.\n"
+            "3. **Olvidar el error estándar.** Con 45 casos de prueba, 0,956 y 0,978 difieren en un solo acierto.\n"
+            "4. **No estratificar** en problemas con clases pequeñas: una clase puede quedar casi fuera de la prueba.\n"
+            "5. **Confundir `predict` con `predict_proba`.** El primero da la clase; el segundo, una fila de probabilidades por caso.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- El objetivo es el riesgo R(f) = P(f(X) ≠ Y) en casos nuevos, no el error en los datos de entrenamiento.\n"
+            "- Con casos de prueba independientes, la exactitud de prueba es insesgada y tiene error estándar √(R(1 − R)/m).\n"
+            "- La regresión logística separa con hiperplanos; KNN vota entre vecinos y su k regula la flexibilidad.\n"
+            "- El error de entrenamiento tiende a bajar con la flexibilidad (es 0 con k = 1); el de prueba tiene forma de U.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Hastie, T., Tibshirani, R. y Friedman, J. (2009). *The Elements of Statistical Learning* (2.ª ed.). Springer. Cap. 2 (riesgo, KNN, sesgo y varianza) y cap. 7.\n"
+            "- James, G., Witten, D., Hastie, T. y Tibshirani, R. (2021). *An Introduction to Statistical Learning* (2.ª ed.). Springer. Cap. 2 y 4.\n"
         ),
         difficulty="intermediate",
         category="ml-fundamentos",
@@ -11724,6 +11817,121 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="KNN a mano con NumPy",
+                description=(
+                    "Programa la regla de los k vecinos más cercanos sin scikit-learn."
+                ),
+                instructions=(
+                    "Implementa `knn_predice(X_train, y_train, x, k)` que devuelve la clase (un int) más frecuente entre los k puntos de `X_train` más cercanos a `x` en distancia euclidiana. Si hay empate en los votos, devuelve la clase empatada más pequeña. Si dos puntos están a la misma distancia, gana el que aparece primero en `X_train` (usa `np.argsort(d, kind='stable')`)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def knn_predice(X_train, y_train, x, k):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "La distancia de x a cada fila es np.sqrt(((X_train - x) ** 2).sum(axis=1)).",
+                    "np.unique(..., return_counts=True) devuelve las clases ordenadas y sus votos.",
+                    "np.argmax devuelve el primer máximo: así el empate se resuelve a favor de la clase más pequeña.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "un vecino",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[0,0],[1,1],[5,5]])\n"
+                            "assert knn_predice(X, [0,1,2], [4.6,4.9], 1) == 2"
+                        ),
+                    },
+                    {
+                        "name": "tres vecinos",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[0,0],[0,1],[1,0],[5,5],[6,5]])\n"
+                            "assert knn_predice(X, [0,0,1,1,1], [0.2,0.2], 3) == 0"
+                        ),
+                    },
+                    {
+                        "name": "empate de votos",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[0,0],[2,0]])\n"
+                            "assert knn_predice(X, [3,1], [1,0], 2) == 1"
+                        ),
+                    },
+                    {
+                        "name": "devuelve int",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = knn_predice(np.array([[0.0],[1.0],[2.0]]), np.array([4,4,7]), [1.9], 1)\n"
+                            "assert r == 7 and isinstance(r, int)"
+                        ),
+                    },
+                    {
+                        "name": "coincide con sklearn en iris",
+                        "code": (
+                            "import numpy as np\n"
+                            "from sklearn.datasets import load_iris\n"
+                            "from sklearn.neighbors import KNeighborsClassifier\n"
+                            "X, y = load_iris(return_X_y=True)\n"
+                            "m = KNeighborsClassifier(n_neighbors=5).fit(X[::2], y[::2])\n"
+                            "props = [knn_predice(X[::2], y[::2], x, 5) for x in X[1::2]]\n"
+                            "assert np.mean(np.array(props) == m.predict(X[1::2])) > 0.97"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="Intervalo para la exactitud de prueba",
+                description=(
+                    "Usa la Proposición 1 para dar la exactitud con su incertidumbre."
+                ),
+                instructions=(
+                    "Implementa `ic_exactitud(aciertos, m, z=1.96)` que devuelve una tupla `(p, bajo, alto)` con la exactitud p = aciertos/m y el intervalo aproximado p ± z·√(p(1 − p)/m), recortado al intervalo [0, 1]. Redondea los tres valores a 4 decimales."
+                ),
+                starter_code=(
+                    "def ic_exactitud(aciertos, m, z=1.96):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "El error estándar es la raíz de p(1 − p)/m.",
+                    "Usa max(0, …) y min(1, …) para recortar.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "43 de 45",
+                        "code": (
+                            "assert ic_exactitud(43, 45) == (0.9556, 0.8953, 1.0)"
+                        ),
+                    },
+                    {
+                        "name": "mitad",
+                        "code": (
+                            "assert ic_exactitud(50, 100) == (0.5, 0.402, 0.598)"
+                        ),
+                    },
+                    {
+                        "name": "z = 2,576",
+                        "code": (
+                            "assert ic_exactitud(180, 200, z=2.576) == (0.9, 0.8454, 0.9546)"
+                        ),
+                    },
+                    {
+                        "name": "todos mal",
+                        "code": (
+                            "assert ic_exactitud(0, 30) == (0.0, 0.0, 0.0)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
