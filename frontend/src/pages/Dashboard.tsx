@@ -200,11 +200,11 @@ const Dashboard: React.FC = () => {
           <p className="text-texto-suave mt-1">Bienvenido de vuelta{user?.username ? ` ${user.username}` : ''}, ¡sigue aprendiendo!</p>
         </div>
         <div className="flex gap-3">
-          <Link to="/editor" className="btn-primary">
+          <Link to="/editor?desde=%2Fdashboard" className="btn-primary">
             <Code2 className="h-4 w-4 mr-2" />
             Abrir Editor
           </Link>
-          <Link to="/tutor" className="btn-secondary">
+          <Link to="/tutor?desde=%2Fdashboard" className="btn-secondary">
             <MessageSquare className="h-4 w-4 mr-2" />
             Tutor IA
           </Link>
@@ -290,7 +290,7 @@ const Dashboard: React.FC = () => {
               ))
             )}
           </div>
-          <Link to="/lessons" className="block text-center text-enlace hover:text-enlace text-sm mt-4">
+          <Link to="/lessons?desde=%2Fdashboard" className="block text-center text-enlace hover:text-enlace text-sm mt-4">
             Ver todas las lecciones →
           </Link>
         </div>
@@ -374,7 +374,7 @@ const Dashboard: React.FC = () => {
                         )}
                       </div>
                       <Link
-                        to={`/capstones/${track.capstone_slug}`}
+                        to={`/capstones/${track.capstone_slug}?desde=%2Fdashboard`}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-aviso hover:underline text-superficie text-sm font-medium"
                       >
                         <Trophy className="h-3.5 w-3.5" />
@@ -424,23 +424,23 @@ const Dashboard: React.FC = () => {
       <div className="card p-6">
         <h2 className="text-lg font-semibold text-texto mb-4">Acciones Rápidas</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Link to="/lessons" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+          <Link to="/lessons?desde=%2Fdashboard" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
             <BookOpen className="h-6 w-6 mx-auto mb-2 text-enlace" />
             <p className="text-sm font-medium text-texto">Continuar Lección</p>
           </Link>
-          <Link to="/editor" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+          <Link to="/editor?desde=%2Fdashboard" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
             <Code2 className="h-6 w-6 mx-auto mb-2 text-exito" />
             <p className="text-sm font-medium text-texto">Practicar Código</p>
           </Link>
-          <Link to="/tutor" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+          <Link to="/tutor?desde=%2Fdashboard" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
             <MessageSquare className="h-6 w-6 mx-auto mb-2 text-info" />
             <p className="text-sm font-medium text-texto">Preguntar al Tutor</p>
           </Link>
-          <Link to="/puzzles" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+          <Link to="/puzzles?desde=%2Fdashboard" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
             <BrainCircuit className="h-6 w-6 mx-auto mb-2 text-aviso" />
             <p className="text-sm font-medium text-texto">Puzzles ELO</p>
           </Link>
-          <Link to="/interview" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
+          <Link to="/interview?desde=%2Fdashboard" className="p-4 bg-fondo rounded-lg hover:bg-superficie-2 transition-colors text-center">
             <Award className="h-6 w-6 mx-auto mb-2 text-info" />
             <p className="text-sm font-medium text-texto">Entrevista</p>
           </Link>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
 import Markdown from '../Markdown'
 import Texto from './Texto'
+import { idEjemplo, urlEditor } from '../../services/ejemplos'
 import { rutaEntrada, TIPOS, type Entrada, type Tema, type TemaIndice } from './tipos'
 
 // Retos, puzzles y entrevistas aun no tienen pagina propia: se va a su lista.
@@ -90,8 +91,13 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
         )}
       </dl>
 
-      {entrada.ejemplos.map((ejemplo) => (
-        <section key={ejemplo.titulo} aria-label={ejemplo.titulo} className="space-y-2">
+      {entrada.ejemplos.map((ejemplo, n) => (
+        <section
+          key={ejemplo.titulo}
+          id={idEjemplo(n)}
+          aria-label={ejemplo.titulo}
+          className="scroll-mt-4 space-y-2"
+        >
           <h2 className="font-semibold text-texto">{ejemplo.titulo}</h2>
           <Markdown className="min-w-0">{`\`\`\`python\n${ejemplo.codigo.trimEnd()}\n\`\`\``}</Markdown>
           <p className="text-xs font-semibold uppercase text-texto-suave">Salida</p>
@@ -99,8 +105,7 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
             {ejemplo.salida}
           </pre>
           <Link
-            to="/editor"
-            state={{ codigo: ejemplo.codigo }}
+            to={urlEditor({ tipo: 'referencia', tema: tema.tema.slug, entrada: entrada.slug, n })}
             className="btn-secondary inline-flex items-center gap-2 text-sm"
           >
             <Play className="h-4 w-4" aria-hidden="true" />

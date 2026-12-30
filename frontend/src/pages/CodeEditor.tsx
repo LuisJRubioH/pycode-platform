@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Editor, { useMonaco } from '@monaco-editor/react'
 import {
   Play,
@@ -48,6 +48,8 @@ import {
   prepararMonaco,
 } from '../editor/temas'
 import { useTemaStore } from '../stores/temaStore'
+import { conDesde, leerDesde } from '../services/volver'
+import { ejemplosPython, leerOrigen, urlOrigen } from '../services/ejemplos'
 
 // El modo libre arranca vacio: es para el codigo propio del alumno (ejemplos
 // suyos o ejercicios de fuera de la plataforma), no para un ejemplo nuestro.
@@ -160,9 +162,7 @@ const recortarSalida = (texto: string) => {
 }
 
 const CodeEditor: React.FC = () => {
-  // "Probar en el editor" (Referencia) llega al modo libre con el codigo puesto.
-  const codigoRecibido = (useLocation().state as { codigo?: string } | null)?.codigo
-  const [code, setCode] = useState(codigoRecibido ?? INITIAL_CODE)
+  const [code, setCode] = useState(INITIAL_CODE)
   const [output, setOutput] = useState('')
   // stderr y warnings van aparte del stdout: mezclarlos hacia que un
   // DeprecationWarning pareciera un error del alumno.
@@ -227,6 +227,17 @@ const CodeEditor: React.FC = () => {
   // Con que lista se llego al reto (el filtro de la pagina de Retos). Sirve
   // para saber cual es el siguiente sin volver al listado.
   const dificultadParam = searchParams.get('dificultad')
+  // De donde venia la leccion, para no perderlo al volver a ella.
+  const desde = leerDesde(searchParams)?.ruta ?? null
+  // "Probar en el editor": modo libre con el ejemplo puesto y boton de volver.
+  const origen = lessonParam || challengeParam ? null : leerOrigen(searchParams)
+  const claveEjemplo = origen
+    ? `ejemplo:${origen.tipo === 'leccion' ? origen.id : `${origen.tema}/${origen.entrada}`}:${origen.n}`
+    : null
+  const [ejemplo, setEjemplo] = useState<{ clave: string; codigo: string; titulo: string } | null>(
+    null
+  )
+  const [errorEjemplo, setErrorEjemplo] = useState('')
 
   const monaco = useMonaco()
 
@@ -248,7 +259,8 @@ const CodeEditor: React.FC = () => {
   // Pasar de una lección o un reto a "Editor" en el menu no desmonta la pagina
   // (es la misma ruta): sin esto el modo libre heredaba el ejercicio entero.
   useEffect(() => {
-    if (lessonParam || challengeParam || loadedExerciseRef.current === null) return
+    if (lessonParam || challengeParam || claveEjemplo || loadedExerciseRef.current === null)
+      return
     loadedExerciseRef.current = null
     setCode(INITIAL_CODE)
     setProblemDescription('')
@@ -262,7 +274,60 @@ const CodeEditor: React.FC = () => {
     setTestsError('')
     setEvaluation(null)
     setEvaluationError('')
-  }, [lessonParam, challengeParam])
+  }, [lessonParam, challengeParam, claveEjemplo])
+
+  useEffect(() => {
+    setErrorEjemplo('')
+    if (!origen || !claveEjemplo) {
+      setEjemplo(null)
+      return
+    }
+    let cancelado = false
+    const cargar = async () => {
+      let codigo: string | undefined
+      let titulo: string | undefined
+      if (origen.tipo === 'leccion') {
+        const leccion = await api.get(`/lessons/${origen.id}`)
+        if (!leccion.ok) throw new Error(`status ${leccion.status}`)
+        const datos = (await leccion.json()) as { title: string; content: string }
+        codigo = ejemplosPython(datos.content)[origen.n]
+        titulo = datos.title
+      } else {
+        const res = await api.get(`/referencia/${origen.tema}`)
+        if (!res.ok) throw new Error(`status ${res.status}`)
+        const datos = (await res.json()) as {
+          entradas: { slug: string; titulo: string; ejemplos: { codigo: string }[] }[]
+        }
+        const entrada = datos.entradas.find((e) => e.slug === origen.entrada)
+        codigo = entrada?.ejemplos[origen.n]?.codigo
+        titulo = entrada?.titulo
+      }
+      if (codigo === undefined || titulo === undefined) throw new Error('sin ejemplo')
+      if (cancelado) return
+      setEjemplo({ clave: claveEjemplo, codigo, titulo })
+      loadedExerciseRef.current = claveEjemplo
+      setCode(codigo)
+      setProblemDescription('')
+      setExpectedOutput('')
+      setExerciseId(null)
+      setOutput('')
+      setErrorOutput('')
+      setOutputNote('')
+      setOutputImages([])
+      setTestsResult(null)
+      setTestsError('')
+      setEvaluation(null)
+      setEvaluationError('')
+    }
+    cargar().catch(() => {
+      if (!cancelado) setErrorEjemplo('No pudimos cargar el ejemplo.')
+    })
+    return () => {
+      cancelado = true
+    }
+    // `claveEjemplo` resume el origen, que es un objeto nuevo en cada render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [claveEjemplo])
 
   // Modo reto (`/editor?challenge=<id>`): enunciado y starter del reto. Se
   // resuelve con "Ejecutar tests": si pasan todos, el reto queda hecho.
@@ -608,7 +673,8 @@ const CodeEditor: React.FC = () => {
     if (activeExercise) {
       setCode(activeExercise.starter_code || EMPTY_SOLUTION)
     } else {
-      setCode(INITIAL_CODE)
+      // Un ejemplo vuelve a su codigo original.
+      setCode(ejemplo?.codigo ?? INITIAL_CODE)
       setProblemDescription('')
       setExpectedOutput('')
     }
@@ -1092,7 +1158,10 @@ const CodeEditor: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to="/challenges" className="btn-secondary">
+            <Link
+              to={`/challenges?reto=${challengeParam}${dificultadParam ? `&dificultad=${dificultadParam}` : ''}`}
+              className="btn-secondary"
+            >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Volver a retos
             </Link>
@@ -1120,13 +1189,31 @@ const CodeEditor: React.FC = () => {
         </div>
       )}
 
+      {origen && (
+        <div className="bg-superficie border-b border-linea px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="min-w-0 text-sm text-texto-suave">
+            {errorEjemplo ? (
+              <span role="alert" className="text-error">
+                {errorEjemplo}
+              </span>
+            ) : (
+              ejemplo && `Ejemplo de «${ejemplo.titulo}»`
+            )}
+          </p>
+          <Link to={conDesde(urlOrigen(origen), desde)} className="btn-secondary">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            {origen.tipo === 'leccion' ? 'Volver a la lección' : 'Volver a la referencia'}
+          </Link>
+        </div>
+      )}
+
       {lesson && activeExercise && (
         <div className="bg-superficie border-b border-linea px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs text-texto-suave">
               <BookOpen className="h-3.5 w-3.5 text-enlace flex-shrink-0" />
               <Link
-                to={`/lessons/${lesson.id}`}
+                to={conDesde(`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`, desde)}
                 className="truncate hover:text-enlace hover:underline"
               >
                 {lesson.title}
@@ -1151,7 +1238,10 @@ const CodeEditor: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to={`/lessons/${lesson.id}`} className="btn-secondary">
+            <Link
+              to={conDesde(`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`, desde)}
+              className="btn-secondary"
+            >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Volver a la lección
             </Link>

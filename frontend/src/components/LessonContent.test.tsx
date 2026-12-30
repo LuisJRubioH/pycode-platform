@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { LessonIndex, LessonSections } from './LessonContent'
 import { partirEnSecciones, slugSeccion } from './lessonSecciones'
 
@@ -55,8 +56,9 @@ describe('LessonSections e indice', () => {
     const { container } = render(
       <>
         <LessonIndex entradas={secciones.map((s) => ({ id: s.id, titulo: s.titulo }))} />
-        <LessonSections intro={intro} secciones={secciones} />
-      </>
+        <LessonSections leccionId={7} intro={intro} secciones={secciones} />
+      </>,
+      { wrapper: MemoryRouter }
     )
     // El indice de escritorio (el desplegable movil repite los mismos enlaces).
     const nav = screen.getByRole('navigation', { name: 'Indice de la leccion' })
@@ -69,11 +71,33 @@ describe('LessonSections e indice', () => {
 
   it('las secciones semanticas llevan su tipo y su titulo como encabezado', () => {
     const { intro, secciones } = partirEnSecciones(LECCION)
-    render(<LessonSections intro={intro} secciones={secciones} />)
+    render(<LessonSections leccionId={7} intro={intro} secciones={secciones} />, {
+      wrapper: MemoryRouter,
+    })
     const errores = screen.getByRole('region', { name: 'Errores comunes' })
     expect(errores).toHaveAttribute('data-tipo', 'errores')
     expect(within(errores).getByRole('heading', { level: 2 })).toHaveTextContent('Errores comunes')
     // El comentario del bloque de codigo no se convirtio en encabezado.
     expect(screen.queryByRole('heading', { name: /esto es un comentario/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('ejemplos de la leccion', () => {
+  it('solo los bloques Python llevan "Probar en el editor", numerados en toda la leccion', () => {
+    const { intro, secciones } = partirEnSecciones(
+      ['```python', 'a = 1', '```', '## Uno', '```text', 'salida', '```', '```python', 'b = 2', '```'].join(
+        '\n'
+      )
+    )
+    const { container } = render(
+      <LessonSections leccionId={7} intro={intro} secciones={secciones} />,
+      { wrapper: MemoryRouter }
+    )
+    const enlaces = screen.getAllByRole('link', { name: 'Probar en el editor' })
+    expect(enlaces.map((e) => e.getAttribute('href'))).toEqual([
+      '/editor?leccion=7&ejemplo=0',
+      '/editor?leccion=7&ejemplo=1',
+    ])
+    expect(container.querySelector('#ejemplo-1')).toHaveTextContent('b = 2')
   })
 })

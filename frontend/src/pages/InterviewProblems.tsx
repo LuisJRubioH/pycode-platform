@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Briefcase, ArrowRight } from 'lucide-react'
+import { conDesde } from '../services/volver'
 import { api } from '../services/api'
 import { saveTutorContext } from '../services/tutorContext'
 import EloResultModal, { EloAttemptResult } from '../components/EloResultModal'
@@ -18,7 +19,8 @@ interface InterviewPuzzle {
 }
 
 const InterviewProblems: React.FC = () => {
-  const navigate = useNavigate()
+  // Al volver del tutor la URL dice que problema estaba abierto.
+  const pedido = useSearchParams()[0].get('problema')
   const [items, setItems] = useState<InterviewPuzzle[]>([])
   const [selected, setSelected] = useState<InterviewPuzzle | null>(null)
   const [answer, setAnswer] = useState('')
@@ -47,9 +49,9 @@ const InterviewProblems: React.FC = () => {
           return
         }
         const data = await res.json()
-        const loaded = data.items || []
+        const loaded: InterviewPuzzle[] = data.items || []
         setItems(loaded)
-        setSelected(loaded[0] || null)
+        setSelected(loaded.find((p) => String(p.id) === pedido) || loaded[0] || null)
       } catch (loadError) {
         console.error('Error loading interview problems:', loadError)
         setError('Hubo un problema de conexion al cargar esta seccion.')
@@ -59,7 +61,7 @@ const InterviewProblems: React.FC = () => {
     }
 
     load()
-  }, [])
+  }, [pedido])
 
   const submitAttempt = async () => {
     if (!selected || !answer.trim()) return
@@ -108,7 +110,6 @@ const InterviewProblems: React.FC = () => {
       level: 'interview',
       source: `interview:${selected.id}`,
     })
-    navigate('/tutor')
   }
 
   return (
@@ -197,10 +198,15 @@ const InterviewProblems: React.FC = () => {
                 >
                   {sending ? 'Evaluando...' : 'Evaluar con ELO'}
                 </button>
-                <button onClick={reviewWithTutor} className="btn-secondary">
+                <Link
+                  to={conDesde('/tutor', `/interview?problema=${selected.id}`)}
+                  onClick={reviewWithTutor}
+                  onAuxClick={reviewWithTutor}
+                  className="btn-secondary"
+                >
                   Revisar con tutor
                   <ArrowRight className="h-4 w-4 ml-2" />
-                </button>
+                </Link>
               </div>
 
               <PuzzleAttemptsList

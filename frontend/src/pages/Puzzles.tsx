@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BrainCircuit, CheckCircle2 } from 'lucide-react'
+import { conDesde } from '../services/volver'
 import { api } from '../services/api'
 import { getWithWake, WAKING_MESSAGE } from '../services/wake'
 import { saveTutorContext } from '../services/tutorContext'
@@ -21,8 +22,13 @@ interface Puzzle {
 }
 
 const Puzzles: React.FC = () => {
-  const navigate = useNavigate()
-  const [category, setCategory] = useState<'python' | 'numpy' | 'pandas'>('python')
+  // Al volver del tutor la URL dice que puzzle estaba abierto.
+  const [params] = useSearchParams()
+  const pedido = params.get('puzzle')
+  const [category, setCategory] = useState<'python' | 'numpy' | 'pandas'>(() => {
+    const c = params.get('categoria')
+    return c === 'numpy' || c === 'pandas' ? c : 'python'
+  })
   const [items, setItems] = useState<Puzzle[]>([])
   const [selected, setSelected] = useState<Puzzle | null>(null)
   const [answer, setAnswer] = useState('')
@@ -48,9 +54,9 @@ const Puzzles: React.FC = () => {
         }
 
         const data = await res.json()
-        const loadedItems = data.items || []
+        const loadedItems: Puzzle[] = data.items || []
         setItems(loadedItems)
-        setSelected(loadedItems[0] || null)
+        setSelected(loadedItems.find((p) => String(p.id) === pedido) || loadedItems[0] || null)
       } catch (loadError) {
         console.error('Error loading puzzles:', loadError)
         setError('Hubo un problema cargando puzzles. Intenta nuevamente.')
@@ -61,7 +67,7 @@ const Puzzles: React.FC = () => {
     }
 
     loadPuzzles()
-  }, [category])
+  }, [category, pedido])
 
   const submitAttempt = async () => {
     if (!selected || !answer.trim()) return
@@ -130,7 +136,6 @@ const Puzzles: React.FC = () => {
       level: selected.difficulty_label.toLowerCase(),
       source: `puzzle:${selected.id}`,
     })
-    navigate('/tutor')
   }
 
   return (
@@ -261,10 +266,15 @@ const Puzzles: React.FC = () => {
                 >
                   {sending ? 'Evaluando...' : 'Evaluar respuesta'}
                 </button>
-                <button onClick={sendToTutor} className="btn-secondary">
+                <Link
+                  to={conDesde('/tutor', `/puzzles?puzzle=${selected.id}&categoria=${category}`)}
+                  onClick={sendToTutor}
+                  onAuxClick={sendToTutor}
+                  className="btn-secondary"
+                >
                   Revisar con tutor
                   <ArrowRight className="h-4 w-4 ml-2" />
-                </button>
+                </Link>
               </div>
 
               <PuzzleAttemptsList

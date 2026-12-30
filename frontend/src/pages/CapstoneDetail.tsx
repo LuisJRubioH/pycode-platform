@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   CheckCircle2,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Markdown from '../components/Markdown'
+import { leerDesde } from '../services/volver'
 import { api } from '../services/api'
 import { getSandbox } from '../sandbox/PyodideSandbox'
 import { isSandboxInterruption } from '../services/codeRunner'
@@ -74,6 +75,9 @@ const TRACK_LABEL: Record<string, string> = {
 
 const CapstoneDetail: React.FC = () => {
   const { slug } = useParams()
+  // Con `desde`, el "Volver" lo pone el Layout hacia el origen real.
+  const [params] = useSearchParams()
+  const volverPropio = !leerDesde(params)
   const [capstone, setCapstone] = useState<CapstoneDetailPayload | null>(null)
   const [submission, setSubmission] = useState<SubmissionPayload | null>(null)
   const [loading, setLoading] = useState(true)
@@ -306,10 +310,12 @@ const CapstoneDetail: React.FC = () => {
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <Link to="/competencias" className="btn-secondary inline-flex">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Volver a competencias
-        </Link>
+        {volverPropio && (
+          <Link to="/competencias" className="btn-secondary inline-flex">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Volver a competencias
+          </Link>
+        )}
         {submissionBadge}
       </div>
 

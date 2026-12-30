@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { BrainCircuit, Filter, Gauge, ArrowRight, CheckCircle2, TestTube2 } from 'lucide-react'
 import { api } from '../services/api'
 import { getWithWake, WAKING_MESSAGE } from '../services/wake'
@@ -58,8 +58,13 @@ const difficultyStyle: Record<string, string> = {
 }
 
 const Challenges: React.FC = () => {
-  const navigate = useNavigate()
-  const [filter, setFilter] = useState<'all' | 'easy' | 'medium' | 'hard'>('all')
+  // Al volver del editor la URL dice el reto abierto y el filtro.
+  const [params] = useSearchParams()
+  const pedido = useRef(params.get('reto'))
+  const [filter, setFilter] = useState<'all' | 'easy' | 'medium' | 'hard'>(() => {
+    const d = params.get('dificultad')
+    return d === 'easy' || d === 'medium' || d === 'hard' ? d : 'all'
+  })
   const [search, setSearch] = useState('')
   const [recommendedDifficulty, setRecommendedDifficulty] = useState('easy')
   const [items, setItems] = useState<ChallengeSummary[]>([])
@@ -88,8 +93,9 @@ const Challenges: React.FC = () => {
         setRecommendedDifficulty(listData.recommended_difficulty || 'easy')
 
         const firstItem = listData.items?.[0]
-        if (firstItem) {
-          const detailRes = await api.get(`/challenges/${firstItem.id}`)
+        const abrir = pedido.current ?? firstItem?.id
+        if (abrir) {
+          const detailRes = await api.get(`/challenges/${abrir}`)
           if (detailRes.ok) {
             setSelected(await detailRes.json())
           }
@@ -131,11 +137,8 @@ const Challenges: React.FC = () => {
   // reconstruye ESTA misma lista y puede ofrecer Anterior/Siguiente sin que el
   // alumno tenga que volver aqui. Sin el, "siguiente reto" no significaria
   // nada, porque la lista depende de lo que estuviera filtrado.
-  const solveInEditor = () => {
-    if (!selected) return
-    const lista = filter === 'all' ? '' : `&dificultad=${filter}`
-    navigate(`/editor?challenge=${selected.id}${lista}`)
-  }
+  const urlEnEditor = (id: number) =>
+    `/editor?challenge=${id}${filter === 'all' ? '' : `&dificultad=${filter}`}`
 
   // El estado de hecho sale de la progresion (retos por niveles) o del listado
   // (retos sueltos). Ya no hay boton para marcarlo: se marca al pasar sus tests.
@@ -164,7 +167,10 @@ const Challenges: React.FC = () => {
           {(['all', 'easy', 'medium', 'hard'] as const).map((value) => (
             <button
               key={value}
-              onClick={() => setFilter(value)}
+              onClick={() => {
+                pedido.current = null
+                setFilter(value)
+              }}
               className={`px-3 py-2 rounded-lg text-sm transition-colors ${
                 filter === value ? 'bg-primary-600 text-white' : 'text-slate-600 hover:bg-slate-100'
               }`}
@@ -318,10 +324,10 @@ const Challenges: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button onClick={solveInEditor} className="btn-primary">
+                <Link to={urlEnEditor(selected.id)} className="btn-primary">
                   {isSelectedCompleted ? 'Volver a resolverlo' : 'Resolver en el editor'}
                   <ArrowRight className="h-4 w-4 ml-2" />
-                </button>
+                </Link>
                 {isSelectedCompleted && (
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
                     <CheckCircle2 className="h-4 w-4" />

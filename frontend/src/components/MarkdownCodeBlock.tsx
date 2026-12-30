@@ -1,5 +1,7 @@
-import React, { useRef, useState } from 'react'
+import React, { useContext, useRef, useState } from 'react'
+import type { Element } from 'hast'
 import { Check, Copy } from 'lucide-react'
+import { AccionBloque } from './accionBloque'
 
 /**
  * Reemplaza el `<pre>` que genera react-markdown para añadirle un boton de
@@ -9,12 +11,14 @@ import { Check, Copy } from 'lucide-react'
  * y no `innerText` porque dentro de un `<pre>` dan el mismo resultado y
  * `textContent` no depende del layout (ni falta en jsdom).
  */
-const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
+const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement> & { node?: Element }> = ({
   children,
+  node,
   ...props
 }) => {
   const preRef = useRef<HTMLPreElement>(null)
   const [copied, setCopied] = useState(false)
+  const accion = useContext(AccionBloque)?.(node?.position?.start.line ?? 0)
 
   const copy = async () => {
     const code = preRef.current?.textContent ?? ''
@@ -28,7 +32,8 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
   }
 
   return (
-    <div className="group relative not-prose my-6">
+    <div id={accion?.id} className="not-prose my-6 scroll-mt-4">
+      <div className="group relative">
       <pre
         ref={preRef}
         {...props}
@@ -48,6 +53,8 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
           <Copy className="h-4 w-4" />
         )}
       </button>
+      </div>
+      {accion?.contenido}
     </div>
   )
 }

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Circle, ArrowRight, Trophy } from 'lucide-react'
+import { useIrAlAncla } from '../services/useIrAlAncla'
+import { conDesde } from '../services/volver'
 import { api } from '../services/api'
 
 interface CompetencyLesson {
@@ -171,6 +173,8 @@ const Competencies: React.FC = () => {
     }
   }, [])
 
+  useIrAlAncla(!loading)
+
   const sorted = useMemo(() => {
     const indexOf = (cat: string) => {
       const i = ORDER.indexOf(cat)
@@ -225,7 +229,7 @@ const Competencies: React.FC = () => {
           </p>
         </div>
         <Link
-          to="/capstones/track-1-cli-ventas"
+          to={conDesde('/capstones/track-1-cli-ventas', '/competencias')}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-medium shadow-sm transition-colors"
         >
           <Trophy className="h-4 w-4" />
@@ -298,7 +302,11 @@ const Competencies: React.FC = () => {
               ? Math.round((comp.lessons_completed / comp.lessons_total) * 100)
               : 0
             return (
-              <article key={comp.category} className="card p-5 flex flex-col">
+              <article
+                key={comp.category}
+                id={`competencia-${comp.category}`}
+                className="card p-5 flex flex-col scroll-mt-4"
+              >
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-lg font-semibold text-slate-900">
                     {labelFor(comp.category)}
@@ -324,7 +332,7 @@ const Competencies: React.FC = () => {
                   {comp.lessons.map((lesson) => (
                     <li key={lesson.id}>
                       <Link
-                        to={`/lessons/${lesson.id}`}
+                        to={conDesde(`/lessons/${lesson.id}`, `/competencias#competencia-${comp.category}`)}
                         className="flex items-start gap-2 group rounded p-1 -m-1 hover:bg-slate-50"
                       >
                         {lesson.completed ? (
@@ -349,7 +357,10 @@ const Competencies: React.FC = () => {
 
                 {comp.lessons[0] && (
                   <Link
-                    to={`/lessons/${comp.lessons.find((l) => !l.completed)?.id ?? comp.lessons[0].id}`}
+                    to={conDesde(
+                      `/lessons/${comp.lessons.find((l) => !l.completed)?.id ?? comp.lessons[0].id}`,
+                      `/competencias#competencia-${comp.category}`
+                    )}
                     className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:text-primary-800"
                   >
                     {comp.lessons_completed === comp.lessons_total

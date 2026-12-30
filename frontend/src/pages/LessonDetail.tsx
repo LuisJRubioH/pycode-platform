@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Code2 } from 'lucide-react'
 import Markdown from '../components/Markdown'
 import { LessonIndex, LessonSections } from '../components/LessonContent'
 import { partirEnSecciones } from '../components/lessonSecciones'
+import { useIrAlAncla } from '../services/useIrAlAncla'
+import { conDesde, leerDesde } from '../services/volver'
 import { api } from '../services/api'
 import { saveTutorContext } from '../services/tutorContext'
 import ExerciseRunner from '../components/track0/ExerciseRunner'
@@ -44,7 +46,8 @@ interface LessonDetailPayload {
 
 const LessonDetail: React.FC = () => {
   const { lessonId } = useParams()
-  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const desde = leerDesde(params)?.ruta ?? null
   const [lesson, setLesson] = useState<LessonDetailPayload | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -82,6 +85,9 @@ const LessonDetail: React.FC = () => {
     loadLesson()
   }, [loadLesson])
 
+  // Al volver del editor: hasta el ejemplo o el ejercicio del que se salio.
+  useIrAlAncla(!loading && lesson?.id)
+
   // Guarda el contexto que consume la página del tutor. El editor ya no lo
   // necesita: recibe la lección y el ejercicio activo por la URL.
   const rememberForTutor = (exercise: LessonExercise) => {
@@ -101,12 +107,6 @@ const LessonDetail: React.FC = () => {
       exercise_id: exercise.id,
       track: lesson.track,
     })
-  }
-
-  const practiceExercise = (exercise: LessonExercise) => {
-    if (!lesson) return
-    rememberForTutor(exercise)
-    navigate(`/editor?lesson=${lesson.id}&exercise=${exercise.id}`)
   }
 
   if (loading) {
@@ -145,10 +145,12 @@ const LessonDetail: React.FC = () => {
         </div>
       </div>
 
-      <Link to="/lessons" className="btn-secondary inline-flex">
-        <ArrowLeft className="h-4 w-4 mr-2" />
-        Volver al listado
-      </Link>
+      {!desde && (
+        <Link to="/lessons" className="btn-secondary inline-flex">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Volver al listado
+        </Link>
+      )}
 
       {/* Indice a la izquierda en pantallas anchas; en moviles va arriba,
           plegado. La columna de texto sigue centrada con la medida de `prose`
@@ -164,7 +166,7 @@ const LessonDetail: React.FC = () => {
         />
         <div className="space-y-8 min-w-0">
           <div className="card p-6 sm:p-8">
-            <LessonSections intro={partes.intro} secciones={partes.secciones} />
+            <LessonSections leccionId={lesson.id} intro={partes.intro} secciones={partes.secciones} />
           </div>
 
           <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
@@ -175,7 +177,10 @@ const LessonDetail: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 {lesson.exercises.map((exercise) => (
-                  <div key={exercise.id} className="rounded-xl border border-linea p-4 bg-fondo">
+                  <div
+                    key={exercise.id}
+                    id={`ejercicio-${exercise.id}`}
+                    className="scroll-mt-6 rounded-xl border border-linea p-4 bg-fondo">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <h3 className="text-lg font-semibold text-texto flex items-center gap-2">
                         <BookOpen className="h-4 w-4 text-enlace" />
@@ -218,36 +223,43 @@ const LessonDetail: React.FC = () => {
                           completed={exercise.completed}
                           onCompleted={() => loadLesson({ silencioso: true })}
                         />
-                        <button
-                          onClick={() => {
-                            rememberForTutor(exercise)
-                            navigate('/tutor')
-                          }}
+                        <Link
+                          to={conDesde(
+                            '/tutor',
+                            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
+                          )}
+                          onClick={() => rememberForTutor(exercise)}
+                          onAuxClick={() => rememberForTutor(exercise)}
                           className="btn-secondary mt-3"
                         >
                           Revisar con tutor
                           <ArrowRight className="h-4 w-4 ml-2" />
-                        </button>
+                        </Link>
                       </div>
                     ) : (
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button
-                          onClick={() => practiceExercise(exercise)}
+                        <Link
+                          to={conDesde(`/editor?lesson=${lesson.id}&exercise=${exercise.id}`, desde)}
+                          // Tambien con el clic de la rueda, que abre otra pestana.
+                          onClick={() => rememberForTutor(exercise)}
+                          onAuxClick={() => rememberForTutor(exercise)}
                           className={exercise.completed ? 'btn-secondary' : 'btn-primary'}
                         >
                           <Code2 className="h-4 w-4 mr-2" />
                           {exercise.completed ? 'Revisar' : 'Practicar en editor'}
-                        </button>
-                        <button
-                          onClick={() => {
-                            rememberForTutor(exercise)
-                            navigate('/tutor')
-                          }}
+                        </Link>
+                        <Link
+                          to={conDesde(
+                            '/tutor',
+                            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
+                          )}
+                          onClick={() => rememberForTutor(exercise)}
+                          onAuxClick={() => rememberForTutor(exercise)}
                           className="btn-secondary"
                         >
                           Revisar con tutor
                           <ArrowRight className="h-4 w-4 ml-2" />
-                        </button>
+                        </Link>
                       </div>
                     )}
                   </div>
