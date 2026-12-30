@@ -14742,7 +14742,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "inalcanzable",
                         "code": (
-                            "assert arboles_necesarios(0.5, 0.5) is None and arboles_necesarios(0.5, 0.4) is None"
+                            "assert arboles_necesarios(0.5, 0.5) is None and arboles_necesarios(0.5, 0.4) is None and arboles_necesarios(0.5, 0.75) == 2"
                         ),
                     },
                     {
@@ -18634,9 +18634,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "no modifica theta",
                         "code": (
                             "import numpy as np\n"
-                            "t = np.array([0.5, 0.5])\n"
-                            "grad_central(lambda v: v[0] * v[1], t)\n"
-                            "assert np.allclose(t, [0.5, 0.5])"
+                            "t = np.array([0.5, 2.0])\n"
+                            "g = grad_central(lambda v: v[0] * v[1], t)\n"
+                            "assert np.allclose(g, [2.0, 0.5], atol=1e-6)\n"
+                            "assert np.allclose(t, [0.5, 2.0])"
                         ),
                     },
                     {
