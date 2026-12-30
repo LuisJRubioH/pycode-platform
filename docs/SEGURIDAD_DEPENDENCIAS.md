@@ -3,7 +3,10 @@
 Criterio de priorización P1-P4 de PyCode y la clasificación de las alertas
 abiertas. **Triaje: 2026-09-03 (35 alertas). Aplicado el 2026-09-13**: de 34
 abiertas ese día quedan las 2 de `react-router` aceptadas como P4 (ver
-"Estado tras aplicar", al final).
+"Estado tras aplicar").
+
+**Estado vigente: 2026-12-29, 7 alertas abiertas** (ver el triaje de esa fecha, al
+final). Las secciones anteriores son el historial de cada triaje.
 
 Regenerar el inventario:
 
@@ -42,13 +45,15 @@ del alumno.
 
 - **Ningún módulo del backend importa PIL** (`from PIL` / `import PIL`: 0
   resultados) y **no hay un solo endpoint que acepte ficheros**
-  (`UploadFile`/`File(`: 0 resultados). `pillow==12.2.0` está pineado porque
+  (`UploadFile`/`File(`: 0 resultados). `pillow` (hoy `13.0.0`) está pineado porque
   `reportlab` lo pide para los certificados PDF, que se generan desde plantillas
   propias. **Ninguna imagen de origen no confiable llega a Pillow.**
 - El frontend es una **SPA sin SSR**, así que el fallo de hidratación SSR de
   `react-router` (#93) no tiene ruta de ejecución.
-- **Ninguna navegación toma su destino de entrada del usuario**: todos los
-  `navigate()` usan rutas literales o ids numéricos, y el único
+- **Ninguna navegación toma su destino de entrada del usuario**: los destinos de
+  `navigate()`, `<Link>` y `<Navigate>` son literales o empiezan por un prefijo
+  fijo (`/lessons/`, `/editor?`, `/capstones/`, `/referencia/`), completado con
+  ids, slugs de la API o el filtro de retos; la única asignación a
   `window.location.href` es `'/login'`. Los open redirect (#92, #94) no tienen
   por dónde entrar hoy. Revisado de nuevo el 2026-09-13 al añadir el modo reto
   del editor: `?lesson=`, `?exercise=` y `?challenge=` se leen como **ids para
@@ -101,6 +106,7 @@ un atacante ya controlase la entrada del build.
 > navegación cuyo destino venga de la URL o del usuario (un `?next=`, un
 > `returnTo`, un deep-link de vuelta tras login). Ahí la migración a
 > `react-router` 7.x deja de ser opcional. Revisar esta nota al tocar el routing.
+> Desde el 2026-12-29 hay un segundo disparador (ruta comodín): ver el final.
 
 ## Acciones (aplicadas el 2026-09-13 salvo la 4)
 
@@ -168,7 +174,7 @@ Ninguna tiene parche sin versión mayor, y ninguna es P1.
 | Grupo | Avisos | Alcance | Prioridad | Acción |
 |---|---|---|---|---|
 | **Cadena de ESLint 8**: `eslint`, `@eslint/eslintrc`, `@humanwhocodes/config-array`, `@eslint-community/eslint-utils`, `@typescript-eslint/*` (5), `eslint-plugin-react-refresh`, `file-entry-cache`, `flat-cache`, `rimraf`, `glob`, `minimatch` | 15 | Solo lint, local y CI. No viaja al navegador ni a Render. | P3 | Migrar a **ESLint 9 + flat config** (`eslint.config.js`), `eslint-plugin-react-hooks` 5+ y `eslint-plugin-react-refresh` 0.5 (Dependabot ya tiene ramas abiertas para estos dos). Una rama propia; criterio de cierre: `npm run lint` con `--max-warnings 0` sin desactivar reglas para pasar. |
-| **`@tailwindcss/typography` → `postcss-selector-parser` 6.0.10** | 2 | Build CSS con selectores propios, no entrada externa. | P4 | Sin parche: la 0.5.20 es la última y fija 6.0.10. `npm audit` propone *bajar* a 0.5.4, que es peor. Reabrir cuando salga una typography que suba la dependencia, o al migrar a Tailwind 4. |
+| **`@tailwindcss/typography` → `postcss-selector-parser` 6.0.10** | 2 | Build CSS con selectores propios, no entrada externa. | P4 | **Resuelto el 2026-12-29** con un `overrides` (ver el final). Entonces constaba como sin parche: la 0.5.20 fija 6.0.10. |
 | **`react-router` / `react-router-dom` 6.30.6** | 2 | Llega al navegador, pero sin ruta explotable (SPA sin SSR; ninguna navegación usa destino del usuario). | P4 | Siguen siendo #93/#94. Migrar a 7.18+ **solo** si se cumple el disparador de arriba, o como tarea propia con recorrido E2E del editor (modo lección y modo reto). |
 
 Orden propuesto: (1) migración de ESLint 9, que se lleva 15 de 19 de una vez;
@@ -200,3 +206,36 @@ Verificado: 288/288 tests de backend, `black --check`, `flake8`, el guard
 anti-SQLi y `pip-audit` sin hallazgos **en los dos archivos**. En local: registro,
 login, refresh con rotación (el refresh reutilizado da 401), firma manipulada
 → 401 y logout.
+
+## Triaje 2026-12-29 (7 alertas abiertas en Dependabot)
+
+| Alerta | Paquete | Aviso | Corregida en | Prioridad | Estado y alcance |
+|---|---|---|---|---|---|
+| #179 (high) | `react-router` 6.30.6 | GHSA-x8j4-g9rr-8j87, ReDoS en `matchPath`/`matchRoutes` | 7.18.3 | P4 con disparador | Hoy no explotable: no hay ninguna ruta comodín. Ver la medición abajo. |
+| #94 | `react-router` | GHSA-wrjc-x8rr-h8h6, open redirect con backslash en `<Link>`/`useNavigate` | 7.18.0 | P4 | Destinos literales o con prefijo fijo. |
+| #178 | `react-router` | GHSA-7m2v-44vx-v55w, open redirect con tabulador en `redirect()` | 7.18.3 | P4 | No se usa `redirect()`; modo declarativo (`BrowserRouter` + `<Routes>`). |
+| #93 | `react-router` | GHSA-337j-9hxr-rhxg, `deserializeErrors()` en hidratación SSR | 7.18.0 | P4 | No hay SSR. |
+| #193, #176 | `postcss-selector-parser` | GHSA-67xj-gfww-g738 y GHSA-rj75-hqrm-r3gf, complejidad cuadrática | 6.1.6 cubre las dos | P4 -> **resuelto** | Solo build. |
+| #189 | `pillow` 13.0.0 | GHSA-rr9w-vmjp-9cg9 | sin versión corregida | P4 | No se usa `ImageMath` ni en el backend ni en `reportlab` 4.5.1, y no entra ninguna imagen externa. Reabrir cuando haya parche, o si se usa `ImageMath` o se aceptan imágenes. |
+
+**`postcss-selector-parser`**: se consideraba P4 "sin parche" porque
+`@tailwindcss/typography` 0.5.20 fija la 6.0.10. Resuelto con un `overrides` en
+`frontend/package.json` que sube solo la copia de typography a `^6.1.6`. El CSS
+que genera `npm run build` es idéntico byte a byte antes y después. Quitar el
+override cuando typography suba su dependencia.
+
+**Medición del ReDoS** (`matchRoutes`, URL con 30.000 barras): 4-11 ms con las
+rutas reales de `App.tsx`; unos 1.170 ms añadiendo `path="*"`.
+
+> **Regla: NO añadir una ruta comodín `path="*"`** (por ejemplo, una página 404)
+> hasta migrar a `react-router` 7.
+
+**Plan de migración**: `react-router` 7.18.8 en una rama aparte, con recorrido del
+editor (modo lección y modo reto). Exige Node >= 20 y React >= 18; React ya
+cumple (18), la versión de Node de Vercel **está sin comprobar**.
+
+`npm audit` tras el cambio: 4 avisos. Dos son `react-router` y
+`react-router-dom`; los otros dos son
+`parse5` y `jsdom`, que lo arrastra (GHSA-wp8c-jm64-5g84): `jsdom` es solo
+entorno de tests, P3, pendiente. La cadena de ESLint 8 del 2026-11-03 ya no
+aparece en la auditoría.
