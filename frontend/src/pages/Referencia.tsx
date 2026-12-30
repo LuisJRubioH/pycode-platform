@@ -80,7 +80,7 @@ export default function Referencia() {
         </button>
       </div>
     ) : (
-      <div role="status" className="card p-6 text-sm text-slate-500">
+      <div role="status" className="card p-6 text-sm text-texto-suave">
         Cargando la referencia...
       </div>
     )
@@ -140,21 +140,21 @@ export default function Referencia() {
         ) : tema ? (
           datos ? (
             <div className="space-y-3">
-              <h1 className="text-2xl font-bold text-slate-900">{datos.tema.titulo}</h1>
+              <h1 className="text-2xl font-bold text-texto">{datos.tema.titulo}</h1>
               <Texto>{datos.tema.resumen}</Texto>
-              <p className="text-sm text-slate-600">Elige una entrada en el índice.</p>
+              <p className="text-sm text-texto-suave">Elige una entrada en el índice.</p>
             </div>
           ) : (
             !error && (
-              <p role="status" className="text-sm text-slate-500">
+              <p role="status" className="text-sm text-texto-suave">
                 Cargando...
               </p>
             )
           )
         ) : (
           <div className="space-y-3">
-            <h1 className="text-3xl font-bold text-slate-900">Referencia de Python</h1>
-            <p className="text-slate-600">
+            <h1 className="text-3xl font-bold text-texto">Referencia de Python</h1>
+            <p className="text-texto-suave">
               Consulta cada estructura con sus métodos, ejemplos y salida. Elige un tema en el
               índice o busca por nombre.
             </p>

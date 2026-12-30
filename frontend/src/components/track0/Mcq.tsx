@@ -11,18 +11,18 @@ const Mcq: React.FC<PropsTipo<SpecMcq>> = ({ spec, valor, onChange, deshabilitad
   return (
     <div className="mt-3">
       {spec.pseudocodigo && (
-        <pre className="text-xs bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto">
+        <pre className="text-xs bg-tablero text-texto-tablero rounded-lg p-3 overflow-x-auto">
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
-      {spec.pregunta && <p className="text-sm text-slate-700 mt-2">{spec.pregunta}</p>}
+      {spec.pregunta && <p className="text-sm text-texto mt-2">{spec.pregunta}</p>}
 
       <div className="mt-2 space-y-2">
         {(spec.opciones || []).map((opcion, i) => (
           <label
             key={opcion}
             className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm cursor-pointer ${
-              elegida === i ? 'border-primary-400 bg-primary-50' : 'border-slate-200'
+              elegida === i ? 'border-principal bg-superficie-2' : 'border-linea'
             } ${deshabilitado ? 'cursor-default opacity-70' : ''}`}
           >
             <input
@@ -32,7 +32,7 @@ const Mcq: React.FC<PropsTipo<SpecMcq>> = ({ spec, valor, onChange, deshabilitad
               disabled={deshabilitado}
               onChange={() => onChange({ opcion: i })}
             />
-            <span className="text-slate-700">{opcion}</span>
+            <span className="text-texto">{opcion}</span>
           </label>
         ))}
       </div>

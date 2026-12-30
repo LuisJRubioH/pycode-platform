@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Lock, ShieldCheck, Check, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { errorDesdeRespuesta, ErrorDeApi } from '../services/erroresApi'
 
 const PASSWORD_MIN = 8
@@ -18,7 +18,7 @@ const Requisito: React.FC<{ cumplido: boolean; children: React.ReactNode }> = ({
   cumplido,
   children,
 }) => (
-  <li className={`flex items-center gap-2 ${cumplido ? 'text-green-700' : 'text-slate-500'}`}>
+  <li className={`flex items-center gap-2 ${cumplido ? 'text-exito' : 'text-texto-suave'}`}>
     {cumplido ? (
       <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
     ) : (
@@ -48,7 +48,7 @@ const ResetPassword: React.FC = () => {
       <div className="max-w-md mx-auto">
         <div className="card p-8 text-center space-y-4">
           <h1 className="text-2xl font-bold">Enlace incompleto</h1>
-          <p className="text-slate-600">
+          <p className="text-texto-suave">
             Este enlace de recuperación no trae el código. Copia la dirección
             entera desde el correo, o pide uno nuevo.
           </p>
@@ -105,13 +105,10 @@ const ResetPassword: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto">
-      <div className="card p-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-full mb-4">
-            <ShieldCheck className="h-6 w-6 text-primary-600" />
-          </div>
+      <div className="card p-6 sm:p-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold">Elige una contraseña nueva</h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-texto-suave mt-2">
             Al guardarla se cerrarán las sesiones abiertas en otros
             dispositivos.
           </p>
@@ -120,7 +117,7 @@ const ResetPassword: React.FC = () => {
         {error && (
           <div
             role="alert"
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-6 space-y-2"
+            className="bg-error-fondo border border-error text-error px-4 py-3 rounded-md mb-6 space-y-2"
           >
             <p>{error}</p>
             <Link to="/forgot-password" className="underline font-medium">
@@ -133,10 +130,9 @@ const ResetPassword: React.FC = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Lock className="h-4 w-4" />
                 Contraseña nueva
               </span>
             </label>
@@ -148,7 +144,7 @@ const ResetPassword: React.FC = () => {
                 setPassword(e.target.value)
                 setErrorPassword('')
               }}
-              className={`input ${errorPassword ? 'border-red-400' : ''}`}
+              className={`input ${errorPassword ? 'border-error' : ''}`}
               placeholder="••••••••"
               autoComplete="new-password"
               aria-invalid={Boolean(errorPassword)}
@@ -166,7 +162,7 @@ const ResetPassword: React.FC = () => {
               </Requisito>
             </ul>
             {errorPassword && (
-              <p role="alert" className="mt-2 text-sm text-red-700">
+              <p role="alert" className="mt-2 text-sm text-error">
                 {errorPassword}
               </p>
             )}
@@ -175,10 +171,9 @@ const ResetPassword: React.FC = () => {
           <div>
             <label
               htmlFor="confirmacion"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Lock className="h-4 w-4" />
                 Repite la contraseña
               </span>
             </label>
@@ -190,14 +185,14 @@ const ResetPassword: React.FC = () => {
                 setConfirmacion(e.target.value)
                 setErrorConfirmacion('')
               }}
-              className={`input ${errorConfirmacion ? 'border-red-400' : ''}`}
+              className={`input ${errorConfirmacion ? 'border-error' : ''}`}
               placeholder="••••••••"
               autoComplete="new-password"
               aria-invalid={Boolean(errorConfirmacion)}
               aria-describedby={errorConfirmacion ? 'error-confirm' : undefined}
             />
             {errorConfirmacion && (
-              <p id="error-confirm" role="alert" className="mt-2 text-sm text-red-700">
+              <p id="error-confirm" role="alert" className="mt-2 text-sm text-error">
                 {errorConfirmacion}
               </p>
             )}

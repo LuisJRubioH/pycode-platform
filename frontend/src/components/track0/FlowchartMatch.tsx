@@ -38,12 +38,12 @@ const FlowchartMatch: React.FC<PropsTipo<SpecFlowchartMatch>> = ({
 
   return (
     <div className="mt-3">
-      {spec.ayuda && <p className="text-xs text-slate-500">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave">{spec.ayuda}</p>}
 
       <div className="mt-3 flex flex-wrap gap-6">
         {diagramas.map((diagrama, i) => (
           <div key={i} className="min-w-[16rem]">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-texto-suave uppercase tracking-wide">
               Diagrama {LETRAS[i]}
             </p>
             <Flowchart
@@ -59,20 +59,20 @@ const FlowchartMatch: React.FC<PropsTipo<SpecFlowchartMatch>> = ({
           <div
             key={fragmento.etiqueta}
             className={`rounded-lg border p-3 ${
-              detalle?.posicion === i ? 'border-rose-400 bg-rose-50' : 'border-slate-200'
+              detalle?.posicion === i ? 'border-error bg-error-fondo' : 'border-linea'
             }`}
           >
-            <pre className="text-xs bg-slate-900 text-slate-100 rounded p-2 overflow-x-auto">
+            <pre className="text-xs bg-tablero text-texto-tablero rounded p-2 overflow-x-auto">
               <code>{fragmento.codigo}</code>
             </pre>
             <label className="mt-2 flex items-center gap-2 text-sm">
-              <span className="text-slate-600">{fragmento.etiqueta} se corresponde con el</span>
+              <span className="text-texto-suave">{fragmento.etiqueta} se corresponde con el</span>
               <select
                 aria-label={fragmento.etiqueta}
                 value={asignaciones[i] ?? ''}
                 disabled={deshabilitado}
                 onChange={(e) => elegir(i, e.target.value)}
-                className="rounded border border-slate-300 px-2 py-1 text-sm disabled:bg-slate-100"
+                className="rounded border border-borde-control bg-superficie px-2 py-1 text-sm disabled:bg-superficie-2"
               >
                 <option value="">elige...</option>
                 {diagramas.map((_, k) => (

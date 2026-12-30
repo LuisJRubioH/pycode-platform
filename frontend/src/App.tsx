@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast'
 import Layout from './components/Layout'
 import RequiereRuta from './components/RequiereRuta'
 import { useAuthStore } from './stores/authStore'
+import { iniciarTema, useTemaStore } from './stores/temaStore'
 import './index.css'
 
 // Cada pagina se descarga al visitarla. Antes todo iba en un unico JS de
@@ -30,7 +31,7 @@ const Referencia = lazy(() => import('./pages/Referencia'))
 
 function CargandoPagina() {
   return (
-    <div role="status" className="card p-6 text-sm text-slate-500">
+    <div role="status" className="card p-6 text-sm text-texto-suave">
       Cargando...
     </div>
   )
@@ -54,8 +55,8 @@ class LimiteDePagina extends Component<{ children: ReactNode }, { error: boolean
     if (!this.state.error) return this.props.children
     return (
       <div role="alert" className="card p-6 space-y-3">
-        <p className="font-semibold text-slate-900">No se pudo cargar esta pagina.</p>
-        <p className="text-sm text-slate-600">
+        <p className="font-semibold text-texto">No se pudo cargar esta pagina.</p>
+        <p className="text-sm text-texto-suave">
           Puede que se haya publicado una version nueva de PyCode o que falle la conexion.
         </p>
         <button onClick={() => window.location.reload()} className="btn-primary">
@@ -93,7 +94,16 @@ const paginaConRuta = (clave: string, Pagina: React.ComponentType) => (
   <RequiereRuta key={clave}>{pagina(Pagina)}</RequiereRuta>
 )
 
+// Paginas que aun usan colores fijos: se muestran siempre en claro para que en
+// modo oscuro no queden ilegibles. Quitar de aqui al convertirlas.
+const paginaClara = (Pagina: React.ComponentType) => (
+  <div className="tema-claro rounded-lg p-2 sm:p-4">{pagina(Pagina)}</div>
+)
+
 function App() {
+  useEffect(() => iniciarTema(), [])
+  const modo = useTemaStore((s) => s.modo)
+
   // Tras recargar solo quedan los tokens: se pide el usuario una vez.
   useEffect(() => {
     void useAuthStore.getState().checkAuth()
@@ -101,7 +111,15 @@ function App() {
 
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style:
+            modo === 'oscuro'
+              ? { background: 'var(--superficie-2)', color: 'var(--texto)' }
+              : undefined,
+        }}
+      />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={pagina(Home)} />
@@ -115,13 +133,13 @@ function App() {
           <Route path="lessons" element={paginaConRuta('lessons', Lessons)} />
           <Route path="lessons/:lessonId" element={pagina(LessonDetail)} />
           <Route path="referencia/:tema?/:entrada?" element={pagina(Referencia)} />
-          <Route path="competencias" element={pagina(Competencies)} />
-          <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
-          <Route path="verify/:code" element={pagina(CertificateVerify)} />
-          <Route path="challenges" element={pagina(Challenges)} />
-          <Route path="puzzles" element={pagina(Puzzles)} />
-          <Route path="interview" element={pagina(InterviewProblems)} />
-          <Route path="tutor" element={pagina(TutorChat)} />
+          <Route path="competencias" element={paginaClara(Competencies)} />
+          <Route path="capstones/:slug" element={paginaClara(CapstoneDetail)} />
+          <Route path="verify/:code" element={paginaClara(CertificateVerify)} />
+          <Route path="challenges" element={paginaClara(Challenges)} />
+          <Route path="puzzles" element={paginaClara(Puzzles)} />
+          <Route path="interview" element={paginaClara(InterviewProblems)} />
+          <Route path="tutor" element={paginaClara(TutorChat)} />
         </Route>
       </Routes>
     </>

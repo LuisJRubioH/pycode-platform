@@ -71,6 +71,19 @@ async function colores(page: Page, textos: string[]) {
 const esperarColores = (page: Page, esperados: Record<string, string>) =>
   expect.poll(() => colores(page, Object.keys(esperados))).toEqual(esperados)
 
+// Sin tema elegido el editor acompana al modo: estos casos miden One Dark.
+test.use({ colorScheme: 'dark' })
+
+test.describe('en modo claro', () => {
+  test.use({ colorScheme: 'light' })
+
+  test('sin tema elegido el editor usa Claro', async ({ page }) => {
+    await page.goto('/editor')
+    await escribirModelo(page, CODIGO)
+    await esperarColores(page, { def: 'rgb(0, 0, 255)', '# promedio': 'rgb(0, 128, 0)' })
+  })
+})
+
 test('cada categoria tiene su color, en frio y al volver al editor', async ({ page }) => {
   await page.goto('/editor')
   await escribirModelo(page, CODIGO)

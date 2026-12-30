@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { UserPlus, Mail, Lock, User, Check, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { ErrorDeApi, type ErroresPorCampo } from '../services/erroresApi'
 
@@ -38,7 +38,7 @@ const Requisito: React.FC<{ cumplido: boolean; children: React.ReactNode }> = ({
   cumplido,
   children,
 }) => (
-  <li className={`flex items-center gap-2 ${cumplido ? 'text-green-700' : 'text-slate-500'}`}>
+  <li className={`flex items-center gap-2 ${cumplido ? 'text-exito' : 'text-texto-suave'}`}>
     {cumplido ? (
       <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
     ) : (
@@ -117,13 +117,10 @@ const Register: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto">
-      <div className="card p-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-full mb-4">
-            <UserPlus className="h-6 w-6 text-primary-600" />
-          </div>
+      <div className="card p-6 sm:p-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold">Crear Cuenta</h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-texto-suave mt-2">
             Comienza tu viaje de aprendizaje Python
           </p>
         </div>
@@ -131,7 +128,7 @@ const Register: React.FC = () => {
         {error && (
           <div
             role="alert"
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-6"
+            className="bg-error-fondo border border-error text-error px-4 py-3 rounded-md mb-6"
           >
             {error}
           </div>
@@ -141,10 +138,9 @@ const Register: React.FC = () => {
           <div>
             <label
               htmlFor="username"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <User className="h-4 w-4" />
                 Nombre de usuario
               </span>
             </label>
@@ -153,7 +149,7 @@ const Register: React.FC = () => {
               type="text"
               value={formData.username}
               onChange={(e) => actualizar('username', e.target.value)}
-              className={`input ${errores.username ? 'border-red-400' : ''}`}
+              className={`input ${errores.username ? 'border-error' : ''}`}
               placeholder="tu_usuario"
               aria-invalid={Boolean(errores.username)}
               aria-describedby={
@@ -161,11 +157,11 @@ const Register: React.FC = () => {
               }
             />
             {errores.username ? (
-              <p id="error-username" role="alert" className="mt-2 text-sm text-red-700">
+              <p id="error-username" role="alert" className="mt-2 text-sm text-error">
                 {errores.username}
               </p>
             ) : (
-              <p id="ayuda-username" className="mt-2 text-xs text-slate-500">
+              <p id="ayuda-username" className="mt-2 text-xs text-texto-suave">
                 Entre {USERNAME_MIN} y {USERNAME_MAX} caracteres. Solo letras sin
                 tilde, números, guion bajo (_) y guion (-).
               </p>
@@ -175,10 +171,9 @@ const Register: React.FC = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
                 Email
               </span>
             </label>
@@ -187,14 +182,14 @@ const Register: React.FC = () => {
               type="email"
               value={formData.email}
               onChange={(e) => actualizar('email', e.target.value)}
-              className={`input ${errores.email ? 'border-red-400' : ''}`}
+              className={`input ${errores.email ? 'border-error' : ''}`}
               placeholder="tu@email.com"
               required
               aria-invalid={Boolean(errores.email)}
               aria-describedby={errores.email ? 'error-email' : undefined}
             />
             {errores.email && (
-              <p id="error-email" role="alert" className="mt-2 text-sm text-red-700">
+              <p id="error-email" role="alert" className="mt-2 text-sm text-error">
                 {errores.email}
               </p>
             )}
@@ -203,10 +198,9 @@ const Register: React.FC = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Lock className="h-4 w-4" />
                 Contraseña
               </span>
             </label>
@@ -215,7 +209,7 @@ const Register: React.FC = () => {
               type="password"
               value={password}
               onChange={(e) => actualizar('password', e.target.value)}
-              className={`input ${errores.password ? 'border-red-400' : ''}`}
+              className={`input ${errores.password ? 'border-error' : ''}`}
               placeholder="••••••••"
               aria-invalid={Boolean(errores.password)}
               aria-describedby="requisitos-password"
@@ -232,7 +226,7 @@ const Register: React.FC = () => {
               </Requisito>
             </ul>
             {errores.password && (
-              <p role="alert" className="mt-2 text-sm text-red-700">
+              <p role="alert" className="mt-2 text-sm text-error">
                 {errores.password}
               </p>
             )}
@@ -241,10 +235,9 @@ const Register: React.FC = () => {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium text-slate-700 mb-2"
+              className="block text-sm font-medium text-texto mb-2"
             >
               <span className="flex items-center gap-2">
-                <Lock className="h-4 w-4" />
                 Confirmar contraseña
               </span>
             </label>
@@ -253,7 +246,7 @@ const Register: React.FC = () => {
               type="password"
               value={formData.confirmPassword}
               onChange={(e) => actualizar('confirmPassword', e.target.value)}
-              className={`input ${errores.confirmPassword ? 'border-red-400' : ''}`}
+              className={`input ${errores.confirmPassword ? 'border-error' : ''}`}
               placeholder="••••••••"
               aria-invalid={Boolean(errores.confirmPassword)}
               aria-describedby={
@@ -261,7 +254,7 @@ const Register: React.FC = () => {
               }
             />
             {errores.confirmPassword && (
-              <p id="error-confirm" role="alert" className="mt-2 text-sm text-red-700">
+              <p id="error-confirm" role="alert" className="mt-2 text-sm text-error">
                 {errores.confirmPassword}
               </p>
             )}
@@ -276,9 +269,9 @@ const Register: React.FC = () => {
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-600 mt-6">
+        <p className="text-sm text-texto-suave mt-6">
           ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="text-primary-600 hover:text-primary-500 font-medium">
+          <Link to="/login" className="text-enlace underline-offset-2 hover:underline font-bold">
             Inicia sesión aquí
           </Link>
         </p>

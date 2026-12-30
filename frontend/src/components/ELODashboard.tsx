@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { colorRango } from './colorRango'
 import {
   LineChart,
   Line,
@@ -82,11 +83,11 @@ const ELODashboard: React.FC = () => {
   }, [])
 
   if (loading) {
-    return <div className="card p-6 text-sm text-slate-500">Cargando progreso ELO...</div>
+    return <div className="card p-6 text-sm text-texto-suave">Cargando progreso ELO...</div>
   }
 
   if (!profile) {
-    return <div className="card p-6 text-sm text-slate-500">No se pudo cargar el sistema ELO.</div>
+    return <div className="card p-6 text-sm text-texto-suave">No se pudo cargar el sistema ELO.</div>
   }
 
   const chartData = history.map((point, index) => ({
@@ -102,25 +103,25 @@ const ELODashboard: React.FC = () => {
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">ELO actual</p>
-              <p className="text-3xl font-bold" style={{ color: profile.rank_color }}>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">ELO actual</p>
+              <p className="text-3xl font-bold" style={{ color: colorRango(profile.rank_color) }}>
                 {profile.elo_rating}
               </p>
             </div>
-            <Trophy className="h-8 w-8 text-yellow-500" />
+            <Trophy className="h-8 w-8 text-aviso" />
           </div>
-          <p className="text-sm text-slate-600 mt-2">{profile.rank}</p>
+          <p className="text-sm text-texto-suave mt-2">{profile.rank}</p>
         </div>
 
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Precision</p>
-              <p className="text-3xl font-bold text-slate-900">{profile.accuracy}%</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Precision</p>
+              <p className="text-3xl font-bold text-texto">{profile.accuracy}%</p>
             </div>
-            <Target className="h-8 w-8 text-emerald-500" />
+            <Target className="h-8 w-8 text-exito" />
           </div>
-          <p className="text-sm text-slate-600 mt-2">
+          <p className="text-sm text-texto-suave mt-2">
             {profile.puzzles_correct} correctos de {profile.puzzles_attempted}
           </p>
         </div>
@@ -128,23 +129,23 @@ const ELODashboard: React.FC = () => {
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Racha actual</p>
-              <p className="text-3xl font-bold text-slate-900">{profile.streak_current}</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Racha actual</p>
+              <p className="text-3xl font-bold text-texto">{profile.streak_current}</p>
             </div>
-            <Flame className="h-8 w-8 text-orange-500" />
+            <Flame className="h-8 w-8 text-aviso" />
           </div>
-          <p className="text-sm text-slate-600 mt-2">Mejor racha: {profile.streak_best}</p>
+          <p className="text-sm text-texto-suave mt-2">Mejor racha: {profile.streak_best}</p>
         </div>
 
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-500">Pico historico</p>
-              <p className="text-3xl font-bold text-slate-900">{profile.elo_peak}</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Pico historico</p>
+              <p className="text-3xl font-bold text-texto">{profile.elo_peak}</p>
             </div>
-            <BrainCircuit className="h-8 w-8 text-primary-600" />
+            <BrainCircuit className="h-8 w-8 text-enlace" />
           </div>
-          <p className="text-sm text-slate-600 mt-2">Tu mejor rating hasta ahora</p>
+          <p className="text-sm text-texto-suave mt-2">Tu mejor rating hasta ahora</p>
         </div>
       </div>
 
@@ -152,22 +153,22 @@ const ELODashboard: React.FC = () => {
         <div className="card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Curva de progreso ELO</h3>
-              <p className="text-sm text-slate-500">Tus ultimos intentos y como movieron tu rating</p>
+              <h3 className="text-lg font-semibold text-texto">Curva de progreso ELO</h3>
+              <p className="text-sm text-texto-suave">Tus ultimos intentos y como movieron tu rating</p>
             </div>
           </div>
 
           {chartData.length === 0 ? (
-            <p className="text-sm text-slate-500">Resuelve tu primer puzzle para ver tu progreso.</p>
+            <p className="text-sm text-texto-suave">Resuelve tu primer puzzle para ver tu progreso.</p>
           ) : (
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="name" stroke="#64748b" />
-                  <YAxis stroke="#64748b" />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="elo" stroke={profile.rank_color} strokeWidth={3} dot />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--linea)" />
+                  <XAxis dataKey="name" stroke="var(--grafica-texto)" />
+                  <YAxis stroke="var(--grafica-texto)" />
+                  <Tooltip contentStyle={{ background: 'var(--superficie)', borderColor: 'var(--linea)', color: 'var(--texto)' }} />
+                  <Line type="monotone" dataKey="elo" stroke="var(--grafica-1)" strokeWidth={3} dot />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -175,25 +176,25 @@ const ELODashboard: React.FC = () => {
         </div>
 
         <div className="card p-6">
-          <h3 className="text-lg font-semibold text-slate-900">Puzzle recomendado</h3>
+          <h3 className="text-lg font-semibold text-texto">Puzzle recomendado</h3>
           {nextPuzzle ? (
             <div className="mt-4 space-y-4">
               <div>
-                <p className="text-sm font-medium text-slate-900">{nextPuzzle.title}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-medium text-texto">{nextPuzzle.title}</p>
+                <p className="text-xs text-texto-suave">
                   {nextPuzzle.category} · {nextPuzzle.topic} · {nextPuzzle.difficulty_label}
                 </p>
               </div>
-              <pre className="bg-slate-950 text-slate-100 text-xs rounded-lg p-4 overflow-auto whitespace-pre-wrap">
+              <pre className="bg-tablero text-texto-tablero text-xs rounded-lg p-4 overflow-auto whitespace-pre-wrap">
                 {nextPuzzle.code_snippet}
               </pre>
-              <div className="text-xs text-slate-600 space-y-1">
+              <div className="text-xs text-texto-suave space-y-1">
                 <p>Rating del puzzle: {nextPuzzle.elo_rating}</p>
                 <p>Tasa de resolucion: {nextPuzzle.solve_rate}%</p>
               </div>
             </div>
           ) : (
-            <p className="text-sm text-slate-500 mt-4">Aun no hay puzzles recomendados disponibles.</p>
+            <p className="text-sm text-texto-suave mt-4">Aun no hay puzzles recomendados disponibles.</p>
           )}
         </div>
       </div>

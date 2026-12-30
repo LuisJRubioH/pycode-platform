@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { LogIn, Mail, Lock } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 
 const Login: React.FC = () => {
@@ -32,32 +31,29 @@ const Login: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto">
-      <div className="card p-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-full mb-4">
-            <LogIn className="h-6 w-6 text-primary-600" />
-          </div>
+      <div className="card p-6 sm:p-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold">Iniciar Sesión</h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-texto-suave mt-2">
             Accede a tu plataforma de aprendizaje Python
           </p>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-6">
+          <div role="alert" className="bg-error-fondo border border-error text-error px-4 py-3 rounded-md mb-6">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-texto mb-2">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
                 Email
               </div>
             </label>
             <input
+              id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -68,13 +64,13 @@ const Login: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-medium text-texto mb-2">
               <div className="flex items-center gap-2">
-                <Lock className="h-4 w-4" />
                 Contraseña
               </div>
             </label>
             <input
+              id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -93,18 +89,18 @@ const Login: React.FC = () => {
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-600 mt-6">
+        <p className="text-sm text-texto-suave mt-6">
           <Link
             to="/forgot-password"
-            className="text-primary-600 hover:text-primary-500 font-medium"
+            className="text-enlace underline-offset-2 hover:underline font-bold"
           >
             ¿Olvidaste tu contraseña?
           </Link>
         </p>
 
-        <p className="text-center text-sm text-slate-600 mt-3">
+        <p className="text-sm text-texto-suave mt-3">
           ¿No tienes cuenta?{' '}
-          <Link to="/register" className="text-primary-600 hover:text-primary-500 font-medium">
+          <Link to="/register" className="text-enlace underline-offset-2 hover:underline font-bold">
             Regístrate aquí
           </Link>
         </p>

@@ -50,11 +50,11 @@ const FlowchartFill: React.FC<PropsTipo<SpecFlowchartFill>> = ({
   return (
     <div className="mt-3">
       {spec.pseudocodigo && (
-        <pre className="text-xs bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto">
+        <pre className="text-xs bg-tablero text-texto-tablero rounded-lg p-3 overflow-x-auto">
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
-      {spec.ayuda && <p className="text-xs text-slate-500 mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
 
       <Flowchart
         nodos={nodos}
@@ -67,7 +67,7 @@ const FlowchartFill: React.FC<PropsTipo<SpecFlowchartFill>> = ({
           <label key={hueco.etiqueta} className="flex items-center gap-2 text-sm flex-wrap">
             <span
               className={`min-w-[9rem] ${
-                detalle?.posicion === i ? 'text-rose-700 font-semibold' : 'text-slate-600'
+                detalle?.posicion === i ? 'text-error font-semibold' : 'text-texto-suave'
               }`}
             >
               {hueco.etiqueta}
@@ -77,8 +77,8 @@ const FlowchartFill: React.FC<PropsTipo<SpecFlowchartFill>> = ({
               value={elegidas[i] ?? ''}
               disabled={deshabilitado}
               onChange={(e) => elegir(i, e.target.value)}
-              className={`rounded border px-2 py-1 text-sm font-mono disabled:bg-slate-100 ${
-                detalle?.posicion === i ? 'border-rose-400 bg-rose-50' : 'border-slate-300'
+              className={`rounded border bg-superficie px-2 py-1 text-sm font-mono disabled:bg-superficie-2 ${
+                detalle?.posicion === i ? 'border-error bg-error-fondo' : 'border-borde-control'
               }`}
             >
               <option value="">elige...</option>

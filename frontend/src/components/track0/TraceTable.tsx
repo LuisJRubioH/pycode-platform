@@ -40,7 +40,7 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
   return (
     <div className="mt-3">
       {spec.pseudocodigo && (
-        <pre className="text-xs bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto">
+        <pre className="text-xs bg-tablero text-texto-tablero rounded-lg p-3 overflow-x-auto">
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
@@ -48,19 +48,19 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
         /* Traza de un diagrama (leccion 6): se dibuja encima de la tabla. */
         <Flowchart nodos={spec.nodos} descripcion="Diagrama que hay que trazar" />
       )}
-      {spec.ayuda && <p className="text-xs text-slate-500 mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
 
       <div className="mt-3 overflow-x-auto">
         <table className="text-sm border-collapse min-w-full">
           <thead>
             <tr>
-              <th className="text-left text-xs font-semibold text-slate-500 px-2 py-1 border-b border-slate-200">
+              <th className="text-left text-xs font-semibold text-texto-suave px-2 py-1 border-b border-linea">
                 Paso
               </th>
               {columnas.map((columna) => (
                 <th
                   key={columna}
-                  className="text-left text-xs font-semibold text-slate-500 px-2 py-1 border-b border-slate-200"
+                  className="text-left text-xs font-semibold text-texto-suave px-2 py-1 border-b border-linea"
                 >
                   {columna}
                 </th>
@@ -70,7 +70,7 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
           <tbody>
             {filas.map((fila, f) => (
               <tr key={fila.etiqueta}>
-                <td className="px-2 py-1 text-xs text-slate-600 whitespace-nowrap border-b border-slate-100">
+                <td className="px-2 py-1 text-xs text-texto-suave whitespace-nowrap border-b border-linea">
                   {fila.etiqueta}
                 </td>
                 {columnas.map((columna, c) => {
@@ -80,25 +80,25 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
                     return (
                       <td
                         key={columna}
-                        className="px-2 py-1 border-b border-slate-100 text-slate-500 text-xs"
+                        className="px-2 py-1 border-b border-linea text-texto-suave text-xs"
                       >
                         {fijada}
                       </td>
                     )
                   }
                   return (
-                    <td key={columna} className="px-2 py-1 border-b border-slate-100">
+                    <td key={columna} className="px-2 py-1 border-b border-linea">
                       <input
                         type="text"
                         aria-label={`${fila.etiqueta}, ${columna}`}
                         value={celdas[f]?.[c] ?? ''}
                         onChange={(e) => escribir(f, c, e.target.value)}
                         disabled={deshabilitado}
-                        className={`w-20 rounded border px-2 py-1 text-sm ${
+                        className={`bg-superficie w-20 rounded border px-2 py-1 text-sm ${
                           fallo
-                            ? 'border-rose-400 bg-rose-50 text-rose-900'
-                            : 'border-slate-300'
-                        } disabled:bg-slate-100`}
+                            ? 'border-error bg-error-fondo text-error'
+                            : 'border-borde-control'
+                        } disabled:bg-superficie-2`}
                       />
                     </td>
                   )

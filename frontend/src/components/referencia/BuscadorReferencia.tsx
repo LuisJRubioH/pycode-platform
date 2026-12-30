@@ -38,7 +38,7 @@ export default function BuscadorReferencia({
 
   return (
     <div className="mb-3">
-      <label htmlFor="buscar-referencia" className="mb-1 block text-xs font-semibold text-slate-600">
+      <label htmlFor="buscar-referencia" className="mb-1 block text-xs font-semibold text-texto-suave">
         Buscar en la referencia
       </label>
       <input
@@ -47,11 +47,11 @@ export default function BuscadorReferencia({
         value={consulta}
         onChange={(e) => onCambio(e.target.value)}
         placeholder="setdefault, split, sort…"
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        className="w-full rounded-lg border border-borde-control bg-superficie px-3 py-2 text-sm"
       />
       {buscado && (
         <>
-          <p role="status" className="mt-2 text-xs text-slate-500">
+          <p role="status" className="mt-2 text-xs text-texto-suave">
             {resultados.length === 0
               ? 'Sin resultados.'
               : `${resultados.length} resultado${resultados.length === 1 ? '' : 's'}`}
@@ -62,10 +62,10 @@ export default function BuscadorReferencia({
                 <Link
                   to={rutaEntrada(r.tema, r.slug)}
                   onClick={onElegir}
-                  className="block rounded px-2 py-1.5 text-slate-800 hover:bg-slate-100"
+                  className="block rounded px-2 py-1.5 text-texto hover:bg-superficie-2"
                 >
                   <span className="break-words">{r.titulo}</span>
-                  <span className="block text-xs text-slate-500">{r.temaTitulo}</span>
+                  <span className="block text-xs text-texto-suave">{r.temaTitulo}</span>
                 </Link>
               </li>
             ))}

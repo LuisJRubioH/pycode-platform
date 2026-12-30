@@ -40,14 +40,28 @@ const ANCHO = 260
 const ALTO_NODO = 48
 const SEPARACION = 34
 
+// Relleno y borde por forma, con los tokens del tema: el texto va en --texto
+// sobre fondos suaves, salvo inicio y fin, que van rellenos.
 const RELLENO: Record<FormaNodo, string> = {
-  inicio: '#0f766e',
-  fin: '#0f766e',
-  proceso: '#1e293b',
-  decision: '#7c2d12',
-  entrada: '#1e3a8a',
-  salida: '#1e3a8a',
+  inicio: 'var(--principal)',
+  fin: 'var(--principal)',
+  proceso: 'var(--superficie-2)',
+  decision: 'var(--aviso-fondo)',
+  entrada: 'var(--info-fondo)',
+  salida: 'var(--info-fondo)',
 }
+
+const BORDE: Record<FormaNodo, string> = {
+  inicio: 'var(--principal)',
+  fin: 'var(--principal)',
+  proceso: 'var(--borde-control)',
+  decision: 'var(--aviso)',
+  entrada: 'var(--info)',
+  salida: 'var(--info)',
+}
+
+const colorTexto = (forma: FormaNodo) =>
+  forma === 'inicio' || forma === 'fin' ? 'var(--sobre-principal)' : 'var(--texto)'
 
 /** Cuantos huecos hay hasta el nodo `i` incluido; -1 si ese nodo no es hueco. */
 function huecoIndice(nodos: NodoDiagrama[], i: number): number {
@@ -87,7 +101,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
       >
         <defs>
           <marker id="punta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 z" fill="#64748b" />
+            <path d="M0,0 L8,4 L0,8 z" fill="var(--borde-control)" />
           </marker>
         </defs>
 
@@ -107,7 +121,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                   y1={arriba + ALTO_NODO}
                   x2={centroX}
                   y2={siguiente}
-                  stroke="#64748b"
+                  stroke="var(--borde-control)"
                   strokeWidth="1.5"
                   markerEnd="url(#punta)"
                 />
@@ -117,7 +131,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                   x={centroX + 8}
                   y={arriba + ALTO_NODO + SEPARACION / 2 + 4}
                   fontSize="11"
-                  fill="#475569"
+                  fill="var(--texto-suave)"
                 >
                   {nodo.etiqueta}
                 </text>
@@ -131,7 +145,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                     y1={arriba + ALTO_NODO / 2}
                     x2={izquierda + ANCHO + 40}
                     y2={arriba + ALTO_NODO / 2}
-                    stroke="#64748b"
+                    stroke="var(--borde-control)"
                     strokeWidth="1.5"
                     markerEnd="url(#punta)"
                   />
@@ -140,7 +154,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                       x={izquierda + ANCHO + 6}
                       y={arriba + ALTO_NODO / 2 - 6}
                       fontSize="11"
-                      fill="#475569"
+                      fill="var(--texto-suave)"
                     >
                       {nodo.etiquetaRama}
                     </text>
@@ -151,13 +165,14 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                     width={100}
                     height={32}
                     rx={6}
-                    fill="#1e293b"
+                    fill="var(--superficie-2)"
+                    stroke="var(--borde-control)"
                   />
                   <text
                     x={izquierda + ANCHO + 94}
                     y={arriba + ALTO_NODO / 2 + 4}
                     fontSize="11"
-                    fill="#f8fafc"
+                    fill="var(--texto)"
                     textAnchor="middle"
                   >
                     {nodo.rama}
@@ -172,7 +187,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                     y(destino) + ALTO_NODO / 2
                   } H ${izquierda - 4}`}
                   fill="none"
-                  stroke="#64748b"
+                  stroke="var(--borde-control)"
                   strokeWidth="1.5"
                   strokeDasharray="4 3"
                   markerEnd="url(#punta)"
@@ -185,8 +200,8 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                   points={`${centroX},${arriba} ${izquierda + ANCHO},${arriba + ALTO_NODO / 2} ${centroX},${
                     arriba + ALTO_NODO
                   } ${izquierda},${arriba + ALTO_NODO / 2}`}
-                  fill={esHueco ? '#f8fafc' : RELLENO.decision}
-                  stroke={marcado ? '#e11d48' : esHueco ? '#94a3b8' : 'none'}
+                  fill={esHueco ? 'var(--superficie)' : RELLENO.decision}
+                  stroke={marcado ? 'var(--error)' : esHueco ? 'var(--borde-control)' : BORDE.decision}
                   strokeWidth={marcado ? 2 : 1}
                   strokeDasharray={esHueco && !marcado ? '5 4' : undefined}
                 />
@@ -197,8 +212,8 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                   width={ANCHO}
                   height={ALTO_NODO}
                   rx={nodo.forma === 'inicio' || nodo.forma === 'fin' ? 22 : 8}
-                  fill={esHueco ? '#f8fafc' : RELLENO[nodo.forma]}
-                  stroke={marcado ? '#e11d48' : esHueco ? '#94a3b8' : 'none'}
+                  fill={esHueco ? 'var(--superficie)' : RELLENO[nodo.forma]}
+                  stroke={marcado ? 'var(--error)' : esHueco ? 'var(--borde-control)' : BORDE[nodo.forma]}
                   strokeWidth={marcado ? 2 : 1}
                   strokeDasharray={esHueco && !marcado ? '5 4' : undefined}
                 />
@@ -207,7 +222,7 @@ const Flowchart: React.FC<Props> = ({ nodos, resaltado, descripcion }) => {
                 x={centroX}
                 y={arriba + ALTO_NODO / 2 + 4}
                 fontSize="12"
-                fill={esHueco ? '#94a3b8' : '#f8fafc'}
+                fill={esHueco ? 'var(--texto-suave)' : colorTexto(nodo.forma)}
                 textAnchor="middle"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >
