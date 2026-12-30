@@ -52,10 +52,10 @@ const TestAPI: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+    <div className="min-h-screen bg-fondo flex items-center justify-center">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-texto">
             Test API Connection
           </h2>
         </div>
@@ -63,22 +63,22 @@ const TestAPI: React.FC = () => {
           <button
             onClick={testHealth}
             disabled={loading}
-            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-sobre-principal bg-principal hover:bg-principal-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-fondo focus:ring-foco disabled:opacity-50"
           >
             Test Health Endpoint
           </button>
           <button
             onClick={testRegister}
             disabled={loading}
-            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50"
+            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-sobre-principal bg-principal hover:bg-principal-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-fondo focus:ring-foco disabled:opacity-50"
           >
             Test Register Endpoint
           </button>
         </div>
         {result && (
           <div className="mt-8">
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Result:</h3>
-            <pre className="bg-white p-4 rounded border text-sm overflow-auto whitespace-pre-wrap">
+            <h3 className="text-lg font-medium text-texto mb-2">Result:</h3>
+            <pre className="bg-superficie p-4 rounded border text-sm overflow-auto whitespace-pre-wrap">
               {result}
             </pre>
           </div>

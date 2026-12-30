@@ -57,7 +57,7 @@ test('desde un ejemplo de la Referencia se vuelve a ese ejemplo', async ({ page 
   )
   const entrada = [...datos.entradas].sort((a, b) => b.ejemplos.length - a.ejemplos.length)[0]
   await page.goto(`/referencia/${tema}/${entrada.slug}`)
-  await idaYVuelta(page, `ejemplo-${entrada.ejemplos.length - 1}`, 'Volver a la referencia')
+  await idaYVuelta(page, `ejemplo-${entrada.ejemplos.length - 1}`, 'Volver a la documentación')
 })
 
 test('desde un ejemplo de una leccion se vuelve a ese ejemplo', async ({ page }) => {

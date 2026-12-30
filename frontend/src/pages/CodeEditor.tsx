@@ -1202,7 +1202,7 @@ const CodeEditor: React.FC = () => {
           </p>
           <Link to={conDesde(urlOrigen(origen), desde)} className="btn-secondary">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            {origen.tipo === 'leccion' ? 'Volver a la lección' : 'Volver a la referencia'}
+            {origen.tipo === 'leccion' ? 'Volver a la lección' : 'Volver a la documentación'}
           </Link>
         </div>
       )}

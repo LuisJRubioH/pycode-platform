@@ -65,46 +65,46 @@ const CertificateVerify: React.FC = () => {
     <div className="max-w-xl mx-auto py-16 px-4">
       <div className="card p-8 text-center space-y-6">
         {isLoading ? (
-          <div className="flex flex-col items-center gap-3 text-slate-500">
+          <div role="status" className="flex flex-col items-center gap-3 text-texto-suave">
             <Loader2 className="h-10 w-10 animate-spin" />
             <p>Verificando certificado…</p>
           </div>
         ) : result?.valid ? (
           <>
             <div className="flex flex-col items-center gap-2">
-              <ShieldCheck className="h-14 w-14 text-emerald-500" />
-              <h1 className="text-2xl font-bold text-slate-900">
+              <ShieldCheck className="h-14 w-14 text-exito" />
+              <h1 className="text-2xl font-bold text-texto">
                 Certificado válido
               </h1>
             </div>
             <div className="space-y-1">
-              <p className="text-sm text-slate-500">Otorgado a</p>
-              <p className="text-xl font-semibold text-slate-900">
+              <p className="text-sm text-texto-suave">Otorgado a</p>
+              <p className="text-xl font-semibold text-texto">
                 {result.recipient_name}
               </p>
             </div>
-            <div className="border-t border-slate-200 pt-4 space-y-1">
-              <p className="text-sm text-slate-500">Por completar</p>
-              <p className="text-lg font-medium text-primary-600">
+            <div className="border-t border-linea pt-4 space-y-1">
+              <p className="text-sm text-texto-suave">Por completar</p>
+              <p className="text-lg font-medium text-enlace">
                 {result.title}
               </p>
               {result.issued_at && (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-texto-suave">
                   Emitido el {formatDate(result.issued_at)}
                 </p>
               )}
             </div>
-            <p className="text-xs text-slate-400 font-mono">{code}</p>
+            <p className="text-xs text-texto-suave font-mono">{code}</p>
           </>
         ) : (
           <>
             <div className="flex flex-col items-center gap-2">
-              <ShieldX className="h-14 w-14 text-rose-500" />
-              <h1 className="text-2xl font-bold text-slate-900">
+              <ShieldX className="h-14 w-14 text-error" />
+              <h1 className="text-2xl font-bold text-texto">
                 Certificado no encontrado
               </h1>
             </div>
-            <p className="text-slate-600">
+            <p className="text-texto-suave">
               El código <span className="font-mono">{code}</span> no corresponde a
               ningún certificado emitido por PyCode Platform.
             </p>
@@ -113,7 +113,7 @@ const CertificateVerify: React.FC = () => {
 
         <Link
           to="/"
-          className="inline-block text-sm text-primary-600 hover:text-primary-500"
+          className="inline-block text-sm text-enlace hover:underline"
         >
           ← Ir a PyCode Platform
         </Link>

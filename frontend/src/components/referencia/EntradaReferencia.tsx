@@ -31,7 +31,7 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
     <article className="space-y-5">
       <header>
         <p className="text-sm text-texto-suave">
-          Referencia › {tema.tema.titulo} › {grupo?.titulo}
+          Documentación › {tema.tema.titulo} › {grupo?.titulo}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-3">
           <h1 className="break-words text-2xl font-bold text-texto sm:text-3xl">

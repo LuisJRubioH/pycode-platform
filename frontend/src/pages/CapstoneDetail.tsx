@@ -246,7 +246,7 @@ const CapstoneDetail: React.FC = () => {
     if (!submission) return null
     if (submission.status === 'passed') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-exito-fondo text-exito text-sm font-medium">
           <CheckCircle2 className="h-4 w-4" />
           Aprobado · {submission.tests_passed}/{submission.tests_total} tests
         </span>
@@ -254,27 +254,32 @@ const CapstoneDetail: React.FC = () => {
     }
     if (submission.status === 'failed') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-sm font-medium">
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-error-fondo text-error text-sm font-medium">
           <XCircle className="h-4 w-4" />
           En progreso · {submission.tests_passed}/{submission.tests_total} tests
         </span>
       )
     }
     return (
-      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-sm font-medium">
+      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-superficie-2 text-texto text-sm font-medium">
         {submission.status} · {submission.tests_passed}/{submission.tests_total}
       </span>
     )
   }, [submission])
 
   if (loading) {
-    return <div className="card p-6 text-sm text-slate-500">Cargando capstone...</div>
+    return <div role="status" className="card p-6 text-sm text-texto-suave">
+        Cargando capstone...
+      </div>
   }
 
   if (error || !capstone) {
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div
+          role="alert"
+          className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error"
+        >
           {error || 'Capstone no disponible.'}
         </div>
         <Link to="/competencias" className="btn-secondary inline-flex">
@@ -289,21 +294,21 @@ const CapstoneDetail: React.FC = () => {
     <div className="space-y-8">
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-500">
+          <p className="text-xs uppercase tracking-wide text-texto-suave">
             {TRACK_LABEL[capstone.track] || capstone.track} · Capstone
           </p>
-          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2 mt-1">
-            <Trophy className="h-7 w-7 text-amber-500" />
+          <h1 className="text-3xl font-bold text-texto flex items-center gap-2 mt-1">
+            <Trophy className="h-7 w-7 text-aviso" />
             {capstone.title}
           </h1>
-          <p className="text-slate-600 mt-2 max-w-3xl">{capstone.short_description}</p>
+          <p className="text-texto-suave mt-2 max-w-3xl">{capstone.short_description}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-slate-500">Dificultad</p>
-          <p className="text-lg font-semibold text-slate-900">
+          <p className="text-xs text-texto-suave">Dificultad</p>
+          <p className="text-lg font-semibold text-texto">
             {DIFFICULTY_LABEL[capstone.difficulty] || capstone.difficulty}
           </p>
-          <p className="text-xs text-slate-500 flex items-center justify-end gap-1 mt-1">
+          <p className="text-xs text-texto-suave flex items-center justify-end gap-1 mt-1">
             <Clock className="h-3 w-3" />~{capstone.estimated_hours} h
           </p>
         </div>
@@ -324,20 +329,20 @@ const CapstoneDetail: React.FC = () => {
       </div>
 
       <div className="card p-6 space-y-4">
-        <h2 className="text-xl font-semibold text-slate-900">
+        <h2 className="text-xl font-semibold text-texto">
           Requisitos ({capstone.requirements.length})
         </h2>
         <ul className="space-y-3">
           {capstone.requirements.map((req) => (
             <li
               key={req.id}
-              className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3"
+              className="flex items-start gap-3 rounded-lg border border-linea bg-fondo p-3"
             >
-              <span className="shrink-0 inline-flex items-center justify-center min-w-[2.5rem] h-7 rounded-full bg-primary-100 text-primary-700 text-xs font-bold">
+              <span className="shrink-0 inline-flex items-center justify-center min-w-[2.5rem] h-7 rounded-full bg-superficie-2 text-enlace text-xs font-bold">
                 {req.id}
               </span>
               {/* Los requisitos usan `codigo` y **negritas**: sin Markdown se veian los signos. */}
-              <Markdown className="prose prose-sm prose-slate max-w-none min-w-0 text-slate-700 prose-p:my-0">
+              <Markdown className="prose prose-sm prose-slate max-w-none min-w-0 text-texto prose-p:my-0">
                 {req.text}
               </Markdown>
             </li>
@@ -347,7 +352,7 @@ const CapstoneDetail: React.FC = () => {
 
       <div className="card p-6 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <h2 className="text-xl font-semibold text-slate-900">
+          <h2 className="text-xl font-semibold text-texto">
             Archivos del proyecto ({capstone.starter_files.length})
           </h2>
           {capstone.starter_files.length > 1 && (
@@ -357,7 +362,7 @@ const CapstoneDetail: React.FC = () => {
             </button>
           )}
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-texto-suave">
           Descarga el scaffolding y completa los <code>TODO</code> en tu editor favorito. Cuando termines, podras enviar el proyecto y la plataforma correra {capstone.tests_total} tests ocultos sobre tu codigo.
         </p>
         <div className="space-y-4">
@@ -368,14 +373,14 @@ const CapstoneDetail: React.FC = () => {
             return (
               <div
                 key={file.path}
-                className="rounded-xl border border-slate-200 overflow-hidden"
+                className="rounded-xl border border-linea overflow-hidden"
               >
-                <div className="flex items-center justify-between bg-slate-100 px-4 py-2">
-                  <span className="flex items-center gap-2 text-sm font-mono font-semibold text-slate-700">
+                <div className="flex items-center justify-between bg-superficie-2 px-4 py-2">
+                  <span className="flex items-center gap-2 text-sm font-mono font-semibold text-texto">
                     <FileText className="h-4 w-4" />
                     <span>{file.path}</span>
                     {isDirty && (
-                      <span className="text-[10px] uppercase font-bold text-amber-600 px-1.5 py-0.5 rounded bg-amber-100">
+                      <span className="text-[10px] uppercase font-bold text-aviso px-1.5 py-0.5 rounded bg-aviso-fondo">
                         modificado
                       </span>
                     )}
@@ -383,7 +388,7 @@ const CapstoneDetail: React.FC = () => {
                   <div className="flex gap-2">
                     <button
                       onClick={() => toggleEdit(file.path)}
-                      className="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-white"
+                      className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
                     >
                       {editing ? (
                         <>
@@ -400,21 +405,21 @@ const CapstoneDetail: React.FC = () => {
                     {isDirty && (
                       <button
                         onClick={() => resetFile(file.path)}
-                        className="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-white"
+                        className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
                       >
                         Reset
                       </button>
                     )}
                     <button
                       onClick={() => copyToClipboard(content, file.path)}
-                      className="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-white"
+                      className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
                     >
                       <Copy className="inline h-3 w-3 mr-1" />
                       Copiar
                     </button>
                     <button
                       onClick={() => downloadFile(file.path, content)}
-                      className="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-white"
+                      className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
                     >
                       <Download className="inline h-3 w-3 mr-1" />
                       Descargar
@@ -430,11 +435,12 @@ const CapstoneDetail: React.FC = () => {
                         [file.path]: e.target.value,
                       }))
                     }
-                    className="w-full bg-slate-900 text-slate-100 text-xs font-mono p-4 min-h-[20rem] focus:outline-none"
+                    className="w-full bg-tablero text-texto-tablero text-xs font-mono p-4 min-h-[20rem] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-acento"
+                    aria-label={`Editar ${file.path}`}
                     spellCheck={false}
                   />
                 ) : (
-                  <pre className="bg-slate-900 text-slate-100 text-xs p-4 overflow-x-auto max-h-80">
+                  <pre className="bg-tablero text-texto-tablero text-xs p-4 overflow-x-auto max-h-80">
                     <code>{content}</code>
                   </pre>
                 )}
@@ -444,12 +450,12 @@ const CapstoneDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="card p-6 space-y-3 border-dashed border-2 border-amber-200 bg-amber-50">
-        <h2 className="text-lg font-semibold text-amber-900 flex items-center gap-2">
+      <div className="card p-6 space-y-3 border-dashed border-2 border-aviso bg-aviso-fondo">
+        <h2 className="text-lg font-semibold text-aviso flex items-center gap-2">
           <Trophy className="h-5 w-5" />
           Enviar capstone
         </h2>
-        <p className="text-sm text-amber-900">
+        <p className="text-sm text-aviso">
           Editas los archivos arriba (boton "Editar" en cada uno) y al pulsar
           "Enviar capstone" la plataforma corre los {capstone.tests_total} tests
           ocultos directamente en tu navegador via Pyodide. El resultado se
@@ -458,7 +464,7 @@ const CapstoneDetail: React.FC = () => {
         <button
           onClick={submitCapstone}
           disabled={submitting}
-          className="btn-primary inline-flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="btn-primary inline-flex items-center gap-2 disabled:cursor-not-allowed"
         >
           {submitting ? (
             <>
@@ -473,9 +479,17 @@ const CapstoneDetail: React.FC = () => {
           )}
         </button>
 
+        <p role="status" className="sr-only">
+          {submitting
+            ? submitPhase || 'Enviando...'
+            : lastVerdicts
+              ? `Resultado: ${lastVerdicts.filter((v) => v.passed).length} de ${lastVerdicts.length} tests aprobados`
+              : ''}
+        </p>
+
         {lastVerdicts && (
           <div className="mt-4 space-y-2">
-            <h3 className="text-sm font-semibold text-amber-900">
+            <h3 className="text-sm font-semibold text-aviso">
               Resultado de los tests ({lastVerdicts.filter((v) => v.passed).length}/
               {lastVerdicts.length})
             </h3>
@@ -484,18 +498,18 @@ const CapstoneDetail: React.FC = () => {
                 <li
                   key={`${v.name}-${idx}`}
                   className={`text-xs flex items-start gap-2 p-2 rounded ${
-                    v.passed ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'
+                    v.passed ? 'bg-exito-fondo text-exito' : 'bg-error-fondo text-error'
                   }`}
                 >
                   {v.passed ? (
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0 text-exito" aria-label="Aprobado" />
                   ) : (
-                    <XCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-rose-600" />
+                    <XCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-error" aria-label="Fallado" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="font-medium">{v.name}</p>
                     {!v.passed && v.errorMessage && (
-                      <pre className="mt-1 whitespace-pre-wrap text-[11px] font-mono text-rose-800">
+                      <pre className="mt-1 whitespace-pre-wrap text-[11px] font-mono text-error">
                         {v.errorMessage}
                       </pre>
                     )}

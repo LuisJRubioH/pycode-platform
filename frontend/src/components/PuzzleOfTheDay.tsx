@@ -17,12 +17,12 @@ interface PuzzleOfTheDay {
 }
 
 const DIFFICULTY_COLORS: Record<string, string> = {
-  Introductory: 'bg-sky-100 text-sky-700',
-  Easy: 'bg-emerald-100 text-emerald-700',
-  Medium: 'bg-amber-100 text-amber-700',
-  Hard: 'bg-orange-100 text-orange-700',
-  Expert: 'bg-rose-100 text-rose-700',
-  Master: 'bg-purple-100 text-purple-700',
+  Introductory: 'bg-info-fondo text-info',
+  Easy: 'bg-exito-fondo text-exito',
+  Medium: 'bg-aviso-fondo text-aviso',
+  Hard: 'bg-aviso-fondo text-aviso',
+  Expert: 'bg-error-fondo text-error',
+  Master: 'bg-info-fondo text-info',
 }
 
 /**
@@ -55,30 +55,30 @@ const PuzzleOfTheDay: React.FC = () => {
   if (failed || !puzzle) return null
 
   const badge =
-    DIFFICULTY_COLORS[puzzle.difficulty_label] || 'bg-slate-100 text-slate-700'
+    DIFFICULTY_COLORS[puzzle.difficulty_label] || 'bg-superficie-2 text-texto'
 
   return (
     <section className="card p-8 max-w-3xl mx-auto">
       <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
-        <div className="flex items-center gap-2 text-primary-600">
+        <div className="flex items-center gap-2 text-enlace">
           <CalendarDays className="h-5 w-5" />
-          <h2 className="text-xl font-bold text-slate-900">Puzzle del día</h2>
+          <h2 className="text-xl font-bold text-texto">Puzzle del día</h2>
         </div>
         <span className={`text-xs font-semibold px-2 py-1 rounded-full ${badge}`}>
           {puzzle.difficulty_label} · ELO {puzzle.elo_rating}
         </span>
       </div>
 
-      <p className="text-slate-600 mb-3">
+      <p className="text-texto-suave mb-3">
         ¿Cuál es la salida de este código Python?
       </p>
 
-      <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 overflow-x-auto text-sm font-mono mb-4">
+      <pre className="bg-tablero text-texto-tablero rounded-lg p-4 overflow-x-auto text-sm font-mono mb-4">
         <code>{puzzle.code_snippet}</code>
       </pre>
 
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-texto-suave">
           {puzzle.topic} · tasa de acierto {puzzle.solve_rate}%
         </p>
         {accessToken ? (

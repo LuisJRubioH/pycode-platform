@@ -52,9 +52,9 @@ const difficultyLabel: Record<string, string> = {
 }
 
 const difficultyStyle: Record<string, string> = {
-  easy: 'bg-emerald-100 text-emerald-700',
-  medium: 'bg-amber-100 text-amber-700',
-  hard: 'bg-rose-100 text-rose-700',
+  easy: 'bg-exito-fondo text-exito',
+  medium: 'bg-aviso-fondo text-aviso',
+  hard: 'bg-error-fondo text-error',
 }
 
 const Challenges: React.FC = () => {
@@ -150,29 +150,30 @@ const Challenges: React.FC = () => {
   return (
     <div className="space-y-8">
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>
+        <div role="alert" className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">{error}</div>
       )}
 
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Retos de programacion</h1>
-          <p className="text-slate-600 mt-2">
+          <h1 className="text-3xl font-bold text-texto">Retos de programacion</h1>
+          <p className="text-texto-suave mt-2">
             Retos importados y recomendados segun tu avance. Tu nivel actual apunta a retos{' '}
             <span className="font-semibold">{difficultyLabel[recommendedDifficulty] || recommendedDifficulty}</span>.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-2">
-          <Filter className="h-4 w-4 text-slate-500" />
+        <div className="flex items-center gap-2 bg-superficie border border-linea rounded-xl p-2">
+          <Filter className="h-4 w-4 text-texto-suave" />
           {(['all', 'easy', 'medium', 'hard'] as const).map((value) => (
             <button
               key={value}
+              aria-pressed={filter === value}
               onClick={() => {
                 pedido.current = null
                 setFilter(value)
               }}
               className={`px-3 py-2 rounded-lg text-sm transition-colors ${
-                filter === value ? 'bg-primary-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                filter === value ? 'bg-principal text-sobre-principal' : 'text-texto-suave hover:bg-superficie-2'
               }`}
             >
               {value === 'all' ? 'Recomendados' : difficultyLabel[value]}
@@ -185,26 +186,27 @@ const Challenges: React.FC = () => {
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
+          aria-label="Buscar retos por título o tema"
           placeholder="Buscar por titulo o tema..."
-          className="w-full p-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
         />
       </div>
 
       <div className="grid lg:grid-cols-[0.95fr,1.3fr] gap-6">
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-slate-900">Banco de retos</h2>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
+            <h2 className="text-lg font-semibold text-texto">Banco de retos</h2>
+            <div className="flex items-center gap-2 text-xs text-texto-suave">
               <BrainCircuit className="h-4 w-4" />
               <span>{filteredItems.length} disponibles</span>
             </div>
           </div>
 
           {loading ? (
-            <p className="text-sm text-slate-500">{waking ? WAKING_MESSAGE : 'Cargando retos...'}</p>
+            <p role="status" className="text-sm text-texto-suave">{waking ? WAKING_MESSAGE : 'Cargando retos...'}</p>
           ) : filteredItems.length === 0 ? (
             <div className="space-y-3">
-              <p className="text-sm text-slate-500">No encontramos retos para ese filtro.</p>
+              <p className="text-sm text-texto-suave">No encontramos retos para ese filtro.</p>
               <Link to="/puzzles" className="btn-secondary inline-flex">
                 Ver puzzles ELO
               </Link>
@@ -215,43 +217,44 @@ const Challenges: React.FC = () => {
                 <button
                   key={challenge.id}
                   onClick={() => openChallenge(challenge.id)}
-                  className={`w-full text-left rounded-xl border p-4 transition-colors ${
+                  aria-current={selected?.id === challenge.id ? 'true' : undefined}
+                  className={`w-full text-left rounded-xl border p-4 outline-offset-[-3px] transition-colors ${
                     selected?.id === challenge.id
-                      ? 'border-primary-500 bg-primary-50'
+                      ? 'border-principal bg-superficie-2'
                       : challenge.completed
-                      ? 'border-emerald-200 bg-emerald-50/40 hover:border-emerald-300'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-exito bg-exito-fondo hover:border-borde-control'
+                      : 'border-linea bg-superficie hover:border-borde-control'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2 flex-1">
                       <span className="mt-0.5 flex-shrink-0" aria-hidden>
                         {challenge.completed ? (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                          <CheckCircle2 className="h-5 w-5 text-exito" />
                         ) : (
-                          <span className="block w-5 h-5 rounded-full border-2 border-slate-300" />
+                          <span className="block w-5 h-5 rounded-full border-2 border-borde-control" />
                         )}
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                        <p className="text-sm font-semibold text-texto flex items-center gap-2">
                           {challenge.title}
                           {challenge.completed && (
-                            <span className="text-[10px] uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5">
+                            <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5">
                               Hecho
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-slate-500 mt-1">
+                        <p className="text-xs text-texto-suave mt-1">
                           {challenge.topic}
                           {challenge.level ? <> · Nivel {challenge.level} de 3</> : null}
                         </p>
                       </div>
                     </div>
-                    <span className={`text-xs px-2 py-1 rounded-full ${difficultyStyle[challenge.difficulty] || 'bg-slate-100 text-slate-700'}`}>
+                    <span className={`text-xs px-2 py-1 rounded-full ${difficultyStyle[challenge.difficulty] || 'bg-superficie-2 text-texto'}`}>
                       {difficultyLabel[challenge.difficulty] || challenge.difficulty}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600 mt-3 line-clamp-3">{sinMarcas(challenge.prompt_preview)}</p>
+                  <p className="text-sm text-texto-suave mt-3 line-clamp-3">{sinMarcas(challenge.prompt_preview)}</p>
                 </button>
               ))}
             </div>
@@ -262,13 +265,13 @@ const Challenges: React.FC = () => {
           {selected ? (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-2xl font-bold text-slate-900">{selected.title}</h2>
-                <span className={`text-xs px-2 py-1 rounded-full ${difficultyStyle[selected.difficulty] || 'bg-slate-100 text-slate-700'}`}>
+                <h2 className="text-2xl font-bold text-texto">{selected.title}</h2>
+                <span className={`text-xs px-2 py-1 rounded-full ${difficultyStyle[selected.difficulty] || 'bg-superficie-2 text-texto'}`}>
                   {difficultyLabel[selected.difficulty] || selected.difficulty}
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-4 text-sm text-slate-500">
+              <div className="flex flex-wrap gap-4 text-sm text-texto-suave">
                 <div className="flex items-center gap-2">
                   <Gauge className="h-4 w-4" />
                   <span>Tema: {selected.topic}</span>
@@ -279,7 +282,7 @@ const Challenges: React.FC = () => {
                   una idea que ya conoces, en vez de repetir el reto. */}
               {selected.levels.length > 1 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-texto-suave mb-2">
                     Progresión de este problema
                   </p>
                   <ol className="flex flex-wrap items-center gap-2">
@@ -287,17 +290,17 @@ const Challenges: React.FC = () => {
                       const actual = nivel.id === selected.id
                       return (
                         <li key={nivel.id} className="flex items-center gap-2">
-                          {index > 0 && <ArrowRight className="h-3.5 w-3.5 text-slate-300" aria-hidden />}
+                          {index > 0 && <ArrowRight className="h-3.5 w-3.5 text-borde-control" aria-hidden />}
                           <button
                             onClick={() => openChallenge(nivel.id)}
                             disabled={actual}
                             aria-current={actual ? 'step' : undefined}
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
                               actual
-                                ? 'border-primary-500 bg-primary-600 text-white'
+                                ? 'border-principal bg-principal text-sobre-principal'
                                 : nivel.completed
-                                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                                ? 'border-exito bg-exito-fondo text-exito hover:bg-superficie-2'
+                                : 'border-borde-control bg-superficie text-texto hover:bg-superficie-2'
                             }`}
                           >
                             {nivel.completed && <CheckCircle2 className="h-3.5 w-3.5" aria-label="hecho" />}
@@ -312,12 +315,12 @@ const Challenges: React.FC = () => {
 
               <Markdown className="prose prose-slate max-w-none">{selected.prompt}</Markdown>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                <p className="text-sm font-medium text-slate-900 flex items-center gap-2">
-                  <TestTube2 className="h-4 w-4 text-primary-600" />
+              <div className="bg-fondo border border-linea rounded-xl p-4">
+                <p className="text-sm font-medium text-texto flex items-center gap-2">
+                  <TestTube2 className="h-4 w-4 text-enlace" />
                   Como se resuelve
                 </p>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-texto-suave mt-1">
                   En el editor, con <strong>Ejecutar tests</strong>. Cuando pasan todos, el reto queda
                   marcado como hecho y suma a tu ELO de retos.
                 </p>
@@ -329,7 +332,7 @@ const Challenges: React.FC = () => {
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Link>
                 {isSelectedCompleted && (
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-exito">
                     <CheckCircle2 className="h-4 w-4" />
                     Resuelto
                   </span>
@@ -337,12 +340,12 @@ const Challenges: React.FC = () => {
               </div>
             </div>
           ) : (
-            <p className="text-sm text-slate-500">Selecciona un reto para ver su detalle.</p>
+            <p className="text-sm text-texto-suave">Selecciona un reto para ver su detalle.</p>
           )}
         </div>
       </div>
 
-      <p className="text-center text-xs text-slate-400">
+      <p className="text-center text-xs text-texto-suave">
         Algunos temas se inspiran en retosdeprogramacion.com de MoureDev.
       </p>
     </div>

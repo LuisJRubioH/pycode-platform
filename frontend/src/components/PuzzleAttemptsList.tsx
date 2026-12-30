@@ -61,17 +61,19 @@ const PuzzleAttemptsList: React.FC<PuzzleAttemptsListProps> = ({
 
   if (loading) {
     return (
-      <p className="text-xs text-slate-400 italic">Cargando intentos previos...</p>
+      <p role="status" className="text-xs text-texto-suave italic">
+        Cargando intentos previos...
+      </p>
     )
   }
 
   if (error) {
-    return <p className="text-xs text-rose-600">{error}</p>
+    return <p role="alert" className="text-xs text-error">{error}</p>
   }
 
   if (items.length === 0) {
     return (
-      <p className="text-xs text-slate-500 italic">
+      <p className="text-xs text-texto-suave italic">
         Aún no has intentado este ejercicio. Tu primer intento aparecerá aquí.
       </p>
     )
@@ -80,39 +82,40 @@ const PuzzleAttemptsList: React.FC<PuzzleAttemptsListProps> = ({
   const correctCount = items.filter((it) => it.correct).length
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white">
+    <div className="rounded-lg border border-linea bg-superficie">
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between px-3 py-2 hover:bg-slate-50 rounded-lg"
+        aria-expanded={open}
+        className="w-full flex items-center justify-between px-3 py-2 hover:bg-superficie-2 rounded-lg"
       >
         <div className="flex items-center gap-2">
           {open ? (
-            <ChevronDown className="h-4 w-4 text-slate-500" />
+            <ChevronDown className="h-4 w-4 text-texto-suave" />
           ) : (
-            <ChevronRight className="h-4 w-4 text-slate-500" />
+            <ChevronRight className="h-4 w-4 text-texto-suave" />
           )}
-          <History className="h-4 w-4 text-slate-500" />
-          <span className="text-sm font-medium text-slate-700">
+          <History className="h-4 w-4 text-texto-suave" />
+          <span className="text-sm font-medium text-texto">
             Tus intentos previos: {correctCount}/{items.length} correctos
           </span>
         </div>
       </button>
 
       {open && (
-        <ul className="divide-y divide-slate-100 border-t border-slate-200">
+        <ul className="divide-y divide-linea border-t border-linea">
           {items.map((it) => (
             <li key={it.id} className="px-3 py-2 flex items-start gap-3">
               {it.correct ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-exito mt-0.5 flex-shrink-0" aria-label="Correcto" />
               ) : (
-                <XCircle className="h-4 w-4 text-rose-600 mt-0.5 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-error mt-0.5 flex-shrink-0" aria-label="Incorrecto" />
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-texto-suave">
                   {new Date(it.created_at).toLocaleString()}
                 </p>
                 {it.user_answer && (
-                  <p className="text-sm font-mono text-slate-800 truncate">
+                  <p className="text-sm font-mono text-texto truncate">
                     {it.user_answer}
                   </p>
                 )}
@@ -120,10 +123,10 @@ const PuzzleAttemptsList: React.FC<PuzzleAttemptsListProps> = ({
               <span
                 className={`text-xs font-semibold whitespace-nowrap ${
                   it.elo_delta_user > 0
-                    ? 'text-emerald-600'
+                    ? 'text-exito'
                     : it.elo_delta_user < 0
-                    ? 'text-rose-600'
-                    : 'text-slate-500'
+                    ? 'text-error'
+                    : 'text-texto-suave'
                 }`}
               >
                 {it.elo_delta_user > 0 ? '+' : ''}

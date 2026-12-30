@@ -77,14 +77,14 @@ export default function Referencia() {
   if (!indice) {
     return error ? (
       <div role="alert" className="card space-y-3 p-6">
-        <p>No pudimos cargar la referencia.</p>
+        <p>No pudimos cargar la documentación.</p>
         <button type="button" onClick={reintentar} className="btn-primary">
           Reintentar
         </button>
       </div>
     ) : (
       <div role="status" className="card p-6 text-sm text-texto-suave">
-        Cargando la referencia...
+        Cargando la documentación...
       </div>
     )
   }
@@ -95,7 +95,7 @@ export default function Referencia() {
 
   return (
     <div ref={inicio} className="flex flex-col gap-4 md:flex-row md:items-start">
-      <aside aria-label="Índice de la referencia" className="md:w-72 md:shrink-0">
+      <aside aria-label="Índice de la documentación" className="md:w-72 md:shrink-0">
         <button
           type="button"
           className="btn-secondary w-full md:hidden"
@@ -136,7 +136,7 @@ export default function Referencia() {
         )}
         {noExiste ? (
           <p role="alert" className="card p-6">
-            Esa página de la referencia no existe. Elige un tema en el índice.
+            Esa página de la documentación no existe. Elige un tema en el índice.
           </p>
         ) : actual && datos && temaIndice ? (
           <EntradaReferencia indice={temaIndice} tema={datos} entrada={actual} />
@@ -156,7 +156,7 @@ export default function Referencia() {
           )
         ) : (
           <div className="space-y-3">
-            <h1 className="text-3xl font-bold text-texto">Referencia de Python</h1>
+            <h1 className="text-3xl font-bold text-texto">Documentación de Python</h1>
             <p className="text-texto-suave">
               Consulta cada estructura con sus métodos, ejemplos y salida. Elige un tema en el
               índice o busca por nombre.
