@@ -1015,7 +1015,7 @@ LOGICA_RETOS: list[dict] = [
         "topic": "cadenas",
         "prompt": (
             "Recibes un texto en español cifrado con César (alfabeto A–Z, ver el reto\n"
-            "anterior) y no sabes `k`. Escribe `crack_caesar(text)` que devuelva el\n"
+            "«Cifrado César») y no sabes `k`. Escribe `crack_caesar(text)` que devuelva el\n"
             "desplazamiento `k` entre 0 y 25 con que se cifró.\n"
             "\n"
             "Método: para cada `k`, descifra con `-k` y calcula la **puntuación**\n"
@@ -2458,7 +2458,7 @@ LOGICA_RETOS: list[dict] = [
             "Escribe `tennis_scores(points)` que reciba la lista de quién ganó cada punto (`1` o\n"
             "`2`) y devuelva la lista de marcadores tras cada punto:\n"
             "\n"
-            '- `"15-0"`, `"30-15"`, `"40-30"`, … mientras ninguno de los dos tenga 3 puntos a la vez,\n'
+            '- `"15-0"`, `"30-15"`, `"40-30"`, … mientras no tengan los dos 3 puntos o más,\n'
             '  y también `"15-15"` y `"30-30"`;\n'
             '- `"Iguales"`, `"Ventaja J1"` o `"Ventaja J2"` cuando los dos tienen 3 o más;\n'
             '- `"Juego J1"` o `"Juego J2"` cuando alguien gana.\n'
@@ -2541,7 +2541,7 @@ LOGICA_RETOS: list[dict] = [
             "de la siguiente, y así. Incluye solo las monedas con cantidad mayor que cero.\n"
             "\n"
             "Con estas monedas el voraz siempre usa el **menor número de monedas posible** (el\n"
-            "último test lo comprueba contra una solución por programación dinámica). Eso no\n"
+            "tercer test lo comprueba contra una solución por programación dinámica). Eso no\n"
             "pasa con cualquier sistema: con monedas de 1, 3 y 4, para 6 el voraz da 4 + 1 + 1 y\n"
             "lo mejor es 3 + 3.\n"
             "\n"
@@ -3114,7 +3114,7 @@ LOGICA_RETOS: list[dict] = [
         "title": "Un generador de números pseudoaleatorios",
         "source_path": "retos_nuevos/retos_nuevos.py",
         "difficulty": "easy",
-        "topic": "texto-y-web",
+        "topic": "simulacion",
         "prompt": (
             'Los números "aleatorios" del computador salen de una fórmula: son\n'
             "**pseudoaleatorios** y, con la misma semilla, se repiten. El más sencillo es el\n"
