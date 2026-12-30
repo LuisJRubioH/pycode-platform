@@ -34,7 +34,7 @@ const Hero: React.FC<{ conSesion: boolean; pausado: boolean }> = ({ conSesion, p
     <section id="inicio" className={`${CONTENEDOR} ${SECCION}`}>
       <div className="grid gap-7 min-[861px]:grid-cols-2 min-[861px]:gap-14">
         <div className="flex min-w-0 flex-col gap-5">
-          <h1 className="min-h-[3.3em] text-[38px] font-extrabold leading-[1.08] tracking-tight min-[861px]:min-h-[2.2em] min-[861px]:text-[54px]">
+          <h1 className="min-h-[3.3em] text-[38px] font-extrabold leading-[1.08] tracking-tight min-[861px]:text-[clamp(44px,5.1vw,54px)]">
             <span className="sr-only">{FRASES[0]}</span>
             <span
               aria-hidden="true"
