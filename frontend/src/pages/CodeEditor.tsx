@@ -48,6 +48,7 @@ import {
   prepararMonaco,
 } from '../editor/temas'
 import { useTemaStore } from '../stores/temaStore'
+import { conDesde, leerDesde } from '../services/volver'
 import { ejemplosPython, leerOrigen, urlOrigen } from '../services/ejemplos'
 
 // El modo libre arranca vacio: es para el codigo propio del alumno (ejemplos
@@ -226,6 +227,8 @@ const CodeEditor: React.FC = () => {
   // Con que lista se llego al reto (el filtro de la pagina de Retos). Sirve
   // para saber cual es el siguiente sin volver al listado.
   const dificultadParam = searchParams.get('dificultad')
+  // De donde venia la leccion, para no perderlo al volver a ella.
+  const desde = leerDesde(searchParams)?.ruta ?? null
   // "Probar en el editor": modo libre con el ejemplo puesto y boton de volver.
   const origen = lessonParam || challengeParam ? null : leerOrigen(searchParams)
   const claveEjemplo = origen
@@ -1155,7 +1158,10 @@ const CodeEditor: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to="/challenges" className="btn-secondary">
+            <Link
+              to={`/challenges?reto=${challengeParam}${dificultadParam ? `&dificultad=${dificultadParam}` : ''}`}
+              className="btn-secondary"
+            >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Volver a retos
             </Link>
@@ -1194,7 +1200,7 @@ const CodeEditor: React.FC = () => {
               ejemplo && `Ejemplo de «${ejemplo.titulo}»`
             )}
           </p>
-          <Link to={urlOrigen(origen)} className="btn-secondary">
+          <Link to={conDesde(urlOrigen(origen), desde)} className="btn-secondary">
             <ArrowLeft className="h-4 w-4 mr-2" />
             {origen.tipo === 'leccion' ? 'Volver a la lección' : 'Volver a la referencia'}
           </Link>
@@ -1207,7 +1213,7 @@ const CodeEditor: React.FC = () => {
             <div className="flex items-center gap-2 text-xs text-texto-suave">
               <BookOpen className="h-3.5 w-3.5 text-enlace flex-shrink-0" />
               <Link
-                to={`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`}
+                to={conDesde(`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`, desde)}
                 className="truncate hover:text-enlace hover:underline"
               >
                 {lesson.title}
@@ -1233,7 +1239,7 @@ const CodeEditor: React.FC = () => {
 
           <div className="flex items-center gap-2 flex-wrap">
             <Link
-              to={`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`}
+              to={conDesde(`/lessons/${lesson.id}#ejercicio-${activeExercise.id}`, desde)}
               className="btn-secondary"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />

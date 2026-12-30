@@ -378,7 +378,7 @@ describe('CodeEditor — modo reto', () => {
     expect(screen.getByText('contar_vocales(texto)').tagName).toBe('CODE')
     expect(screen.getByText('vocales').tagName).toBe('STRONG')
     expect(screen.queryByLabelText(/Enunciado del ejercicio/)).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Volver a retos/ })).toHaveAttribute('href', '/challenges')
+    expect(screen.getByRole('link', { name: /Volver a retos/ })).toHaveAttribute('href', '/challenges?reto=42')
     expect(screen.getByRole('button', { name: /Ejecutar tests/ })).toBeInTheDocument()
   })
 

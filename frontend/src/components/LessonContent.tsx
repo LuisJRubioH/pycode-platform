@@ -1,8 +1,9 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AlertTriangle, ListChecks, Play, Target } from 'lucide-react'
 import Markdown from './Markdown'
 import { AccionBloque } from './accionBloque'
+import { conDesde, leerDesde } from '../services/volver'
 import { idEjemplo, lineasPython, urlEditor } from '../services/ejemplos'
 import { type Seccion, type TipoSeccion, useSeccionVisible } from './lessonSecciones'
 
@@ -30,6 +31,8 @@ const ConEjemplos: React.FC<{
   children: React.ReactNode
 }> = ({ leccionId, base, texto, children }) => {
   const lineas = lineasPython(texto)
+  const [params] = useSearchParams()
+  const desde = leerDesde(params)?.ruta ?? null
   const accion = (linea: number) => {
     const i = lineas.indexOf(linea)
     if (i < 0) return null
@@ -38,7 +41,7 @@ const ConEjemplos: React.FC<{
       id: idEjemplo(n),
       contenido: (
         <Link
-          to={urlEditor({ tipo: 'leccion', id: leccionId, n })}
+          to={conDesde(urlEditor({ tipo: 'leccion', id: leccionId, n }), desde)}
           className="btn-secondary mt-2 gap-2"
         >
           <Play className="h-4 w-4" aria-hidden="true" />

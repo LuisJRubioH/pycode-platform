@@ -117,7 +117,8 @@ const TutorChat: React.FC = () => {
   }, [accessToken])
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Con solo el saludo no se baja: taparia el "Volver" de arriba.
+    if (messages.length > 1) messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
   const sendMessage = () => {

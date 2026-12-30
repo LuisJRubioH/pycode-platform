@@ -45,7 +45,6 @@ describe('Retos — progresion por niveles', () => {
   beforeEach(() => {
     getMock.mockReset()
     postMock.mockReset()
-    navigateMock.mockReset()
     getMock.mockImplementation((path: string) => {
       if (path.startsWith('/challenges/recommended')) {
         return Promise.resolve({
@@ -145,15 +144,16 @@ describe('Retos — progresion por niveles', () => {
     expect(credito.closest('a')).toBeNull()
   })
 
-  it('"Resolver en el editor" lleva el reto en la URL', async () => {
-    const user = userEvent.setup()
+  it('"Resolver en el editor" es un enlace que lleva el reto', async () => {
     render(
       <MemoryRouter>
         <Challenges />
       </MemoryRouter>
     )
     await screen.findByText('Nivel medio: en O(n).')
-    await user.click(screen.getByRole('button', { name: /Resolver en el editor/ }))
-    expect(navigateMock).toHaveBeenCalledWith('/editor?challenge=12')
+    expect(screen.getByRole('link', { name: /Resolver en el editor/ })).toHaveAttribute(
+      'href',
+      '/editor?challenge=12'
+    )
   })
 })
