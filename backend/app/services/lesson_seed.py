@@ -18238,96 +18238,173 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "y como se aproxima un gradiente por diferencias finitas."
         ),
         content=(
-            "# DL 2: funciones de perdida y gradiente numerico\n\n"
-            "En DL 1 hiciste el forward pass: la red produce una "
-            "prediccion. Ahora falta lo mas importante para "
-            "**aprender**: medir que tan equivocada esta esa prediccion "
-            "y en que direccion mover los pesos para mejorarla. Eso son "
-            "la **funcion de perdida** y el **gradiente**.\n\n"
-            "## La funcion de perdida\n\n"
-            "Una **perdida** (loss) es un numero que resume el error: "
-            "grande cuando la red se equivoca, cero cuando acierta "
-            "perfecto. Entrenar = **minimizar** la perdida. Cual usar "
-            "depende del problema.\n\n"
-            "### MSE (error cuadratico medio) — regresion\n\n"
-            "Para predecir numeros continuos:\n\n"
-            "```\n"
-            "MSE = promedio( (y_pred - y_true)^2 )\n"
-            "```\n\n"
-            "Eleva al cuadrado para (a) penalizar mas los errores "
-            "grandes y (b) que el signo no importe. MSE = 0 solo si la "
-            "prediccion es exacta.\n\n"
+            "## MSE: la pérdida de un modelo con ruido normal\n"
+            "\n"
+            "Entrenar una red es minimizar una **pérdida** promedio sobre los datos. Las dos\n"
+            "pérdidas más usadas no son arbitrarias: salen de la máxima verosimilitud, que\n"
+            "tendrá su propia lección en el curso de Estadística (próximamente).\n"
+            "\n"
+            "**Proposición 1.** Si yᵢ = f(xᵢ) + εᵢ con εᵢ independientes N(0, σ²) y σ fija,\n"
+            "maximizar la verosimilitud de f equivale a minimizar el MSE,\n"
+            "(1/n) Σᵢ (yᵢ − f(xᵢ))².\n"
+            "\n"
+            "*Demostración.* La log-verosimilitud es\n"
+            "Σᵢ log[(2πσ²)^(−1/2) exp(−(yᵢ − f(xᵢ))²/(2σ²))] = −(n/2) log(2πσ²) − (1/(2σ²)) Σᵢ (yᵢ − f(xᵢ))².\n"
+            "El primer término no depende de f; maximizar el resto es minimizar la suma de\n"
+            "cuadrados, y dividir entre n no cambia el minimizador. ∎\n"
+            "\n"
+            "Su gradiente respecto a cada predicción ŷᵢ es (2/n)(ŷᵢ − yᵢ): proporcional al\n"
+            "error, así que los errores grandes empujan más.\n"
+            "\n"
             "```python\n"
             "import numpy as np\n"
-            "def mse(y_true, y_pred):\n"
-            "    y_true = np.asarray(y_true, float)\n"
-            "    y_pred = np.asarray(y_pred, float)\n"
-            "    return float(np.mean((y_pred - y_true) ** 2))\n"
-            "```\n\n"
-            "### Binary cross-entropy (BCE) — clasificacion binaria\n\n"
-            "Cuando la red predice una **probabilidad** `p` (0 a 1, la "
-            "salida de un sigmoid) y la verdad es 0 o 1:\n\n"
+            "\n"
+            "y = np.array([3.0, -0.5, 2.0, 7.0])\n"
+            "y_hat = np.array([2.5, 0.0, 2.0, 8.0])\n"
+            "mse = np.mean((y_hat - y) ** 2)\n"
+            "grad = 2 * (y_hat - y) / y.size\n"
+            "print(\"MSE:\", mse)\n"
+            "print(\"gradiente respecto a y_hat:\", grad)\n"
             "```\n"
-            "BCE = -promedio( y*log(p) + (1-y)*log(1-p) )\n"
-            "```\n\n"
-            "Castiga con fuerza la confianza equivocada: si `y=1` y "
-            "predices `p=0.01`, `-log(0.01)=4.6` (perdida enorme); si "
-            "predices `p=0.99`, `-log(0.99)=0.01` (casi cero).\n\n"
-            "**Gotcha del clip:** `log(0)` es `-inf`. Si la red predice "
-            "exactamente 0 o 1, la perdida explota. Se evita recortando "
-            "`p` a `[eps, 1-eps]` con `np.clip` antes del `log`:\n\n"
-            "```python\n"
-            "def bce(y_true, y_pred):\n"
-            "    y_true = np.asarray(y_true, float)\n"
-            "    p = np.clip(np.asarray(y_pred, float), 1e-12, 1 - 1e-12)\n"
-            "    return float(-np.mean(y_true*np.log(p) + (1-y_true)*np.log(1-p)))\n"
-            "```\n\n"
-            "## El gradiente: en que direccion mejorar\n\n"
-            "El **gradiente** de la perdida respecto a un peso te dice "
-            "cuanto cambia la perdida si mueves ese peso un poquito. Es "
-            "la **pendiente**. Para minimizar, das un paso en direccion "
-            "**opuesta** al gradiente (descenso de gradiente, DL 4).\n\n"
-            "Analiticamente el gradiente se calcula con backprop (DL 3), "
-            "pero primero conviene la version conceptual: el **gradiente "
-            "numerico** por diferencias finitas centradas.\n\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "MSE: 0.375\n"
+            "gradiente respecto a y_hat: [-0.25  0.25  0.    0.5 ]\n"
             "```\n"
-            "df/dx ~= ( f(x+h) - f(x-h) ) / (2h)     con h pequeno\n"
-            "```\n\n"
+            "\n"
+            "## Entropía cruzada binaria: la pérdida de Bernoulli\n"
+            "\n"
+            "En clasificación binaria la red da p = σ(z), la probabilidad de y = 1, a partir de un\n"
+            "logit z.\n"
+            "\n"
+            "**Proposición 2.** Si yᵢ | xᵢ ~ Bernoulli(pᵢ), menos la log-verosimilitud promedio es\n"
+            "la **entropía cruzada binaria** (BCE):\n"
+            "\n"
+            "    BCE = −(1/n) Σᵢ [ yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ) ].\n"
+            "\n"
+            "*Demostración.* P(Yᵢ = yᵢ) = pᵢ^yᵢ (1 − pᵢ)^(1−yᵢ) para yᵢ ∈ {0, 1}. El logaritmo de la\n"
+            "verosimilitud es Σᵢ [yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ)]; cambiándole el signo y\n"
+            "dividiendo entre n queda la BCE. ∎\n"
+            "\n"
+            "Dos hechos hacen de la BCE con logits la combinación estándar. Primero, escrita con\n"
+            "z, la pérdida de un caso es\n"
+            "\n"
+            "    ℓ(z, y) = log(1 + eᶻ) − y·z,\n"
+            "\n"
+            "porque log σ(z) = −log(1 + e⁻ᶻ) y log(1 − σ(z)) = −log(1 + eᶻ). Así se calcula sin\n"
+            "log(0): con `np.logaddexp(0, z)` para log(1 + eᶻ). Segundo, su derivada es\n"
+            "∂ℓ/∂z = σ(z) − y: simplemente «probabilidad menos etiqueta». Con error cuadrático\n"
+            "sobre p, en cambio, la derivada respecto a z lleva el factor σ′(z), que se anula\n"
+            "cuando la red está muy equivocada y saturada: aprende despacio justo cuando más lo\n"
+            "necesita.\n"
+            "\n"
             "```python\n"
-            "def gradiente_numerico(f, x, h=1e-5):\n"
-            "    x = np.asarray(x, float)\n"
-            "    return (f(x + h) - f(x - h)) / (2 * h)\n"
-            "```\n\n"
-            "Para `f(x)=x^2` en `x=3`, deberia dar ~6 (la derivada "
-            "`2x`). Es **lento** (no sirve para entrenar redes reales, "
-            "requiere 2 forward por parametro), pero es la mejor forma "
-            "de **verificar** que tu backprop analitico esta bien: se "
-            "llama *gradient checking*.\n\n"
-            "## La diferencia central es mas precisa\n\n"
-            "Podrias usar `(f(x+h) - f(x)) / h` (diferencia hacia "
-            "adelante), pero la **centrada** `(f(x+h)-f(x-h))/(2h)` "
-            "cancela mas error y da una aproximacion mucho mejor para el "
-            "mismo `h`.\n\n"
-            "## Errores comunes\n\n"
-            "1. **MSE sin promediar** — sumar en vez de promediar hace "
-            "la perdida dependiente del tamano del batch.\n"
-            "2. **BCE sin clip** — un `p` de 0 o 1 mete un `-inf` y todo "
-            "el entrenamiento se vuelve `nan`.\n"
-            "3. **h demasiado chico en el gradiente numerico** — con "
-            "`h=1e-12` el error de redondeo de floats domina; `1e-5` es "
-            "un buen punto medio.\n"
-            "4. **Confundir perdida con accuracy** — la perdida es "
-            "continua y derivable (por eso entrena); la accuracy es un "
-            "conteo, no sirve para el gradiente.\n\n"
-            "## Resumen\n\n"
-            "- La **perdida** mide el error; entrenar = minimizarla.\n"
-            "- `MSE` para regresion, `BCE` para clasificacion binaria "
-            "(con `clip` para evitar `log(0)`).\n"
-            "- El **gradiente** es la pendiente de la perdida; se avanza "
-            "en su direccion opuesta.\n"
-            "- El **gradiente numerico** `(f(x+h)-f(x-h))/(2h)` aproxima "
-            "la derivada; util para *verificar* backprop, no para "
-            "entrenar.\n"
+            "import numpy as np\n"
+            "\n"
+            "def bce(y, p, eps=1e-12):\n"
+            "    p = np.clip(p, eps, 1 - eps)\n"
+            "    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))\n"
+            "\n"
+            "y = np.array([1.0, 0.0, 1.0, 1.0])\n"
+            "z = np.array([2.0, -1.0, 0.5, -3.0])\n"
+            "p = 1 / (1 + np.exp(-z))\n"
+            "por_logits = np.mean(np.logaddexp(0, z) - y * z)\n"
+            "print(\"BCE con probabilidades:\", round(bce(y, p), 6))\n"
+            "print(\"BCE con logits:        \", round(por_logits, 6))\n"
+            "print(\"derivada por caso (sigma(z) - y):\", (p - y).round(4))\n"
+            "print(\"pérdida de y = 1 con p = 0,01:\", round(-np.log(0.01), 4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "BCE con probabilidades: 0.990714\n"
+            "BCE con logits:         0.990714\n"
+            "derivada por caso (sigma(z) - y): [-0.1192  0.2689 -0.3775 -0.9526]\n"
+            "pérdida de y = 1 con p = 0,01: 4.6052\n"
+            "```\n"
+            "\n"
+            "![Entropía cruzada y error cuadrático en función de la probabilidad predicha cuando la clase real es 1](/lecciones/dl-02-perdidas/dl02_bce.png)\n"
+            "\n"
+            "*Si la clase es 1 y la red dice p = 0,01, la entropía cruzada vale 4,6 y crece sin límite al acercarse p a 0; el error cuadrático nunca pasa de 1.*\n"
+            "\n"
+            "**Práctica 1 · Entropía cruzada con logits.** Calcula la BCE y su gradiente a partir de los logits, sin log(0).\n"
+            "\n"
+            "## El gradiente numérico y su error\n"
+            "\n"
+            "Antes de confiar en un gradiente calculado a mano (DL 3) se compara con uno numérico.\n"
+            "Por Taylor, si f tiene derivadas continuas hasta orden 3,\n"
+            "\n"
+            "    f(x + h) = f(x) + h f′(x) + (h²/2) f″(x) + (h³/6) f‴(ξ₁),\n"
+            "    f(x − h) = f(x) − h f′(x) + (h²/2) f″(x) − (h³/6) f‴(ξ₂).\n"
+            "\n"
+            "**Proposición 3.** La diferencia hacia adelante tiene error de orden h y la central\n"
+            "de orden h²:\n"
+            "\n"
+            "    (f(x + h) − f(x))/h − f′(x) = (h/2) f″(x) + O(h²),\n"
+            "    (f(x + h) − f(x − h))/(2h) − f′(x) = O(h²).\n"
+            "\n"
+            "*Demostración.* La primera sale de despejar en el desarrollo de f(x + h). Para la\n"
+            "segunda, al restar los dos desarrollos se cancelan f(x) y los términos en h²:\n"
+            "f(x + h) − f(x − h) = 2h f′(x) + (h³/6)(f‴(ξ₁) + f‴(ξ₂)); dividiendo entre 2h el\n"
+            "error es (h²/12)(f‴(ξ₁) + f‴(ξ₂)) = O(h²). ∎\n"
+            "\n"
+            "Pero h no puede ser arbitrariamente chico: la computadora guarda f(x ± h) con un\n"
+            "error relativo de orden ε ≈ 2,2 × 10⁻¹⁶ (doble precisión), y al restar dos números\n"
+            "casi iguales y dividir entre h ese error crece como ε/h. Sumando las dos fuentes,\n"
+            "el error total de la central es mínimo con h del orden de ε^(1/3) ≈ 10⁻⁵ a 10⁻⁶, y el\n"
+            "de la diferencia hacia adelante con h del orden de √ε ≈ 10⁻⁸.\n"
+            "\n"
+            "En la tabla de abajo, cada vez que h se divide entre 10, el error hacia adelante se\n"
+            "divide entre 10 y el central entre 100. La figura muestra qué pasa con h más chicos.\n"
+            "\n"
+            "Para un vector de parámetros se perturba una coordenada a la vez:\n"
+            "∂f/∂θⱼ ≈ (f(θ + h eⱼ) − f(θ − h eⱼ))/(2h). Con P parámetros son 2P evaluaciones de f;\n"
+            "por eso se usa para verificar, nunca para entrenar.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x, real = 1.0, np.cos(1.0)\n"
+            "for h in [1e-1, 1e-2, 1e-3]:\n"
+            "    adelante = (np.sin(x + h) - np.sin(x)) / h\n"
+            "    central = (np.sin(x + h) - np.sin(x - h)) / (2 * h)\n"
+            "    print(f\"h = {h:.0e}:  error hacia adelante {abs(adelante - real):.2e}   error central {abs(central - real):.2e}\")\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "h = 1e-01:  error hacia adelante 4.29e-02   error central 9.00e-04\n"
+            "h = 1e-02:  error hacia adelante 4.22e-03   error central 9.00e-06\n"
+            "h = 1e-03:  error hacia adelante 4.21e-04   error central 9.01e-08\n"
+            "```\n"
+            "\n"
+            "![Error de la derivada numérica hacia adelante y central según el paso h, en escala log-log](/lecciones/dl-02-perdidas/dl02_error_h.png)\n"
+            "\n"
+            "*A la derecha domina el error de truncamiento: pendiente 1 para la diferencia hacia adelante y 2 para la central. A la izquierda domina el redondeo y el error sube como ε/h. El mejor h de la central está cerca de 10⁻⁵.*\n"
+            "\n"
+            "**Práctica 2 · Gradiente numérico central.** Aproxima el gradiente de una función de varias variables coordenada por coordenada.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "1. **Calcular la BCE con probabilidades sin recortar**: log(0) da −inf; mejor trabajar con logits.\n"
+            "2. **Usar error cuadrático sobre una sigmoide** para clasificar: el gradiente se anula cuando la red está saturada y equivocada.\n"
+            "3. **Elegir h = 10⁻¹² «para ser más exacto»**: el redondeo domina y el resultado empeora.\n"
+            "4. **Entrenar con gradientes numéricos**: cuestan 2P evaluaciones por paso; sirven solo para verificar.\n"
+            "5. **Olvidar el 1/n**: el gradiente de una pérdida promedio también va dividido entre n.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- MSE = menos la log-verosimilitud con ruido normal; BCE = menos la log-verosimilitud de Bernoulli.\n"
+            "- Con logits, la BCE es log(1 + eᶻ) − yz y su derivada es σ(z) − y.\n"
+            "- La diferencia hacia adelante tiene error O(h) y la central O(h²); el redondeo agrega un error de orden ε/h.\n"
+            "- El gradiente numérico se usa para verificar el analítico, con h ≈ 10⁻⁵ en la central.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Goodfellow, I., Bengio, Y. y Courville, A. (2016). *Deep Learning*. MIT Press. Secciones 5.5 (máxima verosimilitud) y 6.2.2.\n"
+            "- Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*. Springer. Secciones 1.2.5 y 4.3.2.\n"
+            "- Burden, R. L. y Faires, J. D. (2011). *Análisis numérico* (9.ª ed.). Cengage. Sección 4.1: diferenciación numérica.\n"
         ),
         difficulty="intermediate",
         category="dl-fundamentos",
@@ -18469,6 +18546,110 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                 ],
+            ),
+            ExerciseTemplate(
+                title="Entropía cruzada con logits",
+                description=(
+                    "Calcula la BCE y su gradiente a partir de los logits, sin log(0)."
+                ),
+                instructions=(
+                    "Implementa `bce_logits(z, y)` que devuelve una tupla `(perdida, grad)`: la pérdida promedio (1/n) Σ [log(1 + e^zᵢ) − yᵢzᵢ] calculada con `np.logaddexp(0, z)` y redondeada a 6 decimales, y el gradiente respecto a cada zᵢ de esa pérdida promedio, (σ(zᵢ) − yᵢ)/n, como arreglo."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def bce_logits(z, y):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "σ(z) = exp(−log(1 + e^(−z))) = np.exp(-np.logaddexp(0, -z)) es estable.",
+                    "No olvides dividir el gradiente entre n, porque la pérdida es un promedio.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo",
+                        "code": (
+                            "import numpy as np\n"
+                            "l, g = bce_logits([2.0, -1.0, 0.5, -3.0], [1, 0, 1, 1])\n"
+                            "assert l == 0.990714\n"
+                            "assert np.allclose(g, (1/(1+np.exp(-np.array([2.0,-1.0,0.5,-3.0]))) - [1,0,1,1]) / 4)"
+                        ),
+                    },
+                    {
+                        "name": "logits enormes",
+                        "code": (
+                            "import numpy as np\n"
+                            "l, g = bce_logits([1000.0, -1000.0], [0, 1])\n"
+                            "assert abs(l - 1000.0) < 1e-9 and np.allclose(g, [0.5, -0.5])"
+                        ),
+                    },
+                    {
+                        "name": "gradiente numérico",
+                        "code": (
+                            "import numpy as np\n"
+                            "z = np.array([0.3, -1.2, 2.0]); y = np.array([1., 0., 0.])\n"
+                            "_, g = bce_logits(z, y)\n"
+                            "h = 1e-6; num = []\n"
+                            "for i in range(3):\n"
+                            "    a = z.copy(); a[i] += h; b = z.copy(); b[i] -= h\n"
+                            "    num.append((np.mean(np.logaddexp(0, a) - y * a) - np.mean(np.logaddexp(0, b) - y * b)) / (2 * h))\n"
+                            "assert np.allclose(g, num, atol=1e-8)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
+            ),
+            ExerciseTemplate(
+                title="Gradiente numérico central",
+                description=(
+                    "Aproxima el gradiente de una función de varias variables coordenada por coordenada."
+                ),
+                instructions=(
+                    "Implementa `grad_central(f, theta, h=1e-5)` que devuelve un arreglo del tamaño de `theta` con (f(θ + h·eⱼ) − f(θ − h·eⱼ))/(2h) en cada coordenada j. `f` recibe un arreglo y devuelve un número. No modifiques el `theta` que recibes."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def grad_central(f, theta, h=1e-5):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Crea un vector e con h en la posición j y ceros en las demás.",
+                    "Usa .flat para que también funcione con matrices.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "cuadrática",
+                        "code": (
+                            "import numpy as np\n"
+                            "g = grad_central(lambda t: np.sum(t ** 2), np.array([1.0, -2.0, 3.0]))\n"
+                            "assert np.allclose(g, [2, -4, 6], atol=1e-6)"
+                        ),
+                    },
+                    {
+                        "name": "no modifica theta",
+                        "code": (
+                            "import numpy as np\n"
+                            "t = np.array([0.5, 0.5])\n"
+                            "grad_central(lambda v: v[0] * v[1], t)\n"
+                            "assert np.allclose(t, [0.5, 0.5])"
+                        ),
+                    },
+                    {
+                        "name": "matriz",
+                        "code": (
+                            "import numpy as np\n"
+                            "A = np.array([[1.0, 2.0], [3.0, 4.0]])\n"
+                            "g = grad_central(lambda W: np.sum(W ** 3), A)\n"
+                            "assert g.shape == (2, 2) and np.allclose(g, 3 * A ** 2, atol=1e-5)"
+                        ),
+                    },
+                ],
+                exercise_type="code",
             ),
         ],
     ),
