@@ -234,8 +234,10 @@ rutas reales de `App.tsx`; unos 1.170 ms añadiendo `path="*"`.
 editor (modo lección y modo reto). Exige Node >= 20 y React >= 18; React ya
 cumple (18), la versión de Node de Vercel **está sin comprobar**.
 
-`npm audit` tras el cambio: 4 avisos. Dos son `react-router` y
-`react-router-dom`; los otros dos son
-`parse5` y `jsdom`, que lo arrastra (GHSA-wp8c-jm64-5g84): `jsdom` es solo
-entorno de tests, P3, pendiente. La cadena de ESLint 8 del 2026-11-03 ya no
-aparece en la auditoría.
+**`parse5`** (GHSA-wp8c-jm64-5g84): **resuelto** subiendo `jsdom` de 24.1.3 a
+29.1.1, que trae `parse5` 8.1.1. Solo afecta a los tests (`jsdom` es el entorno
+de `vitest`, que no corre en CI: lanzarlo en local). `jsdom` 29 exige Node
+`^20.19.0`, `^22.13.0` o `>=24`.
+
+`npm audit` tras el cambio: 2 avisos, `react-router` y `react-router-dom`. La
+cadena de ESLint 8 del 2026-11-03 ya no aparece en la auditoría.
