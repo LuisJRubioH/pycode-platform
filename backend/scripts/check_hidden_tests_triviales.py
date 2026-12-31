@@ -154,7 +154,7 @@ def _tiene_sus_librerias(codigo: str) -> bool:
 def _casos_retos():
     """(problema, nivel, starter, solucion, tests) de cada reto."""
     from app.services.curated_retos import CURATED_RETOS
-    from app.services.estadistica_retos import ESTADISTICA_RETOS
+    from app.services.estadistica_retos import ESTADISTICA_RETOS, PROBABILIDAD_RETOS
     from app.services.generated_bank import CHALLENGE_TEMPLATES, NIVELES
     from app.services.logica_retos import LOGICA_RETOS
     from app.services.retos_validacion import TESTS_CURADOS, VALIDACION_GENERADOS
@@ -177,7 +177,7 @@ def _casos_retos():
             reto.reference_solution,
             TESTS_CURADOS[reto.slug_suffix],
         )
-    for reto in [*LOGICA_RETOS, *ESTADISTICA_RETOS]:
+    for reto in [*LOGICA_RETOS, *ESTADISTICA_RETOS, *PROBABILIDAD_RETOS]:
         yield (
             reto["title"],
             reto["difficulty"],
@@ -189,7 +189,7 @@ def _casos_retos():
 
 #: Tracks cuyas practicas entregan una funcion con un error para corregir: ahi
 #: es normal que alguna comprobacion pase desde el principio, pero no todas.
-TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7"}
+TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7", "track-8"}
 
 
 def _marcar_triviales(resultados: list[dict]) -> None:

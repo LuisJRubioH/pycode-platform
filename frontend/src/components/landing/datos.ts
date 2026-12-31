@@ -101,7 +101,7 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
     slug: 'estadistica',
     titulo: 'Estadística con Python',
     descripcion:
-      'Describir, resumir y graficar datos con Python, y entender qué mide cada número. Empieza con Estadística descriptiva.',
+      'Describir, resumir y graficar datos con Python, y entender qué mide cada número. Estadística descriptiva y probabilidad.',
     requiere: 'python',
   },
 ]
