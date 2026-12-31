@@ -19,6 +19,7 @@ TRACK_TITLES: dict[str, str] = {
     "track-6": "Track 6 · MLOps",
     "track-7": "Estadística 1 · Estadística descriptiva con Python",
     "track-8": "Estadística 2 · Probabilidad con Python",
+    "track-9": "Estadística 3 · Inferencia estadística con Python",
 }
 
 
