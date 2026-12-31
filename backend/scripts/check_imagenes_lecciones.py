@@ -4,7 +4,8 @@ Falla si una leccion cita una imagen que el alumno no va a ver bien.
 Recorre el `content` de los `LESSON_TEMPLATES` de `lesson_seed.py` y, por cada
 `![texto](/lecciones/...)`, exige que el archivo exista en
 `frontend/public/lecciones/`, que no pese mas de 300 KB y que tenga texto
-alternativo. Vercel responde 200 con `index.html` a una ruta que no existe, asi
+alternativo, y lo mismo con su version para el modo oscuro (`x_oscuro.png` al
+lado de `x.png`). Vercel responde 200 con `index.html` a una ruta que no existe, asi
 que una ruta mal escrita no da 404: solo se ve la imagen rota.
 
 Avisa (sin fallar) de los PNG que ninguna leccion usa.
@@ -50,15 +51,20 @@ def revisar(
         for imagen in IMAGEN.finditer(CODIGO.sub("", contenido)):
             ruta = unquote(re.split(r"[?#]", imagen["ruta"])[0])
             url = f"/lecciones/{ruta}"
-            usadas.add(ruta)
             if not imagen["alt"].strip():
                 errores.append(f"{titulo}: sin texto alternativo {url}")
-            if ruta not in archivos:
-                errores.append(f"{titulo}: no existe {url}")
-            elif (peso := archivos[ruta].stat().st_size) > MAX_BYTES:
-                errores.append(
-                    f"{titulo}: {url} pesa {peso // 1024} KB (maximo 300 KB)"
-                )
+            # El contenido cita la clara; Markdown.tsx busca la oscura al lado.
+            for archivo in dict.fromkeys(
+                (ruta, re.sub(r"\.png$", "_oscuro.png", ruta))
+            ):
+                usadas.add(archivo)
+                if archivo not in archivos:
+                    errores.append(f"{titulo}: no existe /lecciones/{archivo}")
+                elif (peso := archivos[archivo].stat().st_size) > MAX_BYTES:
+                    errores.append(
+                        f"{titulo}: /lecciones/{archivo} pesa {peso // 1024} KB "
+                        "(maximo 300 KB)"
+                    )
 
     avisos = [
         f"ninguna leccion usa /lecciones/{ruta}"

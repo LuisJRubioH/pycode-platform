@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import type { Element } from 'hast'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -12,9 +12,19 @@ import { leerDiagrama } from './track0/diagrama'
 
 // Solo imagenes propias, servidas desde public/lecciones/: el contenido no
 // hace que el navegador del alumno pida nada a otro sitio. `..` saldria de la
-// carpeta, asi que tampoco vale. Fondo blanco porque las graficas lo suponen.
+// carpeta, asi que tampoco vale.
+//
+// Cada figura tiene al lado su version `_oscuro.png`. Se ponen las dos y el CSS
+// deja ver una: cambia al instante con el tema, y con `loading="lazy"` el
+// navegador no descarga la oculta. Las dos llevan el `alt` porque la oculta con
+// `display: none` no la lee un lector de pantalla.
+const CLASE_IMAGEN = 'my-0 h-auto max-w-full rounded-lg border border-linea bg-superficie'
+
 function Imagen({ src, alt = '' }: React.ImgHTMLAttributes<HTMLImageElement>) {
+  const [sinOscura, setSinOscura] = useState(false)
   if (!src?.startsWith('/lecciones/') || src.includes('..')) return <span>{alt}</span>
+  const oscura = src.replace(/\.png$/, '_oscuro.png')
+  const dos = oscura !== src && !sinOscura
   return (
     <figure>
       <img
@@ -22,8 +32,18 @@ function Imagen({ src, alt = '' }: React.ImgHTMLAttributes<HTMLImageElement>) {
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="my-0 h-auto max-w-full rounded-lg border border-linea bg-superficie"
+        className={dos ? `${CLASE_IMAGEN} dark:hidden` : CLASE_IMAGEN}
       />
+      {dos && (
+        <img
+          src={oscura}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onError={() => setSinOscura(true)}
+          className={`${CLASE_IMAGEN} hidden dark:block`}
+        />
+      )}
     </figure>
   )
 }

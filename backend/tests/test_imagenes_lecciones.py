@@ -12,10 +12,13 @@ check = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(check)
 
 
-def _png(carpeta: Path, ruta: str, tamano: int = 10) -> None:
+def _png(carpeta: Path, ruta: str, tamano: int = 10, oscura: int = 10) -> None:
+    """La figura y, si `oscura` no es 0, su version para el modo oscuro."""
     archivo = carpeta / ruta
     archivo.parent.mkdir(parents=True, exist_ok=True)
     archivo.write_bytes(b"x" * tamano)
+    if oscura:
+        archivo.with_name(f"{archivo.stem}_oscuro.png").write_bytes(b"x" * oscura)
 
 
 def test_el_repo_actual_pasa():
@@ -32,7 +35,23 @@ def test_imagen_correcta_no_da_errores_ni_avisos(tmp_path):
 def test_falla_si_el_archivo_no_existe(tmp_path):
     errores, _ = check.revisar([("L", "![a](/lecciones/no.png)")], tmp_path)
 
-    assert errores == ["L: no existe /lecciones/no.png"]
+    assert errores == [
+        "L: no existe /lecciones/no.png",
+        "L: no existe /lecciones/no_oscuro.png",
+    ]
+
+
+def test_falla_si_falta_o_pesa_de_mas_la_version_oscura(tmp_path):
+    _png(tmp_path, "a.png", oscura=0)
+    _png(tmp_path, "b.png", oscura=check.MAX_BYTES + 1)
+    contenido = "![a](/lecciones/a.png) ![b](/lecciones/b.png)"
+
+    errores, _ = check.revisar([("L", contenido)], tmp_path)
+
+    assert errores == [
+        "L: no existe /lecciones/a_oscuro.png",
+        "L: /lecciones/b_oscuro.png pesa 300 KB (maximo 300 KB)",
+    ]
 
 
 def test_las_mayusculas_importan(tmp_path):
@@ -40,7 +59,7 @@ def test_las_mayusculas_importan(tmp_path):
 
     errores, _ = check.revisar([("L", "![a](/lecciones/curva.png)")], tmp_path)
 
-    assert errores == ["L: no existe /lecciones/curva.png"]
+    assert "L: no existe /lecciones/curva.png" in errores
 
 
 def test_falla_si_pesa_de_mas(tmp_path):
@@ -60,7 +79,7 @@ def test_falla_si_el_texto_alternativo_esta_vacio(tmp_path):
 
 
 def test_avisa_de_los_png_sin_usar(tmp_path):
-    _png(tmp_path, "sobra/x.png")
+    _png(tmp_path, "sobra/x.png", oscura=0)
 
     assert check.revisar([("L", "sin imagenes")], tmp_path) == (
         [],
