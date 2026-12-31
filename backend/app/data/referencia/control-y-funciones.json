@@ -23,6 +23,40 @@
     "walrus",
     "pass",
     "ejercicio-bucles"
+   ],
+   "ejercicio": [
+    {
+     "titulo": "Total de una factura",
+     "enunciado": "Escribe `total(factura)` que reciba un diccionario `{producto: (cantidad, precio)}` y devuelva la suma de `cantidad * precio`. Usa `for` con `.items()`.",
+     "inicial": "def total(factura):\n    return 0\n",
+     "solucion": "def total(factura):\n    t = 0\n    for producto, (cantidad, precio) in factura.items():\n        t += cantidad * precio\n    return t\n",
+     "tests": "assert total({'pan': (2, 3200), 'leche': (1, 4500)}) == 10900\nassert total({}) == 0\n"
+    },
+    {
+     "titulo": "Primer número repetido",
+     "enunciado": "Escribe `primer_repetido(xs)` que devuelva el primer elemento que aparece por segunda vez al recorrer la lista, o `None` si ninguno se repite. Usa un conjunto de vistos y `break` (o `return`).",
+     "inicial": "def primer_repetido(xs):\n    return xs[0]\n",
+     "solucion": "def primer_repetido(xs):\n    vistos = set()\n    for x in xs:\n        if x in vistos:\n            return x\n        vistos.add(x)\n    return None\n",
+     "tests": "assert primer_repetido([3, 1, 4, 1, 5, 3]) == 1\nassert primer_repetido([1, 2, 3]) is None\nassert primer_repetido([]) is None\n"
+    }
+   ]
+  },
+  {
+   "titulo": "Patrones con bucles",
+   "entradas": [
+    "patron-centinela",
+    "patron-acumulador",
+    "patron-mejor",
+    "patron-anidados"
+   ],
+   "ejercicio": [
+    {
+     "titulo": "Racha más larga",
+     "enunciado": "Escribe `racha(xs)` que devuelva la longitud de la racha más larga de valores iguales consecutivos: para `[1, 1, 2, 2, 2, 1]` es 3. Una lista vacía da 0.",
+     "inicial": "def racha(xs):\n    return len(set(xs))\n",
+     "solucion": "def racha(xs):\n    mejor = actual = 0\n    anterior = object()\n    for x in xs:\n        actual = actual + 1 if x == anterior else 1\n        anterior = x\n        mejor = max(mejor, actual)\n    return mejor\n",
+     "tests": "assert racha([1, 1, 2, 2, 2, 1]) == 3\nassert racha([]) == 0\nassert racha([7]) == 1\nassert racha([1, 2, 3]) == 1\n"
+    }
    ]
   },
   {
@@ -473,6 +507,118 @@
     "while",
     "condicional"
    ],
+   "usado_en": []
+  },
+  {
+   "slug": "patron-centinela",
+   "titulo": "while True con break",
+   "firma": "while True:\n    ...\n    if salir:\n        break",
+   "resumen": "Un bucle que solo termina con `break`. Sirve cuando la condición para salir se conoce **en medio** del bloque, como al procesar datos hasta encontrar un valor centinela.",
+   "ejemplos": [
+    {
+     "titulo": "Procesar hasta un centinela",
+     "codigo": "datos = iter([5, 8, -1, 3])   # -1 marca el final\nsuma = 0\nwhile True:\n    x = next(datos)\n    if x == -1:\n        break\n    suma += x\nprint(suma)   # 13: el 3 no se suma\n",
+     "salida": "13\n"
+    },
+    {
+     "titulo": "El algoritmo de Euclides",
+     "codigo": "a, b = 84, 36\nwhile b != 0:\n    a, b = b, a % b   # mcd(a, b) = mcd(b, a mod b)\nprint(a)              # 12\n",
+     "salida": "12\n"
+    }
+   ],
+   "tipo": "patron",
+   "ver_tambien": [
+    "while",
+    "break-continue"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-acumulador",
+   "titulo": "Patrón acumulador y contador",
+   "firma": "total = 0\nfor x in datos:\n    total += x",
+   "resumen": "Una variable empieza en un valor neutro (0 para sumar, 1 para multiplicar, `''` o `[]` para juntar) y en cada vuelta se actualiza. Así se calculan sumas, conteos, productos y listas de resultados.",
+   "ejemplos": [
+    {
+     "titulo": "Suma, conteo y producto en una pasada",
+     "codigo": "datos = [2, 5, 3, 8]\nsuma, pares, producto = 0, 0, 1\nfor x in datos:\n    suma += x\n    if x % 2 == 0:\n        pares += 1\n    producto *= x\nprint(suma, pares, producto)   # 18 2 240\n",
+     "salida": "18 2 240\n"
+    },
+    {
+     "titulo": "Contar frecuencias con un diccionario",
+     "codigo": "conteo = {}\nfor letra in \"banana\":\n    conteo[letra] = conteo.get(letra, 0) + 1\nprint(conteo)\n",
+     "salida": "{'b': 1, 'a': 3, 'n': 2}\n"
+    }
+   ],
+   "tipo": "patron",
+   "ver_tambien": [
+    "patron-mejor",
+    "for"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-mejor",
+   "titulo": "Patrón del mejor hasta ahora",
+   "firma": "mejor = primero\nfor x in resto:\n    if x es mejor:\n        mejor = x",
+   "resumen": "Se guarda el mejor elemento visto y se compara cada nuevo con él. Así funcionan `max` y `min` por dentro; escribirlo a mano sirve cuando el criterio es complicado o se quiere guardar también la posición.",
+   "ejemplos": [
+    {
+     "titulo": "Máximo y su posición",
+     "codigo": "temps = [28, 31, 27, 33, 30]\nmejor, pos = temps[0], 0\nfor i, t in enumerate(temps):\n    if t > mejor:\n        mejor, pos = t, i\nprint(mejor, pos)          # 33 3\nprint(max(temps), temps.index(max(temps)))  # lo mismo con integradas\n",
+     "salida": "33 3\n33 3\n"
+    }
+   ],
+   "tipo": "patron",
+   "ver_tambien": [
+    "patron-acumulador"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-anidados",
+   "titulo": "Bucles anidados",
+   "firma": "for i in ...:\n    for j in ...:",
+   "resumen": "Un bucle dentro de otro: el interno da todas sus vueltas por cada vuelta del externo. Con n y m vueltas se ejecuta n × m veces; con dos bucles sobre la misma lista de n elementos, n² veces.",
+   "ejemplos": [
+    {
+     "titulo": "Todos los pares sin repetir",
+     "codigo": "personas = [\"Ana\", \"Beto\", \"Ciro\"]\nfor i in range(len(personas)):\n    for j in range(i + 1, len(personas)):   # j empieza después de i\n        print(personas[i], \"-\", personas[j])\n",
+     "salida": "Ana - Beto\nAna - Ciro\nBeto - Ciro\n"
+    },
+    {
+     "titulo": "Recorrer una matriz",
+     "codigo": "matriz = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\nfor fila in matriz:\n    for valor in fila:\n        total += valor\nprint(total)   # 21\n",
+     "salida": "21\n"
+    }
+   ],
+   "tipo": "patron",
+   "costo": "dos bucles sobre n elementos: O(n²)",
+   "notas": [
+    "Si buscas en un bucle interno si algo «está», un conjunto o un diccionario hace la búsqueda en O(1) y elimina el segundo bucle."
+   ],
+   "ver_tambien": [
+    "for",
+    "break-continue"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
    "usado_en": []
   },
   {
