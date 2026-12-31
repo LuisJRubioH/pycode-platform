@@ -1,0 +1,568 @@
+{
+ "tema": {
+  "slug": "clases",
+  "titulo": "Clases y objetos",
+  "resumen": "Una **clase** describe un tipo de cosa: qué datos tiene y qué sabe hacer. Un **objeto** es una de esas cosas en concreto. `str`, `list` y `dict` son clases que ya conoces; aquí se crean las propias."
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "class",
+    "atributos",
+    "privado",
+    "property",
+    "metodos-tipos",
+    "ejercicio-clase"
+   ]
+  },
+  {
+   "titulo": "Métodos especiales",
+   "entradas": [
+    "str-repr",
+    "eq",
+    "orden",
+    "contenedor",
+    "suma",
+    "enter-exit",
+    "ejercicio-especiales"
+   ]
+  },
+  {
+   "titulo": "Dataclass y herencia",
+   "entradas": [
+    "dataclass",
+    "herencia",
+    "composicion",
+    "abstracta",
+    "ejercicio-dataclass",
+    "errores"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "class",
+   "tipo": "concepto",
+   "titulo": "class, __init__ y self",
+   "resumen": "`__init__` se ejecuta al crear cada objeto y guarda sus datos. `self` es el objeto con el que se está trabajando: `self.owner` es el dueño de **esta** cuenta, no de otra.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Dos cuentas independientes",
+     "codigo": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\na = Account('Ana', 100)\nb = Account('Luis')\na.deposit(50)\nprint(a.owner, a.balance)\nprint(b.owner, b.balance)\n",
+     "salida": "Ana 150\nLuis 0\n"
+    }
+   ],
+   "notas": [
+    "Al llamar `a.deposit(50)` no se escribe `self`: Python lo pasa solo."
+   ],
+   "ver_tambien": [
+    "atributos",
+    "metodos-tipos",
+    "str-repr"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-facil-1",
+     "titulo": "Cuenta Bancaria OOP (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-medio-1",
+     "titulo": "Cuenta Bancaria OOP (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-dificil-1",
+     "titulo": "Cuenta Bancaria OOP (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-property-decorator",
+     "titulo": "@property como atributo computado"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-context-manager-class",
+     "titulo": "Context manager con __enter__/__exit__"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-1-cli-ventas",
+     "titulo": "CLI de gestión de ventas"
+    }
+   ]
+  },
+  {
+   "slug": "atributos",
+   "tipo": "concepto",
+   "titulo": "Atributos del objeto y de la clase",
+   "resumen": "Lo que se guarda en `self` es de cada objeto. Lo que se escribe directamente en la clase lo **comparten** todos: sirve para constantes, no para listas que cada objeto deba tener aparte.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Compartido o propio",
+     "codigo": "class Dog:\n    legs = 4\n\n    def __init__(self, name):\n        self.name = name\n        self.tricks = []\n\na, b = Dog('Rex'), Dog('Luna')\na.tricks.append('sentarse')\nprint(a.name, a.legs, a.tricks)\nprint(b.name, b.legs, b.tricks)\n",
+     "salida": "Rex 4 ['sentarse']\nLuna 4 []\n"
+    },
+    {
+     "titulo": "La trampa de la lista compartida",
+     "codigo": "class BadDog:\n    tricks = []\n\na, b = BadDog(), BadDog()\na.tricks.append('sentarse')\nprint(b.tricks)\n",
+     "salida": "['sentarse']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "class",
+    "privado"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "privado",
+   "tipo": "concepto",
+   "titulo": "Nombres con guion bajo",
+   "resumen": "Un guion bajo al inicio (`_balance`) avisa que ese dato es interno y no debe tocarse desde fuera. Es un acuerdo entre quienes programan: Python no lo impide.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Un dato interno",
+     "codigo": "class Counter:\n    def __init__(self):\n        self._count = 0\n\n    def press(self):\n        self._count += 1\n\n    def read(self):\n        return self._count\n\nc = Counter()\nc.press()\nc.press()\nprint(c.read())\n",
+     "salida": "2\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "property"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "property",
+   "tipo": "concepto",
+   "titulo": "@property: un método que se lee como dato",
+   "resumen": "Se usa sin paréntesis y se calcula al momento, así que nunca queda desactualizado. Con `@nombre.setter` puedes revisar el valor antes de guardarlo.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Calcular y validar",
+     "codigo": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    @property\n    def radius(self):\n        return self._radius\n\n    @radius.setter\n    def radius(self, value):\n        if value <= 0:\n            raise ValueError('el radio debe ser positivo')\n        self._radius = value\n\n    @property\n    def diameter(self):\n        return self._radius * 2\n\nc = Circle(3)\nprint(c.diameter)\nc.radius = 5\nprint(c.diameter)\ntry:\n    c.radius = -1\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "6\n10\nValueError: el radio debe ser positivo\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "privado",
+    "metodos-tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "metodos-tipos",
+   "tipo": "concepto",
+   "titulo": "@classmethod y @staticmethod",
+   "resumen": "Un `@classmethod` recibe la clase (`cls`) y suele servir como otra forma de crear objetos. Un `@staticmethod` no recibe ni el objeto ni la clase: es una función que vive ahí por orden.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Crear desde un texto",
+     "codigo": "class Date:\n    def __init__(self, day, month):\n        self.day, self.month = day, month\n\n    @classmethod\n    def from_text(cls, text):\n        day, month = text.split('/')\n        return cls(int(day), int(month))\n\n    @staticmethod\n    def is_valid_month(month):\n        return 1 <= month <= 12\n\nd = Date.from_text('24/7')\nprint(d.day, d.month, Date.is_valid_month(13))\n",
+     "salida": "24 7 False\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "class"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-clase",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: carrito de compras",
+   "resumen": "Escribe la clase `Cart` con `add(product, price, quantity=1)` y una propiedad `total`. Agregar un precio negativo debe lanzar `ValueError`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, product, price, quantity=1):\n        if price < 0:\n            raise ValueError('precio negativo')\n        self.items.append((product, price, quantity))\n\n    @property\n    def total(self):\n        return sum(price * quantity for _, price, quantity in self.items)\n\ncarrito = Cart()\ncarrito.add('pan', 3000)\ncarrito.add('huevo', 600, quantity=6)\nprint(carrito.total)\n",
+     "salida": "6600\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "class",
+    "property"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "str-repr",
+   "tipo": "concepto",
+   "titulo": "__str__ y __repr__",
+   "resumen": "`__str__` es el texto para las personas: lo usan `print` y las f-strings. `__repr__` es el texto para quien programa, y es el que se ve dentro de una lista. Si solo defines uno, que sea `__repr__`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Dos textos para el mismo objeto",
+     "codigo": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __repr__(self):\n        return f'Point({self.x}, {self.y})'\n\n    def __str__(self):\n        return f'({self.x}; {self.y})'\n\np = Point(2, 3)\nprint(p)\nprint([p], repr(p))\n",
+     "salida": "(2; 3)\n[Point(2, 3)] Point(2, 3)\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "eq",
+    "dataclass"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "eq",
+   "tipo": "concepto",
+   "titulo": "__eq__ y __hash__: cuándo dos objetos son iguales",
+   "resumen": "Sin `__eq__`, dos objetos con los mismos datos son **distintos**. Si defines `__eq__` y quieres usarlos en un conjunto o como clave, define también `__hash__` con los mismos datos.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Comparar por contenido",
+     "codigo": "class Card:\n    def __init__(self, suit, number):\n        self.suit, self.number = suit, number\n\n    def __eq__(self, other):\n        if not isinstance(other, Card):\n            return NotImplemented\n        return (self.suit, self.number) == (other.suit, other.number)\n\n    def __hash__(self):\n        return hash((self.suit, self.number))\n\nprint(Card('oro', 7) == Card('oro', 7), Card('oro', 7) == 'oro')\nprint(len({Card('oro', 7), Card('oro', 7), Card('copa', 1)}))\n",
+     "salida": "True False\n2\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "orden",
+    "dataclass"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "orden",
+   "tipo": "concepto",
+   "titulo": "__lt__: ordenar tus objetos",
+   "resumen": "`sorted`, `min` y `heapq` comparan con `<`, que llama a `__lt__`. Si solo ordenas una vez, es más simple pasar `key` a `sorted`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar tareas",
+     "codigo": "class Task:\n    def __init__(self, name, priority):\n        self.name, self.priority = name, priority\n\n    def __lt__(self, other):\n        return self.priority < other.priority\n\ntareas = [Task('barrer', 3), Task('comer', 1), Task('leer', 2)]\nprint([t.name for t in sorted(tareas)])\nprint(max(tareas, key=lambda t: len(t.name)).name)\n",
+     "salida": "['comer', 'leer', 'barrer']\nbarrer\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "eq"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "contenedor",
+   "tipo": "concepto",
+   "titulo": "__len__, __getitem__ y __contains__",
+   "resumen": "Hacen que tu objeto funcione con `len(x)`, `x[i]` y `in`, como una lista.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Un equipo que se comporta como lista",
+     "codigo": "class Team:\n    def __init__(self, *names):\n        self.names = list(names)\n\n    def __len__(self):\n        return len(self.names)\n\n    def __getitem__(self, i):\n        return self.names[i]\n\n    def __contains__(self, name):\n        return name.lower() in (n.lower() for n in self.names)\n\ne = Team('Ana', 'Luis', 'Eva')\nprint(len(e), e[0], e[-1], 'ANA' in e)\nfor nombre in e:\n    print(nombre)\n",
+     "salida": "3 Ana Eva True\nAna\nLuis\nEva\n"
+    }
+   ],
+   "notas": [
+    "Con `__getitem__` basta para que funcione el `for`: Python pide 0, 1, 2… hasta recibir `IndexError`."
+   ],
+   "ver_tambien": [
+    "suma"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "suma",
+   "tipo": "concepto",
+   "titulo": "__add__ y otros operadores",
+   "resumen": "Cada operador llama a un método: `+` a `__add__`, `-` a `__sub__`, `*` a `__mul__`. Devuelve un objeto **nuevo**; no cambies los originales.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Sumar vectores",
+     "codigo": "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __mul__(self, number):\n        return Vector(self.x * number, self.y * number)\n\n    def __repr__(self):\n        return f'Vector({self.x}, {self.y})'\n\nprint(Vector(1, 2) + Vector(3, 4))\nprint(Vector(1, 2) * 3)\n",
+     "salida": "Vector(4, 6)\nVector(3, 6)\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "str-repr"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "enter-exit",
+   "tipo": "concepto",
+   "titulo": "__enter__ y __exit__: usar tu objeto con with",
+   "resumen": "`__enter__` se ejecuta al entrar y lo que devuelve queda en la variable del `as`. `__exit__` se ejecuta al salir, haya error o no.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Abrir y cerrar siempre",
+     "codigo": "class Door:\n    def __enter__(self):\n        print('abre')\n        return self\n\n    def __exit__(self, kind, error, trace):\n        print('cierra')\n        return False\n\ntry:\n    with Door():\n        print('adentro')\n        raise ValueError('algo fallo')\nexcept ValueError as error:\n    print('sale el error:', error)\n",
+     "salida": "abre\nadentro\ncierra\nsale el error: algo fallo\n"
+    },
+    {
+     "titulo": "Más corto, con contextmanager",
+     "codigo": "from contextlib import contextmanager\n\n@contextmanager\ndef door():\n    print('abre')\n    try:\n        yield\n    finally:\n        print('cierra')\n\nwith door():\n    print('adentro')\n",
+     "salida": "abre\nadentro\ncierra\n"
+    }
+   ],
+   "notas": [
+    "Si `__exit__` devuelve `True`, el error se oculta. Lo normal es devolver `False`."
+   ],
+   "ver_tambien": [
+    "class"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-context-manager-class",
+     "titulo": "Context manager con __enter__/__exit__"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-especiales",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: dinero",
+   "resumen": "Escribe la clase `Money(amount)`: se suma con otra, se compara por su cantidad y al mostrarla sale como `$1,500`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "class Money:\n    def __init__(self, amount):\n        self.amount = amount\n\n    def __add__(self, other):\n        return Money(self.amount + other.amount)\n\n    def __eq__(self, other):\n        return isinstance(other, Money) and self.amount == other.amount\n\n    def __str__(self):\n        return f'${self.amount:,}'\n\nprint(Money(1000) + Money(500))\nprint(Money(5) == Money(5), Money(5) == 5)\n",
+     "salida": "$1,500\nTrue False\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "suma",
+    "eq",
+    "str-repr"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "dataclass",
+   "tipo": "concepto",
+   "titulo": "@dataclass",
+   "resumen": "Escribe por ti `__init__`, `__repr__` y `__eq__` a partir de los campos. Ideal para objetos que sobre todo guardan datos.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Menos código",
+     "codigo": "from dataclasses import dataclass, field\n\n@dataclass\nclass Product:\n    name: str\n    price: int\n    tags: list = field(default_factory=list)\n\n    def discounted(self, percent):\n        return self.price * (100 - percent) // 100\n\np = Product('cafe', 9000)\nprint(p)\nprint(p == Product('cafe', 9000), p.discounted(10))\n",
+     "salida": "Product(name='cafe', price=9000, tags=[])\nTrue 8100\n"
+    },
+    {
+     "titulo": "Que no se pueda cambiar",
+     "codigo": "from dataclasses import FrozenInstanceError, dataclass\n\n@dataclass(frozen=True, order=True)\nclass Version:\n    major: int\n    minor: int\n\nprint(max(Version(1, 9), Version(2, 0), Version(1, 10)))\ntry:\n    Version(1, 0).major = 3\nexcept FrozenInstanceError:\n    print('no se puede cambiar')\n",
+     "salida": "Version(major=2, minor=0)\nno se puede cambiar\n"
+    }
+   ],
+   "notas": [
+    "Una lista por defecto se escribe `field(default_factory=list)`, para que cada objeto tenga la suya.",
+    "Con `frozen=True` también se puede usar como clave de diccionario."
+   ],
+   "ver_tambien": [
+    "str-repr",
+    "eq"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "herencia",
+   "tipo": "concepto",
+   "titulo": "Herencia y super()",
+   "resumen": "Una clase puede partir de otra: recibe sus métodos y cambia o agrega los que necesite. `super()` llama a la versión de la clase original.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Ampliar una clase",
+     "codigo": "class Employee:\n    def __init__(self, name, salary):\n        self.name, self.salary = name, salary\n\n    def pay(self):\n        return self.salary\n\nclass Seller(Employee):\n    def __init__(self, name, salary, sales):\n        super().__init__(name, salary)\n        self.sales = sales\n\n    def pay(self):\n        return super().pay() + self.sales // 10\n\nfor persona in [Employee('Ana', 2000), Seller('Luis', 1500, 9000)]:\n    print(persona.name, persona.pay())\nprint(isinstance(Seller('Eva', 1, 1), Employee))\n",
+     "salida": "Ana 2000\nLuis 2400\nTrue\n"
+    }
+   ],
+   "notas": [
+    "Úsala cuando de verdad «es un» (un vendedor es un empleado). Si «tiene un», guarda el otro objeto como atributo."
+   ],
+   "ver_tambien": [
+    "composicion",
+    "abstracta"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-medio-1",
+     "titulo": "Cuenta Bancaria OOP (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "composicion",
+   "tipo": "concepto",
+   "titulo": "Composición: un objeto dentro de otro",
+   "resumen": "En vez de heredar, un objeto guarda a otro y le pide lo que necesita. Suele ser más flexible: el carro no es un motor, **tiene** un motor.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Un carro tiene un motor",
+     "codigo": "class Engine:\n    def __init__(self, power):\n        self.power = power\n\n    def start(self):\n        return f'motor de {self.power} caballos encendido'\n\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine\n\n    def start(self):\n        return self.engine.start()\n\nprint(Car(Engine(90)).start())\n",
+     "salida": "motor de 90 caballos encendido\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "herencia"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "abstracta",
+   "tipo": "concepto",
+   "titulo": "Clases abstractas",
+   "resumen": "Definen qué métodos debe tener una familia de clases. No se pueden crear objetos de la clase abstracta ni de una que no complete todos sus métodos.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Obligar a escribir un método",
+     "codigo": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        ...\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\nprint(Square(4).area())\ntry:\n    Shape()\nexcept TypeError:\n    print('Shape no se puede crear directamente')\n",
+     "salida": "16\nShape no se puede crear directamente\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "herencia"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-dataclass",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: inventario",
+   "resumen": "Con `@dataclass`, crea `Item(name, quantity, minimum)` con un método `needs_restock()` que diga si la cantidad está por debajo del mínimo. Muestra los nombres de los que hay que reponer.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    name: str\n    quantity: int\n    minimum: int = 5\n\n    def needs_restock(self):\n        return self.quantity < self.minimum\n\ninventario = [Item('pan', 2), Item('sal', 9), Item('cafe', 8, 10)]\nprint([i.name for i in inventario if i.needs_restock()])\n",
+     "salida": "['pan', 'cafe']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "dataclass"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes con clases",
+   "resumen": "Olvidar `self` en la definición de un método, olvidar los paréntesis al crear el objeto y guardar en una variable suelta en vez de en `self`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Falta self",
+     "codigo": "class Lamp:\n    def turn_on():\n        return 'encendida'\n\ntry:\n    Lamp().turn_on()\nexcept TypeError as error:\n    print('TypeError:', error)\n",
+     "salida": "TypeError: Lamp.turn_on() takes 0 positional arguments but 1 was given\n"
+    },
+    {
+     "titulo": "Sin self, el dato se pierde",
+     "codigo": "class Box:\n    def __init__(self, size):\n        size = size\n\ntry:\n    print(Box(3).size)\nexcept AttributeError as error:\n    print('AttributeError:', error)\n",
+     "salida": "AttributeError: 'Box' object has no attribute 'size'\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "class",
+    "atributos"
+   ],
+   "usado_en": []
+  }
+ ]
+}

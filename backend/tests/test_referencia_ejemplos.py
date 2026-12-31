@@ -24,6 +24,14 @@ TIPOS = {
     "conjuntos": set,
     "diccionarios": dict,
 }
+# El editor de PyCode admite `await` fuera de una funcion; un archivo .py, no.
+CON_AWAIT = """
+import ast, asyncio, inspect, sys
+codigo = compile(sys.argv[1], "<ejemplo>", "exec", ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+pendiente = eval(codigo, {"__name__": "__main__"})
+if inspect.iscoroutine(pendiente):
+    asyncio.run(pendiente)
+"""
 EJEMPLOS = [
     pytest.param(ejemplo, id=f"{tema}-{entrada['slug']}-{n}")
     for tema, datos in REFERENCIA.items()
@@ -34,9 +42,11 @@ EJEMPLOS = [
 
 @pytest.mark.parametrize("ejemplo", EJEMPLOS)
 def test_el_ejemplo_imprime_su_salida(ejemplo):
+    codigo = ejemplo["codigo"]
+    argumentos = [CON_AWAIT, codigo] if "await main()" in codigo else [codigo]
     # -X utf8: sin el, la consola cp1252 de Windows no puede con varios textos.
     proceso = subprocess.run(
-        [sys.executable, "-I", "-X", "utf8", "-c", ejemplo["codigo"]],
+        [sys.executable, "-I", "-X", "utf8", "-c", *argumentos],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -47,7 +57,7 @@ def test_el_ejemplo_imprime_su_salida(ejemplo):
     assert proceso.stdout == ejemplo["salida"]
 
 
-@pytest.mark.parametrize("tema", TEMAS)
+@pytest.mark.parametrize("tema", TIPOS)
 def test_estan_todos_los_metodos_publicos(tema):
     cubiertos = {
         e.get("metodo", e["slug"])

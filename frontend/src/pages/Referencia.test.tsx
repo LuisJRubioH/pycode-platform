@@ -107,6 +107,27 @@ describe('Referencia', () => {
     )
   })
 
+  it('un ejercicio guarda la solucion hasta que se pide', async () => {
+    const ejercicio = { ...entrada('ejercicio-contar', 'Ejercicio: contar'), tipo: 'ejercicio' }
+    const indice = [
+      { ...INDICE[0], grupos: [{ titulo: 'Práctica', entradas: [ejercicio] }] },
+    ]
+    getMock.mockImplementation(async (url: string) => ({
+      ok: true,
+      json: async () =>
+        url === '/referencia' ? indice : { ...DICCIONARIOS, entradas: [ejercicio] },
+    }))
+    abrir('/referencia/diccionarios/ejercicio-contar')
+
+    const solucion = (await screen.findByText('Ver una solución')).closest('details')
+    expect(solucion).not.toHaveAttribute('open')
+    expect(within(solucion!).getByText('ejercicio-contar')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Resolver en el editor' })).toHaveAttribute(
+      'href',
+      '/editor?desde=%2Freferencia%2Fdiccionarios%2Fejercicio-contar'
+    )
+  })
+
   it('busca "setdefault" y abre el resultado', async () => {
     const user = userEvent.setup()
     abrir('/referencia')

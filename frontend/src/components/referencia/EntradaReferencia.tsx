@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
 import Markdown from '../Markdown'
 import Texto from './Texto'
 import { idEjemplo, urlEditor } from '../../services/ejemplos'
+import { conDesde } from '../../services/volver'
 import { rutaEntrada, TIPOS, type Entrada, type Tema, type TemaIndice } from './tipos'
 
 // Retos, puzzles y entrevistas aun no tienen pagina propia: se va a su lista.
@@ -20,12 +21,49 @@ interface Props {
 }
 
 export default function EntradaReferencia({ indice, tema, entrada }: Props) {
+  const { hash } = useLocation()
   const orden = indice.grupos.flatMap((g) => g.entradas)
   const posicion = orden.findIndex((e) => e.slug === entrada.slug)
   const anterior = orden[posicion - 1]
   const siguiente = orden[posicion + 1]
   const grupo = indice.grupos.find((g) => g.entradas.some((e) => e.slug === entrada.slug))
   const titulo = (slug: string) => tema.entradas.find((e) => e.slug === slug)?.titulo ?? slug
+
+  const ejemplos = entrada.ejemplos.map((ejemplo, n) => (
+    <section
+      key={ejemplo.titulo}
+      id={idEjemplo(n)}
+      aria-label={ejemplo.titulo}
+      className="scroll-mt-4 space-y-2"
+    >
+      <h2 className="font-semibold text-texto">{ejemplo.titulo}</h2>
+      <Markdown className="min-w-0">{`\`\`\`python\n${ejemplo.codigo.trimEnd()}\n\`\`\``}</Markdown>
+      <p className="text-xs font-semibold uppercase text-texto-suave">Salida</p>
+      <pre className="overflow-x-auto rounded-lg bg-superficie-2 px-4 py-3 font-mono text-sm">
+        {ejemplo.salida}
+      </pre>
+      <Link
+        to={urlEditor({ tipo: 'referencia', tema: tema.tema.slug, entrada: entrada.slug, n })}
+        className="btn-secondary inline-flex items-center gap-2 text-sm"
+      >
+        <Play className="h-4 w-4" aria-hidden="true" />
+        Probar en el editor
+      </Link>
+    </section>
+  ))
+
+  const notas = entrada.notas.length > 0 && (
+    <section>
+      <h2 className="mb-2 font-semibold text-texto">Notas</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        {entrada.notas.map((nota) => (
+          <li key={nota}>
+            <Texto>{nota}</Texto>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 
   return (
     <article className="space-y-5">
@@ -91,41 +129,29 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
         )}
       </dl>
 
-      {entrada.ejemplos.map((ejemplo, n) => (
-        <section
-          key={ejemplo.titulo}
-          id={idEjemplo(n)}
-          aria-label={ejemplo.titulo}
-          className="scroll-mt-4 space-y-2"
-        >
-          <h2 className="font-semibold text-texto">{ejemplo.titulo}</h2>
-          <Markdown className="min-w-0">{`\`\`\`python\n${ejemplo.codigo.trimEnd()}\n\`\`\``}</Markdown>
-          <p className="text-xs font-semibold uppercase text-texto-suave">Salida</p>
-          <pre className="overflow-x-auto rounded-lg bg-superficie-2 px-4 py-3 font-mono text-sm">
-            {ejemplo.salida}
-          </pre>
+      {entrada.tipo === 'ejercicio' ? (
+        <>
           <Link
-            to={urlEditor({ tipo: 'referencia', tema: tema.tema.slug, entrada: entrada.slug, n })}
-            className="btn-secondary inline-flex items-center gap-2 text-sm"
+            to={conDesde('/editor', rutaEntrada(tema.tema.slug, entrada.slug))}
+            className="btn-primary inline-flex items-center gap-2 text-sm"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
-            Probar en el editor
+            Resolver en el editor
           </Link>
-        </section>
-      ))}
-
-      {entrada.notas.length > 0 && (
-        <section>
-          <h2 className="mb-2 font-semibold text-texto">Notas</h2>
-          <ul className="list-disc space-y-1 pl-5">
-            {entrada.notas.map((nota) => (
-              <li key={nota}>
-                <Texto>{nota}</Texto>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {/* Al volver del editor con la solucion, el ancla la encuentra abierta. */}
+          <details key={entrada.slug} open={hash === `#${idEjemplo(0)}`} className="space-y-3">
+            <summary className="cursor-pointer font-semibold text-enlace">Ver una solución</summary>
+            {ejemplos}
+            {notas}
+          </details>
+        </>
+      ) : (
+        <>
+          {ejemplos}
+          {notas}
+        </>
       )}
+
 
       {entrada.usado_en.length > 0 && (
         <section>

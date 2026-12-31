@@ -10,6 +10,7 @@ const ORIGENES: [RegExp, string][] = [
   [/^\/lessons\/\d+$/, 'Volver a la lección'],
   [/^\/puzzles$/, 'Volver al puzzle'],
   [/^\/interview$/, 'Volver al problema'],
+  [/^\/referencia\/[a-z0-9-]+\/[a-z0-9-]+$/, 'Volver a la documentación'],
 ]
 
 /** Anade `desde` a una ruta interna, antes de su `#ancla`. */
@@ -22,7 +23,7 @@ export function conDesde(destino: string, desde: string | null): string {
 
 export function leerDesde(params: URLSearchParams): { ruta: string; texto: string } | null {
   const ruta = params.get('desde')
-  const partes = /^(\/[a-z0-9/]+)(\?[\w=&%.-]*)?(#[\w-]+)?$/i.exec(ruta ?? '')
+  const partes = /^(\/[a-z0-9/-]+)(\?[\w=&%.-]*)?(#[\w-]+)?$/i.exec(ruta ?? '')
   const origen = partes && ORIGENES.find(([patron]) => patron.test(partes[1]))
   return ruta && origen ? { ruta, texto: origen[1] } : null
 }

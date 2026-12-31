@@ -1,0 +1,784 @@
+{
+ "tema": {
+  "slug": "tipos-y-operadores",
+  "titulo": "Tipos y operadores",
+  "resumen": "Todo valor de Python tiene un **tipo** (`int`, `float`, `bool`, `str`…) y el tipo decide qué se puede hacer con él. Aquí están los tipos básicos, los operadores que los combinan y cómo pasar de uno a otro."
+ },
+ "grupos": [
+  {
+   "titulo": "Tipos básicos",
+   "entradas": [
+    "int",
+    "float",
+    "bool",
+    "none",
+    "type-isinstance"
+   ]
+  },
+  {
+   "titulo": "Operadores",
+   "entradas": [
+    "aritmeticos",
+    "division-entera",
+    "comparacion",
+    "logicos",
+    "pertenencia",
+    "is",
+    "asignacion-aumentada",
+    "bits",
+    "ejercicio-operadores"
+   ]
+  },
+  {
+   "titulo": "Convertir y redondear",
+   "entradas": [
+    "conversion",
+    "redondeo",
+    "verdad",
+    "ejercicio-conversion",
+    "errores"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "int",
+   "tipo": "concepto",
+   "titulo": "Enteros (int)",
+   "resumen": "Números sin parte decimal, positivos o negativos. En Python no tienen un tamaño máximo: crecen lo que haga falta. El guion bajo separa miles al escribirlos y no cambia el valor.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Enteros grandes y con separador",
+     "codigo": "habitantes = 1_250_000\nprint(habitantes, type(habitantes).__name__)\nprint(2 ** 100)\nprint(-7 + 10)\n",
+     "salida": "1250000 int\n1267650600228229401496703205376\n3\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "float",
+    "aritmeticos",
+    "conversion"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "float",
+   "tipo": "concepto",
+   "titulo": "Decimales (float)",
+   "resumen": "Números con parte decimal. Se guardan en binario con una precisión limitada, por eso algunas sumas dan un resto muy pequeño. Para comparar decimales usa `math.isclose()` o una tolerancia, no `==`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "0.1 + 0.2 no es exactamente 0.3",
+     "codigo": "import math\ntotal = 0.1 + 0.2\nprint(total)\nprint(total == 0.3)\nprint(math.isclose(total, 0.3))\nprint(abs(total - 0.3) < 1e-9)\n",
+     "salida": "0.30000000000000004\nFalse\nTrue\nTrue\n"
+    },
+    {
+     "titulo": "Notación científica e infinito",
+     "codigo": "print(1.5e3, 2e-3)\nprint(float('inf') > 10 ** 100)\nprint(10 / 2)\n",
+     "salida": "1500.0 0.002\nTrue\n5.0\n"
+    }
+   ],
+   "notas": [
+    "La división con `/` siempre devuelve `float`, aunque sea exacta."
+   ],
+   "ver_tambien": [
+    "redondeo",
+    "comparacion"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "bool",
+   "tipo": "concepto",
+   "titulo": "Booleanos (bool)",
+   "resumen": "Solo hay dos: `True` y `False`. Salen de las comparaciones y deciden los `if` y `while`. Cuentan como 1 y 0 en una suma, y eso sirve para contar cuántos casos cumplen una condición.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Contar con booleanos",
+     "codigo": "edades = [15, 22, 17, 30]\nprint(22 >= 18, type(True).__name__)\nprint(sum(edad >= 18 for edad in edades))\n",
+     "salida": "True bool\n2\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "logicos",
+    "verdad"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "none",
+   "tipo": "concepto",
+   "titulo": "None: la ausencia de valor",
+   "resumen": "`None` significa «aquí no hay nada». Lo devuelve una función sin `return` y se usa para decir «todavía no se sabe». Se pregunta con `is None`, no con `== None`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Distinguir «no hay» de cero",
+     "codigo": "def find_price(prices, product):\n    return prices.get(product)\n\nprecios = {'cafe': 4500, 'agua': 0}\nfor producto in ['cafe', 'agua', 'te']:\n    precio = find_price(precios, producto)\n    if precio is None:\n        print(producto, 'no existe')\n    else:\n        print(producto, precio)\n",
+     "salida": "cafe 4500\nagua 0\nte no existe\n"
+    }
+   ],
+   "notas": [
+    "Con `if not precio:` el agua, que vale 0, también habría salido como «no existe»."
+   ],
+   "ver_tambien": [
+    "is",
+    "verdad"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "type-isinstance",
+   "tipo": "funcion",
+   "titulo": "type() e isinstance()",
+   "resumen": "`type(x)` devuelve el tipo exacto. `isinstance(x, T)` responde si `x` es de ese tipo o de uno derivado, y acepta una tupla de tipos. Para decidir en un `if`, usa `isinstance`.",
+   "firma": "isinstance(x, tipo)",
+   "parametros": [],
+   "devuelve": "`isinstance` devuelve `True` o `False`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Comprobar el tipo",
+     "codigo": "print(type(3.5).__name__)\nprint(isinstance(3, int), isinstance(3, (int, float)))\nprint(isinstance(True, int))\n",
+     "salida": "float\nTrue True\nTrue\n"
+    }
+   ],
+   "notas": [
+    "`bool` es un tipo derivado de `int`. Si quieres aceptar enteros pero no booleanos, comprueba `bool` primero."
+   ],
+   "ver_tambien": [
+    "bool",
+    "conversion"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "aritmeticos",
+   "tipo": "operacion",
+   "titulo": "Aritmética: + - * / **",
+   "resumen": "Suma, resta, multiplicación, división y potencia. La potencia va antes que la multiplicación y la división, y estas antes que la suma y la resta. Ante la duda, usa paréntesis.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Precedencia y potencia",
+     "codigo": "print(2 + 3 * 4, (2 + 3) * 4)\nprint(2 ** 10, 9 ** 0.5)\nprint(-3 ** 2, (-3) ** 2)\n",
+     "salida": "14 20\n1024 3.0\n-9 9\n"
+    }
+   ],
+   "notas": [
+    "`-3 ** 2` da -9: primero se eleva y después se cambia el signo."
+   ],
+   "ver_tambien": [
+    "division-entera",
+    "asignacion-aumentada"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-regresion-lineal-facil-1",
+     "titulo": "Regresión Lineal con NumPy (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-facil-1",
+     "titulo": "KNN desde Cero (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-property-decorator",
+     "titulo": "@property como atributo computado"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "lambda-function",
+     "titulo": "Lambda Function"
+    }
+   ]
+  },
+  {
+   "slug": "division-entera",
+   "tipo": "operacion",
+   "titulo": "División entera // y resto %",
+   "resumen": "`a // b` dice cuántas veces cabe `b` en `a`, y `a % b` lo que sobra. Sirven para saber si un número es par, sacar dígitos, repartir en grupos o dar la vuelta a un índice.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Horas, pares y dígitos",
+     "codigo": "minutos = 135\nprint(minutos // 60, 'h', minutos % 60, 'min')\nprint([n for n in range(1, 8) if n % 2 == 0])\nnumero = 472\nwhile numero > 0:\n    print(numero % 10)\n    numero = numero // 10\n",
+     "salida": "2 h 15 min\n[2, 4, 6]\n2\n7\n4\n"
+    },
+    {
+     "titulo": "Con negativos",
+     "codigo": "print(-7 // 2, -7 % 2)\nprint(int(-7 / 2))\n",
+     "salida": "-4 1\n-3\n"
+    }
+   ],
+   "notas": [
+    "`//` redondea hacia abajo, no hacia cero: `-7 // 2` es -4. El resto lleva el signo del divisor."
+   ],
+   "ver_tambien": [
+    "aritmeticos",
+    "redondeo"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-fizzbuzz-lista",
+     "titulo": "FizzBuzz como lista"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-list-comprehension",
+     "titulo": "List comprehension con filtro"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-ternary-expression",
+     "titulo": "Operador ternario"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-any-all-generators",
+     "titulo": "any y all con generadores"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-reverse-linked-iterative",
+     "titulo": "Suma de dígitos iterativa"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-rotate-array-slice",
+     "titulo": "Rotar array a la derecha con slicing"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-gcd-euclid",
+     "titulo": "MCD con el algoritmo de Euclides"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "integer-division",
+     "titulo": "Integer Division"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "comparacion",
+   "tipo": "operacion",
+   "titulo": "Comparar: == != < <= > >=",
+   "resumen": "Comparan dos valores y devuelven `True` o `False`. Se pueden encadenar como en matemáticas: `0 <= x < 10`. Un solo `=` asigna; dos `==` preguntan.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Comparación encadenada",
+     "codigo": "nota = 3.8\nprint(nota == 5, nota != 5)\nprint(0 <= nota <= 5)\nprint('ana' < 'luis', 'Z' < 'a')\nprint([1, 2] == [1, 2])\n",
+     "salida": "False True\nTrue\nTrue True\nTrue\n"
+    }
+   ],
+   "notas": [
+    "Los textos se comparan letra por letra según su código, y las mayúsculas van antes que las minúsculas."
+   ],
+   "ver_tambien": [
+    "logicos",
+    "is"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-rotacion-dificil-1",
+     "titulo": "Rotación de Arreglo (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-medio-1",
+     "titulo": "Refactor con Pruebas (medium)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-chained-comparison",
+     "titulo": "Comparaciones encadenadas"
+    }
+   ]
+  },
+  {
+   "slug": "logicos",
+   "tipo": "operacion",
+   "titulo": "Combinar condiciones: and, or, not",
+   "resumen": "`and` exige que se cumplan las dos; `or`, al menos una; `not` invierte. Python deja de evaluar en cuanto sabe el resultado, así que la primera condición puede proteger a la segunda.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "La primera condición protege a la segunda",
+     "codigo": "def is_first_positive(numbers):\n    return len(numbers) > 0 and numbers[0] > 0\n\nprint(is_first_positive([4, -1]), is_first_positive([]))\nprint(not True or True)\n",
+     "salida": "True False\nTrue\n"
+    },
+    {
+     "titulo": "or para un valor por defecto",
+     "codigo": "nombre = ''\nprint(nombre or 'invitado')\nprint('Ana' or 'invitado')\n",
+     "salida": "invitado\nAna\n"
+    }
+   ],
+   "notas": [
+    "`and` y `or` devuelven uno de los dos valores, no siempre `True` o `False`."
+   ],
+   "ver_tambien": [
+    "bool",
+    "verdad"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "pertenencia",
+   "tipo": "operacion",
+   "titulo": "¿Está dentro? in y not in",
+   "resumen": "Pregunta si un elemento está en una lista, tupla, conjunto o cadena. En un diccionario busca entre las **claves**.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(n) en listas, tuplas y cadenas; O(1) en promedio en conjuntos y diccionarios.",
+   "ejemplos": [
+    {
+     "titulo": "En cada tipo",
+     "codigo": "print('a' in 'casa', 3 not in [1, 2])\nprint('ana' in {'ana': 5}, 5 in {'ana': 5})\nprint('' in 'casa')\n",
+     "salida": "True True\nTrue False\nTrue\n"
+    }
+   ],
+   "notas": [
+    "La cadena vacía está dentro de cualquier cadena."
+   ],
+   "ver_tambien": [
+    "comparacion"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-medio-1",
+     "titulo": "Two Sum (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-medio-1",
+     "titulo": "Paréntesis Balanceados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-dificil-1",
+     "titulo": "Paréntesis Balanceados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-dificil-1",
+     "titulo": "Procesador de Logs (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-two-sum-hashmap",
+     "titulo": "Two Sum con hashmap"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-fibonacci-memo",
+     "titulo": "Fibonacci con memoización"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-valid-parentheses-stack",
+     "titulo": "Paréntesis balanceados con pila"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-two-sum-candidate",
+     "titulo": "Two Sum Candidate"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-valid-parentheses",
+     "titulo": "Valid Parentheses"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "is",
+   "tipo": "operacion",
+   "titulo": "¿Es el mismo objeto? is",
+   "resumen": "`==` compara el contenido; `is` pregunta si son **el mismo objeto** en memoria. Úsalo solo con `None`, `True` y `False`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Iguales pero distintos",
+     "codigo": "a = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b, a is b, a is c)\nc.append(3)\nprint(a, b)\n",
+     "salida": "True False True\n[1, 2, 3] [1, 2]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "none",
+    "comparacion"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-facil-1",
+     "titulo": "Validación con Regex (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-dificil-1",
+     "titulo": "Validación con Regex (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-dificil-1",
+     "titulo": "Procesador de Logs (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "asignacion-aumentada",
+   "tipo": "operacion",
+   "titulo": "Asignación aumentada: += -= *= //=",
+   "resumen": "`x += 1` es la forma corta de `x = x + 1`. Funciona con cada operador aritmético.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Acumular en un bucle",
+     "codigo": "total = 0\nfor precio in [1200, 800, 500]:\n    total += precio\nprint(total)\ntexto = 'ab'\ntexto *= 3\nprint(texto)\n",
+     "salida": "2500\nababab\n"
+    }
+   ],
+   "notas": [
+    "Con una lista, `lista += otra` cambia la misma lista; `lista = lista + otra` crea una nueva."
+   ],
+   "ver_tambien": [
+    "aritmeticos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "bits",
+   "tipo": "operacion",
+   "titulo": "Operar con bits: & | ^ << >>",
+   "resumen": "Trabajan sobre la forma binaria de un entero. `&` deja los bits que están en ambos, `|` los que están en alguno y `^` los que son distintos. `>> 1` divide entre 2 y `<< 1` multiplica por 2.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "El número que no tiene pareja",
+     "codigo": "print(bin(12), bin(10))\nprint(12 & 10, 12 | 10, 12 ^ 10)\nprint(12 >> 1, 12 << 1)\nunico = 0\nfor n in [4, 7, 4]:\n    unico ^= n\nprint(unico)\n",
+     "salida": "0b1100 0b1010\n8 14 6\n6 24\n7\n"
+    }
+   ],
+   "notas": [
+    "`n ^ n` es 0: por eso al combinar todos los números, los repetidos se cancelan."
+   ],
+   "ver_tambien": [
+    "division-entera"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-dificil-1",
+     "titulo": "Fibonacci Eficiente (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-set-operations",
+     "titulo": "Operaciones de conjuntos"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-operadores",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: año bisiesto",
+   "resumen": "Escribe `is_leap(year)`: devuelve `True` si el año es bisiesto. Lo es si se divide exacto entre 4, salvo los que se dividen entre 100, que solo lo son si también se dividen entre 400. Prueba con 2024, 1900 y 2000.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n\nfor anio in [2024, 1900, 2000]:\n    print(anio, is_leap(anio))\n",
+     "salida": "2024 True\n1900 False\n2000 True\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "division-entera",
+    "logicos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "conversion",
+   "tipo": "funcion",
+   "titulo": "Convertir: int(), float(), str(), bool()",
+   "resumen": "Crean un valor nuevo del tipo pedido. Lo que se escribe con `input()` llega como texto, así que hay que convertirlo antes de calcular. Si el texto no es un número, `int` y `float` lanzan `ValueError`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Texto a número y al revés",
+     "codigo": "print(int('42') + 1, float('3.5'), str(7) + '7')\nprint(int(3.99), int(' 8 '))\nprint(int('1010', 2))\ntry:\n    int('3.5')\nexcept ValueError:\n    print('int no acepta decimales en el texto')\nprint(int(float('3.5')))\n",
+     "salida": "43 3.5 77\n3 8\n10\nint no acepta decimales en el texto\n3\n"
+    }
+   ],
+   "notas": [
+    "`int(3.99)` corta los decimales, no redondea."
+   ],
+   "ver_tambien": [
+    "redondeo",
+    "verdad"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-dificil-1",
+     "titulo": "Validación con Regex (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-facil-1",
+     "titulo": "Detección de Anomalías (easy)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-try-except-default",
+     "titulo": "try/except con default"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-numpy-boolean-sum-count",
+     "titulo": "Contar con una máscara booleana"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-pandas-nunique-count",
+     "titulo": "Contar valores distintos con nunique"
+    }
+   ]
+  },
+  {
+   "slug": "redondeo",
+   "tipo": "funcion",
+   "titulo": "Redondear: round(), floor(), ceil()",
+   "resumen": "`round(x, n)` deja `n` decimales. `math.floor` baja al entero y `math.ceil` sube.",
+   "firma": "round(x[, decimales])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Tres formas de redondear",
+     "codigo": "import math\nprint(round(3.14159, 2), round(7.6))\nprint(math.floor(3.9), math.ceil(3.1))\nprint(round(2.5), round(3.5))\n",
+     "salida": "3.14 8\n3 4\n2 4\n"
+    },
+    {
+     "titulo": "Mostrar decimales sin cambiar el número",
+     "codigo": "precio = 1234.5\nprint(f'{precio:.2f}', f'{precio:,.2f}')\n",
+     "salida": "1234.50 1,234.50\n"
+    }
+   ],
+   "notas": [
+    "Cuando está justo en la mitad, `round` va al entero **par** más cercano: 2.5 da 2 y 3.5 da 4."
+   ],
+   "ver_tambien": [
+    "float",
+    "conversion"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-facil-1",
+     "titulo": "Train/Test Split (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-medio-1",
+     "titulo": "Train/Test Split (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "verdad",
+   "tipo": "concepto",
+   "titulo": "Qué cuenta como verdadero",
+   "resumen": "En un `if` se puede poner cualquier valor. Cuentan como falso `False`, `None`, el cero y todo lo que está vacío (`''`, `[]`, `{}`, `set()`). Lo demás cuenta como verdadero.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Vacío es falso",
+     "codigo": "for valor in [0, '', [], None, '0', [0], -1]:\n    print(repr(valor), bool(valor))\n",
+     "salida": "0 False\n'' False\n[] False\nNone False\n'0' True\n[0] True\n-1 True\n"
+    }
+   ],
+   "notas": [
+    "`'0'` y `[0]` son verdaderos: no están vacíos."
+   ],
+   "ver_tambien": [
+    "bool",
+    "logicos",
+    "none"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-conversion",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: cambio en monedas",
+   "resumen": "Llega un texto como `'1730'` con un valor en pesos. Escribe `count_coins(text)` que devuelva cuántas monedas de 500, 200, 100 y 10 hacen falta, empezando por las más grandes, en una lista.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def count_coins(text):\n    resto = int(text)\n    cantidades = []\n    for moneda in [500, 200, 100, 10]:\n        cantidades.append(resto // moneda)\n        resto %= moneda\n    return cantidades\n\nprint(count_coins('1730'))\n",
+     "salida": "[3, 1, 0, 3]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "conversion"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes con tipos",
+   "resumen": "Los tres más frecuentes: sumar un texto con un número, usar `=` en vez de `==` y dividir entre cero.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Sumar texto y número",
+     "codigo": "edad = 20\ntry:\n    print('Tengo ' + edad)\nexcept TypeError as error:\n    print('TypeError:', error)\nprint('Tengo ' + str(edad))\nprint(f'Tengo {edad}')\n",
+     "salida": "TypeError: can only concatenate str (not \"int\") to str\nTengo 20\nTengo 20\n"
+    },
+    {
+     "titulo": "Dividir entre cero",
+     "codigo": "notas = []\ntry:\n    print(sum(notas) / len(notas))\nexcept ZeroDivisionError as error:\n    print('ZeroDivisionError:', error)\n",
+     "salida": "ZeroDivisionError: division by zero\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "conversion",
+    "comparacion"
+   ],
+   "usado_en": []
+  }
+ ]
+}

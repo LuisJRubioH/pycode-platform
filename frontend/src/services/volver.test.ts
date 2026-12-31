@@ -7,6 +7,7 @@ describe('volver', () => {
     ['/competencias#competencia-funciones', 'Volver a Competencias'],
     ['/puzzles?puzzle=3&categoria=numpy', 'Volver al puzzle'],
     ['/interview?problema=9', 'Volver al problema'],
+    ['/referencia/iteradores/ejercicio-iterador', 'Volver a la documentación'],
     ['/lessons/5?desde=%2Fcompetencias#ejercicio-2', 'Volver a la lección'],
   ])('%s va y vuelve por la URL', (desde, texto) => {
     const url = new URL(conDesde('/tutor', desde), 'http://x')
