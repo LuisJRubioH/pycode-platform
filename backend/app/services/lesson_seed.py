@@ -49,7 +49,7 @@ class LessonTemplate:
 
 LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
-        title="Fundamentos 1 · Que es un algoritmo",
+        title="Fundamentos · Qué es un algoritmo",
         description=(
             "Entrada, proceso y salida; que un paso sea preciso, que el algoritmo termine y que el orden importe. Sin escribir codigo."
         ),
@@ -311,7 +311,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 2 · Variables, tipos y expresiones",
+        title="Fundamentos · Variables, tipos y expresiones",
         description=(
             "La flecha que guarda un valor, copiar sin enlazar, los tipos basicos y como se evalua una expresion."
         ),
@@ -360,7 +360,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             '`b <- a` no deja a `b` "conectada" a `a`. Es el error que mas veces aparece en una traza mal hecha: cambiar una variable y cambiar tambien, sin querer, todas las que se copiaron de ella.\n'
             "\n"
-            "Por ahora las cajas guardan numeros, textos y valores logicos, y para ellos vale esto; en Fundamentos 8 veremos arreglos. En Python las listas se comportan distinto, y lo veras en la leccion de listas de Track 1.\n"
+            "Por ahora las cajas guardan numeros, textos y valores logicos, y para ellos vale esto; en la lección Arreglos y recorridos veremos arreglos. En Python las listas se comportan distinto, y lo veras en la leccion de listas de Track 1.\n"
             "\n"
             "## Tipos: numeros, texto y verdad\n"
             "\n"
@@ -453,7 +453,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 1 · Que es un algoritmo",
+            "Fundamentos · Qué es un algoritmo",
         ],
         exercises=[
             ExerciseTemplate(
@@ -610,7 +610,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 3 · Traza de ejecucion",
+        title="Fundamentos · Traza de ejecución",
         description=(
             "La habilidad central del track: seguir un algoritmo a mano, con condicionales y bucles, y saber por que termina."
         ),
@@ -732,7 +732,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 2 · Variables, tipos y expresiones",
+            "Fundamentos · Variables, tipos y expresiones",
         ],
         exercises=[
             ExerciseTemplate(
@@ -925,7 +925,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 4 · Condicionales",
+        title="Fundamentos · Condicionales",
         description=(
             "Decidir: Si/SiNo, decisiones encadenadas, condiciones compuestas con Y, O y NO, y por que el orden de las preguntas importa."
         ),
@@ -1050,7 +1050,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 3 · Traza de ejecucion",
+            "Fundamentos · Traza de ejecución",
         ],
         exercises=[
             ExerciseTemplate(
@@ -1215,7 +1215,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 5 · Bucles",
+        title="Fundamentos · Bucles",
         description=(
             "Repetir: Mientras y Para, contadores y acumuladores, condicion de parada y el uno de mas que se lleva media hora de depuracion."
         ),
@@ -1354,7 +1354,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 4 · Condicionales",
+            "Fundamentos · Condicionales",
         ],
         exercises=[
             ExerciseTemplate(
@@ -1542,7 +1542,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 6 · Diagramas de flujo",
+        title="Fundamentos · Diagramas de flujo",
         description=(
             "El mismo algoritmo, dibujado: los cuatro simbolos, el camino que se parte en un condicional y la flecha que vuelve en un bucle."
         ),
@@ -1717,7 +1717,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 5 · Bucles",
+            "Fundamentos · Bucles",
         ],
         exercises=[
             ExerciseTemplate(
@@ -2007,7 +2007,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 7 · Descomposicion",
+        title="Fundamentos · Descomposición",
         description=(
             "Partir un algoritmo en funciones con nombre: parametros por posicion, Retornar, y por que lo de dentro no existe fuera."
         ),
@@ -2165,7 +2165,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 5 · Bucles",
+            "Fundamentos · Bucles",
         ],
         exercises=[
             ExerciseTemplate(
@@ -2333,7 +2333,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 8 · Arreglos y recorridos",
+        title="Fundamentos · Arreglos y recorridos",
         description=(
             "Muchos valores bajo un nombre: posiciones desde 0, recorrer y acumular, buscar decidiendo el caso «no esta», y el maximo."
         ),
@@ -2464,7 +2464,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 7 · Descomposicion",
+            "Fundamentos · Descomposición",
         ],
         exercises=[
             ExerciseTemplate(
@@ -2647,7 +2647,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 9 · Algoritmos clasicos",
+        title="Fundamentos · Algoritmos clásicos",
         description=(
             "Las piezas que reaparecen en todas partes: intercambiar con una variable temporal, contar con condicion y ordenar por seleccion y por burbuja."
         ),
@@ -2793,7 +2793,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 8 · Arreglos y recorridos",
+            "Fundamentos · Arreglos y recorridos",
         ],
         exercises=[
             ExerciseTemplate(
@@ -3002,7 +3002,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos 10 · Cuanto cuesta un algoritmo",
+        title="Fundamentos · Cuánto cuesta un algoritmo",
         description=(
             "Comparar algoritmos sin ejecutarlos: contar operaciones, ver como crecen n y n cuadrado, y por que se mira el peor caso."
         ),
@@ -3110,7 +3110,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-0",
         estimated_duration=35,
         prerequisites_titles=[
-            "Fundamentos 9 · Algoritmos clasicos",
+            "Fundamentos · Algoritmos clásicos",
         ],
         exercises=[
             ExerciseTemplate(

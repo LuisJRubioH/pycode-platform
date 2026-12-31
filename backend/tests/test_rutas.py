@@ -84,6 +84,7 @@ def test_cada_track_esta_en_una_ruta():
     en_rutas = [track for ruta in RUTAS for track in ruta.tracks]
     assert sorted(en_rutas) == sorted(TRACK_TITLES)
     assert [ruta.slug for ruta in RUTAS] == [
+        "logica-algoritmos",
         "python",
         "analisis-datos",
         "data-science",
@@ -108,7 +109,8 @@ def test_cada_track_esta_en_una_ruta():
             id="requiere-inexistente",
         ),
         pytest.param(
-            (replace(RUTAS[0], requiere="ingenieria-ia"), *RUTAS[1:]), id="ciclo"
+            (RUTAS[0], replace(RUTAS[1], requiere="ingenieria-ia"), *RUTAS[2:]),
+            id="ciclo",
         ),
         pytest.param(
             (replace(RUTAS[0], tracks_opcionales=("track-6",)), *RUTAS[1:]),
@@ -127,7 +129,7 @@ def test_el_validador_rechaza(rutas):
 
 def test_un_track_compartido_puede_repetirse():
     rutas = (
-        replace(RUTAS[0], tracks=("track-0", "track-1", "track-2")),
+        replace(RUTAS[0], tracks=("track-0", "track-2")),
         *RUTAS[1:],
     )
     validar_rutas(rutas, compartidos=frozenset({"track-2"}))
@@ -220,7 +222,8 @@ async def test_cambiar_de_ruta_no_toca_el_progreso(client, user_a):
 @pytest.mark.parametrize(
     "slug,total",
     [
-        ("python", 20),
+        ("logica-algoritmos", 10),
+        ("python", 10),
         ("analisis-datos", 11),
         ("data-science", 16),
         ("ingenieria-ia", 11),
@@ -324,11 +327,9 @@ async def test_routes_avance_sugerida_y_aislamiento(client, user_a, user_b):
         esperado = sum(1 for (track,) in activas if track in ruta.tracks)
         assert por_slug[ruta.slug]["lecciones_total"] == esperado
         assert por_slug[ruta.slug]["lecciones_completadas"] == 0
-    assert por_slug["python"]["tracks"][0] == {
-        "track": "track-0",
-        "titulo": "Track 0 · Fundamentos",
-        "opcional": True,
-    }
+    assert por_slug["logica-algoritmos"]["tracks"] == [
+        {"track": "track-0", "titulo": TRACK_TITLES["track-0"], "opcional": False}
+    ]
     assert por_slug["data-science"]["requiere"] == "analisis-datos"
 
     await _progreso(user_a["id"], COMPRENSIONES, 100, "completed")
@@ -375,8 +376,10 @@ async def test_exige_autenticacion(client):
 def test_los_titulos_visibles_llevan_tildes():
     assert TRACK_TITLES["track-2"] == "Track 2 · Análisis de datos"
     assert TRACK_TITLES["track-3"] == "Track 3 · ML Clásico"
-    python, analisis, _, ia = RUTAS
-    assert "pseudocódigo" in python.descripcion
+    logica, python, analisis, _, ia = RUTAS
+    assert logica.titulo == "Lógica de programación y algoritmos"
+    assert "Pseudocódigo" in logica.descripcion
+    assert "pseudocódigo" not in python.descripcion
     assert analisis.titulo == "Análisis de datos"
     assert "visualización, EDA y estadística" in analisis.descripcion
     assert ia.titulo == "Ingeniería de IA"

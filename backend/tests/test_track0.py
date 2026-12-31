@@ -348,29 +348,13 @@ def test_ninguna_categoria_se_comparte_entre_tracks():
     assert not compartidas, f"categorías en más de un track: {compartidas}"
 
 
-def test_el_orden_de_cada_leccion_de_track0_cuadra_con_su_numero():
-    """Las 11 lecciones de Track 0 ocupan exactamente los órdenes -10..0.
-
-    `Lesson.order` es global y monótono (Track 1 empieza en 1), así que Track 0
-    vive en los negativos y cada lección tiene su hueco reservado: la número N
-    va en `N - 11`. Sin esta cuenta es fácil dejar sin sitio a una lección que
-    todavía no está escrita — pasó con la 6 (Diagramas de flujo), que se quedó
-    sin hueco entre la 5 y la 7.
-    """
-    import re
-
+def test_los_ordenes_de_track0_son_negativos_y_seguidos():
+    """`Lesson.order` es global y monótono (Track 1 empieza en 1), así que
+    track-0 ocupa los negativos, sin huecos ni repetidos."""
     from app.services.lesson_seed import LESSON_TEMPLATES
 
-    for leccion in LESSON_TEMPLATES:
-        if leccion.track != "track-0":
-            continue
-        m = re.match(r"Fundamentos (\d+) ", leccion.title)
-        assert m, f"título fuera de convención: {leccion.title}"
-        numero = int(m.group(1))
-        assert 1 <= numero <= 11, leccion.title
-        assert (
-            leccion.order == numero - 11
-        ), f"{leccion.title}: order {leccion.order}, esperaba {numero - 11}"
+    ordenes = sorted(t.order for t in LESSON_TEMPLATES if t.track == "track-0")
+    assert ordenes == list(range(-len(ordenes), 0))
 
 
 # ------------------------------------------------- el tutor y el pseudocodigo
@@ -390,7 +374,7 @@ def test_el_tutor_sabe_cuando_el_alumno_esta_en_pseudocodigo():
     contexto = tutor._normalize_context(
         {
             "track": "track-0",
-            "current_lesson": "Fundamentos 3 · Traza de ejecucion",
+            "current_lesson": "Fundamentos · Traza de ejecución",
             "problem_description": "Completa la traza",
             "student_code": "i <- 1\nMientras i <= 3 Hacer",
         }

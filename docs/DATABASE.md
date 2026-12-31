@@ -1,6 +1,6 @@
 # Esquema de base de datos — PyCode Platform
 
-Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0023`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
+Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0024`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **23 tablas** de dominio + `alembic_version` (bookkeeping de migraciones).
 - Todas las PK son `id integer` autoincremental.
@@ -158,6 +158,7 @@ Tres capas conviven (backward-compatible):
 | 0021 | cascade_elo_history_ai_feedback | Borrar la cuenta arrastra historial ELO y valoraciones |
 | 0022 | renombra_frecuencia_de_palabras | Renombra un ejercicio duplicado conservando su id |
 | 0023 | user_profiles_active_route | Columna `user_profiles.active_route` (ruta de estudio) |
+| 0024 | titulos_logica_sin_numero | Renombra las 10 lecciones de track-0 conservando su id |
 
 Los Tracks 3 a 6 (incluido el proxy LLM) **no añadieron migraciones**: el contenido nuevo son filas seedeadas y el proxy LLM no persiste datos. Track 0 solo necesitó la `0016`.
 

@@ -32,13 +32,19 @@ class Ruta:
 
 RUTAS: tuple[Ruta, ...] = (
     Ruta(
+        slug="logica-algoritmos",
+        titulo="Lógica de programación y algoritmos",
+        descripcion=(
+            "Pseudocódigo, diagramas de flujo, estructuras de datos y algoritmos "
+            "clásicos, sin lenguaje de programación."
+        ),
+        tracks=("track-0",),
+    ),
+    Ruta(
         slug="python",
         titulo="Python",
-        descripcion=(
-            "Para quien empieza a programar: algoritmos, pseudocódigo y Python."
-        ),
-        tracks=("track-0", "track-1"),
-        tracks_opcionales=("track-0",),
+        descripcion=("Para quien empieza a programar: el lenguaje Python desde cero."),
+        tracks=("track-1",),
     ),
     Ruta(
         slug="analisis-datos",

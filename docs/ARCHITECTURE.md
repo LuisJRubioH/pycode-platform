@@ -2,7 +2,7 @@
 
 Documento técnico de referencia. Describe cómo está construida la plataforma, cómo fluyen los datos y qué patrones se replican al crecer. Para la visión de producto ver [PROJECT_OVERVIEW.md](../PROJECT_OVERVIEW.md) y para el estado y las convenciones, el [README](../README.md).
 
-Última revisión: **2026-11-03** (los siete tracks cerrados, Track 0 a Track 6; migraciones `0001`→`0023`). Para el esquema de datos detallado ver [DATABASE.md](DATABASE.md); para Track 0, [TRACK_0.md](TRACK_0.md).
+Última revisión: **2026-11-03** (los siete tracks cerrados, Track 0 a Track 6; migraciones `0001`→`0024`). Para el esquema de datos detallado ver [DATABASE.md](DATABASE.md); para Track 0, [TRACK_0.md](TRACK_0.md).
 
 ---
 
@@ -62,7 +62,7 @@ FastAPI + SQLAlchemy 2.0 async + asyncpg. Entry point: [`backend/app/main.py`](.
 
 - Dev/test default: `sqlite+aiosqlite`. Prod: `postgresql+asyncpg://...?sslmode=require`.
 - `_get_engine_args(db_url, environment)` en [`core/database.py`](../backend/app/core/database.py) **rechaza SQLite si `ENVIRONMENT=production`** — sin fallback silencioso.
-- Migraciones Alembic `0001`→`0023` (monotónicas):
+- Migraciones Alembic `0001`→`0024` (monotónicas):
 
 | # | Migración | Contenido |
 |---|---|---|
@@ -89,6 +89,7 @@ FastAPI + SQLAlchemy 2.0 async + asyncpg. Entry point: [`backend/app/main.py`](.
 | 0021 | cascade_elo_history_ai_feedback | Borrar la cuenta arrastra historial ELO y valoraciones |
 | 0022 | renombra_frecuencia_de_palabras | Renombra un ejercicio duplicado conservando su id |
 | 0023 | user_profiles_active_route | Columna `user_profiles.active_route` (ruta de estudio) |
+| 0024 | titulos_logica_sin_numero | Renombra las 10 lecciones de track-0 conservando su id |
 
 - **Regla DDL Postgres-only** (RLS, constraints sin nombre estable): empezar el `upgrade()` con
   ```python
@@ -242,7 +243,8 @@ Una **ruta** es lo que el estudiante elige; sus **módulos** son tracks. Se defi
 
 | Slug | Módulos | Requiere |
 |---|---|---|
-| `python` | track-0 (opcional), track-1 | — |
+| `logica-algoritmos` | track-0 | — |
+| `python` | track-1 | — |
 | `analisis-datos` | track-2 | `python` |
 | `data-science` | track-3, track-4 | `analisis-datos` |
 | `ingenieria-ia` | track-5, track-6 | `data-science` |
