@@ -145,7 +145,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "**Práctica 3 · Entrada, proceso y salida.** Reconocer las tres partes de un algoritmo.\n"
             "\n"
-            "**Práctica 4 · Que escribe este algoritmo.** Seguir tres instrucciones en orden y anotar la salida.\n"
+            "**Práctica 4 · Qué escribe este algoritmo.** Seguir tres instrucciones en orden y anotar la salida.\n"
             "\n"
             '## Preciso: nada de "más o menos"\n'
             "\n"
@@ -173,7 +173,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "tomar. Si un paso no dice **cuánto** y **cuándo**, el algoritmo no cumple la propiedad de\n"
             "definición: dos personas lo ejecutarían distinto.\n"
             "\n"
-            "**Práctica 5 · El paso que no se puede ejecutar.** Distinguir una instruccion precisa de una ambigua.\n"
+            "**Práctica 5 · El paso que no se puede ejecutar.** Distinguir una instrucción precisa de una ambigua.\n"
             "\n"
             "## Finito: tiene que terminar\n"
             "\n"
@@ -194,7 +194,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "algoritmo lento. La regla: en todo bucle tiene que haber algo que acerque la condición\n"
             "a ser falsa.\n"
             "\n"
-            "**Práctica 6 · El bucle que no termina.** Reconocer por que un algoritmo no acaba nunca.\n"
+            "**Práctica 6 · El bucle que no termina.** Reconocer por qué un algoritmo no acaba nunca.\n"
             "\n"
             "## El orden importa\n"
             "\n"
@@ -214,7 +214,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "**Práctica 7 · El orden lo cambia todo.** Detectar el uso de un dato antes de calcularlo.\n"
             "\n"
-            "**Práctica 8 · Un algoritmo entero, paso a paso.** Tres calculos encadenados y dos salidas.\n"
+            "**Práctica 8 · Un algoritmo entero, paso a paso.** Tres cálculos encadenados y dos salidas.\n"
             "\n"
             "## Tu primer algoritmo de verdad: Euclides\n"
             "\n"
@@ -365,7 +365,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Entrada, proceso y salida",
                 description="Reconocer las tres partes de un algoritmo.",
                 instructions=(
-                    "Mira este algoritmo y responde: ¿cual de las lineas es la **entrada**?\n"
+                    "Mira este algoritmo y responde: ¿cuál de las líneas es la **entrada**?\n"
                     "\n"
                     "Recuerda que la entrada es el dato que el algoritmo recibe de fuera, no lo que calcula ni lo que muestra."
                 ),
@@ -375,7 +375,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Propina\n    Leer cuenta\n    propina <- cuenta * 0.10\n    Escribir propina\nFinAlgoritmo",
-                    "pregunta": "¿Cual es la linea de entrada?",
+                    "pregunta": "¿Cuál es la línea de entrada?",
                     "opciones": [
                         "Leer cuenta",
                         "propina <- cuenta * 0.10",
@@ -385,17 +385,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={
                     "correcta": 0,
-                    "motivo": "Correcto: Leer es lo unico que trae un dato de fuera.",
-                    "pista": "¿Que linea recibe algo que el algoritmo no calculo el mismo?",
+                    "motivo": "Correcto: Leer es lo único que trae un dato de fuera.",
+                    "pista": "¿Qué línea recibe algo que el algoritmo no calculó él mismo?",
                 },
             ),
             ExerciseTemplate(
-                title="Que escribe este algoritmo",
+                title="Qué escribe este algoritmo",
                 description="Seguir tres instrucciones en orden y anotar la salida.",
                 instructions=(
-                    "Sigue el algoritmo linea a linea y escribe lo que aparece en pantalla.\n"
+                    "Sigue el algoritmo línea a línea y escribe lo que aparece en pantalla.\n"
                     "\n"
-                    "Hay dos `Escribir`, asi que tu respuesta tiene **dos lineas**."
+                    "Hay dos `Escribir`, así que tu respuesta tiene **dos líneas**."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -403,20 +403,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="predict_output",
                 spec={
                     "pseudocodigo": "Algoritmo Compra\n    precio <- 20\n    unidades <- 3\n    total <- precio * unidades\n    Escribir total\n    Escribir precio\nFinAlgoritmo",
-                    "ayuda": "Una linea por cada Escribir, en el orden en que aparecen.",
+                    "ayuda": "Una línea por cada Escribir, en el orden en que aparecen.",
                 },
                 answer_key={"salida": "60\n20"},
             ),
             ExerciseTemplate(
                 title="El paso que no se puede ejecutar",
-                description="Distinguir una instruccion precisa de una ambigua.",
-                instructions="Uno de estos pasos **no** sirve en un algoritmo, porque quien lo ejecuta tendria que decidir por su cuenta que significa. ¿Cual es?",
+                description="Distinguir una instrucción precisa de una ambigua.",
+                instructions="Uno de estos pasos **no** sirve en un algoritmo, porque quien lo ejecuta tendría que decidir por su cuenta qué significa. ¿Cuál es?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
-                    "pregunta": "¿Cual de estos pasos es ambiguo?",
+                    "pregunta": "¿Cuál de estos pasos es ambiguo?",
                     "opciones": [
                         "descuento <- importe * 0.10",
                         "Escribir total",
@@ -427,12 +427,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={
                     "correcta": 2,
                     "motivo": "Eso es: «razonable» lo decide una persona, y un algoritmo no decide nada por su cuenta.",
-                    "pista": "Busca el paso donde falta un numero o una regla concreta.",
+                    "pista": "Busca el paso donde falta un número o una regla concreta.",
                 },
             ),
             ExerciseTemplate(
                 title="El bucle que no termina",
-                description="Reconocer por que un algoritmo no acaba nunca.",
+                description="Reconocer por qué un algoritmo no acaba nunca.",
                 instructions="Este algoritmo **no termina**. Sigue sus primeras vueltas mentalmente y elige el motivo exacto.",
                 starter_code="",
                 difficulty="hard",
@@ -440,18 +440,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Cuenta\n    n <- 10\n    Mientras n > 0 Hacer\n        Escribir n\n        n <- n + 1\n    FinMientras\nFinAlgoritmo",
-                    "pregunta": "¿Por que no termina?",
+                    "pregunta": "¿Por qué no termina?",
                     "opciones": [
                         "Porque n empieza valiendo 10 y eso es demasiado.",
                         "Porque falta el Escribir dentro del bucle.",
-                        "Porque n crece en cada vuelta, asi que nunca deja de ser mayor que 0.",
+                        "Porque n crece en cada vuelta, así que nunca deja de ser mayor que 0.",
                         "Porque Mientras siempre repite para siempre.",
                     ],
                 },
                 answer_key={
                     "correcta": 2,
-                    "motivo": "Eso es: la condicion pide que n baje hasta 0, y la unica linea que toca n lo sube.",
-                    "pista": "Mira la condicion y despues la linea que cambia n. ¿Se acercan?",
+                    "motivo": "Eso es: la condición pide que n baje hasta 0, y la única línea que toca n lo sube.",
+                    "pista": "Mira la condición y después la línea que cambia n. ¿Se acercan?",
                 },
             ),
             ExerciseTemplate(
@@ -460,7 +460,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Este algoritmo tiene un error de **orden**: usa un dato antes de existir.\n"
                     "\n"
-                    "¿Que se escribe mal, y por que?"
+                    "¿Qué se escribe mal, y por qué?"
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -468,27 +468,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Factura\n    Leer precio\n    Escribir total\n    total <- precio * 1.21\nFinAlgoritmo",
-                    "pregunta": "¿Que le pasa a este algoritmo?",
+                    "pregunta": "¿Qué le pasa a este algoritmo?",
                     "opciones": [
                         "Nada, funciona bien: total se calcula igualmente.",
-                        "Escribe total antes de calcularlo, asi que ese valor no existe todavia.",
+                        "Escribe total antes de calcularlo, así que ese valor no existe todavía.",
                         "Le falta la entrada.",
                         "El bucle no termina.",
                     ],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Exacto: se lee de arriba abajo, y en la linea del Escribir nadie ha calculado total todavia.",
-                    "pista": "Lee las lineas en orden y pregunta: ¿ya existe lo que uso?",
+                    "motivo": "Exacto: se lee de arriba abajo, y en la línea del Escribir nadie ha calculado total todavía.",
+                    "pista": "Lee las líneas en orden y pregunta: ¿ya existe lo que uso?",
                 },
             ),
             ExerciseTemplate(
                 title="Un algoritmo entero, paso a paso",
-                description="Tres calculos encadenados y dos salidas.",
+                description="Tres cálculos encadenados y dos salidas.",
                 instructions=(
                     "Sigue el algoritmo completo y escribe lo que aparece en pantalla.\n"
                     "\n"
-                    "Ojo con la tercera linea: usa el valor que `subtotal` tiene **en ese momento**."
+                    "Ojo con la tercera línea: usa el valor que `subtotal` tiene **en ese momento**."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -496,7 +496,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="predict_output",
                 spec={
                     "pseudocodigo": "Algoritmo Pedido\n    unidades <- 4\n    precio <- 25\n    subtotal <- unidades * precio\n    envio <- 5\n    total <- subtotal + envio\n    Escribir subtotal\n    Escribir envio\n    Escribir total\nFinAlgoritmo",
-                    "ayuda": "Tres Escribir, tres lineas.",
+                    "ayuda": "Tres Escribir, tres líneas.",
                 },
                 answer_key={"salida": "100\n5\n105"},
             ),
@@ -1133,7 +1133,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Una variable guarda **un solo valor a la vez**. Asignarle otro borra el anterior sin avisar.\n"
             "\n"
-            "**Práctica 1 · Reasignar una variable.** Que queda en la caja despues de dos asignaciones.\n"
+            "**Práctica 1 · Reasignar una variable.** Qué queda en la caja después de dos asignaciones.\n"
             "\n"
             "**Práctica 2 · La caja que se actualiza sola.** Seguir x <- x + n varias veces.\n"
             "\n"
@@ -1158,7 +1158,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Esto vale para números, textos y valores lógicos. Los arreglos, que verás más adelante\n"
             "en la ruta, tienen sus propias reglas.\n"
             "\n"
-            "**Práctica 3 · Copiar no es enlazar.** Que pasa con la copia cuando cambia el original.\n"
+            "**Práctica 3 · Copiar no es enlazar.** Qué pasa con la copia cuando cambia el original.\n"
             "\n"
             "**Práctica 4 · Dos variables a la vez.** Traza con dos cajas que se cruzan.\n"
             "\n"
@@ -1267,7 +1267,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "**Práctica 9 · El orden de las operaciones.** Parentesis, multiplicacion y suma en una expresion.\n"
+            "**Práctica 9 · El orden de las operaciones.** Paréntesis, multiplicación y suma en una expresión.\n"
             "\n"
             "## División entera y resto: DIV y MOD\n"
             "\n"
@@ -1423,8 +1423,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Reasignar una variable",
-                description="Que queda en la caja despues de dos asignaciones.",
-                instructions="Sigue el algoritmo y escribe la salida. Recuerda que una variable guarda **un solo valor**: el ultimo que se le asigno.",
+                description="Qué queda en la caja después de dos asignaciones.",
+                instructions="Sigue el algoritmo y escribe la salida. Recuerda que una variable guarda **un solo valor**: el último que se le asigno.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -1439,7 +1439,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="La caja que se actualiza sola",
                 description="Seguir x <- x + n varias veces.",
                 instructions=(
-                    "Completa la tabla con el valor de `x` **despues** de ejecutar cada linea.\n"
+                    "Completa la tabla con el valor de `x` **después** de ejecutar cada línea.\n"
                     "\n"
                     "Recuerda: `x <- x + 3` calcula primero la derecha con el valor actual de `x`."
                 ),
@@ -1456,7 +1456,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "x <- x * 2"},
                         {"etiqueta": "x <- x - 4"},
                     ],
-                    "ayuda": "La primera fila ya esta puesta como ejemplo.",
+                    "ayuda": "La primera fila ya está puesta como ejemplo.",
                 },
                 answer_key={
                     "columnas": ["x"],
@@ -1471,11 +1471,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Copiar no es enlazar",
-                description="Que pasa con la copia cuando cambia el original.",
+                description="Qué pasa con la copia cuando cambia el original.",
                 instructions=(
-                    "Sigue el algoritmo con cuidado. `b` recibe una **copia** del valor que tenia `a` en ese momento.\n"
+                    "Sigue el algoritmo con cuidado. `b` recibe una **copia** del valor que tenía `a` en ese momento.\n"
                     "\n"
-                    "Escribe las dos lineas de salida."
+                    "Escribe las dos líneas de salida."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -1490,9 +1490,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Dos variables a la vez",
                 description="Traza con dos cajas que se cruzan.",
                 instructions=(
-                    "Completa la tabla con el valor de `a` y `b` **despues** de cada linea.\n"
+                    "Completa la tabla con el valor de `a` y `b` **después** de cada línea.\n"
                     "\n"
-                    "Cuidado con la tercera: `b` usa el valor que `a` tiene en ese momento, no el que tendra despues."
+                    "Cuidado con la tercera: `b` usa el valor que `a` tiene en ese momento, no el que tendrá después."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -1508,7 +1508,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "a <- a * b"},
                         {"etiqueta": "b <- a + b"},
                     ],
-                    "ayuda": "Usa «-» para una variable que todavia no tiene valor.",
+                    "ayuda": "Usa «-» para una variable que todavía no tiene valor.",
                 },
                 answer_key={
                     "columnas": ["a", "b"],
@@ -1664,11 +1664,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="El orden de las operaciones",
-                description="Parentesis, multiplicacion y suma en una expresion.",
+                description="Paréntesis, multiplicación y suma en una expresión.",
                 instructions=(
-                    "Calcula las tres expresiones y escribe las tres lineas de salida.\n"
+                    "Calcula las tres expresiones y escribe las tres líneas de salida.\n"
                     "\n"
-                    "Primero los parentesis, despues `*` y `/`, y al final `+` y `-`."
+                    "Primero los paréntesis, después `*` y `/`, y al final `+` y `-`."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -1777,13 +1777,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Guardar o preguntar",
                 description="La diferencia entre <- y =.",
-                instructions="¿Que hace exactamente la linea `edad = 18` dentro de un algoritmo?",
+                instructions="¿Qué hace exactamente la línea `edad = 18` dentro de un algoritmo?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
-                    "pregunta": "¿Que hace `edad = 18`?",
+                    "pregunta": "¿Qué hace `edad = 18`?",
                     "opciones": [
                         "Guarda 18 dentro de edad.",
                         "Pregunta si edad vale 18, y produce Verdadero o Falso.",
@@ -1794,7 +1794,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={
                     "correcta": 1,
                     "motivo": "Correcto: `=` pregunta y `<-` guarda.",
-                    "pista": "¿Cual de los dos simbolos cambia el valor de la caja?",
+                    "pista": "¿Cuál de los dos símbolos cambia el valor de la caja?",
                 },
             ),
         ],
@@ -1847,7 +1847,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "3. Las variables que la línea no toca **se repiten igual**. En la tercera fila `b` sigue\n"
             "   valiendo 5 aunque nadie la mencione.\n"
             "\n"
-            "**Práctica 1 · La variable que nadie toca.** Repetir el valor de lo que esa linea no cambia.\n"
+            "**Práctica 1 · La variable que nadie toca.** Repetir el valor de lo que esa línea no cambia.\n"
             "\n"
             "## Trazar un condicional\n"
             "\n"
@@ -1887,7 +1887,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '{"id": "descuento_fijo", "ancho": 640, "alto": 640, "titulo": "Diagrama de flujo: descuento de 10 si el importe pasa de 100", "descripcion": "Inicio. Leer importe. Decisión: ¿importe es mayor que 100? Si es sí: descuento toma 10. Si es no: descuento toma 0. Los dos caminos se unen. final toma importe menos descuento. Escribir final. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer importe", "x": 320, "y": 120}, "dec": {"forma": "decision", "texto": "¿importe > 100?", "x": 320, "y": 220}, "si": {"forma": "proceso", "texto": "descuento <- 10", "x": 150, "y": 330, "w": 190}, "no": {"forma": "proceso", "texto": "descuento <- 0", "x": 490, "y": 330, "w": 190}, "tot": {"forma": "proceso", "texto": "final <- importe - descuento", "x": 320, "y": 450, "w": 270}, "esc": {"forma": "salida", "texto": "Escribir final", "x": 320, "y": 530}, "fin": {"forma": "fin", "texto": "Fin", "x": 320, "y": 605}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "dec"}, {"de": "dec", "a": "si", "sale": "izq", "puntos": [[150, 220]], "etiqueta": "Sí", "pos_etiqueta": [168, 210]}, {"de": "dec", "a": "no", "sale": "der", "puntos": [[490, 220]], "etiqueta": "No", "pos_etiqueta": [450, 210]}, {"de": "si", "a": "tot", "puntos": [[150, 395], [320, 395]], "llega": [320, 395], "sin_flecha": true}, {"de": "no", "a": "tot", "puntos": [[490, 395], [320, 395]]}, {"de": "tot", "a": "esc"}, {"de": "esc", "a": "fin"}], "uniones": [[320, 395]]}\n'
             "```\n"
             "\n"
-            "**Práctica 2 · Que rama toma.** Evaluar la condicion de un Si con los valores del momento.\n"
+            "**Práctica 2 · Qué rama toma.** Evaluar la condición de un Si con los valores del momento.\n"
             "\n"
             "**Práctica 3 · Traza de un condicional.** Anotar el estado cuando solo se ejecuta una rama.\n"
             "\n"
@@ -1924,9 +1924,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "En general, con `i <- 1`, `Mientras i <= n` y `i <- i + 1`, el bucle da `n` vueltas si\n"
             "`n ≥ 0`, y al salir `i` vale `n + 1`. Si `n` es negativo, no da ninguna.\n"
             "\n"
-            "**Práctica 5 · Cuantas vueltas da.** Contar las vueltas de un Mientras sin ejecutarlo.\n"
+            "**Práctica 5 · Cuántas vueltas da.** Contar las vueltas de un Mientras sin ejecutarlo.\n"
             "\n"
-            "**Práctica 6 · Traza de un bucle acumulador.** Una fila por vuelta, con la condicion al lado.\n"
+            "**Práctica 6 · Traza de un bucle acumulador.** Una fila por vuelta, con la condición al lado.\n"
             "\n"
             "**Práctica 7 · Bucle con condicional dentro.** Trazar dos vueltas donde no siempre se ejecuta lo mismo.\n"
             "\n"
@@ -2065,11 +2065,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="La variable que nadie toca",
-                description="Repetir el valor de lo que esa linea no cambia.",
+                description="Repetir el valor de lo que esa línea no cambia.",
                 instructions=(
-                    "Completa la traza de este algoritmo con el valor de `a` y `b` **despues** de cada linea.\n"
+                    "Completa la traza de este algoritmo con el valor de `a` y `b` **después** de cada línea.\n"
                     "\n"
-                    "Si una linea no toca una variable, su valor se repite igual."
+                    "Si una línea no toca una variable, su valor se repite igual."
                 ),
                 starter_code="",
                 difficulty="easy",
@@ -2083,7 +2083,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "b <- a + 2"},
                         {"etiqueta": "a <- a * 2"},
                     ],
-                    "ayuda": "Usa «-» para una variable que todavia no existe.",
+                    "ayuda": "Usa «-» para una variable que todavía no existe.",
                 },
                 answer_key={
                     "columnas": ["a", "b"],
@@ -2092,8 +2092,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Que rama toma",
-                description="Evaluar la condicion de un Si con los valores del momento.",
+                title="Qué rama toma",
+                description="Evaluar la condición de un Si con los valores del momento.",
                 instructions="Sigue el algoritmo con `importe` valiendo 80 y escribe la salida.",
                 starter_code="",
                 difficulty="easy",
@@ -2125,7 +2125,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "la rama que se ejecuta"},
                         {"etiqueta": "total <- coste * 2"},
                     ],
-                    "ayuda": "Usa «-» para lo que todavia no tiene valor.",
+                    "ayuda": "Usa «-» para lo que todavía no tiene valor.",
                 },
                 answer_key={
                     "columnas": ["peso", "coste", "total"],
@@ -2248,16 +2248,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "100"},
             ),
             ExerciseTemplate(
-                title="Cuantas vueltas da",
+                title="Cuántas vueltas da",
                 description="Contar las vueltas de un Mientras sin ejecutarlo.",
-                instructions="Traza este bucle mentalmente y responde cuantas veces se ejecuta la linea `Escribir i`.",
+                instructions="Traza este bucle mentalmente y responde cuántas veces se ejecuta la línea `Escribir i`.",
                 starter_code="",
                 difficulty="medium",
                 points=15,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Vueltas\n    i <- 1\n    Mientras i <= 4 Hacer\n        Escribir i\n        i <- i + 1\n    FinMientras\nFinAlgoritmo",
-                    "pregunta": "¿Cuantas veces se escribe algo?",
+                    "pregunta": "¿Cuántas veces se escribe algo?",
                     "opciones": ["3 veces", "4 veces", "5 veces", "Infinitas"],
                 },
                 answer_key={
@@ -2268,11 +2268,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Traza de un bucle acumulador",
-                description="Una fila por vuelta, con la condicion al lado.",
+                description="Una fila por vuelta, con la condición al lado.",
                 instructions=(
-                    "Completa la traza del bucle. Cada fila es el estado **al terminar** esa vuelta, y la ultima columna es si la condicion `i <= 3` sigue siendo cierta con esos valores.\n"
+                    "Completa la traza del bucle. Cada fila es el estado **al terminar** esa vuelta, y la última columna es si la condición `i <= 3` sigue siendo cierta con esos valores.\n"
                     "\n"
-                    "Escribe `Verdadero` o `Falso` en la ultima columna."
+                    "Escribe `Verdadero` o `Falso` en la última columna."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -2290,7 +2290,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "Fin de la vuelta 2"},
                         {"etiqueta": "Fin de la vuelta 3"},
                     ],
-                    "ayuda": "Fijate en cuanto vale i en la ultima fila: el bucle ya no entra.",
+                    "ayuda": "Fíjate en cuánto vale i en la última fila: el bucle ya no entra.",
                 },
                 answer_key={
                     "columnas": ["i", "suma", "i <= 3"],
@@ -2312,7 +2312,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Bucle con condicional dentro",
                 description="Trazar dos vueltas donde no siempre se ejecuta lo mismo.",
                 instructions=(
-                    "Este bucle solo suma los numeros **pares**. Completa la traza con el estado al terminar cada vuelta.\n"
+                    "Este bucle solo suma los números **pares**. Completa la traza con el estado al terminar cada vuelta.\n"
                     "\n"
                     "`n MOD 2` es el resto de dividir `n` entre 2: vale 0 cuando `n` es par."
                 ),
@@ -2564,7 +2564,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '{"id": "envio_si_sin_sino", "ancho": 620, "alto": 640, "titulo": "Diagrama de flujo: un Si sin SiNo", "descripcion": "Inicio. Leer peso. Proceso: coste toma 5. Decisión: ¿peso es mayor que 10? Si es sí: coste toma coste más 3. Si es no, el flujo rodea ese proceso. Los dos caminos se unen. Escribir coste. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 280, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer peso", "x": 280, "y": 115}, "init": {"forma": "proceso", "texto": "coste <- 5", "x": 280, "y": 195}, "dec": {"forma": "decision", "texto": "¿peso > 10?", "x": 280, "y": 300, "w": 200, "h": 90}, "si": {"forma": "proceso", "texto": "coste <- coste + 3", "x": 280, "y": 420, "w": 210}, "esc": {"forma": "salida", "texto": "Escribir coste", "x": 280, "y": 530}, "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 605}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "si", "etiqueta": "Sí", "pos_etiqueta": [292, 365]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[500, 300], [500, 478], [280, 478]], "etiqueta": "No", "pos_etiqueta": [410, 290]}, {"de": "si", "a": "esc", "llega": [280, 478], "sin_flecha": true}, {"de": "esc", "a": "fin"}], "uniones": [[280, 478]]}\n'
             "```\n"
             "\n"
-            "**Práctica 1 · Que rama se ejecuta.** Seguir un Si/SiNo con un valor concreto.\n"
+            "**Práctica 1 · Qué rama se ejecuta.** Seguir un Si/SiNo con un valor concreto.\n"
             "\n"
             "**Práctica 2 · Sigue el diagrama del envío.** Recorrer un rombo cuya salida No rodea el proceso.\n"
             "\n"
@@ -2683,7 +2683,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "**Práctica 7 · Condiciones compuestas.** Evaluar Y, O y NO con unos valores dados.\n"
             "\n"
-            "**Práctica 8 · La rama que no salta nunca.** Detectar una condicion imposible.\n"
+            "**Práctica 8 · La rama que no salta nunca.** Detectar una condición imposible.\n"
             "\n"
             "**Práctica 9 · Tabla de verdad.** Completar la tabla de Y, O y NO.\n"
             "\n"
@@ -2807,16 +2807,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Fundamentos · Traza de ejecución"],
         exercises=[
             ExerciseTemplate(
-                title="Que rama se ejecuta",
+                title="Qué rama se ejecuta",
                 description="Seguir un Si/SiNo con un valor concreto.",
-                instructions="Con `peso` valiendo 4, ¿que linea se ejecuta dentro del condicional?",
+                instructions="Con `peso` valiendo 4, ¿qué línea se ejecuta dentro del condicional?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Envio\n    peso <- 4\n    coste <- 5\n    Si peso > 10 Entonces\n        coste <- coste + 3\n    FinSi\n    Escribir coste\nFinAlgoritmo",
-                    "pregunta": "¿Que pasa con `coste <- coste + 3`?",
+                    "pregunta": "¿Qué pasa con `coste <- coste + 3`?",
                     "opciones": [
                         "Se ejecuta, y coste acaba valiendo 8.",
                         "No se ejecuta, y coste sigue valiendo 5.",
@@ -2826,8 +2826,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Correcto: 4 no es mayor que 10, asi que el bloque se salta entero.",
-                    "pista": "Evalua la condicion con peso = 4. ¿Es cierta?",
+                    "motivo": "Correcto: 4 no es mayor que 10, así que el bloque se salta entero.",
+                    "pista": "Evalúa la condición con peso = 4. ¿Es cierta?",
                 },
             ),
             ExerciseTemplate(
@@ -2923,7 +2923,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Las dos ramas",
                 description="Un Si/SiNo completo, con la salida fuera del condicional.",
-                instructions="Sigue el algoritmo y escribe la salida. Fijate en que el `Escribir` esta **fuera** del condicional.",
+                instructions="Sigue el algoritmo y escribe la salida. Fíjate en que el `Escribir` está **fuera** del condicional.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -2940,7 +2940,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Este algoritmo asigna una nota. Completa la tabla con la nota que sale para cada valor de `puntos`.\n"
                     "\n"
-                    "Recuerda que el `Si` de dentro **solo se evalua** si el de fuera fue falso."
+                    "Recuerda que el `Si` de dentro **solo se evalúa** si el de fuera fue falso."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -3000,7 +3000,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "puntos = 75"},
                         {"etiqueta": "puntos = 40"},
                     ],
-                    "ayuda": "Una letra por celda, sin comillas. Fijate en que le pasa al 95 en la version de la derecha.",
+                    "ayuda": "Una letra por celda, sin comillas. Fíjate en qué le pasa al 95 en la versión de la derecha.",
                 },
                 answer_key={
                     "columnas": ["bien", "mal"],
@@ -3142,9 +3142,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Condiciones compuestas",
                 description="Evaluar Y, O y NO con unos valores dados.",
                 instructions=(
-                    "Con `edad` valiendo 20 y `socio` valiendo Verdadero, calcula las cuatro condiciones y escribe las cuatro lineas de salida.\n"
+                    "Con `edad` valiendo 20 y `socio` valiendo Verdadero, calcula las cuatro condiciones y escribe las cuatro líneas de salida.\n"
                     "\n"
-                    "Escribe `Verdadero` o `Falso` en cada linea."
+                    "Escribe `Verdadero` o `Falso` en cada línea."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -3157,26 +3157,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="La rama que no salta nunca",
-                description="Detectar una condicion imposible.",
-                instructions="En este algoritmo hay una rama que **no se ejecuta jamas**, con ningun valor de `edad`. ¿Cual es el problema?",
+                description="Detectar una condición imposible.",
+                instructions="En este algoritmo hay una rama que **no se ejecuta jamás**, con ningún valor de `edad`. ¿Cuál es el problema?",
                 starter_code="",
                 difficulty="hard",
                 points=20,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": 'Algoritmo Tarifa\n    Leer edad\n    Si edad > 65 Y edad < 18 Entonces\n        tarifa <- "reducida"\n    SiNo\n        tarifa <- "normal"\n    FinSi\nFinAlgoritmo',
-                    "pregunta": "¿Por que nunca sale la tarifa reducida?",
+                    "pregunta": "¿Por qué nunca sale la tarifa reducida?",
                     "opciones": [
                         "Porque falta leer la tarifa antes.",
-                        "Porque ningun numero es a la vez mayor que 65 y menor que 18: con `Y` hacen falta las dos.",
+                        "Porque ningún número es a la vez mayor que 65 y menor que 18: con `Y` hacen falta las dos.",
                         "Porque el SiNo siempre gana.",
-                        "Porque las condiciones estan al reves y habria que cambiar > por <.",
+                        "Porque las condiciones están al revés y habría que cambiar > por <.",
                     ],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Eso es: con `Y` tienen que cumplirse las dos, y aqui se excluyen. La regla queria un `O`.",
-                    "pista": "Busca un numero que cumpla las dos partes a la vez. ¿Existe?",
+                    "motivo": "Eso es: con `Y` tienen que cumplirse las dos, y aquí se excluyen. La regla quería un `O`.",
+                    "pista": "Busca un número que cumpla las dos partes a la vez. ¿Existe?",
                 },
             ),
             ExerciseTemplate(
@@ -3751,7 +3751,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "desde el final del bloque hasta la pregunta. Esa flecha de regreso es lo que hace que un\n"
             "diagrama tenga un bucle: lo viste en la suma de la lección «Resolver problemas antes de escribir» y en Euclides.\n"
             "\n"
-            "**Práctica 1 · Cuantas vueltas da este Mientras.** La diferencia entre < y <=.\n"
+            "**Práctica 1 · Cuántas vueltas da este Mientras.** La diferencia entre < y <=.\n"
             "\n"
             "## Contadores y acumuladores\n"
             "\n"
@@ -3781,7 +3781,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "**Práctica 2 · Contador y acumulador.** Dos variables que crecen de forma distinta.\n"
             "\n"
-            "**Práctica 3 · Un acumulador que multiplica.** Por que este no puede empezar en 0.\n"
+            "**Práctica 3 · Un acumulador que multiplica.** Por qué este no puede empezar en 0.\n"
             "\n"
             "## Para: cuando sabes cuántas vueltas\n"
             "\n"
@@ -3824,7 +3824,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '{"id": "factorial_para", "ancho": 760, "alto": 600, "titulo": "Diagrama de flujo: factorial con un bucle Para", "descripcion": "Inicio. Leer n. Proceso: prod toma 1, i toma 1. Decisión: ¿i es menor o igual que n? Si es sí: prod toma prod por i, i toma i más 1, y el flujo vuelve a la decisión. Si es no: Escribir prod. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "prod <- 1\\ni <- 1", "x": 320, "y": 200}, "dec": {"forma": "decision", "texto": "¿i <= n?", "x": 320, "y": 320, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "prod <- prod * i\\ni <- i + 1", "x": 320, "y": 440, "w": 230}, "esc": {"forma": "salida", "texto": "Escribir prod", "x": 600, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 600, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [330, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[600, 320]], "etiqueta": "No", "pos_etiqueta": [440, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[320, 500], [130, 500], [130, 255]], "llega": [316, 255]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 255]]}\n'
             "```\n"
             "\n"
-            "**Práctica 4 · Un Para sencillo.** La salida de un bucle con limites incluidos.\n"
+            "**Práctica 4 · Un Para sencillo.** La salida de un bucle con límites incluidos.\n"
             "\n"
             "**Práctica 5 · Sigue el diagrama del factorial.** Recorrer un Para dibujado con rombo y flecha de regreso.\n"
             "\n"
@@ -3919,7 +3919,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "las matemáticas. Moraleja: «parece que termina» no es una demostración. En la lección de\n"
             "correctitud verás cómo se demuestra que un bucle termina.\n"
             "\n"
-            "**Práctica 9 · El bucle que sale por dos motivos.** Trazar una condicion compuesta con Y.\n"
+            "**Práctica 9 · El bucle que sale por dos motivos.** Trazar una condición compuesta con Y.\n"
             "\n"
             "**Práctica 10 · Traza de Collatz.** Seguir un bucle con un Si dentro hasta que termina.\n"
             "\n"
@@ -3942,7 +3942,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "**Práctica 11 · Bucle con decision dentro.** Dos acumuladores que no crecen en las mismas vueltas.\n"
+            "**Práctica 11 · Bucle con decisión dentro.** Dos acumuladores que no crecen en las mismas vueltas.\n"
             "\n"
             "## El uno de más\n"
             "\n"
@@ -4008,12 +4008,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Fundamentos · Según: elegir entre varios casos"],
         exercises=[
             ExerciseTemplate(
-                title="Cuantas vueltas da este Mientras",
+                title="Cuántas vueltas da este Mientras",
                 description="La diferencia entre < y <=.",
                 instructions=(
-                    "¿Cuantas veces se ejecuta el `Escribir` de este bucle?\n"
+                    "¿Cuántas veces se ejecuta el `Escribir` de este bucle?\n"
                     "\n"
-                    "Fijate bien en el comparador."
+                    "Fíjate bien en el comparador."
                 ),
                 starter_code="",
                 difficulty="easy",
@@ -4021,12 +4021,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Vueltas\n    j <- 1\n    Mientras j < 5 Hacer\n        Escribir j\n        j <- j + 1\n    FinMientras\nFinAlgoritmo",
-                    "pregunta": "¿Cuantas veces escribe algo?",
+                    "pregunta": "¿Cuántas veces escribe algo?",
                     "opciones": ["3 veces", "4 veces", "5 veces", "6 veces"],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Correcto: j vale 1, 2, 3 y 4; con 5 la condicion ya es falsa.",
+                    "motivo": "Correcto: j vale 1, 2, 3 y 4; con 5 la condición ya es falsa.",
                     "pista": "Anota los valores de j que ENTRAN en el bucle y cuentalos.",
                 },
             ),
@@ -4036,7 +4036,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Completa la traza con el estado **al terminar** cada vuelta.\n"
                     "\n"
-                    "`suma` es el acumulador y `cuantos` el contador: uno crece segun el dato y el otro de uno en uno."
+                    "`suma` es el acumulador y `cuantos` el contador: uno crece según el dato y el otro de uno en uno."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -4051,7 +4051,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "Fin de la vuelta 2"},
                         {"etiqueta": "Fin de la vuelta 3"},
                     ],
-                    "ayuda": "Ojo a cuanto vale i en la ultima fila: por eso el bucle acaba.",
+                    "ayuda": "Ojo a cuánto vale i en la última fila: por eso el bucle acaba.",
                 },
                 answer_key={
                     "columnas": ["i", "suma", "cuantos"],
@@ -4071,9 +4071,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Un acumulador que multiplica",
-                description="Por que este no puede empezar en 0.",
+                description="Por qué este no puede empezar en 0.",
                 instructions=(
-                    "Sigue el algoritmo y escribe las dos lineas de salida.\n"
+                    "Sigue el algoritmo y escribe las dos líneas de salida.\n"
                     "\n"
                     "Los dos bucles hacen lo mismo, pero sus acumuladores empiezan distinto."
                 ),
@@ -4088,9 +4088,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Un Para sencillo",
-                description="La salida de un bucle con limites incluidos.",
+                description="La salida de un bucle con límites incluidos.",
                 instructions=(
-                    "Sigue el bucle y escribe la salida, una linea por cada `Escribir`.\n"
+                    "Sigue el bucle y escribe la salida, una línea por cada `Escribir`.\n"
                     "\n"
                     "Recuerda que `Hasta 4` **incluye** el 4."
                 ),
@@ -4253,11 +4253,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="El bucle que sale por dos motivos",
-                description="Trazar una condicion compuesta con Y.",
+                description="Trazar una condición compuesta con Y.",
                 instructions=(
-                    "Este bucle sigue **mientras queden ambas cosas**: saldo positivo y menos de 4 meses. Completa la traza con el estado al terminar cada vuelta, y si la condicion sigue siendo cierta.\n"
+                    "Este bucle sigue **mientras queden ambas cosas**: saldo positivo y menos de 4 meses. Completa la traza con el estado al terminar cada vuelta, y si la condición sigue siendo cierta.\n"
                     "\n"
-                    "Escribe `Verdadero` o `Falso` en la ultima columna."
+                    "Escribe `Verdadero` o `Falso` en la última columna."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -4275,7 +4275,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "Fin de la vuelta 2"},
                         {"etiqueta": "Fin de la vuelta 3"},
                     ],
-                    "ayuda": "Con `Y` basta con que falle una parte para que la condicion sea Falso.",
+                    "ayuda": "Con `Y` basta con que falle una parte para que la condición sea Falso.",
                 },
                 answer_key={
                     "columnas": ["saldo", "mes", "sigue"],
@@ -4368,10 +4368,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Bucle con decision dentro",
+                title="Bucle con decisión dentro",
                 description="Dos acumuladores que no crecen en las mismas vueltas.",
                 instructions=(
-                    "Este bucle reparte cada numero en uno de dos acumuladores segun sea par o impar. Completa la traza con el estado al terminar cada vuelta.\n"
+                    "Este bucle reparte cada número en uno de dos acumuladores según sea par o impar. Completa la traza con el estado al terminar cada vuelta.\n"
                     "\n"
                     "`n MOD 2` es el resto de dividir entre 2: vale 0 cuando `n` es par. En cada vuelta **solo uno** de los dos acumuladores cambia; el otro repite su valor."
                 ),
@@ -4936,7 +4936,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "   **conector** (círculo con una letra) une las dos partes: la misma letra en los dos\n"
             "   extremos.\n"
             "\n"
-            "**Práctica 1 · El simbolo de la decision.** Cual de las cuatro formas se bifurca.\n"
+            "**Práctica 1 · El símbolo de la decisión.** Cuál de las cuatro formas se bifurca.\n"
             "\n"
             "## Tres estructuras bastan\n"
             "\n"
@@ -4980,13 +4980,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Una línea de pseudocódigo, una caja (o una línea dentro de una caja), en el mismo orden.\n"
             "\n"
-            "**Práctica 3 · Completar un diagrama lineal.** Poner el calculo y la salida en su caja.\n"
+            "**Práctica 3 · Completar un diagrama lineal.** Poner el cálculo y la salida en su caja.\n"
             "\n"
             "**Práctica 4 · Un Si sin SiNo.** Completar el rombo y su rama.\n"
             "\n"
-            "**Práctica 5 · La condicion del bucle.** Que va en el rombo y que hace que el bucle termine.\n"
+            "**Práctica 5 · La condición del bucle.** Qué va en el rombo y qué hace que el bucle termine.\n"
             "\n"
-            "**Práctica 6 · Cada trozo con su diagrama.** Emparejar pseudocodigo y dibujo.\n"
+            "**Práctica 6 · Cada trozo con su diagrama.** Emparejar pseudocódigo y dibujo.\n"
             "\n"
             "## Del diagrama al pseudocódigo\n"
             "\n"
@@ -5021,7 +5021,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "**Práctica 7 · Sigue el diagrama de los divisores.** Recorrer un diagrama con un Si dentro de un bucle.\n"
             "\n"
-            "**Práctica 8 · Trazar un diagrama.** Del dibujo a la tabla, sin pasar por el pseudocodigo.\n"
+            "**Práctica 8 · Trazar un diagrama.** Del dibujo a la tabla, sin pasar por el pseudocódigo.\n"
             "\n"
             "**Práctica 9 · Leer un diagrama.** Reconocer las estructuras de un diagrama.\n"
             "\n"
@@ -5084,16 +5084,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Fundamentos · Repetir, centinelas y banderas"],
         exercises=[
             ExerciseTemplate(
-                title="El simbolo de la decision",
-                description="Cual de las cuatro formas se bifurca.",
+                title="El símbolo de la decisión",
+                description="Cuál de las cuatro formas se bifurca.",
                 instructions="De todos los símbolos de un diagrama de flujo, solo uno puede tener **dos o más** flechas de salida. ¿Cuál es?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
-                    "pregunta": "¿Que simbolo representa una decision?",
-                    "opciones": ["El rectangulo", "El rombo", "El ovalo", "La flecha"],
+                    "pregunta": "¿Qué símbolo representa una decisión?",
+                    "opciones": ["El rectángulo", "El rombo", "El ovalo", "La flecha"],
                 },
                 answer_key={
                     "correcta": 1,
@@ -5126,11 +5126,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Completar un diagrama lineal",
-                description="Poner el calculo y la salida en su caja.",
+                description="Poner el cálculo y la salida en su caja.",
                 instructions=(
-                    "Este diagrama calcula el area de un rectangulo. Faltan dos cajas: elige del banco la que va en cada una.\n"
+                    "Este diagrama calcula el área de un rectángulo. Faltan dos cajas: elige del banco la que va en cada una.\n"
                     "\n"
-                    "Recuerda que en las cajas va lo mismo que iria en el pseudocodigo."
+                    "Recuerda que en las cajas va lo mismo que iría en el pseudocódigo."
                 ),
                 starter_code="",
                 difficulty="easy",
@@ -5146,7 +5146,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"forma": "salida", "texto": None},
                         {"forma": "fin", "texto": "Fin"},
                     ],
-                    "huecos": [{"etiqueta": "el calculo"}, {"etiqueta": "la salida"}],
+                    "huecos": [{"etiqueta": "el cálculo"}, {"etiqueta": "la salida"}],
                     "banco": [
                         "area <- base * altura",
                         "Escribir area",
@@ -5157,7 +5157,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={
                     "huecos": [0, 1],
-                    "etiquetas_huecos": ["el calculo", "la salida"],
+                    "etiquetas_huecos": ["el cálculo", "la salida"],
                 },
             ),
             ExerciseTemplate(
@@ -5166,7 +5166,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Este diagrama escribe un aviso solo cuando el saldo es negativo, y en los dos casos acaba en el Fin.\n"
                     "\n"
-                    "Elige la condicion del rombo y lo que va en la rama del «si»."
+                    "Elige la condición del rombo y lo que va en la rama del «si»."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -5188,7 +5188,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"forma": "fin", "texto": "Fin"},
                     ],
                     "huecos": [
-                        {"etiqueta": "la condicion (rombo)"},
+                        {"etiqueta": "la condición (rombo)"},
                         {"etiqueta": "lo que se escribe"},
                     ],
                     "banco": [
@@ -5197,20 +5197,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "saldo <- 0",
                         "Leer saldo",
                     ],
-                    "ayuda": "La rama del «no» esta vacia: se va directa al Fin por la derecha.",
+                    "ayuda": "La rama del «no» está vacía: se va directa al Fin por la derecha.",
                 },
                 answer_key={
                     "huecos": [0, 1],
-                    "etiquetas_huecos": ["la condicion (rombo)", "lo que se escribe"],
+                    "etiquetas_huecos": ["la condición (rombo)", "lo que se escribe"],
                 },
             ),
             ExerciseTemplate(
-                title="La condicion del bucle",
-                description="Que va en el rombo y que hace que el bucle termine.",
+                title="La condición del bucle",
+                description="Qué va en el rombo y qué hace que el bucle termine.",
                 instructions=(
-                    "Este diagrama suma 1 + 2 + 3. Faltan dos cajas: la **condicion** del rombo y la linea que hace avanzar el bucle.\n"
+                    "Este diagrama suma 1 + 2 + 3. Faltan dos cajas: la **condición** del rombo y la línea que hace avanzar el bucle.\n"
                     "\n"
-                    "Si eliges mal la de abajo, la flecha que vuelve dara vueltas para siempre: comprueba que lo que pones acerca la condicion a ser falsa."
+                    "Si eliges mal la de abajo, la flecha que vuelve dará vueltas para siempre: comprueba que lo que pones acerca la condición a ser falsa."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -5234,7 +5234,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"forma": "proceso", "texto": None, "volver": "rombo"},
                     ],
                     "huecos": [
-                        {"etiqueta": "la condicion (rombo)"},
+                        {"etiqueta": "la condición (rombo)"},
                         {"etiqueta": "lo que avanza el bucle"},
                     ],
                     "banco": [
@@ -5249,18 +5249,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={
                     "huecos": [0, 1],
                     "etiquetas_huecos": [
-                        "la condicion (rombo)",
+                        "la condición (rombo)",
                         "lo que avanza el bucle",
                     ],
                 },
             ),
             ExerciseTemplate(
                 title="Cada trozo con su diagrama",
-                description="Emparejar pseudocodigo y dibujo.",
+                description="Emparejar pseudocódigo y dibujo.",
                 instructions=(
-                    "Tienes tres diagramas y tres trozos de pseudocodigo. Empareja cada trozo con el diagrama que dice lo mismo.\n"
+                    "Tienes tres diagramas y tres trozos de pseudocódigo. Empareja cada trozo con el diagrama que dice lo mismo.\n"
                     "\n"
-                    "Fijate en lo que solo se ve en el dibujo: si hay un rombo, y si hay una flecha que vuelve hacia arriba."
+                    "Fíjate en lo que solo se ve en el dibujo: si hay un rombo, y si hay una flecha que vuelve hacia arriba."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -5283,7 +5283,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                     "diagramas": [
                         {
-                            "descripcion": "Un rombo con una rama y sin vuelta atras",
+                            "descripcion": "Un rombo con una rama y sin vuelta atrás",
                             "nodos": [
                                 {"forma": "inicio", "texto": "Inicio"},
                                 {"forma": "entrada", "texto": "Leer n"},
@@ -5328,7 +5328,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             ],
                         },
                     ],
-                    "ayuda": "Los tres empiezan igual: lo que los distingue esta en el medio.",
+                    "ayuda": "Los tres empiezan igual: lo que los distingue está en el medio.",
                 },
                 answer_key={
                     "asignaciones": [1, 2, 0],
@@ -5459,11 +5459,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Trazar un diagrama",
-                description="Del dibujo a la tabla, sin pasar por el pseudocodigo.",
+                description="Del dibujo a la tabla, sin pasar por el pseudocódigo.",
                 instructions=(
                     "Traza el diagrama directamente: completa el estado **al terminar** cada vuelta del bucle.\n"
                     "\n"
-                    "La ultima columna es si la condicion del rombo sigue siendo cierta con esos valores. Escribe `Verdadero` o `Falso`."
+                    "La última columna es si la condición del rombo sigue siendo cierta con esos valores. Escribe `Verdadero` o `Falso`."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -5591,9 +5591,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Una función sin `Retornar` calcula algo y se lo queda: quien la llamó no recibe nada.\n"
             "\n"
-            "**Práctica 1 · Llamar a una funcion.** Los argumentos se rellenan por posicion.\n"
+            "**Práctica 1 · Llamar a una función.** Los argumentos se rellenan por posición.\n"
             "\n"
-            "**Práctica 2 · La funcion que no devuelve nada.** Detectar el Retornar que falta.\n"
+            "**Práctica 2 · La función que no devuelve nada.** Detectar el Retornar que falta.\n"
             "\n"
             "## Lo de dentro no existe fuera\n"
             "\n"
@@ -5631,9 +5631,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Esto vale para números, textos y valores lógicos. Los arreglos tienen sus propias reglas, que verás en su lección.\n"
             "\n"
-            "**Práctica 3 · La variable que no sale de la funcion.** Que pasa al usar fuera algo declarado dentro.\n"
+            "**Práctica 3 · La variable que no sale de la función.** Qué pasa al usar fuera algo declarado dentro.\n"
             "\n"
-            "**Práctica 4 · El parametro es una copia.** Traza de lo que pasa dentro y fuera de la funcion.\n"
+            "**Práctica 4 · El parámetro es una copia.** Traza de lo que pasa dentro y fuera de la función.\n"
             "\n"
             "## Retornar termina la función\n"
             "\n"
@@ -5658,7 +5658,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Hace lo mismo que la cadena de `SiNo` de la lección de condicionales, con menos sangría. El orden sigue mandando: de la condición más exigente a la menos.\n"
             "\n"
-            "**Práctica 5 · Retornar corta la funcion.** Lo que viene despues de un Retornar que se ejecuta.\n"
+            "**Práctica 5 · Retornar corta la función.** Lo que viene después de un Retornar que se ejecuta.\n"
             "\n"
             "## Componer: funciones que usan funciones\n"
             "\n"
@@ -5861,12 +5861,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Fundamentos · Diagramas de flujo"],
         exercises=[
             ExerciseTemplate(
-                title="Llamar a una funcion",
-                description="Los argumentos se rellenan por posicion.",
+                title="Llamar a una función",
+                description="Los argumentos se rellenan por posición.",
                 instructions=(
-                    "Sigue el algoritmo y escribe las dos lineas de salida.\n"
+                    "Sigue el algoritmo y escribe las dos líneas de salida.\n"
                     "\n"
-                    "El primer valor de la llamada va al primer parametro."
+                    "El primer valor de la llamada va al primer parámetro."
                 ),
                 starter_code="",
                 difficulty="easy",
@@ -5878,60 +5878,60 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "12\n20"},
             ),
             ExerciseTemplate(
-                title="La funcion que no devuelve nada",
+                title="La función que no devuelve nada",
                 description="Detectar el Retornar que falta.",
-                instructions="Este algoritmo escribe algo que no es 12. ¿Cual es el problema?",
+                instructions="Este algoritmo escribe algo que no es 12. ¿Cuál es el problema?",
                 starter_code="",
                 difficulty="hard",
                 points=20,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Funcion area(base, altura)\n    resultado <- base * altura\nFinFuncion\n\nAlgoritmo Principal\n    Escribir area(3, 4)\nFinAlgoritmo",
-                    "pregunta": "¿Que le falta a este algoritmo?",
+                    "pregunta": "¿Qué le falta a este algoritmo?",
                     "opciones": [
-                        "Los parametros estan en el orden equivocado.",
-                        "Falta `Retornar resultado`: la funcion calcula y no entrega nada.",
-                        "Falta declarar `resultado` fuera de la funcion.",
+                        "Los parámetros están en el orden equivocado.",
+                        "Falta `Retornar resultado`: la función calcula y no entrega nada.",
+                        "Falta declarar `resultado` fuera de la función.",
                         "Hay que llamarla con `Escribir area(altura, base)`.",
                     ],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Eso es: sin `Retornar`, la funcion se queda el resultado y quien la llamo no recibe nada.",
-                    "pista": "Sigue el valor de `resultado`: ¿llega a salir de la funcion?",
+                    "motivo": "Eso es: sin `Retornar`, la función se queda el resultado y quien la llamó no recibe nada.",
+                    "pista": "Sigue el valor de `resultado`: ¿llega a salir de la función?",
                 },
             ),
             ExerciseTemplate(
-                title="La variable que no sale de la funcion",
-                description="Que pasa al usar fuera algo declarado dentro.",
-                instructions="¿Que ocurre con la ultima linea de este algoritmo?",
+                title="La variable que no sale de la función",
+                description="Qué pasa al usar fuera algo declarado dentro.",
+                instructions="¿Qué ocurre con la última línea de este algoritmo?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Funcion doble(n)\n    resultado <- n * 2\n    Retornar resultado\nFinFuncion\n\nAlgoritmo Principal\n    x <- doble(5)\n    Escribir resultado\nFinAlgoritmo",
-                    "pregunta": "¿Que pasa con `Escribir resultado`?",
+                    "pregunta": "¿Qué pasa con `Escribir resultado`?",
                     "opciones": [
-                        "Escribe 10, porque la funcion la dejo calculada.",
-                        "Da error: `resultado` solo existe dentro de la funcion.",
+                        "Escribe 10, porque la función la dejó calculada.",
+                        "Da error: `resultado` solo existe dentro de la función.",
                         "Escribe 5, el valor que se paso.",
                         "Escribe 0, porque se reinicia al salir.",
                     ],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Correcto: nace y muere dentro de la funcion. Lo que haga falta fuera hay que devolverlo.",
-                    "pista": "¿Donde se declaro `resultado`? ¿Hasta donde llega esa declaracion?",
+                    "motivo": "Correcto: nace y muere dentro de la función. Lo que haga falta fuera hay que devolverlo.",
+                    "pista": "¿Dónde se declaró `resultado`? ¿Hasta dónde llega esa declaracion?",
                 },
             ),
             ExerciseTemplate(
-                title="El parametro es una copia",
-                description="Traza de lo que pasa dentro y fuera de la funcion.",
+                title="El parámetro es una copia",
+                description="Traza de lo que pasa dentro y fuera de la función.",
                 instructions=(
                     "Completa la traza con el valor de `valor` (el de fuera) y de `n` (el de dentro) en cada momento.\n"
                     "\n"
-                    "Usa «-» cuando una variable todavia no existe o ya no existe."
+                    "Usa «-» cuando una variable todavía no existe o ya no existe."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -5942,8 +5942,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "columnas": ["valor", "n"],
                     "filas": [
                         {"etiqueta": "valor <- 5", "fijas": ["5", "-"]},
-                        {"etiqueta": "al entrar en la funcion"},
-                        {"etiqueta": "despues de n <- n + 10"},
+                        {"etiqueta": "al entrar en la función"},
+                        {"etiqueta": "después de n <- n + 10"},
                         {"etiqueta": "al volver al algoritmo"},
                     ],
                     "ayuda": "Al volver, `n` ya no existe: escribe «-».",
@@ -5952,20 +5952,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "columnas": ["valor", "n"],
                     "etiquetas_filas": [
                         "valor <- 5",
-                        "al entrar en la funcion",
-                        "despues de n <- n + 10",
+                        "al entrar en la función",
+                        "después de n <- n + 10",
                         "al volver al algoritmo",
                     ],
                     "celdas": [["5", "-"], ["5", "5"], ["5", "15"], ["5", "-"]],
                 },
             ),
             ExerciseTemplate(
-                title="Retornar corta la funcion",
-                description="Lo que viene despues de un Retornar que se ejecuta.",
+                title="Retornar corta la función",
+                description="Lo que viene después de un Retornar que se ejecuta.",
                 instructions=(
-                    "Sigue las tres llamadas y escribe las tres lineas de salida.\n"
+                    "Sigue las tres llamadas y escribe las tres líneas de salida.\n"
                     "\n"
-                    "En cuanto se ejecuta un `Retornar`, la funcion termina."
+                    "En cuanto se ejecuta un `Retornar`, la función termina."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -7248,9 +7248,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "`notas[4]` en un arreglo de cuatro es el error más común de esta lección. Se cuenta desde\n"
             "0 porque así lo hacen Python, C, Java y la mayoría de los lenguajes.\n"
             "\n"
-            "**Práctica 1 · Posiciones de un arreglo.** El primero es el 0 y el ultimo es Longitud menos uno.\n"
+            "**Práctica 1 · Posiciones de un arreglo.** El primero es el 0 y el último es Longitud menos uno.\n"
             "\n"
-            "**Práctica 2 · La posicion que no existe.** Por que el ultimo indice es n menos uno.\n"
+            "**Práctica 2 · La posición que no existe.** Por qué el último índice es n menos uno.\n"
             "\n"
             "## Recorrer y acumular\n"
             "\n"
@@ -7301,7 +7301,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Es la **búsqueda lineal**: en el peor caso mira los `n` elementos. Si el arreglo está\n"
             "ordenado se puede hacer mucho mejor; lo verás con la búsqueda binaria.\n"
             "\n"
-            "**Práctica 6 · Busqueda lineal, encuentre o no.** El caso «no esta» tambien hay que trazarlo.\n"
+            "**Práctica 6 · Búsqueda lineal, encuentre o no.** El caso «no está» también hay que trazarlo.\n"
             "\n"
             "## El máximo: guardar el mejor hasta ahora\n"
             "\n"
@@ -7330,7 +7330,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '{"id": "maximo_arreglo", "ancho": 760, "alto": 820, "titulo": "Diagrama de flujo: el máximo de un arreglo", "descripcion": "Inicio. Leer v. Proceso: maximo toma v en la posición 0, i toma 1. Decisión: ¿i es menor o igual que Longitud de v menos 1? Si es no: Escribir maximo y Fin. Si es sí, otra decisión: ¿v en la posición i es mayor que maximo? Si es sí: maximo toma v en la posición i. Los dos caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "maximo <- v[0]\\ni <- 1", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(v) - 1?", "x": 330, "y": 330, "w": 280, "h": 100}, "d2": {"forma": "decision", "texto": "¿v[i] > maximo?", "x": 330, "y": 470, "w": 230, "h": 90}, "p1": {"forma": "proceso", "texto": "maximo <- v[i]", "x": 330, "y": 590}, "p2": {"forma": "proceso", "texto": "i <- i + 1", "x": 330, "y": 710}, "esc": {"forma": "salida", "texto": "Escribir maximo", "x": 610, "y": 710, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 780}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 395]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[610, 330]], "etiqueta": "No", "pos_etiqueta": [490, 320]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [342, 535]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[165, 470], [165, 652], [330, 652]], "llega": [330, 652], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [183, 460]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[330, 760], [60, 760], [60, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 652]]}\n'
             "```\n"
             "\n"
-            "**Práctica 7 · El maximo, paso a paso.** Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.\n"
+            "**Práctica 7 · El máximo, paso a paso.** Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.\n"
             "\n"
             "**Práctica 8 · Sigue el diagrama del máximo.** Recorrer el diagrama con un arreglo.\n"
             "\n"
@@ -7468,8 +7468,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Posiciones de un arreglo",
-                description="El primero es el 0 y el ultimo es Longitud menos uno.",
-                instructions="Sigue el algoritmo y escribe las tres lineas de salida.",
+                description="El primero es el 0 y el último es Longitud menos uno.",
+                instructions="Sigue el algoritmo y escribe las tres líneas de salida.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -7480,27 +7480,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "7\n9\n4"},
             ),
             ExerciseTemplate(
-                title="La posicion que no existe",
-                description="Por que el ultimo indice es n menos uno.",
-                instructions="El arreglo `notas` tiene 4 elementos. ¿Que pasa al pedir `notas[4]`?",
+                title="La posición que no existe",
+                description="Por qué el último índice es n menos uno.",
+                instructions="El arreglo `notas` tiene 4 elementos. ¿Qué pasa al pedir `notas[4]`?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Algoritmo Limite\n    notas <- [7, 4, 9, 6]\n    Escribir notas[4]\nFinAlgoritmo",
-                    "pregunta": "¿Que pasa con `notas[4]`?",
+                    "pregunta": "¿Qué pasa con `notas[4]`?",
                     "opciones": [
-                        "Escribe 6, el ultimo elemento.",
-                        "Escribe 0, porque esa posicion esta vacia.",
+                        "Escribe 6, el último elemento.",
+                        "Escribe 0, porque esa posición está vacía.",
                         "Da error: con 4 elementos las posiciones van de 0 a 3.",
                         "Escribe 7, porque vuelve a empezar por el principio.",
                     ],
                 },
                 answer_key={
                     "correcta": 2,
-                    "motivo": "Correcto: con n elementos, la ultima posicion es n-1.",
-                    "pista": "Cuenta las posiciones empezando por 0: ¿hasta cual llegas?",
+                    "motivo": "Correcto: con n elementos, la última posición es n-1.",
+                    "pista": "Cuenta las posiciones empezando por 0: ¿hasta cuál llegas?",
                 },
             ),
             ExerciseTemplate(
@@ -7509,7 +7509,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Completa la traza con el estado **al terminar** cada vuelta.\n"
                     "\n"
-                    "`i` es la posicion y `notas[i]` el valor que hay en ella."
+                    "`i` es la posición y `notas[i]` el valor que hay en ella."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -7524,7 +7524,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "Fin de la vuelta 2"},
                         {"etiqueta": "Fin de la vuelta 3"},
                     ],
-                    "ayuda": "En cada fila, `i` es la posicion que se acaba de procesar.",
+                    "ayuda": "En cada fila, `i` es la posición que se acaba de procesar.",
                 },
                 answer_key={
                     "columnas": ["i", "notas[i]", "suma"],
@@ -7545,7 +7545,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="El recorrido que se deja uno fuera",
                 description="Comparar dos bucles que solo se diferencian en el inicio.",
-                instructions="Estos dos bucles recorren el mismo arreglo, pero empiezan en posiciones distintas. Escribe las dos lineas de salida.",
+                instructions="Estos dos bucles recorren el mismo arreglo, pero empiezan en posiciones distintas. Escribe las dos líneas de salida.",
                 starter_code="",
                 difficulty="medium",
                 points=15,
@@ -7570,10 +7570,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "2"},
             ),
             ExerciseTemplate(
-                title="Busqueda lineal, encuentre o no",
-                description="El caso «no esta» tambien hay que trazarlo.",
+                title="Búsqueda lineal, encuentre o no",
+                description="El caso «no está» también hay que trazarlo.",
                 instructions=(
-                    "Este algoritmo busca un valor y devuelve su posicion, o -1 si no esta. Completa la tabla con lo que vale `posicion` al terminar, para cada valor buscado.\n"
+                    "Este algoritmo busca un valor y devuelve su posición, o -1 si no está. Completa la tabla con lo que vale `posicion` al terminar, para cada valor buscado.\n"
                     "\n"
                     "```\n"
                     "posicion <- -1\n"
@@ -7614,12 +7614,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="El maximo, paso a paso",
+                title="El máximo, paso a paso",
                 description="Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.",
                 instructions=(
                     "Completa la traza con el estado al terminar cada vuelta.\n"
                     "\n"
-                    "`maximo` empieza valiendo `v[0]` y el bucle arranca en la posicion 1. Si el valor de la vuelta no supera al maximo, `maximo` repite su valor."
+                    "`maximo` empieza valiendo `v[0]` y el bucle arranca en la posición 1. Si el valor de la vuelta no supera al máximo, `maximo` repite su valor."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -7919,7 +7919,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Palíndromos: dos índices que se acercan\n"
             "\n"
             'Un **palíndromo** se lee igual al derecho y al revés: `"radar"`, `"reconocer"`. Se\n'
-            "comprueba como se invertía un arreglo: un índice al principio, otro al final, y se\n"
+            "comprueba cómo se invertía un arreglo: un índice al principio, otro al final, y se\n"
             "comparan los caracteres mientras se acercan. Apenas dos no coinciden, una bandera lo\n"
             "recuerda y el bucle termina.\n"
             "\n"
@@ -9048,9 +9048,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Contar los que cumplen algo recorre **todo** el arreglo: no se puede parar antes, porque\n"
             "cualquiera de los que faltan podría cumplir la condición. Buscar sí puede parar.\n"
             "\n"
-            "**Práctica 1 · El intercambio que pierde un valor.** Que pasa al intercambiar sin variable temporal.\n"
+            "**Práctica 1 · El intercambio que pierde un valor.** Qué pasa al intercambiar sin variable temporal.\n"
             "\n"
-            "**Práctica 2 · Para que sirve la tercera caja.** El papel de la variable temporal.\n"
+            "**Práctica 2 · Para qué sirve la tercera caja.** El papel de la variable temporal.\n"
             "\n"
             "**Práctica 3 · Contar los que cumplen.** Un contador con un Si dentro del bucle.\n"
             "\n"
@@ -9097,7 +9097,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "colocar ya está en su sitio; y la parte de la izquierda, hasta `i`, no se vuelve a tocar.\n"
             "Hace siempre `n(n - 1)/2` comparaciones y, como mucho, `n - 1` intercambios.\n"
             "\n"
-            "**Práctica 4 · Ordenar por seleccion.** Como queda el arreglo tras cada vuelta del bucle de fuera.\n"
+            "**Práctica 4 · Ordenar por selección.** Cómo queda el arreglo tras cada vuelta del bucle de fuera.\n"
             "\n"
             "## Ordenar por burbuja: comparar vecinos\n"
             "\n"
@@ -9141,9 +9141,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Al acabar la pasada, el **9 está en su sitio definitivo**: el mayor siempre llega al\n"
             "final. Por eso con `n` elementos bastan `n - 1` pasadas.\n"
             "\n"
-            "**Práctica 5 · Una pasada de burbuja.** Comparar vecinos e intercambiar, comparacion a comparacion.\n"
+            "**Práctica 5 · Una pasada de burbuja.** Comparar vecinos e intercambiar, comparación a comparación.\n"
             "\n"
-            "**Práctica 6 · Burbuja entera, pasada a pasada.** Por que una sola pasada no ordena el arreglo.\n"
+            "**Práctica 6 · Burbuja entera, pasada a pasada.** Por qué una sola pasada no ordena el arreglo.\n"
             "\n"
             "**Práctica 7 · Sigue el diagrama de la burbuja.** Recorrer un diagrama con tres rombos.\n"
             "\n"
@@ -9240,9 +9240,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="El intercambio que pierde un valor",
-                description="Que pasa al intercambiar sin variable temporal.",
+                description="Qué pasa al intercambiar sin variable temporal.",
                 instructions=(
-                    "Sigue el algoritmo y escribe las dos lineas de salida.\n"
+                    "Sigue el algoritmo y escribe las dos líneas de salida.\n"
                     "\n"
                     "Recuerda que asignar **borra** lo que hubiera en la variable."
                 ),
@@ -9256,16 +9256,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "9\n9"},
             ),
             ExerciseTemplate(
-                title="Para que sirve la tercera caja",
+                title="Para qué sirve la tercera caja",
                 description="El papel de la variable temporal.",
-                instructions="¿Que hace exactamente la linea `temporal <- a` en un intercambio?",
+                instructions="¿Qué hace exactamente la línea `temporal <- a` en un intercambio?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "temporal <- a\na <- b\nb <- temporal",
-                    "pregunta": "¿Que papel tiene `temporal`?",
+                    "pregunta": "¿Qué papel tiene `temporal`?",
                     "opciones": [
                         "Guarda el valor de `a` antes de que `a <- b` lo borre.",
                         "Hace que `a` y `b` queden enlazadas.",
@@ -9275,8 +9275,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={
                     "correcta": 0,
-                    "motivo": "Correcto: sin esa copia, el valor de `a` se pierde en la linea siguiente.",
-                    "pista": "Quita esa linea y traza las otras dos. ¿Que valor desaparece?",
+                    "motivo": "Correcto: sin esa copia, el valor de `a` se pierde en la línea siguiente.",
+                    "pista": "Quita esa línea y traza las otras dos. ¿Qué valor desaparece?",
                 },
             ),
             ExerciseTemplate(
@@ -9324,12 +9324,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Ordenar por seleccion",
-                description="Como queda el arreglo tras cada vuelta del bucle de fuera.",
+                title="Ordenar por selección",
+                description="Cómo queda el arreglo tras cada vuelta del bucle de fuera.",
                 instructions=(
-                    "Traza el ordenamiento por seleccion sobre `[7, 4, 9, 6]`.\n"
+                    "Traza el ordenamiento por selección sobre `[7, 4, 9, 6]`.\n"
                     "\n"
-                    "En cada vuelta se busca el menor de las posiciones que quedan (de `i` en adelante) y se intercambia con la posicion `i`. Completa el arreglo tal como queda **al terminar** cada vuelta."
+                    "En cada vuelta se busca el menor de las posiciones que quedan (de `i` en adelante) y se intercambia con la posición `i`. Completa el arreglo tal como queda **al terminar** cada vuelta."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -9364,11 +9364,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Una pasada de burbuja",
-                description="Comparar vecinos e intercambiar, comparacion a comparacion.",
+                description="Comparar vecinos e intercambiar, comparación a comparación.",
                 instructions=(
                     "Traza la **primera pasada** de la burbuja sobre `[7, 4, 9, 6]`.\n"
                     "\n"
-                    "Completa el arreglo tal como queda **despues** de cada comparacion. Si no hay intercambio, repite los mismos valores."
+                    "Completa el arreglo tal como queda **después** de cada comparación. Si no hay intercambio, repite los mismos valores."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -9379,18 +9379,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
                     "filas": [
                         {"etiqueta": "Al empezar", "fijas": ["7", "4", "9", "6"]},
-                        {"etiqueta": "Despues de comparar v[0] y v[1]"},
-                        {"etiqueta": "Despues de comparar v[1] y v[2]"},
-                        {"etiqueta": "Despues de comparar v[2] y v[3]"},
+                        {"etiqueta": "Después de comparar v[0] y v[1]"},
+                        {"etiqueta": "Después de comparar v[1] y v[2]"},
+                        {"etiqueta": "Después de comparar v[2] y v[3]"},
                     ],
                 },
                 answer_key={
                     "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
                     "etiquetas_filas": [
                         "Al empezar",
-                        "Despues de comparar v[0] y v[1]",
-                        "Despues de comparar v[1] y v[2]",
-                        "Despues de comparar v[2] y v[3]",
+                        "Después de comparar v[0] y v[1]",
+                        "Después de comparar v[1] y v[2]",
+                        "Después de comparar v[2] y v[3]",
                     ],
                     "celdas": [
                         ["7", "4", "9", "6"],
@@ -9402,7 +9402,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Burbuja entera, pasada a pasada",
-                description="Por que una sola pasada no ordena el arreglo.",
+                description="Por qué una sola pasada no ordena el arreglo.",
                 instructions=(
                     "Traza la burbuja completa sobre `[5, 3, 8, 1]`, anotando cómo queda el arreglo **al terminar cada pasada**.\n"
                     "\n"
@@ -9653,7 +9653,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "salir. Contado así, el total crece igual de rápido que los datos: si doblas `n`, doblas el\n"
             "trabajo.\n"
             "\n"
-            "**Práctica 1 · Cuantas veces se ejecuta.** Contar las ejecuciones de la linea de un bucle simple.\n"
+            "**Práctica 1 · Cuántas veces se ejecuta.** Contar las ejecuciones de la línea de un bucle simple.\n"
             "\n"
             "**Práctica 2 · La tabla del bucle simple.** Contar operaciones para varios tamaños.\n"
             "\n"
@@ -9691,11 +9691,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "milisegundo, serían un segundo frente a casi diecisiete minutos. Un computador más rápido\n"
             "no arregla esa diferencia: solo la corre un poco más lejos.\n"
             "\n"
-            "**Práctica 4 · Simple contra anidado.** Comparar como crecen los dos.\n"
+            "**Práctica 4 · Simple contra anidado.** Comparar cómo crecen los dos.\n"
             "\n"
-            "**Práctica 5 · Doblar los datos en un bucle anidado.** Que le pasa al trabajo cuando n se dobla.\n"
+            "**Práctica 5 · Doblar los datos en un bucle anidado.** Qué le pasa al trabajo cuando n se dobla.\n"
             "\n"
-            "**Práctica 6 · Contar las comparaciones de la burbuja.** Cuantas comparaciones hace el ordenamiento de «Algoritmos clásicos».\n"
+            "**Práctica 6 · Contar las comparaciones de la burbuja.** Cuántas comparaciones hace el ordenamiento de «Algoritmos clásicos».\n"
             "\n"
             "**Práctica 7 · Cada pareja una vez.** Contar un bucle triangular.\n"
             "\n"
@@ -9812,29 +9812,29 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Fundamentos · Algoritmos clásicos"],
         exercises=[
             ExerciseTemplate(
-                title="Cuantas veces se ejecuta",
-                description="Contar las ejecuciones de la linea de un bucle simple.",
-                instructions="Con `n` valiendo 6, ¿cuantas veces se ejecuta la linea marcada?",
+                title="Cuántas veces se ejecuta",
+                description="Contar las ejecuciones de la línea de un bucle simple.",
+                instructions="Con `n` valiendo 6, ¿cuántas veces se ejecuta la línea marcada?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
                 exercise_type="mcq",
                 spec={
                     "pseudocodigo": "Para i <- 0 Hasta n - 1 Hacer\n    suma <- suma + v[i]      // esta linea\nFinPara",
-                    "pregunta": "Con n = 6, ¿cuantas veces se ejecuta?",
+                    "pregunta": "Con n = 6, ¿cuántas veces se ejecuta?",
                     "opciones": ["5 veces", "6 veces", "7 veces", "36 veces"],
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Correcto: una vuelta por elemento, de la posicion 0 a la n-1.",
-                    "pista": "Cuenta los valores que toma i: de 0 a n-1. ¿Cuantos son?",
+                    "motivo": "Correcto: una vuelta por elemento, de la posición 0 a la n-1.",
+                    "pista": "Cuenta los valores que toma i: de 0 a n-1. ¿Cuántos son?",
                 },
             ),
             ExerciseTemplate(
                 title="La tabla del bucle simple",
                 description="Contar operaciones para varios tamaños.",
                 instructions=(
-                    "Completa la tabla con cuantas veces se ejecuta la linea de dentro del bucle para cada valor de `n`.\n"
+                    "Completa la tabla con cuántas veces se ejecuta la línea de dentro del bucle para cada valor de `n`.\n"
                     "\n"
                     "```\n"
                     "Para i <- 0 Hasta n - 1 Hacer\n"
@@ -9854,7 +9854,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "n = 10"},
                         {"etiqueta": "n = 100"},
                     ],
-                    "ayuda": "Escribe el numero sin puntos ni separadores.",
+                    "ayuda": "Escribe el número sin puntos ni separadores.",
                 },
                 answer_key={
                     "columnas": ["operaciones"],
@@ -9882,13 +9882,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Simple contra anidado",
-                description="Comparar como crecen los dos.",
+                description="Comparar cómo crecen los dos.",
                 instructions=(
                     "Completa la tabla con las operaciones que hace cada algoritmo para cada tamaño.\n"
                     "\n"
                     "El **simple** tiene un bucle de `n` vueltas; el **anidado**, un bucle de `n` dentro de otro de `n`.\n"
                     "\n"
-                    "Escribe los numeros sin puntos ni separadores."
+                    "Escribe los números sin puntos ni separadores."
                 ),
                 starter_code="",
                 difficulty="medium",
@@ -9916,8 +9916,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Doblar los datos en un bucle anidado",
-                description="Que le pasa al trabajo cuando n se dobla.",
-                instructions="Este algoritmo hace `n²` operaciones. Si pasas de 100 a 200 datos, ¿cuanto trabajo hace?",
+                description="Qué le pasa al trabajo cuando n se dobla.",
+                instructions="Este algoritmo hace `n²` operaciones. Si pasas de 100 a 200 datos, ¿cuánto trabajo hace?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -9940,11 +9940,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Contar las comparaciones de la burbuja",
-                description="Cuantas comparaciones hace el ordenamiento de «Algoritmos clásicos».",
+                description="Cuántas comparaciones hace el ordenamiento de «Algoritmos clásicos».",
                 instructions=(
                     "La burbuja de «Algoritmos clásicos» hace `Longitud(v) - 1` pasadas, y en cada pasada `Longitud(v) - 1` comparaciones.\n"
                     "\n"
-                    "Completa la tabla con el total de comparaciones para cada tamaño, y con las que haria un algoritmo de **un solo bucle** sobre los mismos datos.\n"
+                    "Completa la tabla con el total de comparaciones para cada tamaño, y con las que haría un algoritmo de **un solo bucle** sobre los mismos datos.\n"
                     "\n"
                     "```\n"
                     "Para pasada <- 1 Hasta Longitud(v) - 1 Hacer\n"
@@ -9966,7 +9966,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         {"etiqueta": "n = 10"},
                         {"etiqueta": "n = 100"},
                     ],
-                    "ayuda": "Con n = 4 son 3 pasadas x 3 comparaciones = 9. Escribe los numeros sin puntos.",
+                    "ayuda": "Con n = 4 son 3 pasadas x 3 comparaciones = 9. Escribe los números sin puntos.",
                 },
                 answer_key={
                     "columnas": ["burbuja", "un solo bucle"],
@@ -10018,9 +10018,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Mejor caso y peor caso",
                 description="El mismo algoritmo con datos distintos.",
                 instructions=(
-                    "La busqueda lineal recorre hasta encontrar. Con `v <- [7, 4, 9, 6, 3]` (5 elementos), completa cuantas veces se ejecuta la comparacion `v[i] = buscado` en cada caso.\n"
+                    "La búsqueda lineal recorre hasta encontrar. Con `v <- [7, 4, 9, 6, 3]` (5 elementos), completa cuántas veces se ejecuta la comparación `v[i] = buscado` en cada caso.\n"
                     "\n"
-                    "Recuerda que el bucle **para en cuanto encuentra**, y que si no esta recorre el arreglo entero."
+                    "Recuerda que el bucle **para en cuanto encuentra**, y que si no está recorre el arreglo entero."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -10032,8 +10032,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "filas": [
                         {"etiqueta": "buscado = 7 (el primero)", "fijas": ["1"]},
                         {"etiqueta": "buscado = 9 (el tercero)"},
-                        {"etiqueta": "buscado = 3 (el ultimo)"},
-                        {"etiqueta": "buscado = 2 (no esta)"},
+                        {"etiqueta": "buscado = 3 (el último)"},
+                        {"etiqueta": "buscado = 2 (no está)"},
                     ],
                 },
                 answer_key={
@@ -10041,8 +10041,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "etiquetas_filas": [
                         "buscado = 7 (el primero)",
                         "buscado = 9 (el tercero)",
-                        "buscado = 3 (el ultimo)",
-                        "buscado = 2 (no esta)",
+                        "buscado = 3 (el último)",
+                        "buscado = 2 (no está)",
                     ],
                     "celdas": [["1"], ["3"], ["5"], ["5"]],
                 },
@@ -10145,7 +10145,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "La traza con `buscado <- 30`, anotando el estado al terminar cada vuelta:\n"
             "\n"
-            "| Momento | izq | der | medio | posicion |\n"
+            "| Momento | izq | der | medio | posición |\n"
             "|---|---|---|---|---|\n"
             "| Antes del bucle | 0 | 6 | - | -1 |\n"
             "| Fin de la vuelta 1 | 4 | 6 | 3 | -1 |\n"
@@ -10176,7 +10176,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Con `buscado <- 25`:\n"
             "\n"
-            "| Momento | izq | der | medio | posicion |\n"
+            "| Momento | izq | der | medio | posición |\n"
             "|---|---|---|---|---|\n"
             "| Antes del bucle | 0 | 6 | - | -1 |\n"
             "| Fin de la vuelta 1 | 4 | 6 | 3 | -1 |\n"
@@ -12745,7 +12745,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "## Errores comunes\n"
             "\n"
             "- **Desapilar una pila vacía.** Hay que preguntar antes si `Longitud(pila) = 0`.\n"
-            "- **Confundir el orden:** la pila devuelve al revés de como entraron; la cola, en el\n"
+            "- **Confundir el orden:** la pila devuelve al revés de cómo entraron; la cola, en el\n"
             "  mismo orden.\n"
             "- **Contar solo cuántos abren y cuántos cierran** cuando hay varios tipos de paréntesis.\n"
             "- **Creer que desencolar siempre es barato.** Con un arreglo común, quitar el primero\n"
@@ -16199,70 +16199,70 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="Python desde Cero",
         description=(
-            "Tu primer programa: print, variables, f-strings y como se lee un "
-            "error. No hace falta saber nada de programacion."
+            "Tu primer programa: print, variables, f-strings y cómo se lee un "
+            "error. No hace falta saber nada de programación."
         ),
         content=(
-            "## Por que empezar por aqui\n"
-            "Esta leccion sirve para quien empieza de cero, sin haber programado\n"
+            "## Por qué empezar por aquí\n"
+            "Esta lección sirve para quien empieza de cero, sin haber programado\n"
             "nunca, y para quien viene de Fundamentos y ya razona algoritmos pero\n"
-            "todavia no los ha escrito en Python. Al terminarla vas a haber escrito y\n"
+            "todavía no los ha escrito en Python. Al terminarla vas a haber escrito y\n"
             "ejecutado programas de verdad: cosas que guardan datos, los\n"
-            "combinan y los muestran. Lo que viene despues -bucles, funciones,\n"
+            "combinan y los muestran. Lo que viene después -bucles, funciones,\n"
             "datos, machine learning- son variaciones sobre lo que aprendes hoy.\n\n"
-            "El codigo lo escribes en el editor y lo corres con el boton de\n"
-            "ejecutar: se ejecuta **dentro de tu navegador**, asi que no tienes\n"
+            "El código lo escribes en el editor y lo corres con el botón de\n"
+            "ejecutar: se ejecuta **dentro de tu navegador**, así que no tienes\n"
             "que instalar nada ni puedes romper nada.\n\n"
             "> **Si vienes de Fundamentos**\n"
             ">\n"
-            "> Asi se escribe en Python lo que ya sabes en pseudocodigo. Si empiezas\n"
-            "> de cero, salta este recuadro: todo se explica mas adelante.\n"
+            "> Así se escribe en Python lo que ya sabes en pseudocódigo. Si empiezas\n"
+            "> de cero, salta este recuadro: todo se explica más adelante.\n"
             ">\n"
-            "> | Pseudocodigo | Python | Nota |\n"
+            "> | Pseudocódigo | Python | Nota |\n"
             "> |---|---|---|\n"
             "> | `x <- 5` | `x = 5` | la flecha es un `=` |\n"
             "> | `x = 5` (comparar) | `x == 5` | comparar son **dos** iguales |\n"
             "> | `x <> 5` | `x != 5` | distinto |\n"
             "> | `Escribir x` | `print(x)` | |\n"
-            "> | `Si c Entonces ... FinSi` | `if c:` + sangria | los `Fin...` desaparecen: manda la sangria |\n"
+            "> | `Si c Entonces ... FinSi` | `if c:` + sangría | los `Fin...` desaparecen: manda la sangría |\n"
             "> | `SiNo` | `else:` | |\n"
             "> | `Y` / `O` / `NO` | `and` / `or` / `not` | |\n"
-            "> | `Verdadero` / `Falso` | `True` / `False` | con mayuscula |\n"
+            "> | `Verdadero` / `Falso` | `True` / `False` | con mayúscula |\n"
             "> | `Mientras c Hacer ... FinMientras` | `while c:` | |\n"
             "> | `Para i <- 0 Hasta n - 1 Hacer` | `for i in range(n):` | `range(n)` da 0, 1, ..., n-1 |\n"
             "> | `Para i <- a Hasta b Hacer` | `for i in range(a, b + 1):` | ojo: el `b` hay que incluirlo a mano |\n"
             "> | `Funcion f(x) ... Retornar v ... FinFuncion` | `def f(x):` + `return v` | |\n"
             "> | `v <- [7, 4, 9]` | `v = [7, 4, 9]` | en Python se llama lista |\n"
-            "> | `v[0]`, `v[i]` | igual | tambien se cuenta desde 0 |\n"
+            "> | `v[0]`, `v[i]` | igual | también se cuenta desde 0 |\n"
             "> | `Longitud(v)` | `len(v)` | |\n"
             "> | `n MOD 2` | `n % 2` | |\n"
-            "> | `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una linea |\n"
+            "> | `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una línea |\n"
             "\n"
             "## print: hacer que el programa hable\n"
             "Un programa que no muestra nada parece un programa que no funciona.\n"
-            "`print` es como le pides que te ensene algo:\n"
+            "`print` es como le pides que te enseñe algo:\n"
             "```python\n"
             "print('Hola')            # Hola\n"
             "print('Hola', 'mundo')   # Hola mundo  -> la coma mete un espacio\n"
             "print(3 + 4)             # 7   -> sin comillas es una cuenta, no un texto\n"
             "print('3 + 4')           # 3 + 4  -> con comillas es texto tal cual\n"
-            "print()                  # una linea en blanco\n"
+            "print()                  # una línea en blanco\n"
             "```\n"
             "Lo que va entre comillas es **texto** y sale tal cual. Lo que va sin\n"
             "comillas, Python intenta entenderlo: `3 + 4` lo resuelve antes de\n"
             "imprimirlo. Las comillas pueden ser simples o dobles, pero la que\n"
             "abre y la que cierra tienen que ser la misma.\n\n"
             "## Un programa se lee de arriba abajo\n"
-            "Cada linea es una instruccion, y se ejecutan en orden, una detras de\n"
+            "Cada línea es una instrucción, y se ejecutan en orden, una detrás de\n"
             "otra:\n"
             "```python\n"
             "print('primero')     # esto sale antes\n"
-            "print('segundo')     # y esto despues\n"
-            "print('tercero')     # el orden lo decides tu escribiendo\n"
+            "print('segundo')     # y esto después\n"
+            "print('tercero')     # el orden lo decides tú escribiendo\n"
             "```\n"
             "Parece obvio, pero es la regla que explica la mitad de los errores\n"
-            "del principio: si usas algo antes de la linea donde lo creas, para\n"
-            "Python todavia no existe.\n\n"
+            "del principio: si usas algo antes de la línea donde lo creas, para\n"
+            "Python todavía no existe.\n\n"
             "## Variables: ponerle nombre a un dato\n"
             "Una variable es un nombre para un dato, para no repetirlo cada vez:\n"
             "```python\n"
@@ -16270,15 +16270,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(nombre)        # Ana     -> sin comillas: imprime lo GUARDADO\n"
             "print('nombre')      # nombre  -> con comillas: el texto literal\n\n"
             "nombre = 'Luis'      # se puede reasignar: ahora vale otra cosa\n"
-            "print(nombre)        # Luis    -> se quedo con lo ultimo\n\n"
-            "precio = 3           # los numeros van sin comillas\n"
+            "print(nombre)        # Luis    -> se quedó con lo último\n\n"
+            "precio = 3           # los números van sin comillas\n"
             "total = precio * 4   # y se pueden operar: * es multiplicar\n"
             "print(total)         # 12\n"
             "```\n"
-            "El `=` no es el de las matematicas: no dice que las dos partes sean\n"
-            "iguales, dice **guarda esto ahi**. Por eso `total = precio * 4`\n"
-            "primero hace la cuenta y despues guarda el resultado.\n\n"
-            "En la proxima leccion vas a ver los tipos de dato en serio (texto,\n"
+            "El `=` no es el de las matemáticas: no dice que las dos partes sean\n"
+            "iguales, dice **guarda esto ahí**. Por eso `total = precio * 4`\n"
+            "primero hace la cuenta y después guarda el resultado.\n\n"
+            "En la próxima lección vas a ver los tipos de dato en serio (texto,\n"
             "enteros, decimales); por ahora basta con distinguir lo que lleva\n"
             "comillas de lo que no.\n\n"
             "## f-strings: meter un dato dentro de un texto\n"
@@ -16290,71 +16290,71 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "edad = 30\n"
             "print(f'Hola, {nombre}')            # Hola, Ana\n"
             "print(f'{nombre} tiene {edad}')     # Ana tiene 30  -> puedes meter varios\n"
-            "print(f'El ano que viene, {edad + 1}')   # El ano que viene, 31\n"
+            "print(f'El año que viene, {edad + 1}')   # El año que viene, 31\n"
             "print('Hola, {nombre}')             # Hola, {nombre}  -> sin la f no sustituye\n"
             "```\n"
             "Dentro de las llaves va lo que quieras que Python resuelva: una\n"
             "variable o una cuenta. Fuera de las llaves, todo es texto.\n\n"
             "## Comentarios: notas para el que lee\n"
             "```python\n"
-            "# Esta linea entera la ignora Python.\n"
-            "print('hola')   # y esto tambien, desde la almohadilla hasta el final\n"
+            "# Esta línea entera la ignora Python.\n"
+            "print('hola')   # y esto también, desde la almohadilla hasta el final\n"
             "```\n"
             "Los comentarios no cambian lo que hace el programa. Sirven para\n"
-            "explicar **por que** haces algo, no para repetir lo que ya dice el\n"
-            "codigo: `precio = 3  # asigna 3 a precio` no le aporta nada a nadie.\n\n"
-            "## Los espacios del principio de la linea importan\n"
-            "En muchos lenguajes la sangria es decoracion. En Python es sintaxis:\n"
+            "explicar **por qué** haces algo, no para repetir lo que ya dice el\n"
+            "código: `precio = 3  # asigna 3 a precio` no le aporta nada a nadie.\n\n"
+            "## Los espacios del principio de la línea importan\n"
+            "En muchos lenguajes la sangría es decoración. En Python es sintaxis:\n"
             "```python\n"
-            "print('linea uno')\n"
-            "print('linea dos')   # las dos empiezan pegadas al margen: sin espacios\n"
+            "print('línea uno')\n"
+            "print('línea dos')   # las dos empiezan pegadas al margen: sin espacios\n"
             "```\n"
-            "Si le pones un espacio delante a la segunda linea, Python corta con\n"
-            "`IndentationError: unexpected indent`. Mas adelante habra sitios\n"
-            "donde la sangria es obligatoria (dentro de un `if`, de un bucle);\n"
+            "Si le pones un espacio delante a la segunda línea, Python corta con\n"
+            "`IndentationError: unexpected indent`. Más adelante habrá sitios\n"
+            "donde la sangría es obligatoria (dentro de un `if`, de un bucle);\n"
             "por ahora la regla es: todo pegado al margen izquierdo.\n\n"
-            "## Cuando algo falla, leelo de abajo hacia arriba\n"
-            "Los errores de Python asustan porque son varias lineas, pero **la\n"
-            "ultima es la que dice que paso** y las de arriba dicen donde:\n"
+            "## Cuando algo falla, léelo de abajo hacia arriba\n"
+            "Los errores de Python asustan porque son varias líneas, pero **la\n"
+            "última es la que dice qué pasó** y las de arriba dicen dónde:\n"
             "```python\n"
-            "print('antes del error')      # esto SI se ejecuta\n"
-            "# print(nombre_que_no_existe) # esto daria NameError\n"
-            "print('el programa sigue')    # porque la linea de arriba es un comentario\n"
+            "print('antes del error')      # esto SÍ se ejecuta\n"
+            "# print(nombre_que_no_existe) # esto daría NameError\n"
+            "print('el programa sigue')    # porque la línea de arriba es un comentario\n"
             "```\n"
             "Los tres que vas a ver mil veces:\n\n"
             "- `NameError: name 'x' is not defined` -> usaste un nombre que no\n"
-            "  existe todavia, o lo escribiste distinto al crearlo.\n"
-            "- `SyntaxError` -> la frase no es Python valido: casi siempre una\n"
-            "  comilla o un parentesis sin cerrar.\n"
-            "- `IndentationError` -> espacios de mas o de menos al principio de\n"
-            "  una linea.\n\n"
-            "Un error no es un castigo: es el interprete diciendote donde mirar.\n\n"
+            "  existe todavía, o lo escribiste distinto al crearlo.\n"
+            "- `SyntaxError` -> la frase no es Python válido: casi siempre una\n"
+            "  comilla o un paréntesis sin cerrar.\n"
+            "- `IndentationError` -> espacios de más o de menos al principio de\n"
+            "  una línea.\n\n"
+            "Un error no es un castigo: es el intérprete diciéndote dónde mirar.\n\n"
             "## Errores comunes\n"
-            "- Escribir `Print` o `PRINT`. Python distingue mayusculas de\n"
-            "  minusculas: solo existe `print`, y lo demas es `NameError`.\n"
-            "- Olvidar una comilla o un parentesis. `print('hola)` no llega ni a\n"
+            "- Escribir `Print` o `PRINT`. Python distingue mayúsculas de\n"
+            "  minúsculas: solo existe `print`, y lo demás es `NameError`.\n"
+            "- Olvidar una comilla o un paréntesis. `print('hola)` no llega ni a\n"
             "  ejecutarse: `SyntaxError`. Cuenta que cada cosa que abres se\n"
             "  cierra.\n"
             "- Olvidar la `f` delante del texto: `print('Hola, {nombre}')`\n"
             "  imprime las llaves tal cual en vez del valor. Si ves llaves en la\n"
             "  salida, te falta la `f`.\n"
             "- Usar una variable antes de crearla. El programa se lee de arriba\n"
-            "  abajo: si el `print(total)` esta encima de la linea que calcula\n"
+            "  abajo: si el `print(total)` está encima de la línea que calcula\n"
             "  `total`, es `NameError`.\n"
             "- Confundir el nombre con el texto: `print(nombre)` imprime el dato\n"
             "  guardado, `print('nombre')` imprime la palabra nombre.\n\n"
             "## Resumen\n"
             "- `print(...)` muestra cosas; con comillas es texto literal, sin\n"
             "  comillas Python lo resuelve primero.\n"
-            "- El programa se ejecuta de arriba abajo, una linea por instruccion.\n"
+            "- El programa se ejecuta de arriba abajo, una línea por instrucción.\n"
             "- `nombre = valor` guarda un dato con un nombre, y se puede\n"
             "  reasignar.\n"
             "- `f'Hola, {nombre}'` mete el valor dentro del texto; sin la `f` no\n"
             "  sustituye nada.\n"
             "- `#` empieza un comentario, que Python ignora.\n"
-            "- Las lineas van pegadas al margen mientras no estemos dentro de un\n"
+            "- Las líneas van pegadas al margen mientras no estemos dentro de un\n"
             "  bloque.\n"
-            "- El mensaje de error se lee por la ultima linea: `NameError`,\n"
+            "- El mensaje de error se lee por la última línea: `NameError`,\n"
             "  `SyntaxError` e `IndentationError` son los tres del principio.\n"
         ),
         difficulty="beginner",
@@ -16369,12 +16369,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Guarda tu nombre en la variable `nombre` y muestra "
                     "`Hola, <tu nombre>` usando una f-string.\n\n"
                     "Con `nombre = 'Ana'` la salida tiene que ser exactamente "
-                    "`Hola, Ana`: una sola linea, con la coma y el espacio."
+                    "`Hola, Ana`: una sola línea, con la coma y el espacio."
                 ),
                 starter_code="nombre = ''\n# TODO\n",
                 hints=[
                     "Primero pon tu nombre entre comillas: nombre = 'Ana'.",
-                    "Despues: print(f'Hola, {nombre}')  -- la f va pegada a la comilla.",
+                    "Después: print(f'Hola, {nombre}')  -- la f va pegada a la comilla.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -16387,20 +16387,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "es una sola linea",
+                        "name": "es una sola línea",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
-                            "assert len(lineas) == 1, ('esperaba una sola linea', lineas)"
+                            "assert len(lineas) == 1, ('esperaba una sola línea', lineas)"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
                 title="Mini presentación",
-                description="Dos prints, dos lineas, en orden.",
+                description="Dos prints, dos líneas, en orden.",
                 instructions=(
-                    "Pon tu ciudad en `ciudad` e imprime **dos lineas**: primero "
-                    "la ciudad y despues el lenguaje.\n\n"
+                    "Pon tu ciudad en `ciudad` e imprime **dos líneas**: primero "
+                    "la ciudad y después el lenguaje.\n\n"
                     "Cada `print` muestra solo el valor de la variable, sin texto "
                     "alrededor. Con `ciudad = 'Lima'` la salida es `Lima` y debajo "
                     "`Python`."
@@ -16416,7 +16416,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "imprime dos lineas (incluye 'Python')",
+                        "name": "imprime dos líneas (incluye 'Python')",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "assert len(lineas) == 2, ('esperaba 2 lineas', lineas)\n"
@@ -16424,12 +16424,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "primero la ciudad, despues el lenguaje, y sin texto de adorno",
+                        "name": "primero la ciudad, después el lenguaje, y sin texto de adorno",
                         "code": (
                             "assert ciudad, 'define ciudad con tu ciudad'\n"
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "assert lineas == [ciudad, lenguaje], "
-                            "f'esperaba [{ciudad!r}, {lenguaje!r}] y salio {lineas}'"
+                            "f'esperaba [{ciudad!r}, {lenguaje!r}] y salió {lineas}'"
                         ),
                     },
                 ],
@@ -16438,20 +16438,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="La cuenta del kiosco",
                 description="Una variable que sale de otras dos.",
                 instructions=(
-                    "Con el precio y la cantidad que ya estan en el starter, "
-                    "calcula el total y guardalo en una variable llamada `total`.\n\n"
-                    "Despues imprime exactamente `Total: 12 euros` usando una "
-                    "f-string con `total` dentro. La cuenta la hace Python, no tu: "
+                    "Con el precio y la cantidad que ya están en el starter, "
+                    "calcula el total y guárdalo en una variable llamada `total`.\n\n"
+                    "Después imprime exactamente `Total: 12 euros` usando una "
+                    "f-string con `total` dentro. La cuenta la hace Python, no tú: "
                     "no escribas el 12 a mano."
                 ),
                 starter_code=(
                     "precio_unitario = 3\n"
                     "cantidad = 4\n"
-                    "# TODO: calcula total y luego imprimelo\n"
+                    "# TODO: calcula total y luego imprímelo\n"
                 ),
                 hints=[
                     "Multiplicar es *: total = precio_unitario * cantidad.",
-                    "La linea del total va ANTES del print que lo usa.",
+                    "La línea del total va ANTES del print que lo usa.",
                     "print(f'Total: {total} euros')",
                 ],
                 difficulty="medium",
@@ -16465,14 +16465,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "imprime la linea exacta",
+                        "name": "imprime la línea exacta",
                         "code": (
                             "assert _salida.strip() == 'Total: 12 euros', "
                             "f'salio {_salida.strip()!r}'"
                         ),
                     },
                     {
-                        "name": "el total sale de la multiplicacion, no escrito a mano",
+                        "name": "el total sale de la multiplicación, no escrito a mano",
                         "code": (
                             "assert total == precio_unitario * cantidad, "
                             "'total no coincide con precio_unitario * cantidad'\n"
@@ -16484,27 +16484,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Intercambio",
-                description="Reasignar es pisar lo que habia.",
+                description="Reasignar es pisar lo que había.",
                 instructions=(
                     "`a` vale `'sol'` y `b` vale `'luna'`. Intercambia sus valores "
                     "para que al final `a` valga `'luna'` y `b` valga `'sol'`.\n\n"
                     "Usa una tercera variable llamada `temporal` para no perder "
-                    "ninguno por el camino, y al final imprime una linea con "
+                    "ninguno por el camino, y al final imprime una línea con "
                     "`a` y `b` separados por un espacio.\n\n"
-                    "Cuando lo tengas: Python tambien sabe intercambiar en una "
-                    "sola linea, `a, b = b, a`. Aqui usa `temporal`, para ver "
+                    "Cuando lo tengas: Python también sabe intercambiar en una "
+                    "sola línea, `a, b = b, a`. Aquí usa `temporal`, para ver "
                     "el paso a paso."
                 ),
                 starter_code=(
                     "a = 'sol'\n"
                     "b = 'luna'\n"
-                    "# TODO: intercambia usando temporal, despues imprime\n"
+                    "# TODO: intercambia usando temporal, después imprime\n"
                 ),
                 hints=[
                     "Si escribes a = b lo primero, el valor viejo de a se pierde "
                     "para siempre: por eso hace falta guardarlo antes.",
-                    "temporal = a  -> ahora 'sol' esta a salvo.",
-                    "Despues a = b, y por ultimo b = temporal.",
+                    "temporal = a  -> ahora 'sol' está a salvo.",
+                    "Después a = b, y por último b = temporal.",
                     "Para imprimir: print(f'{a} {b}') o print(a, b).",
                 ],
                 difficulty="medium",
@@ -16525,7 +16525,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "imprime los dos en una linea",
+                        "name": "imprime los dos en una línea",
                         "code": (
                             "assert _salida.strip() == 'luna sol', "
                             "f'salio {_salida.strip()!r} y se esperaba luna sol'"
@@ -16534,13 +16534,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Tarjeta de presentacion",
-                description="Varias variables, una cuenta y tres lineas con formato.",
+                title="Tarjeta de presentación",
+                description="Varias variables, una cuenta y tres líneas con formato.",
                 instructions=(
                     "Rellena `nombre`, `ciudad` y `edad` con tus datos (la edad es "
-                    "un numero, sin comillas). Calcula en `anio_nacimiento` el ano "
-                    "aproximado en que naciste restandole tu edad a 2026, y "
-                    "imprime estas tres lineas, en este orden:\n\n"
+                    "un número, sin comillas). Calcula en `anio_nacimiento` el año "
+                    "aproximado en que naciste restándole tu edad a 2026, e "
+                    "imprime estas tres líneas, en este orden:\n\n"
                     "```\n"
                     "Nombre: Ana\n"
                     "Ciudad: Lima\n"
@@ -16552,39 +16552,39 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "nombre = ''\n"
                     "ciudad = ''\n"
                     "edad = 0\n"
-                    "# TODO: calcula anio_nacimiento y imprime las tres lineas\n"
+                    "# TODO: calcula anio_nacimiento y imprime las tres líneas\n"
                 ),
                 hints=[
                     "La edad va sin comillas: edad = 30, no edad = '30'.",
                     "anio_nacimiento = 2026 - edad",
-                    "La primera linea es print(f'Nombre: {nombre}').",
+                    "La primera línea es print(f'Nombre: {nombre}').",
                     "La tercera lleva la cuenta ya hecha: print(f'Nacio en {anio_nacimiento}').",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "los datos estan rellenados",
+                        "name": "los datos están rellenados",
                         "code": (
                             "assert nombre and ciudad, 'rellena nombre y ciudad'\n"
-                            "assert edad > 0, 'pon tu edad como numero, sin comillas'"
+                            "assert edad > 0, 'pon tu edad como número, sin comillas'"
                         ),
                     },
                     {
-                        "name": "el ano de nacimiento sale de la resta",
+                        "name": "el año de nacimiento sale de la resta",
                         "code": (
                             "assert anio_nacimiento == 2026 - edad, "
-                            "f'anio_nacimiento vale {anio_nacimiento!r} y con tu edad deberia ser "
+                            "f'anio_nacimiento vale {anio_nacimiento!r} y con tu edad debería ser "
                             "{2026 - edad}'"
                         ),
                     },
                     {
-                        "name": "las tres lineas, en orden y con su etiqueta",
+                        "name": "las tres líneas, en orden y con su etiqueta",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "esperado = [f'Nombre: {nombre}', f'Ciudad: {ciudad}', "
                             "f'Nacio en {anio_nacimiento}']\n"
-                            "assert lineas == esperado, f'esperaba {esperado} y salio {lineas}'"
+                            "assert lineas == esperado, f'esperaba {esperado} y salió {lineas}'"
                         ),
                     },
                 ],
@@ -16594,17 +16594,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="El pipeline: varias variables, varias cuentas y una salida con formato.",
                 instructions=(
                     "El starter trae el precio y la cantidad de tres productos. "
-                    "Calcula el total de cada uno y el total general, y guardalos "
+                    "Calcula el total de cada uno y el total general, y guárdalos "
                     "en las variables `total_cuaderno`, `total_lapiz`, "
                     "`total_goma` y `total`.\n\n"
-                    "Despues imprime exactamente estas cuatro lineas:\n\n"
+                    "Después imprime exactamente estas cuatro líneas:\n\n"
                     "```\n"
                     "cuaderno x3 = 12\n"
                     "lapiz x5 = 5\n"
                     "goma x2 = 4\n"
                     "TOTAL = 21\n"
                     "```\n\n"
-                    "Todos los numeros salen de las variables del starter: no "
+                    "Todos los números salen de las variables del starter: no "
                     "escribas ninguno a mano."
                 ),
                 starter_code=(
@@ -16614,14 +16614,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "lapiz_cantidad = 5\n"
                     "goma_precio = 2\n"
                     "goma_cantidad = 2\n"
-                    "# TODO: los tres totales, el total general y las cuatro lineas\n"
+                    "# TODO: los tres totales, el total general y las cuatro líneas\n"
                 ),
                 hints=[
                     "Cada total es su precio por su cantidad: "
                     "total_cuaderno = cuaderno_precio * cuaderno_cantidad.",
-                    "El total general es la suma de los tres, y va DESPUES de ellos.",
-                    "La primera linea: print(f'cuaderno x{cuaderno_cantidad} = {total_cuaderno}').",
-                    "La ultima lleva TOTAL en mayusculas: print(f'TOTAL = {total}').",
+                    "El total general es la suma de los tres, y va DESPUÉS de ellos.",
+                    "La primera línea: print(f'cuaderno x{cuaderno_cantidad} = {total_cuaderno}').",
+                    "La última lleva TOTAL en mayúsculas: print(f'TOTAL = {total}').",
                 ],
                 difficulty="hard",
                 points=25,
@@ -16643,12 +16643,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "las cuatro lineas exactas",
+                        "name": "las cuatro líneas exactas",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "esperado = ['cuaderno x3 = 12', 'lapiz x5 = 5', 'goma x2 = 4', "
                             "'TOTAL = 21']\n"
-                            "assert lineas == esperado, f'esperaba {esperado} y salio {lineas}'"
+                            "assert lineas == esperado, f'esperaba {esperado} y salió {lineas}'"
                         ),
                     },
                     {
@@ -16668,63 +16668,63 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="Variables y Tipos",
         description=(
-            "int, float, str y bool: que puede hacer cada uno, como se convierte "
-            "de uno a otro y por que el mismo + a veces suma y a veces pega."
+            "int, float, str y bool: qué puede hacer cada uno, cómo se convierte "
+            "de uno a otro y por qué el mismo + a veces suma y a veces pega."
         ),
         content=(
-            "## Por que el tipo importa\n"
-            "En la leccion anterior guardaste datos en variables sin preguntarte\n"
-            "de que estaban hechos. Ahora si: `2 + 3` da `5`, pero `'2' + '3'` da\n"
-            "`'23'`. El mismo simbolo hace cosas distintas segun el **tipo** de lo\n"
-            "que tiene al lado, y la mayoria de los errores de los primeros dias\n"
-            "salen justo de ahi: un numero que en realidad era texto.\n\n"
+            "## Por qué el tipo importa\n"
+            "En la lección anterior guardaste datos en variables sin preguntarte\n"
+            "de qué estaban hechos. Ahora sí: `2 + 3` da `5`, pero `'2' + '3'` da\n"
+            "`'23'`. El mismo símbolo hace cosas distintas según el **tipo** de lo\n"
+            "que tiene al lado, y la mayoría de los errores de los primeros días\n"
+            "salen justo de ahí: un número que en realidad era texto.\n\n"
             "## Los cuatro tipos que vas a usar\n"
             "```python\n"
-            "edad = 18             # int: numero entero, sin decimales\n"
+            "edad = 18             # int: número entero, sin decimales\n"
             "altura = 1.72         # float: decimal, y se escribe con PUNTO\n"
             "nombre = 'Ana'        # str: texto, siempre entre comillas\n"
-            "activo = True         # bool: solo True o False, con mayuscula\n\n"
+            "activo = True         # bool: solo True o False, con mayúscula\n\n"
             "print(type(edad))     # <class 'int'>\n"
             "print(type(altura))   # <class 'float'>\n"
             "print(type(nombre))   # <class 'str'>\n"
             "print(type(activo))   # <class 'bool'>\n"
             "```\n"
-            "`type(x)` te dice de que es cada cosa. Lo vas a usar sobre todo\n"
+            "`type(x)` te dice de qué es cada cosa. Lo vas a usar sobre todo\n"
             "cuando algo no funcione y sospeches que tienes un texto donde\n"
-            "creias tener un numero.\n\n"
+            "creías tener un número.\n\n"
             "## El tipo decide lo que hace el operador\n"
             "```python\n"
-            "print(2 + 3)          # 5      -> con numeros, + suma\n"
-            "print('2' + '3')      # 23     -> con textos, + pega uno detras del otro\n"
+            "print(2 + 3)          # 5      -> con números, + suma\n"
+            "print('2' + '3')      # 23     -> con textos, + pega uno detrás del otro\n"
             "print('ab' * 3)       # ababab -> y * repite el texto\n"
-            "print(2 * 3)          # 6      -> con numeros, * multiplica\n"
-            "# print('2' + 3)      # TypeError: no se puede pegar un texto con un numero\n"
+            "print(2 * 3)          # 6      -> con números, * multiplica\n"
+            "# print('2' + 3)      # TypeError: no se puede pegar un texto con un número\n"
             "```\n"
-            "Ese `TypeError` es de los que mas vas a ver, y casi siempre significa\n"
-            "lo mismo: te falta una conversion.\n\n"
+            "Ese `TypeError` es de los que más vas a ver, y casi siempre significa\n"
+            "lo mismo: te falta una conversión.\n\n"
             "## Convertir de un tipo a otro\n"
             "```python\n"
             "print(int('12'))      # 12    -> texto a entero\n"
             "print(int('12') + 3)  # 15    -> ya convertido, suma de verdad\n"
-            "print(str(25))        # 25    -> numero a texto (ahora es '25')\n"
+            "print(str(25))        # 25    -> número a texto (ahora es '25')\n"
             "print(float('3'))     # 3.0   -> a decimal, aunque venga sin decimales\n"
             "print(int(3.9))       # 3     -> TRUNCA: se come los decimales\n"
             "print(round(3.9))     # 4     -> esto SI redondea\n"
             "```\n"
             "`int(...)` corta, no redondea: `int(3.9)` es 3, no 4. Y ojo con\n"
             "`int('3.5')`, que revienta con `ValueError`: hay que pasar primero\n"
-            "por `float('3.5')` y despues, si quieres, por `int(...)`.\n\n"
-            "## Numeros: las cuatro operaciones menos obvias\n"
+            "por `float('3.5')` y después, si quieres, por `int(...)`.\n\n"
+            "## Números: las cuatro operaciones menos obvias\n"
             "```python\n"
             "print(7 / 2)          # 3.5  -> / SIEMPRE da float, aunque salga exacto\n"
             "print(6 / 2)          # 3.0  -> ves? con punto\n"
             "print(7 // 2)         # 3    -> // divide y se queda con la parte entera\n"
-            "print(7 % 2)          # 1    -> % da el RESTO de esa division\n"
+            "print(7 % 2)          # 1    -> % da el RESTO de esa división\n"
             "print(2 ** 3)         # 8    -> ** es elevar a\n"
             "```\n"
-            "`//` y `%` van juntos y resuelven mas de lo que parece: repartir 17\n"
-            "caramelos entre 5 ninos es `17 // 5` para cada uno y `17 % 5` para\n"
-            "los que sobran. Y `n % 2 == 0` es como se pregunta si un numero es\n"
+            "`//` y `%` van juntos y resuelven más de lo que parece: repartir 17\n"
+            "caramelos entre 5 niños es `17 // 5` para cada uno y `17 % 5` para\n"
+            "los que sobran. Y `n % 2 == 0` es como se pregunta si un número es\n"
             "par.\n\n"
             "## Texto: lo que se le puede pedir a un str\n"
             "```python\n"
@@ -16733,45 +16733,45 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(entrada.strip())           # Ana Perez  -> quita los espacios de los lados\n"
             "print(entrada.strip().upper())   # ANA PEREZ  -> y se pueden encadenar\n"
             "print('Ana Perez'.split())       # ['Ana', 'Perez']  -> parte por los espacios\n"
-            "print('ana' == 'Ana')            # False  -> distingue mayusculas de minusculas\n"
+            "print('ana' == 'Ana')            # False  -> distingue mayúsculas de minúsculas\n"
             "```\n"
             "`.strip()` y `.upper()` **no cambian** el texto original: devuelven\n"
-            "uno nuevo. Si quieres quedartelo, tienes que guardarlo:\n"
+            "uno nuevo. Si quieres quedártelo, tienes que guardarlo:\n"
             "`nombre = entrada.strip()`.\n\n"
             "## Booleanos: el resultado de preguntar\n"
             "```python\n"
             "edad = 18\n"
-            "mayor = edad >= 18          # una comparacion DEVUELVE un bool\n"
+            "mayor = edad >= 18          # una comparación DEVUELVE un bool\n"
             "print(mayor)                # True\n"
             "print(type(mayor))          # <class 'bool'>\n"
             "print(edad == 20)           # False  -> == compara, = asigna\n"
             "print(int(True), int(False))    # 1 0  -> por dentro son 1 y 0\n"
             "```\n"
             "No hace falta escribir `if` para tener un booleano: cualquier\n"
-            "comparacion ya lo es, y se puede guardar en una variable como\n"
-            "cualquier otro dato. En la proxima leccion los usaras para decidir.\n\n"
+            "comparación ya lo es, y se puede guardar en una variable como\n"
+            "cualquier otro dato. En la próxima lección los usarás para decidir.\n\n"
             "## Errores comunes\n"
-            "- Sumar texto con numero: `'2' + 3` es `TypeError`. Convierte antes:\n"
+            "- Sumar texto con número: `'2' + 3` es `TypeError`. Convierte antes:\n"
             "  `int('2') + 3`. Si el dato viene de fuera (un archivo, un\n"
             "  formulario), casi siempre llega como texto.\n"
             "- Escribir los decimales con coma: `altura = 1,72` no da error, pero\n"
-            "  **no es un numero**: la coma crea una tupla `(1, 72)`. En Python el\n"
+            "  **no es un número**: la coma crea una tupla `(1, 72)`. En Python el\n"
             "  decimal se escribe con punto.\n"
             "- `int('3.5')` lanza `ValueError`. `int` solo entiende textos que ya\n"
-            "  son numeros enteros; para lo demas, `float('3.5')` primero.\n"
+            "  son números enteros; para lo demás, `float('3.5')` primero.\n"
             "- Escribir `true` o `TRUE`. En Python son `True` y `False`, con la\n"
-            "  primera letra en mayuscula y sin comillas: con comillas serian\n"
+            "  primera letra en mayúscula y sin comillas: con comillas serían\n"
             "  texto.\n"
             "- Esperar que `int(3.9)` redondee. Trunca. Si quieres el 4, es\n"
             "  `round(3.9)`.\n"
-            "- Llamar a un metodo de texto y no guardar el resultado:\n"
+            "- Llamar a un método de texto y no guardar el resultado:\n"
             "  `entrada.strip()` a secas no cambia `entrada`, y te preguntas por\n"
             "  que siguen los espacios.\n\n"
             "## Resumen\n"
             "- Cuatro tipos base: `int` (entero), `float` (decimal con punto),\n"
             "  `str` (texto entre comillas) y `bool` (`True`/`False`).\n"
-            "- `type(x)` dice de que tipo es algo; util cuando algo no cuadra.\n"
-            "- El tipo decide lo que hace el operador: `+` suma numeros y pega\n"
+            "- `type(x)` dice de qué tipo es algo; útil cuando algo no cuadra.\n"
+            "- El tipo decide lo que hace el operador: `+` suma números y pega\n"
             "  textos.\n"
             "- `int()`, `float()` y `str()` convierten; `int()` trunca y `round()`\n"
             "  redondea.\n"
@@ -16779,7 +16779,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  eleva.\n"
             "- Del texto: `len`, `.strip()`, `.upper()`, `.split()`, y que\n"
             "  devuelven uno nuevo en vez de cambiar el original.\n"
-            "- Una comparacion (`>=`, `==`) devuelve un booleano que puedes\n"
+            "- Una comparación (`>=`, `==`) devuelve un booleano que puedes\n"
             "  guardar.\n"
         ),
         difficulty="beginner",
@@ -16790,18 +16790,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Conversor simple",
-                description="Un texto que parece numero no es un numero.",
+                description="Un texto que parece número no es un número.",
                 instructions=(
                     "`texto_numero` vale `'12'`, con comillas: es texto, no un "
-                    "numero. Conviertelo a entero, calcula su doble e imprime "
+                    "número. Conviértelo a entero, calcula su doble e imprime "
                     "solo el resultado.\n\n"
                     "La salida tiene que ser exactamente `24`. Si te sale `1212`, "
                     "es que multiplicaste el texto sin convertirlo."
                 ),
                 starter_code="texto_numero = '12'\n# TODO\n",
                 hints=[
-                    "int(texto_numero) te da el 12 como numero.",
-                    "Guardalo en una variable y multiplicalo por 2 antes de imprimir.",
+                    "int(texto_numero) te da el 12 como número.",
+                    "Guárdalo en una variable y multiplícalo por 2 antes de imprimir.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -16811,7 +16811,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": "assert '24' in _salida, ('esperaba 24 en la salida', _salida)",
                     },
                     {
-                        "name": "imprime el numero solo, sin texto alrededor",
+                        "name": "imprime el número solo, sin texto alrededor",
                         "code": (
                             "assert _salida.strip() == '24', "
                             "f'salio {_salida.strip()!r} y se esperaba 24'"
@@ -16830,11 +16830,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Chequeo de tipos",
-                description="Mirar de que esta hecho cada dato.",
+                description="Mirar de qué está hecho cada dato.",
                 instructions=(
                     "Imprime el tipo de `edad`, `altura` y `activo`, en ese orden "
-                    "y uno por linea, usando `type(...)`.\n\n"
-                    "La primera linea sera `<class 'int'>`."
+                    "y uno por línea, usando `type(...)`.\n\n"
+                    "La primera línea será `<class 'int'>`."
                 ),
                 starter_code="edad = 18\naltura = 1.72\nactivo = True\n# TODO\n",
                 hints=[
@@ -16851,7 +16851,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "tres lineas, en el orden del enunciado",
+                        "name": "tres líneas, en el orden del enunciado",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "assert len(lineas) == 3, ('esperaba 3 lineas', lineas)\n"
@@ -16862,17 +16862,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="De dias a horas",
+                title="De días a horas",
                 description="Convertir el texto y operar con el resultado.",
                 instructions=(
-                    "`dias_texto` es el numero de dias, pero como texto. "
-                    "Conviertelo a entero en una variable llamada `dias`, calcula "
-                    "las horas que son en una variable `horas` (24 por dia) e "
+                    "`dias_texto` es el número de días, pero como texto. "
+                    "Conviértelo a entero en una variable llamada `dias`, calcula "
+                    "las horas que son en una variable `horas` (24 por día) e "
                     "imprime exactamente:\n\n"
-                    "    15 dias son 360 horas\n\n"
-                    "Los dos numeros salen de las variables, con una f-string."
+                    "    15 días son 360 horas\n\n"
+                    "Los dos números salen de las variables, con una f-string."
                 ),
-                starter_code="dias_texto = '15'\n# TODO: dias, horas y la linea\n",
+                starter_code="dias_texto = '15'\n# TODO: dias, horas y la línea\n",
                 hints=[
                     "dias = int(dias_texto)",
                     "horas = dias * 24",
@@ -16890,14 +16890,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "las horas salen de la multiplicacion",
+                        "name": "las horas salen de la multiplicación",
                         "code": (
                             "assert horas == 360, f'horas vale {horas!r}'\n"
                             "assert horas == dias * 24, 'horas no coincide con dias * 24'"
                         ),
                     },
                     {
-                        "name": "la linea exacta",
+                        "name": "la línea exacta",
                         "code": (
                             "assert _salida.strip() == '15 dias son 360 horas', "
                             "f'salio {_salida.strip()!r}'"
@@ -16907,27 +16907,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Limpiar un nombre",
-                description="Los metodos de texto devuelven uno nuevo.",
+                description="Los métodos de texto devuelven uno nuevo.",
                 instructions=(
-                    "`entrada` viene con espacios de sobra y en minusculas. "
+                    "`entrada` viene con espacios de sobra y en minúsculas. "
                     "Guarda en `nombre` el texto sin los espacios de los lados y "
-                    "en mayusculas, guarda en `letras` su longitud, e imprime:\n\n"
+                    "en mayúsculas, guarda en `letras` su longitud, e imprime:\n\n"
                     "    Hola, ANA PEREZ (9)\n\n"
                     "El 9 es `letras`: la longitud del nombre ya limpio, espacio "
                     "del medio incluido."
                 ),
-                starter_code="entrada = '  ana perez  '\n# TODO: nombre, letras y la linea\n",
+                starter_code="entrada = '  ana perez  '\n# TODO: nombre, letras y la línea\n",
                 hints=[
-                    ".strip() quita los espacios de los lados y .upper() pasa a mayusculas.",
+                    ".strip() quita los espacios de los lados y .upper() pasa a mayúsculas.",
                     "Se pueden encadenar: entrada.strip().upper().",
                     "Hay que GUARDARLO: nombre = entrada.strip().upper(), si no, entrada sigue igual.",
-                    "letras = len(nombre), y despues print(f'Hola, {nombre} ({letras})').",
+                    "letras = len(nombre), y después print(f'Hola, {nombre} ({letras})').",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "el nombre queda limpio y en mayusculas",
+                        "name": "el nombre queda limpio y en mayúsculas",
                         "code": (
                             "assert nombre == 'ANA PEREZ', f'nombre vale {nombre!r}'"
                         ),
@@ -16940,7 +16940,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la linea exacta",
+                        "name": "la línea exacta",
                         "code": (
                             "assert _salida.strip() == 'Hola, ANA PEREZ (9)', "
                             "f'salio {_salida.strip()!r}'"
@@ -16950,7 +16950,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "entrada no se toca",
                         "code": (
                             "assert entrada == '  ana perez  ', "
-                            "'entrada deberia seguir igual: los metodos devuelven un texto nuevo'\n"
+                            "'entrada debería seguir igual: los métodos devuelven un texto nuevo'\n"
                             "assert nombre == 'ANA PEREZ'"
                         ),
                     },
@@ -16958,13 +16958,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Reparto de caramelos",
-                description="Division entera, resto y un booleano.",
+                description="División entera, resto y un booleano.",
                 instructions=(
                     "Hay que repartir `caramelos` entre `ninos` a partes iguales, "
                     "sin partir ninguno.\n\n"
-                    "Calcula `cada_uno` (cuantos le tocan a cada uno), `sobran` "
+                    "Calcula `cada_uno` (cuántos le tocan a cada uno), `sobran` "
                     "(los que quedan sin repartir) y `exacto` (un booleano: True "
-                    "si no sobra ninguno). Despues imprime estas tres lineas:\n\n"
+                    "si no sobra ninguno). Después imprime estas tres líneas:\n\n"
                     "    Cada uno: 3\n"
                     "    Sobran: 2\n"
                     "    Exacto: False"
@@ -16972,12 +16972,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 starter_code=(
                     "caramelos = 17\n"
                     "ninos = 5\n"
-                    "# TODO: cada_uno, sobran, exacto y las tres lineas\n"
+                    "# TODO: cada_uno, sobran, exacto y las tres líneas\n"
                 ),
                 hints=[
-                    "cada_uno = caramelos // ninos  -> la division que se queda con la parte entera.",
-                    "sobran = caramelos % ninos  -> el resto de esa misma division.",
-                    "exacto es una comparacion, no un if: exacto = sobran == 0.",
+                    "cada_uno = caramelos // ninos  -> la división que se queda con la parte entera.",
+                    "sobran = caramelos % ninos  -> el resto de esa misma división.",
+                    "exacto es una comparación, no un if: exacto = sobran == 0.",
                     "Tres prints con f-string, en el orden del enunciado.",
                 ],
                 difficulty="hard",
@@ -16995,11 +16995,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "assert exacto is False, f'exacto vale {exacto!r}'\n"
                             "assert isinstance(exacto, bool), "
-                            "f'exacto es {type(exacto).__name__}: sale de una comparacion'"
+                            "f'exacto es {type(exacto).__name__}: sale de una comparación'"
                         ),
                     },
                     {
-                        "name": "las cuentas salen de caramelos y ninos",
+                        "name": "las cuentas salen de caramelos y niños",
                         "code": (
                             "assert cada_uno == caramelos // ninos\n"
                             "assert sobran == caramelos % ninos\n"
@@ -17007,11 +17007,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "las tres lineas exactas",
+                        "name": "las tres líneas exactas",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "esperado = ['Cada uno: 3', 'Sobran: 2', 'Exacto: False']\n"
-                            "assert lineas == esperado, f'esperaba {esperado} y salio {lineas}'"
+                            "assert lineas == esperado, f'esperaba {esperado} y salió {lineas}'"
                         ),
                     },
                 ],
@@ -17027,9 +17027,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "- `total`: precio por entradas, redondeado a 2 decimales con "
                     "`round(x, 2)`.\n"
                     "- `cliente`: `nombre_texto` sin espacios de los lados y en "
-                    "mayusculas.\n"
-                    "- `es_grupo`: booleano, True si hay 3 entradas o mas.\n\n"
-                    "Y despues imprime exactamente:\n\n"
+                    "mayúsculas.\n"
+                    "- `es_grupo`: booleano, True si hay 3 entradas o más.\n\n"
+                    "Y después imprime exactamente:\n\n"
                     "    Cliente: ANA\n"
                     "    Entradas: 3\n"
                     "    Total: 29.97\n"
@@ -17039,15 +17039,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "precio_texto = '9.99'\n"
                     "entradas_texto = '3'\n"
                     "nombre_texto = '  ana  '\n"
-                    "# TODO: precio, entradas, total, cliente, es_grupo y las cuatro lineas\n"
+                    "# TODO: precio, entradas, total, cliente, es_grupo y las cuatro líneas\n"
                 ),
                 hints=[
                     "precio = float(precio_texto) y entradas = int(entradas_texto): "
                     "uno lleva decimales y el otro no.",
-                    "total = round(precio * entradas, 2)  -> sin el round te saldrian "
-                    "decimales de mas por como se guardan los float.",
+                    "total = round(precio * entradas, 2)  -> sin el round te saldrían "
+                    "decimales de más por cómo se guardan los float.",
                     "cliente = nombre_texto.strip().upper()",
-                    "es_grupo = entradas >= 3, y las cuatro lineas con f-strings en el orden dado.",
+                    "es_grupo = entradas >= 3, y las cuatro líneas con f-strings en el orden dado.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -17062,7 +17062,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el total esta calculado y redondeado",
+                        "name": "el total está calculado y redondeado",
                         "code": (
                             "assert total == 29.97, f'total vale {total!r}'\n"
                             "assert total == round(precio * entradas, 2), "
@@ -17070,7 +17070,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el nombre queda limpio y en mayusculas",
+                        "name": "el nombre queda limpio y en mayúsculas",
                         "code": (
                             "assert cliente == 'ANA', f'cliente vale {cliente!r}'\n"
                             "assert nombre_texto == '  ana  ', 'no cambies el starter'"
@@ -17085,12 +17085,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "las cuatro lineas exactas",
+                        "name": "las cuatro líneas exactas",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "esperado = ['Cliente: ANA', 'Entradas: 3', 'Total: 29.97', "
                             "'Grupo: True']\n"
-                            "assert lineas == esperado, f'esperaba {esperado} y salio {lineas}'"
+                            "assert lineas == esperado, f'esperaba {esperado} y salió {lineas}'"
                         ),
                     },
                 ],
@@ -17098,28 +17098,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Condicionales y Logica",
+        title="Condicionales y Lógica",
         description=(
             "if, elif y else para que el programa decida, con comparadores, "
             "and/or/not y lo que Python considera verdadero."
         ),
         content=(
-            "## Por que decidir\n"
+            "## Por qué decidir\n"
             "Hasta ahora tus programas hacen siempre lo mismo, pase lo que pase\n"
-            "con los datos. Un programa util no: cobra distinto a un socio, avisa\n"
-            "solo si el saldo esta bajo, deja pasar al que tiene entrada. Todo eso\n"
-            "es **una condicion**, y es lo que separa un guion de un programa.\n\n"
+            "con los datos. Un programa útil no: cobra distinto a un socio, avisa\n"
+            "solo si el saldo está bajo, deja pasar al que tiene entrada. Todo eso\n"
+            "es **una condición**, y es lo que separa un guion de un programa.\n\n"
             "## if: hacer algo solo si se cumple algo\n"
             "```python\n"
             "edad = 20                      # el dato que se va a mirar\n"
-            "if edad >= 18:                 # la condicion da True o False\n"
+            "if edad >= 18:                 # la condición da True o False\n"
             "    print('mayor de edad')     # SOLO corre si dio True\n"
             "print('esto sale siempre')     # fuera del if: no depende de nada\n"
             "```\n"
-            "La forma es fija: `if`, la condicion, **dos puntos**, y debajo el\n"
-            "bloque **indentado** cuatro espacios. Aqui es donde la sangria que\n"
-            "viste en la primera leccion deja de ser estetica: es como Python sabe\n"
-            "que lineas van dentro del `if` y cuales no.\n\n"
+            "La forma es fija: `if`, la condición, **dos puntos**, y debajo el\n"
+            "bloque **indentado** cuatro espacios. Aquí es donde la sangría que\n"
+            "viste en la primera lección deja de ser estética: es como Python sabe\n"
+            "qué líneas van dentro del `if` y cuáles no.\n\n"
             "## else y elif: los otros caminos\n"
             "```python\n"
             "nota = 4\n"
@@ -17132,23 +17132,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "Python las prueba **en orden y se para en la primera que se cumple**.\n"
             "Por eso el orden importa: si pones `nota >= 5` arriba del todo, un 10\n"
-            "tambien entra por ahi y nunca llegas a `sobresaliente`. De lo general\n"
+            "también entra por ahí y nunca llegas a `sobresaliente`. De lo general\n"
             "a lo particular no; de lo particular a lo general si.\n\n"
             "## Los comparadores\n"
             "```python\n"
             "print(5 == 5)          # True   -> == compara, = asigna\n"
             "print(5 != 3)          # True   -> != es 'distinto de'\n"
             "print(3 < 5, 5 <= 5)   # True True\n"
-            "print('ana' == 'Ana')  # False  -> el texto distingue mayusculas\n"
+            "print('ana' == 'Ana')  # False  -> el texto distingue mayúsculas\n"
             "print(18 <= 20 <= 65)  # True   -> se pueden encadenar dos de golpe\n"
             "```\n"
             "Cuidado con los bordes: `edad > 18` deja fuera al que tiene\n"
             "exactamente 18. Si el 18 cuenta, es `>=`. La mitad de los fallos de\n"
-            "logica de un programa estan en esa diferencia.\n\n"
+            "lógica de un programa están en esa diferencia.\n\n"
             "## and, or, not: combinar preguntas\n"
             "```python\n"
             "tiene_pase = True                  # ya es un booleano\n"
-            "edad = 19                          # esto todavia no lo es\n"
+            "edad = 19                          # esto todavía no lo es\n"
             "print(tiene_pase and edad >= 18)   # True  -> and: tienen que cumplirse LAS DOS\n"
             "print(tiene_pase and edad >= 65)   # False -> una falla, y ya\n"
             "print(tiene_pase or edad >= 65)    # True  -> or: basta con una\n"
@@ -17158,19 +17158,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "`edad >= 5 and edad <= 9`, repitiendo el nombre. `edad >= 5 and <= 9`\n"
             "no es Python y da `SyntaxError`.\n\n"
             "## Lo que Python considera falso\n"
-            "Una condicion no tiene por que ser una comparacion: cualquier valor\n"
+            "Una condición no tiene por qué ser una comparación: cualquier valor\n"
             "sirve, y Python decide si cuenta como verdadero:\n"
             "```python\n"
-            "nombre = ''                     # vacio, pero es un texto\n"
-            "if nombre:                      # un texto vacio cuenta como False\n"
-            "    print('hay nombre')         # asi que esta rama no entra\n"
-            "else:                           # y se va por aqui\n"
+            "nombre = ''                     # vacío, pero es un texto\n"
+            "if nombre:                      # un texto vacío cuenta como False\n"
+            "    print('hay nombre')         # así que esta rama no entra\n"
+            "else:                           # y se va por aquí\n"
             "    print('falta el nombre')    # falta el nombre  <- lo que sale\n\n"
-            "print(bool(''), bool('ana'))    # False True  -> texto vacio es falso\n"
+            "print(bool(''), bool('ana'))    # False True  -> texto vacío es falso\n"
             "print(bool(0), bool(5))         # False True  -> el cero es falso\n"
             "```\n"
-            "Por eso `if nombre:` se lee como *si hay nombre*. Es comodo, pero\n"
-            "solo cuando lo que quieres preguntar es de verdad *esta vacio o no*;\n"
+            "Por eso `if nombre:` se lee como *si hay nombre*. Es cómodo, pero\n"
+            "solo cuando lo que quieres preguntar es de verdad *está vacío o no*;\n"
             "si lo que quieres saber es si vale cero, dilo: `if total == 0:`.\n\n"
             "## Anidar: un if dentro de otro\n"
             "```python\n"
@@ -17184,35 +17184,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "else:                            # el del de fuera: ni se mira\n"
             "    print('menor de edad')\n"
             "```\n"
-            "Cada nivel son cuatro espacios mas. Y una regla practica: si te sale\n"
+            "Cada nivel son cuatro espacios más. Y una regla práctica: si te sale\n"
             "un tercer nivel, casi siempre se puede aplanar juntando las dos\n"
             "condiciones con `and`.\n\n"
             "## Errores comunes\n"
             "- Escribir `=` donde va `==`: `if edad = 18:` es `SyntaxError`. El de\n"
             "  uno solo asigna, el de dos compara.\n"
             "- Olvidar los dos puntos al final del `if`, del `elif` o del `else`.\n"
-            "  `SyntaxError` en esa misma linea.\n"
+            "  `SyntaxError` en esa misma línea.\n"
             "- No indentar el bloque de debajo: `IndentationError: expected an\n"
-            "  indented block`. Despues de los dos puntos **siempre** viene algo\n"
+            "  indented block`. Después de los dos puntos **siempre** viene algo\n"
             "  indentado.\n"
-            "- Poner la condicion general antes que la concreta. Con\n"
+            "- Poner la condición general antes que la concreta. Con\n"
             "  `if nota >= 5` primero, un 10 ya nunca llega al `elif nota >= 9`:\n"
-            "  esa rama se vuelve inalcanzable y no hay ningun error que te avise.\n"
-            "- Confundir `>` con `>=` en el borde. Con `edad > 18`, el de 18 anos\n"
+            "  esa rama se vuelve inalcanzable y no hay ningún error que te avise.\n"
+            "- Confundir `>` con `>=` en el borde. Con `edad > 18`, el de 18 años\n"
             "  se queda fuera.\n"
             "- Encadenar mal: `if edad >= 5 and <= 9:`. Hay que repetir el nombre:\n"
             "  `edad >= 5 and edad <= 9` (o `5 <= edad <= 9`).\n\n"
             "## Resumen\n"
             "- `if condicion:` + bloque indentado ejecuta ese bloque solo si la\n"
-            "  condicion es verdadera.\n"
-            "- `elif` anade otro camino y `else` recoge todo lo demas; se prueban\n"
+            "  condición es verdadera.\n"
+            "- `elif` añade otro camino y `else` recoge todo lo demás; se prueban\n"
             "  en orden y gana el primero que se cumple.\n"
             "- Comparadores: `==`, `!=`, `<`, `>`, `<=`, `>=`, y se pueden\n"
             "  encadenar (`18 <= edad <= 65`).\n"
             "- `and` pide las dos, `or` se conforma con una, `not` invierte.\n"
-            "- El texto vacio y el cero cuentan como falsos: por eso funciona\n"
+            "- El texto vacío y el cero cuentan como falsos: por eso funciona\n"
             "  `if nombre:`.\n"
-            "- Anidar es meter un `if` dentro de otro; mas de dos niveles suele\n"
+            "- Anidar es meter un `if` dentro de otro; más de dos niveles suele\n"
             "  ser un `and` disfrazado.\n"
         ),
         difficulty="beginner",
@@ -17226,17 +17226,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Tu primera cadena if/elif/else.",
                 instructions=(
                     "Con la `edad` del starter, guarda en una variable `etapa` el "
-                    "texto que corresponda e imprimelo:\n\n"
+                    "texto que corresponda e imprímelo:\n\n"
                     "- `menor` si es menor de 18,\n"
-                    "- `adulto` si tiene 18 o mas pero menos de 65,\n"
-                    "- `senior` si tiene 65 o mas.\n\n"
+                    "- `adulto` si tiene 18 o más pero menos de 65,\n"
+                    "- `senior` si tiene 65 o más.\n\n"
                     "Con `edad = 17` la salida es `menor`."
                 ),
-                starter_code="edad = 17\n# TODO: etapa, con if/elif/else, y despues imprimela\n",
+                starter_code="edad = 17\n# TODO: etapa, con if/elif/else, y después imprímela\n",
                 hints=[
-                    "Empieza por el caso mas concreto: if edad < 18: etapa = 'menor'.",
+                    "Empieza por el caso más concreto: if edad < 18: etapa = 'menor'.",
                     "El de en medio es elif edad < 65, que solo se mira si no era menor.",
-                    "El ultimo es else: etapa = 'senior'. Y el print va fuera, al final.",
+                    "El último es else: etapa = 'senior'. Y el print va fuera, al final.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -17269,14 +17269,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Dos condiciones que se tienen que cumplir a la vez.",
                 instructions=(
                     "Imprime `Acceso permitido` si `tiene_pase` es verdadero **y** "
-                    "`edad` es 18 o mas. En cualquier otro caso, imprime "
+                    "`edad` es 18 o más. En cualquier otro caso, imprime "
                     "`Acceso denegado`.\n\n"
-                    "Una sola linea de salida, y las dos condiciones en el mismo "
+                    "Una sola línea de salida, y las dos condiciones en el mismo "
                     "`if`, unidas por `and`."
                 ),
                 starter_code="tiene_pase = True\nedad = 19\n# TODO\n",
                 hints=[
-                    "La condicion es tiene_pase and edad >= 18.",
+                    "La condición es tiene_pase and edad >= 18.",
                     "tiene_pase ya es un booleano: no hace falta escribir "
                     "tiene_pase == True.",
                     "El else imprime 'Acceso denegado'.",
@@ -17289,7 +17289,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": "assert 'permitido' in _salida.lower(), _salida",
                     },
                     {
-                        "name": "la linea exacta y sin la otra rama",
+                        "name": "la línea exacta y sin la otra rama",
                         "code": (
                             "assert _salida.strip() == 'Acceso permitido', "
                             "f'salio {_salida.strip()!r}'\n"
@@ -17301,18 +17301,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Descuento de socio",
-                description="Una condicion que decide una cuenta.",
+                description="Una condición que decide una cuenta.",
                 instructions=(
                     "En esta tienda hay un 10% de descuento, pero solo para socios "
                     "y solo a partir de 50 euros de compra.\n\n"
                     "Guarda en `precio_final` lo que hay que pagar: el 90% del "
                     "precio si se cumplen las dos cosas, y el precio entero si no. "
-                    "Despues imprime exactamente `Pagas 72.0`."
+                    "Después imprime exactamente `Pagas 72.0`."
                 ),
                 starter_code=(
                     "precio = 80\n"
                     "es_socio = True\n"
-                    "# TODO: precio_final y la linea\n"
+                    "# TODO: precio_final y la línea\n"
                 ),
                 hints=[
                     "Las dos condiciones van juntas: if es_socio and precio >= 50:",
@@ -17339,7 +17339,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la linea exacta",
+                        "name": "la línea exacta",
                         "code": (
                             "assert _salida.strip() == 'Pagas 72.0', "
                             "f'salio {_salida.strip()!r}'"
@@ -17352,18 +17352,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Una cadena de tres ramas, en el orden correcto.",
                 instructions=(
                     "Guarda en `resultado` la palabra que le toca a la `nota` e "
-                    "imprimela:\n\n"
-                    "- `sobresaliente` con 9 o mas,\n"
-                    "- `aprobado` con 5 o mas (pero menos de 9),\n"
+                    "imprímela:\n\n"
+                    "- `sobresaliente` con 9 o más,\n"
+                    "- `aprobado` con 5 o más (pero menos de 9),\n"
                     "- `suspenso` con menos de 5.\n\n"
                     "Ojo al orden de las ramas: si empiezas por la de 5, un 10 "
-                    "entra por ahi y nunca llega a sobresaliente."
+                    "entra por ahí y nunca llega a sobresaliente."
                 ),
                 starter_code="nota = 7\n# TODO: resultado y su print\n",
                 hints=[
-                    "La primera rama es la mas exigente: if nota >= 9.",
-                    "Despues elif nota >= 5, que ya solo ve las que no llegaron a 9.",
-                    "El else recoge el resto: no hace falta comprobar nada mas.",
+                    "La primera rama es la más exigente: if nota >= 9.",
+                    "Después elif nota >= 5, que ya solo ve las que no llegaron a 9.",
+                    "El else recoge el resto: no hace falta comprobar nada más.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -17390,7 +17390,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "assert 'aprobado' in _salida, ('esperaba aprobado en la salida', _salida)\n"
                             "assert 'suspenso' not in _salida and 'sobresaliente' not in _salida, "
-                            "f'salio mas de una rama: {_salida!r}'\n"
+                            "f'salió más de una rama: {_salida!r}'\n"
                             "assert nota == 7, 'no cambies la nota del starter'"
                         ),
                     },
@@ -17400,12 +17400,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Tarifa del parking",
                 description="Varias condiciones encadenadas sobre la misma cuenta.",
                 instructions=(
-                    "La hora del parking cuesta 2 euros. Ademas:\n\n"
-                    "- los festivos se cobra un 50% mas,\n"
+                    "La hora del parking cuesta 2 euros. Además:\n\n"
+                    "- los festivos se cobra un 50% más,\n"
                     "- los abonados no pagan nada, sea festivo o no.\n\n"
-                    "Calcula `base` (lo que costaria antes de mirar el abono, "
+                    "Calcula `base` (lo que costaría antes de mirar el abono, "
                     "recargo de festivo incluido) y `total` (lo que se paga de "
-                    "verdad). Despues imprime dos lineas:\n\n"
+                    "verdad). Después imprime dos líneas:\n\n"
                     "    Base: 9.0\n"
                     "    Total: 9.0"
                 ),
@@ -17413,13 +17413,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "horas = 3\n"
                     "es_festivo = True\n"
                     "abonado = False\n"
-                    "# TODO: base, total y las dos lineas\n"
+                    "# TODO: base, total y las dos líneas\n"
                 ),
                 hints=[
                     "Empieza siempre igual: base = horas * 2.",
-                    "Y despues, si es festivo, la subes: base = base * 1.5.",
+                    "Y después, si es festivo, la subes: base = base * 1.5.",
                     "El abono decide el total: if abonado: total = 0, else: total = base.",
-                    "Dos prints con f-string, primero Base y despues Total.",
+                    "Dos prints con f-string, primero Base y después Total.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -17429,7 +17429,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "assert base == 9.0, f'base vale {base!r}'\n"
                             "assert base == horas * 2 * 1.5, "
-                            "'la base no coincide con horas * 2 mas el 50% de festivo'"
+                            "'la base no coincide con horas * 2 más el 50% de festivo'"
                         ),
                     },
                     {
@@ -17437,11 +17437,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "assert total == 9.0, f'total vale {total!r}'\n"
                             "assert total == base, "
-                            "'este cliente no es abonado: deberia pagar la base'"
+                            "'este cliente no es abonado: debería pagar la base'"
                         ),
                     },
                     {
-                        "name": "las dos lineas exactas",
+                        "name": "las dos líneas exactas",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "assert lineas == ['Base: 9.0', 'Total: 9.0'], "
@@ -17452,26 +17452,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "no cambiaste los datos del starter",
                         "code": (
                             "assert horas == 3 and es_festivo is True and abonado is False, "
-                            "'los datos del starter tienen que quedarse como estan'\n"
+                            "'los datos del starter tienen que quedarse como están'\n"
                             "assert base == 9.0 and total == 9.0"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Matricula del curso",
-                description="El pipeline: un booleano compuesto, una cadena de ramas y un texto vacio.",
+                title="Matrícula del curso",
+                description="El pipeline: un booleano compuesto, una cadena de ramas y un texto vacío.",
                 instructions=(
                     "Para matricularse hacen falta tres cosas a la vez: media de 5 "
-                    "o mas, 30 creditos o mas, y no estar sancionado.\n\n"
+                    "o más, 30 créditos o más, y no estar sancionado.\n\n"
                     "- `apto`: un booleano con esas tres condiciones combinadas. "
-                    "No uses `if`: guarda directamente la comparacion.\n"
-                    "- `estado`: `honor` si ademas la media es 9 o mas, `apto` si "
-                    "solo cumple lo basico, y `no apto` si no cumple.\n"
+                    "No uses `if`: guarda directamente la comparación.\n"
+                    "- `estado`: `honor` si además la media es 9 o más, `apto` si "
+                    "solo cumple lo básico, y `no apto` si no cumple.\n"
                     "- `mensaje_beca`: si `beca` tiene algo escrito, "
-                    "`con beca: <lo que ponga>`; si esta vacia, `sin beca`. "
-                    "Aprovecha que un texto vacio cuenta como falso.\n\n"
-                    "Y despues imprime tres lineas:\n\n"
+                    "`con beca: <lo que ponga>`; si está vacía, `sin beca`. "
+                    "Aprovecha que un texto vacío cuenta como falso.\n\n"
+                    "Y después imprime tres líneas:\n\n"
                     "    Apto: True\n"
                     "    Estado: apto\n"
                     "    sin beca"
@@ -17481,16 +17481,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "creditos = 42\n"
                     "sancionado = False\n"
                     "beca = ''\n"
-                    "# TODO: apto, estado, mensaje_beca y las tres lineas\n"
+                    "# TODO: apto, estado, mensaje_beca y las tres líneas\n"
                 ),
                 hints=[
                     "apto = nota_media >= 5 and creditos >= 30 and not sancionado  "
-                    "-> una sola linea, sin if.",
-                    "Para estado, la rama mas exigente primero: "
+                    "-> una sola línea, sin if.",
+                    "Para estado, la rama más exigente primero: "
                     "if apto and nota_media >= 9.",
                     "Para la beca: if beca: mensaje_beca = f'con beca: {beca}' "
                     "y en el else, 'sin beca'.",
-                    "Las tres lineas: Apto y Estado con etiqueta, y la de la beca "
+                    "Las tres líneas: Apto y Estado con etiqueta, y la de la beca "
                     "es el mensaje tal cual.",
                 ],
                 difficulty="hard",
@@ -17513,19 +17513,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la beca vacia da 'sin beca'",
+                        "name": "la beca vacía da 'sin beca'",
                         "code": (
                             "assert mensaje_beca == 'sin beca', "
                             "f'mensaje_beca vale {mensaje_beca!r}'\n"
-                            "assert beca == '', 'no cambies el starter: la beca esta vacia a proposito'"
+                            "assert beca == '', 'no cambies el starter: la beca está vacía a propósito'"
                         ),
                     },
                     {
-                        "name": "las tres lineas exactas",
+                        "name": "las tres líneas exactas",
                         "code": (
                             "lineas = [l for l in _salida.strip().split(chr(10)) if l.strip()]\n"
                             "esperado = ['Apto: True', 'Estado: apto', 'sin beca']\n"
-                            "assert lineas == esperado, f'esperaba {esperado} y salio {lineas}'"
+                            "assert lineas == esperado, f'esperaba {esperado} y salió {lineas}'"
                         ),
                     },
                     {
@@ -17536,7 +17536,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert estado == esperado, "
                             "f'con media {nota_media} tocaba {esperado!r} y hay {estado!r}'\n"
                             "assert 'honor' not in _salida and 'no apto' not in _salida, "
-                            "f'se colo otra rama en la salida: {_salida!r}'"
+                            "f'se coló otra rama en la salida: {_salida!r}'"
                         ),
                     },
                 ],
@@ -17546,14 +17546,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="Bucles for y while",
         description=(
-            "Repetir trabajo con for y while, generar numeros con range, "
+            "Repetir trabajo con for y while, generar números con range, "
             "acumular resultados y cortar o saltar vueltas con break y continue."
         ),
         content=(
-            "## Por que los bucles\n"
-            "Sin bucles, procesar 500 ventas significa escribir 500 lineas casi\n"
-            "identicas. Con un bucle escribes **una vez** la instruccion y le\n"
-            "dices a Python cuantas veces repetirla. Es la diferencia entre un\n"
+            "## Por qué los bucles\n"
+            "Sin bucles, procesar 500 ventas significa escribir 500 líneas casi\n"
+            "idénticas. Con un bucle escribes **una vez** la instrucción y le\n"
+            "dices a Python cuántas veces repetirla. Es la diferencia entre un\n"
             "programa que sirve para un caso y uno que sirve para cualquier\n"
             "cantidad de datos.\n\n"
             "## for: recorrer una secuencia\n"
@@ -17566,31 +17566,31 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "for letra in 'sol':      # un string se recorre caracter a caracter\n"
             "    print(letra)         # imprime s, luego o, luego l\n"
             "```\n"
-            "La variable del bucle (`nota`, `letra`) la creas tu ahi mismo y\n"
-            "cambia en cada vuelta. El cuerpo va **indentado**: la indentacion es\n"
-            "lo que marca que una linea esta dentro del bucle.\n\n"
-            "## range: fabricar numeros\n"
-            "Cuando quieres repetir N veces o recorrer numeros, `range` los\n"
+            "La variable del bucle (`nota`, `letra`) la creas tú ahí mismo y\n"
+            "cambia en cada vuelta. El cuerpo va **indentado**: la indentación es\n"
+            "lo que marca que una línea está dentro del bucle.\n\n"
+            "## range: fabricar números\n"
+            "Cuando quieres repetir N veces o recorrer números, `range` los\n"
             "genera sin que tengas que escribirlos:\n"
             "```python\n"
             "range(5)          # 0, 1, 2, 3, 4  -> arranca en 0, NO incluye el 5\n"
             "range(2, 6)       # 2, 3, 4, 5     -> desde 2 hasta 5\n"
             "range(0, 10, 3)   # 0, 3, 6, 9     -> de 3 en 3\n"
-            "range(5, 0, -1)   # 5, 4, 3, 2, 1  -> paso negativo, cuenta al reves\n\n"
+            "range(5, 0, -1)   # 5, 4, 3, 2, 1  -> paso negativo, cuenta al revés\n\n"
             "for i in range(3):\n"
             "    print(i)      # imprime 0, luego 1, luego 2\n"
             "```\n"
-            "El final **nunca se incluye**. Los numeros del 1 al 10 son\n"
+            "El final **nunca se incluye**. Los números del 1 al 10 son\n"
             "`range(1, 11)`, no `range(1, 10)`.\n\n"
-            "## Acumuladores: el patron que mas vas a usar\n"
+            "## Acumuladores: el patrón que más vas a usar\n"
             "Para sumar, contar o juntar cosas se usa siempre la misma forma: una\n"
-            "variable **antes** del bucle y una actualizacion **dentro**.\n"
+            "variable **antes** del bucle y una actualización **dentro**.\n"
             "```python\n"
             "total = 0                    # 1) arranca FUERA del bucle\n"
             "for precio in [10, 25, 8]:\n"
             "    total = total + precio   # 2) se actualiza en cada vuelta\n"
             "print(total)                 # 43\n\n"
-            "pares = []                   # tambien sirve para juntar en una lista\n"
+            "pares = []                   # también sirve para juntar en una lista\n"
             "for n in range(1, 7):\n"
             "    if n % 2 == 0:           # solo los pares\n"
             "        pares.append(n)      # append agrega al final\n"
@@ -17598,43 +17598,43 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "`total += precio` es una forma corta de escribir\n"
             "`total = total + precio`.\n\n"
-            "## while: repetir mientras se cumpla una condicion\n"
-            "`for` sirve cuando sabes cuantas vueltas son. `while` sirve cuando lo\n"
-            "que sabes es la **condicion de parada**:\n"
+            "## while: repetir mientras se cumpla una condición\n"
+            "`for` sirve cuando sabes cuántas vueltas son. `while` sirve cuando lo\n"
+            "que sabes es la **condición de parada**:\n"
             "```python\n"
             "saldo = 100\n"
             "retiros = 0\n"
             "while saldo >= 30:        # se comprueba ANTES de cada vuelta\n"
-            "    saldo = saldo - 30    # sin esta linea saldo nunca bajaria\n"
+            "    saldo = saldo - 30    # sin esta línea saldo nunca bajaria\n"
             "    retiros = retiros + 1\n"
             "print(saldo, retiros)     # 10 3  (baja 30 tres veces: 70, 40, 10)\n"
             "```\n"
-            "La linea que cambia la condicion es **obligatoria**. Sin ella el bucle\n"
-            "no termina jamas:\n"
+            "La línea que cambia la condición es **obligatoria**. Sin ella el bucle\n"
+            "no termina jamás:\n"
             "```python\n"
             "# bucle infinito: nunca termina\n"
             "saldo = 100\n"
             "while saldo >= 30:\n"
-            "    print('retirando...')   # falta la linea que baja el saldo,\n"
-            "                            # asi que la condicion es True para siempre\n"
+            "    print('retirando...')   # falta la línea que baja el saldo,\n"
+            "                            # así que la condición es True para siempre\n"
             "```\n"
             "Si ejecutas un bucle infinito en PyCode no se rompe nada: aparece el\n"
-            "boton **Detener** para cortarlo, y si no lo pulsas el editor lo corta\n"
+            "botón **Detener** para cortarlo, y si no lo pulsas el editor lo corta\n"
             "solo tras unos 30 segundos y te avisa. Fuera de PyCode, en tu\n"
-            "ordenador, se queda girando hasta que lo mates tu. Antes de ejecutar\n"
-            "un `while`, busca con el dedo la linea que acerca la condicion a ser\n"
-            "falsa. Si no la encuentras, es que no esta.\n\n"
+            "ordenador, se queda girando hasta que lo mates tú. Antes de ejecutar\n"
+            "un `while`, busca con el dedo la línea que acerca la condición a ser\n"
+            "falsa. Si no la encuentras, es que no está.\n\n"
             "## break: cortar el bucle\n"
             "`break` sale del bucle inmediatamente, sin mirar los elementos que\n"
             "quedaban:\n"
             "```python\n"
             "for n in [4, 7, -2, 9]:\n"
-            "    if n < 0:                   # dato invalido para esta funcion\n"
+            "    if n < 0:                   # dato inválido para esta función\n"
             "        print('negativo encontrado')  # se imprime una sola vez\n"
-            "        break                         # corta aqui: el 9 no se mira\n"
+            "        break                         # corta aquí: el 9 no se mira\n"
             "    print(n)                          # imprime 4, luego 7\n"
             "```\n"
-            "Es el patron de 'busca el primero que cumpla X y para': en cuanto lo\n"
+            "Es el patrón de 'busca el primero que cumpla X y para': en cuanto lo\n"
             "encuentras no tiene sentido seguir recorriendo.\n\n"
             "## continue: saltar a la siguiente vuelta\n"
             "`continue` **no** sale del bucle: se salta el resto del cuerpo y pasa\n"
@@ -17647,63 +17647,63 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    suma = suma + n     # NO se ejecuta para -1 ni para -8\n"
             "print(suma)             # 8  (solo sumo 5 y 3)\n"
             "```\n"
-            "Regla practica: `break` es 'ya termine'; `continue` es 'este no me\n"
+            "Regla práctica: `break` es 'ya terminé'; `continue` es 'este no me\n"
             "sirve, siguiente'.\n\n"
             "## Errores comunes\n"
             "- Esperar que `range(1, 5)` incluya el 5. No lo incluye: son 1, 2, 3\n"
             "  y 4. Para llegar al 5 se escribe `range(1, 6)`.\n"
             "- Poner el acumulador DENTRO del bucle (`total = 0` indentado). Se\n"
-            "  reinicia en cada vuelta y al final vale solo lo ultimo. Va fuera.\n"
-            "- `while` cuya condicion nunca cambia: bucle infinito. Antes de\n"
-            "  ejecutar, comprueba que en el cuerpo hay una linea que acerca la\n"
-            "  condicion a ser falsa.\n"
-            "- Usar `break` cuando querias `continue`. Con `break` descartas\n"
-            "  tambien todo lo que venia despues, no solo el elemento actual.\n"
-            "- Modificar una lista mientras la recorres con `for`. Los indices se\n"
-            "  desplazan y acabas saltandote elementos; construye una lista nueva.\n\n"
+            "  reinicia en cada vuelta y al final vale solo lo último. Va fuera.\n"
+            "- `while` cuya condición nunca cambia: bucle infinito. Antes de\n"
+            "  ejecutar, comprueba que en el cuerpo hay una línea que acerca la\n"
+            "  condición a ser falsa.\n"
+            "- Usar `break` cuando querías `continue`. Con `break` descartas\n"
+            "  también todo lo que venía después, no solo el elemento actual.\n"
+            "- Modificar una lista mientras la recorres con `for`. Los índices se\n"
+            "  desplazan y acabas saltándote elementos; construye una lista nueva.\n\n"
             "## Resumen\n"
             "- `for` recorre una secuencia elemento a elemento; `while` repite\n"
-            "  mientras una condicion sea verdadera.\n"
-            "- `range(inicio, fin, paso)` fabrica numeros y **nunca incluye** el\n"
+            "  mientras una condición sea verdadera.\n"
+            "- `range(inicio, fin, paso)` fabrica números y **nunca incluye** el\n"
             "  final.\n"
-            "- Acumulador: variable fuera del bucle, actualizacion dentro.\n"
+            "- Acumulador: variable fuera del bucle, actualización dentro.\n"
             "- `break` corta el bucle entero; `continue` salta solo esta vuelta.\n"
-            "- Todo `while` necesita una linea que acerque la condicion al final.\n"
+            "- Todo `while` necesita una línea que acerque la condición al final.\n"
         ),
         difficulty="beginner",
         category="control-flujo",
         order=4,
         estimated_duration=45,
-        prerequisites_titles=["Condicionales y Logica"],
+        prerequisites_titles=["Condicionales y Lógica"],
         exercises=[
             ExerciseTemplate(
                 title="Tabla del 7",
                 description="Genera una tabla de multiplicar con for y range.",
                 instructions=(
                     "Usando un `for` con `range`, construye la lista `tabla` con "
-                    "los diez primeros multiplos de 7: del 7x1 al 7x10. Debe "
+                    "los diez primeros múltiplos de 7: del 7x1 al 7x10. Debe "
                     "quedar [7, 14, 21, ..., 70]."
                 ),
                 starter_code=(
                     "tabla = []\n\n"
-                    "# TODO: recorre range(1, 11) y ve agregando cada multiplo\n"
+                    "# TODO: recorre range(1, 11) y ve agregando cada múltiplo\n"
                 ),
                 hints=[
-                    "range(1, 11) da los numeros del 1 al 10 (el 11 no entra).",
+                    "range(1, 11) da los números del 1 al 10 (el 11 no entra).",
                     "Dentro del bucle: tabla.append(7 * i)",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "tabla tiene los 10 multiplos, en orden",
+                        "name": "tabla tiene los 10 múltiplos, en orden",
                         "code": (
                             "assert tabla == [7, 14, 21, 28, 35, 42, 49, 56, 63, 70], "
                             "f'tabla vale {tabla}'"
                         ),
                     },
                     {
-                        "name": "son numeros, no texto",
+                        "name": "son números, no texto",
                         "code": (
                             "assert len(tabla) == 10, "
                             "f'tabla tiene {len(tabla)} elementos, esperaba 10'\n"
@@ -17714,11 +17714,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Cuenta atras con while",
-                description="Repite mientras se cumpla una condicion.",
+                title="Cuenta atrás con while",
+                description="Repite mientras se cumpla una condición.",
                 instructions=(
                     "Con un bucle `while` (no uses `for`), construye la lista "
-                    "`cuenta` con los numeros del 5 al 1 en ese orden: "
+                    "`cuenta` con los números del 5 al 1 en ese orden: "
                     "[5, 4, 3, 2, 1]. Empieza en 5 y ve bajando."
                 ),
                 starter_code=(
@@ -17727,9 +17727,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "# TODO: mientras n sea mayor o igual que 1, agrega n y bajalo\n"
                 ),
                 hints=[
-                    "La condicion del while es n >= 1.",
-                    "Dentro del bucle, despues de agregar, resta: n = n - 1. Sin esa "
-                    "linea el bucle no termina nunca.",
+                    "La condición del while es n >= 1.",
+                    "Dentro del bucle, después de agregar, resta: n = n - 1. Sin esa "
+                    "línea el bucle no termina nunca.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -17741,7 +17741,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "el bucle termino de verdad",
                         "code": (
-                            "assert n <= 0, 'n deberia haber bajado hasta salir del while'"
+                            "assert n <= 0, 'n debería haber bajado hasta salir del while'"
                         ),
                     },
                 ],
@@ -17750,10 +17750,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Descartar lecturas invalidas",
                 description="Salta los elementos que no sirven con continue.",
                 instructions=(
-                    "El sensor guarda un -1 cuando falla la medicion. Recorre "
+                    "El sensor guarda un -1 cuando falla la medición. Recorre "
                     "`lecturas` con un `for` y usa `continue` para saltarte los -1. "
-                    "Deja en `total` la suma de las lecturas validas y en "
-                    "`descartadas` cuantos -1 te encontraste."
+                    "Deja en `total` la suma de las lecturas válidas y en "
+                    "`descartadas` cuántos -1 te encontraste."
                 ),
                 starter_code=(
                     "lecturas = [12, -1, 8, 20, -1, 5]\n"
@@ -17764,14 +17764,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "El if va dentro del for: if lectura == -1:",
                     "Suma 1 a descartadas ANTES del continue, o no lo contaras.",
-                    "Tras el continue, la linea que suma a total ya no se ejecuta en "
+                    "Tras el continue, la línea que suma a total ya no se ejecuta en "
                     "esa vuelta.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "total suma solo las lecturas validas",
+                        "name": "total suma solo las lecturas válidas",
                         "code": "assert total == 45, f'total vale {total}, esperaba 45'",
                     },
                     {
@@ -17785,9 +17785,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "no se colaron los -1 en la suma",
                         "code": (
                             "assert total != 0, "
-                            "'total sigue en 0: el bucle todavia no suma nada'\n"
+                            "'total sigue en 0: el bucle todavía no suma nada'\n"
                             "assert total != 43, "
-                            "'sumaste tambien los -1: revisa donde pones el continue'"
+                            "'sumaste también los -1: revisa dónde pones el continue'"
                         ),
                     },
                 ],
@@ -17797,21 +17797,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Corta el recorrido en cuanto encuentras lo que buscas.",
                 instructions=(
                     "Recorre `movimientos` sumando en `total`, pero para con `break` "
-                    "en cuanto encuentres un numero negativo. Guarda en `posicion` el "
-                    "indice de ese negativo. Si no hubiera ninguno, `posicion` se "
+                    "en cuanto encuentres un número negativo. Guarda en `posicion` el "
+                    "índice de ese negativo. Si no hubiera ninguno, `posicion` se "
                     "queda en -1."
                 ),
                 starter_code=(
                     "movimientos = [10, 25, 8, -3, 40, 12]\n"
                     "total = 0\n"
                     "posicion = -1\n\n"
-                    "# TODO: recorre con range(len(movimientos)) para tener el indice\n"
+                    "# TODO: recorre con range(len(movimientos)) para tener el índice\n"
                 ),
                 hints=[
                     "range(len(movimientos)) te da 0, 1, 2, ... y con i accedes a "
                     "movimientos[i].",
                     "Comprueba si es negativo ANTES de sumarlo al total.",
-                    "Guarda posicion = i y justo despues break.",
+                    "Guarda posicion = i y justo después break.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -17830,21 +17830,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "el break corto de verdad",
                         "code": (
                             "assert total != 0, "
-                            "'total sigue en 0: el bucle todavia no suma nada'\n"
+                            "'total sigue en 0: el bucle todavía no suma nada'\n"
                             "assert total != 92, "
-                            "'seguiste sumando despues del negativo: falta el break'"
+                            "'seguiste sumando después del negativo: falta el break'"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Buscar el primer multiplo comun",
-                description="Combina while con break para buscar sin saber cuantas vueltas son.",
+                title="Buscar el primer múltiplo común",
+                description="Combina while con break para buscar sin saber cuántas vueltas son.",
                 instructions=(
-                    "Encuentra el primer numero mayor que 0 divisible a la vez por 6 "
+                    "Encuentra el primer número mayor que 0 divisible a la vez por 6 "
                     "y por 8. Usa un `while True` y sal con `break` cuando lo "
-                    "encuentres. Deja el numero en `encontrado` y en `intentos` "
-                    "cuantos numeros probaste, contando el bueno."
+                    "encuentres. Deja el número en `encontrado` y en `intentos` "
+                    "cuántos números probaste, contando el bueno."
                 ),
                 starter_code=(
                     "encontrado = 0\n"
@@ -17901,12 +17901,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "# TODO: un solo for sobre temperaturas\n"
                 ),
                 hints=[
-                    "Primero el if t == -999: continue; asi el resto del cuerpo solo "
+                    "Primero el if t == -999: continue; así el resto del cuerpo solo "
                     "ve lecturas validas.",
-                    "Arrancan en None porque todavia no sabes que valores hay: el "
-                    "primero valido sera a la vez el maximo y el minimo.",
-                    "Para el maximo: if maxima is None or t > maxima: maxima = t",
-                    "El minimo es el mismo patron cambiando > por <.",
+                    "Arrancan en None porque todavía no sabes qué valores hay: el "
+                    "primero válido será a la vez el máximo y el mínimo.",
+                    "Para el máximo: if maxima is None or t > maxima: maxima = t",
+                    "El mínimo es el mismo patrón cambiando > por <.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -17918,23 +17918,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "maxima y minima son correctas",
+                        "name": "máxima y mínima son correctas",
                         "code": (
                             "assert maxima == 31, f'maxima vale {maxima}'\n"
                             "assert minima == 12, f'minima vale {minima}'"
                         ),
                     },
                     {
-                        "name": "maxima y minima son lecturas reales, no inventadas",
+                        "name": "máxima y mínima son lecturas reales, no inventadas",
                         "code": (
                             "assert maxima in validas, 'maxima no es ninguna de las lecturas'\n"
                             "assert minima in validas, 'minima no es ninguna de las lecturas'"
                         ),
                     },
                     {
-                        "name": "los -999 no contaminaron ningun acumulador",
+                        "name": "los -999 no contaminaron ningún acumulador",
                         "code": (
-                            "assert minima != -999, 'el -999 se colo en minima'\n"
+                            "assert minima != -999, 'el -999 se coló en minima'\n"
                             "assert len(validas) == 5, "
                             "f'validas tiene {len(validas)} elementos, esperaba 5'"
                         ),
@@ -17944,32 +17944,32 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Funciones y Parametros",
+        title="Funciones y Parámetros",
         description=(
             "Definir funciones con def, devolver resultados con return, "
-            "parametros, argumentos por defecto y alcance de las variables."
+            "parámetros, argumentos por defecto y alcance de las variables."
         ),
         content=(
-            "## Por que las funciones\n"
-            "En la leccion anterior escribiste bucles que resolvian UN caso\n"
-            "concreto. Una **funcion** empaqueta esa logica bajo un nombre para\n"
+            "## Por qué las funciones\n"
+            "En la lección anterior escribiste bucles que resolvían UN caso\n"
+            "concreto. Una **función** empaqueta esa lógica bajo un nombre para\n"
             "poder usarla con datos distintos, tantas veces como quieras, sin\n"
             "copiar y pegar. Y si mañana cambia la regla, la cambias en un solo\n"
-            "sitio en vez de en las quince copias que habias repartido.\n\n"
+            "sitio en vez de en las quince copias que habías repartido.\n\n"
             "## def: definir y llamar\n"
-            "Definir una funcion es darle nombre a un bloque de codigo. Llamarla\n"
+            "Definir una función es darle nombre a un bloque de código. Llamarla\n"
             "es ejecutarlo:\n"
             "```python\n"
-            "def saludar():              # def, nombre, parentesis y dos puntos\n"
+            "def saludar():              # def, nombre, paréntesis y dos puntos\n"
             "    print('Hola')           # el cuerpo va indentado, como en un bucle\n\n"
             "saludar()                   # imprime Hola\n"
             "saludar()                   # imprime Hola otra vez\n"
             "```\n"
-            "Definir **no ejecuta nada**: Python solo toma nota de que la funcion\n"
-            "existe. El cuerpo corre cuando la llamas, y una sola definicion vale\n"
+            "Definir **no ejecuta nada**: Python solo toma nota de que la función\n"
+            "existe. El cuerpo corre cuando la llamas, y una sola definición vale\n"
             "para infinitas llamadas.\n\n"
             "Justo debajo del `def` puedes poner un **docstring**, un texto entre\n"
-            "triples comillas que explica que hace la funcion:\n"
+            "triples comillas que explica qué hace la función:\n"
             "```python\n"
             "def saludar():\n"
             "    '''Imprime un saludo por pantalla.'''   # docstring, para quien lea\n"
@@ -17978,43 +17978,43 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## return: devolver no es imprimir\n"
             "`print` muestra algo en pantalla. `return` **entrega un valor** a\n"
-            "quien llamo la funcion, para poder guardarlo y seguir operando:\n"
+            "quien llamó la función, para poder guardarlo y seguir operando:\n"
             "```python\n"
             "def doble_print(n):\n"
             "    print(n * 2)            # muestra el resultado y no devuelve nada\n\n"
             "def doble_return(n):\n"
             "    return n * 2            # ENTREGA el resultado\n\n"
             "x = doble_print(5)          # imprime 10\n"
-            "print(x)                    # None  <- la funcion no devolvio nada\n"
+            "print(x)                    # None  <- la función no devolvió nada\n"
             "y = doble_return(5)         # no imprime nada\n"
             "print(y + 1)                # 11    <- y vale 10 y se puede operar\n"
             "```\n"
-            "Una funcion sin `return` devuelve `None`. Confundir `print` con\n"
-            "`return` es **el** error numero uno al empezar con funciones.\n\n"
-            "`return` ademas **termina** la funcion: lo que venga despues no se\n"
+            "Una función sin `return` devuelve `None`. Confundir `print` con\n"
+            "`return` es **el** error número uno al empezar con funciones.\n\n"
+            "`return` además **termina** la función: lo que venga después no se\n"
             "ejecuta.\n"
             "```python\n"
             "def primer_positivo(numeros):\n"
             "    for n in numeros:\n"
             "        if n > 0:\n"
             "            return n        # sale en cuanto encuentra uno\n"
-            "    return 0                # solo llega aqui si no hubo ninguno\n\n"
+            "    return 0                # solo llega aquí si no hubo ninguno\n\n"
             "print(primer_positivo([-3, -1, 7, 9]))   # 7\n"
             "print(primer_positivo([-3, -1]))         # 0\n"
             "```\n\n"
-            "## Parametros: la entrada de la funcion\n"
-            "Los **parametros** son los nombres que la funcion usa para sus datos\n"
+            "## Parámetros: la entrada de la función\n"
+            "Los **parámetros** son los nombres que la función usa para sus datos\n"
             "de entrada. Los **argumentos** son los valores concretos con los que\n"
             "la llamas:\n"
             "```python\n"
-            "def area_rectangulo(base, altura):   # base y altura son PARAMETROS\n"
+            "def area_rectangulo(base, altura):   # base y altura son PARÁMETROS\n"
             "    return base * altura\n\n"
             "print(area_rectangulo(3, 4))         # 12  <- 3 y 4 son ARGUMENTOS\n"
             "print(area_rectangulo(10, 2))        # 20  <- otros argumentos\n"
             "```\n"
-            "El orden importa: el primer valor va al primer parametro.\n\n"
+            "El orden importa: el primer valor va al primer parámetro.\n\n"
             "## Argumentos por defecto y por nombre\n"
-            "Un parametro puede traer un valor por defecto, que se usa cuando no\n"
+            "Un parámetro puede traer un valor por defecto, que se usa cuando no\n"
             "pasas ese argumento:\n"
             "```python\n"
             "def saludar(nombre, prefijo='Hola'):       # prefijo tiene defecto\n"
@@ -18023,46 +18023,46 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(saludar('Ana', 'Buenas'))            # Buenas, Ana!\n"
             "print(saludar(nombre='Ana', prefijo='Ey')) # Ey, Ana!  <- por nombre\n"
             "```\n"
-            "Los parametros con valor por defecto van **siempre al final** de la\n"
-            "lista. Si no, Python no sabria a cual asignar cada argumento.\n\n"
+            "Los parámetros con valor por defecto van **siempre al final** de la\n"
+            "lista. Si no, Python no sabría a cuál asignar cada argumento.\n\n"
             "## Variables locales: lo de dentro se queda dentro\n"
-            "Las variables que creas dentro de una funcion existen solo mientras\n"
-            "la funcion se ejecuta:\n"
+            "Las variables que creas dentro de una función existen solo mientras\n"
+            "la función se ejecuta:\n"
             "```python\n"
-            "# FALLA A PROPOSITO en la ultima linea\n"
+            "# FALLA A PROPÓSITO en la última línea\n"
             "def calcular():\n"
             "    resultado = 42          # variable LOCAL de calcular\n"
             "    return resultado\n\n"
             "print(calcular())           # 42\n"
-            "print(resultado)            # NameError: aqui fuera no existe\n"
+            "print(resultado)            # NameError: aquí fuera no existe\n"
             "```\n"
-            "Por eso la forma limpia de comunicar una funcion con el exterior es\n"
-            "esta: los parametros por donde entra la informacion, y el `return` por\n"
-            "donde sale. Hay una excepcion que conviene conocer: si le pasas una\n"
-            "lista y la funcion la modifica (por ejemplo con `append`), la cambia\n"
-            "tambien fuera. Lo ves en la leccion de listas.\n"
+            "Por eso la forma limpia de comunicar una función con el exterior es\n"
+            "esta: los parámetros por donde entra la información, y el `return` por\n"
+            "donde sale. Hay una excepción que conviene conocer: si le pasas una\n"
+            "lista y la función la modifica (por ejemplo con `append`), la cambia\n"
+            "también fuera. Lo ves en la lección de listas.\n"
             "\n"
             "## Errores comunes\n"
-            "- Usar `print` donde hacia falta `return`. La funcion muestra el\n"
-            "  numero pero devuelve `None`, y al operar con el resultado salta un\n"
-            "  `TypeError`. Si necesitas el valor para algo, devuelvelo.\n"
-            "- Olvidar los parentesis al llamar: `saludar` es la funcion como\n"
-            "  objeto; `saludar()` la ejecuta. Sin parentesis no pasa nada.\n"
-            "- Poner codigo despues de un `return` esperando que corra. En cuanto\n"
-            "  se ejecuta el `return`, la funcion termina ahi mismo.\n"
-            "- Escribir un parametro con defecto antes de uno normal, como\n"
+            "- Usar `print` donde hacía falta `return`. La función muestra el\n"
+            "  número pero devuelve `None`, y al operar con el resultado salta un\n"
+            "  `TypeError`. Si necesitas el valor para algo, devuélvelo.\n"
+            "- Olvidar los paréntesis al llamar: `saludar` es la función como\n"
+            "  objeto; `saludar()` la ejecuta. Sin paréntesis no pasa nada.\n"
+            "- Poner código después de un `return` esperando que corra. En cuanto\n"
+            "  se ejecuta el `return`, la función termina ahí mismo.\n"
+            "- Escribir un parámetro con defecto antes de uno normal, como\n"
             "  `def f(a=1, b)`: es un SyntaxError. Los que tienen defecto al final.\n"
             "- Intentar leer fuera una variable creada dentro: `NameError`. Si la\n"
-            "  necesitas fuera, sacala con `return`.\n\n"
+            "  necesitas fuera, sácala con `return`.\n\n"
             "## Resumen\n"
-            "- `def nombre(parametros):` define la funcion; `nombre(argumentos)`\n"
+            "- `def nombre(parametros):` define la función; `nombre(argumentos)`\n"
             "  la ejecuta.\n"
-            "- `return` entrega un valor y termina la funcion; sin `return` una\n"
-            "  funcion devuelve `None`.\n"
+            "- `return` entrega un valor y termina la función; sin `return` una\n"
+            "  función devuelve `None`.\n"
             "- `print` muestra por pantalla, `return` devuelve: no son lo mismo.\n"
-            "- Los parametros con valor por defecto van al final y permiten\n"
-            "  llamadas mas cortas.\n"
-            "- Lo que se crea dentro de la funcion no existe fuera de ella.\n"
+            "- Los parámetros con valor por defecto van al final y permiten\n"
+            "  llamadas más cortas.\n"
+            "- Lo que se crea dentro de la función no existe fuera de ella.\n"
         ),
         difficulty="beginner",
         category="funciones",
@@ -18071,27 +18071,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["Bucles for y while"],
         exercises=[
             ExerciseTemplate(
-                title="Area de rectangulo",
-                description="Tu primera funcion que devuelve un valor.",
+                title="Área de rectángulo",
+                description="Tu primera función que devuelve un valor.",
                 instructions=(
                     "Define `area_rectangulo(base, altura)` que **devuelva** el "
-                    "area (base por altura). Cuidado: tiene que devolverla con "
+                    "área (base por altura). Cuidado: tiene que devolverla con "
                     "`return`, no imprimirla."
                 ),
                 starter_code=(
                     "def area_rectangulo(base, altura):\n"
-                    "    # TODO: devuelve el area\n"
+                    "    # TODO: devuelve el área\n"
                     "    ...\n"
                 ),
                 hints=[
-                    "El area de un rectangulo es base * altura.",
+                    "El área de un rectángulo es base * altura.",
                     "Usa return, no print: los tests necesitan el valor de vuelta.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "calcula el area de varios rectangulos",
+                        "name": "calcula el área de varios rectángulos",
                         "code": (
                             "assert area_rectangulo(3, 4) == 12\n"
                             "assert area_rectangulo(10, 2) == 20\n"
@@ -18103,7 +18103,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "r = area_rectangulo(5, 5)\n"
                             "assert r is not None, "
-                            "'la funcion devuelve None: usaste print en vez de return'\n"
+                            "'la función devuelve None: usaste print en vez de return'\n"
                             "assert r == 25"
                         ),
                     },
@@ -18111,11 +18111,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Saludo configurable",
-                description="Un parametro con valor por defecto.",
+                description="Un parámetro con valor por defecto.",
                 instructions=(
                     "Define `saludar(nombre, prefijo='Hola')` que devuelva el texto "
                     "formado por el prefijo, una coma, un espacio, el nombre y un "
-                    "signo de exclamacion. Por ejemplo `saludar('Ana')` devuelve "
+                    "signo de exclamación. Por ejemplo `saludar('Ana')` devuelve "
                     "`Hola, Ana!` y `saludar('Ana', 'Buenas')` devuelve `Buenas, Ana!`."
                 ),
                 starter_code=(
@@ -18125,7 +18125,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Con f-string: f'{prefijo}, {nombre}!'",
-                    "Fijate en la coma, el espacio y el signo de exclamacion final.",
+                    "Fíjate en la coma, el espacio y el signo de exclamación final.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -18164,7 +18164,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "Un 20% de descuento deja el 80%: precio * (100 - descuento) / 100",
                     "Envuelve el resultado en round(..., 2).",
-                    "Con descuento=0 la formula ya devuelve el precio original: no "
+                    "Con descuento=0 la fórmula ya devuelve el precio original: no "
                     "necesitas un if.",
                 ],
                 difficulty="medium",
@@ -18192,21 +18192,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Contar palabras",
-                description="Una funcion que resuelve tambien el caso borde.",
+                description="Una función que resuelve también el caso borde.",
                 instructions=(
-                    "Define `contar_palabras(texto)` que devuelva cuantas palabras "
+                    "Define `contar_palabras(texto)` que devuelva cuántas palabras "
                     "tiene el texto. Las palabras van separadas por espacios y los "
-                    "espacios de sobra no cuentan. Un texto vacio tiene 0 palabras."
+                    "espacios de sobra no cuentan. Un texto vacío tiene 0 palabras."
                 ),
                 starter_code=(
                     "def contar_palabras(texto):\n"
-                    "    # TODO: devuelve el numero de palabras\n"
+                    "    # TODO: devuelve el número de palabras\n"
                     "    ...\n"
                 ),
                 hints=[
                     "texto.split() parte por espacios y descarta los sobrantes.",
-                    "len() de esa lista es el numero de palabras.",
-                    "Con el texto vacio, split() devuelve una lista vacia y su len "
+                    "len() de esa lista es el número de palabras.",
+                    "Con el texto vacío, split() devuelve una lista vacía y su len "
                     "ya es 0: no hace falta un caso especial.",
                 ],
                 difficulty="medium",
@@ -18227,7 +18227,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el texto vacio tiene 0 palabras",
+                        "name": "el texto vacío tiene 0 palabras",
                         "code": (
                             "vacio = str()\n"
                             "assert contar_palabras(vacio) == 0\n"
@@ -18238,32 +18238,32 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Resumen de notas",
-                description="Recorre una lista dentro de una funcion y devuelve varios datos.",
+                description="Recorre una lista dentro de una función y devuelve varios datos.",
                 instructions=(
                     "Define `resumen(notas)` que recorra la lista y devuelva una "
-                    "tupla con tres valores en este orden: la nota **minima**, la "
-                    "**maxima** y cuantas notas estan **aprobadas** (5 o mas).\n\n"
-                    "Si la lista viene vacia, devuelve `(None, None, 0)`.\n\n"
-                    "No uses `max()`, `min()` ni `sum()`: llevalos a mano como en "
-                    "la leccion de bucles."
+                    "tupla con tres valores en este orden: la nota **mínima**, la "
+                    "**máxima** y cuántas notas están **aprobadas** (5 o más).\n\n"
+                    "Si la lista viene vacía, devuelve `(None, None, 0)`.\n\n"
+                    "No uses `max()`, `min()` ni `sum()`: llévalos a mano como en "
+                    "la lección de bucles."
                 ),
                 starter_code=(
                     "def resumen(notas):\n"
-                    "    # TODO: recorre notas y devuelve (minima, maxima, aprobadas)\n"
+                    "    # TODO: recorre notas y devuelve (mínima, máxima, aprobadas)\n"
                     "    ...\n"
                 ),
                 hints=[
                     "Empieza con minima = None, maxima = None y aprobadas = 0.",
-                    "Si la lista esta vacia el bucle no da ni una vuelta, asi que "
+                    "Si la lista está vacía el bucle no da ni una vuelta, así que "
                     "esos valores iniciales ya son la respuesta correcta.",
-                    "Para el maximo: if maxima is None or n > maxima: maxima = n",
-                    "Devolver varios valores es return minima, maxima, aprobadas",
+                    "Para el máximo: if maxima is None or n > maxima: maxima = n",
+                    "Devolver varios valores es return mínima, máxima, aprobadas",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "devuelve minima, maxima y aprobadas",
+                        "name": "devuelve mínima, máxima y aprobadas",
                         "code": (
                             "obtenido = resumen([3, 7, 5, 9, 2])\n"
                             "assert obtenido == (2, 9, 3), f'devolvio {obtenido}'"
@@ -18272,12 +18272,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "cuenta como aprobado el 5 justo",
                         "code": (
-                            "assert resumen([5])[2] == 1, 'un 5 esta aprobado'\n"
+                            "assert resumen([5])[2] == 1, 'un 5 está aprobado'\n"
                             "assert resumen([4, 4, 4])[2] == 0"
                         ),
                     },
                     {
-                        "name": "la lista vacia no rompe la funcion",
+                        "name": "la lista vacía no rompe la función",
                         "code": (
                             "obtenido = resumen([])\n"
                             "assert obtenido == (None, None, 0), f'devolvio {obtenido}'"
@@ -18287,15 +18287,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Normalizar una lista de nombres",
-                description="Encadena parametro por defecto, bucle, continue y return.",
+                description="Encadena parámetro por defecto, bucle, continue y return.",
                 instructions=(
                     "Define `normalizar(nombres, mayusculas=False)` que devuelva "
                     "una lista NUEVA donde cada nombre:\n\n"
                     "- pierde los espacios de los lados (`.strip()`);\n"
                     "- se salta con `continue` si al quitarle los espacios no queda "
                     "nada;\n"
-                    "- queda con la primera letra en mayuscula (`.title()`), o "
-                    "entero en mayusculas (`.upper()`) si `mayusculas` es True.\n\n"
+                    "- queda con la primera letra en mayúscula (`.title()`), o "
+                    "entero en mayúsculas (`.upper()`) si `mayusculas` es True.\n\n"
                     "La lista original no se toca."
                 ),
                 starter_code=(
@@ -18304,30 +18304,30 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Crea la lista de salida dentro de la funcion, antes del bucle.",
+                    "Crea la lista de salida dentro de la función, antes del bucle.",
                     "limpio = nombre.strip(); si len(limpio) == 0, continue.",
-                    "El if de mayusculas decide entre limpio.upper() y limpio.title().",
+                    "El if de mayúsculas decide entre limpio.upper() y limpio.title().",
                     "Devuelve la lista nueva al final, fuera del bucle.",
                 ],
                 difficulty="hard",
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "limpia espacios y descarta los vacios",
+                        "name": "limpia espacios y descarta los vacíos",
                         "code": (
                             "obtenido = normalizar(['  ana ', '   ', 'BETO'])\n"
                             "assert obtenido == ['Ana', 'Beto'], f'devolvio {obtenido}'"
                         ),
                     },
                     {
-                        "name": "el parametro por defecto pone solo la inicial",
+                        "name": "el parámetro por defecto pone solo la inicial",
                         "code": (
                             "assert normalizar(['carla']) == ['Carla']\n"
                             "assert normalizar(['DIEGO']) == ['Diego']"
                         ),
                     },
                     {
-                        "name": "con mayusculas=True devuelve todo en mayusculas",
+                        "name": "con mayusculas=True devuelve todo en mayúsculas",
                         "code": (
                             "obtenido = normalizar(['  ana ', 'BETO'], mayusculas=True)\n"
                             "assert obtenido == ['ANA', 'BETO'], f'devolvio {obtenido}'"
@@ -18355,28 +18355,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "lo que cambia, tuplas para lo que no, diccionarios para buscar por nombre."
         ),
         content=(
-            "## Por que estas tres estructuras\n"
+            "## Por qué estas tres estructuras\n"
             "Una variable guarda un dato. Treinta alumnos no caben en treinta\n"
             "variables: caben en **una** lista. Y una vez que tienes muchos datos\n"
-            "juntos, la pregunta deja de ser como guardarlos y pasa a ser como\n"
-            "llegar a uno concreto. Esta leccion son las tres respuestas de\n"
-            "Python, y elegir bien entre ellas te ahorra la mitad del codigo.\n\n"
-            "## Listas: la coleccion que cambia\n"
+            "juntos, la pregunta deja de ser como guardarlos y pasa a ser cómo\n"
+            "llegar a uno concreto. Esta lección son las tres respuestas de\n"
+            "Python, y elegir bien entre ellas te ahorra la mitad del código.\n\n"
+            "## Listas: la colección que cambia\n"
             "Ya las viste en los bucles. Una lista guarda cosas en orden y se\n"
-            "puede modificar despues de creada:\n"
+            "puede modificar después de creada:\n"
             "```python\n"
             "notas = [7, 9, 4]        # los corchetes son la lista\n"
-            "print(len(notas))        # 3   -> cuantos elementos tiene\n"
+            "print(len(notas))        # 3   -> cuántos elementos tiene\n"
             "notas.append(10)         # agrega al final\n"
             "print(notas)             # [7, 9, 4, 10]\n"
             "notas[0] = 8             # se puede cambiar un elemento\n"
             "print(notas)             # [8, 9, 4, 10]\n"
             "```\n"
-            "Los elementos no tienen que ser numeros, ni siquiera del mismo tipo,\n"
-            "pero una lista donde cada posicion significa una cosa distinta suele\n"
-            "ser una senal de que ahi hacia falta un diccionario.\n\n"
+            "Los elementos no tienen que ser números, ni siquiera del mismo tipo,\n"
+            "pero una lista donde cada posición significa una cosa distinta suele\n"
+            "ser una señal de que ahí hacía falta un diccionario.\n\n"
             "## Indexado y slicing: llegar a un trozo\n"
-            "Cada elemento tiene una posicion, y **se empieza a contar en 0**:\n"
+            "Cada elemento tiene una posición, y **se empieza a contar en 0**:\n"
             "```python\n"
             "dias = ['lun', 'mar', 'mie', 'jue', 'vie']\n"
             "print(dias[0])           # lun   -> el primero es el 0, no el 1\n"
@@ -18388,25 +18388,25 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "El corte `[a:b]` incluye `a` y **excluye** `b`, igual que `range`. Un\n"
             "corte siempre devuelve una lista nueva: `dias[:2]` no toca `dias`.\n\n"
-            "## Metodos de lista que vas a usar\n"
+            "## Métodos de lista que vas a usar\n"
             "```python\n"
             "cola = ['ana', 'luis']\n"
             "cola.append('eva')       # agrega al final -> ['ana', 'luis', 'eva']\n"
             "cola.remove('luis')      # quita por VALOR -> ['ana', 'eva']\n"
-            "print(cola.pop(0))       # ana   -> saca por POSICION y lo devuelve\n"
+            "print(cola.pop(0))       # ana   -> saca por POSICIÓN y lo devuelve\n"
             "print(cola)              # ['eva']\n"
-            "print('eva' in cola)     # True  -> `in` pregunta si esta\n\n"
+            "print('eva' in cola)     # True  -> `in` pregunta si está\n\n"
             "precios = [30, 10, 20]\n"
             "print(sorted(precios))               # [10, 20, 30]  -> lista NUEVA ordenada\n"
             "print(sorted(precios, reverse=True)) # [30, 20, 10]  -> de mayor a menor\n"
             "print(precios)                       # [30, 10, 20]  -> el original intacto\n"
             "```\n"
             "`sorted(...)` devuelve una lista nueva; `precios.sort()` ordena la\n"
-            "original y devuelve `None`. Confundirlas es el clasico\n"
+            "original y devuelve `None`. Confundirlas es el clásico\n"
             "`precios = precios.sort()` que deja `precios` valiendo `None`.\n\n"
             "## Tuplas: el par que no se toca\n"
             "Una tupla es como una lista, pero **inmutable**: una vez creada no se\n"
-            "le cambia nada. Se escribe con parentesis:\n"
+            "le cambia nada. Se escribe con paréntesis:\n"
             "```python\n"
             "punto = (3, 8)           # una tupla de dos elementos\n"
             "print(punto[0])          # 3    -> se indexa igual que una lista\n"
@@ -18417,12 +18417,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "for nombre, precio in ventas:         # desempaqueta en cada vuelta\n"
             "    print(nombre, precio)             # pan 2, luego leche 3\n"
             "```\n"
-            "La usas cuando el numero de elementos es fijo y cada posicion\n"
+            "La usas cuando el número de elementos es fijo y cada posición\n"
             "significa siempre lo mismo: un par `(nombre, precio)`, una coordenada\n"
             "`(x, y)`. Que no se pueda modificar es la ventaja, no el defecto:\n"
             "nadie te va a meter un tercer elemento a medio programa.\n\n"
             "## Diccionarios: buscar por nombre\n"
-            "En una lista buscas por posicion; en un diccionario, por **clave**:\n"
+            "En una lista buscas por posición; en un diccionario, por **clave**:\n"
             "```python\n"
             "edades = {'ana': 30, 'luis': 25}   # llaves, y clave: valor\n"
             "print(edades['ana'])               # 30\n"
@@ -18439,13 +18439,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "edades = {'ana': 31, 'luis': 25}   # el mismo diccionario de arriba\n"
             "print(edades.get('nadie'))         # None  -> sin valor por defecto\n"
             "print(edades.get('nadie', 0))      # 0     -> el que tu elijas\n\n"
-            "conteo = {}                        # el patron de contar\n"
+            "conteo = {}                        # el patrón de contar\n"
             "for letra in 'banana':\n"
             "    conteo[letra] = conteo.get(letra, 0) + 1   # 0 la primera vez\n"
             "print(conteo)                      # {'b': 1, 'a': 3, 'n': 2}\n"
             "```\n"
-            "Ese `conteo.get(letra, 0) + 1` es de los patrones que mas vas a\n"
-            "escribir en tu vida: contar cuantas veces aparece cada cosa.\n\n"
+            "Ese `conteo.get(letra, 0) + 1` es de los patrones que más vas a\n"
+            "escribir en tu vida: contar cuántas veces aparece cada cosa.\n\n"
             "## Recorrer un diccionario\n"
             "El `for` a secas te da las claves; `.items()` te da los pares:\n"
             "```python\n"
@@ -18459,10 +18459,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(sum(edades.values()))          # 56  -> los valores se suman\n"
             "```\n"
             "`.items()` devuelve tuplas, por eso funciona el desempaquetado\n"
-            "`for nombre, edad in ...`: es el mismo de la seccion anterior.\n\n"
+            "`for nombre, edad in ...`: es el mismo de la sección anterior.\n\n"
             "## Dos nombres para la misma lista\n"
             "\n"
-            "Con numeros y textos, `b = a` y despues cambiar `a` no toca a `b`. Con una lista no\n"
+            "Con números y textos, `b = a` y después cambiar `a` no toca a `b`. Con una lista no\n"
             "pasa lo mismo: `b = a` no copia la lista, le pone un **segundo nombre** a la misma\n"
             "lista. Lo que cambies por un nombre se ve por el otro.\n"
             "\n"
@@ -18478,36 +18478,36 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(c)              # [10, 20, 30]: la copia no se entera\n"
             "```\n"
             "\n"
-            "Con las funciones pasa igual: el parametro es otro nombre para la lista que le\n"
-            "pasaste, asi que una funcion que hace `lista.append(...)` cambia la lista de quien la\n"
-            "llamo. Si no quieres eso, trabaja sobre una copia o construye una lista nueva.\n"
+            "Con las funciones pasa igual: el parámetro es otro nombre para la lista que le\n"
+            "pasaste, así que una función que hace `lista.append(...)` cambia la lista de quien la\n"
+            "llamó. Si no quieres eso, trabaja sobre una copia o construye una lista nueva.\n"
             "\n"
             "Esto es distinto de lo que viste en Fundamentos con `b <- a`, que copiaba el valor:\n"
-            "alli las cajas guardaban numeros y textos. Una lista de Python es un objeto que se\n"
-            "puede modificar, y una variable solo apunta a el.\n"
+            "allí las cajas guardaban números y textos. Una lista de Python es un objeto que se\n"
+            "puede modificar, y una variable solo apunta a él.\n"
             "\n"
-            "## Cual elijo\n"
+            "## Cuál elijo\n"
             "- **Lista**: muchos datos del mismo tipo, en orden, y la cosa cambia.\n"
             "  Recorrer, agregar, ordenar.\n"
-            "- **Tupla**: un grupo fijo de datos donde cada posicion significa\n"
+            "- **Tupla**: un grupo fijo de datos donde cada posición significa\n"
             "  algo. Un registro que viaja junto y no se toca.\n"
             "- **Diccionario**: cuando lo que tienes para buscar es un nombre y no\n"
-            "  una posicion. Contar, agrupar, configurar.\n\n"
+            "  una posición. Contar, agrupar, configurar.\n\n"
             "## Errores comunes\n"
-            "- Contar desde 1. El primer elemento es `lista[0]`, y el ultimo de\n"
+            "- Contar desde 1. El primer elemento es `lista[0]`, y el último de\n"
             "  una lista de 5 es `lista[4]`: `lista[5]` lanza `IndexError`.\n"
             "- Esperar que `[a:b]` incluya `b`. `dias[1:3]` devuelve dos\n"
             "  elementos, no tres. Igual que `range`, el final se excluye.\n"
             "- `precios = precios.sort()`. `.sort()` ordena la lista y devuelve\n"
-            "  `None`, asi que te quedas sin lista. O usas `precios.sort()` sola,\n"
+            "  `None`, así que te quedas sin lista. O usas `precios.sort()` sola,\n"
             "  o `precios = sorted(precios)`.\n"
             "- Leer una clave que puede no estar con `d['clave']` y comerte un\n"
-            "  `KeyError`. Si no estas seguro de que exista, `d.get('clave', 0)`.\n"
+            "  `KeyError`. Si no estás seguro de que exista, `d.get('clave', 0)`.\n"
             "- Intentar modificar una tupla (`punto[0] = 5`): `TypeError`. Si el\n"
-            "  dato tiene que cambiar, ahi hacia falta una lista.\n"
+            "  dato tiene que cambiar, ahí hacía falta una lista.\n"
             "- Usar una lista de listas para lo que es un diccionario. Si te\n"
             "  descubres recorriendo la lista entera para encontrar 'ana', esa\n"
-            "  busqueda la hace un diccionario en tiempo constante en promedio, sin\n"
+            "  búsqueda la hace un diccionario en tiempo constante en promedio, sin\n"
             "  recorrer nada.\n"
             "\n"
             "## Resumen\n"
@@ -18518,24 +18518,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Tupla `(...)`: inmutable, de longitud fija, y se desempaqueta con\n"
             "  `x, y = punto` o en el propio `for`.\n"
             "- Diccionario `{clave: valor}`: acceso por nombre. `d[c]` revienta si\n"
-            "  no esta, `d.get(c, 0)` no.\n"
-            "- `conteo[x] = conteo.get(x, 0) + 1` es el patron para contar.\n"
+            "  no está, `d.get(c, 0)` no.\n"
+            "- `conteo[x] = conteo.get(x, 0) + 1` es el patrón para contar.\n"
             "- Se recorre con `for clave in d` o con `for k, v in d.items()`.\n"
         ),
         difficulty="intermediate",
         category="estructuras-datos",
         order=6,
         estimated_duration=50,
-        prerequisites_titles=["Funciones y Parametros"],
+        prerequisites_titles=["Funciones y Parámetros"],
         exercises=[
             ExerciseTemplate(
                 title="Promedio de notas",
                 description="Recorre una lista y saca su promedio.",
                 instructions=(
                     "Calcula el promedio de la lista `notas` redondeado a 2 "
-                    "decimales e imprimelo. Tiene que salir `4.38`.\n\n"
+                    "decimales e imprímelo. Tiene que salir `4.38`.\n\n"
                     "Puedes sumar con un bucle acumulador o con `sum(notas)`, y "
-                    "`len(notas)` te da cuantas son."
+                    "`len(notas)` te da cuántas son."
                 ),
                 starter_code="notas = [4.5, 3.8, 5.0, 4.2]\n# TODO\n",
                 hints=[
@@ -18551,10 +18551,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": "assert '4.3' in _salida, ('esperaba ~4.38', _salida)",
                     },
                     {
-                        "name": "esta redondeado a 2 decimales",
+                        "name": "está redondeado a 2 decimales",
                         "code": (
                             "assert '4.38' in _salida, "
-                            "('esperaba 4.38 redondeado, y salio', _salida)"
+                            "('esperaba 4.38 redondeado, y salió', _salida)"
                         ),
                     },
                     {
@@ -18568,12 +18568,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Agenda minima",
+                title="Agenda mínima",
                 description="Tu primer diccionario: agregar y leer.",
                 instructions=(
-                    "Agrega a `agenda` el contacto `'ana'` con el numero `'123'` e "
-                    "imprime su numero.\n\n"
-                    "El numero va como texto, con comillas: `'123'`, no `123`."
+                    "Agrega a `agenda` el contacto `'ana'` con el número `'123'` e "
+                    "imprime su número.\n\n"
+                    "El número va como texto, con comillas: `'123'`, no `123`."
                 ),
                 starter_code="agenda = {}\n# TODO\n",
                 hints=[
@@ -18591,28 +18591,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el numero es texto, no un entero",
+                        "name": "el número es texto, no un entero",
                         "code": (
                             "assert isinstance(agenda['ana'], str), "
-                            "f\"el numero quedo como {type(agenda['ana']).__name__}, y se pedia texto\""
+                            "f\"el número quedo como {type(agenda['ana']).__name__}, y se pedia texto\""
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
                 title="Los tres mejores",
-                description="Ordenar y cortar: sorted mas slicing.",
+                description="Ordenar y cortar: sorted más slicing.",
                 instructions=(
                     "Define `top_tres(numeros)` que devuelva una lista con los tres "
-                    "valores mas grandes, **de mayor a menor**.\n\n"
+                    "valores más grandes, **de mayor a menor**.\n\n"
                     "- Con `[5, 9, 1, 7, 3]` devuelve `[9, 7, 5]`.\n"
-                    "- Si hay menos de tres, devuelve los que haya (tambien "
+                    "- Si hay menos de tres, devuelve los que haya (también "
                     "ordenados de mayor a menor).\n"
                     "- La lista que te pasan no se puede modificar."
                 ),
                 starter_code=(
                     "def top_tres(numeros):\n"
-                    "    # TODO: ordena de mayor a menor y quedate con los tres primeros\n"
+                    "    # TODO: ordena de mayor a menor y quédate con los tres primeros\n"
                     "    ...\n"
                 ),
                 hints=[
@@ -18650,12 +18650,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Frecuencia de palabras",
-                description="El patron de conteo con get.",
+                description="El patrón de conteo con get.",
                 instructions=(
                     "Define `frecuencia_palabras(texto)` que devuelva un diccionario "
-                    "con cuantas veces aparece cada palabra.\n\n"
+                    "con cuántas veces aparece cada palabra.\n\n"
                     "- Con `'sol luna sol'` devuelve `{'sol': 2, 'luna': 1}`.\n"
-                    "- Con el texto vacio devuelve `{}`.\n"
+                    "- Con el texto vacío devuelve `{}`.\n"
                     "- `texto.split()` parte por espacios y te da la lista de "
                     "palabras."
                 ),
@@ -18665,7 +18665,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Arranca con un diccionario vacio: conteo = {}.",
+                    "Arranca con un diccionario vacío: conteo = {}.",
                     "Recorre con for palabra in texto.split():",
                     "Dentro: conteo[palabra] = conteo.get(palabra, 0) + 1.",
                     "Devuelve el diccionario al final, fuera del bucle.",
@@ -18681,21 +18681,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el texto vacio da un diccionario vacio",
+                        "name": "el texto vacío da un diccionario vacío",
                         "code": (
                             "obtenido = frecuencia_palabras('')\n"
                             "assert obtenido == {}, f'devolvio {obtenido!r}'"
                         ),
                     },
                     {
-                        "name": "aguanta un texto mas largo",
+                        "name": "aguanta un texto más largo",
                         "code": (
                             "obtenido = frecuencia_palabras('a b a c b a')\n"
                             "assert obtenido == {'a': 3, 'b': 2, 'c': 1}, f'devolvio {obtenido!r}'"
                         ),
                     },
                     {
-                        "name": "distingue mayusculas de minusculas",
+                        "name": "distingue mayúsculas de minúsculas",
                         "code": (
                             "obtenido = frecuencia_palabras('Sol sol')\n"
                             "assert obtenido == {'Sol': 1, 'sol': 1}, "
@@ -18711,13 +18711,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "`ventas` es una lista de pares `(nombre, monto)`, y un mismo "
                     "vendedor puede aparecer varias veces.\n\n"
                     "Define `mejor_vendedor(ventas)` que devuelva la tupla "
-                    "`(nombre, total)` de quien mas vendio sumando todas sus "
-                    "ventas. Con la lista vacia devuelve `None`.\n\n"
+                    "`(nombre, total)` de quien más vendió sumando todas sus "
+                    "ventas. Con la lista vacía devuelve `None`.\n\n"
                     "Puedes suponer que no hay empate en el primer puesto."
                 ),
                 starter_code=(
                     "def mejor_vendedor(ventas):\n"
-                    "    # TODO: suma por nombre en un diccionario y quedate con el mayor\n"
+                    "    # TODO: suma por nombre en un diccionario y quédate con el mayor\n"
                     "    ...\n"
                 ),
                 hints=[
@@ -18725,7 +18725,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Acumula: totales[nombre] = totales.get(nombre, 0) + monto.",
                     "Para elegir el mayor puedes recorrer totales.items() guardando el "
                     "mejor visto hasta ahora.",
-                    "El primer if es el de la lista vacia: si no hay ventas, return None.",
+                    "El primer if es el de la lista vacía: si no hay ventas, return None.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -18739,7 +18739,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "gana el total, no la venta mas grande",
+                        "name": "gana el total, no la venta más grande",
                         "code": (
                             "ventas = [('ana', 40), ('ana', 40), ('ana', 40), ('luis', 100)]\n"
                             "obtenido = mejor_vendedor(ventas)\n"
@@ -18748,7 +18748,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "con la lista vacia devuelve None",
+                        "name": "con la lista vacía devuelve None",
                         "code": (
                             "assert mejor_vendedor([('eva', 10)]) == ('eva', 10)\n"
                             "obtenido = mejor_vendedor([])\n"
@@ -18766,16 +18766,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Boletin de la clase",
+                title="Boletín de la clase",
                 description="El pipeline: lista de tuplas, diccionario, orden y corte.",
                 instructions=(
                     "`registros` es una lista de pares `(alumno, nota)`, uno por "
                     "alumno. Define `boletin(registros)` que devuelva un "
                     "diccionario con estas tres claves:\n\n"
                     "- `'aprobados'`: lista de los nombres con nota mayor o igual a "
-                    "5, **ordenada alfabeticamente**.\n"
+                    "5, **ordenada alfabéticamente**.\n"
                     "- `'promedio'`: promedio de todas las notas redondeado a 1 "
-                    "decimal con `round(x, 1)`. Con la lista vacia, `0`.\n"
+                    "decimal con `round(x, 1)`. Con la lista vacía, `0`.\n"
                     "- `'podio'`: lista de los **dos** mejores nombres, de mayor a "
                     "menor nota. Si hay menos de dos alumnos, los que haya.\n\n"
                     "Con `[('ana', 9), ('luis', 4), ('eva', 7)]` sale "
@@ -18789,9 +18789,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Para aprobados: recorre con for nombre, nota in registros: y "
-                    "junta los que pasan en una lista; sorted(lista) la ordena alfabeticamente.",
+                    "junta los que pasan en una lista; sorted(lista) la ordena alfabéticamente.",
                     "Para el promedio necesitas la lista de notas: recorre otra vez o "
-                    "juntala en el mismo bucle. Cuidado con dividir entre cero si no hay nadie.",
+                    "júntala en el mismo bucle. Cuidado con dividir entre cero si no hay nadie.",
                     "Para el podio, sorted(registros, reverse=True) no sirve: ordena por "
                     "nombre porque el nombre va primero en la tupla. Junta pares (nota, nombre) "
                     "y ordena esos.",
@@ -18810,11 +18810,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "los aprobados van ordenados alfabeticamente",
+                        "name": "los aprobados van ordenados alfabéticamente",
                         "code": (
                             "obtenido = boletin([('zoe', 8), ('ana', 6), ('beto', 5)])\n"
                             "assert obtenido['aprobados'] == ['ana', 'beto', 'zoe'], "
-                            "f\"aprobados devolvio {obtenido['aprobados']!r}\""
+                            "f\"aprobados devolvió {obtenido['aprobados']!r}\""
                         ),
                     },
                     {
@@ -18822,9 +18822,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "obtenido = boletin([('ana', 3), ('luis', 10), ('eva', 6)])\n"
                             "assert obtenido['podio'] == ['luis', 'eva'], "
-                            "f\"podio devolvio {obtenido['podio']!r}\"\n"
+                            "f\"podio devolvió {obtenido['podio']!r}\"\n"
                             "assert obtenido['aprobados'] == ['eva', 'luis'], "
-                            "'un suspenso se colo en aprobados'"
+                            "'un suspenso se coló en aprobados'"
                         ),
                     },
                     {
@@ -18832,14 +18832,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "obtenido = boletin([('ana', 10), ('luis', 1)])\n"
                             "assert obtenido['promedio'] == 5.5, "
-                            "f\"promedio devolvio {obtenido['promedio']!r}\"\n"
+                            "f\"promedio devolvió {obtenido['promedio']!r}\"\n"
                             "otro = boletin([('a', 5), ('b', 6), ('c', 8)])\n"
                             "assert otro['promedio'] == 6.3, "
-                            "f\"promedio devolvio {otro['promedio']!r}\""
+                            "f\"promedio devolvió {otro['promedio']!r}\""
                         ),
                     },
                     {
-                        "name": "con la lista vacia no revienta",
+                        "name": "con la lista vacía no revienta",
                         "code": (
                             "obtenido = boletin([])\n"
                             "assert obtenido == {'aprobados': [], 'promedio': 0, 'podio': []}, "
@@ -18851,7 +18851,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "obtenido = boletin([('ana', 7)])\n"
                             "assert obtenido['podio'] == ['ana'], "
-                            "f\"podio devolvio {obtenido['podio']!r}\""
+                            "f\"podio devolvió {obtenido['podio']!r}\""
                         ),
                     },
                 ],
@@ -18860,23 +18860,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Descuento sin tocar la lista original",
                 description="Devolver una lista nueva en vez de modificar la que llega.",
                 instructions=(
-                    "Define `con_descuento(precios, pct)` que devuelva una **lista nueva** con cada precio rebajado un `pct` por ciento, usando division entera: `p - p * pct // 100`.\n"
+                    "Define `con_descuento(precios, pct)` que devuelva una **lista nueva** con cada precio rebajado un `pct` por ciento, usando división entera: `p - p * pct // 100`.\n"
                     "\n"
                     "La lista `precios` que recibes **no debe cambiar**.\n"
                     "\n"
                     "- `con_descuento([100, 250], 10)` devuelve `[90, 225]`.\n"
-                    "- Despues de la llamada, la lista original sigue siendo `[100, 250]`."
+                    "- Después de la llamada, la lista original sigue siendo `[100, 250]`."
                 ),
                 starter_code=(
                     "def con_descuento(precios, pct):\n"
-                    "    # Este codigo da los precios bien, pero estropea la lista original.\n"
+                    "    # Este código da los precios bien, pero estropea la lista original.\n"
                     "    for i in range(len(precios)):\n"
                     "        precios[i] = precios[i] - precios[i] * pct // 100\n"
                     "    return precios\n"
                 ),
                 hints=[
-                    "Si haces `precios[i] = ...`, cambias la lista de quien te llamo.",
-                    "Construye una lista nueva con `append` sobre una lista vacia.",
+                    "Si haces `precios[i] = ...`, cambias la lista de quien te llamó.",
+                    "Construye una lista nueva con `append` sobre una lista vacía.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -18894,7 +18894,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "orig = [100, 250]\n"
                             "con_descuento(orig, 10)\n"
-                            "assert orig == [100, 250], 'La lista original cambio'"
+                            "assert orig == [100, 250], 'La lista original cambió'"
                         ),
                     },
                     {
@@ -18904,7 +18904,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "lista vacia",
+                        "name": "lista vacía",
                         "code": (
                             "orig = []\n"
                             "r = con_descuento(orig, 30)\n"
@@ -18918,32 +18918,32 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="Comprensiones y Manejo de Errores",
         description=(
-            "Comprensiones de lista para construir colecciones en una linea, y "
+            "Comprensiones de lista para construir colecciones en una línea, y "
             "try/except, raise y with para que el programa aguante los datos malos."
         ),
         content=(
-            "## Por que estas dos herramientas\n"
-            "Esta leccion trae dos cosas que vas a usar a diario y que no se\n"
+            "## Por qué estas dos herramientas\n"
+            "Esta lección trae dos cosas que vas a usar a diario y que no se\n"
             "parecen en nada. Las **comprensiones** te dejan escribir en una\n"
-            "linea el bucle que construye una lista. El **manejo de errores** es\n"
+            "línea el bucle que construye una lista. El **manejo de errores** es\n"
             "lo que separa un script que se cae con el primer dato raro de un\n"
-            "programa que sigue funcionando y te dice que paso.\n\n"
-            "## Comprensiones de lista: un bucle en una linea\n"
+            "programa que sigue funcionando y te dice qué pasó.\n\n"
+            "## Comprensiones de lista: un bucle en una línea\n"
             "Ya sabes construir listas con un bucle y un acumulador. Una\n"
-            "comprension hace lo mismo en una linea:\n"
+            "comprensión hace lo mismo en una línea:\n"
             "```python\n"
             "dobles = []                     # la forma que ya conoces\n"
             "for n in [1, 2, 3]:            # el for da los elementos, uno a uno\n"
-            "    dobles.append(n * 2)       # y tu decides en que se convierte\n"
+            "    dobles.append(n * 2)       # y tú decides en qué se convierte\n"
             "print(dobles)                   # [2, 4, 6]\n\n"
             "dobles = [n * 2 for n in [1, 2, 3]]   # exactamente lo mismo\n"
             "print(dobles)                   # [2, 4, 6]\n"
             "```\n"
             "Se lee de dentro hacia fuera: primero el `for`, que da los\n"
-            "elementos, y despues la expresion de la izquierda, que dice en que\n"
+            "elementos, y después la expresión de la izquierda, que dice en qué\n"
             "se convierte cada uno.\n\n"
             "## Comprensiones con filtro\n"
-            "Anadiendo un `if` al final te quedas solo con los que cumplen algo:\n"
+            "Añadiendo un `if` al final te quedas solo con los que cumplen algo:\n"
             "```python\n"
             "numeros = [4, 7, 10, 3, 8]                     # datos de partida\n"
             "pares = [n for n in numeros if n % 2 == 0]     # solo los pares\n"
@@ -18953,71 +18953,71 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "largos = [p for p in ['ana', 'bernardo'] if len(p) > 4]   # filtra\n"
             "print(largos)                                  # ['bernardo']\n"
             "```\n"
-            "Regla practica: si la comprension no te cabe comoda en una linea,\n"
+            "Regla práctica: si la comprensión no te cabe cómoda en una línea,\n"
             "escribe el bucle normal. Compacto no es lo mismo que legible.\n\n"
             "## try/except: capturar lo que puede fallar\n"
             "Algunas operaciones fallan por causas que no controlas: un dato mal\n"
-            "escrito, una division por cero. `try/except` te deja intentarlo y\n"
-            "decidir que hacer si sale mal, en vez de que el programa se corte:\n"
+            "escrito, una división por cero. `try/except` te deja intentarlo y\n"
+            "decidir qué hacer si sale mal, en vez de que el programa se corte:\n"
             "```python\n"
             "try:                            # intenta ejecutar este bloque\n"
             "    resultado = 10 / 0          # esto lanza ZeroDivisionError\n"
-            "except ZeroDivisionError:       # y si falla POR ESTA razon...\n"
+            "except ZeroDivisionError:       # y si falla POR ESTA razón...\n"
             "    resultado = None            # plan B\n"
             "print(resultado)                # None, y el programa sigue vivo\n\n"
             "try:                            # el try rodea SOLO lo que puede fallar\n"
             "    numero = int('cuarenta')    # int() no sabe leer eso\n"
-            "except ValueError:              # asi avisa int() con un texto no numerico\n"
+            "except ValueError:              # así avisa int() con un texto no numérico\n"
             "    numero = 0                  # valor de respaldo\n"
             "print(numero)                   # 0\n"
             "```\n"
             "Captura **el error concreto** que esperas (`ValueError`,\n"
-            "`ZeroDivisionError`). Un `except:` a secas se traga tambien los\n"
-            "errores que no habias previsto, incluidos tus propios fallos de\n"
+            "`ZeroDivisionError`). Un `except:` a secas se traga también los\n"
+            "errores que no habías previsto, incluidos tus propios fallos de\n"
             "escritura, y te deja sin pistas para depurar.\n\n"
             "## raise: lanzar tu propio error\n"
-            "A veces el que detecta que algo esta mal eres tu. `raise` levanta un\n"
-            "error para avisar a quien llamo tu funcion:\n"
+            "A veces el que detecta que algo está mal eres tú. `raise` levanta un\n"
+            "error para avisar a quien llamó tu función:\n"
             "```python\n"
-            "def raiz(n):                    # tu decides que entradas aceptas\n"
+            "def raiz(n):                    # tú decides qué entradas aceptas\n"
             "    if n < 0:\n"
             "        raise ValueError('no hay raiz real de un negativo')  # y lo dices\n"
-            "    return n ** 0.5             # solo llega aqui si el dato valia\n\n"
+            "    return n ** 0.5             # solo llega aquí si el dato valia\n\n"
             "print(raiz(9))                  # 3.0\n\n"
-            "try:                            # asi lo captura quien te llama\n"
+            "try:                            # así lo captura quien te llama\n"
             "    raiz(-4)                    # lanza el ValueError de arriba\n"
             "except ValueError as e:         # `as e` guarda el error para leerlo\n"
             "    print('fallo:', e)          # fallo: no hay raiz real de un negativo\n"
             "```\n"
-            "Devolver `None` ante un dato invalido lo esconde: quien te llama\n"
-            "sigue como si nada y el fallo aparece diez lineas mas abajo.\n"
-            "`raise` para el problema donde se origina y explica por que.\n\n"
+            "Devolver `None` ante un dato inválido lo esconde: quien te llama\n"
+            "sigue como si nada y el fallo aparece diez líneas más abajo.\n"
+            "`raise` para el problema donde se origina y explica por qué.\n\n"
             "## with: cerrar siempre, pase lo que pase\n"
             "Cuando abres un archivo hay que cerrarlo. Si en medio salta un\n"
             "error, el `close()` no llega a ejecutarse. `with` lo cierra por ti\n"
             "aunque el bloque falle:\n"
             "```python\n"
             "with open('notas.txt', 'w') as f:   # 'w' crea o sobrescribe\n"
-            "    f.write('8\\n')                  # dentro del bloque, f esta abierto\n"
-            "    f.write('6\\n')                  # una segunda linea\n"
+            "    f.write('8\\n')                  # dentro del bloque, f está abierto\n"
+            "    f.write('6\\n')                  # una segunda línea\n"
             "# al salir del with, el archivo queda cerrado y guardado\n\n"
             "with open('notas.txt') as f:        # sin modo, abre para leer\n"
             "    contenido = f.read()            # lee todo el archivo de una vez\n"
             "print(contenido.split())            # ['8', '6']\n"
             "```\n"
-            "La variable de despues del `as` solo tiene sentido dentro del\n"
-            "bloque. Fuera, el archivo ya esta cerrado.\n\n"
+            "La variable de después del `as` solo tiene sentido dentro del\n"
+            "bloque. Fuera, el archivo ya está cerrado.\n\n"
             "## Errores comunes\n"
-            "- Usar `except:` sin decir que error esperas. Se traga tambien los\n"
+            "- Usar `except:` sin decir qué error esperas. Se traga también los\n"
             "  `NameError` por escribir mal un nombre, y te pasas la tarde\n"
             "  buscando un bug que el `except` estaba ocultando.\n"
-            "- Meter dentro del `try` mucho mas codigo del que puede fallar. El\n"
-            "  `try` rodea la linea arriesgada, no la funcion entera.\n"
-            "- Devolver `None` cuando el dato es invalido en vez de lanzar un\n"
-            "  error. El programa sigue con un `None` dentro y revienta despues,\n"
+            "- Meter dentro del `try` mucho más código del que puede fallar. El\n"
+            "  `try` rodea la línea arriesgada, no la función entera.\n"
+            "- Devolver `None` cuando el dato es inválido en vez de lanzar un\n"
+            "  error. El programa sigue con un `None` dentro y revienta después,\n"
             "  lejos de donde estaba el problema real.\n"
             "- Escribir comprensiones de tres pisos con dos `for` y dos `if`.\n"
-            "  Si no se lee de un vistazo, el bucle normal es mejor codigo.\n"
+            "  Si no se lee de un vistazo, el bucle normal es mejor código.\n"
             "- Abrir un archivo sin `with` y confiar en llamar a `close()`. Si\n"
             "  algo falla antes, el archivo se queda abierto.\n\n"
             "## Resumen\n"
@@ -19025,7 +19025,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "  al final, filtra.\n"
             "- `try/except ErrorConcreto` captura fallos esperables y deja el\n"
             "  programa vivo.\n"
-            "- `raise ValueError('motivo')` avisa de un dato invalido donde se\n"
+            "- `raise ValueError('motivo')` avisa de un dato inválido donde se\n"
             "  detecta, en vez de esconderlo.\n"
             "- `with open(...) as f:` cierra el archivo siempre, incluso si el\n"
             "  bloque lanza un error.\n"
@@ -19038,10 +19038,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Filtrado par",
-                description="Tu primera comprension con filtro.",
+                description="Tu primera comprensión con filtro.",
                 instructions=(
-                    "Con UNA comprension de lista, guarda en `resultado` los "
-                    "cuadrados de los numeros pares del 1 al 20. Debe empezar por "
+                    "Con UNA comprensión de lista, guarda en `resultado` los "
+                    "cuadrados de los números pares del 1 al 20. Debe empezar por "
                     "4, 16, 36 y terminar en 400."
                 ),
                 starter_code=(
@@ -19063,18 +19063,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "no se colo ningun impar",
+                        "name": "no se coló ningún impar",
                         "code": (
                             "assert len(resultado) == 10, "
                             "f'esperaba 10 valores y hay {len(resultado)}'\n"
                             "assert 1 not in resultado and 9 not in resultado, "
-                            "'hay cuadrados de numeros impares'"
+                            "'hay cuadrados de números impares'"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Division segura",
+                title="División segura",
                 description="Captura el error en vez de dejar que rompa el programa.",
                 instructions=(
                     "Define `division_segura(a, b)` que devuelva `a / b`, pero que "
@@ -19129,7 +19129,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "El try/except va DENTRO del bucle, rodeando solo el int().",
-                    "int() sobre algo que no es numero lanza ValueError.",
+                    "int() sobre algo que no es número lanza ValueError.",
                     "En el except no hagas nada: continue, y sigue con el siguiente.",
                 ],
                 difficulty="medium",
@@ -19152,7 +19152,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "si no se puede convertir nada, lista vacia",
+                        "name": "si no se puede convertir nada, lista vacía",
                         "code": (
                             "assert a_enteros(['a', 'b']) == []\n"
                             "assert a_enteros([]) == []"
@@ -19164,27 +19164,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Validar edad",
                 description="Lanza tu propio error cuando el dato no tiene sentido.",
                 instructions=(
-                    "Define `validar_edad(edad)` que devuelva la edad si esta entre "
-                    "0 y 120 incluidos. Si no lo esta, **lanza** un `ValueError` "
+                    "Define `validar_edad(edad)` que devuelva la edad si está entre "
+                    "0 y 120 incluidos. Si no lo está, **lanza** un `ValueError` "
                     "cuyo mensaje contenga la palabra rango.\n\n"
                     "No devuelvas None ni imprimas nada: el aviso tiene que ser el "
                     "error."
                 ),
                 starter_code=(
                     "def validar_edad(edad):\n"
-                    "    # TODO: si esta fuera de rango, raise ValueError(...)\n"
+                    "    # TODO: si está fuera de rango, raise ValueError(...)\n"
                     "    ...\n"
                 ),
                 hints=[
                     "El if comprueba edad < 0 or edad > 120.",
                     "raise ValueError('edad fuera de rango')",
-                    "Si pasa la comprobacion, devuelve la edad tal cual.",
+                    "Si pasa la comprobación, devuelve la edad tal cual.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "deja pasar las edades validas",
+                        "name": "deja pasar las edades válidas",
                         "code": (
                             "assert validar_edad(30) == 30\n"
                             "assert validar_edad(0) == 0\n"
@@ -19218,11 +19218,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Promedio de aprobados",
-                description="Combina una comprension con filtro y un raise.",
+                description="Combina una comprensión con filtro y un raise.",
                 instructions=(
                     "Define `promedio_aprobados(notas)` que calcule el promedio de "
                     "las notas mayores o iguales a 5.\n\n"
-                    "- Usa una comprension con filtro para quedarte con las "
+                    "- Usa una comprensión con filtro para quedarte con las "
                     "aprobadas.\n"
                     "- Si no hay ninguna aprobada, **lanza** un `ValueError` cuyo "
                     "mensaje contenga la palabra aprobadas.\n"
@@ -19231,7 +19231,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 starter_code=(
                     "def promedio_aprobados(notas):\n"
-                    "    # TODO: filtra con una comprension, valida y promedia\n"
+                    "    # TODO: filtra con una comprensión, valida y promedia\n"
                     "    ...\n"
                 ),
                 hints=[
@@ -19275,17 +19275,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Guardar un informe",
-                description="Encadena comprension, validacion con raise y escritura con with.",
+                description="Encadena comprensión, validación con raise y escritura con with.",
                 instructions=(
                     "Define `guardar_informe(ruta, lineas)` que:\n\n"
-                    "- se quede solo con las lineas que tienen algo escrito, usando "
-                    "una comprension y `.strip()` (las que son solo espacios se "
+                    "- se quede solo con las líneas que tienen algo escrito, usando "
+                    "una comprensión y `.strip()` (las que son solo espacios se "
                     "descartan);\n"
                     "- si no queda ninguna, **lanza** un `ValueError` cuyo mensaje "
-                    "contenga la palabra vacio;\n"
-                    "- escriba cada linea limpia en el archivo `ruta` usando "
-                    "`with open(ruta, 'w')`, una por linea;\n"
-                    "- devuelva cuantas lineas escribio."
+                    "contenga la palabra vacío;\n"
+                    "- escriba cada línea limpia en el archivo `ruta` usando "
+                    "`with open(ruta, 'w')`, una por línea;\n"
+                    "- devuelva cuántas líneas escribió."
                 ),
                 starter_code=(
                     "def guardar_informe(ruta, lineas):\n"
@@ -19302,7 +19302,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "escribe las lineas limpias y devuelve cuantas",
+                        "name": "escribe las líneas limpias y devuelve cuántas",
                         "code": (
                             "from pathlib import Path\n"
                             "Path('informe_test.txt').unlink(missing_ok=True)\n"
@@ -19316,7 +19316,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "cada linea va en su propia linea del archivo",
+                        "name": "cada línea va en su propia línea del archivo",
                         "code": (
                             "from pathlib import Path\n"
                             "Path('informe_test2.txt').unlink(missing_ok=True)\n"
@@ -19327,7 +19327,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "sin lineas utiles lanza ValueError",
+                        "name": "sin líneas utiles lanza ValueError",
                         "code": (
                             "try:\n"
                             "    guardar_informe('no_deberia.txt', ['  ', '   '])\n"
@@ -19344,14 +19344,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "Path('si_deberia.txt').unlink(missing_ok=True)\n"
                             "guardar_informe('si_deberia.txt', ['hola'])\n"
                             "assert Path('si_deberia.txt').exists(), "
-                            "'con lineas utiles tiene que crear el archivo'\n"
+                            "'con líneas utiles tiene que crear el archivo'\n"
                             "Path('no_deberia.txt').unlink(missing_ok=True)\n"
                             "try:\n"
                             "    guardar_informe('no_deberia.txt', ['   '])\n"
                             "except ValueError:\n"
                             "    pass\n"
                             "assert not Path('no_deberia.txt').exists(), "
-                            "'validaste despues de abrir el archivo'"
+                            "'validaste después de abrir el archivo'"
                         ),
                     },
                 ],
@@ -19362,17 +19362,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="POO en Python",
         description=(
             "Clases y objetos: juntar los datos con las funciones que los cuidan, "
-            "con self, __init__, metodos y encapsulacion basica."
+            "con self, __init__, métodos y encapsulación básica."
         ),
         content=(
-            "## Por que las clases\n"
+            "## Por qué las clases\n"
             "Hasta ahora tus datos van por un lado y las funciones que los tocan\n"
-            "por otro: una lista de saldos aqui, una funcion\n"
-            "`retirar(saldos, i, monto)` alla. Con tres datos se aguanta; con\n"
-            "treinta ya nadie recuerda que funcion puede tocar que dato ni quien\n"
-            "comprobo que el saldo no quedara negativo. Una **clase** junta los\n"
+            "por otro: una lista de saldos aquí, una función\n"
+            "`retirar(saldos, i, monto)` allá. Con tres datos se aguanta; con\n"
+            "treinta ya nadie recuerda qué función puede tocar qué dato ni quién\n"
+            "comprobó que el saldo no quedará negativo. Una **clase** junta los\n"
             "datos y las funciones que los cuidan en una sola pieza, y deja una\n"
-            "unica puerta para cambiarlos.\n\n"
+            "única puerta para cambiarlos.\n\n"
             "## class e __init__: el molde y las copias\n"
             "La clase es el molde y se escribe una vez. Cada objeto que creas con\n"
             "ese molde tiene sus propios datos:\n"
@@ -19380,17 +19380,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "class Perro:                     # el molde: se escribe una sola vez\n"
             "    def __init__(self, nombre):  # corre al crear CADA perro\n"
             "        self.nombre = nombre     # guarda el dato dentro del objeto\n\n"
-            "firulais = Perro('Firulais')     # aqui corre __init__ con 'Firulais'\n"
+            "firulais = Perro('Firulais')     # aquí corre __init__ con 'Firulais'\n"
             "laika = Perro('Laika')           # otro objeto, con su propio nombre\n"
             "print(firulais.nombre)           # Firulais\n"
             "print(laika.nombre)              # Laika\n"
             "```\n"
             "`Perro` es la clase; `firulais` y `laika` son **objetos** (o\n"
-            "instancias) de esa clase. `__init__` no lo llamas tu: Python lo\n"
+            "instancias) de esa clase. `__init__` no lo llamas tú: Python lo\n"
             "ejecuta solo al escribir `Perro('Firulais')`, y su trabajo es dejar\n"
             "el objeto listo para usarse.\n\n"
-            "## self: el objeto que esta hablando\n"
-            "`self` es el primer parametro de todo metodo y representa al objeto\n"
+            "## self: el objeto que está hablando\n"
+            "`self` es el primer parámetro de todo método y representa al objeto\n"
             "concreto sobre el que lo llamas:\n"
             "```python\n"
             "class Contador:\n"
@@ -19405,38 +19405,38 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(a.sumar())                 # 2\n"
             "print(b.valor)                   # 0  -> b ni se entero\n"
             "```\n"
-            "`self` no es una palabra reservada, es una convencion: se llama asi\n"
+            "`self` no es una palabra reservada, es una convención: se llama así\n"
             "en todo el Python del mundo y cambiarle el nombre solo consigue que\n"
-            "nadie entienda tu codigo. Lo que escribes como `a.sumar()` Python lo\n"
-            "traduce a `Contador.sumar(a)`, y por eso el metodo recibe un\n"
-            "parametro que tu no pusiste en la llamada.\n\n"
-            "## Metodos con parametros: el objeto se defiende\n"
-            "Despues de `self` van tus propios parametros. Y como el metodo es la\n"
-            "unica puerta al estado, es el sitio natural para validar:\n"
+            "nadie entienda tu código. Lo que escribes como `a.sumar()` Python lo\n"
+            "traduce a `Contador.sumar(a)`, y por eso el método recibe un\n"
+            "parámetro que tú no pusiste en la llamada.\n\n"
+            "## Métodos con parámetros: el objeto se defiende\n"
+            "Después de `self` van tus propios parámetros. Y como el método es la\n"
+            "única puerta al estado, es el sitio natural para validar:\n"
             "```python\n"
             "class Termostato:\n"
             "    def __init__(self, grados):\n"
-            "        self.grados = grados     # el estado inicial llega por parametro\n\n"
-            "    def subir(self, cuanto):     # self primero, tus parametros despues\n"
-            "        if cuanto <= 0:          # el metodo cuida su propio estado\n"
-            "            raise ValueError('cuanto debe ser positivo')   # corta aqui\n"
-            "        self.grados = self.grados + cuanto   # solo si paso la validacion\n"
-            "        return self.grados       # el metodo dice como quedo el objeto\n\n"
+            "        self.grados = grados     # el estado inicial llega por parámetro\n\n"
+            "    def subir(self, cuanto):     # self primero, tus parámetros después\n"
+            "        if cuanto <= 0:          # el método cuida su propio estado\n"
+            "            raise ValueError('cuanto debe ser positivo')   # corta aquí\n"
+            "        self.grados = self.grados + cuanto   # solo si paso la validación\n"
+            "        return self.grados       # el método dice cómo quedó el objeto\n\n"
             "t = Termostato(18)\n"
             "print(t.subir(3))                # 21\n"
             "print(t.grados)                  # 21, el objeto se quedo asi\n"
             "```\n"
-            "Fijate en el orden: primero valida, y solo despues toca\n"
-            "`self.grados`. Al reves dejarias el objeto ya modificado y ademas\n"
-            "lanzarias el error, que es la peor combinacion posible.\n\n"
-            "## Un objeto puede guardar una coleccion\n"
-            "Un atributo no tiene por que ser un numero suelto. Puede ser una\n"
+            "Fíjate en el orden: primero valida, y solo después toca\n"
+            "`self.grados`. Al revés dejarías el objeto ya modificado y además\n"
+            "lanzarías el error, que es la peor combinación posible.\n\n"
+            "## Un objeto puede guardar una colección\n"
+            "Un atributo no tiene por qué ser un número suelto. Puede ser una\n"
             "lista que el objeto va llenando:\n"
             "```python\n"
             "class Cesta:\n"
             "    def __init__(self):\n"
-            "        self.items = []                  # cada cesta con SU lista vacia\n\n"
-            "    def agregar(self, nombre, precio):   # dos parametros ademas de self\n"
+            "        self.items = []                  # cada cesta con SU lista vacía\n\n"
+            "    def agregar(self, nombre, precio):   # dos parámetros además de self\n"
             "        self.items.append((nombre, precio))   # guarda el par como tupla\n\n"
             "    def total(self):\n"
             "        precios = [precio for nombre, precio in self.items]  # desempaqueta cada par\n"
@@ -19456,26 +19456,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        actual = self.unidades.get(nombre, 0)  # 0 si aun no existe\n"
             "        self.unidades[nombre] = actual + cantidad   # guarda la suma\n\n"
             "s = Stock()\n"
-            "s.agregar('lapiz', 3)                          # la clave aun no existia\n"
-            "s.agregar('lapiz', 2)                          # suma sobre lo que habia\n"
+            "s.agregar('lapiz', 3)                          # la clave aún no existía\n"
+            "s.agregar('lapiz', 2)                          # suma sobre lo que había\n"
             "print(s.unidades)                              # {'lapiz': 5}\n"
             "print(s.unidades.get('goma', 0))               # 0, sin reventar\n"
             "```\n"
             "La lista sirve para acumular en orden; el diccionario, para llegar a\n"
             "un dato por su nombre sin recorrer nada. `.get(clave, 0)` te da un\n"
-            "valor por defecto en vez del `KeyError` que darias con\n"
+            "valor por defecto en vez del `KeyError` que darías con\n"
             "`self.unidades[clave]`.\n\n"
-            "## Encapsulacion: una sola puerta\n"
+            "## Encapsulación: una sola puerta\n"
             "Si cualquiera puede escribir `cuenta.saldo = -999`, tus validaciones\n"
-            "no valen nada. La convencion de Python es un guion bajo delante:\n"
+            "no valen nada. La convención de Python es un guion bajo delante:\n"
             "```python\n"
             "class Cuenta:\n"
             "    def __init__(self):\n"
             "        self._saldo = 0                  # el _ dice: no me toques desde fuera\n\n"
             "    def depositar(self, monto):\n"
-            "        if monto <= 0:                   # la validacion vive en el metodo\n"
+            "        if monto <= 0:                   # la validación vive en el método\n"
             "            raise ValueError('el deposito debe ser positivo')\n"
-            "        self._saldo = self._saldo + monto   # la unica forma de moverlo\n\n"
+            "        self._saldo = self._saldo + monto   # la única forma de moverlo\n\n"
             "    def consultar(self):                 # la puerta de lectura\n"
             "        return self._saldo\n\n"
             "c = Cuenta()\n"
@@ -19483,12 +19483,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(c.consultar())                     # 50\n"
             "```\n"
             "Python no tiene atributos privados de verdad: `c._saldo = -999`\n"
-            "funciona igual. El guion bajo es una senal, no un candado, y sirve\n"
+            "funciona igual. El guion bajo es una señal, no un candado, y sirve\n"
             "para lo mismo que sirve una puerta con un cartel: quien la salta ya\n"
             "sabe que va por su cuenta.\n\n"
-            "## __str__: como se ve tu objeto al imprimirlo\n"
-            "Si imprimes un objeto sin mas, Python te ensena algo tan util como\n"
-            "`<Punto object at 0x7f3a...>`. `__str__` decide que se ve:\n"
+            "## __str__: cómo se ve tu objeto al imprimirlo\n"
+            "Si imprimes un objeto sin más, Python te enseña algo tan útil como\n"
+            "`<Punto object at 0x7f3a...>`. `__str__` decide qué se ve:\n"
             "```python\n"
             "class Punto:\n"
             "    def __init__(self, x, y):\n"
@@ -19502,26 +19502,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "`__str__` **devuelve** el texto con `return`; el `print` lo hace\n"
             "quien te llama. Si dentro pones un `print` en vez de un `return`,\n"
-            "veras la linea y ademas un `None`.\n\n"
+            "verás la línea y además un `None`.\n\n"
             "## Errores comunes\n"
-            "- Olvidar `self` al definir el metodo (`def subir(cuanto):`). Al\n"
+            "- Olvidar `self` al definir el método (`def subir(cuanto):`). Al\n"
             "  llamar `t.subir(3)` Python pasa el objeto como primer argumento y\n"
             "  salta `TypeError: Termostato.subir() takes 1 positional argument\n"
-            "  but 2 were given`. El primer parametro de un metodo es siempre\n"
-            "  `self`, y el objeto va ahi.\n"
+            "  but 2 were given`. El primer parámetro de un método es siempre\n"
+            "  `self`, y el objeto va ahí.\n"
             "- Guardar el resultado en una variable local en vez de en `self.`:\n"
             "  `grados = self.grados + cuanto` dentro de `subir` calcula bien y\n"
-            "  **no lanza ningun error**, pero la variable muere al terminar el\n"
-            "  metodo y el objeto se queda como estaba. Si el estado no cambia y\n"
+            "  **no lanza ningún error**, pero la variable muere al terminar el\n"
+            "  método y el objeto se queda como estaba. Si el estado no cambia y\n"
             "  no hay error, mira si te falta el `self.` de la izquierda.\n"
             "- Crear la lista fuera de `__init__`, pegada a la clase\n"
             "  (`class Cesta:` y debajo `items = []`). Esa lista es **una sola\n"
             "  para todas las instancias**, y lo que agregas en una cesta aparece\n"
             "  en la otra. Las colecciones se crean dentro de `__init__`.\n"
-            "- Llamar al metodo sin parentesis: `c.consultar` te devuelve el\n"
-            "  metodo (`<bound method ...>`), `c.consultar()` te devuelve el\n"
+            "- Llamar al método sin paréntesis: `c.consultar` te devuelve el\n"
+            "  método (`<bound method ...>`), `c.consultar()` te devuelve el\n"
             "  saldo. Si al imprimir sale algo raro con la palabra `method`, te\n"
-            "  faltan los parentesis.\n"
+            "  faltan los paréntesis.\n"
             "- Poner un `return` con valor dentro de `__init__`. Su trabajo es\n"
             "  rellenar el objeto, no devolverlo; devolver algo distinto de\n"
             "  `None` lanza `TypeError`.\n\n"
@@ -19529,14 +19529,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- `class Nombre:` define el molde; `Nombre(...)` crea un objeto y\n"
             "  ejecuta su `__init__`.\n"
             "- `__init__(self, ...)` guarda el estado inicial en `self.atributo`.\n"
-            "- `self` es el objeto sobre el que llamas el metodo; va siempre como\n"
-            "  primer parametro y nunca se pasa en la llamada.\n"
-            "- Un metodo valida antes de tocar el estado: `raise` primero,\n"
-            "  `self.x = ...` despues.\n"
+            "- `self` es el objeto sobre el que llamas el método; va siempre como\n"
+            "  primer parámetro y nunca se pasa en la llamada.\n"
+            "- Un método valida antes de tocar el estado: `raise` primero,\n"
+            "  `self.x = ...` después.\n"
             "- Un atributo puede ser una lista (acumular en orden) o un\n"
             "  diccionario (buscar por nombre, con `.get(clave, 0)`).\n"
             "- El guion bajo (`self._saldo`) marca lo que no se toca desde fuera;\n"
-            "  los metodos son la unica puerta.\n"
+            "  los métodos son la única puerta.\n"
             "- `__str__` devuelve el texto que se ve al imprimir el objeto.\n"
         ),
         difficulty="advanced",
@@ -19551,8 +19551,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Define una clase `Libro` cuyo `__init__` reciba `titulo` y "
                     "`paginas` y los guarde en `self.titulo` y `self.paginas`.\n\n"
-                    "No necesita ningun metodo mas: con crear `Libro('Rayuela', 600)` "
-                    "y poder leer `.titulo` y `.paginas` esta resuelto."
+                    "No necesita ningún método más: con crear `Libro('Rayuela', 600)` "
+                    "y poder leer `.titulo` y `.paginas` está resuelto."
                 ),
                 starter_code=(
                     "# TODO: define la clase Libro con su __init__\n"
@@ -19580,20 +19580,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "uno = Libro('Rayuela', 600)\n"
                             "otro = Libro('Ficciones', 200)\n"
                             "assert uno.titulo == 'Rayuela' and otro.titulo == 'Ficciones', "
-                            "'los dos libros comparten el mismo titulo'\n"
+                            "'los dos libros comparten el mismo título'\n"
                             "assert uno.paginas == 600 and otro.paginas == 200"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Metodo area",
-                description="Anade un metodo que calcula a partir del estado.",
+                title="Método área",
+                description="Añade un método que calcula a partir del estado.",
                 instructions=(
-                    "La clase `Rectangulo` ya guarda `base` y `altura`. Anade el "
-                    "metodo `area(self)` que **devuelva** base por altura.\n\n"
+                    "La clase `Rectangulo` ya guarda `base` y `altura`. Añade el "
+                    "método `area(self)` que **devuelva** base por altura.\n\n"
                     "Devolver, no imprimir: quien llame `r.area()` tiene que "
-                    "recibir el numero."
+                    "recibir el número."
                 ),
                 starter_code=(
                     "class Rectangulo:\n"
@@ -19603,15 +19603,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    # TODO: def area(self): ...\n"
                 ),
                 hints=[
-                    "El metodo va indentado dentro de la clase, al mismo nivel que __init__.",
-                    "No lleva parametros ademas de self: los datos ya estan en el objeto.",
+                    "El método va indentado dentro de la clase, al mismo nivel que __init__.",
+                    "No lleva parámetros además de self: los datos ya están en el objeto.",
                     "return self.base * self.altura",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "devuelve el area",
+                        "name": "devuelve el área",
                         "code": (
                             "r = Rectangulo(3, 4)\n"
                             "obtenido = r.area()\n"
@@ -19626,7 +19626,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "devuelve el numero, no lo imprime",
+                        "name": "devuelve el número, no lo imprime",
                         "code": (
                             "obtenido = Rectangulo(1, 1).area()\n"
                             "assert obtenido is not None, "
@@ -19637,9 +19637,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Clase Producto",
-                description="Un metodo que modifica el estado del objeto.",
+                description="Un método que modifica el estado del objeto.",
                 instructions=(
-                    "Agrega a `Producto` el metodo `aplicar_descuento(pct)` que "
+                    "Agrega a `Producto` el método `aplicar_descuento(pct)` que "
                     "reduzca `self.precio` en `pct` por ciento.\n\n"
                     "Modifica el precio del objeto; no hace falta que devuelva "
                     "nada. Con un producto de 100 y `aplicar_descuento(20)`, "
@@ -19653,7 +19653,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    # TODO: def aplicar_descuento(self, pct): ...\n"
                 ),
                 hints=[
-                    "El metodo recibe self y pct: def aplicar_descuento(self, pct):",
+                    "El método recibe self y pct: def aplicar_descuento(self, pct):",
                     "Quitar un 20% es quedarse con el 80%: precio * (100 - pct) / 100.",
                     "Guarda el resultado en self.precio, si no el objeto no cambia.",
                 ],
@@ -19700,9 +19700,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Cuenta bancaria",
-                description="Estado que se mueve y un metodo que lo defiende.",
+                description="Estado que se mueve y un método que lo defiende.",
                 instructions=(
-                    "Implementa en `Cuenta` dos metodos:\n\n"
+                    "Implementa en `Cuenta` dos métodos:\n\n"
                     "- `depositar(monto)`: suma `monto` a `self.saldo`.\n"
                     "- `retirar(monto)`: resta `monto` si hay saldo suficiente; si "
                     "no lo hay, **lanza** un `ValueError`.\n\n"
@@ -19716,16 +19716,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    # TODO: depositar y retirar\n"
                 ),
                 hints=[
-                    "Los dos metodos empiezan por self: def depositar(self, monto):",
+                    "Los dos métodos empiezan por self: def depositar(self, monto):",
                     "Depositar es self.saldo = self.saldo + monto.",
                     "En retirar, primero: if monto > self.saldo: raise ValueError('saldo insuficiente').",
-                    "La resta va despues del if, no antes: si no, dejas la cuenta en negativo y ademas lanzas el error.",
+                    "La resta va después del if, no antes: si no, dejas la cuenta en negativo y además lanzas el error.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "depositar/retirar actualiza saldo; retiro invalido lanza ValueError",
+                        "name": "depositar/retirar actualiza saldo; retiro inválido lanza ValueError",
                         "code": (
                             "c = Cuenta()\n"
                             "c.depositar(100)\n"
@@ -19775,21 +19775,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Cesta de la compra",
                 description="Un objeto que acumula en una lista y valida lo que entra.",
                 instructions=(
-                    "Define la clase `Cesta`, que se crea vacia (`Cesta()`, sin "
+                    "Define la clase `Cesta`, que se crea vacía (`Cesta()`, sin "
                     "argumentos) y guarda lo que le agregan en `self.items`.\n\n"
                     "- `agregar(nombre, precio)`: si `precio` es 0 o negativo, "
                     "**lanza** un `ValueError` cuyo mensaje contenga la palabra "
-                    "precio y no guarda nada. Si es valido, guarda el par "
+                    "precio y no guarda nada. Si es válido, guarda el par "
                     "`(nombre, precio)` en la lista.\n"
                     "- `total()`: devuelve la suma de los precios (0 si la cesta "
-                    "esta vacia).\n"
+                    "está vacía).\n"
                     "- `nombres()`: devuelve la lista de los nombres, en el orden "
-                    "en que se agregaron. Usa una comprension."
+                    "en que se agregaron. Usa una comprensión."
                 ),
                 starter_code=(
                     "class Cesta:\n"
                     "    def __init__(self):\n"
-                    "        # TODO: arranca con la lista vacia\n"
+                    "        # TODO: arranca con la lista vacía\n"
                     "        ...\n\n"
                     "    # TODO: agregar, total y nombres\n"
                 ),
@@ -19797,17 +19797,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "self.items = [] va DENTRO de __init__, nunca pegado a la clase.",
                     "Guardar el par: self.items.append((nombre, precio)).",
                     "total: precios = [p for n, p in self.items] y devuelve sum(precios).",
-                    "En agregar, el raise va antes del append: si validas despues, el dato malo ya entro.",
+                    "En agregar, el raise va antes del append: si validas después, el dato malo ya entró.",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "una cesta nueva esta vacia",
+                        "name": "una cesta nueva está vacía",
                         "code": (
                             "c = Cesta()\n"
-                            "assert c.total() == 0, f'total() devolvio {c.total()!r}'\n"
-                            "assert c.nombres() == [], f'nombres() devolvio {c.nombres()!r}'"
+                            "assert c.total() == 0, f'total() devolvió {c.total()!r}'\n"
+                            "assert c.nombres() == [], f'nombres() devolvió {c.nombres()!r}'"
                         ),
                     },
                     {
@@ -19817,13 +19817,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "c.agregar('pan', 2)\n"
                             "c.agregar('leche', 3)\n"
                             "c.agregar('cafe', 5)\n"
-                            "assert c.total() == 10, f'total() devolvio {c.total()!r}'\n"
+                            "assert c.total() == 10, f'total() devolvió {c.total()!r}'\n"
                             "assert c.nombres() == ['pan', 'leche', 'cafe'], "
-                            "f'nombres() devolvio {c.nombres()!r}'"
+                            "f'nombres() devolvió {c.nombres()!r}'"
                         ),
                     },
                     {
-                        "name": "un precio invalido lanza ValueError",
+                        "name": "un precio inválido lanza ValueError",
                         "code": (
                             "c = Cesta()\n"
                             "for malo in (0, -5):\n"
@@ -19837,7 +19837,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el item invalido no se guarda",
+                        "name": "el item inválido no se guarda",
                         "code": (
                             "c = Cesta()\n"
                             "c.agregar('pan', 2)\n"
@@ -19846,8 +19846,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "except ValueError:\n"
                             "    pass\n"
                             "assert c.total() == 2, "
-                            "f'el item invalido entro en la cesta: total() = {c.total()}'\n"
-                            "assert c.nombres() == ['pan'], f'nombres() devolvio {c.nombres()!r}'"
+                            "f'el item inválido entro en la cesta: total() = {c.total()}'\n"
+                            "assert c.nombres() == ['pan'], f'nombres() devolvió {c.nombres()!r}'"
                         ),
                     },
                     {
@@ -19864,35 +19864,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Inventario de la tienda",
-                description="El pipeline: diccionario interno, dos validaciones, comprension y __str__.",
+                description="El pipeline: diccionario interno, dos validaciones, comprensión y __str__.",
                 instructions=(
-                    "Define la clase `Inventario`, que se crea vacia "
+                    "Define la clase `Inventario`, que se crea vacía "
                     "(`Inventario()`) y guarda las unidades de cada producto en un "
                     "diccionario interno `self._stock` (el guion bajo avisa de que "
                     "nadie lo toca desde fuera).\n\n"
                     "- `agregar(nombre, cantidad)`: si `cantidad` es 0 o negativa, "
                     "**lanza** `ValueError` con la palabra cantidad en el mensaje. "
-                    "Si ya habia unidades de ese producto, se suman.\n"
+                    "Si ya había unidades de ese producto, se suman.\n"
                     "- `consultar(nombre)`: devuelve las unidades que hay, o 0 si "
-                    "ese producto no esta.\n"
+                    "ese producto no está.\n"
                     "- `retirar(nombre, cantidad)`: resta las unidades; si no hay "
                     "suficientes, **lanza** `ValueError` con la palabra suficiente "
                     "en el mensaje y deja el stock como estaba.\n"
                     "- `total_unidades()`: devuelve la suma de todas las unidades "
-                    "del inventario. Usa una comprension.\n"
+                    "del inventario. Usa una comprensión.\n"
                     "- `__str__`: devuelve el texto `Inventario: N unidades`, con "
                     "`N` igual a `total_unidades()`."
                 ),
                 starter_code=(
                     "class Inventario:\n"
                     "    def __init__(self):\n"
-                    "        # TODO: arranca con el diccionario vacio\n"
+                    "        # TODO: arranca con el diccionario vacío\n"
                     "        ...\n\n"
                     "    # TODO: agregar, consultar, retirar, total_unidades y __str__\n"
                 ),
                 hints=[
                     "self._stock = {} dentro de __init__.",
-                    "consultar es una linea: return self._stock.get(nombre, 0), que da 0 si no existe.",
+                    "consultar es una línea: return self._stock.get(nombre, 0), que da 0 si no existe.",
                     "Usa consultar dentro de agregar y retirar en vez de repetir el .get: "
                     "self._stock[nombre] = self.consultar(nombre) + cantidad.",
                     "total_unidades: sum([u for u in self._stock.values()]). "
@@ -19909,12 +19909,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "inv.agregar('lapiz', 2)\n"
                             "inv.agregar('goma', 1)\n"
                             "assert inv.consultar('lapiz') == 5, "
-                            "f\"consultar('lapiz') devolvio {inv.consultar('lapiz')!r}\"\n"
+                            "f\"consultar('lapiz') devolvió {inv.consultar('lapiz')!r}\"\n"
                             "assert inv.consultar('goma') == 1"
                         ),
                     },
                     {
-                        "name": "consultar algo que no esta devuelve 0",
+                        "name": "consultar algo que no está devuelve 0",
                         "code": (
                             "inv = Inventario()\n"
                             "assert inv.consultar('fantasma') == 0, "
@@ -19951,14 +19951,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "else:\n"
                             "    raise AssertionError('retirar de mas deberia lanzar ValueError')\n"
                             "assert inv.consultar('lapiz') == 6, "
-                            "'restaste antes de validar: el stock cambio igual'"
+                            "'restaste antes de validar: el stock cambió igual'"
                         ),
                     },
                     {
                         "name": "total_unidades suma todo el inventario",
                         "code": (
                             "inv = Inventario()\n"
-                            "assert inv.total_unidades() == 0, 'un inventario vacio suma 0'\n"
+                            "assert inv.total_unidades() == 0, 'un inventario vacío suma 0'\n"
                             "inv.agregar('lapiz', 3)\n"
                             "inv.agregar('goma', 4)\n"
                             "inv.agregar('regla', 1)\n"
@@ -19973,7 +19973,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "inv.agregar('lapiz', 3)\n"
                             "inv.agregar('goma', 4)\n"
                             "assert str(inv) == 'Inventario: 7 unidades', "
-                            "f'str(inv) devolvio {str(inv)!r}'"
+                            "f'str(inv) devolvió {str(inv)!r}'"
                         ),
                     },
                 ],
@@ -19981,24 +19981,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Modulos, Paquetes y Entornos",
+        title="Módulos, Paquetes y Entornos",
         description=(
-            "Partir el codigo en archivos: import, modulos propios, paquetes, la "
-            "libreria estandar, el guard de __main__ y los entornos virtuales."
+            "Partir el código en archivos: import, módulos propios, paquetes, la "
+            "librería estándar, el guard de __main__ y los entornos virtuales."
         ),
         content=(
-            "## Por que partir el codigo en archivos\n"
-            "Todo lo que has escrito hasta ahora cabia en un archivo. Un proyecto\n"
-            "de verdad no: acabas con mil lineas donde no encuentras nada y donde\n"
-            "no puedes reutilizar una funcion sin copiarla. Un **modulo** es la\n"
+            "## Por qué partir el código en archivos\n"
+            "Todo lo que has escrito hasta ahora cabía en un archivo. Un proyecto\n"
+            "de verdad no: acabas con mil líneas donde no encuentras nada y donde\n"
+            "no puedes reutilizar una función sin copiarla. Un **módulo** es la\n"
             "unidad para partir eso, y `import` es como se juntan otra vez las\n"
             "piezas.\n\n"
             "## import, from ... import y as\n"
             "Empecemos por lo que ya viene con Python. `math` y `json` son\n"
-            "modulos de la **libreria estandar**: estan instalados de fabrica.\n"
+            "módulos de la **librería estándar**: están instalados de fabrica.\n"
             "```python\n"
-            "import math                     # trae el modulo entero\n"
-            "print(math.sqrt(16))            # 4.0  -> el nombre del modulo delante\n"
+            "import math                     # trae el módulo entero\n"
+            "print(math.sqrt(16))            # 4.0  -> el nombre del módulo delante\n"
             "print(math.floor(3.7))          # 3\n\n"
             "from math import sqrt, pi       # trae SOLO esos dos nombres\n"
             "print(sqrt(25), round(pi, 2))   # 5.0 3.14  -> ya sin el math. delante\n\n"
@@ -20006,75 +20006,75 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(j.dumps({'a': 1}))        # {\"a\": 1}  -> el dict como texto JSON\n"
             "```\n"
             "Las tres formas hacen lo mismo por dentro. `import modulo` deja claro\n"
-            "de donde sale cada cosa y es la opcion por defecto; `from ... import`\n"
+            "de donde sale cada cosa y es la opción por defecto; `from ... import`\n"
             "acorta cuando usas un nombre muchas veces. Los `import` van todos\n"
             "arriba del archivo, juntos.\n\n"
-            "## Un modulo es un archivo .py tuyo\n"
-            "No hay nada especial en los modulos de Python: cualquier archivo\n"
-            "`.py` lo es. Aqui, como no tienes un explorador de archivos, lo\n"
-            "escribimos desde el propio codigo:\n"
+            "## Un módulo es un archivo .py tuyo\n"
+            "No hay nada especial en los módulos de Python: cualquier archivo\n"
+            "`.py` lo es. Aquí, como no tienes un explorador de archivos, lo\n"
+            "escribimos desde el propio código:\n"
             "```python\n"
             "from pathlib import Path        # para escribir el archivo\n"
             "import sys                      # para tocar sys.path y sys.modules\n\n"
-            "sys.modules.pop('saludos', None)      # olvida la version anterior (ver abajo)\n"
-            "Path('saludos.py').write_text(        # crea el archivo, con su codigo dentro\n"
+            "sys.modules.pop('saludos', None)      # olvida la versión anterior (ver abajo)\n"
+            "Path('saludos.py').write_text(        # crea el archivo, con su código dentro\n"
             '    "def hola(nombre):\\n"\n'
             "    \"    return f'Hola, {nombre}'\\n\"\n"
             ")\n"
             "if '.' not in sys.path:               # solo si no estaba ya\n"
-            "    sys.path.insert(0, '.')           # busca modulos tambien en esta carpeta\n\n"
+            "    sys.path.insert(0, '.')           # busca módulos también en esta carpeta\n\n"
             "import saludos                        # ahora ya existe y se puede importar\n"
             "print(saludos.hola('Ana'))            # Hola, Ana\n"
             "```\n"
-            "Fijate en `sys.path`: es la lista de sitios donde Python busca lo que\n"
-            "le pides importar. Si tu archivo no esta en ninguno, el import falla\n"
+            "Fíjate en `sys.path`: es la lista de sitios donde Python busca lo que\n"
+            "le pides importar. Si tu archivo no está en ninguno, el import falla\n"
             "con `ModuleNotFoundError` por mucho que el archivo exista.\n\n"
-            "Y `sys.modules.pop('saludos', None)` esta por otra razon: Python\n"
-            "**cachea** los modulos ya importados. Si corriges `saludos.py` y\n"
-            "vuelves a ejecutar sin borrar el cache, sigues usando la version\n"
-            "vieja y te vuelves loco. Pasa aqui, y pasa igual en un notebook.\n\n"
+            "Y `sys.modules.pop('saludos', None)` está por otra razón: Python\n"
+            "**cachea** los módulos ya importados. Si corriges `saludos.py` y\n"
+            "vuelves a ejecutar sin borrar el cache, sigues usando la versión\n"
+            "vieja y te vuelves loco. Pasa aquí, y pasa igual en un notebook.\n\n"
             "## Un paquete es una carpeta con __init__.py\n"
-            "Cuando los modulos crecen, se agrupan en carpetas. Una carpeta con un\n"
+            "Cuando los módulos crecen, se agrupan en carpetas. Una carpeta con un\n"
             "archivo `__init__.py` dentro es un **paquete**:\n"
             "```python\n"
             "from pathlib import Path        # crea carpetas y archivos\n"
             "import sys\n\n"
             "Path('tienda').mkdir(exist_ok=True)          # la carpeta: el paquete\n"
             "Path('tienda/__init__.py').write_text('')    # este archivo la convierte en uno\n"
-            "Path('tienda/precios.py').write_text('IVA = 0.21\\n')   # un modulo dentro\n\n"
+            "Path('tienda/precios.py').write_text('IVA = 0.21\\n')   # un módulo dentro\n\n"
             "if '.' not in sys.path:\n"
             "    sys.path.insert(0, '.')                  # otra vez, la carpeta actual\n"
             "from tienda import precios                   # paquete.modulo\n"
             "print(precios.IVA)                           # 0.21\n"
             "```\n"
-            "`__init__.py` puede estar vacio: su trabajo es decir *esta carpeta es\n"
+            "`__init__.py` puede estar vacío: su trabajo es decir *esta carpeta es\n"
             "un paquete, no una carpeta cualquiera*. Con eso, `tienda.precios` es\n"
             "una ruta de import como cualquier otra.\n\n"
             "## El guard `if __name__ == '__main__'`\n"
             "Cuando Python ejecuta un archivo directamente le pone a la variable\n"
             "`__name__` el valor `'__main__'`. Cuando ese mismo archivo se\n"
-            "importa desde otro, `__name__` pasa a ser el nombre del modulo\n"
-            "(`'utils'`). Por eso el codigo de prueba se protege:\n\n"
+            "importa desde otro, `__name__` pasa a ser el nombre del módulo\n"
+            "(`'utils'`). Por eso el código de prueba se protege:\n\n"
             "```python\n"
-            "def normalizar(texto):                 # lo util del modulo: esto se importa\n"
+            "def normalizar(texto):                 # lo útil del módulo: esto se importa\n"
             "    return texto.strip().lower()\n\n"
             "if __name__ == '__main__':             # True solo si ejecutas ESTE archivo\n"
             "    # solo corre si ejecutas ESTE archivo, no al importarlo\n"
             "    print(normalizar('  HOLA  '))\n"
             "```\n"
-            "Sin el guard, importar `utils` ejecutaria tambien sus pruebas.\n\n"
-            "> **Nota honesta sobre el editor de PyCode**: este patron no lo\n"
-            "> puedes comprobar aqui. El editor ejecuta tu codigo en un namespace\n"
-            "> propio donde `__name__` vale `'builtins'`, asi que el bloque del\n"
-            "> guard nunca entra. Es una limitacion del sandbox del navegador, no\n"
-            "> de tu codigo: en un Python normal funciona como esta descrito.\n"
-            "> Preferimos decirtelo a que te vuelvas loco buscando por que no\n"
+            "Sin el guard, importar `utils` ejecutaría también sus pruebas.\n\n"
+            "> **Nota honesta sobre el editor de PyCode**: este patrón no lo\n"
+            "> puedes comprobar aquí. El editor ejecuta tu código en un namespace\n"
+            "> propio donde `__name__` vale `'builtins'`, así que el bloque del\n"
+            "> guard nunca entra. Es una limitación del sandbox del navegador, no\n"
+            "> de tu código: en un Python normal funciona como está descrito.\n"
+            "> Preferimos decírtelo a que te vuelvas loco buscando por qué no\n"
             "> imprime nada.\n\n"
             "## Entornos virtuales y pip\n"
-            "La libreria estandar no lo trae todo: pandas, requests o pytest se\n"
+            "La librería estándar no lo trae todo: pandas, requests o pytest se\n"
             "instalan con `pip`. El problema es que instalarlos *en el sistema*\n"
-            "mezcla las dependencias de todos tus proyectos, y un dia uno necesita\n"
-            "una version que rompe a otro. La solucion es un **entorno virtual**:\n"
+            "mezcla las dependencias de todos tus proyectos, y un día uno necesita\n"
+            "una versión que rompe a otro. La solución es un **entorno virtual**:\n"
             "una carpeta con su propio Python y sus propios paquetes.\n\n"
             "```\n"
             "python -m venv .venv          # crea el entorno en la carpeta .venv\n"
@@ -20084,29 +20084,29 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "pip freeze > requirements.txt # deja escrito que versiones usas\n"
             "pip install -r requirements.txt   # y otro reproduce tu entorno con eso\n"
             "```\n"
-            "Esas lineas no son Python: van en la terminal, no en el editor. Aqui\n"
+            "Esas líneas no son Python: van en la terminal, no en el editor. Aquí\n"
             "no las puedes probar -el navegador no tiene terminal ni pip-, pero\n"
             "son el primer paso de cualquier proyecto real, y `requirements.txt`\n"
-            "es lo que hace que tu codigo funcione tambien en el ordenador de\n"
+            "es lo que hace que tu código funcione también en el ordenador de\n"
             "otro.\n\n"
             "## Errores comunes\n"
-            "- `ModuleNotFoundError` con un archivo que existe: no esta en\n"
-            "  `sys.path`. O lo anades, o ejecutas desde la carpeta que lo\n"
+            "- `ModuleNotFoundError` con un archivo que existe: no está en\n"
+            "  `sys.path`. O lo añades, o ejecutas desde la carpeta que lo\n"
             "  contiene.\n"
-            "- Llamar a tu archivo como uno del estandar (`math.py`, `json.py`,\n"
+            "- Llamar a tu archivo como uno del estándar (`math.py`, `json.py`,\n"
             "  `random.py`). El tuyo gana y tapa al de verdad, con errores\n"
-            "  absurdos despues.\n"
-            "- Editar un modulo y no ver el cambio: es el cache de `sys.modules`.\n"
+            "  absurdos después.\n"
+            "- Editar un módulo y no ver el cambio: es el cache de `sys.modules`.\n"
             "  `sys.modules.pop('nombre', None)` antes de volver a importar.\n"
             "- `from modulo import *`. Trae todos los nombres de golpe y pisa los\n"
-            "  tuyos sin avisar; ademas, quien lea el codigo no sabe de donde sale\n"
+            "  tuyos sin avisar; además, quien lea el código no sabe de donde sale\n"
             "  cada cosa.\n"
             "- Instalar con `pip` sin entorno virtual. Funciona hoy y rompe el mes\n"
-            "  que viene, cuando otro proyecto necesite otra version.\n"
+            "  que viene, cuando otro proyecto necesite otra versión.\n"
             "- Poner los `import` en mitad del archivo. Van arriba, todos juntos:\n"
-            "  asi se ve de un vistazo de que depende el modulo.\n\n"
+            "  así se ve de un vistazo de qué depende el módulo.\n\n"
             "## Resumen\n"
-            "- Un modulo es un archivo `.py`; `import modulo` lo trae entero y\n"
+            "- Un módulo es un archivo `.py`; `import modulo` lo trae entero y\n"
             "  `from modulo import nombre` trae una pieza.\n"
             "- `import modulo as alias` renombra; los import van arriba.\n"
             "- `sys.path` es donde Python busca, y `sys.modules` es lo que ya\n"
@@ -20114,8 +20114,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Un paquete es una carpeta con `__init__.py`, y se importa como\n"
             "  `paquete.modulo`.\n"
             "- `__name__` vale `'__main__'` solo si ejecutas el archivo\n"
-            "  directamente; por eso el guard protege el codigo de prueba.\n"
-            "- Un entorno virtual (`python -m venv .venv`) aisla las dependencias\n"
+            "  directamente; por eso el guard protege el código de prueba.\n"
+            "- Un entorno virtual (`python -m venv .venv`) aísla las dependencias\n"
             "  del proyecto, y `requirements.txt` las deja reproducibles.\n"
         ),
         difficulty="advanced",
@@ -20125,31 +20125,31 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         prerequisites_titles=["POO en Python"],
         exercises=[
             ExerciseTemplate(
-                title="Importar de la libreria estandar",
-                description="Usar un modulo que ya viene con Python.",
+                title="Importar de la librería estándar",
+                description="Usar un módulo que ya viene con Python.",
                 instructions=(
-                    "Importa el modulo `math` y guarda:\n\n"
-                    "- `raiz`: la raiz cuadrada de 144 con `math.sqrt`.\n"
+                    "Importa el módulo `math` y guarda:\n\n"
+                    "- `raiz`: la raíz cuadrada de 144 con `math.sqrt`.\n"
                     "- `entero`: el 7.9 redondeado hacia abajo con `math.floor`.\n\n"
-                    "Despues imprime los dos, en ese orden y uno por linea."
+                    "Después imprime los dos, en ese orden y uno por línea."
                 ),
-                starter_code="# TODO: importa math y calcula raiz y entero\n",
+                starter_code="# TODO: importa math y calcula raíz y entero\n",
                 hints=[
-                    "El import va en la primera linea: import math.",
+                    "El import va en la primera línea: import math.",
                     "raiz = math.sqrt(144) y entero = math.floor(7.9).",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "raiz y entero salen de math",
+                        "name": "raíz y entero salen de math",
                         "code": (
                             "assert raiz == 12.0, f'raiz vale {raiz!r}'\n"
                             "assert entero == 7, f'entero vale {entero!r}'"
                         ),
                     },
                     {
-                        "name": "se importo el modulo, no se escribio el numero",
+                        "name": "se importó el módulo, no se escribió el número",
                         "code": (
                             "import types\n"
                             "assert isinstance(math, types.ModuleType), "
@@ -20172,23 +20172,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Sin usar `import math` a secas:\n\n"
                     "- trae solo `pi` con `from math import pi` y guarda en "
-                    "`area` el area de un circulo de radio 2 (`pi * radio ** 2`), "
+                    "`area` el área de un círculo de radio 2 (`pi * radio ** 2`), "
                     "redondeada a 2 decimales;\n"
                     "- importa `json` con el alias `j` y guarda en `texto` el "
                     "resultado de `j.dumps({'ok': True})`.\n\n"
-                    "Imprime `area` y `texto`, uno por linea."
+                    "Imprime `area` y `texto`, uno por línea."
                 ),
-                starter_code="radio = 2\n# TODO: los dos imports, area y texto\n",
+                starter_code="radio = 2\n# TODO: los dos imports, área y texto\n",
                 hints=[
                     "from math import pi trae el nombre pi directamente, sin math. delante.",
                     "area = round(pi * radio ** 2, 2)",
-                    "import json as j, y despues texto = j.dumps({'ok': True}).",
+                    "import json as j, y después texto = j.dumps({'ok': True}).",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "el area usa pi y sale redondeada",
+                        "name": "el área usa pi y sale redondeada",
                         "code": (
                             "assert area == 12.57, f'area vale {area!r}'\n"
                             "from math import pi as _pi\n"
@@ -20221,23 +20221,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Tu primer modulo",
+                title="Tu primer módulo",
                 description="Escribir un archivo .py y usarlo desde otro.",
                 instructions=(
-                    "Escribe un modulo `saludos.py` que contenga UNA funcion, "
+                    "Escribe un módulo `saludos.py` que contenga UNA función, "
                     "`hola(nombre)`, que devuelva `Hola, <nombre>!`.\n\n"
-                    "El starter ya prepara el terreno (borra el cache y anade la "
-                    "carpeta a `sys.path`): tu pones el contenido del archivo y el "
-                    "`import saludos` al final. Despues imprime "
+                    "El starter ya prepara el terreno (borra el cache y añade la "
+                    "carpeta a `sys.path`): tú pones el contenido del archivo y el "
+                    "`import saludos` al final. Después imprime "
                     "`saludos.hola('Ana')`.\n\n"
-                    "La funcion tiene que vivir dentro de `saludos.py`, no aqui."
+                    "La función tiene que vivir dentro de `saludos.py`, no aquí."
                 ),
                 starter_code=(
                     "from pathlib import Path\n"
                     "import sys\n\n"
-                    "sys.modules.pop('saludos', None)   # olvida la version anterior\n\n"
+                    "sys.modules.pop('saludos', None)   # olvida la versión anterior\n\n"
                     "Path('saludos.py').write_text(\n"
-                    "    # TODO: el contenido del modulo, como texto\n"
+                    "    # TODO: el contenido del módulo, como texto\n"
                     "    ''\n"
                     ")\n\n"
                     "if '.' not in sys.path:\n"
@@ -20245,11 +20245,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "# TODO: importa saludos y usa hola('Ana')\n"
                 ),
                 hints=[
-                    "El contenido es un texto con el codigo dentro: "
+                    "El contenido es un texto con el código dentro: "
                     "\"def hola(nombre):\\n    return f'Hola, {nombre}!'\\n\".",
-                    "Cuidado con los saltos de linea (\\n) y con la indentacion de las "
+                    "Cuidado con los saltos de línea (\\n) y con la indentación de las "
                     "cuatro espacios dentro del texto.",
-                    "Al final: import saludos y despues print(saludos.hola('Ana')).",
+                    "Al final: import saludos y después print(saludos.hola('Ana')).",
                 ],
                 difficulty="medium",
                 points=15,
@@ -20260,21 +20260,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "from pathlib import Path\n"
                             "assert Path('saludos.py').exists(), 'no creaste saludos.py'\n"
                             "assert 'def hola' in Path('saludos.py').read_text(), "
-                            "'saludos.py esta vacio: el contenido del modulo va dentro del write_text'"
+                            "'saludos.py está vacío: el contenido del módulo va dentro del write_text'"
                         ),
                     },
                     {
-                        "name": "la funcion vive en el modulo y saluda",
+                        "name": "la función vive en el módulo y saluda",
                         "code": (
                             "assert saludos.hola('Ana') == 'Hola, Ana!', "
-                            "f\"hola('Ana') devolvio {saludos.hola('Ana')!r}\"\n"
+                            "f\"hola('Ana') devolvió {saludos.hola('Ana')!r}\"\n"
                             "assert saludos.hola('Luis') == 'Hola, Luis!'"
                         ),
                     },
                     {
-                        "name": "hola no esta suelta en el archivo principal",
+                        "name": "hola no está suelta en el archivo principal",
                         "code": (
-                            "assert callable(saludos.hola), 'saludos.hola no es una funcion'\n"
+                            "assert callable(saludos.hola), 'saludos.hola no es una función'\n"
                             "assert 'hola' not in globals(), "
                             "'hola tiene que vivir dentro de saludos.py'"
                         ),
@@ -20289,13 +20289,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Traer solo una funcion",
+                title="Traer solo una función",
                 description="from tu_modulo import lo_que_necesitas.",
                 instructions=(
                     "Escribe `medidas.py` con dos funciones, `area(base, altura)` "
                     "(base por altura) y `perimetro(base, altura)` (el doble de la "
                     "suma).\n\n"
-                    "Despues traelas con `from medidas import area, perimetro` -sin "
+                    "Después tráelas con `from medidas import area, perimetro` -sin "
                     "`import medidas`- y guarda `a = area(3, 4)` y "
                     "`p = perimetro(3, 4)`."
                 ),
@@ -20309,11 +20309,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ")\n\n"
                     "if '.' not in sys.path:\n"
                     "    sys.path.insert(0, '.')\n\n"
-                    "# TODO: from medidas import area, perimetro  y despues a y p\n"
+                    "# TODO: from medidas import area, perímetro  y después a y p\n"
                 ),
                 hints=[
-                    "Las dos funciones van en el mismo texto, separadas por un salto de linea.",
-                    "El perimetro es 2 * (base + altura).",
+                    "Las dos funciones van en el mismo texto, separadas por un salto de línea.",
+                    "El perímetro es 2 * (base + altura).",
                     "Con from ... import, las funciones quedan disponibles por su nombre: "
                     "area(3, 4), sin medidas. delante.",
                     "a = area(3, 4) y p = perimetro(3, 4).",
@@ -20322,7 +20322,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "el modulo existe y tiene las dos funciones",
+                        "name": "el módulo existe y tiene las dos funciones",
                         "code": (
                             "import importlib\n"
                             "m = importlib.import_module('medidas')\n"
@@ -20348,26 +20348,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Refactor a modulo",
-                description="Saca las funciones a su propio modulo y consumelas importandolas.",
+                title="Refactor a módulo",
+                description="Saca las funciones a su propio módulo y consúmelas importándolas.",
                 instructions=(
-                    "Crea un modulo `utils.py` con dos funciones y usalo desde "
+                    "Crea un módulo `utils.py` con dos funciones y úsalo desde "
                     "este archivo:\n\n"
                     "- `normalizar(texto)`: devuelve el texto sin espacios a los "
-                    "lados y en minusculas.\n"
+                    "lados y en minúsculas.\n"
                     "- `es_valido(texto)`: devuelve True si el texto normalizado "
-                    "no esta vacio.\n\n"
+                    "no está vacío.\n\n"
                     "Escribe el archivo con `Path('utils.py').write_text(...)`, "
-                    "anade `'.'` a `sys.path` e importalo con `import utils`. Las "
-                    "funciones deben vivir DENTRO de utils.py: aqui solo se "
+                    "añade `'.'` a `sys.path` e impórtalo con `import utils`. Las "
+                    "funciones deben vivir DENTRO de utils.py: aquí solo se "
                     "importan, no se definen."
                 ),
                 starter_code=(
                     "from pathlib import Path\n"
                     "import sys\n\n"
-                    "# Python cachea en sys.modules los modulos ya importados. Sin\n"
-                    "# esta linea, si corriges utils.py y vuelves a ejecutar,\n"
-                    "# seguirias usando la version vieja.\n"
+                    "# Python cachea en sys.modules los módulos ya importados. Sin\n"
+                    "# esta línea, si corriges utils.py y vuelves a ejecutar,\n"
+                    "# seguirias usando la versión vieja.\n"
                     "sys.modules.pop('utils', None)\n\n"
                     "Path('utils.py').write_text(\n"
                     "    # TODO: el contenido de utils.py, como texto\n"
@@ -20378,9 +20378,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "import utils\n"
                 ),
                 hints=[
-                    "El contenido de utils.py es un string; cuida los saltos de linea.",
-                    "sys.path.insert(0, '.') hace que Python busque modulos en el directorio actual.",
-                    "es_valido puede apoyarse en normalizar: las dos viven en el mismo modulo.",
+                    "El contenido de utils.py es un string; cuida los saltos de línea.",
+                    "sys.path.insert(0, '.') hace que Python busque módulos en el directorio actual.",
+                    "es_valido puede apoyarse en normalizar: las dos viven en el mismo módulo.",
                     "Si editas utils.py y no ves el cambio, es el cache: sys.modules.pop('utils', None).",
                 ],
                 difficulty="hard",
@@ -20392,23 +20392,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "from pathlib import Path\n"
                             "assert Path('utils.py').exists(), 'no creaste el archivo utils.py'\n"
                             "assert 'def normalizar' in Path('utils.py').read_text(), "
-                            "'utils.py esta vacio: el codigo va dentro del write_text'"
+                            "'utils.py está vacío: el código va dentro del write_text'"
                         ),
                     },
                     {
-                        "name": "utils es un modulo de verdad, cargado desde tu archivo",
+                        "name": "utils es un módulo de verdad, cargado desde tu archivo",
                         "code": (
                             "import types\n"
                             "assert isinstance(utils, types.ModuleType), "
-                            "'utils deberia ser un modulo importado'\n"
+                            "'utils debería ser un módulo importado'\n"
                             "assert utils.__file__.endswith('utils.py'), "
                             "f'utils viene de {utils.__file__}'\n"
                             "assert hasattr(utils, 'normalizar') and hasattr(utils, 'es_valido'), "
-                            "'el modulo se importa pero esta vacio'"
+                            "'el módulo se importa pero está vacío'"
                         ),
                     },
                     {
-                        "name": "normalizar y es_valido viven dentro del modulo",
+                        "name": "normalizar y es_valido viven dentro del módulo",
                         "code": (
                             "assert utils.normalizar('  HOLA  ') == 'hola'\n"
                             "assert utils.es_valido('x') is True\n"
@@ -20416,9 +20416,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "las funciones NO estan sueltas en el archivo principal",
+                        "name": "las funciones NO están sueltas en el archivo principal",
                         "code": (
-                            "assert callable(utils.normalizar), 'utils.normalizar no es una funcion'\n"
+                            "assert callable(utils.normalizar), 'utils.normalizar no es una función'\n"
                             "assert 'normalizar' not in globals(), "
                             "'normalizar debe vivir en utils.py, no en el archivo principal'"
                         ),
@@ -20427,18 +20427,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Un paquete de verdad",
-                description="El pipeline: una carpeta, __init__.py, dos modulos y sus imports.",
+                description="El pipeline: una carpeta, __init__.py, dos módulos y sus imports.",
                 instructions=(
                     "Monta un paquete llamado `tienda` con esta forma:\n\n"
-                    "    tienda/__init__.py    (vacio)\n"
+                    "    tienda/__init__.py    (vacío)\n"
                     "    tienda/precios.py     IVA = 0.21 y con_iva(precio)\n"
                     "    tienda/textos.py      etiqueta(nombre, precio)\n\n"
                     "- `con_iva(precio)`: devuelve el precio con el IVA aplicado, "
                     "redondeado a 2 decimales. Usa la constante `IVA` del propio "
-                    "modulo.\n"
+                    "módulo.\n"
                     "- `etiqueta(nombre, precio)`: devuelve el texto "
                     "`<nombre>: <precio> EUR`.\n\n"
-                    "Despues importa los dos modulos del paquete, guarda "
+                    "Después importa los dos módulos del paquete, guarda "
                     "`total = precios.con_iva(100)` y "
                     "`linea = textos.etiqueta('mesa', total)`, e imprime `linea`."
                 ),
@@ -20446,15 +20446,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "from pathlib import Path\n"
                     "import sys\n\n"
                     "for _m in ('tienda', 'tienda.precios', 'tienda.textos'):\n"
-                    "    sys.modules.pop(_m, None)   # el cache tambien afecta a los paquetes\n\n"
+                    "    sys.modules.pop(_m, None)   # el cache también afecta a los paquetes\n\n"
                     "Path('tienda').mkdir(exist_ok=True)\n"
                     "# TODO: __init__.py, precios.py y textos.py\n\n"
                     "if '.' not in sys.path:\n"
                     "    sys.path.insert(0, '.')\n\n"
-                    "# TODO: importa los dos modulos, calcula total y linea, e imprime\n"
+                    "# TODO: importa los dos módulos, calcula total y línea, e imprime\n"
                 ),
                 hints=[
-                    "El __init__.py va vacio: Path('tienda/__init__.py').write_text('').",
+                    "El __init__.py va vacío: Path('tienda/__init__.py').write_text('').",
                     "En precios.py: primero IVA = 0.21 y debajo "
                     "def con_iva(precio): return round(precio * (1 + IVA), 2).",
                     "En textos.py: def etiqueta(nombre, precio): return f'{nombre}: {precio} EUR'.",
@@ -20470,11 +20470,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert Path('tienda/__init__.py').exists(), "
                             "'sin __init__.py la carpeta no es un paquete'\n"
                             "assert Path('tienda/precios.py').exists() and "
-                            "Path('tienda/textos.py').exists(), 'faltan modulos dentro'"
+                            "Path('tienda/textos.py').exists(), 'faltan módulos dentro'"
                         ),
                     },
                     {
-                        "name": "precios.con_iva usa la constante IVA del modulo",
+                        "name": "precios.con_iva usa la constante IVA del módulo",
                         "code": (
                             "import importlib\n"
                             "p = importlib.import_module('tienda.precios')\n"
@@ -20484,7 +20484,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "textos.etiqueta arma la linea",
+                        "name": "textos.etiqueta arma la línea",
                         "code": (
                             "import importlib\n"
                             "t = importlib.import_module('tienda.textos')\n"
@@ -20493,7 +20493,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "total y linea salen de los modulos del paquete",
+                        "name": "total y línea salen de los módulos del paquete",
                         "code": (
                             "assert total == 121.0, f'total vale {total!r}'\n"
                             "assert linea == 'mesa: 121.0 EUR', f'linea vale {linea!r}'"
@@ -20517,26 +20517,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "pytest.raises y como saber si un test sirve para algo."
         ),
         content=(
-            "## Por que escribir tests\n"
-            "Un test no esta para demostrar que tu codigo funciona hoy: esta para\n"
-            "que puedas **cambiarlo manana sin miedo**. Sin tests, tocar una\n"
-            "funcion que ya funcionaba es una apuesta; con tests, el programa te\n"
+            "## Por qué escribir tests\n"
+            "Un test no está para demostrar que tu código funciona hoy: está para\n"
+            "que puedas **cambiarlo mañana sin miedo**. Sin tests, tocar una\n"
+            "función que ya funcionaba es una apuesta; con tests, el programa te\n"
             "avisa en dos segundos de lo que has roto. Es la diferencia entre un\n"
             "proyecto que crece y uno que se congela porque nadie se atreve a\n"
             "tocarlo.\n\n"
-            "## Un test es una funcion que afirma\n"
+            "## Un test es una función que afirma\n"
             "```python\n"
-            "def doble(n):                 # la funcion que queremos probar\n"
+            "def doble(n):                 # la función que queremos probar\n"
             "    return n * 2\n\n"
-            "def test_doble():             # por convencion, el nombre empieza por test_\n"
+            "def test_doble():             # por convención, el nombre empieza por test_\n"
             "    assert doble(3) == 6      # si la afirmacion es falsa, el test falla\n"
             "    assert doble(0) == 0      # varios asserts en el mismo test: perfecto\n\n"
-            "test_doble()                  # aqui lo llamamos a mano...\n"
-            "print('paso')                 # paso  -> si llega aqui, no salto ningun assert\n"
+            "test_doble()                  # aquí lo llamamos a mano...\n"
+            "print('paso')                 # paso  -> si llega aquí, no salto ningún assert\n"
             "```\n"
-            "En un proyecto de verdad no los llamas tu: `pytest` recorre los\n"
+            "En un proyecto de verdad no los llamas tú: `pytest` recorre los\n"
             "archivos, encuentra las funciones que empiezan por `test_` y las\n"
-            "ejecuta todas. En este editor no hay terminal, asi que los llamamos a\n"
+            "ejecuta todas. En este editor no hay terminal, así que los llamamos a\n"
             "mano; lo que escribes es exactamente igual.\n\n"
             "## assert, y el mensaje que te ahorra el rato\n"
             "```python\n"
@@ -20549,24 +20549,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "`assert condicion, mensaje` es todo lo que hace falta. El mensaje es\n"
             "opcional pero se agradece: cuando un test falla dentro de seis meses,\n"
-            "`valor era 5` te dice mas que un `AssertionError` pelado.\n\n"
+            "`valor era 5` te dice más que un `AssertionError` pelado.\n\n"
             "## Casos borde: donde se rompen los programas\n"
             "```python\n"
-            "def descuento(precio, pct):          # el codigo a probar\n"
+            "def descuento(precio, pct):          # el código a probar\n"
             "    return precio * (100 - pct) / 100\n\n"
             "def test_descuento():                # un test, tres casos\n"
             "    assert descuento(100, 10) == 90.0    # el caso normal\n"
             "    assert descuento(100, 0) == 100.0    # borde: sin descuento\n"
             "    assert descuento(100, 100) == 0.0    # borde: todo gratis\n\n"
-            "test_descuento()                     # si algun assert falla, salta aqui\n"
+            "test_descuento()                     # si algún assert falla, salta aquí\n"
             "print('paso')                            # paso\n"
             "```\n"
             "El caso normal casi nunca es el que falla. Los que fallan son el\n"
-            "cero, la lista vacia, el numero negativo, el maximo y el minimo. Al\n"
-            "escribir un test, la pregunta util es *cual es el valor mas raro que\n"
+            "cero, la lista vacía, el número negativo, el máximo y el mínimo. Al\n"
+            "escribir un test, la pregunta útil es *cuál es el valor más raro que\n"
             "esto puede recibir*.\n\n"
             "## pytest.raises: comprobar que algo falla\n"
-            "A veces lo correcto **es** fallar: si le pides la raiz de un\n"
+            "A veces lo correcto **es** fallar: si le pides la raíz de un\n"
             "negativo, quieres un error, no un resultado inventado.\n"
             "```python\n"
             "import pytest                         # raises vive en pytest\n\n"
@@ -20580,27 +20580,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "test_raiz_negativa()                  # pasa: raiz(-1) lanzo ValueError\n"
             "print('paso')                         # paso\n"
             "```\n"
-            "Sin `pytest.raises` tendrias que montar un `try/except` con un `else`\n"
-            "que lance `AssertionError`. Hace lo mismo, en una linea y leyendose.\n\n"
+            "Sin `pytest.raises` tendrías que montar un `try/except` con un `else`\n"
+            "que lance `AssertionError`. Hace lo mismo, en una línea y leyéndose.\n\n"
             "## Un test que no puede fallar no sirve de nada\n"
             "```python\n"
-            "def suma(a, b):                # la funcion, correcta\n"
+            "def suma(a, b):                # la función, correcta\n"
             "    return a + b\n\n"
             "def test_flojo():              # el test, inutil\n"
             "    suma(2, 3)                 # llama, pero no afirma nada: pasa SIEMPRE\n\n"
-            "def test_bueno():              # el test, util\n"
-            "    assert suma(2, 3) == 5     # este si se entera si suma se rompe\n\n"
+            "def test_bueno():              # el test, útil\n"
+            "    assert suma(2, 3) == 5     # este sí se entera si suma se rompe\n\n"
             "test_flojo()                   # pasa\n"
             "test_bueno()                   # pasa, pero por un motivo distinto\n"
             "print('los dos pasan')         # los dos pasan  <- y uno de ellos miente\n"
             "```\n"
-            "La forma de saber si un test sirve es **romper la funcion a\n"
-            "proposito** y comprobar que el test se entera. Si sigue pasando, el\n"
+            "La forma de saber si un test sirve es **romper la función a\n"
+            "propósito** y comprobar que el test se entera. Si sigue pasando, el\n"
             "test no comprueba nada. Eso tiene nombre -*mutation testing*- y es\n"
-            "exactamente lo que hacen los tests ocultos de esta leccion con tu\n"
-            "codigo.\n\n"
-            "## Como se organiza en un proyecto de verdad\n"
-            "Los tests viven en archivos `test_*.py`, al lado del codigo o en una\n"
+            "exactamente lo que hacen los tests ocultos de esta lección con tu\n"
+            "código.\n\n"
+            "## Cómo se organiza en un proyecto de verdad\n"
+            "Los tests viven en archivos `test_*.py`, al lado del código o en una\n"
             "carpeta `tests/`, y se lanzan con `pytest -q` desde la terminal.\n"
             "Cuando el mismo test se repite con datos distintos, se parametriza:\n"
             "```python\n"
@@ -20610,35 +20610,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    assert entrada * 2 == esperado         # una por cada par de la lista\n"
             "```\n"
             "> **Nota honesta sobre el editor**: este es de los pocos ejemplos que\n"
-            "> aqui no puedes ejecutar. Un test parametrizado no se puede llamar a\n"
+            "> aquí no puedes ejecutar. Un test parametrizado no se puede llamar a\n"
             "> mano -le faltan los argumentos que le inyecta pytest-, y en este\n"
-            "> sandbox no hay terminal donde correr `pytest -q`. Se ensena porque\n"
+            "> sandbox no hay terminal donde correr `pytest -q`. Se enseña porque\n"
             "> lo vas a ver en cualquier proyecto real, pero los ejercicios de\n"
             "> abajo usan tests normales.\n\n"
             "## Errores comunes\n"
-            "- Un test sin `assert`. Llama a la funcion, no comprueba nada y pasa\n"
+            "- Un test sin `assert`. Llama a la función, no comprueba nada y pasa\n"
             "  siempre. Es peor que no tener test: da confianza falsa.\n"
             "- Probar solo el caso bonito. `sumar(2, 3)` funciona en todas las\n"
             "  implementaciones rotas imaginables; el cero y los negativos no.\n"
             "- Comprobar un error con `try/except` y olvidar el `else`. Si la\n"
-            "  funcion **no** lanza, el `except` no entra y el test pasa igual.\n"
+            "  función **no** lanza, el `except` no entra y el test pasa igual.\n"
             "  Por eso existe `pytest.raises`.\n"
             "- Que un test dependa de otro (o del orden). Cada test se levanta\n"
             "  solo: si necesita datos, se los prepara el.\n"
-            "- Tests que repiten el bug del codigo. Si calculas el resultado\n"
-            "  esperado con la misma formula que usa la funcion, el test aprueba\n"
-            "  la formula equivocada. Los numeros esperados se escriben a mano.\n"
-            "- No ejecutar nunca el test viendolo fallar. Un test que solo has\n"
+            "- Tests que repiten el bug del código. Si calculas el resultado\n"
+            "  esperado con la misma fórmula que usa la función, el test aprueba\n"
+            "  la fórmula equivocada. Los números esperados se escriben a mano.\n"
+            "- No ejecutar nunca el test viéndolo fallar. Un test que solo has\n"
             "  visto en verde puede estar comprobando otra cosa.\n\n"
             "## Resumen\n"
-            "- Un test es una funcion `test_*` con uno o varios `assert`.\n"
+            "- Un test es una función `test_*` con uno o varios `assert`.\n"
             "- `assert condicion, mensaje` -el mensaje se lee cuando falla.\n"
-            "- Los casos borde (cero, vacio, negativo, maximo) son los que pillan\n"
+            "- Los casos borde (cero, vacío, negativo, máximo) son los que pillan\n"
             "  los bugs.\n"
             "- `with pytest.raises(ValueError):` comprueba que algo falla como\n"
             "  debe.\n"
-            "- Un test que pasa aunque rompas la funcion no comprueba nada:\n"
-            "  rompela a proposito para saberlo.\n"
+            "- Un test que pasa aunque rompas la función no comprueba nada:\n"
+            "  rómpela a propósito para saberlo.\n"
             "- En un proyecto real, archivos `test_*.py`, `pytest -q`, y\n"
             "  `@pytest.mark.parametrize` para repetir el mismo test con datos\n"
             "  distintos.\n"
@@ -20647,16 +20647,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         category="testing",
         order=10,
         estimated_duration=55,
-        prerequisites_titles=["Modulos, Paquetes y Entornos"],
+        prerequisites_titles=["Módulos, Paquetes y Entornos"],
         exercises=[
             ExerciseTemplate(
                 title="Tu primer test",
-                description="Una funcion que ya funciona y un test que lo comprueba.",
+                description="Una función que ya funciona y un test que lo comprueba.",
                 instructions=(
-                    "`triple(n)` ya esta escrita. Escribe `test_triple()` con "
-                    "**dos** asserts -uno con un numero cualquiera y otro con el "
-                    "0- y llamalo al final para verlo pasar.\n\n"
-                    "Los tests ocultos van a romper `triple` a proposito: si tu "
+                    "`triple(n)` ya está escrita. Escribe `test_triple()` con "
+                    "**dos** asserts -uno con un número cualquiera y otro con el "
+                    "0- y llámalo al final para verlo pasar.\n\n"
+                    "Los tests ocultos van a romper `triple` a propósito: si tu "
                     "test no se entera, no cuenta."
                 ),
                 starter_code=(
@@ -20668,7 +20668,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "# TODO: llama a test_triple()\n"
                 ),
                 hints=[
-                    "Un assert compara el resultado con el numero que esperas: "
+                    "Un assert compara el resultado con el número que esperas: "
                     "assert triple(2) == 6.",
                     "El otro es el caso del cero: assert triple(0) == 0.",
                 ],
@@ -20678,7 +20678,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "test_triple existe y pasa",
                         "code": (
-                            "assert callable(test_triple), 'falta la funcion test_triple'\n"
+                            "assert callable(test_triple), 'falta la función test_triple'\n"
                             "import dis\n"
                             "def _comprueba_algo(f):\n"
                             "    ops = {i.opname for i in dis.get_instructions(f)}\n"
@@ -20703,7 +20703,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "tu test tambien cubre el caso del cero",
+                        "name": "tu test también cubre el caso del cero",
                         "code": (
                             "def triple(n):\n"
                             "    return n * 3 if n != 0 else 99\n"
@@ -20722,10 +20722,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Casos borde",
                 description="El cero y los negativos son los que pillan los bugs.",
                 instructions=(
-                    "`es_par(n)` ya esta escrita y es correcta. Escribe "
+                    "`es_par(n)` ya está escrita y es correcta. Escribe "
                     "`test_es_par()` que la compruebe **incluyendo el cero y "
-                    "algun negativo**, y llamalo.\n\n"
-                    "Los tests ocultos la van a sustituir por una version que "
+                    "algún negativo**, y llámalo.\n\n"
+                    "Los tests ocultos la van a sustituir por una versión que "
                     "solo acierta con los positivos. Si tu test solo prueba 2 y "
                     "3, no lo vas a pillar."
                 ),
@@ -20733,14 +20733,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "def es_par(n):\n"
                     "    return n % 2 == 0\n\n\n"
                     "def test_es_par():\n"
-                    "    # TODO: casos normales, el cero y algun negativo\n"
+                    "    # TODO: casos normales, el cero y algún negativo\n"
                     "    ...\n\n\n"
                     "# TODO: llama a test_es_par()\n"
                 ),
                 hints=[
                     "es_par(4) es True y es_par(7) es False.",
                     "El cero es par: assert es_par(0) is True.",
-                    "Y los negativos tambien cuentan: es_par(-2) es True.",
+                    "Y los negativos también cuentan: es_par(-2) es True.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -20748,7 +20748,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "test_es_par existe y pasa",
                         "code": (
-                            "assert callable(test_es_par), 'falta la funcion test_es_par'\n"
+                            "assert callable(test_es_par), 'falta la función test_es_par'\n"
                             "import dis\n"
                             "def _comprueba_algo(f):\n"
                             "    ops = {i.opname for i in dis.get_instructions(f)}\n"
@@ -20759,7 +20759,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "tu test pilla la version que falla con el cero y los negativos",
+                        "name": "tu test pilla la versión que falla con el cero y los negativos",
                         "code": (
                             "def es_par(n):\n"
                             "    return n > 0 and n % 2 == 0\n"
@@ -20778,9 +20778,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Comprobar que falla",
                 description="pytest.raises para los casos en los que lo correcto es un error.",
                 instructions=(
-                    "`edad_valida(edad)` devuelve la edad si esta entre 0 y 120, y "
+                    "`edad_valida(edad)` devuelve la edad si está entre 0 y 120, y "
                     "lanza `ValueError` si no.\n\n"
-                    "Escribe dos tests y llamalos:\n\n"
+                    "Escribe dos tests y llámalos:\n\n"
                     "- `test_edad_valida()`: comprueba con asserts que las edades "
                     "buenas se devuelven tal cual.\n"
                     "- `test_edad_invalida()`: comprueba con "
@@ -20801,7 +20801,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "El primero es un assert normal: assert edad_valida(30) == 30.",
-                    "Prueba tambien los bordes que SI valen: 0 y 120.",
+                    "Prueba también los bordes que SI valen: 0 y 120.",
                     "El segundo lleva dentro:\n"
                     "    with pytest.raises(ValueError):\n"
                     "        edad_valida(-1)",
@@ -20858,14 +20858,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="El test manda",
-                description="Aqui el test ya esta escrito: la funcion la pones tu.",
+                description="Aquí el test ya está escrito: la función la pones tú.",
                 instructions=(
-                    "Le damos la vuelta al ejercicio. `test_iniciales()` ya esta "
-                    "escrito y no se toca: es la **especificacion** de lo que "
+                    "Le damos la vuelta al ejercicio. `test_iniciales()` ya está "
+                    "escrito y no se toca: es la **especificación** de lo que "
                     "tiene que hacer `iniciales(nombre_completo)`.\n\n"
-                    "Leelo, escribe la funcion que lo hace pasar y llama al test "
-                    "al final. Asi es como se trabaja cuando el test llega antes "
-                    "que el codigo."
+                    "Léelo, escribe la función que lo hace pasar y llama al test "
+                    "al final. Así es como se trabaja cuando el test llega antes "
+                    "que el código."
                 ),
                 starter_code=(
                     "def iniciales(nombre_completo):\n"
@@ -20879,11 +20879,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "nombre_completo.split() parte por espacios y se come los de sobra.",
-                    "De cada palabra necesitas la primera letra en mayuscula: "
+                    "De cada palabra necesitas la primera letra en mayúscula: "
                     "palabra[0].upper().",
                     "Recorre las palabras con un for y ve juntando letra + '.'.",
-                    "Con 'Sol' solo hay una palabra, asi que sale 'S.': la misma "
-                    "logica sirve, no hace falta un caso aparte.",
+                    "Con 'Sol' solo hay una palabra, así que sale 'S.': la misma "
+                    "lógica sirve, no hace falta un caso aparte.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -20896,7 +20896,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la funcion aguanta otros nombres",
+                        "name": "la función aguanta otros nombres",
                         "code": (
                             "assert iniciales('maria jose ruiz') == 'M.J.R.', "
                             "f\"devolvio {iniciales('maria jose ruiz')!r}\"\n"
@@ -20908,7 +20908,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "name": "no te saltaste el .strip() implicito de split()",
                         "code": (
                             "assert iniciales('   pedro   luis   ') == 'P.L.', "
-                            "'los espacios de sobra no deberian afectar'"
+                            "'los espacios de sobra no deberían afectar'"
                         ),
                     },
                 ],
@@ -20921,10 +20921,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Funciones: `sumar(a, b)`, `restar(a, b)` y `dividir(a, b)`. "
                     "`dividir` debe lanzar `ValueError` si `b` es 0.\n\n"
                     "Tests, con el nombre exacto: `test_sumar`, `test_restar` y "
-                    "`test_dividir_por_cero`. Cada uno comprueba su funcion con "
+                    "`test_dividir_por_cero`. Cada uno comprueba su función con "
                     "`assert`; para el error usa `pytest.raises(ValueError)`.\n\n"
                     "Ojo: un test que pasa siempre no vale. Los tests ocultos "
-                    "rompen tus funciones a proposito y comprueban que TUS tests "
+                    "rompen tus funciones a propósito y comprueban que TUS tests "
                     "se dan cuenta."
                 ),
                 starter_code=(
@@ -20945,9 +20945,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Un test es una funcion normal que empieza por test_ y usa assert.",
+                    "Un test es una función normal que empieza por test_ y usa assert.",
                     "Para comprobar que algo lanza: with pytest.raises(ValueError): dividir(1, 0)",
-                    "Si tu test pasa aunque rompas la funcion, es que no comprueba nada.",
+                    "Si tu test pasa aunque rompas la función, es que no comprueba nada.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -20955,9 +20955,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     {
                         "name": "las tres funciones se comportan",
                         "code": (
-                            "assert sumar(2, 3) == 5, 'sumar(2, 3) deberia dar 5'\n"
-                            "assert restar(5, 2) == 3, 'restar(5, 2) deberia dar 3'\n"
-                            "assert dividir(6, 3) == 2.0, 'dividir(6, 3) deberia dar 2.0'"
+                            "assert sumar(2, 3) == 5, 'sumar(2, 3) debería dar 5'\n"
+                            "assert restar(5, 2) == 3, 'restar(5, 2) debería dar 3'\n"
+                            "assert dividir(6, 3) == 2.0, 'dividir(6, 3) debería dar 2.0'"
                         ),
                     },
                     {
@@ -20993,7 +20993,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "for _n in ('test_sumar', 'test_restar', 'test_dividir_por_cero'):\n"
                             "    _ops = {i.opname for i in dis.get_instructions(globals()[_n])}\n"
                             "    assert 'LOAD_ASSERTION_ERROR' in _ops or 'BEFORE_WITH' in _ops, \\\n"
-                            "        f'{_n} esta vacio'\n"
+                            "        f'{_n} está vacío'\n"
                             "test_sumar()\n"
                             "test_restar()\n"
                             "test_dividir_por_cero()"
@@ -21031,24 +21031,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="La suite del carrito",
-                description="El pipeline: una funcion con validacion y tres tests que la aprietan.",
+                description="El pipeline: una función con validación y tres tests que la aprietan.",
                 instructions=(
                     "Escribe `total(items)`, donde `items` es una lista de pares "
                     "`(precio, cantidad)`:\n\n"
                     "- devuelve la suma de `precio * cantidad` de todos;\n"
-                    "- con la lista vacia devuelve 0;\n"
+                    "- con la lista vacía devuelve 0;\n"
                     "- si alguna cantidad es 0 o negativa, lanza `ValueError`, y "
                     "lo hace **antes** de sumar nada.\n\n"
                     "Y escribe sus tres tests, con estos nombres exactos: "
                     "`test_total`, `test_total_vacio` y `test_total_cantidad_mala` "
-                    "(este ultimo con `pytest.raises`). Llamalos al final.\n\n"
-                    "Los tests ocultos rompen tu funcion de tres maneras distintas "
+                    "(este último con `pytest.raises`). Llámalos al final.\n\n"
+                    "Los tests ocultos rompen tu función de tres maneras distintas "
                     "y comprueban que cada uno de tus tests pilla la suya."
                 ),
                 starter_code=(
                     "import pytest\n\n\n"
                     "def total(items):\n"
-                    "    # TODO: valida primero, suma despues\n"
+                    "    # TODO: valida primero, suma después\n"
                     "    ...\n\n\n"
                     "def test_total():\n"
                     "    ...\n\n\n"
@@ -21060,8 +21060,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Recorre con for precio, cantidad in items: y desempaquetas cada par.",
-                    "La validacion va en su propio recorrido, antes del que suma: "
-                    "asi no dejas medio total calculado.",
+                    "La validación va en su propio recorrido, antes del que suma: "
+                    "así no dejas medio total calculado.",
                     "test_total puede usar [(10, 2), (5, 3)], que suman 35.",
                     "test_total_cantidad_mala: with pytest.raises(ValueError): "
                     "total([(10, 0)]).",
@@ -21070,11 +21070,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "total suma, aguanta la lista vacia y valida",
+                        "name": "total suma, aguanta la lista vacía y valida",
                         "code": (
                             "assert total([(10, 2), (5, 3)]) == 35, "
                             "f'devolvio {total([(10, 2), (5, 3)])!r}'\n"
-                            "assert total([]) == 0, f'con lista vacia devolvio {total([])!r}'\n"
+                            "assert total([]) == 0, f'con lista vacía devolvió {total([])!r}'\n"
                             "try:\n"
                             "    total([(10, 0)])\n"
                             "except ValueError:\n"
@@ -21116,7 +21116,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "test_total_vacio pilla que la lista vacia reviente",
+                        "name": "test_total_vacio pilla que la lista vacía reviente",
                         "code": (
                             "def total(items):\n"
                             "    return items[0][0] * items[0][1]\n"
@@ -21126,7 +21126,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "    pass\n"
                             "else:\n"
                             "    raise AssertionError('test_total_vacio pasa aunque total "
-                            "reviente con la lista vacia')"
+                            "reviente con la lista vacía')"
                         ),
                     },
                     {
@@ -21157,15 +21157,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="NumPy esencial: arrays y broadcasting",
         description="Crear arrays, indexar, hacer slicing y aprovechar broadcasting para operar vectorizado.",
         content=(
-            "## Por que NumPy importa\n"
-            "Python puro es lento haciendo loops sobre numeros porque cada\n"
-            "operacion pasa por el interprete. NumPy guarda los numeros en un\n"
-            "buffer contiguo de memoria y opera en bloque con codigo C/Fortran:\n"
-            "un loop de Python que suma 1 millon de numeros tarda decenas de\n"
+            "## Por qué NumPy importa\n"
+            "Python puro es lento haciendo loops sobre números porque cada\n"
+            "operación pasa por el interprete. NumPy guarda los números en un\n"
+            "buffer contiguo de memoria y opera en bloque con código C/Fortran:\n"
+            "un loop de Python que suma 1 millón de números tarda decenas de\n"
             "milisegundos; `arr.sum()` tarda menos de uno (en una prueba, 70 ms\n"
             "frente a 0,8 ms: unas 85 veces). La cifra exacta depende del equipo.\n"
             "Toda la pila de Data Science y ML (Pandas, scikit-learn, PyTorch)\n"
-            "esta construida encima de arrays NumPy o de sus equivalentes.\n\n"
+            "está construida encima de arrays NumPy o de sus equivalentes.\n\n"
             "## Crear arrays\n"
             "```python\n"
             "import numpy as np\n\n"
@@ -21175,10 +21175,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "rango = np.arange(0, 10, 2)       # [0 2 4 6 8]\n"
             "lin = np.linspace(0, 1, 5)        # 5 numeros equiespaciados\n"
             "```\n"
-            "Cada array tiene **shape** (forma), **dtype** (tipo numerico) y\n"
-            "**ndim** (numero de dimensiones). Inspeccionalos con `a.shape`,\n"
+            "Cada array tiene **shape** (forma), **dtype** (tipo numérico) y\n"
+            "**ndim** (número de dimensiones). Inspecciónalos con `a.shape`,\n"
             "`a.dtype`, `a.ndim`.\n\n"
-            "## Indexacion y slicing\n"
+            "## Indexación y slicing\n"
             "```python\n"
             "a = np.array([10, 20, 30, 40, 50])\n"
             "a[0]       # 10\n"
@@ -21193,7 +21193,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "`m[1, 2]` es fila 1 columna 2, `m[:, 0]` es la primera columna entera.\n\n"
             "## Broadcasting\n"
             "Operaciones entre arrays de shapes distintas funcionan si las\n"
-            "dimensiones son compatibles: NumPy 'estira' la mas pequeña\n"
+            "dimensiones son compatibles: NumPy 'estira' la más pequeña\n"
             "siguiendo la regla **de derecha a izquierda**, las dimensiones\n"
             "deben ser iguales o una de ellas debe ser 1.\n\n"
             "```python\n"
@@ -21202,30 +21202,30 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "matriz + np.array([10, 20, 30])            # suma fila a fila\n"
             "matriz - matriz.mean(axis=0)               # centra por columna\n"
             "```\n"
-            "Esto reemplaza loops anidados y deja el codigo legible.\n\n"
+            "Esto reemplaza loops anidados y deja el código legible.\n\n"
             "## Operaciones vectorizadas vs loop Python\n"
             "Cuando alguien escribe `for i in range(n): a[i] = a[i] * 2` en\n"
-            "NumPy, esta tirando a la basura todo lo que NumPy ofrece. La\n"
-            "forma idiomatica es `a = a * 2`. Lo mismo con condiciones:\n"
-            "en vez de un `for` con `if`, usa una mascara booleana:\n\n"
+            "NumPy, está tirando a la basura todo lo que NumPy ofrece. La\n"
+            "forma idiomática es `a = a * 2`. Lo mismo con condiciones:\n"
+            "en vez de un `for` con `if`, usa una máscara booleana:\n\n"
             "```python\n"
             "negativos = a < 0\n"
             "a[negativos] = 0   # ReLU sin loops\n"
             "```\n\n"
             "## Errores comunes\n"
             "- Confundir `a[i, j]` (NumPy multidim) con `a[i][j]` (Python\n"
-            "  encadenado): el primero es mas rapido y aplica slicing real.\n"
-            "- Modificar una **vista** pensando que es copia: si despues lees\n"
-            "  el original encontraras los cambios.\n"
+            "  encadenado): el primero es más rápido y aplica slicing real.\n"
+            "- Modificar una **vista** pensando que es copia: si después lees\n"
+            "  el original encontrarás los cambios.\n"
             "- Olvidar el `axis=` en agregados: `mean()` sin axis colapsa a un\n"
             "  escalar; con `axis=0` colapsa filas (devuelve una fila), con\n"
             "  `axis=1` colapsa columnas (devuelve una columna).\n\n"
             "## Resumen\n"
             "- NumPy = memoria contigua + operaciones en C. Velocidad real.\n"
             "- Crea con `array`, `zeros`, `ones`, `arange`, `linspace`.\n"
-            "- Indexa con enteros, slices, mascaras booleanas o fancy indexing.\n"
+            "- Indexa con enteros, slices, máscaras booleanas o fancy indexing.\n"
             "- Vectoriza: si vas a escribir un `for` para mutar un array,\n"
-            "  primero piensa si broadcasting o una mascara lo hacen mejor.\n"
+            "  primero piensa si broadcasting o una máscara lo hacen mejor.\n"
         ),
         difficulty="intermediate",
         category="numpy",
@@ -21240,13 +21240,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Define `pares` como un array NumPy de los enteros pares desde 0 "
                     "hasta 20 inclusive. Usa `np.arange` con el paso adecuado en una "
-                    "sola linea. No uses loops."
+                    "sola línea. No uses loops."
                 ),
                 starter_code=(
-                    "import numpy as np\n\n" "# Define `pares` aqui:\n" "pares = None\n"
+                    "import numpy as np\n\n" "# Define `pares` aquí:\n" "pares = None\n"
                 ),
                 hints=[
-                    "np.arange(start, stop, step) -- stop es exclusivo, asi que apunta a 21.",
+                    "np.arange(start, stop, step) -- stop es exclusivo, así que apunta a 21.",
                     "Los pares empiezan en 0 y van de 2 en 2.",
                 ],
                 difficulty="easy",
@@ -21322,12 +21322,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="ReLU sin loops",
-                description="Aplica una mascara booleana para poner en cero los valores negativos.",
+                description="Aplica una máscara booleana para poner en cero los valores negativos.",
                 instructions=(
                     "Implementa `relu(arr)` que recibe un array NumPy de cualquier "
                     "shape y devuelve un array del mismo shape donde los valores "
                     "negativos quedan en 0 y los positivos se preservan. No uses "
-                    "loops ni list comprehensions; usa indexacion booleana o "
+                    "loops ni list comprehensions; usa indexación booleana o "
                     "`np.maximum`."
                 ),
                 starter_code=(
@@ -21337,8 +21337,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "Una opcion: out = arr.copy(); out[out < 0] = 0; return out",
-                    "Otra opcion mas idiomatica: np.maximum(arr, 0)",
+                    "Una opción: out = arr.copy(); out[out < 0] = 0; return out",
+                    "Otra opción más idiomática: np.maximum(arr, 0)",
                     "No mutes el array de entrada; haz copia o crea uno nuevo.",
                 ],
                 difficulty="hard",
@@ -21386,11 +21386,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     ),
     LessonTemplate(
         title="Pandas esencial: Series, DataFrame e indexing",
-        description="Estructuras tabulares con etiquetas: Series, DataFrame, loc/iloc, filtros booleanos y exploracion rapida con head/info/describe.",
+        description="Estructuras tabulares con etiquetas: Series, DataFrame, loc/iloc, filtros booleanos y exploración rápida con head/info/describe.",
         content=(
-            "## Por que Pandas\n"
-            "NumPy es perfecto para numeros homogeneos en arrays sin etiquetas.\n"
-            "El mundo real llega con **columnas heterogeneas** (un string, dos\n"
+            "## Por qué Pandas\n"
+            "NumPy es perfecto para números homogéneos en arrays sin etiquetas.\n"
+            "El mundo real llega con **columnas heterogéneas** (un string, dos\n"
             "floats, una fecha) y filas que conviene identificar por id o\n"
             "fecha. Pandas envuelve NumPy con dos estructuras etiquetadas:\n"
             "**Series** (1D) y **DataFrame** (2D). Toda la pila de Data\n"
@@ -21401,10 +21401,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "ventas = pd.Series([120, 80, 95, 200], index=['lun','mar','mie','jue'])\n"
             "ventas['mar']        # 80\n"
             "ventas.mean()        # 123.75\n"
-            "ventas > 100         # mascara booleana por dia\n"
+            "ventas > 100         # máscara booleana por día\n"
             "```\n"
             "Por dentro, `ventas.values` es un array NumPy y `ventas.index`\n"
-            "es el indice etiquetado. Las operaciones vectorizadas que viste\n"
+            "es el índice etiquetado. Las operaciones vectorizadas que viste\n"
             "en NumPy (`* 2`, `+ otra`, broadcasting) funcionan igual.\n\n"
             "## DataFrame — tabla con columnas\n"
             "```python\n"
@@ -21415,25 +21415,25 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "}\n"
             "df = pd.DataFrame(data)\n"
             "```\n"
-            "`df` tiene un **indice de filas** (0..3 por defecto), columnas\n"
+            "`df` tiene un **índice de filas** (0..3 por defecto), columnas\n"
             "nombradas (`nombre`, `curso`, `nota`) y dtypes por columna\n"
-            "(object/float64). Inspeccionalo con:\n\n"
+            "(object/float64). Inspecciónalo con:\n\n"
             "```python\n"
             "df.shape       # (4, 3)\n"
             "df.dtypes      # tipo por columna\n"
             "df.head(2)     # primeras 2 filas\n"
-            "df.tail()      # ultimas 5 (default)\n"
+            "df.tail()      # últimas 5 (default)\n"
             "df.info()      # tipos + nulos + memoria\n"
-            "df.describe()  # estadisticas de columnas numericas\n"
+            "df.describe()  # estadísticas de columnas numéricas\n"
             "```\n\n"
-            "## Indexacion: tres formas (no las mezcles)\n"
+            "## Indexación: tres formas (no las mezcles)\n"
             "1. **Por columna** — `df['nota']` devuelve la Serie 'nota'.\n"
             "2. **Por etiqueta** — `df.loc[2, 'nota']` (fila etiqueta 2,\n"
             "   columna 'nota'). Slicing inclusivo: `df.loc[1:3]` trae\n"
             "   filas 1,2,3.\n"
-            "3. **Por posicion** — `df.iloc[0, 2]` (primera fila, tercera\n"
+            "3. **Por posición** — `df.iloc[0, 2]` (primera fila, tercera\n"
             "   columna). Slicing exclusivo: `df.iloc[0:2]` trae 2 filas.\n\n"
-            "Si tu indice ya es 0..N-1, `loc` e `iloc` parecen iguales pero\n"
+            "Si tu índice ya es 0..N-1, `loc` e `iloc` parecen iguales pero\n"
             "dejan de serlo apenas pones `df.set_index('nombre')`.\n\n"
             "## Filtros booleanos\n"
             "```python\n"
@@ -21441,21 +21441,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df[(df['nota'] >= 4) & (df['curso'] == 'mate')]\n"
             "```\n"
             "**Cuidado con `and`/`or`**: en pandas se usan los operadores\n"
-            "bit a bit `&` y `|` (con parentesis obligatorios), no las\n"
+            "bit a bit `&` y `|` (con paréntesis obligatorios), no las\n"
             "palabras `and`/`or`. Confundirlos da un `ValueError`.\n\n"
             "## Cargar desde CSV\n"
-            "Lo mas comun en la vida real es leer un archivo:\n"
+            "Lo más común en la vida real es leer un archivo:\n"
             "```python\n"
             "df = pd.read_csv('iris.csv')\n"
             "```\n"
-            "En PyCode tienes datasets curados accesibles via:\n"
+            "En PyCode tienes datasets curados accesibles vía:\n"
             "```python\n"
             "import pycode\n"
             "df = await pycode.load_dataset('iris')\n"
             "```\n"
-            "(el `await` es porque corre en navegador y la red es asincronica)\n\n"
+            "(el `await` es porque corre en navegador y la red es asincrónica)\n\n"
             "## Errores comunes\n"
-            "- Mezclar `loc` e `iloc`. Si tu indice es entero pero no es 0..N-1\n"
+            "- Mezclar `loc` e `iloc`. Si tu índice es entero pero no es 0..N-1\n"
             "  (porque hiciste `drop` o `query`), `df.loc[0]` puede no existir\n"
             "  aunque la primera fila si.\n"
             "- Usar `and`/`or` en filtros: rompe con\n"
@@ -21463,11 +21463,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Modificar una vista con `df[df.col > X].col = ...`: pandas avisa con\n"
             "  `SettingWithCopyWarning`. Lo correcto: `df.loc[df.col > X, 'col'] = ...`.\n"
             "- Olvidar que `read_csv` infiere dtypes y a veces convierte tu id\n"
-            "  numerico a float si hay un NaN. Mira `df.dtypes` primero.\n\n"
+            "  numérico a float si hay un NaN. Mira `df.dtypes` primero.\n\n"
             "## Resumen\n"
             "- Series = vector con etiquetas. DataFrame = tabla con columnas.\n"
-            "- Tres indexadores: por columna, `loc` (etiqueta), `iloc` (posicion).\n"
-            "- Filtros con `&`/`|` y parentesis.\n"
+            "- Tres indexadores: por columna, `loc` (etiqueta), `iloc` (posición).\n"
+            "- Filtros con `&`/`|` y paréntesis.\n"
             "- `head`/`info`/`describe` son tu primer reflejo al recibir un\n"
             "  dataset desconocido.\n"
         ),
@@ -21483,17 +21483,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Crea una Series de pandas a partir de un dict.",
                 instructions=(
                     "Define `ventas` como una `pd.Series` cuyos valores sean "
-                    "[120, 80, 95, 200] con indice ['lun','mar','mie','jue']. "
+                    "[120, 80, 95, 200] con índice ['lun','mar','mie','jue']. "
                     "No uses pd.DataFrame; la respuesta es una Series."
                 ),
                 starter_code=(
                     "import pandas as pd\n\n"
-                    "# Define `ventas` aqui:\n"
+                    "# Define `ventas` aquí:\n"
                     "ventas = None\n"
                 ),
                 hints=[
-                    "pd.Series acepta una lista de valores y un parametro `index=`.",
-                    "Tambien puedes pasarle un dict directamente: pd.Series({'lun': 120, ...}).",
+                    "pd.Series acepta una lista de valores y un parámetro `index=`.",
+                    "También puedes pasarle un dict directamente: pd.Series({'lun': 120, ...}).",
                 ],
                 difficulty="easy",
                 points=10,
@@ -21510,7 +21510,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": ("assert list(ventas.values) == [120, 80, 95, 200]"),
                     },
                     {
-                        "name": "indice por dia de la semana",
+                        "name": "índice por día de la semana",
                         "code": (
                             "assert list(ventas.index) == ['lun','mar','mie','jue']"
                         ),
@@ -21519,7 +21519,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Filtrar aprobados",
-                description="Funcion que devuelve solo las filas con nota >= 4.",
+                description="Función que devuelve solo las filas con nota >= 4.",
                 instructions=(
                     "Implementa `filtrar_aprobados(df)` que recibe un DataFrame "
                     "con una columna 'nota' y devuelve un DataFrame con solo "
@@ -21533,7 +21533,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "df[df['nota'] >= 4] devuelve un DataFrame con esas filas.",
-                    "Recuerda que el indice de las filas se preserva (no se reinicia).",
+                    "Recuerda que el índice de las filas se preserva (no se reinicia).",
                 ],
                 difficulty="medium",
                 points=15,
@@ -21572,7 +21572,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Agrupa por curso y calcula el promedio de notas.",
                 instructions=(
                     "Implementa `promedio_por_curso(df)` que devuelve una Series "
-                    "donde el indice es el nombre del curso y el valor es el "
+                    "donde el índice es el nombre del curso y el valor es el "
                     "promedio de notas en ese curso. Usa groupby + mean, no loops."
                 ),
                 starter_code=(
@@ -21583,7 +21583,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "df.groupby('curso') agrupa por la columna 'curso'.",
-                    "['nota'].mean() selecciona la columna y aplica la agregacion.",
+                    "['nota'].mean() selecciona la columna y aplica la agregación.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -21633,14 +21633,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     ),
     LessonTemplate(
         title="Pandas: groupby, agregaciones y pivot",
-        description="Agrupacion con multiples claves, agg multi-metrica, transform vs apply, y reshape con pivot_table.",
+        description="Agrupación con múltiples claves, agg multi-métrica, transform vs apply, y reshape con pivot_table.",
         content=(
-            "## Por que importa\n"
+            "## Por qué importa\n"
             "El 80% del trabajo de un analista DS es **agrupar y agregar**.\n"
             "Pandas tiene un set de herramientas para hacerlo en una sola\n"
-            "linea y de forma vectorizada. Sin esto terminas con loops sobre\n"
+            "línea y de forma vectorizada. Sin esto terminas con loops sobre\n"
             "filas y matas la performance.\n\n"
-            "## groupby — el patron split-apply-combine\n"
+            "## groupby — el patrón split-apply-combine\n"
             "```python\n"
             "import pandas as pd\n\n"
             "df = pd.DataFrame({\n"
@@ -21655,20 +21655,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# sur        60\n"
             "```\n"
             "El objeto `df.groupby(...)` no calcula nada hasta que aplicas\n"
-            "una agregacion (`.sum`, `.mean`, `.count`, etc.).\n\n"
+            "una agregación (`.sum`, `.mean`, `.count`, etc.).\n\n"
             "## Agrupar por varias columnas\n"
             "```python\n"
             "df.groupby(['sucursal','producto'])['ingreso'].sum()\n"
             "```\n"
-            "Devuelve una Serie con **MultiIndex**: cada fila esta indexada\n"
+            "Devuelve una Serie con **MultiIndex**: cada fila está indexada\n"
             "por la tupla (sucursal, producto). Para volver a DataFrame\n"
             "plano usa `.reset_index()`.\n\n"
-            "## agg — varias metricas a la vez\n"
+            "## agg — varias métricas a la vez\n"
             "```python\n"
             "df.groupby('sucursal')['ingreso'].agg(['sum','mean','count'])\n"
             "```\n"
-            "Devuelve un DataFrame con una columna por metrica. Tambien acepta\n"
-            "un dict para metricas por columna:\n"
+            "Devuelve un DataFrame con una columna por métrica. También acepta\n"
+            "un dict para métricas por columna:\n"
             "```python\n"
             "df.groupby('sucursal').agg({\n"
             "    'ingreso': 'sum',\n"
@@ -21677,7 +21677,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## transform — agregar al original\n"
             "`groupby().agg(...)` colapsa filas. `transform(...)` devuelve\n"
-            "un Series del **mismo largo** que el DataFrame, util para\n"
+            "un Series del **mismo largo** que el DataFrame, útil para\n"
             "agregar una columna calculada por grupo:\n"
             "```python\n"
             "df['ingreso_total_sucursal'] = df.groupby('sucursal')['ingreso'].transform('sum')\n"
@@ -21685,8 +21685,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Ahora cada fila tiene el total de su sucursal al lado. Esto\n"
             "permite calcular porcentajes (`fila['ingreso'] / total_sucursal`)\n"
             "sin merge manual.\n\n"
-            "## pivot_table — reshape facil\n"
-            "Cuando tu data esta en formato 'largo' (cada fila es una observacion)\n"
+            "## pivot_table — reshape fácil\n"
+            "Cuando tu data está en formato 'largo' (cada fila es una observación)\n"
             "y la quieres en formato 'ancho' (filas y columnas con sus combinaciones):\n"
             "```python\n"
             "df.pivot_table(\n"
@@ -21702,22 +21702,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# norte         90   70\n"
             "# sur           60    0\n"
             "```\n"
-            "Es el equivalente a una tabla dinamica de Excel pero programable.\n\n"
+            "Es el equivalente a una tabla dinámica de Excel pero programable.\n\n"
             "## Errores comunes\n"
-            "- Olvidar `reset_index()` despues de un groupby cuando necesitas\n"
-            "  pasar el resultado a otra funcion que espera DataFrame plano.\n"
+            "- Olvidar `reset_index()` después de un groupby cuando necesitas\n"
+            "  pasar el resultado a otra función que espera DataFrame plano.\n"
             "- Usar `groupby().apply(lambda x: ...)` para algo que ya hace\n"
-            "  `agg` o `transform`. `apply` es la opcion mas lenta y mas\n"
-            "  flexible — usala cuando las otras dos no alcancen.\n"
+            "  `agg` o `transform`. `apply` es la opción más lenta y más\n"
+            "  flexible — úsala cuando las otras dos no alcancen.\n"
             "- En `pivot_table`, olvidar `fill_value` deja NaN en combinaciones\n"
-            "  inexistentes (sur no vendio te → NaN). Casi siempre quieres 0.\n"
+            "  inexistentes (sur no vendió te → NaN). Casi siempre quieres 0.\n"
             "- Confundir `groupby` con `pivot_table`: `groupby` colapsa filas\n"
             "  manteniendo el orden tabular; `pivot_table` reshapea filas a\n"
             "  columnas.\n\n"
             "## Resumen\n"
             "- `groupby` divide en grupos; las agregaciones colapsan filas.\n"
-            "- `agg` permite multiples metricas / columnas en una llamada.\n"
-            "- `transform` mantiene el largo original — util para columnas\n"
+            "- `agg` permite múltiples métricas / columnas en una llamada.\n"
+            "- `transform` mantiene el largo original — útil para columnas\n"
             "  derivadas por grupo.\n"
             "- `pivot_table` reshapea largo → ancho con agregaciones.\n"
         ),
@@ -21795,8 +21795,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Multiples metricas por sucursal",
-                description="Agregar varias estadisticas en una llamada usando agg.",
+                title="Múltiples métricas por sucursal",
+                description="Agregar varias estadísticas en una llamada usando agg.",
                 instructions=(
                     "Implementa `metricas_sucursal(df)` que devuelve un "
                     "DataFrame indexado por 'sucursal' con tres columnas: "
@@ -21812,7 +21812,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Named aggregation: agg(col_nueva=('col_origen','funcion')).",
-                    "Devuelves un DataFrame con sucursal como indice y las 3 columnas.",
+                    "Devuelves un DataFrame con sucursal como índice y las 3 columnas.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -21851,7 +21851,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Reshape de formato largo a ancho con pivot_table.",
                 instructions=(
                     "Implementa `pivot_ventas(df)` que devuelve un DataFrame "
-                    "con sucursal como indice, producto como columnas, y suma "
+                    "con sucursal como índice, producto como columnas, y suma "
                     "de 'ingreso' como valores. Combinaciones inexistentes "
                     "deben quedar en 0, no en NaN."
                 ),
@@ -21884,7 +21884,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "combinacion inexistente queda en 0 (no NaN)",
+                        "name": "combinación inexistente queda en 0 (no NaN)",
                         "code": (
                             "import pandas as pd\n"
                             "df = pd.DataFrame({\n"
@@ -21921,12 +21921,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="Pandas: merge, join y fechas",
         description="Unir tablas con merge (inner/left/right/outer), parsear fechas con to_datetime y extraer componentes con el accessor .dt.",
         content=(
-            "## Por que merge\n"
-            "Casi ningun dataset llega completo. La info que necesitas suele\n"
+            "## Por qué merge\n"
+            "Casi ningún dataset llega completo. La info que necesitas suele\n"
             "estar **separada en varias tablas** (ventas + productos + clientes)\n"
-            "y la juntas por una clave comun. Es la operacion equivalente a un\n"
+            "y la juntas por una clave común. Es la operación equivalente a un\n"
             "JOIN en SQL, pero sintaxis Python.\n\n"
-            "## merge basico\n"
+            "## merge básico\n"
             "```python\n"
             "import pandas as pd\n\n"
             "ventas = pd.DataFrame({\n"
@@ -21942,8 +21942,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "Por defecto, `merge` hace un **inner join**: solo filas con clave\n"
             "presente en ambas tablas. Los `producto_id=4` (sandwich) y filas\n"
-            "huerfanas en ventas desaparecen.\n\n"
-            "## El parametro how — controla el tipo de join\n"
+            "huérfanas en ventas desaparecen.\n\n"
+            "## El parámetro how — controla el tipo de join\n"
             "```python\n"
             "# Quiero TODAS las ventas, aunque el producto no exista en el catalogo\n"
             "ventas.merge(productos, on='producto_id', how='left')\n\n"
@@ -21962,13 +21962,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## pd.to_datetime — parsear fechas en serio\n"
             "Pandas no infiere fechas por defecto: una columna `'2026-06-14'`\n"
-            "queda como `object` (string). Convertir explicitamente:\n"
+            "queda como `object` (string). Convertir explícitamente:\n"
             "```python\n"
             "df['fecha'] = pd.to_datetime(df['fecha'])  # detecta el formato\n"
             "df['fecha'] = pd.to_datetime(df['fecha'], format='%d/%m/%Y')  # explicit\n"
             "```\n"
-            "Despues de esto, `df['fecha'].dtype` es `datetime64[ns]` y\n"
-            "puedes hacer aritmetica de fechas y comparaciones.\n\n"
+            "Después de esto, `df['fecha'].dtype` es `datetime64[ns]` y\n"
+            "puedes hacer aritmética de fechas y comparaciones.\n\n"
             "## El accessor .dt — extraer componentes\n"
             "Sobre una columna datetime, `.dt` expone propiedades:\n"
             "```python\n"
@@ -21978,7 +21978,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['es_fin_de_semana'] = df['fecha'].dt.dayofweek >= 5\n"
             "```\n\n"
             "## resample — agregar por ventana temporal\n"
-            "Si la fecha es indice del DataFrame, `resample(...)` agrupa por\n"
+            "Si la fecha es índice del DataFrame, `resample(...)` agrupa por\n"
             "ventana de tiempo (similar a `groupby` pero para series temporales):\n"
             "```python\n"
             "df2 = df.set_index('fecha')\n"
@@ -21989,20 +21989,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Hacer merge sin especificar `on=`: pandas adivina por columnas\n"
             "  con el mismo nombre, lo que puede mezclar columnas\n"
             "  irrelevantes (`fecha` por ejemplo) o fallar silenciosamente.\n"
-            "  **Siempre se explicito con `on=` o `left_on/right_on`**.\n"
+            "  **Siempre sé explícito con `on=` o `left_on/right_on`**.\n"
             "- Olvidar `how=` cuando quieres preservar filas sin match: te\n"
             "  pierdes data sin darte cuenta.\n"
             "- Hacer `.dt.year` sobre una columna que sigue siendo string:\n"
             "  da AttributeError. Llamar `pd.to_datetime` primero.\n"
             "- Mergear con duplicados en la clave: el resultado tiene\n"
-            "  **producto cartesiano** de los duplicados — el numero de filas\n"
+            "  **producto cartesiano** de los duplicados — el número de filas\n"
             "  explota. Revisa `df['clave'].duplicated().sum()` antes.\n\n"
             "## Resumen\n"
             "- `merge(on=, how=)` une tablas; inner es default. Usa left/right/\n"
             "  outer cuando necesitas preservar filas sin match.\n"
             "- `pd.to_datetime` antes de operar sobre fechas. Sin esto, son strings.\n"
             "- `.dt` expone month/year/day_name/dayofweek/... sobre columnas datetime.\n"
-            "- `resample` agrega por ventana temporal cuando el indice es datetime.\n"
+            "- `resample` agrega por ventana temporal cuando el índice es datetime.\n"
         ),
         difficulty="intermediate",
         category="pandas",
@@ -22054,7 +22054,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "huerfanas en ventas no aparecen (inner)",
+                        "name": "huérfanas en ventas no aparecen (inner)",
                         "code": (
                             "import pandas as pd\n"
                             "v = pd.DataFrame({'producto_id':[1,2,99], 'unidades':[5,2,1]})\n"
@@ -22150,7 +22150,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "indice es datetime",
+                        "name": "índice es datetime",
                         "code": (
                             "import pandas as pd\n"
                             "v = pd.DataFrame({\n"
@@ -22189,34 +22189,34 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="Pandas: limpieza de datos y missing values",
         description="Detectar y manejar NaN con isna/fillna/dropna, eliminar duplicados, convertir tipos con errors=coerce, y limpiar strings con el accessor .str.",
         content=(
-            "## Por que limpiar\n"
-            "Los datos reales tienen problemas: celdas vacias, espacios al\n"
-            "principio de strings, fechas en formato mixto, numeros guardados\n"
+            "## Por qué limpiar\n"
+            "Los datos reales tienen problemas: celdas vacías, espacios al\n"
+            "principio de strings, fechas en formato mixto, números guardados\n"
             "como texto, duplicados. La regla general en DS: **70% del tiempo\n"
-            "es limpieza, 30% es modelado**. Esta leccion es la caja de\n"
-            "herramientas que vas a usar todos los dias.\n\n"
+            "es limpieza, 30% es modelado**. Esta lección es la caja de\n"
+            "herramientas que vas a usar todos los días.\n\n"
             "## Detectar missing values\n"
             "```python\n"
             "df.isna()           # DataFrame booleano del mismo shape\n"
-            "df.isna().sum()     # cuantos NaN por columna\n"
-            "df['col'].notna()   # mascara inversa\n"
-            "df.isna().any(axis=1).sum()  # cuantas FILAS tienen al menos un NaN\n"
+            "df.isna().sum()     # cuántos NaN por columna\n"
+            "df['col'].notna()   # máscara inversa\n"
+            "df.isna().any(axis=1).sum()  # cuántas FILAS tienen al menos un NaN\n"
             "```\n"
             "Recuerda: en pandas `NaN` vale `float('nan')` y `None` vale\n"
-            "`np.nan` cuando entra en una columna numerica. `isna` detecta\n"
+            "`np.nan` cuando entra en una columna numérica. `isna` detecta\n"
             "ambos sin distinguir.\n\n"
             "## fillna — rellenar NaN\n"
             "```python\n"
             "df['edad'].fillna(0)                  # con escalar\n"
             "df['edad'].fillna(df['edad'].mean())  # con la media\n"
-            "df['edad'].fillna(method='ffill')     # propaga el ultimo valido\n"
+            "df['edad'].fillna(method='ffill')     # propaga el último válido\n"
             "df.fillna({'edad': 0, 'plan': 'basico'})  # distinto por columna\n"
             "```\n"
-            "**Decisiones de imputacion**:\n"
-            "- Numerico no critico: media o mediana.\n"
+            "**Decisiones de imputación**:\n"
+            "- Numérico no crítico: media o mediana.\n"
             "- Series temporales: `ffill` o `bfill`.\n"
-            "- Categorico: una categoria nueva tipo `'desconocido'`.\n"
-            "- Critico (target del modelo): mejor `dropna`.\n\n"
+            "- Categórico: una categoría nueva tipo `'desconocido'`.\n"
+            "- Crítico (target del modelo): mejor `dropna`.\n\n"
             "## dropna — eliminar filas/columnas con NaN\n"
             "```python\n"
             "df.dropna()                       # filas con CUALQUIER NaN\n"
@@ -22226,11 +22226,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## drop_duplicates — quitar filas repetidas\n"
             "```python\n"
-            "df.drop_duplicates()                              # filas identicas\n"
+            "df.drop_duplicates()                              # filas idénticas\n"
             "df.drop_duplicates(subset=['email'])              # por una columna\n"
-            "df.drop_duplicates(subset=['id'], keep='last')    # quedate con la ultima\n"
+            "df.drop_duplicates(subset=['id'], keep='last')    # quédate con la última\n"
             "```\n"
-            "Verifica antes con `df.duplicated().sum()` cuantas hay.\n\n"
+            "Verifica antes con `df.duplicated().sum()` cuántas hay.\n\n"
             "## astype — convertir tipos\n"
             "```python\n"
             "df['edad'] = df['edad'].astype(int)          # falla si hay NaN\n"
@@ -22239,35 +22239,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['fecha'] = pd.to_datetime(df['fecha'], errors='coerce')\n"
             "```\n"
             "`errors='coerce'` convierte lo que no parsea a NaN en vez de crashear.\n"
-            "Util para datasets sucios.\n\n"
+            "Útil para datasets sucios.\n\n"
             "## El accessor .str — limpiar texto\n"
-            "Sobre columnas string, `.str` expone metodos vectorizados:\n"
+            "Sobre columnas string, `.str` expone métodos vectorizados:\n"
             "```python\n"
             "df['email'] = df['email'].str.strip().str.lower()\n"
             "df['telefono'] = df['telefono'].str.replace(r'[^0-9]', '', regex=True)\n"
             "df['pais'] = df['pais'].str.title()  # 'argentina' -> 'Argentina'\n"
             "df['valida'] = df['email'].str.contains('@', na=False)\n"
             "```\n"
-            "Sin `.str` estarias usando un loop Python sobre cada fila — lento\n"
+            "Sin `.str` estarías usando un loop Python sobre cada fila — lento\n"
             "y feo.\n\n"
             "## Errores comunes\n"
             "- Llamar `df.fillna(0)` sobre TODO el DataFrame cuando solo una\n"
             "  columna lo necesita. Eso reemplaza NaN de strings con 0 (string\n"
             "  inconsistente) y oculta problemas en otras columnas. Usa dict.\n"
             "- `df.dropna()` sin `subset=`: borra cualquier fila con UN NaN.\n"
-            "  Si tu dataset tiene una columna con muchos NaN no criticos\n"
+            "  Si tu dataset tiene una columna con muchos NaN no críticos\n"
             "  puede quedarse con cero filas.\n"
             "- `astype(int)` con NaN presente: ValueError. Usar `'Int64'`\n"
-            "  (mayuscula) o llenar NaN antes.\n"
-            "- Usar `.str` sobre una columna que tiene NaN: la mayoria de\n"
-            "  metodos `.str` propagan NaN correctamente, pero `.str.contains`\n"
+            "  (mayúscula) o llenar NaN antes.\n"
+            "- Usar `.str` sobre una columna que tiene NaN: la mayoría de\n"
+            "  métodos `.str` propagan NaN correctamente, pero `.str.contains`\n"
             "  devuelve NaN como tercer estado. Pasar `na=False`.\n\n"
             "## Resumen\n"
-            "- `isna().sum()` te dice donde estan los NaN, columna por columna.\n"
-            "- `fillna` decide la estrategia de imputacion; `dropna` borra.\n"
+            "- `isna().sum()` te dice dónde están los NaN, columna por columna.\n"
+            "- `fillna` decide la estrategia de imputación; `dropna` borra.\n"
             "- `drop_duplicates(subset=)` quita repetidos por clave.\n"
             "- `astype` + `errors='coerce'` convierte tipos sin crashear.\n"
-            "- `.str` aplica metodos de string vectorizados sobre toda la columna.\n"
+            "- `.str` aplica métodos de string vectorizados sobre toda la columna.\n"
         ),
         difficulty="intermediate",
         category="pandas",
@@ -22343,7 +22343,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "df.copy() para no mutar el original.",
-                    "media = df['edad'].mean() — pandas ignora NaN automaticamente.",
+                    "media = df['edad'].mean() — pandas ignora NaN automáticamente.",
                     "out['edad'] = out['edad'].fillna(media)",
                 ],
                 difficulty="medium",
@@ -22389,11 +22389,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Pipeline de limpieza completo",
-                description="Strip + lower + drop_duplicates + fillna en una funcion.",
+                description="Strip + lower + drop_duplicates + fillna en una función.",
                 instructions=(
                     "Implementa `limpiar_clientes(df)` que recibe un DataFrame "
                     "con columnas 'email' (string posiblemente con espacios y "
-                    "mayusculas mixtas) y 'edad' (float con NaN). Devuelve una "
+                    "mayúsculas mixtas) y 'edad' (float con NaN). Devuelve una "
                     "copia donde: (1) 'email' fue strip + lower, (2) NaN de "
                     "'edad' rellenados con la mediana, (3) duplicados por "
                     "'email' eliminados (queda la primera ocurrencia)."
@@ -22458,7 +22458,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "duplicados por email eliminados despues de normalizar",
+                        "name": "duplicados por email eliminados después de normalizar",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -22476,16 +22476,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Visualizacion 1: matplotlib esencial",
-        description="Histograma, scatter, lineas y bar charts con matplotlib. Decidir que tipo de plot usar segun la pregunta que quieres responder.",
+        title="Visualización 1: matplotlib esencial",
+        description="Histograma, scatter, líneas y bar charts con matplotlib. Decidir qué tipo de plot usar según la pregunta que quieres responder.",
         content=(
-            "## Que es matplotlib\n"
-            "matplotlib es la libreria base de visualizacion en Python. Casi\n"
-            "todas las demas (seaborn, pandas.plot, plotly Express) la usan\n"
+            "## Qué es matplotlib\n"
+            "matplotlib es la librería base de visualización en Python. Casi\n"
+            "todas las demás (seaborn, pandas.plot, plotly Express) la usan\n"
             "por dentro o la imitan. Dominar la API te da control total.\n\n"
             "En PyCode, cuando llames `plt.show()` el plot aparece inline\n"
             "en el panel de salida del editor — el worker captura la figura\n"
-            "como PNG y la renderiza ahi mismo.\n\n"
+            "como PNG y la renderiza ahí mismo.\n\n"
             "## La estructura: Figure y Axes\n"
             "```python\n"
             "import matplotlib.pyplot as plt\n\n"
@@ -22497,33 +22497,33 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "`Figure` es el lienzo. `Axes` es donde dibujas. Una figura puede\n"
             "tener varios axes (subplots). El API tiene dos modos:\n"
-            "- **Funcional**: `plt.plot`, `plt.title`, `plt.show` (mas corto,\n"
-            "  bueno para exploracion).\n"
-            "- **Orientado a objetos**: `ax.plot`, `ax.set_title` (mas explicito,\n"
-            "  necesario cuando hay multiples subplots).\n\n"
+            "- **Funcional**: `plt.plot`, `plt.title`, `plt.show` (más corto,\n"
+            "  bueno para exploración).\n"
+            "- **Orientado a objetos**: `ax.plot`, `ax.set_title` (más explícito,\n"
+            "  necesario cuando hay múltiples subplots).\n\n"
             "## Cuatro plots que cubren el 80% de los casos\n\n"
-            "### 1. Linea — evolucion temporal\n"
+            "### 1. Línea — evolución temporal\n"
             "```python\n"
             "plt.plot(fechas, ventas, marker='o')\n"
             "```\n"
-            "Pregunta: '¿como cambia X a lo largo del tiempo?'.\n\n"
-            "### 2. Scatter — relacion entre dos variables\n"
+            "Pregunta: '¿cómo cambia X a lo largo del tiempo?'.\n\n"
+            "### 2. Scatter — relación entre dos variables\n"
             "```python\n"
             "plt.scatter(altura, peso, alpha=0.6)\n"
             "```\n"
-            "Pregunta: '¿hay correlacion entre X e Y?'. `alpha` evita que los\n"
+            "Pregunta: '¿hay correlación entre X e Y?'. `alpha` evita que los\n"
             "puntos densos tapen lo que hay debajo.\n\n"
-            "### 3. Histograma — distribucion de una variable\n"
+            "### 3. Histograma — distribución de una variable\n"
             "```python\n"
             "plt.hist(notas, bins=10)\n"
             "```\n"
-            "Pregunta: '¿como se distribuyen los valores de X? ¿hay outliers?'.\n"
-            "Mas bins = mas detalle pero mas ruido.\n\n"
-            "### 4. Barra — comparar categorias\n"
+            "Pregunta: '¿cómo se distribuyen los valores de X? ¿hay outliers?'.\n"
+            "Más bins = más detalle pero más ruido.\n\n"
+            "### 4. Barra — comparar categorías\n"
             "```python\n"
             "plt.bar(['cafe','te','torta'], [120, 80, 95])\n"
             "```\n"
-            "Pregunta: '¿que categoria tiene mas X?'. Cuidado: no uses barras\n"
+            "Pregunta: '¿qué categoría tiene más X?'. Cuidado: no uses barras\n"
             "para variables continuas (eso es histograma).\n\n"
             "## Decorar el plot\n"
             "```python\n"
@@ -22533,7 +22533,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "plt.legend(['mate', 'lengua'])\n"
             "plt.tight_layout()  # evita que las labels se corten\n"
             "```\n\n"
-            "## Multiples plots en una figura (subplots)\n"
+            "## Múltiples plots en una figura (subplots)\n"
             "```python\n"
             "fig, axes = plt.subplots(1, 2, figsize=(10, 4))\n"
             "axes[0].hist(notas_mate, bins=10); axes[0].set_title('Mate')\n"
@@ -22548,22 +22548,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['ingreso'].plot(kind='hist', bins=20)\n"
             "df.plot.scatter(x='altura', y='peso')\n"
             "```\n"
-            "Para algo rapido es ideal. Para control fino vuelve a `ax.plot`.\n\n"
+            "Para algo rápido es ideal. Para control fino vuelve a `ax.plot`.\n\n"
             "## Errores comunes\n"
             "- Olvidar `plt.show()`: en PyCode el plot no aparece. En un\n"
-            "  notebook Jupyter se muestra solo, pero aca explicitamente lo\n"
+            "  notebook Jupyter se muestra solo, pero acá explícitamente lo\n"
             "  necesitas para emitir el PNG.\n"
             "- Mezclar modo funcional con orientado a objetos en el mismo plot:\n"
             "  decide uno y mantenlo. Si usas `subplots`, casi obligatorio el\n"
             "  modo OO.\n"
-            "- Hacer barras con muchas categorias (>15): se vuelve ilegible.\n"
+            "- Hacer barras con muchas categorías (>15): se vuelve ilegible.\n"
             "  Mejor un horizontal bar (`plt.barh`) o un boxplot.\n"
             "- Usar `bins=` muy grande en histograma con pocos datos: cada bin\n"
             "  tiene 1-2 valores y el histograma se ve como ruido.\n\n"
             "## Resumen\n"
-            "- 4 plots cubren el 80%: linea (tiempo), scatter (correlacion),\n"
-            "  histograma (distribucion), barra (categorias).\n"
-            "- API funcional para algo rapido; OO para subplots o control fino.\n"
+            "- 4 plots cubren el 80%: línea (tiempo), scatter (correlación),\n"
+            "  histograma (distribución), barra (categorías).\n"
+            "- API funcional para algo rápido; OO para subplots o control fino.\n"
             "- Siempre `plt.title`, `xlabel`, `ylabel`. Un plot sin etiquetas\n"
             "  es invendible.\n"
             "- `plt.show()` para emitir el PNG en PyCode.\n"
@@ -22577,12 +22577,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Histograma de notas",
-                description="Plot de distribucion con plt.hist.",
+                description="Plot de distribución con plt.hist.",
                 instructions=(
                     "Implementa `plot_hist_notas(notas)` que recibe una lista o "
                     "Serie de notas, dibuja un histograma con 10 bins, agrega "
-                    "titulo 'Distribucion de notas' y label de eje y 'Frecuencia'. "
-                    "La funcion debe devolver el objeto Axes que uso para que "
+                    "título 'Distribución de notas' y label de eje y 'Frecuencia'. "
+                    "La función debe devolver el objeto Axes que usó para que "
                     "podamos verificar el plot."
                 ),
                 starter_code=(
@@ -22623,7 +22623,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "tiene titulo y label correctos",
+                        "name": "tiene título y label correctos",
                         "code": (
                             "import matplotlib\n"
                             "matplotlib.use('Agg')\n"
@@ -22653,8 +22653,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "totales = df.groupby('sucursal')['ingreso'].sum()",
-                    "ax.bar(totales.index, totales.values) usa el indice como categorias.",
-                    "Las series de pandas tienen .plot(kind='bar', ax=ax) tambien.",
+                    "ax.bar(totales.index, totales.values) usa el índice como categorías.",
+                    "Las series de pandas tienen .plot(kind='bar', ax=ax) también.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -22697,7 +22697,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Scatter coloreado por categoria",
+                title="Scatter coloreado por categoría",
                 description="Scatter con un color por especie usando un loop sobre groupby.",
                 instructions=(
                     "Implementa `plot_iris_scatter(df)` que recibe un DataFrame "
@@ -22719,7 +22719,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "df.groupby('species') itera devolviendo (nombre, sub_df).",
                     "ax.scatter(..., label=nombre) prepara la leyenda; ax.legend() la dibuja.",
-                    "matplotlib elige los colores automaticamente al haber multiples llamadas a scatter.",
+                    "matplotlib elige los colores automáticamente al haber múltiples llamadas a scatter.",
                 ],
                 difficulty="hard",
                 points=20,
@@ -22784,12 +22784,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Visualizacion 2: subplots, estilos y anotaciones",
-        description="Layouts con multiples axes, ejes compartidos, dual y-axis con twinx, estilos globales, y anotaciones sobre el plot.",
+        title="Visualización 2: subplots, estilos y anotaciones",
+        description="Layouts con múltiples axes, ejes compartidos, dual y-axis con twinx, estilos globales, y anotaciones sobre el plot.",
         content=(
             "## Cuando un plot no alcanza\n"
-            "Muchos analisis requieren comparar **distribuciones lado a lado**\n"
-            "o ver **dos variables con escalas distintas** en el mismo grafico.\n"
+            "Muchos análisis requieren comparar **distribuciones lado a lado**\n"
+            "o ver **dos variables con escalas distintas** en el mismo gráfico.\n"
             "matplotlib resuelve los dos con la misma idea: combinar Axes.\n\n"
             "## subplots — grid de plots\n"
             "```python\n"
@@ -22802,18 +22802,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "plt.tight_layout()\n"
             "plt.show()\n"
             "```\n"
-            "`axes` es un array 2D — accedelo con `axes[fila, columna]`. Si\n"
+            "`axes` es un array 2D — accédelo con `axes[fila, columna]`. Si\n"
             "solo hay una fila o columna, es 1D.\n\n"
             "## Compartir ejes — sharex / sharey\n"
             "Cuando comparas series temporales o distribuciones con la misma\n"
-            "escala, compartir ejes evita ambiguedad visual:\n"
+            "escala, compartir ejes evita ambigüedad visual:\n"
             "```python\n"
             "fig, axes = plt.subplots(2, 1, sharex=True, figsize=(8, 6))\n"
             "axes[0].plot(fechas, ventas_a); axes[0].set_title('Sucursal A')\n"
             "axes[1].plot(fechas, ventas_b); axes[1].set_title('Sucursal B')\n"
             "```\n"
             "Hacer zoom en uno ajusta el otro. El xlabel solo aparece en el de\n"
-            "abajo automaticamente.\n\n"
+            "abajo automáticamente.\n\n"
             "## twinx — dos escalas en Y\n"
             "Cuando dos variables con unidades muy distintas (ventas en pesos\n"
             "vs unidades vendidas) viven en el mismo plot:\n"
@@ -22825,11 +22825,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "ax2.plot(fechas, unidades, color='tab:orange', label='unidades')\n"
             "ax2.set_ylabel('Unidades', color='tab:orange')\n"
             "```\n"
-            "**Cuidado**: twinx puede engaiar visualmente porque la escala\n"
+            "**Cuidado**: twinx puede engañar visualmente porque la escala\n"
             "doble esconde correlaciones reales. Usar con criterio y siempre\n"
             "con ejes coloreados a juego.\n\n"
             "## Estilos globales — plt.style.use\n"
-            "Cambia el look de todos los plots con una linea:\n"
+            "Cambia el look de todos los plots con una línea:\n"
             "```python\n"
             "plt.style.use('seaborn-v0_8-darkgrid')  # fondo gris con grid\n"
             "plt.style.use('ggplot')                  # estilo R/ggplot2\n"
@@ -22838,7 +22838,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "Lista los disponibles con `plt.style.available`. Para presentaciones,\n"
             "`seaborn-v0_8-whitegrid` queda profesional.\n\n"
             "## Anotaciones — ax.annotate / ax.text\n"
-            "Apuntar a un valor especifico vale mas que mil ejes:\n"
+            "Apuntar a un valor especifico vale más que mil ejes:\n"
             "```python\n"
             "max_val = vals.max()\n"
             "idx_max = vals.argmax()\n"
@@ -22851,7 +22851,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n"
             "Para textos sin flecha: `ax.text(x, y, 'mensaje', fontsize=10)`.\n\n"
             "## Anotar valores sobre cada barra\n"
-            "Pattern util para bar charts ejecutivos:\n"
+            "Pattern útil para bar charts ejecutivos:\n"
             "```python\n"
             "bars = ax.bar(categorias, valores)\n"
             "for bar in bars:\n"
@@ -22861,13 +22861,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## Errores comunes\n"
             "- `subplots(1, 2)` devuelve `axes` como ARRAY 1D, no matriz 2D.\n"
-            "  Indexalo `axes[0]`, no `axes[0, 0]` — el segundo da IndexError.\n"
-            "- Olvidar `plt.tight_layout()` cuando los titulos se solapan o\n"
+            "  Indéxalo `axes[0]`, no `axes[0, 0]` — el segundo da IndexError.\n"
+            "- Olvidar `plt.tight_layout()` cuando los títulos se solapan o\n"
             "  los labels se cortan en la imagen final.\n"
             "- Usar twinx para variables que SI tienen la misma escala — confunde\n"
             "  al lector. Si comparten unidad, mejor ponelas en el mismo eje.\n"
-            "- Aplicar `plt.style.use` despues de crear los axes: no afecta\n"
-            "  retroactivamente. Llamalo al inicio del script o celda.\n\n"
+            "- Aplicar `plt.style.use` después de crear los axes: no afecta\n"
+            "  retroactivamente. Llámalo al inicio del script o celda.\n\n"
             "## Resumen\n"
             "- `subplots(filas, cols)` crea un grid de Axes. 2D si filas y cols > 1.\n"
             "- `sharex`/`sharey` sincronizan ejes cuando compares lo mismo.\n"
@@ -22880,7 +22880,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         order=17,
         track="track-2",
         estimated_duration=45,
-        prerequisites_titles=["Visualizacion 1: matplotlib esencial"],
+        prerequisites_titles=["Visualización 1: matplotlib esencial"],
         exercises=[
             ExerciseTemplate(
                 title="2x1 subplots con eje X compartido",
@@ -22918,7 +22918,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "ambos axes tienen una linea cada uno",
+                        "name": "ambos axes tienen una línea cada uno",
                         "code": (
                             "import matplotlib\n"
                             "matplotlib.use('Agg')\n"
@@ -22949,7 +22949,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `plot_bar_con_valores(categorias, valores)` que "
                     "dibuja un bar chart y agrega texto centrado encima de cada "
-                    "barra con el valor numerico (formato entero). Devuelve el "
+                    "barra con el valor numérico (formato entero). Devuelve el "
                     "Axes."
                 ),
                 starter_code=(
@@ -22963,7 +22963,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "ax.bar devuelve un BarContainer iterable de Rectangulos.",
+                    "ax.bar devuelve un BarContainer iterable de Rectángulos.",
                     "bar.get_x() + bar.get_width()/2 da la X central de la barra.",
                     "ha='center' centra horizontalmente el texto.",
                 ],
@@ -22971,7 +22971,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "tiene tantas barras como categorias",
+                        "name": "tiene tantas barras como categorías",
                         "code": (
                             "import matplotlib\n"
                             "matplotlib.use('Agg')\n"
@@ -23013,7 +23013,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `plot_dual_y(fechas, ingresos, unidades)` que "
                     "crea una figura con un Axes principal (ax1) graficando "
-                    "(fechas, ingresos) y un Axes secundario via twinx (ax2) "
+                    "(fechas, ingresos) y un Axes secundario vía twinx (ax2) "
                     "graficando (fechas, unidades). Cada eje Y debe tener un "
                     "label distinto: 'Ingresos' y 'Unidades'. Devuelve "
                     "(fig, ax1, ax2)."
@@ -23028,7 +23028,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "ax1.twinx() devuelve un nuevo Axes que comparte X con ax1.",
-                    "Cada axes mantiene sus propias lineas y label de Y.",
+                    "Cada axes mantiene sus propias líneas y label de Y.",
                     "Devuelve la tupla (fig, ax1, ax2) en ese orden.",
                 ],
                 difficulty="hard",
@@ -23046,7 +23046,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "cada axes tiene su linea",
+                        "name": "cada axes tiene su línea",
                         "code": (
                             "import matplotlib\n"
                             "matplotlib.use('Agg')\n"
@@ -23086,20 +23086,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="EDA: exploracion sistematica de un dataset",
-        description="Pipeline reproducible para entender un dataset nuevo: shape/info/describe, distribuciones, outliers via IQR, correlaciones bivariadas.",
+        title="EDA: exploración sistemática de un dataset",
+        description="Pipeline reproducible para entender un dataset nuevo: shape/info/describe, distribuciones, outliers vía IQR, correlaciones bivariadas.",
         content=(
-            "## Que es EDA\n"
-            "**Exploratory Data Analysis** es la fase de investigacion previa\n"
+            "## Qué es EDA\n"
+            "**Exploratory Data Analysis** es la fase de investigación previa\n"
             "al modelado. El objetivo es responder cinco preguntas antes de\n"
             "entrenar nada:\n"
-            "1. ¿Cuantas filas y columnas hay?\n"
-            "2. ¿Que tipo es cada columna y cuantos NaN?\n"
-            "3. ¿Como se distribuye cada variable?\n"
+            "1. ¿Cuántas filas y columnas hay?\n"
+            "2. ¿Qué tipo es cada columna y cuántos NaN?\n"
+            "3. ¿Cómo se distribuye cada variable?\n"
             "4. ¿Hay outliers? ¿Son errores o casos reales?\n"
-            "5. ¿Que variables estan relacionadas entre si?\n\n"
-            "Cuanto mejor hagas EDA, menos sorpresas en produccion.\n\n"
-            "## Pipeline en cinco lineas\n"
+            "5. ¿Qué variables están relacionadas entre sí?\n\n"
+            "Cuanto mejor hagas EDA, menos sorpresas en producción.\n\n"
+            "## Pipeline en cinco líneas\n"
             "```python\n"
             "df.shape       # 1. tamano\n"
             "df.info()      # 2. dtypes + nulos por columna\n"
@@ -23107,25 +23107,25 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df.describe()  # 3. distribucion (count/mean/std/min/quartiles/max)\n"
             "df.duplicated().sum()  # ¿hay filas repetidas?\n"
             "```\n"
-            "Esto te da el 70% de la radiografia. Si algo te llama la atencion\n"
-            "(una columna con 80% NaN, un max absurdo), profundizas ahi.\n\n"
+            "Esto te da el 70% de la radiografía. Si algo te llama la atención\n"
+            "(una columna con 80% NaN, un max absurdo), profundizas ahí.\n\n"
             "## Distribuciones — histogramas y boxplots\n"
-            "Para variables numericas:\n"
+            "Para variables numéricas:\n"
             "```python\n"
-            "df['edad'].hist(bins=20)        # forma de la distribucion\n"
+            "df['edad'].hist(bins=20)        # forma de la distribución\n"
             "df.boxplot(column='edad')       # outliers visibles como puntos\n"
             "```\n"
             "El **boxplot** es perfecto para detectar outliers: la caja es Q1-Q3,\n"
-            "la linea del medio es la mediana, y cada 'bigote' llega hasta el\n"
-            "dato mas extremo que esta a no mas de 1.5*IQR de la caja. Los\n"
+            "la línea del medio es la mediana, y cada 'bigote' llega hasta el\n"
+            "dato más extremo que está a no más de 1.5*IQR de la caja. Los\n"
             "puntos que quedan fuera son candidatos a outlier.\n\n"
-            "Para variables categoricas:\n"
+            "Para variables categóricas:\n"
             "```python\n"
             "df['pais'].value_counts()\n"
             "df['pais'].value_counts(normalize=True)  # porcentajes\n"
             "```\n\n"
             "## Detectar outliers con IQR\n"
-            "La regla **1.5 * IQR** es el clasico:\n"
+            "La regla **1.5 * IQR** es el clásico:\n"
             "```python\n"
             "q1 = df['precio'].quantile(0.25)\n"
             "q3 = df['precio'].quantile(0.75)\n"
@@ -23134,21 +23134,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "altos = df['precio'] > q3 + 1.5 * iqr\n"
             "outliers = df[bajos | altos]\n"
             "```\n"
-            "Recordatorio importante: **no eliminar outliers automaticamente**.\n"
-            "Algunas veces son los casos mas interesantes (fraude, errores de\n"
+            "Recordatorio importante: **no eliminar outliers automáticamente**.\n"
+            "Algunas veces son los casos más interesantes (fraude, errores de\n"
             "captura, segmentos especiales). Investigarlos primero.\n\n"
             "## Correlaciones — variables que se mueven juntas\n"
             "```python\n"
             "df.corr(numeric_only=True)\n"
             "```\n"
-            "Devuelve una matriz simetrica con coeficientes de Pearson\n"
+            "Devuelve una matriz simétrica con coeficientes de Pearson\n"
             "(-1 a +1):\n"
-            "- **+1**: los puntos estan exactamente sobre una recta\n"
+            "- **+1**: los puntos están exactamente sobre una recta\n"
             "  y = a + b x con pendiente b > 0 (por ejemplo y = 10 + 3x).\n"
-            "- **0**: no hay relacion lineal (puede haber otra).\n"
+            "- **0**: no hay relación lineal (puede haber otra).\n"
             "- **-1**: exactamente sobre una recta con pendiente b < 0.\n\n"
-            "Cuidado: Pearson solo captura relaciones **lineales**. Una relacion\n"
-            "cuadratica puede dar correlacion casi cero y aun ser fuerte.\n\n"
+            "Cuidado: Pearson solo captura relaciones **lineales**. Una relación\n"
+            "cuadrática puede dar correlación casi cero y aún ser fuerte.\n\n"
             "Para visualizar la matriz, un heatmap:\n"
             "```python\n"
             "import matplotlib.pyplot as plt\n"
@@ -23156,46 +23156,46 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "im = ax.imshow(df.corr(numeric_only=True), cmap='coolwarm', vmin=-1, vmax=1)\n"
             "plt.colorbar(im)\n"
             "```\n\n"
-            "## Crosstab — relacion entre categoricas\n"
+            "## Crosstab — relación entre categóricas\n"
             "```python\n"
             "pd.crosstab(df['pais'], df['plan'])\n"
             "pd.crosstab(df['pais'], df['plan'], normalize='index')  # % por fila\n"
             "```\n\n"
             "## Errores comunes\n"
             "- Saltarse el EDA por apuro: terminas entrenando con NaN, leaks\n"
-            "  o columnas inutiles. **30 minutos de EDA ahorran horas de debug**.\n"
+            "  o columnas inútiles. **30 minutos de EDA ahorran horas de debug**.\n"
             "- Tirar outliers sin investigarlos: muchas veces son el problema\n"
             "  que quieres modelar.\n"
-            "- Interpretar correlacion como causalidad. Una correlacion alta\n"
+            "- Interpretar correlación como causalidad. Una correlación alta\n"
             "  entre 'ventas de helado' y 'ahogamientos' no significa que el\n"
-            "  helado cause ahogamientos (hay una variable de confusion: verano).\n"
+            "  helado cause ahogamientos (hay una variable de confusión: verano).\n"
             "- Olvidar `numeric_only=True` en `df.corr()`: en pandas modernos\n"
             "  esto avisa con un FutureWarning porque las columnas string no\n"
-            "  tienen correlacion definida.\n\n"
+            "  tienen correlación definida.\n\n"
             "## Resumen\n"
             "- EDA responde 5 preguntas antes de modelar.\n"
-            "- 5 lineas (shape/info/head/describe/duplicated) dan el 70% del\n"
+            "- 5 líneas (shape/info/head/describe/duplicated) dan el 70% del\n"
             "  panorama.\n"
-            "- Histogramas para forma de distribucion, boxplots para outliers,\n"
-            "  IQR como regla numerica.\n"
+            "- Histogramas para forma de distribución, boxplots para outliers,\n"
+            "  IQR como regla numérica.\n"
             "- `.corr(numeric_only=True)` para correlaciones; crosstab para\n"
-            "  categoricas.\n"
-            "- Correlacion no implica causalidad.\n"
+            "  categóricas.\n"
+            "- Correlación no implica causalidad.\n"
         ),
         difficulty="intermediate",
         category="eda",
         order=18,
         track="track-2",
         estimated_duration=55,
-        prerequisites_titles=["Visualizacion 2: subplots, estilos y anotaciones"],
+        prerequisites_titles=["Visualización 2: subplots, estilos y anotaciones"],
         exercises=[
             ExerciseTemplate(
-                title="Resumen estadistico de columnas numericas",
-                description="Filtrar las columnas numericas y devolver describe().",
+                title="Resumen estadístico de columnas numéricas",
+                description="Filtrar las columnas numéricas y devolver describe().",
                 instructions=(
                     "Implementa `resumen_numerico(df)` que devuelve el DataFrame "
-                    "resultado de aplicar describe() SOLO a las columnas numericas. "
-                    "Si una columna es de tipo object o categorico, excluirla. "
+                    "resultado de aplicar describe() SOLO a las columnas numéricas. "
+                    "Si una columna es de tipo object o categórico, excluirla. "
                     "Usa select_dtypes."
                 ),
                 starter_code=(
@@ -23205,8 +23205,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "df.select_dtypes(include='number') filtra columnas numericas.",
-                    "Sobre el resultado, .describe() devuelve el resumen estadistico.",
+                    "df.select_dtypes(include='number') filtra columnas numéricas.",
+                    "Sobre el resultado, .describe() devuelve el resumen estadístico.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -23225,7 +23225,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "excluye columnas no numericas",
+                        "name": "excluye columnas no numéricas",
                         "code": (
                             "import pandas as pd\n"
                             "df = pd.DataFrame({\n"
@@ -23239,7 +23239,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "incluye las metricas tipicas de describe",
+                        "name": "incluye las métricas tipicas de describe",
                         "code": (
                             "import pandas as pd\n"
                             "df = pd.DataFrame({'a':[1.0,2.0,3.0]})\n"
@@ -23255,7 +23255,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Devolver las filas con valores fuera de Q1-1.5IQR / Q3+1.5IQR.",
                 instructions=(
                     "Implementa `outliers_iqr(df, columna)` que recibe un "
-                    "DataFrame y el nombre de una columna numerica. Calcula "
+                    "DataFrame y el nombre de una columna numérica. Calcula "
                     "Q1, Q3 y IQR. Devuelve el subset de filas cuyo valor en "
                     "esa columna es < Q1 - 1.5*IQR o > Q3 + 1.5*IQR."
                 ),
@@ -23268,7 +23268,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "df[columna].quantile(0.25) da el Q1 ignorando NaN.",
-                    "Combina las dos condiciones con | (or bit a bit) y parentesis.",
+                    "Combina las dos condiciones con | (or bit a bit) y paréntesis.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -23314,14 +23314,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Par mas correlacionado",
-                description="Encontrar las dos columnas con mayor correlacion absoluta.",
+                title="Par más correlacionado",
+                description="Encontrar las dos columnas con mayor correlación absoluta.",
                 instructions=(
                     "Implementa `par_mas_correlacionado(df)` que calcula la "
-                    "matriz de correlacion entre columnas numericas y devuelve "
-                    "una tupla (col_a, col_b, correlacion) con las dos columnas "
-                    "DISTINTAS que tienen la mayor correlacion absoluta. "
-                    "(col_a, col_b) ordenadas alfabeticamente."
+                    "matriz de correlación entre columnas numéricas y devuelve "
+                    "una tupla (col_a, col_b, correlación) con las dos columnas "
+                    "DISTINTAS que tienen la mayor correlación absoluta. "
+                    "(col_a, col_b) ordenadas alfabéticamente."
                 ),
                 starter_code=(
                     "import pandas as pd\n\n"
@@ -23333,7 +23333,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "corr.abs() te da magnitudes sin signo.",
-                    "Para evitar la diagonal: mascara `corr.values[i, i] = 0` o usar `corr.where(...)`.",
+                    "Para evitar la diagonal: máscara `corr.values[i, i] = 0` o usar `corr.where(...)`.",
                     "Una vez encontradas col_a y col_b, devuelve `(a, b, corr.loc[a, b])` con a, b ordenados.",
                 ],
                 difficulty="hard",
@@ -23356,7 +23356,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "identifica el par mas correlacionado correcto",
+                        "name": "identifica el par más correlacionado correcto",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -23372,7 +23372,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "ordena el par alfabeticamente",
+                        "name": "ordena el par alfabéticamente",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -23384,7 +23384,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "    'beta': rng.normal(size=100),\n"
                             "})\n"
                             "out = par_mas_correlacionado(df)\n"
-                            "assert out[0] < out[1], 'columnas no estan ordenadas'\n"
+                            "assert out[0] < out[1], 'columnas no están ordenadas'\n"
                             "assert out[0] == 'alpha' and out[1] == 'zeta'"
                         ),
                     },
@@ -23393,19 +23393,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="EDA 2: feature engineering basico",
-        description="Codificar categoricas con one-hot, agrupar continuas en bins, y normalizar variables para que un modelo las trate por igual.",
+        title="EDA 2: feature engineering básico",
+        description="Codificar categóricas con one-hot, agrupar continuas en bins, y normalizar variables para que un modelo las trate por igual.",
         content=(
-            "## Por que feature engineering\n"
+            "## Por qué feature engineering\n"
             "Los modelos de ML no entienden 'Argentina' ni 'plan premium': solo\n"
-            "numeros. Y dentro de los numeros tampoco les es indiferente que\n"
+            "números. Y dentro de los números tampoco les es indiferente que\n"
             "una variable este en miles y otra en decimales — los algoritmos\n"
             "basados en distancia (kNN, SVM, redes) se van a quedar mirando\n"
             "solo la variable de mayor escala.\n\n"
             "Feature engineering es **transformar las columnas crudas en algo\n"
-            "que el modelo pueda usar**. En esta leccion: encoding, binning y\n"
-            "normalizacion.\n\n"
-            "## One-hot encoding — categorias a columnas binarias\n"
+            "que el modelo pueda usar**. En esta lección: encoding, binning y\n"
+            "normalización.\n\n"
+            "## One-hot encoding — categorías a columnas binarias\n"
             "```python\n"
             "import pandas as pd\n\n"
             "df = pd.DataFrame({'pais': ['AR','MX','AR','CO']})\n"
@@ -23416,24 +23416,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# 2   1      0      0\n"
             "# 3   0      1      0\n"
             "```\n"
-            "Cada categoria pasa a una columna binaria (0/1). Para integrar al\n"
+            "Cada categoría pasa a una columna binaria (0/1). Para integrar al\n"
             "DataFrame original, `pd.get_dummies(df, columns=['pais'])` lo hace\n"
             "directo y agrega las dummies en lugar de la columna original.\n\n"
-            "**`drop_first=True`** quita la primera categoria para evitar\n"
-            "multicolinealidad (importante para regresion lineal):\n"
+            "**`drop_first=True`** quita la primera categoría para evitar\n"
+            "multicolinealidad (importante para regresión lineal):\n"
             "```python\n"
             "pd.get_dummies(df['pais'], drop_first=True)  # 2 columnas en vez de 3\n"
             "```\n\n"
             "## Label encoding — orden manual\n"
             "Cuando hay orden natural (ordinal), no uses one-hot — pierdes la\n"
-            "informacion del orden. Mapea a numeros con `map`:\n"
+            "información del orden. Mapea a números con `map`:\n"
             "```python\n"
             "orden_plan = {'basico': 0, 'pro': 1, 'enterprise': 2}\n"
             "df['plan_num'] = df['plan'].map(orden_plan)\n"
             "```\n\n"
-            "## Binning — convertir continuo en categorico\n"
+            "## Binning — convertir continuo en categórico\n"
             "Para histogramas, segmentar usuarios o variables 'edad → grupo etario':\n\n"
-            "**`pd.cut`** con limites definidos:\n"
+            "**`pd.cut`** con límites definidos:\n"
             "```python\n"
             "rangos = [0, 18, 30, 50, 100]\n"
             "labels = ['menor', 'joven', 'adulto', 'mayor']\n"
@@ -23444,8 +23444,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "df['quintil'] = pd.qcut(df['ingreso'], q=5, labels=['Q1','Q2','Q3','Q4','Q5'])\n"
             "```\n"
-            "`qcut` es ideal cuando los datos estan sesgados (long tail): los\n"
-            "limites se adaptan a la distribucion.\n\n"
+            "`qcut` es ideal cuando los datos están sesgados (long tail): los\n"
+            "límites se adaptan a la distribución.\n\n"
             "## Transformaciones — comprimir/expandir escalas\n"
             "Si una variable es muy sesgada hacia la derecha (precios, ingresos),\n"
             "el log la simetriza:\n"
@@ -23454,42 +23454,42 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "df['log_precio'] = np.log1p(df['precio'])  # log(1 + x), maneja 0\n"
             "```\n"
             "`log1p` se usa en vez de `log` porque acepta 0 (log(0) = -inf).\n\n"
-            "## Normalizacion min-max — escala 0 a 1\n"
+            "## Normalización min-max — escala 0 a 1\n"
             "```python\n"
             "def min_max(s):\n"
             "    return (s - s.min()) / (s.max() - s.min())\n\n"
             "df['edad_norm'] = min_max(df['edad'])\n"
             "```\n"
-            "Util cuando importa la **forma** de la distribucion mas que la\n"
+            "Útil cuando importa la **forma** de la distribución más que la\n"
             "escala (kNN, redes con sigmoid).\n\n"
-            "## Estandarizacion z-score — media 0, std 1\n"
+            "## Estandarización z-score — media 0, std 1\n"
             "```python\n"
             "def zscore(s):\n"
             "    return (s - s.mean()) / s.std()\n\n"
             "df['edad_z'] = zscore(df['edad'])\n"
             "```\n"
-            "Mas comun en regresion lineal / logistica y para detectar outliers\n"
+            "Más común en regresión lineal / logística y para detectar outliers\n"
             "(|z| > 3 suele considerarse outlier).\n\n"
             "## Errores comunes\n"
-            "- Hacer one-hot a una columna con miles de categorias: explosion\n"
+            "- Hacer one-hot a una columna con miles de categorías: explosión\n"
             "  de columnas. Mejor usar target encoding o agrupar las raras en\n"
             "  'otros'.\n"
             "- Calcular media, std, min o max sobre el dataset COMPLETO y\n"
-            "  despues hacer el split train/test: fuga de datos (data leakage),\n"
-            "  porque el modelo ya vio informacion del test. Lo correcto es\n"
+            "  después hacer el split train/test: fuga de datos (data leakage),\n"
+            "  porque el modelo ya vio información del test. Lo correcto es\n"
             "  calcular esos valores solo con train y aplicarlos a test.\n"
             "- Usar el target como si fuera una feature (o una feature calculada\n"
-            "  con el target): tambien es fuga. Escalar el target para entrenar\n"
+            "  con el target): también es fuga. Escalar el target para entrenar\n"
             "  no es fuga por si solo, pero hay que deshacer la escala al\n"
             "  reportar las predicciones.\n"
             "- Usar log sobre una columna con ceros sin log1p: -inf en la\n"
             "  primera fila, modelo roto.\n\n"
             "## Resumen\n"
             "- One-hot para nominales (sin orden); label/map para ordinales.\n"
-            "- `pd.cut` con limites fijos; `pd.qcut` con cuantiles.\n"
+            "- `pd.cut` con límites fijos; `pd.qcut` con cuantiles.\n"
             "- Log para distribuciones sesgadas (`log1p` si hay ceros).\n"
-            "- Min-max para distancias (kNN); z-score para regresion lineal.\n"
-            "- Calcula los parametros de normalizacion en train, no en todo el\n"
+            "- Min-max para distancias (kNN); z-score para regresión lineal.\n"
+            "- Calcula los parámetros de normalización en train, no en todo el\n"
             "  dataset.\n"
         ),
         difficulty="intermediate",
@@ -23497,16 +23497,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         order=19,
         track="track-2",
         estimated_duration=55,
-        prerequisites_titles=["EDA: exploracion sistematica de un dataset"],
+        prerequisites_titles=["EDA: exploración sistemática de un dataset"],
         exercises=[
             ExerciseTemplate(
-                title="One-hot encoding de pais",
-                description="Convertir una columna categorica en columnas binarias.",
+                title="One-hot encoding de país",
+                description="Convertir una columna categórica en columnas binarias.",
                 instructions=(
                     "Implementa `one_hot_pais(df)` que devuelve un DataFrame "
-                    "agregando columnas one-hot por cada valor unico de la "
+                    "agregando columnas one-hot por cada valor único de la "
                     "columna 'pais', con el prefijo 'pais_' (ej. 'pais_AR'). "
-                    "Devuelve el DataFrame con las columnas originales MAS las "
+                    "Devuelve el DataFrame con las columnas originales MÁS las "
                     "nuevas; NO drop_first."
                 ),
                 starter_code=(
@@ -23516,8 +23516,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "pd.get_dummies(df, columns=['pais'], prefix='pais') hace todo en una linea.",
-                    "Sin drop_first quedan tantas columnas dummy como categorias distintas.",
+                    "pd.get_dummies(df, columns=['pais'], prefix='pais') hace todo en una línea.",
+                    "Sin drop_first quedan tantas columnas dummy como categorías distintas.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -23546,7 +23546,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la columna original pais ya no esta",
+                        "name": "la columna original pais ya no está",
                         "code": (
                             "import pandas as pd\n"
                             "df = pd.DataFrame({'pais':['AR','MX','CO','AR']})\n"
@@ -23559,7 +23559,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Binning de edad en grupos",
-                description="Convertir edad numerica en categorias etarias con pd.cut.",
+                description="Convertir edad numérica en categorías etarias con pd.cut.",
                 instructions=(
                     "Implementa `grupos_etarios(df)` que recibe un DataFrame con "
                     "columna 'edad'. Devuelve el mismo DataFrame con una nueva "
@@ -23685,16 +23685,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Estadistica descriptiva: resumir un dataset",
-        description="Tendencia central y dispersion, cuando usar media vs mediana, forma de la distribucion con skewness y kurtosis.",
+        title="Estadística descriptiva: resumir un dataset",
+        description="Tendencia central y dispersión, cuándo usar media vs mediana, forma de la distribución con skewness y kurtosis.",
         content=(
-            "## Por que estadistica descriptiva\n"
+            "## Por qué estadística descriptiva\n"
             "Antes de cualquier modelo, necesitas **comunicar** que hay en\n"
-            "tus datos. La estadistica descriptiva resume con pocos numeros\n"
-            "lo que veria un humano mirando miles de filas:\n"
-            "- ¿Donde esta el 'centro' de la variable?\n"
-            "- ¿Que tan dispersos estan los valores?\n"
-            "- ¿La distribucion es simetrica o sesgada?\n\n"
+            "tus datos. La estadística descriptiva resume con pocos números\n"
+            "lo que vería un humano mirando miles de filas:\n"
+            "- ¿Dónde está el 'centro' de la variable?\n"
+            "- ¿Qué tan dispersos están los valores?\n"
+            "- ¿La distribución es simétrica o sesgada?\n\n"
             "## Medidas de tendencia central\n\n"
             "### Media (promedio)\n"
             "```python\n"
@@ -23705,84 +23705,84 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "df['edad'].median()  # el del medio cuando ordenas\n"
             "```\n"
-            "**Resistente a outliers**. Si tu distribucion tiene cola larga\n"
+            "**Resistente a outliers**. Si tu distribución tiene cola larga\n"
             "(salarios, vistas en YouTube), usa mediana.\n\n"
-            "### Moda (valor mas frecuente)\n"
+            "### Moda (valor más frecuente)\n"
             "```python\n"
             "df['plan'].mode()  # puede haber varias modas si hay empate\n"
             "```\n"
-            "Util para categoricas. En numericas continuas rara vez tiene sentido.\n\n"
-            "**Cuando usar cual**:\n"
-            "- **Media** — distribucion simetrica sin outliers (notas, alturas).\n"
-            "- **Mediana** — distribucion sesgada o con outliers (precios, ingresos).\n"
-            "- **Moda** — categoricas, o discretas donde 'el caso mas comun' importa.\n\n"
-            "## Medidas de dispersion\n\n"
-            "### Varianza y desviacion estandar\n"
+            "Útil para categóricas. En numéricas continuas rara vez tiene sentido.\n\n"
+            "**Cuándo usar cuál**:\n"
+            "- **Media** — distribución simétrica sin outliers (notas, alturas).\n"
+            "- **Mediana** — distribución sesgada o con outliers (precios, ingresos).\n"
+            "- **Moda** — categóricas, o discretas donde 'el caso más común' importa.\n\n"
+            "## Medidas de dispersión\n\n"
+            "### Varianza y desviación estándar\n"
             "```python\n"
             "df['edad'].var()   # suma de (x - media)^2 dividida entre n - 1\n"
-            "df['edad'].std()   # raiz cuadrada de la varianza\n"
+            "df['edad'].std()   # raíz cuadrada de la varianza\n"
             "```\n"
             "pandas calcula la **varianza muestral** (divide entre n - 1,\n"
             "`ddof=1`). NumPy, por defecto, calcula la **poblacional** (divide\n"
             "entre n, `ddof=0`). Con [2, 4, 4, 4, 5, 5, 7, 9]: `pd.Series(x).var()`\n"
             "da 4.571... (32/7) y `np.var(x)` da 4.0. Para que coincidan:\n"
             "`np.var(x, ddof=1)`. Lo mismo pasa con `std`.\n"
-            "La std esta en las mismas unidades que la variable (edades en\n"
-            "anios, std en anios). Por eso se prefiere para reportar.\n\n"
+            "La std está en las mismas unidades que la variable (edades en\n"
+            "años, std en años). Por eso se prefiere para reportar.\n\n"
             "### Rango intercuartil (IQR)\n"
             "```python\n"
             "iqr = df['edad'].quantile(0.75) - df['edad'].quantile(0.25)\n"
             "```\n"
             "**Resistente a outliers**. Si usas mediana como centro, IQR es la\n"
-            "dispersion natural a reportar (no std).\n\n"
-            "## Forma de la distribucion\n\n"
-            "### Skewness (asimetria)\n"
+            "dispersión natural a reportar (no std).\n\n"
+            "## Forma de la distribución\n\n"
+            "### Skewness (asimetría)\n"
             "```python\n"
             "df['precio'].skew()\n"
             "```\n"
-            "- **0**: el mismo valor que una distribucion simetrica.\n"
-            "  Ojo: que valga 0 no prueba que la distribucion sea simetrica.\n"
+            "- **0**: el mismo valor que una distribución simétrica.\n"
+            "  Ojo: que valga 0 no prueba que la distribución sea simétrica.\n"
             "- **>0**: cola a la derecha (salarios, precios).\n"
-            "- **<0**: cola a la izquierda (edad de jubilacion).\n"
-            "- **|skew| > 1**: muy sesgada — considera transformacion log.\n\n"
+            "- **<0**: cola a la izquierda (edad de jubilación).\n"
+            "- **|skew| > 1**: muy sesgada — considera transformación log.\n\n"
             "### Kurtosis (peso de las colas)\n"
             "```python\n"
             "df['precio'].kurt()\n"
             "```\n"
             "- **0** (Fisher, exceso de curtosis): el mismo valor que la normal.\n"
-            "  Ojo: que valga 0 no prueba que la distribucion sea normal.\n"
-            "- **>0**: leptokurtic — colas mas pesadas que normal, mas outliers.\n"
-            "- **<0**: platykurtic — distribucion mas plana.\n\n"
+            "  Ojo: que valga 0 no prueba que la distribución sea normal.\n"
+            "- **>0**: leptokurtic — colas más pesadas que normal, más outliers.\n"
+            "- **<0**: platykurtic — distribución más plana.\n\n"
             "## Regla 68-95-99.7 (solo para distribuciones casi normales)\n"
             "Si tu variable es ~normal:\n"
             "- 68% de los valores caen dentro de mean ± 1 std.\n"
             "- 95% dentro de mean ± 2 std.\n"
             "- 99.7% dentro de mean ± 3 std.\n\n"
-            "Esta regla es como detectas outliers via z-score: |z| > 3 implica\n"
+            "Esta regla es como detectas outliers vía z-score: |z| > 3 implica\n"
             "<0.3% de probabilidad si fuera realmente normal.\n\n"
             "## Cuidado: con pocos datos hay mucha incertidumbre\n"
             "Con pocos datos, la media y la std que calculas pueden cambiar\n"
             "mucho si tomas otra muestra. Por eso:\n"
             "- Reporta siempre n (count) junto al resumen.\n"
-            "- Mira los valores y su grafico, no solo los numeros resumen.\n"
-            "- Cuando vayas a sacar conclusiones, acompaña la estimacion con\n"
-            "  un intervalo (lo ves en la leccion de bootstrap).\n\n"
+            "- Mira los valores y su gráfico, no solo los números resumen.\n"
+            "- Cuando vayas a sacar conclusiones, acompaña la estimación con\n"
+            "  un intervalo (lo ves en la lección de bootstrap).\n\n"
             "## Errores comunes\n"
             "- Reportar 'el promedio de salario es 80k' cuando hay un CEO de\n"
             "  10M en la muestra: la mediana puede ser 45k. Usa mediana cuando\n"
             "  hay outliers grandes.\n"
-            "- Confundir n (sample size) con la cantidad de valores unicos.\n"
+            "- Confundir n (sample size) con la cantidad de valores únicos.\n"
             "  `df['edad'].nunique()` no es lo mismo que `len(df)`.\n"
             "- Aplicar la regla 68-95-99.7 a distribuciones que no son normales.\n"
             "  Hace falta verificar primero (skew, qq-plot, Shapiro-Wilk).\n"
-            "- `df.mean()` ignora NaN automaticamente. Util, pero verificar\n"
-            "  `df.isna().sum()` para saber sobre cuantos valores realmente se\n"
+            "- `df.mean()` ignora NaN automáticamente. Útil, pero verificar\n"
+            "  `df.isna().sum()` para saber sobre cuántos valores realmente se\n"
             "  promedio.\n\n"
             "## Resumen\n"
             "- Media/mediana/moda: tendencia central. Mediana resiste outliers.\n"
-            "- std/var/IQR: dispersion. IQR resiste outliers.\n"
-            "- skew indica asimetria; kurt indica colas pesadas.\n"
-            "- Si distribucion casi normal, regla 68-95-99.7 para z-score.\n"
+            "- std/var/IQR: dispersión. IQR resiste outliers.\n"
+            "- skew indica asimetría; kurt indica colas pesadas.\n"
+            "- Si distribución casi normal, regla 68-95-99.7 para z-score.\n"
             "- Siempre reportar n junto con el resumen.\n"
         ),
         difficulty="intermediate",
@@ -23790,16 +23790,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         order=20,
         track="track-2",
         estimated_duration=50,
-        prerequisites_titles=["EDA 2: feature engineering basico"],
+        prerequisites_titles=["EDA 2: feature engineering básico"],
         exercises=[
             ExerciseTemplate(
                 title="Resumen de una columna",
                 description="Devolver un dict con mean, median, std y count.",
                 instructions=(
-                    "Implementa `resumir(serie)` que recibe una pd.Series numerica "
+                    "Implementa `resumir(serie)` que recibe una pd.Series numérica "
                     "y devuelve un dict con keys 'mean', 'median', 'std', 'count'. "
                     "Los NaN deben ignorarse en mean/median/std (que es el default "
-                    "de pandas), pero count debe ser el numero de NO-NaN."
+                    "de pandas), pero count debe ser el número de NO-NaN."
                 ),
                 starter_code=(
                     "import pandas as pd\n\n"
@@ -23844,12 +23844,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Detectar distribucion sesgada",
-                description="Devolver True si |skew| > 1 (regla practica de sesgo fuerte).",
+                title="Detectar distribución sesgada",
+                description="Devolver True si |skew| > 1 (regla práctica de sesgo fuerte).",
                 instructions=(
                     "Implementa `esta_sesgada(serie)` que recibe una pd.Series "
                     "y devuelve True si el skew absoluto es mayor a 1 (regla "
-                    "comun para sesgo 'fuerte'). En otro caso False."
+                    "común para sesgo 'fuerte'). En otro caso False."
                 ),
                 starter_code=(
                     "import pandas as pd\n\n"
@@ -23858,7 +23858,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "serie.skew() devuelve el coeficiente de asimetria (float).",
+                    "serie.skew() devuelve el coeficiente de asimetría (float).",
                     "Usa abs() y compara con 1.",
                     "Devuelve un bool, no un numpy bool. bool(serie.skew()) si hace falta.",
                 ],
@@ -23866,7 +23866,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "distribucion simetrica devuelve False",
+                        "name": "distribución simétrica devuelve False",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -23877,7 +23877,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "distribucion muy sesgada devuelve True",
+                        "name": "distribución muy sesgada devuelve True",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -23888,7 +23888,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "negativamente sesgada tambien devuelve True",
+                        "name": "negativamente sesgada también devuelve True",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -23901,15 +23901,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Comparar dos grupos numericamente",
+                title="Comparar dos grupos numéricamente",
                 description="Resumen comparado entre dos grupos: diferencia de medias normalizada por std combinado.",
                 instructions=(
                     "Implementa `comparar(grupo_a, grupo_b)` que recibe dos "
-                    "pd.Series numericas y devuelve un dict con: "
+                    "pd.Series numéricas y devuelve un dict con: "
                     "(1) 'mean_a' y 'mean_b' (medias), (2) 'std_pooled' "
-                    "(desviacion estandar combinada = sqrt((var_a + var_b)/2)), "
+                    "(desviación estándar combinada = sqrt((var_a + var_b)/2)), "
                     "(3) 'cohen_d' (diferencia de medias / std_pooled). "
-                    "Cohen's d es una medida estandar de tamano del efecto."
+                    "Cohen's d es una medida estándar de tamaño del efecto."
                 ),
                 starter_code=(
                     "import pandas as pd\n"
@@ -23922,7 +23922,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "grupo_a.var() y grupo_b.var() dan las varianzas.",
-                    "np.sqrt((var_a + var_b) / 2) es la formula de pooled std (version simple).",
+                    "np.sqrt((var_a + var_b) / 2) es la fórmula de pooled std (versión simple).",
                     "Devuelve floats convencionales, no numpy scalars (usa float(...) si necesario).",
                 ],
                 difficulty="hard",
@@ -23950,7 +23950,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "grupos identicos dan cohen_d 0",
+                        "name": "grupos idénticos dan cohen_d 0",
                         "code": (
                             "import pandas as pd\n"
                             "a = pd.Series([1.0, 2.0, 3.0, 4.0, 5.0])\n"
@@ -23977,52 +23977,52 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Correlacion, probabilidad y bootstrap",
+        title="Correlación, probabilidad y bootstrap",
         description="Pearson vs Spearman, simular probabilidades con Monte Carlo y estimar intervalos de confianza con bootstrap.",
         content=(
             "## Tres ideas que necesitas\n"
-            "1. **Correlacion sirve para describir relaciones, pero hay dos\n"
-            "   tipos** segun la forma de esa relacion.\n"
-            "2. **Cuando no puedes derivar una probabilidad analiticamente,\n"
-            "   simulala** con muestreo (Monte Carlo).\n"
+            "1. **Correlación sirve para describir relaciones, pero hay dos\n"
+            "   tipos** según la forma de esa relación.\n"
+            "2. **Cuando no puedes derivar una probabilidad analíticamente,\n"
+            "   simúlala** con muestreo (Monte Carlo).\n"
             "3. **Tus estimaciones tienen incertidumbre**; reportar un\n"
-            "   intervalo en vez de un numero solo es lo profesional.\n\n"
-            "## Correlacion Pearson vs Spearman\n\n"
-            "### Pearson — relacion lineal\n"
+            "   intervalo en vez de un número solo es lo profesional.\n\n"
+            "## Correlación Pearson vs Spearman\n\n"
+            "### Pearson — relación lineal\n"
             "```python\n"
             "df['x'].corr(df['y'])              # default Pearson\n"
             "df['x'].corr(df['y'], method='pearson')\n"
             "```\n"
-            "Mide que tan bien una **linea recta** ajusta los datos. Va de -1\n"
-            "a +1. Si la relacion es cuadratica (Y = X^2) y X es simetrica\n"
+            "Mide qué tan bien una **línea recta** ajusta los datos. Va de -1\n"
+            "a +1. Si la relación es cuadrática (Y = X^2) y X es simétrica\n"
             "alrededor de 0 (por ejemplo X uniforme entre -1 y 1), la\n"
-            "correlacion de Pearson es 0 (en una muestra, cercana a 0) aunque Y\n"
+            "correlación de Pearson es 0 (en una muestra, cercana a 0) aunque Y\n"
             "dependa por completo de X. Si X es uniforme entre 0 y 1, la misma\n"
-            "relacion da r ≈ 0.968: Pearson mide cuan cerca estan los puntos\n"
-            "de una recta, no si hay relacion.\n\n"
-            "### Spearman — relacion monotona\n"
+            "relación da r ≈ 0.968: Pearson mide cuan cerca están los puntos\n"
+            "de una recta, no si hay relación.\n\n"
+            "### Spearman — relación monótona\n"
             "```python\n"
             "df['x'].corr(df['y'], method='spearman')\n"
             "```\n"
-            "Mide si, al ordenar X, Y tambien queda ordenado. **Captura\n"
-            "relaciones no lineales monotonas** (Y = X^3, Y = log(X)).\n\n"
-            "**Cuando usar cual**:\n"
-            "- Pearson: variables continuas con relacion aparentemente lineal.\n"
+            "Mide si, al ordenar X, Y también queda ordenado. **Captura\n"
+            "relaciones no lineales monótonas** (Y = X^3, Y = log(X)).\n\n"
+            "**Cuándo usar cuál**:\n"
+            "- Pearson: variables continuas con relación aparentemente lineal.\n"
             "- Spearman: ordinales, distribuciones sesgadas, o cuando sospechas\n"
-            "  relacion no lineal pero monotona.\n"
-            "- Si tienes outliers, Spearman es mas robusto (usa rankings).\n\n"
-            "## Probabilidad — vocabulario minimo\n"
+            "  relación no lineal pero monótona.\n"
+            "- Si tienes outliers, Spearman es más robusto (usa rankings).\n\n"
+            "## Probabilidad — vocabulario mínimo\n"
             "Para una variable aleatoria X:\n"
             "- **P(A)**: probabilidad del evento A.\n"
             "- **P(A ∩ B)**: probabilidad de que pasen A Y B.\n"
-            "- **P(A | B)**: probabilidad de A **dado que** ya paso B (condicional).\n"
+            "- **P(A | B)**: probabilidad de A **dado que** ya pasó B (condicional).\n"
             "- **Bayes**: P(A | B) = P(B | A) * P(A) / P(B).\n\n"
             "## Monte Carlo — simular probabilidades\n"
-            "Cuando no puedes deducir una probabilidad analiticamente:\n"
+            "Cuando no puedes deducir una probabilidad analíticamente:\n"
             "1. Simulas N experimentos.\n"
-            "2. Cuentas cuantas veces ocurrio el evento.\n"
+            "2. Cuentas cuántas veces ocurrió el evento.\n"
             "3. P(evento) ≈ ocurrencias / N.\n\n"
-            "Ejemplo: ¿que chance hay de que la suma de 2 dados sea 7?\n"
+            "Ejemplo: ¿qué chance hay de que la suma de 2 dados sea 7?\n"
             "```python\n"
             "import numpy as np\n\n"
             "rng = np.random.default_rng(42)\n"
@@ -24031,16 +24031,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "d2 = rng.integers(1, 7, size=N)\n"
             "p = (d1 + d2 == 7).mean()  # ~0.167 (real: 6/36 = 0.1667)\n"
             "```\n"
-            "Cuanto mayor N, mas estable la estimacion. La regla heuristica:\n"
-            "el error escala con `1/sqrt(N)`, asi que 100x mas muestras = 10x\n"
+            "Cuanto mayor N, más estable la estimación. La regla heurística:\n"
+            "el error escala con `1/sqrt(N)`, así que 100x más muestras = 10x\n"
             "menos error.\n\n"
-            "## Bootstrap — intervalos de confianza para cualquier estadistica\n"
-            "El bootstrap responde: '¿que tan confiable es mi estimacion?'.\n"
+            "## Bootstrap — intervalos de confianza para cualquier estadística\n"
+            "El bootstrap responde: '¿qué tan confiable es mi estimación?'.\n"
             "Estrategia:\n"
-            "1. Remuestreas tu sample con reemplazo (mismo tamano).\n"
-            "2. Calculas la estadistica (media, mediana, etc.) sobre cada\n"
+            "1. Remuestreas tu sample con reemplazo (mismo tamaño).\n"
+            "2. Calculas la estadística (media, mediana, etc.) sobre cada\n"
             "   resample.\n"
-            "3. Despues de muchos resamples (1000-10000), tomas los percentiles\n"
+            "3. Después de muchos resamples (1000-10000), tomas los percentiles\n"
             "   2.5 y 97.5 — eso es el IC del 95%.\n\n"
             "```python\n"
             "def ic_bootstrap_media(datos, n_resamples=2000, ci=0.95, seed=0):\n"
@@ -24055,11 +24055,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    alto = np.percentile(medias, 100 * (1 - alpha / 2))\n"
             "    return bajo, alto\n"
             "```\n"
-            "Salida: '(IC 95%): [4.8, 5.3]' es mas util que 'la media es 5.1'.\n\n"
+            "Salida: '(IC 95%): [4.8, 5.3]' es más útil que 'la media es 5.1'.\n\n"
             "## Errores comunes\n"
-            "- Reportar solo Pearson sin haber visto el scatter: si la relacion\n"
+            "- Reportar solo Pearson sin haber visto el scatter: si la relación\n"
             "  es no lineal, Pearson puede esconder algo importante.\n"
-            "- Confundir P(A | B) con P(B | A). Caso clasico: test medico con\n"
+            "- Confundir P(A | B) con P(B | A). Caso clásico: test medico con\n"
             "  positivo no significa enfermedad alta probabilidad si la\n"
             "  enfermedad es rara (paradoja de la base).\n"
             "- Hacer Monte Carlo con N muy chico (1000) y reportar 3 decimales:\n"
@@ -24067,28 +24067,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "- Bootstrap mal: resamplear SIN reemplazo (te queda el mismo sample\n"
             "  cada vez), o no fijar la seed para reproducibilidad.\n\n"
             "## Resumen\n"
-            "- Pearson: relacion lineal. Spearman: relacion monotona (mas\n"
+            "- Pearson: relación lineal. Spearman: relación monótona (más\n"
             "  robusta).\n"
             "- Monte Carlo: simulas N veces y cuentas para estimar P. Error\n"
             "  ~ 1/sqrt(N).\n"
             "- Bootstrap: resample con reemplazo y calcula percentiles para\n"
-            "  obtener IC sin asumir distribucion.\n"
-            "- Siempre acompaña una estimacion con su incertidumbre.\n"
+            "  obtener IC sin asumir distribución.\n"
+            "- Siempre acompaña una estimación con su incertidumbre.\n"
         ),
         difficulty="advanced",
         category="estadistica",
         order=21,
         track="track-2",
         estimated_duration=60,
-        prerequisites_titles=["Estadistica descriptiva: resumir un dataset"],
+        prerequisites_titles=["Estadística descriptiva: resumir un dataset"],
         exercises=[
             ExerciseTemplate(
                 title="Pearson vs Spearman",
-                description="Detectar cuando una relacion no es lineal pero si monotona.",
+                description="Detectar cuando una relación no es lineal pero sí monótona.",
                 instructions=(
                     "Implementa `comparar_correlaciones(x, y)` que recibe dos "
-                    "pd.Series numericas y devuelve un dict con keys 'pearson' "
-                    "y 'spearman' con cada correlacion. Ambas son floats entre "
+                    "pd.Series numéricas y devuelve un dict con keys 'pearson' "
+                    "y 'spearman' con cada correlación. Ambas son floats entre "
                     "-1 y 1."
                 ),
                 starter_code=(
@@ -24115,7 +24115,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "relacion lineal: pearson cercano a 1",
+                        "name": "relación lineal: pearson cercano a 1",
                         "code": (
                             "import pandas as pd\n"
                             "x = pd.Series([1.0, 2.0, 3.0, 4.0, 5.0])\n"
@@ -24125,7 +24125,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "relacion cubica: spearman > pearson",
+                        "name": "relación cubica: spearman > pearson",
                         "code": (
                             "import pandas as pd\n"
                             "import numpy as np\n"
@@ -24161,7 +24161,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "rng.integers(low, high, size=n) — high es EXCLUSIVO. Para 1..6 usar (1, 7).",
-                    "(d1 + d2 == valor).mean() te da la proporcion en un solo paso.",
+                    "(d1 + d2 == valor).mean() te da la proporción en un solo paso.",
                     "Devuelve un float Python (usa float(...) si pandas/numpy te devuelve scalar).",
                 ],
                 difficulty="medium",
@@ -24204,7 +24204,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 description="Resamplear con reemplazo y devolver percentiles 2.5/97.5 de las medias.",
                 instructions=(
                     "Implementa `ic_media_bootstrap(datos, n_resamples=2000, "
-                    "seed=0)` que recibe un array/lista de numeros y devuelve "
+                    "seed=0)` que recibe un array/lista de números y devuelve "
                     "una tupla (lim_inferior, lim_superior) del IC del 95% de "
                     "la media estimado por bootstrap. Usar "
                     "`np.random.default_rng(seed)` y `np.percentile`."
@@ -24223,7 +24223,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "rng.choice(datos, size=n, replace=True) es el resampleo con reemplazo.",
-                    "np.percentile(medias, 2.5) y np.percentile(medias, 97.5) dan los limites.",
+                    "np.percentile(medias, 2.5) y np.percentile(medias, 97.5) dan los límites.",
                     "Devuelve una tupla (float, float), no un array.",
                 ],
                 difficulty="hard",
@@ -24502,14 +24502,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
-            "Estadistica descriptiva: resumir un dataset",
+            "Estadística descriptiva: resumir un dataset",
         ],
         exercises=[
             ExerciseTemplate(
                 title="Split de iris estratificado",
                 description=(
                     "Divide el dataset iris en train/test manteniendo la "
-                    "proporcion de clases."
+                    "proporción de clases."
                 ),
                 instructions=(
                     "Implementa `preparar_iris_split(df)` que recibe el DataFrame "
@@ -24539,7 +24539,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "tamanos correctos 21 train / 9 test",
+                        "name": "tamaños correctos 21 train / 9 test",
                         "code": (
                             "import io\n"
                             "import pandas as pd\n"
@@ -24651,7 +24651,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Comparar KNN con distintos k",
                 description=(
-                    "Escribe una funcion que entrene KNN para varios valores de k "
+                    "Escribe una función que entrene KNN para varios valores de k "
                     "y devuelva el mapa k -> accuracy."
                 ),
                 instructions=(
@@ -24674,7 +24674,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "Cada k necesita su propio modelo entrenado — no reuses el mismo objeto entre iteraciones.",
                     "float(accuracy_score(y_test, modelo.predict(X_test))) o modelo.score(X_test, y_test).",
-                    "En iris con 30 filas, k=3 y k=5 dan accuracies parecidos porque las clases estan muy separadas.",
+                    "En iris con 30 filas, k=3 y k=5 dan accuracies parecidos porque las clases están muy separadas.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -24828,10 +24828,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="ML 2 · Metricas mas alla de accuracy",
+        title="ML 2 · Métricas más allá de accuracy",
         description=(
-            "Confusion matrix, precision, recall y f1. Cuando accuracy "
-            "engana y como leer un clasificador bajo desbalance real."
+            "Confusion matrix, precisión, recall y f1. Cuando accuracy "
+            "engaña y cómo leer un clasificador bajo desbalance real."
         ),
         content=(
             "## Puntaje, umbral y decisión\n"
@@ -25459,7 +25459,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Extraer TN/FP/FN/TP de la confusion matrix",
                 description=(
-                    "Escribe una funcion que devuelva los 4 componentes de "
+                    "Escribe una función que devuelva los 4 componentes de "
                     "la confusion matrix binaria como dict."
                 ),
                 instructions=(
@@ -25479,7 +25479,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Pasa labels=[0, 1] explicito para que el orden sea determinista.",
+                    "Pasa labels=[0, 1] explícito para que el orden sea determinista.",
                     "int(cm[i, j]) para asegurar que cada valor sea Python int, no numpy int64.",
                     "El dict debe tener exactamente las 4 claves tn, fp, fn, tp.",
                 ],
@@ -25517,8 +25517,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Precision, recall y f1 de un clasificador",
-                description=("Devuelve un dict con las tres metricas usando sklearn."),
+                title="Precisión, recall y f1 de un clasificador",
+                description=("Devuelve un dict con las tres métricas usando sklearn."),
                 instructions=(
                     "Implementa `metricas_binarias(y_true, y_pred)` que "
                     "retorna un `dict` con las claves `precision`, "
@@ -25539,7 +25539,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "float(precision_score(...)) evita numpy.float64 en el dict.",
                     "zero_division=0 devuelve 0.0 cuando no hay positivos predichos, en vez de lanzar warning.",
-                    "El caso balanceado del ejercicio anterior (TP=4, FP=1, FN=1) da 0.8 en las tres metricas.",
+                    "El caso balanceado del ejercicio anterior (TP=4, FP=1, FN=1) da 0.8 en las tres métricas.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -25570,7 +25570,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "prediccion perfecta da 1.0 en las 3",
+                        "name": "predicción perfecta da 1.0 en las 3",
                         "code": (
                             "res = metricas_binarias([0, 1, 0, 1, 1], [0, 1, 0, 1, 1])\n"
                             "assert res['precision'] == 1.0, res\n"
@@ -25583,8 +25583,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Accuracy vs f1 bajo desbalance",
                 description=(
-                    "Demuestra por que accuracy sola no basta: compara "
-                    "las metricas de un modelo dummy y uno decente sobre "
+                    "Demuestra por qué accuracy sola no basta: compara "
+                    "las métricas de un modelo dummy y uno decente sobre "
                     "un dataset 90/10."
                 ),
                 instructions=(
@@ -25594,14 +25594,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "`'decente'`. Cada entrada es a su vez un dict con "
                     "`accuracy` y `f1` (floats con `zero_division=0`). "
                     "La idea es que el caller vea de un vistazo que la "
-                    "diferencia real esta en f1, no en accuracy."
+                    "diferencia real está en f1, no en accuracy."
                 ),
                 starter_code=(
                     "from sklearn.metrics import accuracy_score, f1_score\n"
                     "\n"
                     "\n"
                     "def comparar_dummy_vs_decente(y_true, pred_dummy, pred_decente):\n"
-                    "    # TODO: para cada prediccion calcula accuracy y f1\n"
+                    "    # TODO: para cada predicción calcula accuracy y f1\n"
                     "    # TODO: retorna {'dummy': {'accuracy': ..., 'f1': ...},\n"
                     "    #                'decente': {'accuracy': ..., 'f1': ...}}\n"
                     "    ...\n"
@@ -25882,8 +25882,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="ML 3 · Features escaladas y Pipelines",
         description=(
-            "StandardScaler, OneHotEncoder y Pipeline. Como preparar "
-            "features numericas y categoricas sin data leakage."
+            "StandardScaler, OneHotEncoder y Pipeline. Cómo preparar "
+            "features numéricas y categóricas sin data leakage."
         ),
         content=(
             "## La escala cambia la distancia\n"
@@ -26132,14 +26132,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=50,
         prerequisites_titles=[
-            "ML 2 · Metricas mas alla de accuracy",
+            "ML 2 · Métricas más allá de accuracy",
         ],
         exercises=[
             ExerciseTemplate(
                 title="Escalar train/test con StandardScaler",
                 description=(
-                    "Aprende los parametros del scaler SOLO con train y "
-                    "aplicalos igual sobre test."
+                    "Aprende los parámetros del scaler SOLO con train y "
+                    "aplícalos igual sobre test."
                 ),
                 instructions=(
                     "Implementa `escalar_train_test(X_train, X_test)` "
@@ -26230,8 +26230,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Pipeline([(nombre, estimador), ...]) — orden importa: primero preproc, ultimo modelo.",
-                    "pipe.fit escala con train y entrena; pipe.score escala test con params de train y evalua.",
+                    "Pipeline([(nombre, estimador), ...]) — orden importa: primero preproc, último modelo.",
+                    "pipe.fit escala con train y entrena; pipe.score escala test con params de train y evalúa.",
                     "Sobre iris con random_state=42 y stratify=y, el pipeline llega a 1.0.",
                 ],
                 difficulty="medium",
@@ -26271,11 +26271,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="ColumnTransformer con numericas + categoricas",
+                title="ColumnTransformer con numéricas + categóricas",
                 description=(
-                    "Preprocesa un DataFrame heterogeneo mezclando "
-                    "StandardScaler para numericas y OneHotEncoder para "
-                    "categoricas en un solo objeto."
+                    "Preprocesa un DataFrame heterogéneo mezclando "
+                    "StandardScaler para numéricas y OneHotEncoder para "
+                    "categóricas en un solo objeto."
                 ),
                 instructions=(
                     "Implementa `preprocess_mixto(df, num_cols, cat_cols)` "
@@ -26300,9 +26300,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "El orden en la lista define el orden de columnas de salida: primero numericas.",
+                    "El orden en la lista define el orden de columnas de salida: primero numéricas.",
                     "sparse_output=False evita tener que llamar .toarray() para inspeccionar el resultado.",
-                    "handle_unknown='ignore' es la variante que no crashea con categorias nuevas.",
+                    "handle_unknown='ignore' es la variante que no crashea con categorías nuevas.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -26321,7 +26321,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "columnas numericas escaladas a media 0 std 1",
+                        "name": "columnas numéricas escaladas a media 0 std 1",
                         "code": (
                             "import numpy as np\n"
                             "import pandas as pd\n"
@@ -26338,7 +26338,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "one-hot: cada fila tiene exactamente un 1 en las cols categoricas",
+                        "name": "one-hot: cada fila tiene exactamente un 1 en las cols categóricas",
                         "code": (
                             "import numpy as np\n"
                             "import pandas as pd\n"
@@ -26481,10 +26481,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="ML 4 · Regresion: LinearRegression, MSE, RMSE y R2",
+        title="ML 4 · Regresión: LinearRegression, MSE, RMSE y R2",
         description=(
-            "Predecir un numero (no una clase): regresion lineal, "
-            "metricas MSE/RMSE/R2 y Ridge para casos con "
+            "Predecir un número (no una clase): regresión lineal, "
+            "métricas MSE/RMSE/R2 y Ridge para casos con "
             "multicolinealidad."
         ),
         content=(
@@ -26720,8 +26720,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Evaluar LinearRegression con MSE y R2",
                 description=(
-                    "Entrena un modelo lineal y devuelve las metricas "
-                    "clasicas de regresion como dict."
+                    "Entrena un modelo lineal y devuelve las métricas "
+                    "clásicas de regresión como dict."
                 ),
                 instructions=(
                     "Implementa `evaluar_regresion(X_train, y_train, "
@@ -26747,7 +26747,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "float(mean_squared_error(y_test, y_pred)) evita numpy.float64.",
                     "rmse = math.sqrt(mse). No hay que llamar mean_squared_error dos veces.",
-                    "Sobre y = 2x + 1 exacto, MSE deberia ser 0 y R2 igual a 1.0.",
+                    "Sobre y = 2x + 1 exacto, MSE debería ser 0 y R2 igual a 1.0.",
                 ],
                 difficulty="easy",
                 points=15,
@@ -26769,7 +26769,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "todas las metricas son floats",
+                        "name": "todas las métricas son floats",
                         "code": (
                             "import numpy as np\n"
                             "X_tr = np.array([[1.0],[2.0],[3.0]])\n"
@@ -26799,7 +26799,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Predecir valores nuevos",
                 description=(
-                    "Entrena un LinearRegression y usalo para predecir "
+                    "Entrena un LinearRegression y úsalo para predecir "
                     "puntos que no vio."
                 ),
                 instructions=(
@@ -26839,7 +26839,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "regresion multivariable: y = 3*x1 + 2*x2 + 1",
+                        "name": "regresión multivariable: y = 3*x1 + 2*x2 + 1",
                         "code": (
                             "import numpy as np\n"
                             "X_tr = np.array([\n"
@@ -26857,7 +26857,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Ridge vs LinearRegression con multicolinealidad",
                 description=(
-                    "Demuestra el valor de la regularizacion: Ridge "
+                    "Demuestra el valor de la regularización: Ridge "
                     "reparte los coefs entre features colineales "
                     "manteniendo R2 competitivo."
                 ),
@@ -26886,7 +26886,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "np.linalg.norm(model.coef_) es la norma L2 (sqrt(sum(w_i^2))).",
                     "float(np.linalg.norm(...)) para asegurar Python float en el dict.",
-                    "Con features casi identicas, ||coefs_ridge|| < ||coefs_lin|| casi siempre.",
+                    "Con features casi idénticas, ||coefs_ridge|| < ||coefs_lin|| casi siempre.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -27046,10 +27046,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="ML 5 · Arboles y Random Forest",
+        title="ML 5 · Árboles y Random Forest",
         description=(
             "Primer modelo no-lineal: DecisionTree y RandomForest. "
-            "Interpretabilidad via feature_importances_ y por que "
+            "Interpretabilidad vía feature_importances_ y por qué "
             "RF suele ser el mejor baseline en tabular."
         ),
         content=(
@@ -27319,13 +27319,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
-            "ML 4 · Regresion: LinearRegression, MSE, RMSE y R2",
+            "ML 4 · Regresión: LinearRegression, MSE, RMSE y R2",
         ],
         exercises=[
             ExerciseTemplate(
                 title="DecisionTree con max_depth sobre iris",
                 description=(
-                    "Entrena un arbol de decision con profundidad "
+                    "Entrena un árbol de decisión con profundidad "
                     "limitada y devuelve accuracy."
                 ),
                 instructions=(
@@ -27370,7 +27370,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "max_depth=1 da accuracy menor (arbol subajustado)",
+                        "name": "max_depth=1 da accuracy menor (árbol subajustado)",
                         "code": (
                             "import io\n"
                             "import pandas as pd\n"
@@ -27390,7 +27390,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="RandomForest con n_estimators",
                 description=(
-                    "Entrena un Random Forest y compara accuracy con " "un arbol solo."
+                    "Entrena un Random Forest y compara accuracy con " "un árbol solo."
                 ),
                 instructions=(
                     "Implementa `entrenar_rf(X_train, y_train, X_test, "
@@ -27410,15 +27410,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "n_estimators es el numero de arboles del bosque.",
+                    "n_estimators es el número de árboles del bosque.",
                     "random_state=42 fija el bootstrap y feature subsampling para reproducibilidad.",
-                    "Sobre iris seed 42, RF con 100 arboles llega a 1.0.",
+                    "Sobre iris seed 42, RF con 100 árboles llega a 1.0.",
                 ],
                 difficulty="medium",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "RF con 100 arboles = 1.0 sobre iris seed 42",
+                        "name": "RF con 100 árboles = 1.0 sobre iris seed 42",
                         "code": (
                             "import io\n"
                             "import pandas as pd\n"
@@ -27434,7 +27434,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "RF con n_estimators=1 (basicamente un arbol) da acc menor con datos ruidosos",
+                        "name": "RF con n_estimators=1 (basicamente un árbol) da acc menor con datos ruidosos",
                         "code": (
                             "import numpy as np\n"
                             "from sklearn.model_selection import train_test_split\n"
@@ -27448,7 +27448,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)\n"
                             "acc_1 = entrenar_rf(X_tr, y_tr, X_te, y_te, n_estimators=1)\n"
                             "acc_100 = entrenar_rf(X_tr, y_tr, X_te, y_te, n_estimators=100)\n"
-                            "# El promedio de 100 arboles reduce varianza -> acc_100 >= acc_1\n"
+                            "# El promedio de 100 árboles reduce varianza -> acc_100 >= acc_1\n"
                             "assert acc_100 >= acc_1, (acc_1, acc_100)"
                         ),
                     },
@@ -27458,7 +27458,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="feature_importances_ ordenadas",
                 description=(
                     "Extrae las importancias de features de un "
-                    "RandomForest y ordenalas descendentemente."
+                    "RandomForest y ordénalas descendentemente."
                 ),
                 instructions=(
                     "Implementa `importancias_ordenadas(X_train, "
@@ -27488,7 +27488,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "importancias suman ~1.0 y estan ordenadas desc",
+                        "name": "importancias suman ~1.0 y están ordenadas desc",
                         "code": (
                             "import io\n"
                             "import pandas as pd\n"
@@ -27639,7 +27639,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="ML 6 · Cross-validation y GridSearchCV",
         description=(
             "Evaluar modelos de forma honesta con K-Fold y encontrar "
-            "hiperparametros con GridSearchCV. Fin de la ilusion de "
+            "hiperparámetros con GridSearchCV. Fin de la ilusión de "
             "una sola accuracy."
         ),
         content=(
@@ -27853,7 +27853,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
-            "ML 5 · Arboles y Random Forest",
+            "ML 5 · Árboles y Random Forest",
         ],
         exercises=[
             ExerciseTemplate(
@@ -27882,7 +27882,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "cross_val_score devuelve np.ndarray de shape (cv,).",
                     "Con cv=5 sobre iris (150 filas) tienes 30 filas por fold.",
-                    "No hagas .mean() aqui — devuelve el array completo.",
+                    "No hagas .mean() aquí — devuelve el array completo.",
                 ],
                 difficulty="easy",
                 points=15,
@@ -27914,7 +27914,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Elegir el mejor k para KNN via CV",
+                title="Elegir el mejor k para KNN vía CV",
                 description=(
                     "Compara varios valores de k con cross-validation "
                     "y devuelve el que da mejor media."
@@ -27924,9 +27924,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "`k` en la lista `ks`, entrena "
                     "`KNeighborsClassifier(n_neighbors=k)`, calcula la "
                     "media de `cross_val_score(cv=5)` y devuelve el `k` "
-                    "con la media mas alta como `int`. En caso de empate, "
-                    "prefiere el `k` mas chico (el primero en aparecer "
-                    "con el maximo)."
+                    "con la media más alta como `int`. En caso de empate, "
+                    "prefiere el `k` más chico (el primero en aparecer "
+                    "con el máximo)."
                 ),
                 starter_code=(
                     "from sklearn.neighbors import KNeighborsClassifier\n"
@@ -27935,11 +27935,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def mejor_k_knn(X, y, ks):\n"
                     "    # TODO: para cada k en ks, calcular mean = cross_val_score(...).mean()\n"
-                    "    # TODO: retornar el k con la media mas alta (empate -> primero)\n"
+                    "    # TODO: retornar el k con la media más alta (empate -> primero)\n"
                     "    ...\n"
                 ),
                 hints=[
-                    "max con key=lambda k: score_de(k) devuelve el primer maximo.",
+                    "max con key=lambda k: score_de(k) devuelve el primer máximo.",
                     "cross_val_score(...).mean() te da la accuracy promedio.",
                     "Sobre iris con ks=[1,3,5,7,9], gana k=7 con score 0.98.",
                 ],
@@ -28117,10 +28117,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="ML 7 · Clustering con KMeans y metodo del codo",
+        title="ML 7 · Clustering con KMeans y método del codo",
         description=(
             "Primer modelo no supervisado: KMeans para agrupar sin "
-            "labels. Metodo del codo y silhouette para elegir k."
+            "labels. Método del codo y silhouette para elegir k."
         ),
         content=(
             "## La función objetivo: la inercia\n"
@@ -28393,7 +28393,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "n_init=10 evita quedarte con una inicializacion mala.",
+                    "n_init=10 evita quedarte con una inicialización mala.",
                     "km.labels_ tiene shape (n_samples,) con valores en 0..k-1.",
                     "float(km.inertia_) evita numpy.float64 en la salida.",
                 ],
@@ -28401,7 +28401,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "iris k=3 -> inertia ~78.85, labels con 3 valores unicos",
+                        "name": "iris k=3 -> inertia ~78.85, labels con 3 valores únicos",
                         "code": (
                             "import numpy as np\n"
                             "from sklearn.datasets import load_iris\n"
@@ -28431,7 +28431,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Metodo del codo: inertias para varios K",
+                title="Método del codo: inertias para varios K",
                 description=(
                     "Corre KMeans para distintos valores de K y "
                     "devuelve la lista de inertias."
@@ -28453,7 +28453,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "La inertia baja monotonicamente al subir k.",
+                    "La inertia baja monotónicamente al subir k.",
                     "float(km.inertia_) para evitar numpy.float64 en la lista.",
                     "El 'codo' se busca visualmente en un plot inertia vs k.",
                 ],
@@ -28497,8 +28497,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "cada `k` en `ks` (asumir `k >= 2`), entrena "
                     "`KMeans(n_clusters=k, random_state=42, n_init=10)`, "
                     "calcula `silhouette_score(X, labels)` y devuelve "
-                    "el `k` con el score mas alto como `int`. En empate, "
-                    "prefiere el `k` mas chico."
+                    "el `k` con el score más alto como `int`. En empate, "
+                    "prefiere el `k` más chico."
                 ),
                 starter_code=(
                     "from sklearn.cluster import KMeans\n"
@@ -28513,7 +28513,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "silhouette_score requiere >=2 clusters distintos.",
                     "KMeans.fit_predict(X) devuelve labels en un paso.",
-                    "En blobs sinteticos con 4 centros bien separados, gana k=4.",
+                    "En blobs sintéticos con 4 centros bien separados, gana k=4.",
                 ],
                 difficulty="hard",
                 points=25,
@@ -28649,7 +28649,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="ML 8 · PCA para reducir dimensionalidad",
         description=(
             "Principal Component Analysis: comprimir features "
-            "preservando varianza. Visualizacion 2D y aceleracion de "
+            "preservando varianza. Visualización 2D y aceleración de "
             "modelos."
         ),
         content=(
@@ -28883,14 +28883,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
-            "ML 7 · Clustering con KMeans y metodo del codo",
+            "ML 7 · Clustering con KMeans y método del codo",
         ],
         exercises=[
             ExerciseTemplate(
                 title="PCA a n componentes",
                 description=(
                     "Aplica PCA para reducir features y devuelve la "
-                    "transformacion + varianza explicada."
+                    "transformación + varianza explicada."
                 ),
                 instructions=(
                     "Implementa `pca_reducir(X_scaled, n)` que crea "
@@ -28953,7 +28953,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Componentes necesarias para X% de varianza",
                 description=(
-                    "Cuenta cuantas componentes necesitas para llegar "
+                    "Cuenta cuántas componentes necesitas para llegar "
                     "a un umbral de varianza explicada."
                 ),
                 instructions=(
@@ -28961,9 +28961,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "var_explicada)` que entrena "
                     "`PCA(n_components=var_explicada, random_state=42)` "
                     "sobre `X_scaled` y devuelve `pca.n_components_` "
-                    "como `int` (numero minimo de componentes que "
+                    "como `int` (número mínimo de componentes que "
                     "alcanzan al menos ese umbral). `var_explicada` "
-                    "debe estar entre 0 y 1 (fraccion, no porcentaje)."
+                    "debe estar entre 0 y 1 (fracción, no porcentaje)."
                 ),
                 starter_code=(
                     "from sklearn.decomposition import PCA\n"
@@ -28977,7 +28977,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "PCA acepta n_components como float en (0,1) = umbral de varianza.",
-                    "pca.n_components_ es el numero final elegido (int).",
+                    "pca.n_components_ es el número final elegido (int).",
                     "digits (64 features) escalado con umbral 0.9 -> 31 componentes.",
                 ],
                 difficulty="medium",
@@ -29067,7 +29067,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "iris n=4 -> pca deberia igualar full (mismas dimensiones = sin perdida)",
+                        "name": "iris n=4 -> pca debería igualar full (mismas dimensiones = sin pérdida)",
                         "code": (
                             "from sklearn.datasets import load_iris\n"
                             "X, y = load_iris(return_X_y=True)\n"
@@ -29181,7 +29181,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="ML 9 · Support Vector Machines (SVM)",
         description=(
-            "Margen maximo, kernel trick (linear vs rbf), y por que "
+            "Margen máximo, kernel trick (linear vs rbf), y por qué "
             "el escalado y los support vectors importan."
         ),
         content=(
@@ -29498,14 +29498,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Contar support vectors",
                 description=(
-                    "Cuenta cuantos puntos de entrenamiento terminan "
+                    "Cuenta cuántos puntos de entrenamiento terminan "
                     "siendo support vectors."
                 ),
                 instructions=(
                     "Implementa `n_support_vectors(X_train, y_train, "
                     "kernel='linear')` que entrena "
                     "`SVC(kernel=kernel, gamma='scale', random_state=42)` "
-                    "y devuelve el numero total de support vectors "
+                    "y devuelve el número total de support vectors "
                     "(`clf.support_vectors_.shape[0]`) como `int`."
                 ),
                 starter_code=(
@@ -29520,7 +29520,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "support_vectors_ es un array (n_sv, n_features).",
-                    "Los SV son un subconjunto del train, nunca mas que len(y_train).",
+                    "Los SV son un subconjunto del train, nunca más que len(y_train).",
                     "La frontera depende SOLO de esos puntos.",
                 ],
                 difficulty="easy",
@@ -29643,8 +29643,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="ML 10 · Naive Bayes",
         description=(
-            "Clasificador probabilistico basado en el teorema de Bayes "
-            "y la suposicion 'naive' de independencia. Rapido y buen "
+            "Clasificador probabilístico basado en el teorema de Bayes "
+            "y la suposición 'naive' de independencia. Rápido y buen "
             "baseline."
         ),
         content=(
@@ -29896,7 +29896,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "GaussianNB no lleva hiperparametros.",
+                    "GaussianNB no lleva hiperparámetros.",
                     "clf.score(X, y) devuelve la accuracy.",
                     "GaussianNB ni siquiera necesita escalado.",
                 ],
@@ -29921,7 +29921,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Probabilidades por clase",
                 description=(
                     "Devuelve la matriz de probabilidades predichas y "
-                    "verifica que cada fila es una distribucion."
+                    "verifica que cada fila es una distribución."
                 ),
                 instructions=(
                     "Implementa `proba_gnb(X_train, y_train, X_test)` que "
@@ -29940,7 +29940,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "predict_proba devuelve una fila por muestra.",
-                    "Cada fila es una distribucion: suma 1.",
+                    "Cada fila es una distribución: suma 1.",
                     "iris tiene 3 clases -> 3 columnas.",
                 ],
                 difficulty="medium",
@@ -29990,8 +29990,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Naive Bayes suele quedar competitivo, no muy por debajo.",
-                    "Ambos deberian superar 0.9 en iris.",
-                    "NB entrena mucho mas rapido que LogReg.",
+                    "Ambos deberían superar 0.9 en iris.",
+                    "NB entrena mucho más rápido que LogReg.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -30122,10 +30122,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="ML 11 · Curva ROC, AUC y umbral de decision",
+        title="ML 11 · Curva ROC, AUC y umbral de decisión",
         description=(
-            "Evaluar clasificadores binarios de forma agnostica al "
-            "umbral: TPR vs FPR, AUC y como mover el umbral cambia "
+            "Evaluar clasificadores binarios de forma agnóstica al "
+            "umbral: TPR vs FPR, AUC y cómo mover el umbral cambia "
             "precision/recall."
         ),
         content=(
@@ -30462,14 +30462,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "roc_curve devuelve tres arrays alineados.",
-                    "fpr y tpr son monotonos no decrecientes.",
+                    "fpr y tpr son monótonos no decrecientes.",
                     "La curva arranca en fpr=0 y termina en tpr=1.",
                 ],
                 difficulty="medium",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "breast_cancer: fpr/tpr monotonos, arranca 0 termina 1",
+                        "name": "breast_cancer: fpr/tpr monótonos, arranca 0 termina 1",
                         "code": (
                             "import numpy as np\n"
                             "from sklearn.datasets import load_breast_cancer\n"
@@ -30481,16 +30481,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert len(fpr) == len(tpr), (len(fpr), len(tpr))\n"
                             "assert fpr[0] == 0.0, fpr[0]\n"
                             "assert tpr[-1] == 1.0, tpr[-1]\n"
-                            "assert np.all(np.diff(fpr) >= 0), 'fpr no monotona'\n"
-                            "assert np.all(np.diff(tpr) >= 0), 'tpr no monotona'"
+                            "assert np.all(np.diff(fpr) >= 0), 'fpr no monótona'\n"
+                            "assert np.all(np.diff(tpr) >= 0), 'tpr no monótona'"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Metricas segun el umbral",
+                title="Métricas según el umbral",
                 description=(
-                    "Calcula precision y recall a un umbral dado y "
+                    "Calcula precisión y recall a un umbral dado y "
                     "comprueba el trade-off."
                 ),
                 instructions=(
@@ -30516,8 +30516,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Bajar el umbral atrapa mas positivos: sube el recall.",
-                    "zero_division=0 evita warnings si no marcas ningun positivo.",
+                    "Bajar el umbral atrapa más positivos: sube el recall.",
+                    "zero_division=0 evita warnings si no marcas ningún positivo.",
                     "Compara 0.5 vs 0.3 para ver el trade-off.",
                 ],
                 difficulty="medium",
@@ -30629,9 +30629,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="DL 1 · La neurona: forward pass y activaciones",
         description=(
-            "Arranca Deep Learning desde cero con numpy: que es una "
-            "neurona, el forward pass (X @ W + b) y por que las "
-            "funciones de activacion dan no-linealidad."
+            "Arranca Deep Learning desde cero con numpy: qué es una "
+            "neurona, el forward pass (X @ W + b) y por qué las "
+            "funciones de activación dan no-linealidad."
         ),
         content=(
             "## La neurona y la capa densa\n"
@@ -30837,13 +30837,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-4",
         estimated_duration=50,
         prerequisites_titles=[
-            "ML 11 · Curva ROC, AUC y umbral de decision",
+            "ML 11 · Curva ROC, AUC y umbral de decisión",
         ],
         exercises=[
             ExerciseTemplate(
-                title="Funcion sigmoid",
+                title="Función sigmoid",
                 description=(
-                    "Implementa la activacion sigmoid, vectorizada con " "numpy."
+                    "Implementa la activación sigmoid, vectorizada con " "numpy."
                 ),
                 instructions=(
                     "Implementa `sigmoid(z)` que devuelve "
@@ -30870,7 +30870,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "sigmoid(0)=0.5, rango (0,1), monotona, vectorizada",
+                        "name": "sigmoid(0)=0.5, rango (0,1), monótona, vectorizada",
                         "code": (
                             "import numpy as np\n"
                             "assert abs(float(sigmoid(0.0)) - 0.5) < 1e-9\n"
@@ -30878,16 +30878,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "s = np.asarray(sigmoid(z))\n"
                             "assert s.shape == (5,), s.shape\n"
                             "assert np.all((s > 0) & (s < 1)), s\n"
-                            "assert np.all(np.diff(s) > 0), 'no monotona'\n"
+                            "assert np.all(np.diff(s) > 0), 'no monótona'\n"
                             "assert s[0] < 1e-6 and s[-1] > 0.999999, s"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Funcion ReLU",
+                title="Función ReLU",
                 description=(
-                    "Implementa la activacion ReLU con numpy, " "vectorizada."
+                    "Implementa la activación ReLU con numpy, " "vectorizada."
                 ),
                 instructions=(
                     "Implementa `relu(z)` que devuelve `max(0, z)` "
@@ -30930,7 +30930,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Forward pass de una capa densa",
                 description=(
-                    "Combina producto matricial, sesgo y activacion en "
+                    "Combina producto matricial, sesgo y activación en "
                     "el forward de una capa."
                 ),
                 instructions=(
@@ -30938,7 +30938,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "calcula `activacion(X @ W + b)`, donde `X` es "
                     "`(n_muestras, n_features)`, `W` es "
                     "`(n_features, n_units)`, `b` es `(n_units,)` y "
-                    "`activacion` es una funcion (p.ej. `relu` o "
+                    "`activacion` es una función (p.ej. `relu` o "
                     "`sigmoid`). Devuelve un array `(n_muestras, "
                     "n_units)`."
                 ),
@@ -30952,7 +30952,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "El orden importa: primero X @ W + b, luego la activacion.",
+                    "El orden importa: primero X @ W + b, luego la activación.",
                     "b se suma por broadcasting sobre cada fila del batch.",
                     "Si las shapes no cuadran, revisa que W sea (features, units).",
                 ],
@@ -31079,9 +31079,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="DL 2 · Funciones de perdida y gradiente numerico",
+        title="DL 2 · Funciones de pérdida y gradiente numérico",
         description=(
-            "Como mide una red que tan mal lo hace (MSE, cross-entropy) "
+            "Cómo mide una red qué tan mal lo hace (MSE, cross-entropy) "
             "y como se aproxima un gradiente por diferencias finitas."
         ),
         content=(
@@ -31263,9 +31263,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
         exercises=[
             ExerciseTemplate(
-                title="Error cuadratico medio (MSE)",
+                title="Error cuadrático medio (MSE)",
                 description=(
-                    "Implementa la perdida MSE para regresion, " "vectorizada."
+                    "Implementa la pérdida MSE para regresión, " "vectorizada."
                 ),
                 instructions=(
                     "Implementa `mse(y_true, y_pred)` que devuelve el "
@@ -31285,7 +31285,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "np.mean promedia todos los elementos.",
                     "Elevar al cuadrado elimina el signo del error.",
-                    "MSE de una prediccion perfecta es 0.",
+                    "MSE de una predicción perfecta es 0.",
                 ],
                 difficulty="easy",
                 points=15,
@@ -31308,7 +31308,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Binary cross-entropy (BCE)",
                 description=(
-                    "Implementa la perdida de clasificacion binaria con "
+                    "Implementa la pérdida de clasificación binaria con "
                     "clip para evitar log(0)."
                 ),
                 instructions=(
@@ -31330,8 +31330,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "El clip es lo que evita log(0) = -inf.",
-                    "Predecir p cercano a la verdad da perdida cercana a 0.",
-                    "Predecir con confianza lo contrario da perdida alta.",
+                    "Predecir p cercano a la verdad da pérdida cercana a 0.",
+                    "Predecir con confianza lo contrario da pérdida alta.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -31351,16 +31351,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Gradiente numerico",
+                title="Gradiente numérico",
                 description=(
-                    "Aproxima la derivada de una funcion por diferencias "
+                    "Aproxima la derivada de una función por diferencias "
                     "finitas centradas."
                 ),
                 instructions=(
                     "Implementa `gradiente_numerico(f, x, h=1e-5)` que "
                     "devuelve `(f(x + h) - f(x - h)) / (2 * h)`. Funciona "
                     "para `x` escalar o array (vectorizado con numpy). "
-                    "`f` es una funcion que recibe un numero/array y "
+                    "`f` es una función que recibe un número/array y "
                     "devuelve lo mismo."
                 ),
                 starter_code=(
@@ -31373,7 +31373,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "La diferencia centrada es mas precisa que la de adelante.",
+                    "La diferencia centrada es más precisa que la de adelante.",
                     "Para f(x)=x^2, la derivada en x es 2x.",
                     "Como usa numpy, funciona elemento a elemento sobre un array.",
                 ],
@@ -31501,9 +31501,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="DL 3 · Backpropagation: la regla de la cadena",
         description=(
-            "Como fluye el gradiente hacia atras por la red: derivada "
-            "local de la activacion, backward de la capa lineal, y "
-            "gradient checking contra el gradiente numerico."
+            "Cómo fluye el gradiente hacia atrás por la red: derivada "
+            "local de la activación, backward de la capa lineal, y "
+            "gradient checking contra el gradiente numérico."
         ),
         content=(
             "## La regla de la cadena en un grafo de cómputo\n"
@@ -31709,13 +31709,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-4",
         estimated_duration=60,
         prerequisites_titles=[
-            "DL 2 · Funciones de perdida y gradiente numerico",
+            "DL 2 · Funciones de pérdida y gradiente numérico",
         ],
         exercises=[
             ExerciseTemplate(
                 title="Backward del sigmoid",
                 description=(
-                    "Propaga el gradiente a traves de un sigmoid usando "
+                    "Propaga el gradiente a través de un sigmoid usando "
                     "su derivada local a*(1-a)."
                 ),
                 instructions=(
@@ -31736,14 +31736,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "La derivada local del sigmoid es a*(1-a), con a la SALIDA.",
-                    "En a=0.5 la derivada local vale 0.25 (el maximo).",
+                    "En a=0.5 la derivada local vale 0.25 (el máximo).",
                     "Multiplica elemento a elemento por grad_out.",
                 ],
                 difficulty="medium",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "grad_sigmoid: a(1-a) y coincide con derivada numerica",
+                        "name": "grad_sigmoid: a(1-a) y coincide con derivada numérica",
                         "code": (
                             "import numpy as np\n"
                             "assert abs(float(grad_sigmoid(0.5, 1.0)) - 0.25) < 1e-12\n"
@@ -31815,17 +31815,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Gradient checking de una capa lineal + MSE",
                 description=(
-                    "Calcula el gradiente analitico de la perdida MSE "
+                    "Calcula el gradiente analítico de la pérdida MSE "
                     "respecto a W y verifica que coincide con el "
-                    "numerico."
+                    "numérico."
                 ),
                 instructions=(
-                    "Para una capa `z = X @ W + b` con perdida "
+                    "Para una capa `z = X @ W + b` con pérdida "
                     "`L = mean((z - y_true) ** 2)`, implementa "
                     "`grad_W(X, W, b, y_true)` que devuelve `dL/dW`. "
                     "Pista: `dL/dz = 2 * (z - y_true) / z.size` y "
                     "`dL/dW = X.T @ dL/dz`. El test compara tu resultado "
-                    "contra el gradiente numerico (gradient checking)."
+                    "contra el gradiente numérico (gradient checking)."
                 ),
                 starter_code=(
                     "import numpy as np\n"
@@ -31840,13 +31840,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "El factor 2 y el /z.size vienen de derivar la media de cuadrados.",
                     "dL/dW = X.T @ dL/dz, igual que en backward_lineal.",
-                    "Si coincide con el numerico hasta 1e-4, tu gradiente esta bien.",
+                    "Si coincide con el numérico hasta 1e-4, tu gradiente está bien.",
                 ],
                 difficulty="advanced",
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "grad_W coincide con el gradiente numerico",
+                        "name": "grad_W coincide con el gradiente numérico",
                         "code": (
                             "import numpy as np\n"
                             "rng = np.random.default_rng(0)\n"
@@ -31978,9 +31978,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="DL 4 · Training loop: entrenar con descenso de gradiente",
         description=(
-            "Junta forward, perdida, backward y actualizacion de pesos "
-            "en un bucle que entrena de verdad: regresion y clasificacion "
-            "logistica desde cero, viendo bajar la perdida."
+            "Junta forward, pérdida, backward y actualización de pesos "
+            "en un bucle que entrena de verdad: regresión y clasificación "
+            "logística desde cero, viendo bajar la pérdida."
         ),
         content=(
             "## El paso de descenso y la tasa de aprendizaje\n"
@@ -32192,8 +32192,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Paso de descenso de gradiente",
                 description=(
-                    "Implementa la actualizacion de un parametro en "
-                    "direccion opuesta al gradiente."
+                    "Implementa la actualización de un parámetro en "
+                    "dirección opuesta al gradiente."
                 ),
                 instructions=(
                     "Implementa `paso_sgd(param, grad, lr)` que devuelve "
@@ -32209,8 +32209,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Se resta porque el gradiente apunta hacia donde la perdida crece.",
-                    "lr escala el tamano del paso.",
+                    "Se resta porque el gradiente apunta hacia donde la pérdida crece.",
+                    "lr escala el tamaño del paso.",
                     "Funciona elemento a elemento sobre arrays.",
                 ],
                 difficulty="easy",
@@ -32228,16 +32228,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Entrenar regresion lineal",
+                title="Entrenar regresión lineal",
                 description=(
                     "Escribe el bucle de entrenamiento completo para "
-                    "regresion lineal con MSE."
+                    "regresión lineal con MSE."
                 ),
                 instructions=(
                     "Implementa `entrenar_regresion(X, y, lr=0.1, "
                     "epocas=500)` que inicializa `W = zeros((n_features, "
-                    "1))` y `b = zeros(1)`, y en cada epoca: calcula "
-                    "`z = X @ W + b`, guarda la perdida MSE en una lista, "
+                    "1))` y `b = zeros(1)`, y en cada época: calcula "
+                    "`z = X @ W + b`, guarda la pérdida MSE en una lista, "
                     "computa `dz = 2*(z - y)/z.size`, y actualiza "
                     "`W -= lr*(X.T @ dz)` y `b -= lr*dz.sum(axis=0)`. "
                     "`y` puede venir como `(n,)` o `(n,1)` (usa "
@@ -32253,19 +32253,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    W = np.zeros((X.shape[1], 1))\n"
                     "    b = np.zeros((1,))\n"
                     "    historial = []\n"
-                    "    # TODO: bucle de epocas: forward, guardar MSE, dz, actualizar W y b\n"
+                    "    # TODO: bucle de épocas: forward, guardar MSE, dz, actualizar W y b\n"
                     "    return W, b, historial\n"
                 ),
                 hints=[
-                    "Guarda la perdida ANTES de actualizar los pesos de esa epoca.",
+                    "Guarda la pérdida ANTES de actualizar los pesos de esa época.",
                     "dz = 2*(z - y)/z.size; dW = X.T @ dz; db = dz.sum(axis=0).",
-                    "En un problema convexo la perdida baja de forma monotona.",
+                    "En un problema convexo la pérdida baja de forma monótona.",
                 ],
                 difficulty="advanced",
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "entrenar_regresion: perdida baja y converge a W_true",
+                        "name": "entrenar_regresion: pérdida baja y converge a W_true",
                         "code": (
                             "import numpy as np\n"
                             "rng = np.random.default_rng(0)\n"
@@ -32275,7 +32275,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "W, b, hist = entrenar_regresion(X, y, lr=0.1, epocas=800)\n"
                             "assert len(hist) == 800, len(hist)\n"
                             "assert hist[-1] < hist[0], (hist[0], hist[-1])\n"
-                            "assert all(hist[i + 1] <= hist[i] + 1e-9 for i in range(len(hist) - 1)), 'no monotono'\n"
+                            "assert all(hist[i + 1] <= hist[i] + 1e-9 for i in range(len(hist) - 1)), 'no monótono'\n"
                             "assert hist[-1] < 1e-4, hist[-1]\n"
                             "assert np.allclose(np.asarray(W), W_true, atol=0.05), np.asarray(W).ravel()"
                         ),
@@ -32283,16 +32283,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Entrenar regresion logistica",
+                title="Entrenar regresión logística",
                 description=(
                     "El mismo bucle, pero con sigmoid + BCE para " "clasificar."
                 ),
                 instructions=(
                     "Implementa `entrenar_logistica(X, y, lr=0.5, "
-                    "epocas=500)`: en cada epoca calcula "
-                    "`p = sigmoid(X @ W + b)`, guarda la perdida BCE (con "
+                    "epocas=500)`: en cada época calcula "
+                    "`p = sigmoid(X @ W + b)`, guarda la pérdida BCE (con "
                     "clip a `[1e-12, 1-1e-12]`), y actualiza con "
-                    "`dz = (p - y) / N` (N = numero de muestras), "
+                    "`dz = (p - y) / N` (N = número de muestras), "
                     "`W -= lr*(X.T @ dz)`, `b -= lr*dz.sum(axis=0)`. "
                     "Inicializa `W`, `b` en cero. Devuelve "
                     "`(W, b, historial)`."
@@ -32319,7 +32319,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "entrenar_logistica: perdida baja y clasifica > 0.9",
+                        "name": "entrenar_logistica: pérdida baja y clasifica > 0.9",
                         "code": (
                             "import numpy as np\n"
                             "rng = np.random.default_rng(1)\n"
@@ -32732,13 +32732,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 instructions=(
                     "Implementa `backward_mlp(X, W1, b1, W2, b2, y)` que "
-                    "hace el forward, y con perdida BCE calcula los "
+                    "hace el forward, y con pérdida BCE calcula los "
                     "gradientes de las dos capas: "
                     "`dz2 = (p - y)/N`, `dW2 = h.T @ dz2`, "
                     "`db2 = dz2.sum(0)`, `dh = dz2 @ W2.T`, "
                     "`dz1 = dh * (z1 > 0)`, `dW1 = X.T @ dz1`, "
                     "`db1 = dz1.sum(0)`. Devuelve `(dW1, db1, dW2, db2)`. "
-                    "`N` es el numero de muestras."
+                    "`N` es el número de muestras."
                 ),
                 starter_code=(
                     "import numpy as np\n"
@@ -32761,13 +32761,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "dh = dz2 @ W2.T conecta la salida con la capa oculta.",
                     "La derivada del relu es (z1 > 0): 1 donde z1 positivo, 0 si no.",
-                    "El gradiente numerico de DL 2 sirve para verificar esto.",
+                    "El gradiente numérico de DL 2 sirve para verificar esto.",
                 ],
                 difficulty="advanced",
                 points=30,
                 hidden_tests=[
                     {
-                        "name": "backward_mlp: coincide con gradiente numerico (dW1)",
+                        "name": "backward_mlp: coincide con gradiente numérico (dW1)",
                         "code": (
                             "import numpy as np\n"
                             "rng = np.random.default_rng(0)\n"
@@ -32806,12 +32806,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 instructions=(
                     "Implementa `entrenar_mlp(X, y, W1, b1, W2, b2, "
-                    "lr=0.5, epocas=2000)` que en cada epoca hace el "
-                    "forward (relu + sigmoid), guarda la perdida BCE, "
+                    "lr=0.5, epocas=2000)` que en cada época hace el "
+                    "forward (relu + sigmoid), guarda la pérdida BCE, "
                     "computa los gradientes encadenados (como en "
                     "`backward_mlp`) y actualiza los **cuatro** grupos de "
                     "pesos con descenso de gradiente. Recibe los pesos "
-                    "iniciales por argumento (no los inicialices tu). "
+                    "iniciales por argumento (no los inicialices tú). "
                     "Devuelve `(W1, b1, W2, b2, historial)`."
                 ),
                 starter_code=(
@@ -32825,13 +32825,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    W2 = np.array(W2, float); b2 = np.array(b2, float)\n"
                     "    N = X.shape[0]\n"
                     "    historial = []\n"
-                    "    # TODO: bucle de epocas: forward, guardar BCE, backward encadenado, actualizar\n"
+                    "    # TODO: bucle de épocas: forward, guardar BCE, backward encadenado, actualizar\n"
                     "    return W1, b1, W2, b2, historial\n"
                 ),
                 hints=[
                     "Es el bucle de DL 4 pero actualizando 4 grupos de pesos.",
                     "El backward es el de backward_mlp (dz2 -> dh -> dz1).",
-                    "Con 8 neuronas ocultas y varios miles de epocas, XOR llega al 100%.",
+                    "Con 8 neuronas ocultas y varios miles de épocas, XOR llega al 100%.",
                 ],
                 difficulty="advanced",
                 points=30,
@@ -32945,26 +32945,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="AI 1 · Embeddings y busqueda semantica desde cero",
+        title="AI 1 · Embeddings y búsqueda semántica desde cero",
         description=(
             "El primer ladrillo de AI Engineering: representar texto como "
-            "vectores, medir similitud con coseno y recuperar los mas "
+            "vectores, medir similitud con coseno y recuperar los más "
             "parecidos. La 'R' (retrieval) de RAG, en numpy puro."
         ),
         content=(
-            "# AI 1: embeddings y busqueda semantica\n\n"
-            "Bienvenido al **Track 5 (AI Engineering)**. Aqui dejamos de "
+            "# AI 1: embeddings y búsqueda semántica\n\n"
+            "Bienvenido al **Track 5 (AI Engineering)**. Aquí dejamos de "
             "entrenar modelos y empezamos a **construir sistemas** sobre "
             "modelos que ya existen (LLMs, embeddings). El primer bloque "
             "es el motor de **RAG** (Retrieval-Augmented Generation): "
             "antes de que un LLM responda, hay que **recuperar** el "
-            "contexto relevante. Eso es **busqueda semantica**, y su "
-            "mecanica se construye con numpy.\n\n"
+            "contexto relevante. Eso es **búsqueda semántica**, y su "
+            "mecánica se construye con numpy.\n\n"
             "## De texto a vectores: embeddings\n\n"
-            "Un **embedding** es un vector de numeros que representa el "
+            "Un **embedding** es un vector de números que representa el "
             "*significado* de un texto. Textos parecidos -> vectores "
-            "cercanos. En la practica los produce un modelo de embeddings "
-            "(OpenAI, sentence-transformers, etc.); aqui nos centramos en "
+            "cercanos. En la práctica los produce un modelo de embeddings "
+            "(OpenAI, sentence-transformers, etc.); aquí nos centramos en "
             "lo que haces **con** esos vectores, que es lo que define un "
             "sistema RAG.\n\n"
             "```\n"
@@ -32973,9 +32973,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '"avion"  -> [0.1, 0.95, ...]    (lejos de gato)\n'
             "```\n\n"
             "## Similitud coseno\n\n"
-            "Para medir 'que tan parecidos' son dos vectores se usa la "
-            "**similitud coseno**: el coseno del angulo entre ellos. "
-            "Ignora la magnitud y se fija solo en la **direccion**, que "
+            "Para medir 'qué tan parecidos' son dos vectores se usa la "
+            "**similitud coseno**: el coseno del ángulo entre ellos. "
+            "Ignora la magnitud y se fija solo en la **dirección**, que "
             "es lo que codifica el significado.\n\n"
             "```\n"
             "cos(a, b) = (a . b) / (||a|| * ||b||)\n"
@@ -32989,15 +32989,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    a = np.asarray(a, float); b = np.asarray(b, float)\n"
             "    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n"
             "```\n\n"
-            "Fijate que **la escala no importa**: `[1,2,3]` y `[2,4,6]` "
+            "Fíjate que **la escala no importa**: `[1,2,3]` y `[2,4,6]` "
             "apuntan a lo mismo, similitud 1. Por eso el coseno es el "
-            "estandar para comparar embeddings (mejor que la distancia "
-            "euclidea, sensible a la magnitud).\n\n"
+            "estándar para comparar embeddings (mejor que la distancia "
+            "euclídea, sensible a la magnitud).\n\n"
             "## Recuperar los top-k\n\n"
-            "Con una **query** y una coleccion de documentos "
+            "Con una **query** y una colección de documentos "
             "vectorizados, calculas la similitud de la query con cada "
-            "doc y te quedas con los `k` mas altos. Ese es el corazon de "
-            "un buscador semantico (y de un retriever de RAG):\n\n"
+            "doc y te quedas con los `k` más altos. Ese es el corazón de "
+            "un buscador semántico (y de un retriever de RAG):\n\n"
             "```python\n"
             "def top_k(query, docs, k):\n"
             "    query = np.asarray(query, float); docs = np.asarray(docs, float)\n"
@@ -33006,44 +33006,44 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "`np.argsort` ordena ascendente; con `[::-1]` lo inviertes a "
             "descendente y tomas los primeros `k`. Devolver los "
-            "**indices** te deja mapear de vuelta a los textos "
+            "**índices** te deja mapear de vuelta a los textos "
             "originales.\n\n"
             "## Esto ya es un mini vector store\n\n"
             "Una matriz de embeddings (una fila por documento) + esta "
-            "busqueda top-k es, conceptualmente, lo que hacen Pinecone, "
+            "búsqueda top-k es, conceptualmente, lo que hacen Pinecone, "
             "FAISS o pgvector — solo que ellos lo hacen sobre millones de "
-            "vectores con indices aproximados (ANN) para ir rapido. La "
-            "**mecanica** es la que acabas de escribir.\n\n"
-            "## Como encaja en RAG\n\n"
+            "vectores con índices aproximados (ANN) para ir rápido. La "
+            "**mecánica** es la que acabas de escribir.\n\n"
+            "## Cómo encaja en RAG\n\n"
             "```\n"
             "1. Indexar:  documentos -> embeddings -> matriz\n"
             "2. Query:    pregunta   -> embedding\n"
             "3. Retrieve: top_k(query, matriz) -> fragmentos relevantes\n"
             "4. Generate: LLM(pregunta + fragmentos) -> respuesta fundamentada\n"
             "```\n\n"
-            "Esta leccion cubre los pasos 1-3 (la parte determinista y "
+            "Esta lección cubre los pasos 1-3 (la parte determinista y "
             "testeable). El paso 4 (llamar al LLM) llega en las "
             "siguientes lecciones del track.\n\n"
             "## Errores comunes\n\n"
-            "1. **Usar distancia euclidea en vez de coseno** — sensible a "
-            "la longitud del vector; el coseno compara direccion, que es "
+            "1. **Usar distancia euclídea en vez de coseno** — sensible a "
+            "la longitud del vector; el coseno compara dirección, que es "
             "lo que importa en embeddings.\n"
             "2. **No normalizar** — si implementas el producto punto sin "
             "dividir por las normas, un vector 'largo' gana siempre "
-            "aunque no sea el mas parecido.\n"
+            "aunque no sea el más parecido.\n"
             "3. **Ordenar ascendente y olvidar invertir** — `argsort` da "
-            "menor-a-mayor; los mas similares estan al final.\n"
-            "4. **Confundir el indice con el texto** — `top_k` devuelve "
+            "menor-a-mayor; los más similares están al final.\n"
+            "4. **Confundir el índice con el texto** — `top_k` devuelve "
             "posiciones; hay que mapearlas a los documentos.\n\n"
             "## Resumen\n\n"
             "- Un **embedding** convierte texto en un vector de "
             "significado.\n"
             "- La **similitud coseno** `(a.b)/(||a|| ||b||)` mide "
-            "cercania por direccion, ignorando la escala.\n"
-            "- **Busqueda semantica** = similitud de la query con cada "
+            "cercanía por dirección, ignorando la escala.\n"
+            "- **Búsqueda semántica** = similitud de la query con cada "
             "doc + tomar los top-k.\n"
-            "- Esto es el **retriever** de RAG; la generacion con LLM "
-            "viene despues.\n"
+            "- Esto es el **retriever** de RAG; la generación con LLM "
+            "viene después.\n"
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
@@ -33055,7 +33055,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Similitud coseno",
                 description=(
-                    "Mide que tan parecidos son dos vectores por su " "direccion."
+                    "Mide qué tan parecidos son dos vectores por su " "dirección."
                 ),
                 instructions=(
                     "Implementa `cosine_sim(a, b)` = "
@@ -33097,15 +33097,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Recuperar los top-k",
                 description=(
-                    "Devuelve los indices de los documentos mas similares "
+                    "Devuelve los índices de los documentos más similares "
                     "a una query."
                 ),
                 instructions=(
                     "Implementa `top_k(query, docs, k)` donde `query` es "
                     "un vector `(d,)` y `docs` una matriz `(n_docs, d)`. "
                     "Calcula la similitud coseno de la query con cada "
-                    "fila de `docs` y devuelve la lista de los `k` indices "
-                    "mas similares, ordenados de mayor a menor. Pista: "
+                    "fila de `docs` y devuelve la lista de los `k` índices "
+                    "más similares, ordenados de mayor a menor. Pista: "
                     "`np.argsort(sims)[::-1][:k]`."
                 ),
                 starter_code=(
@@ -33122,13 +33122,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "np.linalg.norm(docs, axis=1) da la norma de cada fila.",
                     "argsort ordena ascendente; [::-1] lo invierte a descendente.",
-                    "El resultado son indices (posiciones), no los vectores.",
+                    "El resultado son índices (posiciones), no los vectores.",
                 ],
                 difficulty="medium",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "top_k: indices mas similares, orden desc, invariante a escala",
+                        "name": "top_k: índices más similares, orden desc, invariante a escala",
                         "code": (
                             "import numpy as np\n"
                             "q = [1.0, 0.0]\n"
@@ -33142,9 +33142,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Busqueda semantica end-to-end",
+                title="Búsqueda semántica end-to-end",
                 description=(
-                    "Recupera los textos mas relevantes para una query "
+                    "Recupera los textos más relevantes para una query "
                     "(el retriever de RAG)."
                 ),
                 instructions=(
@@ -33152,7 +33152,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "k)` que recibe el vector `query`, la matriz `docs` "
                     "de embeddings, la lista `textos` (un string por "
                     "documento, alineado con `docs`), y devuelve la lista "
-                    "de los `k` textos mas similares a la query, de mayor "
+                    "de los `k` textos más similares a la query, de mayor "
                     "a menor similitud."
                 ),
                 starter_code=(
@@ -33168,8 +33168,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Reutiliza la logica de top_k y mapea los indices a textos.",
-                    "textos[i] recupera el documento en la posicion i.",
+                    "Reutiliza la lógica de top_k y mapea los índices a textos.",
+                    "textos[i] recupera el documento en la posición i.",
                     "Este es exactamente el retriever de un pipeline RAG.",
                 ],
                 difficulty="medium",
@@ -33191,25 +33191,25 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="AI 2 · Chunking e indexacion de documentos",
+        title="AI 2 · Chunking e indexación de documentos",
         description=(
-            "Como preparar un corpus para RAG: partir documentos en "
-            "fragmentos (chunks), construir el indice de embeddings y "
+            "Cómo preparar un corpus para RAG: partir documentos en "
+            "fragmentos (chunks), construir el índice de embeddings y "
             "recuperar el contexto relevante de una pregunta."
         ),
         content=(
-            "# AI 2: chunking e indexacion\n\n"
+            "# AI 2: chunking e indexación\n\n"
             "En AI 1 recuperaste vectores ya dados. Pero antes de "
             "buscar, hay que **preparar el corpus**: partir los "
             "documentos largos en fragmentos manejables y construir un "
-            "**indice** de embeddings. Este es el paso de *indexado* de "
-            "RAG, y decisiones aparentemente pequenas aqui determinan si "
+            "**índice** de embeddings. Este es el paso de *indexado* de "
+            "RAG, y decisiones aparentemente pequeñas aquí determinan si "
             "el sistema recupera bien o mal.\n\n"
-            "## Por que partir en chunks\n\n"
-            "No puedes (ni quieres) embeder un documento de 50 paginas "
-            "como un solo vector: perderias todo el detalle, y no cabe "
+            "## Por qué partir en chunks\n\n"
+            "No puedes (ni quieres) embeder un documento de 50 páginas "
+            "como un solo vector: perderías todo el detalle, y no cabe "
             "en la ventana de contexto del LLM. En su lugar lo partes en "
-            "**chunks** (fragmentos de unas pocas frases/parrafos), "
+            "**chunks** (fragmentos de unas pocas frases/párrafos), "
             "embedes cada uno, y recuperas solo los chunks relevantes a "
             "la pregunta.\n\n"
             "```\n"
@@ -33224,7 +33224,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "def chunk_texto(texto, tam, solapamiento=0):\n"
             "    palabras = texto.split()\n"
-            "    step = tam - solapamiento          # cuanto avanzas cada vez\n"
+            "    step = tam - solapamiento          # cuánto avanzas cada vez\n"
             "    chunks = []\n"
             "    for i in range(0, len(palabras), step):\n"
             "        chunks.append(' '.join(palabras[i:i + tam]))\n"
@@ -33237,13 +33237,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             '  "a b c"  ->  "c d e"  ->  "e f g"\n'
             "   step = 2 (avanzas 2, mantienes 1 de solape)\n"
             "```\n\n"
-            "El `tam` y el `solapamiento` son **hiperparametros de "
-            "RAG**: chunks muy grandes diluyen la senal; muy chicos "
-            "pierden contexto. Solape tipico: 10-20% del tamano.\n\n"
-            "## Construir el indice\n\n"
-            "El **indice** es simplemente la matriz con el embedding de "
-            "cada chunk. En produccion `embed_fn` es una llamada a un "
-            "modelo de embeddings; aqui lo recibes como funcion para que "
+            "El `tam` y el `solapamiento` son **hiperparámetros de "
+            "RAG**: chunks muy grandes diluyen la señal; muy chicos "
+            "pierden contexto. Solape típico: 10-20% del tamaño.\n\n"
+            "## Construir el índice\n\n"
+            "El **índice** es simplemente la matriz con el embedding de "
+            "cada chunk. En producción `embed_fn` es una llamada a un "
+            "modelo de embeddings; aquí lo recibes como función para que "
             "todo sea testeable:\n\n"
             "```python\n"
             "def construir_indice(chunks, embed_fn):\n"
@@ -33251,8 +33251,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "## Recuperar el contexto\n\n"
             "Juntando todo: embedes la pregunta, la comparas contra el "
-            "indice (coseno de AI 1) y devuelves los `k` chunks mas "
-            "relevantes. Eso es el **contexto** que despues le pasaras al "
+            "índice (coseno de AI 1) y devuelves los `k` chunks más "
+            "relevantes. Eso es el **contexto** que después le pasarás al "
             "LLM.\n\n"
             "```python\n"
             "def recuperar_contexto(pregunta, chunks, embed_fn, k):\n"
@@ -33262,10 +33262,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    idx = np.argsort(sims)[::-1][:k]\n"
             "    return [chunks[i] for i in idx]\n"
             "```\n\n"
-            "El `+ 1e-12` evita dividir por cero si algun chunk quedara "
+            "El `+ 1e-12` evita dividir por cero si algún chunk quedará "
             "con embedding nulo. Ya tienes el **retriever completo**: "
-            "chunk -> index -> retrieve. Solo falta la generacion.\n\n"
-            "## Como encaja en RAG\n\n"
+            "chunk -> index -> retrieve. Solo falta la generación.\n\n"
+            "## Cómo encaja en RAG\n\n"
             "```\n"
             "1. Indexar:  documento --chunk--> chunks --embed--> indice   <- AI 2\n"
             "2. Retrieve: pregunta --embed--> top-k chunks del indice     <- AI 1 + AI 2\n"
@@ -33276,19 +33276,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "junto al relevante y confundes al LLM.\n"
             "2. **Sin solapamiento** — cortas ideas a la mitad y el chunk "
             "pierde sentido.\n"
-            "3. **Solapamiento >= tam** — el `step` seria <= 0 y el bucle "
+            "3. **Solapamiento >= tam** — el `step` sería <= 0 y el bucle "
             "no avanza; valida que `solapamiento < tam`.\n"
-            "4. **Reconstruir el indice en cada query** — en produccion "
-            "el indice se calcula una vez y se guarda; solo la pregunta "
+            "4. **Reconstruir el índice en cada query** — en producción "
+            "el índice se calcula una vez y se guarda; solo la pregunta "
             "se embede en tiempo real.\n\n"
             "## Resumen\n\n"
             "- **Chunking** parte documentos en fragmentos; el "
             "solapamiento evita cortar ideas.\n"
-            "- El **indice** es la matriz de embeddings de los chunks.\n"
+            "- El **índice** es la matriz de embeddings de los chunks.\n"
             "- **Recuperar contexto** = embeder la pregunta + top-k del "
-            "indice.\n"
+            "índice.\n"
             "- Con AI 1 + AI 2 tienes el retriever completo de RAG; la "
-            "generacion con LLM llega en AI 3.\n"
+            "generación con LLM llega en AI 3.\n"
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
@@ -33296,7 +33296,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-5",
         estimated_duration=50,
         prerequisites_titles=[
-            "AI 1 · Embeddings y busqueda semantica desde cero",
+            "AI 1 · Embeddings y búsqueda semántica desde cero",
         ],
         exercises=[
             ExerciseTemplate(
@@ -33324,15 +33324,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "step = tam - solapamiento es cuanto avanzas cada iteracion.",
+                    "step = tam - solapamiento es cuánto avanzas cada iteración.",
                     "Corta el bucle cuando i + tam >= len(palabras).",
-                    "Un solapamiento >= tam dejaria step <= 0: lanza ValueError.",
+                    "Un solapamiento >= tam dejaría step <= 0: lanza ValueError.",
                 ],
                 difficulty="medium",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "chunk_texto: tamano, solapamiento y validacion",
+                        "name": "chunk_texto: tamaño, solapamiento y validación",
                         "code": (
                             "assert chunk_texto('a b c d e f', 2) == ['a b', 'c d', 'e f']\n"
                             "assert chunk_texto('a b c d e f g', 3, 1) == ['a b c', 'c d e', 'e f g']\n"
@@ -33348,8 +33348,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Construir el indice de embeddings",
-                description=("Embede cada chunk para formar la matriz del indice."),
+                title="Construir el índice de embeddings",
+                description=("Embede cada chunk para formar la matriz del índice."),
                 instructions=(
                     "Implementa `construir_indice(chunks, embed_fn)` que "
                     "aplica `embed_fn` a cada chunk y devuelve un "
@@ -33365,9 +33365,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "Una fila por chunk, una columna por dimension del embedding.",
+                    "Una fila por chunk, una columna por dimensión del embedding.",
                     "embed_fn se aplica a cada chunk.",
-                    "En produccion embed_fn seria una llamada al modelo de embeddings.",
+                    "En producción embed_fn sería una llamada al modelo de embeddings.",
                 ],
                 difficulty="easy",
                 points=15,
@@ -33394,11 +33394,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 instructions=(
                     "Implementa `recuperar_contexto(pregunta, chunks, "
-                    "embed_fn, k)` que construye el indice de los chunks, "
+                    "embed_fn, k)` que construye el índice de los chunks, "
                     "embede la `pregunta`, calcula la similitud coseno "
                     "(usa `+ 1e-12` en el denominador para evitar "
-                    "division por cero) y devuelve la lista de los `k` "
-                    "chunks (strings) mas relevantes, de mayor a menor."
+                    "división por cero) y devuelve la lista de los `k` "
+                    "chunks (strings) más relevantes, de mayor a menor."
                 ),
                 starter_code=(
                     "import numpy as np\n"
@@ -33414,8 +33414,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "Es AI 1 (top-k) pero embediendo la pregunta y devolviendo chunks.",
-                    "El +1e-12 evita NaN si algun chunk tiene embedding nulo.",
-                    "Devuelve los textos de los chunks, no sus indices.",
+                    "El +1e-12 evita NaN si algún chunk tiene embedding nulo.",
+                    "Devuelve los textos de los chunks, no sus índices.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -33438,7 +33438,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="AI 3 · Llamar a un LLM y armar un prompt RAG",
         description=(
-            "La generacion de RAG: llamar a un LLM real desde el editor, "
+            "La generación de RAG: llamar a un LLM real desde el editor, "
             "construir un prompt con contexto recuperado, presupuestar la "
             "ventana y parsear salida estructurada (JSON)."
         ),
@@ -33446,13 +33446,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# AI 3: llamar a un LLM y armar el prompt de RAG\n\n"
             "En AI 1 y AI 2 construiste el **retriever**. Ahora llega la "
             "**G** de RAG: **generar** la respuesta con un LLM, "
-            "pasandole el contexto recuperado. Aqui aprendes a llamar al "
+            "pasándole el contexto recuperado. Aquí aprendes a llamar al "
             "modelo y, sobre todo, a **construir bien el prompt** — que "
             "es donde se gana o se pierde la calidad de un sistema de "
             "AI Engineering.\n\n"
             "## Llamar al LLM desde el editor\n\n"
-            "PyCode expone un helper que llama a un LLM real **a traves "
-            "del backend** (sin exponer API keys). Es asincrono:\n\n"
+            "PyCode expone un helper que llama a un LLM real **a través "
+            "del backend** (sin exponer API keys). Es asíncrono:\n\n"
             "```python\n"
             "import pycode\n"
             "respuesta = await pycode.llm_complete(\n"
@@ -33464,16 +33464,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```\n\n"
             "El backend aplica **rate limit** y un **tope de tokens** "
             "para controlar el costo. En este entorno, si no hay modelo "
-            "configurado, recibiras una respuesta placeholder — la "
-            "**logica** que rodea la llamada es lo que importa y lo que "
+            "configurado, recibirás una respuesta placeholder — la "
+            "**lógica** que rodea la llamada es lo que importa y lo que "
             "vas a practicar.\n\n"
             "> Nota: la respuesta de un LLM es **no determinista** "
             "(cambia entre llamadas). Por eso los ejercicios evaluados "
-            "no comprueban el texto del modelo, sino el codigo que "
+            "no comprueban el texto del modelo, sino el código que "
             "**prepara** la llamada y **procesa** su salida — que es "
             "justo el trabajo de un AI Engineer.\n\n"
             "## Construir el prompt de RAG\n\n"
-            "El truco de RAG esta en el prompt: le das al modelo el "
+            "El truco de RAG está en el prompt: le das al modelo el "
             "contexto recuperado y le pides que responda **solo** con "
             "eso (para reducir alucinaciones).\n\n"
             "```python\n"
@@ -33489,13 +33489,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "```python\n"
             "contextos = recuperar_contexto(pregunta, chunks, embed, k=3)  # AI 2\n"
             "prompt = construir_prompt_rag(pregunta, contextos)            # AI 3\n"
-            "respuesta = await pycode.llm_complete(prompt)                 # generacion\n"
+            "respuesta = await pycode.llm_complete(prompt)                 # generación\n"
             "```\n\n"
             "## Presupuestar la ventana de contexto\n\n"
             "Un LLM tiene una **ventana de contexto** finita (y cada "
             "token cuesta). No puedes meter 500 chunks. Hay que "
             "**presupuestar**: incluir chunks (en orden de relevancia) "
-            "hasta agotar un limite.\n\n"
+            "hasta agotar un límite.\n\n"
             "```python\n"
             "def truncar_contexto(contextos, max_chars):\n"
             "    incluidos, total = [], 0\n"
@@ -33506,11 +33506,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        total += len(c)\n"
             "    return incluidos\n"
             "```\n\n"
-            "(En produccion se cuenta en **tokens**, no caracteres, con "
+            "(En producción se cuenta en **tokens**, no caracteres, con "
             "un tokenizador; la idea es la misma.)\n\n"
             "## Parsear salida estructurada\n\n"
             "Muchas veces le pides al LLM que responda en **JSON** (para "
-            "usar la salida en codigo). Pero los modelos a menudo la "
+            "usar la salida en código). Pero los modelos a menudo la "
             "envuelven en cercas markdown ```` ```json ... ``` ```` o "
             "agregan texto. Hay que limpiarla antes de `json.loads`:\n\n"
             "```python\n"
@@ -33529,24 +33529,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        return json.loads(t[ini:fin + 1])\n"
             "```\n\n"
             "## Errores comunes\n\n"
-            "1. **No acotar el contexto** — metes texto de mas, gastas "
+            "1. **No acotar el contexto** — metes texto de más, gastas "
             "tokens y confundes al modelo.\n"
             "2. **Confiar en que el JSON viene limpio** — casi nunca; "
             "limpia cercas y texto antes de parsear.\n"
-            "3. **No instruir contra la alucinacion** — sin el 'usa solo "
+            "3. **No instruir contra la alucinación** — sin el 'usa solo "
             "el contexto', el modelo inventa.\n"
             "4. **Testear el texto exacto del LLM** — es no "
-            "determinista; testea la logica que lo rodea.\n\n"
+            "determinista; testea la lógica que lo rodea.\n\n"
             "## Resumen\n\n"
-            "- `pycode.llm_complete(prompt)` llama a un LLM real via el "
+            "- `pycode.llm_complete(prompt)` llama a un LLM real vía el "
             "backend (await, rate-limited).\n"
             "- RAG = recuperar contexto (AI 1-2) + **construir el "
             "prompt** con ese contexto + generar.\n"
             "- **Presupuesta** el contexto para no exceder la ventana.\n"
             "- **Limpia y parsea** la salida estructurada (JSON con "
             "cercas).\n"
-            "- Un AI Engineer disena el codigo **alrededor** del LLM; el "
-            "modelo es una pieza mas.\n"
+            "- Un AI Engineer diseña el código **alrededor** del LLM; el "
+            "modelo es una pieza más.\n"
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
@@ -33554,20 +33554,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-5",
         estimated_duration=55,
         prerequisites_titles=[
-            "AI 2 · Chunking e indexacion de documentos",
+            "AI 2 · Chunking e indexación de documentos",
         ],
         exercises=[
             ExerciseTemplate(
                 title="Construir el prompt de RAG",
                 description=(
                     "Ensambla el contexto recuperado y la pregunta en un "
-                    "prompt anti-alucinacion."
+                    "prompt anti-alucinación."
                 ),
                 instructions=(
                     "Implementa `construir_prompt_rag(pregunta, "
                     "contextos)` que devuelve un prompt que: (1) instruye "
                     "a usar SOLO el contexto y decir 'no lo sabes' si no "
-                    "esta; (2) lista cada contexto como vineta "
+                    "está; (2) lista cada contexto como viñeta "
                     "(`'- ' + c`); (3) termina con `'Pregunta: ' + "
                     "pregunta`."
                 ),
@@ -33578,15 +33578,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    ...\n"
                 ),
                 hints=[
-                    "La instruccion 'usa solo el contexto' reduce alucinaciones.",
-                    "Cada contexto va como vineta: '- ' + c.",
+                    "La instrucción 'usa solo el contexto' reduce alucinaciones.",
+                    "Cada contexto va como viñeta: '- ' + c.",
                     "El prompt debe contener la pregunta al final.",
                 ],
                 difficulty="easy",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "prompt contiene instruccion, contextos y pregunta",
+                        "name": "prompt contiene instrucción, contextos y pregunta",
                         "code": (
                             "p = construir_prompt_rag('cual es la capital?', "
                             "['Paris es la capital de Francia', 'Francia esta en Europa'])\n"
@@ -33622,7 +33622,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "Acumula la longitud total y corta cuando el siguiente no cabe.",
                     "Si el primer chunk ya excede el presupuesto, devuelves [].",
-                    "En produccion se mide en tokens; aqui, en caracteres.",
+                    "En producción se mide en tokens; aquí, en caracteres.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -33663,8 +33663,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "t.split('```')[1] te da el bloque entre la primera pareja de cercas.",
-                    "Si el bloque empieza con 'json', quitalo (t[4:]).",
-                    "Como fallback, t[t.find('{'):t.rfind('}')+1] aisla el objeto.",
+                    "Si el bloque empieza con 'json', quítalo (t[4:]).",
+                    "Como fallback, t[t.find('{'):t.rfind('}')+1] aísla el objeto.",
                 ],
                 difficulty="medium",
                 points=20,
@@ -33692,17 +33692,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         content=(
             "# AI 4: RAG de punta a punta\n"
             "\n"
-            "En AI 1, 2 y 3 construiste las piezas por separado: similitud coseno, chunks, indice, prompt y la llamada al LLM. Un sistema real no es la suma de las piezas: es lo que pasa **entre** ellas. Esta leccion las une en un pipeline que responde preguntas sobre los documentos de **Nebula**, una tienda online ficticia, y le anade las tres defensas que separan una demo de algo que se puede poner delante de un usuario.\n"
+            "En AI 1, 2 y 3 construiste las piezas por separado: similitud coseno, chunks, índice, prompt y la llamada al LLM. Un sistema real no es la suma de las piezas: es lo que pasa **entre** ellas. Esta lección las une en un pipeline que responde preguntas sobre los documentos de **Nebula**, una tienda online ficticia, y le añade las tres defensas que separan una demo de algo que se puede poner delante de un usuario.\n"
             "\n"
-            "## Por que un RAG de punta a punta\n"
+            "## Por qué un RAG de punta a punta\n"
             "\n"
-            "Nebula quiere un asistente que conteste sobre sus politicas de envio, pagos y devoluciones. Con las piezas sueltas aparecen tres problemas en cuanto llegan preguntas de verdad:\n"
+            "Nebula quiere un asistente que conteste sobre sus políticas de envío, pagos y devoluciones. Con las piezas sueltas aparecen tres problemas en cuanto llegan preguntas de verdad:\n"
             "\n"
             "1. **Preguntas que los documentos no responden.** El retriever siempre devuelve *algo*, aunque no tenga que ver. El LLM recibe ruido y **inventa** una respuesta con tono seguro.\n"
-            '2. **Respuestas que no se pueden comprobar.** Si el asistente dice "tienes 30 dias", nadie sabe de que documento lo saco, ni si lo saco de alguno.\n'
+            '2. **Respuestas que no se pueden comprobar.** Si el asistente dice "tienes 30 días", nadie sabe de qué documento lo sacó, ni si lo sacó de alguno.\n'
             "3. **Indexar en cada pregunta.** Recalcular los embeddings de todo el corpus por cada consulta no escala.\n"
             "\n"
-            'Al terminar tendras una funcion `responder` que recupera solo lo relevante, dice "no lo se" sin gastar una llamada al LLM cuando no hay nada, y devuelve la respuesta con las **fuentes** que la respaldan.\n'
+            'Al terminar tendrás una función `responder` que recupera solo lo relevante, dice "no lo sé" sin gastar una llamada al LLM cuando no hay nada, y devuelve la respuesta con las **fuentes** que la respaldan.\n'
             "\n"
             "## Tokenizar: el mismo tratamiento para documentos y preguntas\n"
             "\n"
@@ -33721,50 +33721,50 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(tokenizar('¿Cuánto cuesta el envío?'))   # ['cuanto', 'cuesta', 'el', 'envio']\n"
             "```\n"
             "\n"
-            "`re.findall(r'\\w+', texto)` devuelve todos los trozos formados por letras, numeros o `_`: los signos de puntuacion quedan fuera sin tener que listarlos.\n"
+            "`re.findall(r'\\w+', texto)` devuelve todos los trozos formados por letras, números o `_`: los signos de puntuación quedan fuera sin tener que listarlos.\n"
             "\n"
             "## Un embedding que puedes construir: bolsa de palabras\n"
             "\n"
-            "En AI 1 los embeddings te venian dados. Para que el pipeline funcione de verdad en el editor, construimos uno sencillo: un **vocabulario** (todas las palabras del corpus, ordenadas) y, para cada texto, un vector que cuenta cuantas veces aparece cada palabra.\n"
+            "En AI 1 los embeddings te venían dados. Para que el pipeline funcione de verdad en el editor, construimos uno sencillo: un **vocabulario** (todas las palabras del corpus, ordenadas) y, para cada texto, un vector que cuenta cuántas veces aparece cada palabra.\n"
             "\n"
             "```python\n"
             "import re                                                      # para partir en palabras\n"
             "import numpy as np                                             # para los vectores\n"
             "\n"
-            "def tokenizar(texto):                                          # version corta: no quita tildes\n"
-            "    return re.findall(r'\\w+', texto.lower())                   # minusculas y solo palabras\n"
+            "def tokenizar(texto):                                          # versión corta: no quita tildes\n"
+            "    return re.findall(r'\\w+', texto.lower())                   # minúsculas y solo palabras\n"
             "\n"
             "def vocabulario(textos):                                       # todas las palabras del corpus\n"
             "    palabras = set()                                           # cada palabra, una sola vez\n"
             "    for texto in textos:                                       # recorre cada texto del corpus\n"
-            "        palabras.update(tokenizar(texto))                      # anade todas las del texto\n"
+            "        palabras.update(tokenizar(texto))                      # añade todas las del texto\n"
             "    return sorted(palabras)                                    # orden fijo: cada palabra, su columna\n"
             "\n"
             "def embed_bow(texto, vocab):                                   # texto -> vector de conteos\n"
-            "    columna = {palabra: i for i, palabra in enumerate(vocab)}  # palabra -> posicion en el vector\n"
+            "    columna = {palabra: i for i, palabra in enumerate(vocab)}  # palabra -> posición en el vector\n"
             "    vector = np.zeros(len(vocab))                              # un hueco por palabra\n"
             "    for palabra in tokenizar(texto):                           # recorre las palabras del texto\n"
-            "        if palabra in columna:                                 # las que no estan en el vocabulario no cuentan\n"
+            "        if palabra in columna:                                 # las que no están en el vocabulario no cuentan\n"
             "            vector[columna[palabra]] += 1                      # suma 1 en su columna\n"
-            "    return vector                                              # un numero por palabra del vocabulario\n"
+            "    return vector                                              # un número por palabra del vocabulario\n"
             "\n"
             "vocab = vocabulario(['el envio es gratis', 'el pago es seguro'])\n"
             "print(vocab)                                     # ['el', 'envio', 'es', 'gratis', 'pago', 'seguro']\n"
             "print(embed_bow('envio gratis, envio rapido', vocab))   # [0. 2. 0. 1. 0. 0.]  'rapido' no esta\n"
             "```\n"
             "\n"
-            "La bolsa de palabras tiene un limite claro: para ella `devolver` y `devoluciones` no se parecen en nada, porque son palabras distintas. Un **modelo de embeddings** captura que significan casi lo mismo. Lo importante es que la interfaz es identica (texto entra, vector sale): cambiar `embed_bow` por un modelo real no toca el resto del pipeline.\n"
+            "La bolsa de palabras tiene un límite claro: para ella `devolver` y `devoluciones` no se parecen en nada, porque son palabras distintas. Un **modelo de embeddings** captura que significan casi lo mismo. Lo importante es que la interfaz es idéntica (texto entra, vector sale): cambiar `embed_bow` por un modelo real no toca el resto del pipeline.\n"
             "\n"
             "## Indexar una sola vez\n"
             "\n"
-            "El indice se construye **una vez**, cuando cambian los documentos, y se guarda. Por cada pregunta solo se embede la pregunta.\n"
+            "El índice se construye **una vez**, cuando cambian los documentos, y se guarda. Por cada pregunta solo se embede la pregunta.\n"
             "\n"
             "```python\n"
             "import re                                                            # para partir en palabras\n"
             "import numpy as np                                                   # para la matriz\n"
             "\n"
-            "def tokenizar(texto):                                                # version corta: no quita tildes\n"
-            "    return re.findall(r'\\w+', texto.lower())                         # minusculas y solo palabras\n"
+            "def tokenizar(texto):                                                # versión corta: no quita tildes\n"
+            "    return re.findall(r'\\w+', texto.lower())                         # minúsculas y solo palabras\n"
             "\n"
             "def construir_indice(textos):                                        # se llama UNA vez, no por pregunta\n"
             "    vocab = sorted({p for t in textos for p in tokenizar(t)})        # vocabulario del corpus\n"
@@ -33773,13 +33773,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    for fila, texto in enumerate(textos):                            # cada texto rellena su fila\n"
             "        for palabra in tokenizar(texto):                             # y cada palabra, su columna\n"
             "            matriz[fila, columna[palabra]] += 1                      # cuenta la palabra en su columna\n"
-            "    return {'textos': textos, 'vocab': vocab, 'matriz': matriz}      # todo lo que la busqueda necesita\n"
+            "    return {'textos': textos, 'vocab': vocab, 'matriz': matriz}      # todo lo que la búsqueda necesita\n"
             "\n"
             "indice = construir_indice(['envio gratis desde 50 euros', 'pago con tarjeta'])\n"
             "print(indice['matriz'].shape)                    # (2, 8): 2 textos, 8 palabras distintas\n"
             "```\n"
             "\n"
-            "Con documentos largos, primero los partes en chunks (AI 2) y cada chunk es un `texto` del indice. En produccion la matriz se guarda en una base vectorial y no se recalcula al arrancar.\n"
+            "Con documentos largos, primero los partes en chunks (AI 2) y cada chunk es un `texto` del índice. En producción la matriz se guarda en una base vectorial y no se recalcula al arrancar.\n"
             "\n"
             "## No mandes contexto que no sirve: umbral de relevancia\n"
             "\n"
@@ -33797,16 +33797,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(sims.round(2))                     # [0.71 0.  ]\n"
             "\n"
             "umbral = 0.3\n"
-            "orden = np.argsort(sims)[::-1]           # de mas a menos parecido\n"
+            "orden = np.argsort(sims)[::-1]           # de más a menos parecido\n"
             "relevantes = [(int(i), float(sims[i])) for i in orden if sims[i] >= umbral]\n"
             "print(relevantes)                        # [(0, 0.7071...)]  el de pagos queda fuera\n"
             "```\n"
             "\n"
-            "`np.divide(..., where=normas != 0)` evita dividir por cero cuando la pregunta no comparte ninguna palabra con el vocabulario: esa similitud queda en 0 en vez de `nan`. El valor del umbral se ajusta mirando preguntas reales: muy alto y dejas fuera contexto util, muy bajo y vuelve el ruido.\n"
+            "`np.divide(..., where=normas != 0)` evita dividir por cero cuando la pregunta no comparte ninguna palabra con el vocabulario: esa similitud queda en 0 en vez de `nan`. El valor del umbral se ajusta mirando preguntas reales: muy alto y dejas fuera contexto útil, muy bajo y vuelve el ruido.\n"
             "\n"
             "## Fuentes numeradas y citas\n"
             "\n"
-            "Para poder comprobar una respuesta, cada fragmento entra al prompt con un **numero**, y se le pide al modelo que cite ese numero junto a cada dato. Despues se leen las citas de la respuesta.\n"
+            "Para poder comprobar una respuesta, cada fragmento entra al prompt con un **número**, y se le pide al modelo que cite ese número junto a cada dato. Después se leen las citas de la respuesta.\n"
             "\n"
             "```python\n"
             "import re                                                       # para leer las citas\n"
@@ -33820,8 +33820,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        f'Fuentes:\\n{fuentes}\\n\\nPregunta: {pregunta}'           # contexto y pregunta al final\n"
             "    )\n"
             "\n"
-            "def extraer_citas(respuesta, n_fuentes):                        # respuesta del LLM -> numeros citados\n"
-            "    citas = []                                                  # lista: conserva el orden de aparicion\n"
+            "def extraer_citas(respuesta, n_fuentes):                        # respuesta del LLM -> números citados\n"
+            "    citas = []                                                  # lista: conserva el orden de aparición\n"
             "    for grupo in re.findall(r'\\[([\\d,\\s]+)\\]', respuesta):      # '[1]', '[1, 3]' -> '1', '1, 3'\n"
             "        for numero in re.findall(r'\\d+', grupo):                # '1, 3' -> '1' y '3'\n"
             "            n = int(numero)                                     # de texto a entero\n"
@@ -33832,11 +33832,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(extraer_citas('Envio gratis desde 50 euros [2]. Pago seguro [1, 2] [7].', 2))   # [2, 1]\n"
             "```\n"
             "\n"
-            "La cita `[7]` no existe (solo hubo 2 fuentes): un modelo que cita fuentes inexistentes esta alucinando, y el codigo tiene que descartarla, no confiar en ella.\n"
+            "La cita `[7]` no existe (solo hubo 2 fuentes): un modelo que cita fuentes inexistentes está alucinando, y el código tiene que descartarla, no confiar en ella.\n"
             "\n"
             "## El pipeline completo\n"
             "\n"
-            "Todo junto. `llm_fn` se **inyecta**: en los tests es una funcion falsa y predecible; en el editor, `pycode.llm_complete`. Como la llamada al LLM es asincrona, `responder` tambien lo es (`async def`) y se usa con `await`.\n"
+            "Todo junto. `llm_fn` se **inyecta**: en los tests es una función falsa y predecible; en el editor, `pycode.llm_complete`. Como la llamada al LLM es asíncrona, `responder` también lo es (`async def`) y se usa con `await`.\n"
             "\n"
             "```python\n"
             "import re                                                                    # tokenizar y citas\n"
@@ -33844,15 +33844,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "NO_SE = 'No lo se: no encontre informacion sobre eso en los documentos.'     # respuesta sin contexto\n"
             "\n"
-            "def tokenizar(texto):                                                        # version corta: no quita tildes\n"
-            "    return re.findall(r'\\w+', texto.lower())                                 # minusculas y solo palabras\n"
+            "def tokenizar(texto):                                                        # versión corta: no quita tildes\n"
+            "    return re.findall(r'\\w+', texto.lower())                                 # minúsculas y solo palabras\n"
             "\n"
             "def embed_bow(texto, vocab):                                                 # texto -> vector de conteos\n"
             "    columna = {p: i for i, p in enumerate(vocab)}                            # palabra -> columna\n"
             "    vector = np.zeros(len(vocab))                                            # un hueco por palabra\n"
             "    for p in tokenizar(texto):                                               # recorre las palabras\n"
             "        if p in columna:                                                     # ignora las desconocidas\n"
-            "            vector[columna[p]] += 1                                          # y cuenta las demas\n"
+            "            vector[columna[p]] += 1                                          # y cuenta las demás\n"
             "    return vector                                                            # listo para el coseno\n"
             "\n"
             "async def responder(pregunta, indice, llm_fn, k=3, umbral=0.2):\n"
@@ -33867,7 +33867,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    prompt = f'Responde citando las fuentes [n].\\n\\nFuentes:\\n{lista}\\n\\nPregunta: {pregunta}'   # prompt RAG\n"
             "    texto = await llm_fn(prompt)                                             # 4. genera\n"
             "    citas = []                                                               # 5. lee y valida las citas\n"
-            "    for n in map(int, re.findall(r'\\d+', ' '.join(re.findall(r'\\[([\\d,\\s]+)\\]', texto)))):   # todos los numeros citados\n"
+            "    for n in map(int, re.findall(r'\\d+', ' '.join(re.findall(r'\\[([\\d,\\s]+)\\]', texto)))):   # todos los números citados\n"
             "        if 1 <= n <= len(fragmentos) and n not in citas:                     # solo los que existen\n"
             "            citas.append(n)                                                  # sin repetir\n"
             "    return {'respuesta': texto, 'fuentes': [fragmentos[n - 1] for n in citas]}  # respuesta + sus fuentes\n"
@@ -33885,22 +33885,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# {'respuesta': 'No lo se: no encontre informacion sobre eso en los documentos.', 'fuentes': []}\n"
             "```\n"
             "\n"
-            "Para usar el LLM real, cambia `llm_falso` por `pycode.llm_complete` (con `import pycode` arriba). La respuesta cambiara en cada ejecucion, pero el pipeline es el mismo: por eso los ejercicios comprueban el codigo **alrededor** del modelo, con un LLM falso.\n"
+            "Para usar el LLM real, cambia `llm_falso` por `pycode.llm_complete` (con `import pycode` arriba). La respuesta cambiará en cada ejecución, pero el pipeline es el mismo: por eso los ejercicios comprueban el código **alrededor** del modelo, con un LLM falso.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            '- **No usar umbral.** El retriever siempre trae algo y el LLM contesta con seguridad a partir de ruido. Filtra por similitud minima y, si no queda nada, responde "no lo se" sin llamar al modelo: es mas barato y mas honesto.\n'
-            "- **Tokenizar distinto el corpus y la pregunta.** Si el indice guarda `envio` y la pregunta llega como `Envío`, la similitud es 0 aunque hablen de lo mismo. Usa exactamente la misma funcion `tokenizar` en los dos lados.\n"
-            "- **Confiar en las citas del modelo.** Un LLM puede citar `[7]` habiendo recibido 2 fuentes. Valida cada numero contra el rango real antes de mostrarla como fuente.\n"
+            '- **No usar umbral.** El retriever siempre trae algo y el LLM contesta con seguridad a partir de ruido. Filtra por similitud mínima y, si no queda nada, responde "no lo sé" sin llamar al modelo: es más barato y más honesto.\n'
+            "- **Tokenizar distinto el corpus y la pregunta.** Si el índice guarda `envio` y la pregunta llega como `Envío`, la similitud es 0 aunque hablen de lo mismo. Usa exactamente la misma función `tokenizar` en los dos lados.\n"
+            "- **Confiar en las citas del modelo.** Un LLM puede citar `[7]` habiendo recibido 2 fuentes. Valida cada número contra el rango real antes de mostrarla como fuente.\n"
             "- **Dividir por la norma sin comprobar que no es 0.** Una pregunta sin palabras del vocabulario da un vector de ceros y un `nan` que se propaga por todo el ranking. Usa `np.divide(..., where=normas != 0)`.\n"
-            "- **Reconstruir el indice en cada pregunta.** Recalcular todos los embeddings por consulta multiplica el coste por el tamano del corpus. Indexa una vez y guarda el resultado.\n"
+            "- **Reconstruir el índice en cada pregunta.** Recalcular todos los embeddings por consulta multiplica el coste por el tamaño del corpus. Indexa una vez y guarda el resultado.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Tokenizar**: minusculas, sin tildes y solo palabras, igual para documentos y preguntas.\n"
+            "- **Tokenizar**: minúsculas, sin tildes y solo palabras, igual para documentos y preguntas.\n"
             "- **Bolsa de palabras**: vocabulario ordenado y un contador por palabra; un modelo de embeddings la sustituye sin tocar el resto.\n"
-            "- **Indice**: se construye una vez con textos, vocabulario y matriz.\n"
-            '- **Umbral**: solo entra el contexto relevante; sin contexto, "no lo se" sin llamar al LLM.\n'
+            "- **Índice**: se construye una vez con textos, vocabulario y matriz.\n"
+            '- **Umbral**: solo entra el contexto relevante; sin contexto, "no lo sé" sin llamar al LLM.\n'
             "- **Fuentes y citas**: fragmentos numerados en el prompt y citas validadas contra el rango real.\n"
             "- **Pipeline**: `async def responder` con el LLM inyectado, testeable con un LLM falso.\n"
         ),
@@ -33913,9 +33913,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Tokenizar y construir el vocabulario",
-                description="Normaliza textos y reune sus palabras distintas.",
+                description="Normaliza textos y reúne sus palabras distintas.",
                 instructions=(
-                    "Implementa `vocabulario(textos)` que devuelva la lista **ordenada** de palabras distintas de todos los textos. Cada texto se tokeniza en minusculas, sin tildes y sin signos de puntuacion.\n"
+                    "Implementa `vocabulario(textos)` que devuelva la lista **ordenada** de palabras distintas de todos los textos. Cada texto se tokeniza en minúsculas, sin tildes y sin signos de puntuación.\n"
                     "\n"
                     "Ejemplo: `vocabulario(['El envío es GRATIS.', 'el pago'])` → `['el', 'envio', 'es', 'gratis', 'pago']`"
                 ),
@@ -33925,7 +33925,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def vocabulario(textos):\n"
-                    "    # TODO: tokeniza cada texto (minusculas, sin tildes, re.findall(r'\\w+', ...))\n"
+                    "    # TODO: tokeniza cada texto (minúsculas, sin tildes, re.findall(r'\\w+', ...))\n"
                     "    # TODO: devuelve las palabras distintas, ordenadas\n"
                     "    pass\n"
                 ),
@@ -33944,7 +33944,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "minusculas, sin tildes y sin signos",
+                        "name": "minúsculas, sin tildes y sin signos",
                         "code": (
                             "obtenido = vocabulario(['El envío es GRATIS.', '¿el pago?'])\n"
                             "assert obtenido == ['el', 'envio', 'es', 'gratis', 'pago'], f'devolvio {obtenido}'\n"
@@ -33956,7 +33956,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Embedding de bolsa de palabras",
                 description="Convierte un texto en un vector de conteos.",
                 instructions=(
-                    "Implementa `embed_bow(texto, vocab)` que devuelva un `np.ndarray` de `float` con `len(vocab)` posiciones: en cada una, cuantas veces aparece esa palabra del vocabulario en el texto. Las palabras que no esten en `vocab` se ignoran. El texto se tokeniza con la `tokenizar` que ya trae el starter.\n"
+                    "Implementa `embed_bow(texto, vocab)` que devuelva un `np.ndarray` de `float` con `len(vocab)` posiciones: en cada una, cuántas veces aparece esa palabra del vocabulario en el texto. Las palabras que no estén en `vocab` se ignoran. El texto se tokeniza con la `tokenizar` que ya trae el starter.\n"
                     "\n"
                     "Ejemplo: con `vocab = ['envio', 'gratis', 'pago']`, `embed_bow('Envío gratis, envío rápido', vocab)` → `array([2., 1., 0.])`"
                 ),
@@ -34004,8 +34004,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Construir el indice una vez",
-                description="Reune textos, vocabulario y matriz en un indice reutilizable.",
+                title="Construir el índice una vez",
+                description="Reúne textos, vocabulario y matriz en un índice reutilizable.",
                 instructions=(
                     "Implementa `construir_indice(textos)` que devuelva un diccionario con tres claves:\n"
                     "\n"
@@ -34013,7 +34013,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "- `'vocab'`: el vocabulario ordenado de todos los textos;\n"
                     "- `'matriz'`: un `np.ndarray` de forma `(len(textos), len(vocab))` con el embedding de bolsa de palabras de cada texto en su fila.\n"
                     "\n"
-                    "El starter trae `tokenizar` y `embed_bow` resueltos: usalos."
+                    "El starter trae `tokenizar` y `embed_bow` resueltos: úsalos."
                 ),
                 starter_code=(
                     "import re\n"
@@ -34044,7 +34044,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "El vocabulario sale de juntar tokenizar(t) de todos los textos en un set.",
                     "np.array([embed_bow(t, vocab) for t in textos]) apila una fila por texto.",
-                    "Con una lista vacia de textos, la matriz no tiene filas: cuida ese caso.",
+                    "Con una lista vacía de textos, la matriz no tiene filas: cuida ese caso.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -34081,10 +34081,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Recuperar solo lo relevante",
                 description="Top-k con umbral de similitud y sin divisiones por cero.",
                 instructions=(
-                    "Implementa `recuperar(consulta, matriz, k, umbral)`: `consulta` es un vector y `matriz` tiene un embedding por fila. Devuelve una lista de tuplas `(indice, similitud)` con los como mucho `k` indices de mayor similitud coseno, de mayor a menor, **quitando** los que queden por debajo de `umbral`.\n"
+                    "Implementa `recuperar(consulta, matriz, k, umbral)`: `consulta` es un vector y `matriz` tiene un embedding por fila. Devuelve una lista de tuplas `(indice, similitud)` con los como mucho `k` índices de mayor similitud coseno, de mayor a menor, **quitando** los que queden por debajo de `umbral`.\n"
                     "\n"
                     "- `indice` es `int` y `similitud` es `float`.\n"
-                    "- Si la consulta o una fila son todo ceros, esa similitud vale `0.0` (sin `nan` ni avisos de division por cero)."
+                    "- Si la consulta o una fila son todo ceros, esa similitud vale `0.0` (sin `nan` ni avisos de división por cero)."
                 ),
                 starter_code=(
                     "import numpy as np\n"
@@ -34092,13 +34092,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def recuperar(consulta, matriz, k, umbral):\n"
                     "    # TODO: similitud coseno de la consulta con cada fila, sin dividir por cero\n"
-                    "    # TODO: ordena de mayor a menor, quita las que no llegan al umbral y quedate con k\n"
+                    "    # TODO: ordena de mayor a menor, quita las que no llegan al umbral y quédate con k\n"
                     "    pass\n"
                 ),
                 hints=[
                     "normas = np.linalg.norm(matriz, axis=1) * np.linalg.norm(consulta) es el denominador.",
                     "np.divide(a, b, out=np.zeros(len(b)), where=b != 0) deja 0 donde b es 0.",
-                    "Filtra por umbral antes de cortar a k: si no, podrias devolver menos de los que pasan.",
+                    "Filtra por umbral antes de cortar a k: si no, podrías devolver menos de los que pasan.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -34124,7 +34124,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "consulta sin palabras conocidas: lista vacia y sin avisos",
+                        "name": "consulta sin palabras conocidas: lista vacía y sin avisos",
                         "code": (
                             "import numpy as np, warnings\n"
                             "m = np.array([[1.0, 0.0], [0.0, 0.0]])\n"
@@ -34141,10 +34141,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Leer las citas de la respuesta",
                 description="Extrae y valida las fuentes que cita el LLM.",
                 instructions=(
-                    "Implementa `extraer_citas(respuesta, n_fuentes)` que devuelva la lista de numeros de fuente citados en la respuesta, en el orden en que aparecen por primera vez y sin repetir.\n"
+                    "Implementa `extraer_citas(respuesta, n_fuentes)` que devuelva la lista de números de fuente citados en la respuesta, en el orden en que aparecen por primera vez y sin repetir.\n"
                     "\n"
-                    "- Una cita es un numero entre corchetes: `[2]`, y tambien `[1, 3]`.\n"
-                    "- Descarta los numeros fuera de `1..n_fuentes`: son citas inventadas.\n"
+                    "- Una cita es un número entre corchetes: `[2]`, y también `[1, 3]`.\n"
+                    "- Descarta los números fuera de `1..n_fuentes`: son citas inventadas.\n"
                     "\n"
                     "Ejemplo: `extraer_citas('Gratis desde 50 euros [2]. Pago seguro [1, 2] [7].', 2)` → `[2, 1]`"
                 ),
@@ -34154,20 +34154,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def extraer_citas(respuesta, n_fuentes):\n"
                     "    # TODO: busca los grupos entre corchetes con re.findall\n"
-                    "    # TODO: saca cada numero, valida el rango y no repitas\n"
+                    "    # TODO: saca cada número, valida el rango y no repitas\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "re.findall(r'\\[([\\d,\\s]+)\\]', texto) devuelve lo de dentro de cada corchete con numeros.",
+                    "re.findall(r'\\[([\\d,\\s]+)\\]', texto) devuelve lo de dentro de cada corchete con números.",
                     "re.findall(r'\\d+', grupo) separa '1, 3' en ['1', '3'].",
-                    "Una lista mas un 'if n not in citas' conserva el orden de aparicion.",
+                    "Una lista más un 'if n not in citas' conserva el orden de aparición.",
                     "Un corchete con texto, como [nota], no es una cita.",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "orden de aparicion y sin repetir",
+                        "name": "orden de aparición y sin repetir",
                         "code": (
                             "obtenido = extraer_citas('Dato [2]. Otro [1]. Otra vez [2].', 3)\n"
                             "assert obtenido == [2, 1], f'devolvio {obtenido}'\n"
@@ -34180,7 +34180,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "citas multiples en un mismo corchete",
+                        "name": "citas múltiples en un mismo corchete",
                         "code": (
                             "assert extraer_citas('Ambos lo dicen [1, 3].', 3) == [1, 3]\n"
                             "assert extraer_citas('Pegadas [2][1]', 2) == [2, 1]\n"
@@ -34199,12 +34199,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="RAG de punta a punta",
                 description="Recupera, genera y devuelve la respuesta con sus fuentes.",
                 instructions=(
-                    "Implementa `async def responder(pregunta, indice, llm_fn, k=3, umbral=0.2)`. El `indice` tiene las claves `'textos'`, `'vocab'` y `'matriz'`, y `llm_fn` es una funcion asincrona que recibe un prompt y devuelve texto. Devuelve un diccionario `{'respuesta': str, 'fuentes': list[str]}`:\n"
+                    "Implementa `async def responder(pregunta, indice, llm_fn, k=3, umbral=0.2)`. El `indice` tiene las claves `'textos'`, `'vocab'` y `'matriz'`, y `llm_fn` es una función asíncrona que recibe un prompt y devuelve texto. Devuelve un diccionario `{'respuesta': str, 'fuentes': list[str]}`:\n"
                     "\n"
                     "1. Embede la pregunta con `embed_bow` y recupera como mucho `k` textos cuya similitud coseno llegue a `umbral`, de mayor a menor.\n"
                     "2. Si no queda ninguno, devuelve `NO_SE` como respuesta y `[]` como fuentes **sin llamar** a `llm_fn`.\n"
                     "3. Si hay, construye el prompt con `prompt_con_fuentes` y haz `await llm_fn(prompt)`.\n"
-                    "4. Lee las citas de la respuesta (validadas contra el numero de fragmentos) y devuelve en `'fuentes'` los textos citados, en el orden de las citas.\n"
+                    "4. Lee las citas de la respuesta (validadas contra el número de fragmentos) y devuelve en `'fuentes'` los textos citados, en el orden de las citas.\n"
                     "\n"
                     "El starter trae `tokenizar`, `embed_bow`, `prompt_con_fuentes` y `NO_SE`."
                 ),
@@ -34250,7 +34250,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "Es recuperar() del ejercicio anterior aplicado a indice['matriz'].",
                     "Comprueba si hay fragmentos ANTES de llamar a llm_fn: sin contexto no se gasta la llamada.",
-                    "Las citas son numeros 1..len(fragmentos); fragmentos[n - 1] es el texto de la cita n.",
+                    "Las citas son números 1..len(fragmentos); fragmentos[n - 1] es el texto de la cita n.",
                     "Para probarlo en el editor: resultado = await responder(pregunta, indice, llm_falso).",
                 ],
                 difficulty="hard",
@@ -34271,7 +34271,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert len(llamadas) == 1, 'tiene que llamar al LLM una vez'\n"
                             "assert '[1] el envio es gratis desde 50 euros' in llamadas[0], llamadas[0]\n"
                             "assert 'cuanto cuesta el envio' in llamadas[0]\n"
-                            "assert 'tarjeta' not in llamadas[0], 'con k=1 solo entra el fragmento mas relevante'\n"
+                            "assert 'tarjeta' not in llamadas[0], 'con k=1 solo entra el fragmento más relevante'\n"
                             "assert resultado['respuesta'] == 'Gratis desde 50 euros [1].'\n"
                         ),
                     },
@@ -34319,7 +34319,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "indice = {'textos': textos, 'vocab': vocab, 'matriz': np.array([embed_bow(t, vocab) for t in textos])}\n"
                             "resultado = await responder('envio', indice, llm_falso, k=3, umbral=0.5)\n"
                             "assert len(llamadas) == 1\n"
-                            "assert 'devoluciones' not in llamadas[0], 'el texto poco relevante no deberia entrar al prompt'\n"
+                            "assert 'devoluciones' not in llamadas[0], 'el texto poco relevante no debería entrar al prompt'\n"
                             "assert resultado['fuentes'] == ['envio envio envio gratis']\n"
                         ),
                     },
@@ -34330,33 +34330,33 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="AI 5 · Agentes que usan herramientas",
         description=(
-            "Un LLM que actua: describir herramientas, leer la accion en JSON, "
+            "Un LLM que actúa: describir herramientas, leer la acción en JSON, "
             "validar y ejecutar con seguridad, detectar bucles y el ciclo ReAct "
             "con tope de pasos, probado con un LLM falso que sigue un guion."
         ),
         content=(
             "# AI 5: agentes que usan herramientas\n"
             "\n"
-            'En AI 4 el asistente de Nebula respondia con lo que habia en los documentos. Pero la pregunta mas repetida en una tienda no esta en ningun documento: **"¿donde esta mi pedido 1042?"**. Esa respuesta vive en una base de datos y hay que **ir a buscarla**. Un **agente** es un LLM que, en vez de contestar directamente, puede pedir que se ejecute una funcion, leer el resultado y decidir el siguiente paso.\n'
+            'En AI 4 el asistente de Nebula respondía con lo que había en los documentos. Pero la pregunta más repetida en una tienda no está en ningún documento: **"¿dónde está mi pedido 1042?"**. Esa respuesta vive en una base de datos y hay que **ir a buscarla**. Un **agente** es un LLM que, en vez de contestar directamente, puede pedir que se ejecute una función, leer el resultado y decidir el siguiente paso.\n'
             "\n"
-            "## Por que un agente y no solo RAG\n"
+            "## Por qué un agente y no solo RAG\n"
             "\n"
-            "RAG recupera texto que ya existe. Un agente **actua**: consulta el estado de un pedido, calcula un reembolso, busca en el catalogo. Eso abre tres riesgos que no existian en AI 4:\n"
+            "RAG recupera texto que ya existe. Un agente **actúa**: consulta el estado de un pedido, calcula un reembolso, busca en el catalogo. Eso abre tres riesgos que no existían en AI 4:\n"
             "\n"
             "1. **El modelo pide herramientas que no existen** o con argumentos que no tienen sentido, y el programa revienta.\n"
-            "2. **Una herramienta falla** (el pedido no existe) y el agente se cae en vez de explicarselo al usuario.\n"
+            "2. **Una herramienta falla** (el pedido no existe) y el agente se cae en vez de explicárselo al usuario.\n"
             "3. **El agente entra en bucle**: pide lo mismo una y otra vez, gastando llamadas sin avanzar.\n"
             "\n"
-            "Al terminar tendras un agente que valida cada accion antes de ejecutarla, convierte los errores en informacion para el modelo, detecta repeticiones y se detiene con un tope de pasos.\n"
+            "Al terminar tendrás un agente que valida cada acción antes de ejecutarla, convierte los errores en información para el modelo, detecta repeticiones y se detiene con un tope de pasos.\n"
             "\n"
-            "## Herramientas: funciones con nombre y descripcion\n"
+            "## Herramientas: funciones con nombre y descripción\n"
             "\n"
-            "Una herramienta es una funcion normal de Python mas lo que el modelo necesita saber para usarla: **como se llama**, **para que sirve** y **que parametros recibe**.\n"
+            "Una herramienta es una función normal de Python más lo que el modelo necesita saber para usarla: **cómo se llama**, **para que sirve** y **que parámetros recibe**.\n"
             "\n"
             "```python\n"
             "PEDIDOS = {1042: 'en camino', 1043: 'entregado'}                      # base de datos de juguete\n"
             "\n"
-            "def consultar_pedido(id):                                             # la funcion real\n"
+            "def consultar_pedido(id):                                             # la función real\n"
             "    if id not in PEDIDOS:                                             # un caso que va a fallar\n"
             "        raise KeyError(f'el pedido {id} no existe')\n"
             "    return PEDIDOS[id]                                                # 'en camino'\n"
@@ -34370,23 +34370,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "}\n"
             "\n"
             "def describir_herramientas(herramientas):                             # la parte que va al prompt\n"
-            "    lineas = []                                                       # una linea por herramienta\n"
+            "    lineas = []                                                       # una línea por herramienta\n"
             "    for nombre in sorted(herramientas):                               # orden fijo: prompt estable\n"
-            "        ficha = herramientas[nombre]                                  # su descripcion y parametros\n"
+            "        ficha = herramientas[nombre]                                  # su descripción y parametros\n"
             "        lineas.append(f\"- {nombre}({', '.join(ficha['parametros'])}): {ficha['descripcion']}\")\n"
             "    return '\\n'.join(lineas)                                          # texto listo para el prompt\n"
             "\n"
             "print(describir_herramientas(HERRAMIENTAS))   # - consultar_pedido(id): Devuelve el estado de un pedido\n"
             "```\n"
             "\n"
-            "El modelo **nunca ejecuta nada**: solo lee esa descripcion y pide. Quien ejecuta es tu codigo, y por eso es tu codigo el que decide que se permite.\n"
+            "El modelo **nunca ejecuta nada**: solo lee esa descripción y pide. Quien ejecuta es tu código, y por eso es tu código el que decide qué se permite.\n"
             "\n"
-            "## El modelo pide una accion en JSON\n"
+            "## El modelo pide una acción en JSON\n"
             "\n"
-            "Se le pide al modelo que conteste siempre con un JSON de una de dos formas: pedir una herramienta o dar la respuesta final. Como en AI 3, la salida puede venir con cercas o texto alrededor, asi que se limpia y se normaliza.\n"
+            "Se le pide al modelo que conteste siempre con un JSON de una de dos formas: pedir una herramienta o dar la respuesta final. Como en AI 3, la salida puede venir con cercas o texto alrededor, así que se limpia y se normaliza.\n"
             "\n"
             "```python\n"
-            "import json                                                           # para leer la accion\n"
+            "import json                                                           # para leer la acción\n"
             "\n"
             "CERCA = '`' * 3                                                       # tres acentos graves, los de markdown\n"
             "\n"
@@ -34396,7 +34396,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        t = t.split(CERCA)[1].removeprefix('json').strip()           # queda solo el JSON\n"
             "    try:\n"
             "        datos = json.loads(t)                                         # intenta leerlo\n"
-            "    except json.JSONDecodeError as error:                             # no es JSON valido\n"
+            "    except json.JSONDecodeError as error:                             # no es JSON válido\n"
             "        return {'tipo': 'error', 'detalle': f'JSON invalido: {error}'}\n"
             "    if isinstance(datos, dict) and 'herramienta' in datos:            # pide una herramienta\n"
             "        return {'tipo': 'herramienta', 'nombre': datos['herramienta'],\n"
@@ -34411,11 +34411,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(parsear_accion('Claro, te ayudo'))      # {'tipo': 'error', 'detalle': 'JSON invalido: ...'}\n"
             "```\n"
             "\n"
-            "Un `error` no es un fallo del programa: es una accion mas, que se le devuelve al modelo para que lo intente otra vez con el formato correcto.\n"
+            "Un `error` no es un fallo del programa: es una acción más, que se le devuelve al modelo para que lo intente otra vez con el formato correcto.\n"
             "\n"
             "## Ejecutar con seguridad: validar y convertir errores en observaciones\n"
             "\n"
-            "Antes de ejecutar se comprueba que la herramienta existe y que los argumentos son exactamente los que acepta. Y si la funcion lanza una excepcion, el agente no se cae: el error se convierte en una **observacion** que el modelo lee en el siguiente paso.\n"
+            "Antes de ejecutar se comprueba que la herramienta existe y que los argumentos son exactamente los que acepta. Y si la función lanza una excepción, el agente no se cae: el error se convierte en una **observación** que el modelo lee en el siguiente paso.\n"
             "\n"
             "```python\n"
             "def consultar_pedido(id):                                             # herramienta que puede fallar\n"
@@ -34433,7 +34433,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    problemas += [f'argumento no permitido: {p}' for p in sobran]     # y uno por cada extra\n"
             "    return problemas                                                  # [] si todo esta bien\n"
             "\n"
-            "def ejecutar_herramienta(accion, herramientas):                       # accion -> observacion (texto)\n"
+            "def ejecutar_herramienta(accion, herramientas):                       # accion -> observación (texto)\n"
             "    ficha = herramientas.get(accion['nombre'])                        # None si no existe\n"
             "    if ficha is None:\n"
             "        return f\"Error: la herramienta {accion['nombre']} no existe\"  # nombre inventado\n"
@@ -34454,36 +34454,36 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# Error: la herramienta borrar_pedido no existe\n"
             "```\n"
             "\n"
-            "`ficha['funcion'](**accion['argumentos'])` desempaqueta el diccionario: `{'id': 1042}` se convierte en la llamada `consultar_pedido(id=1042)`. Por eso hay que validar antes: el diccionario lo escribio el modelo.\n"
+            "`ficha['funcion'](**accion['argumentos'])` desempaqueta el diccionario: `{'id': 1042}` se convierte en la llamada `consultar_pedido(id=1042)`. Por eso hay que validar antes: el diccionario lo escribió el modelo.\n"
             "\n"
             "## Detectar un bucle\n"
             "\n"
             "Un agente atascado repite la misma llamada con los mismos argumentos. Para compararlas hay que tratar `{'id': 1, 'x': 2}` y `{'x': 2, 'id': 1}` como la misma cosa: se pasan a un texto con las claves ordenadas.\n"
             "\n"
             "```python\n"
-            "import json                                                           # para la forma canonica\n"
+            "import json                                                           # para la forma canónica\n"
             "\n"
             "def clave_accion(accion):                                             # accion -> texto comparable\n"
             "    argumentos = json.dumps(accion['argumentos'], sort_keys=True)     # mismo orden de claves siempre\n"
             "    return f\"{accion['nombre']}:{argumentos}\"                         # 'consultar_pedido:{\"id\": 1042}'\n"
             "\n"
-            "def hay_repeticion(acciones, limite):                                 # True si alguna llamada se pasa del limite\n"
+            "def hay_repeticion(acciones, limite):                                 # True si alguna llamada se pasa del límite\n"
             "    vistas = {}                                                       # clave -> veces\n"
             "    for accion in acciones:\n"
             "        clave = clave_accion(accion)                                  # la misma para el mismo pedido\n"
-            "        vistas[clave] = vistas.get(clave, 0) + 1                      # cuenta una mas\n"
+            "        vistas[clave] = vistas.get(clave, 0) + 1                      # cuenta una más\n"
             "        if vistas[clave] > limite:                                    # se repitio demasiado\n"
             "            return True\n"
-            "    return False                                                      # ninguna paso del limite\n"
+            "    return False                                                      # ninguna paso del límite\n"
             "\n"
-            "pedir = {'nombre': 'consultar_pedido', 'argumentos': {'id': 1042}}    # la misma accion\n"
-            "print(hay_repeticion([pedir, pedir], limite=2))                       # False: 2 veces esta permitido\n"
+            "pedir = {'nombre': 'consultar_pedido', 'argumentos': {'id': 1042}}    # la misma acción\n"
+            "print(hay_repeticion([pedir, pedir], limite=2))                       # False: 2 veces está permitido\n"
             "print(hay_repeticion([pedir, pedir, pedir], limite=2))                # True: la tercera ya es un bucle\n"
             "```\n"
             "\n"
             "## El bucle del agente\n"
             "\n"
-            "Todo junto es el patron **ReAct** (razonar y actuar): el modelo pide una accion, tu codigo la ejecuta, la observacion vuelve al prompt, y se repite hasta que haya respuesta final o se acaben los pasos. El **tope de pasos** no es opcional: sin el, un modelo confundido gasta llamadas sin fin.\n"
+            "Todo junto es el patrón **ReAct** (razonar y actuar): el modelo pide una acción, tu código la ejecuta, la observación vuelve al prompt, y se repite hasta que haya respuesta final o se acaben los pasos. El **tope de pasos** no es opcional: sin él, un modelo confundido gasta llamadas sin fin.\n"
             "\n"
             "```python\n"
             "import json                                                                  # acciones en JSON\n"
@@ -34498,7 +34498,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "HERRAMIENTAS = {'consultar_pedido': {'funcion': consultar_pedido,            # su ficha\n"
             "                                     'descripcion': 'Estado de un pedido', 'parametros': ['id']}}\n"
             "\n"
-            "def ejecutar(accion):                                                        # version corta de ejecutar_herramienta\n"
+            "def ejecutar(accion):                                                        # versión corta de ejecutar_herramienta\n"
             "    try:\n"
             "        return f\"Resultado: {HERRAMIENTAS[accion['herramienta']]['funcion'](**accion['argumentos'])}\"\n"
             "    except Exception as error:                                               # nombre, argumentos o fallo interno\n"
@@ -34506,7 +34506,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "async def ejecutar_agente(pregunta, llm_fn, max_pasos=4):\n"
             "    pasos = []                                                               # historial: accion + observacion\n"
-            "    for _ in range(max_pasos):                                               # nunca mas de max_pasos llamadas\n"
+            "    for _ in range(max_pasos):                                               # nunca más de max_pasos llamadas\n"
             "        historial = '\\n'.join(f'Accion: {a}\\nObservacion: {o}' for a, o in pasos)   # lo que ya paso\n"
             "        prompt = (f'Herramientas: consultar_pedido(id)\\nResponde solo con JSON: '\n"
             '                  f\'{{"herramienta": ..., "argumentos": ...}} o {{"respuesta": ...}}\\n\'\n'
@@ -34515,7 +34515,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        accion = json.loads(texto)                                           # (en el ejercicio, con parsear_accion)\n"
             "        if 'respuesta' in accion:                                            # termino\n"
             "            return {'respuesta': accion['respuesta'], 'pasos': len(pasos)}\n"
-            "        pasos.append((texto, ejecutar(accion)))                              # actua y guarda lo observado\n"
+            "        pasos.append((texto, ejecutar(accion)))                              # actúa y guarda lo observado\n"
             "    return {'respuesta': None, 'pasos': len(pasos)}                          # se acabaron los pasos\n"
             "\n"
             'guion = iter([\'{"herramienta": "consultar_pedido", "argumentos": {"id": 1042}}\',   # 1o pide la herramienta\n'
@@ -34528,23 +34528,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# {'respuesta': 'Tu pedido 1042 esta en camino.', 'pasos': 1}\n"
             "```\n"
             "\n"
-            "Con `pycode.llm_complete` en lugar de `llm_falso` tienes un agente real. Los modelos siguen el formato JSON la mayoria de las veces, pero no siempre: por eso el ejercicio final usa `parsear_accion` y trata el JSON invalido como una observacion mas.\n"
+            "Con `pycode.llm_complete` en lugar de `llm_falso` tienes un agente real. Los modelos siguen el formato JSON la mayoría de las veces, pero no siempre: por eso el ejercicio final usa `parsear_accion` y trata el JSON inválido como una observación más.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Ejecutar lo que pide el modelo sin validarlo.** Los argumentos los escribe el LLM: puede inventar una herramienta o un parametro. Comprueba nombre y argumentos antes de llamar a la funcion.\n"
-            "- **Dejar que una excepcion tumbe el agente.** Si `consultar_pedido` lanza `KeyError`, el usuario se queda sin respuesta. Captura el error y devuelvelo como observacion: el modelo puede explicar que el pedido no existe.\n"
+            "- **Ejecutar lo que pide el modelo sin validarlo.** Los argumentos los escribe el LLM: puede inventar una herramienta o un parámetro. Comprueba nombre y argumentos antes de llamar a la función.\n"
+            "- **Dejar que una excepción tumbe el agente.** Si `consultar_pedido` lanza `KeyError`, el usuario se queda sin respuesta. Captura el error y devuélvelo como observación: el modelo puede explicar que el pedido no existe.\n"
             "- **Bucle sin tope.** Un modelo confundido pide lo mismo para siempre y cada vuelta cuesta dinero. Pon `max_pasos` y detecta llamadas repetidas.\n"
             '- **Comparar acciones como texto sin normalizar.** `{"id": 1, "x": 2}` y `{"x": 2, "id": 1}` son la misma llamada con otro orden. Usa `json.dumps(..., sort_keys=True)` para compararlas.\n'
-            "- **No devolver la observacion al modelo.** Si el resultado de la herramienta no entra en el siguiente prompt, el modelo vuelve a pedirlo. El historial de acciones y observaciones es lo que le permite avanzar.\n"
+            "- **No devolver la observación al modelo.** Si el resultado de la herramienta no entra en el siguiente prompt, el modelo vuelve a pedirlo. El historial de acciones y observaciones es lo que le permite avanzar.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Herramienta**: funcion + nombre + descripcion + parametros; el modelo solo lee la ficha.\n"
-            "- **Accion**: JSON con `herramienta` y `argumentos`, o con `respuesta`; lo invalido se trata como error y se reintenta.\n"
-            "- **Ejecucion segura**: validar nombre y argumentos, capturar excepciones y convertirlas en observaciones.\n"
-            "- **Repeticiones**: comparar acciones en forma canonica y cortar al pasar el limite.\n"
-            "- **ReAct**: pedir accion, ejecutar, observar y repetir, siempre con tope de pasos.\n"
+            "- **Herramienta**: función + nombre + descripción + parámetros; el modelo solo lee la ficha.\n"
+            "- **Acción**: JSON con `herramienta` y `argumentos`, o con `respuesta`; lo inválido se trata como error y se reintenta.\n"
+            "- **Ejecución segura**: validar nombre y argumentos, capturar excepciones y convertirlas en observaciones.\n"
+            "- **Repeticiones**: comparar acciones en forma canónica y cortar al pasar el límite.\n"
+            "- **ReAct**: pedir acción, ejecutar, observar y repetir, siempre con tope de pasos.\n"
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
@@ -34557,7 +34557,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Describir las herramientas al modelo",
                 description="Convierte las fichas de herramientas en el texto del prompt.",
                 instructions=(
-                    "Implementa `describir_herramientas(herramientas)`. `herramientas` es un diccionario nombre → ficha, y cada ficha tiene `'descripcion'` (texto) y `'parametros'` (lista de nombres). Devuelve un texto con una linea por herramienta, **ordenadas por nombre**, con el formato `- nombre(param1, param2): descripcion`. Sin herramientas, texto vacio.\n"
+                    "Implementa `describir_herramientas(herramientas)`. `herramientas` es un diccionario nombre → ficha, y cada ficha tiene `'descripcion'` (texto) y `'parametros'` (lista de nombres). Devuelve un texto con una línea por herramienta, **ordenadas por nombre**, con el formato `- nombre(param1, param2): descripcion`. Sin herramientas, texto vacío.\n"
                     "\n"
                     "Ejemplo:\n"
                     "\n"
@@ -34572,19 +34572,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 starter_code=(
                     "def describir_herramientas(herramientas):\n"
-                    "    # TODO: una linea por herramienta, ordenadas por nombre\n"
-                    "    # TODO: formato '- nombre(param1, param2): descripcion'\n"
+                    "    # TODO: una línea por herramienta, ordenadas por nombre\n"
+                    "    # TODO: formato '- nombre(param1, param2): descripción'\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "sorted(herramientas) recorre los nombres en orden alfabetico.",
+                    "sorted(herramientas) recorre los nombres en orden alfabético.",
                     "', '.join(ficha['parametros']) arma 'peso, destino'.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "una linea por herramienta, en orden",
+                        "name": "una línea por herramienta, en orden",
                         "code": (
                             "obtenido = describir_herramientas({\n"
                             "    'consultar_pedido': {'descripcion': 'Estado de un pedido', 'parametros': ['id']},\n"
@@ -34594,7 +34594,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "sin parametros y sin herramientas",
+                        "name": "sin parámetros y sin herramientas",
                         "code": (
                             "assert describir_herramientas({'hora': {'descripcion': 'Hora actual', 'parametros': []}}) == '- hora(): Hora actual'\n"
                             "assert describir_herramientas({}) == ''\n"
@@ -34606,17 +34606,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Validar los argumentos",
                 description="Detecta argumentos que faltan o que el modelo invento.",
                 instructions=(
-                    "Implementa `validar_argumentos(parametros, argumentos)`: `parametros` es la lista de nombres que acepta la herramienta y `argumentos` el diccionario que pidio el modelo. Devuelve una lista de problemas, vacia si todo esta bien:\n"
+                    "Implementa `validar_argumentos(parametros, argumentos)`: `parametros` es la lista de nombres que acepta la herramienta y `argumentos` el diccionario que pidió el modelo. Devuelve una lista de problemas, vacía si todo está bien:\n"
                     "\n"
-                    "- primero `'falta el argumento X'` por cada parametro ausente, en orden alfabetico;\n"
-                    "- despues `'argumento no permitido: X'` por cada argumento que sobra, en orden alfabetico.\n"
+                    "- primero `'falta el argumento X'` por cada parámetro ausente, en orden alfabético;\n"
+                    "- después `'argumento no permitido: X'` por cada argumento que sobra, en orden alfabético.\n"
                     "\n"
                     "Ejemplo: `validar_argumentos(['id'], {'pedido': 7, 'urgente': True})` → `['falta el argumento id', 'argumento no permitido: pedido', 'argumento no permitido: urgente']`"
                 ),
                 starter_code=(
                     "def validar_argumentos(parametros, argumentos):\n"
-                    "    # TODO: parametros que no estan en argumentos -> 'falta el argumento X'\n"
-                    "    # TODO: argumentos que no estan en parametros -> 'argumento no permitido: X'\n"
+                    "    # TODO: parametros que no están en argumentos -> 'falta el argumento X'\n"
+                    "    # TODO: argumentos que no están en parametros -> 'argumento no permitido: X'\n"
                     "    pass\n"
                 ),
                 hints=[
@@ -34644,16 +34644,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Leer la accion del modelo",
-                description="Normaliza el JSON del LLM en una accion que el programa entiende.",
+                title="Leer la acción del modelo",
+                description="Normaliza el JSON del LLM en una acción que el programa entiende.",
                 instructions=(
                     "Implementa `parsear_accion(texto)` que devuelva un diccionario con la clave `'tipo'`:\n"
                     "\n"
                     "- `{'tipo': 'herramienta', 'nombre': ..., 'argumentos': {...}}` si el JSON tiene `\"herramienta\"` (sin `\"argumentos\"`, usa `{}`);\n"
                     "- `{'tipo': 'respuesta', 'texto': ...}` si tiene `\"respuesta\"`;\n"
-                    "- `{'tipo': 'error', 'detalle': ...}` si no es JSON valido o no tiene ninguna de las dos claves.\n"
+                    "- `{'tipo': 'error', 'detalle': ...}` si no es JSON válido o no tiene ninguna de las dos claves.\n"
                     "\n"
-                    "El JSON puede venir dentro de cercas ```` ```json ```` o ```` ``` ````. Nunca lanza excepciones: un texto invalido es una accion de tipo `'error'`."
+                    "El JSON puede venir dentro de cercas ```` ```json ```` o ```` ``` ````. Nunca lanza excepciones: un texto inválido es una acción de tipo `'error'`."
                 ),
                 starter_code=(
                     "import json\n"
@@ -34662,13 +34662,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "def parsear_accion(texto):\n"
                     "    # TODO: quita las cercas si las hay\n"
                     "    # TODO: json.loads dentro de try/except json.JSONDecodeError\n"
-                    "    # TODO: devuelve la accion normalizada segun las claves\n"
+                    "    # TODO: devuelve la acción normalizada según las claves\n"
                     "    pass\n"
                 ),
                 hints=[
                     "t.split('```')[1] da lo de dentro de las cercas; .removeprefix('json') quita la etiqueta.",
-                    "json.JSONDecodeError es la excepcion de un JSON mal escrito.",
-                    "Comprueba que lo leido sea un dict: '[1, 2]' es JSON valido pero no es una accion.",
+                    "json.JSONDecodeError es la excepción de un JSON mal escrito.",
+                    "Comprueba que lo leído sea un dict: '[1, 2]' es JSON válido pero no es una acción.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -34689,26 +34689,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "texto invalido es un error, no una excepcion",
+                        "name": "texto inválido es un error, no una excepción",
                         "code": (
                             "for malo in ('Claro, te ayudo', '{\"otra\": 1}', '[1, 2]'):\n"
                             "    accion = parsear_accion(malo)\n"
                             "    assert isinstance(accion, dict) and accion.get('tipo') == 'error', f'{malo!r} -> {accion!r}'\n"
-                            "    assert accion.get('detalle'), 'el error explica que paso'\n"
+                            "    assert accion.get('detalle'), 'el error explica qué pasó'\n"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
                 title="Ejecutar una herramienta con seguridad",
-                description="Valida la accion y convierte cualquier fallo en una observacion.",
+                description="Valida la acción y convierte cualquier fallo en una observación.",
                 instructions=(
                     "Implementa `ejecutar_herramienta(accion, herramientas)`. `accion` tiene `'nombre'` y `'argumentos'`; cada ficha de `herramientas` tiene `'funcion'` y `'parametros'`. Devuelve **siempre un texto** (nunca lanza):\n"
                     "\n"
-                    "- `'Error: la herramienta X no existe'` si el nombre no esta;\n"
+                    "- `'Error: la herramienta X no existe'` si el nombre no está;\n"
                     "- `'Error: '` + los problemas de `validar_argumentos` unidos con `'; '` si los hay;\n"
-                    "- `'Error: TipoDeError: mensaje'` si la funcion lanza una excepcion;\n"
-                    "- `'Resultado: ...'` con lo que devuelve la funcion si todo va bien.\n"
+                    "- `'Error: TipoDeError: mensaje'` si la función lanza una excepción;\n"
+                    "- `'Resultado: ...'` con lo que devuelve la función si todo va bien.\n"
                     "\n"
                     "El starter trae `validar_argumentos` resuelto."
                 ),
@@ -34721,14 +34721,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def ejecutar_herramienta(accion, herramientas):\n"
                     "    # TODO: herramienta inexistente -> 'Error: la herramienta X no existe'\n"
-                    "    # TODO: argumentos invalidos -> 'Error: ' + problemas unidos con '; '\n"
-                    "    # TODO: llama a la funcion con **argumentos dentro de try/except\n"
+                    "    # TODO: argumentos inválidos -> 'Error: ' + problemas unidos con '; '\n"
+                    "    # TODO: llama a la función con **argumentos dentro de try/except\n"
                     "    pass\n"
                 ),
                 hints=[
                     "herramientas.get(nombre) devuelve None si no existe.",
                     "ficha['funcion'](**accion['argumentos']) pasa el diccionario como argumentos con nombre.",
-                    "type(error).__name__ da el nombre de la excepcion, por ejemplo 'KeyError'.",
+                    "type(error).__name__ da el nombre de la excepción, por ejemplo 'KeyError'.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -34741,7 +34741,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "herramienta inexistente o argumentos invalidos",
+                        "name": "herramienta inexistente o argumentos inválidos",
                         "code": (
                             "herr = {'sumar': {'funcion': lambda a, b: a + b, 'parametros': ['a', 'b']}}\n"
                             "assert ejecutar_herramienta({'nombre': 'restar', 'argumentos': {}}, herr) == 'Error: la herramienta restar no existe'\n"
@@ -34750,7 +34750,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "una excepcion de la herramienta se vuelve observacion",
+                        "name": "una excepción de la herramienta se vuelve observación",
                         "code": (
                             "def dividir(a, b):\n"
                             "    return a / b\n"
@@ -34760,7 +34760,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "llamadas = []\n"
                             "herr2 = {'marca': {'funcion': lambda x: llamadas.append(x), 'parametros': ['x']}}\n"
                             "ejecutar_herramienta({'nombre': 'marca', 'argumentos': {'x': 1, 'y': 2}}, herr2)\n"
-                            "assert llamadas == [], 'con argumentos invalidos la funcion no debe ejecutarse'\n"
+                            "assert llamadas == [], 'con argumentos inválidos la función no debe ejecutarse'\n"
                         ),
                     },
                 ],
@@ -34769,30 +34769,30 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Detectar un agente en bucle",
                 description="Encuentra llamadas repetidas aunque cambie el orden de los argumentos.",
                 instructions=(
-                    "Implementa `hay_repeticion(acciones, limite)`: `acciones` es la lista de acciones ejecutadas, cada una con `'nombre'` y `'argumentos'`. Devuelve `True` si alguna misma llamada (mismo nombre y mismos argumentos) aparece **mas de** `limite` veces.\n"
+                    "Implementa `hay_repeticion(acciones, limite)`: `acciones` es la lista de acciones ejecutadas, cada una con `'nombre'` y `'argumentos'`. Devuelve `True` si alguna misma llamada (mismo nombre y mismos argumentos) aparece **más de** `limite` veces.\n"
                     "\n"
-                    "Dos llamadas son la misma aunque sus argumentos tengan las claves en otro orden: `{'id': 1, 'x': 2}` y `{'x': 2, 'id': 1}` cuentan juntas. No importa si las repeticiones son seguidas o estan intercaladas con otras acciones."
+                    "Dos llamadas son la misma aunque sus argumentos tengan las claves en otro orden: `{'id': 1, 'x': 2}` y `{'x': 2, 'id': 1}` cuentan juntas. No importa si las repeticiones son seguidas o están intercaladas con otras acciones."
                 ),
                 starter_code=(
                     "import json\n"
                     "\n"
                     "\n"
                     "def hay_repeticion(acciones, limite):\n"
-                    "    # TODO: una clave comparable por accion (nombre + argumentos con claves ordenadas)\n"
-                    "    # TODO: cuenta las veces de cada clave y avisa en cuanto una pase del limite\n"
+                    "    # TODO: una clave comparable por acción (nombre + argumentos con claves ordenadas)\n"
+                    "    # TODO: cuenta las veces de cada clave y avisa en cuanto una pase del límite\n"
                     "    pass\n"
                 ),
                 hints=[
                     "json.dumps(argumentos, sort_keys=True) da el mismo texto sea cual sea el orden de las claves.",
                     "Un diccionario clave -> veces lleva la cuenta.",
-                    "'Mas de limite' es >, no >=: con limite=2, dos veces esta permitido.",
-                    "Los argumentos anidados ({'filtro': {'a': 1, 'b': 2}}) tambien se ordenan con sort_keys.",
+                    "'Más de límite' es >, no >=: con limite=2, dos veces está permitido.",
+                    "Los argumentos anidados ({'filtro': {'a': 1, 'b': 2}}) también se ordenan con sort_keys.",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "cuenta por encima del limite",
+                        "name": "cuenta por encima del límite",
                         "code": (
                             "p = {'nombre': 'consultar_pedido', 'argumentos': {'id': 1042}}\n"
                             "assert hay_repeticion([p, p], 2) is False\n"
@@ -34834,16 +34834,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="El bucle del agente",
                 description="ReAct con tope de pasos, errores recuperables y respuesta final.",
                 instructions=(
-                    "Implementa `async def ejecutar_agente(pregunta, herramientas, llm_fn, max_pasos=5)`. `llm_fn` es asincrona: recibe un prompt y devuelve el texto del modelo. Devuelve `{'respuesta': texto o None, 'pasos': lista, 'motivo': 'respuesta' o 'max_pasos'}`.\n"
+                    "Implementa `async def ejecutar_agente(pregunta, herramientas, llm_fn, max_pasos=5)`. `llm_fn` es asíncrona: recibe un prompt y devuelve el texto del modelo. Devuelve `{'respuesta': texto o None, 'pasos': lista, 'motivo': 'respuesta' o 'max_pasos'}`.\n"
                     "\n"
                     "En cada paso, como mucho `max_pasos` veces:\n"
                     "\n"
                     "1. `prompt = construir_prompt(pregunta, herramientas, pasos)` y `texto = await llm_fn(prompt)`.\n"
                     "2. `accion = parsear_accion(texto)`.\n"
                     "3. Si es una `'respuesta'`, termina con esa respuesta y motivo `'respuesta'`.\n"
-                    "4. Si es una `'herramienta'`, la observacion es `ejecutar_herramienta(accion, herramientas)`.\n"
-                    "5. Si es un `'error'`, la observacion es `'Error de formato: ' + accion['detalle']`: el modelo lo vera y podra corregirse.\n"
-                    "6. Anade a `pasos` un diccionario `{'llm': texto, 'observacion': observacion}`.\n"
+                    "4. Si es una `'herramienta'`, la observación es `ejecutar_herramienta(accion, herramientas)`.\n"
+                    "5. Si es un `'error'`, la observación es `'Error de formato: ' + accion['detalle']`: el modelo lo vera y podrá corregirse.\n"
+                    "6. Añade a `pasos` un diccionario `{'llm': texto, 'observacion': observacion}`.\n"
                     "\n"
                     "Si se agotan los pasos, devuelve respuesta `None` y motivo `'max_pasos'`. El starter trae `describir_herramientas`, `parsear_accion`, `ejecutar_herramienta` y `construir_prompt`."
                 ),
@@ -34931,7 +34931,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert r['respuesta'] == 'Tu pedido 1042 esta en camino.' and r['motivo'] == 'respuesta', r\n"
                             "assert len(r['pasos']) == 1 and r['pasos'][0]['observacion'] == 'Resultado: en camino', r['pasos']\n"
                             "assert len(prompts) == 2\n"
-                            "assert 'Resultado: en camino' in prompts[1], 'la observacion tiene que llegar al siguiente prompt'\n"
+                            "assert 'Resultado: en camino' in prompts[1], 'la observación tiene que llegar al siguiente prompt'\n"
                         ),
                     },
                     {
@@ -34944,7 +34944,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "herr = {'hora': {'funcion': lambda: '10:00', 'descripcion': 'Hora actual', 'parametros': []}}\n"
                             "r = await ejecutar_agente('que hora es', herr, llm_terco, max_pasos=3)\n"
                             "assert r['respuesta'] is None and r['motivo'] == 'max_pasos', r\n"
-                            "assert len(llamadas) == 3 and len(r['pasos']) == 3, 'nunca mas llamadas que max_pasos'\n"
+                            "assert len(llamadas) == 3 and len(r['pasos']) == 3, 'nunca más llamadas que max_pasos'\n"
                         ),
                     },
                     {
@@ -34986,31 +34986,31 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="AI 6 · Evaluar sistemas con LLM",
         description=(
-            "Saber si un cambio mejora o empeora: conjunto de casos, metricas "
-            "deterministas, un LLM como juez con veredicto validado y comparacion "
+            "Saber si un cambio mejora o empeora: conjunto de casos, métricas "
+            "deterministas, un LLM como juez con veredicto validado y comparación "
             "entre versiones caso por caso para detectar regresiones."
         ),
         content=(
             "# AI 6: evaluar sistemas con LLM\n"
             "\n"
-            'El asistente de Nebula ya responde con documentos (AI 4) y consulta pedidos (AI 5). Ahora alguien propone cambiar el prompt, o pasar a un modelo mas barato. ¿Mejora o empeora? Probar tres preguntas a mano y decir "parece que va bien" no es una respuesta: es una opinion. Esta leccion construye una **evaluacion**: un conjunto de casos, metricas automaticas y una comparacion entre versiones que dice que casos se rompieron.\n'
+            'El asistente de Nebula ya responde con documentos (AI 4) y consulta pedidos (AI 5). Ahora alguien propone cambiar el prompt, o pasar a un modelo más barato. ¿Mejora o empeora? Probar tres preguntas a mano y decir "parece que va bien" no es una respuesta: es una opinión. Esta lección construye una **evaluación**: un conjunto de casos, métricas automáticas y una comparación entre versiones que dice qué casos se rompieron.\n'
             "\n"
-            '## Por que evaluar y no "probar un rato"\n'
+            '## Por qué evaluar y no "probar un rato"\n'
             "\n"
-            "Un sistema con LLM cambia de comportamiento con cosas que parecen inofensivas: una frase del prompt, la temperatura, la version del modelo. Sin evaluacion pasan tres cosas:\n"
+            "Un sistema con LLM cambia de comportamiento con cosas que parecen inofensivas: una frase del prompt, la temperatura, la versión del modelo. Sin evaluación pasan tres cosas:\n"
             "\n"
             "1. **Regresiones invisibles.** El cambio arregla la pregunta que estabas mirando y rompe otras cinco que no volviste a probar.\n"
-            "2. **Decisiones por intuicion.** Dos personas prueban preguntas distintas y llegan a conclusiones opuestas.\n"
-            '3. **Juicios que no se pueden repetir.** "Me gusto mas la respuesta" no se puede automatizar ni poner en CI.\n'
+            "2. **Decisiones por intuición.** Dos personas prueban preguntas distintas y llegan a conclusiones opuestas.\n"
+            '3. **Juicios que no se pueden repetir.** "Me gusto más la respuesta" no se puede automatizar ni poner en CI.\n'
             "\n"
-            "Al terminar tendras una funcion `evaluar` que corre todos los casos contra el sistema, combina metricas deterministas con un LLM como juez, y otra que compara dos versiones caso por caso.\n"
+            "Al terminar tendrás una función `evaluar` que corre todos los casos contra el sistema, combina métricas deterministas con un LLM como juez, y otra que compara dos versiones caso por caso.\n"
             "\n"
-            "## El conjunto de evaluacion\n"
+            "## El conjunto de evaluación\n"
             "\n"
             'Cada **caso** es una pregunta con lo que una buena respuesta tiene que cumplir. No se guarda "la respuesta correcta" palabra por palabra, porque un LLM puede decir lo mismo de mil formas: se guardan los **datos clave** y las **fuentes** que debe usar.\n'
             "\n"
             "```python\n"
-            "CASOS = [                                                             # el conjunto de evaluacion\n"
+            "CASOS = [                                                             # el conjunto de evaluación\n"
             "    {\n"
             "        'id': 'envio-gratis',                                         # identificador estable\n"
             "        'pregunta': '¿Desde cuanto el envio es gratis?',              # lo que pregunta un usuario\n"
@@ -35031,9 +35031,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Los casos salen de **preguntas reales** de usuarios y de los errores que ya tuviste: cada fallo que arreglas se convierte en un caso, para que no vuelva.\n"
             "\n"
-            "## Metricas deterministas\n"
+            "## Métricas deterministas\n"
             "\n"
-            "Antes de pedirle nada a otro LLM se mide lo que se puede medir con codigo: si la respuesta contiene los datos clave y si cito las fuentes correctas. Para comparar texto hay que **normalizar**: mayusculas, tildes y espacios no deben cambiar el resultado.\n"
+            "Antes de pedirle nada a otro LLM se mide lo que se puede medir con código: si la respuesta contiene los datos clave y si citó las fuentes correctas. Para comparar texto hay que **normalizar**: mayúsculas, tildes y espacios no deben cambiar el resultado.\n"
             "\n"
             "```python\n"
             "import re                                                             # para limpiar el texto\n"
@@ -35044,17 +35044,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    solo_palabras = re.sub(r'[^\\w\\s]', ' ', sin_tildes)               # signos fuera\n"
             "    return ' '.join(solo_palabras.split())                            # un solo espacio entre palabras\n"
             "\n"
-            "def contiene_datos(respuesta, datos_clave):                           # fraccion de datos presentes\n"
+            "def contiene_datos(respuesta, datos_clave):                           # fracción de datos presentes\n"
             "    if not datos_clave:                                               # nada que comprobar\n"
             "        return 1.0\n"
             "    texto = normalizar(respuesta)                                     # la respuesta, normalizada\n"
             "    presentes = [d for d in datos_clave if normalizar(d) in texto]    # los que aparecen\n"
             "    return len(presentes) / len(datos_clave)                          # 0.0 a 1.0\n"
             "\n"
-            "def puntuar_fuentes(citadas, esperadas):                              # ¿cito lo que debia?\n"
+            "def puntuar_fuentes(citadas, esperadas):                              # ¿cito lo que debía?\n"
             "    citadas, esperadas = set(citadas), set(esperadas)                 # sin duplicados\n"
             "    aciertos = len(citadas & esperadas)                               # las correctas\n"
-            "    precision = aciertos / len(citadas) if citadas else 0.0           # de lo que cito, cuanto sobraba\n"
+            "    precision = aciertos / len(citadas) if citadas else 0.0           # de lo que citó, cuanto sobraba\n"
             "    recall = aciertos / len(esperadas) if esperadas else 1.0          # de lo esperado, cuanto cito\n"
             "    return {'precision': precision, 'recall': recall}\n"
             "\n"
@@ -35062,11 +35062,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(puntuar_fuentes(['envios.md', 'pagos.md'], ['envios.md']))     # {'precision': 0.5, 'recall': 1.0}\n"
             "```\n"
             "\n"
-            "**Precision** baja significa que cito fuentes que no venian al caso; **recall** bajo, que le falto alguna. Las dos importan: un sistema que cita todos los documentos tiene recall perfecto y no sirve de nada.\n"
+            "**Precisión** baja significa que citó fuentes que no venían al caso; **recall** bajo, que le faltó alguna. Las dos importan: un sistema que cita todos los documentos tiene recall perfecto y no sirve de nada.\n"
             "\n"
             "## Un LLM como juez\n"
             "\n"
-            "Hay cosas que el codigo no mide bien: si la respuesta es clara, si contesta lo que se pregunto, si el tono es correcto. Para eso se usa otro LLM como **juez**, con una **rubrica** explicita y un veredicto en JSON que se valida como cualquier otra salida de un modelo.\n"
+            "Hay cosas que el código no mide bien: si la respuesta es clara, si contesta lo que se preguntó, si el tono es correcto. Para eso se usa otro LLM como **juez**, con una **rubrica** explícita y un veredicto en JSON que se valida como cualquier otra salida de un modelo.\n"
             "\n"
             "```python\n"
             "import json                                                           # el veredicto viene en JSON\n"
@@ -35085,7 +35085,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    except json.JSONDecodeError:\n"
             "        return None                                                   # ilegible: sin veredicto\n"
             "    puntos = datos.get('puntuacion') if isinstance(datos, dict) else None\n"
-            "    if type(puntos) is not int or not 1 <= puntos <= 5:               # True no es un entero valido\n"
+            "    if type(puntos) is not int or not 1 <= puntos <= 5:               # True no es un entero válido\n"
             "        return None                                                   # fuera de la rubrica\n"
             "    return {'puntuacion': puntos, 'motivo': str(datos.get('motivo', ''))}\n"
             "\n"
@@ -35093,26 +35093,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(parsear_veredicto('{\"puntuacion\": 9}'))                        # None: la rubrica va de 1 a 5\n"
             "```\n"
             "\n"
-            'Un veredicto ilegible **no es un 1**: es "no se pudo juzgar". Si lo cuentas como una mala nota, un fallo del juez parece un fallo del sistema. Y el juez tiene sesgos conocidos (prefiere respuestas largas, se deja convencer por el tono seguro): por eso no decide solo, se combina con las metricas deterministas.\n'
+            'Un veredicto ilegible **no es un 1**: es "no se pudo juzgar". Si lo cuentas como una mala nota, un fallo del juez parece un fallo del sistema. Y el juez tiene sesgos conocidos (prefiere respuestas largas, se deja convencer por el tono seguro): por eso no decide solo, se combina con las métricas deterministas.\n'
             "\n"
-            "## Correr la evaluacion\n"
+            "## Correr la evaluación\n"
             "\n"
-            "La evaluacion llama al sistema con cada pregunta, calcula las metricas, pide el veredicto y decide si el caso **aprueba**. Tanto el sistema como el juez se inyectan: en los tests son funciones falsas, en el editor serian el `responder` de AI 4 y `pycode.llm_complete`.\n"
+            "La evaluación llama al sistema con cada pregunta, calcula las métricas, pide el veredicto y decide si el caso **aprueba**. Tanto el sistema como el juez se inyectan: en los tests son funciones falsas, en el editor serían el `responder` de AI 4 y `pycode.llm_complete`.\n"
             "\n"
             "```python\n"
             "CASOS = [{'id': 'envio', 'pregunta': 'envio gratis?', 'datos_clave': ['50 euros']},    # dos casos minimos\n"
             "         {'id': 'pago', 'pregunta': 'pagar con paypal?', 'datos_clave': ['paypal']}]\n"
             "\n"
-            "async def sistema_falso(pregunta):                                    # el sistema que se evalua\n"
+            "async def sistema_falso(pregunta):                                    # el sistema que se evalúa\n"
             "    if 'envio' in pregunta:\n"
             "        return 'El envio es gratis desde 50 euros.'                   # acierta\n"
             "    return 'Aceptamos tarjeta.'                                       # no menciona paypal\n"
             "\n"
-            "async def evaluar_minimo(casos, sistema_fn):                          # version corta: solo datos clave\n"
+            "async def evaluar_minimo(casos, sistema_fn):                          # versión corta: solo datos clave\n"
             "    resultados = []\n"
             "    for caso in casos:                                                # uno a uno, en orden\n"
             "        respuesta = await sistema_fn(caso['pregunta'])                # el sistema contesta\n"
-            "        ok = all(d in respuesta for d in caso['datos_clave'])         # ¿estan todos los datos?\n"
+            "        ok = all(d in respuesta for d in caso['datos_clave'])         # ¿están todos los datos?\n"
             "        resultados.append({'id': caso['id'], 'aprobado': ok})         # se guarda cada caso, no solo la media\n"
             "    tasa = sum(r['aprobado'] for r in resultados) / len(resultados)   # True cuenta 1, False 0\n"
             "    return {'casos': resultados, 'tasa_aprobados': tasa}\n"
@@ -35121,14 +35121,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "# {'casos': [{'id': 'envio', 'aprobado': True}, {'id': 'pago', 'aprobado': False}], 'tasa_aprobados': 0.5}\n"
             "```\n"
             "\n"
-            "Guarda **el resultado de cada caso**, no solo la media: un 80% no dice que caso fallo, y es lo primero que vas a querer mirar.\n"
+            "Guarda **el resultado de cada caso**, no solo la media: un 80% no dice qué caso falló, y es lo primero que vas a querer mirar.\n"
             "\n"
             "## Comparar dos versiones\n"
             "\n"
-            'La pregunta real no es "¿que nota saca?" sino "¿que se rompio respecto a la version anterior?". Se comparan los resultados caso por caso.\n'
+            'La pregunta real no es "¿qué nota saca?" sino "¿qué se rompió respecto a la versión anterior?". Se comparan los resultados caso por caso.\n'
             "\n"
             "```python\n"
-            "antes = {'envio': True, 'pago': True, 'horario': False}              # version actual: id -> aprobado\n"
+            "antes = {'envio': True, 'pago': True, 'horario': False}              # versión actual: id -> aprobado\n"
             "despues = {'envio': True, 'pago': False, 'horario': True}            # con el prompt nuevo\n"
             "\n"
             "comunes = sorted(set(antes) & set(despues))                           # solo se comparan los casos de ambas\n"
@@ -35137,23 +35137,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(empeoran, mejoran)                                              # ['pago'] ['horario']\n"
             "```\n"
             "\n"
-            "Las dos versiones sacan 2 de 3, la misma nota, y sin embargo el cambio **rompio** el caso de pagos. Mirando solo la media lo habrias dado por bueno.\n"
+            "Las dos versiones sacan 2 de 3, la misma nota, y sin embargo el cambio **rompió** el caso de pagos. Mirando solo la media lo habrías dado por bueno.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            '- **Comparar texto sin normalizar.** "50 Euros." y "50 euros" son el mismo dato, pero `\'50 euros\' in respuesta` dice que no. Normaliza mayusculas, tildes, signos y espacios en los dos lados.\n'
-            '- **Contar un veredicto ilegible como mala nota.** Si el juez devuelve algo que no es JSON valido y lo tratas como un 1, un fallo del juez aparece como un fallo del sistema. Registralo aparte como "sin veredicto".\n'
-            "- **Confiar solo en el LLM juez.** Prefiere respuestas largas y seguras aunque sean incorrectas. Combina su nota con metricas deterministas (datos clave, fuentes) que no se dejan impresionar.\n"
+            '- **Comparar texto sin normalizar.** "50 Euros." y "50 euros" son el mismo dato, pero `\'50 euros\' in respuesta` dice que no. Normaliza mayúsculas, tildes, signos y espacios en los dos lados.\n'
+            '- **Contar un veredicto ilegible como mala nota.** Si el juez devuelve algo que no es JSON válido y lo tratas como un 1, un fallo del juez aparece como un fallo del sistema. Regístralo aparte como "sin veredicto".\n'
+            "- **Confiar solo en el LLM juez.** Prefiere respuestas largas y seguras aunque sean incorrectas. Combina su nota con métricas deterministas (datos clave, fuentes) que no se dejan impresionar.\n"
             "- **Mirar solo la media.** Dos versiones con la misma tasa pueden fallar casos distintos. Compara caso por caso y revisa los que empeoran.\n"
             "- **Evaluar con preguntas inventadas en el momento.** Si los casos cambian cada vez, las notas no se pueden comparar. Mantén un conjunto fijo y añade un caso por cada error real que arregles.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Conjunto de evaluacion**: casos fijos con datos clave y fuentes esperadas, no respuestas literales.\n"
-            "- **Metricas deterministas**: normalizar y medir cobertura de datos y precision/recall de fuentes.\n"
-            '- **LLM como juez**: rubrica explicita, veredicto JSON validado, y lo ilegible es "sin veredicto", no un 1.\n'
+            "- **Conjunto de evaluación**: casos fijos con datos clave y fuentes esperadas, no respuestas literales.\n"
+            "- **Métricas deterministas**: normalizar y medir cobertura de datos y precision/recall de fuentes.\n"
+            '- **LLM como juez**: rubrica explícita, veredicto JSON validado, y lo ilegible es "sin veredicto", no un 1.\n'
             "- **Evaluar**: sistema y juez inyectados, un resultado por caso y una tasa de aprobados.\n"
-            "- **Comparar versiones**: que casos empeoran y cuales mejoran, no solo la media.\n"
+            "- **Comparar versiones**: qué casos empeoran y cuáles mejoran, no solo la media.\n"
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
@@ -35164,12 +35164,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Normalizar texto para comparar",
-                description="Minusculas, sin tildes, sin signos y con espacios simples.",
+                description="Minúsculas, sin tildes, sin signos y con espacios simples.",
                 instructions=(
                     "Implementa `normalizar(texto)` que devuelva el texto preparado para compararlo:\n"
                     "\n"
-                    "- en minusculas y sin tildes;\n"
-                    "- con los signos de puntuacion cambiados por espacios;\n"
+                    "- en minúsculas y sin tildes;\n"
+                    "- con los signos de puntuación cambiados por espacios;\n"
                     "- con un solo espacio entre palabras y sin espacios en los bordes.\n"
                     "\n"
                     "Ejemplo: `normalizar('  El envío es GRATIS: desde 50€!  ')` → `'el envio es gratis desde 50'`"
@@ -35180,19 +35180,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def normalizar(texto):\n"
-                    "    # TODO: minusculas y sin tildes\n"
+                    "    # TODO: minúsculas y sin tildes\n"
                     "    # TODO: signos -> espacios y un solo espacio entre palabras\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode() quita tildes (y simbolos como €).",
-                    "re.sub(r'[^\\w\\s]', ' ', t) cambia todo lo que no es letra, numero o espacio; ' '.join(t.split()) deja espacios simples.",
+                    "unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode() quita tildes (y símbolos como €).",
+                    "re.sub(r'[^\\w\\s]', ' ', t) cambia todo lo que no es letra, número o espacio; ' '.join(t.split()) deja espacios simples.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "minusculas, sin tildes ni signos",
+                        "name": "minúsculas, sin tildes ni signos",
                         "code": (
                             "assert normalizar('  El envío es GRATIS: desde 50€!  ') == 'el envio es gratis desde 50', repr(normalizar('  El envío es GRATIS: desde 50€!  '))\n"
                         ),
@@ -35208,9 +35208,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Cobertura de datos clave",
-                description="Que fraccion de los datos obligatorios aparece en la respuesta.",
+                description="Qué fracción de los datos obligatorios aparece en la respuesta.",
                 instructions=(
-                    "Implementa `contiene_datos(respuesta, datos_clave)` que devuelva un `float` entre 0 y 1: la fraccion de `datos_clave` que aparecen en la respuesta, comparando ambos lados con `normalizar` (ya viene en el starter). Si `datos_clave` esta vacia, devuelve `1.0`.\n"
+                    "Implementa `contiene_datos(respuesta, datos_clave)` que devuelva un `float` entre 0 y 1: la fracción de `datos_clave` que aparecen en la respuesta, comparando ambos lados con `normalizar` (ya viene en el starter). Si `datos_clave` está vacía, devuelve `1.0`.\n"
                     "\n"
                     "Ejemplo: `contiene_datos('Envío GRATIS desde 50  Euros.', ['50 euros', 'gratis', '24 horas'])` → `0.666...`"
                 ),
@@ -35226,18 +35226,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def contiene_datos(respuesta, datos_clave):\n"
                     "    # TODO: sin datos clave -> 1.0\n"
-                    "    # TODO: cuenta los datos (normalizados) que estan en la respuesta (normalizada)\n"
+                    "    # TODO: cuenta los datos (normalizados) que están en la respuesta (normalizada)\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Normaliza la respuesta una vez y cada dato antes de buscarlo con 'in'.",
-                    "La fraccion es presentes / total: con 2 de 3 da 0.666...",
+                    "La fracción es presentes / total: con 2 de 3 da 0.666...",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "fraccion de datos presentes",
+                        "name": "fracción de datos presentes",
                         "code": (
                             "c = contiene_datos('Envío GRATIS desde 50  Euros.', ['50 euros', 'gratis', '24 horas'])\n"
                             "assert abs(c - 2 / 3) < 1e-9, f'devolvio {c}'\n"
@@ -35254,8 +35254,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Precision y recall de fuentes",
-                description="Mide si el sistema cito lo que debia y nada mas.",
+                title="Precisión y recall de fuentes",
+                description="Mide si el sistema citó lo que debía y nada más.",
                 instructions=(
                     "Implementa `puntuar_fuentes(citadas, esperadas)` que devuelva `{'precision': float, 'recall': float}` tratando las dos listas como conjuntos (los duplicados no cuentan):\n"
                     "\n"
@@ -35267,33 +35267,33 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 starter_code=(
                     "def puntuar_fuentes(citadas, esperadas):\n"
                     "    # TODO: pasa ambas listas a conjuntos y cuenta los aciertos\n"
-                    "    # TODO: precision y recall con sus casos vacios\n"
+                    "    # TODO: precisión y recall con sus casos vacíos\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "set(a) & set(b) es la interseccion: las fuentes citadas que ademas se esperaban.",
-                    "Sin citas no hay precision que medir: 0.0. Sin esperadas no falta nada: recall 1.0.",
+                    "set(a) & set(b) es la intersección: las fuentes citadas que además se esperaban.",
+                    "Sin citas no hay precisión que medir: 0.0. Sin esperadas no falta nada: recall 1.0.",
                     "Los duplicados desaparecen al pasar a set: citar dos veces la misma no suma.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "precision y recall con duplicados",
+                        "name": "precisión y recall con duplicados",
                         "code": (
                             "r = puntuar_fuentes(['envios.md', 'pagos.md', 'envios.md'], ['envios.md', 'horario.md'])\n"
                             "assert r == {'precision': 0.5, 'recall': 0.5}, r\n"
                         ),
                     },
                     {
-                        "name": "cito de mas o de menos",
+                        "name": "cito de más o de menos",
                         "code": (
                             "assert puntuar_fuentes(['a', 'b', 'c', 'd'], ['a']) == {'precision': 0.25, 'recall': 1.0}\n"
                             "assert puntuar_fuentes(['a'], ['a', 'b']) == {'precision': 1.0, 'recall': 0.5}\n"
                         ),
                     },
                     {
-                        "name": "casos vacios",
+                        "name": "casos vacíos",
                         "code": (
                             "assert puntuar_fuentes([], ['a']) == {'precision': 0.0, 'recall': 0.0}\n"
                             "assert puntuar_fuentes(['a'], []) == {'precision': 0.0, 'recall': 1.0}\n"
@@ -35306,12 +35306,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Leer el veredicto del juez",
                 description="Valida el JSON del LLM juez contra la rubrica.",
                 instructions=(
-                    "Implementa `parsear_veredicto(texto)` que devuelva `{'puntuacion': int, 'motivo': str}` o `None` si el veredicto no es valido:\n"
+                    "Implementa `parsear_veredicto(texto)` que devuelva `{'puntuacion': int, 'motivo': str}` o `None` si el veredicto no es válido:\n"
                     "\n"
                     "- el JSON puede venir dentro de cercas ```` ```json ```` o ```` ``` ````;\n"
                     "- `puntuacion` tiene que ser un **entero** de 1 a 5 (ni `4.5`, ni `'4'`, ni `True`);\n"
                     "- `motivo` es opcional: si falta, `''`;\n"
-                    "- JSON invalido, sin `puntuacion` o fuera de rango → `None`. Nunca lanza.\n"
+                    "- JSON inválido, sin `puntuacion` o fuera de rango → `None`. Nunca lanza.\n"
                     "\n"
                     "Ejemplo: `parsear_veredicto('{\"puntuacion\": 4, \"motivo\": \"escueta\"}')` → `{'puntuacion': 4, 'motivo': 'escueta'}`"
                 ),
@@ -35321,20 +35321,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def parsear_veredicto(texto):\n"
                     "    # TODO: quita las cercas si las hay y json.loads dentro de try/except\n"
-                    "    # TODO: puntuacion entera entre 1 y 5 (cuidado: True tambien es int)\n"
+                    "    # TODO: puntuación entera entre 1 y 5 (cuidado: True también es int)\n"
                     "    # TODO: devuelve {'puntuacion': ..., 'motivo': ...} o None\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Para las cercas: CERCA = '`' * 3; si CERCA in t, t = t.split(CERCA)[1].removeprefix('json').",
                     "isinstance(True, int) es True: usa type(p) is int para rechazar booleanos.",
-                    "Comprueba que lo leido sea un dict antes de usar .get().",
+                    "Comprueba que lo leído sea un dict antes de usar .get().",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "veredicto valido, con o sin cercas",
+                        "name": "veredicto válido, con o sin cercas",
                         "code": (
                             "assert parsear_veredicto('{\"puntuacion\": 4, \"motivo\": \"escueta\"}') == {'puntuacion': 4, 'motivo': 'escueta'}\n"
                             "c = '`' * 3\n"
@@ -35346,7 +35346,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "for malo in ('{\"puntuacion\": 0}', '{\"puntuacion\": 6}', '{\"puntuacion\": 4.5}',\n"
                             '             \'{"puntuacion": "4"}\', \'{"puntuacion": true}\', \'{"motivo": "sin nota"}\'):\n'
-                            "    assert parsear_veredicto(malo) is None, f'{malo} deberia ser None'\n"
+                            "    assert parsear_veredicto(malo) is None, f'{malo} debería ser None'\n"
                             "assert parsear_veredicto('{\"puntuacion\": 1}') == {'puntuacion': 1, 'motivo': ''}\n"
                         ),
                     },
@@ -35366,31 +35366,31 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 instructions=(
                     "Implementa `comparar_versiones(antes, despues)`: cada argumento es un diccionario `id_caso → aprobado (bool)`. Devuelve un diccionario con:\n"
                     "\n"
-                    "- `'empeoran'`: ids que aprobaban antes y no despues, ordenados;\n"
-                    "- `'mejoran'`: ids que no aprobaban antes y si despues, ordenados;\n"
-                    "- `'solo_en_uno'`: ids que estan en una sola version, ordenados;\n"
-                    "- `'tasa_antes'` y `'tasa_despues'`: fraccion de aprobados **sobre los casos comunes** (`0.0` si no hay comunes).\n"
+                    "- `'empeoran'`: ids que aprobaban antes y no después, ordenados;\n"
+                    "- `'mejoran'`: ids que no aprobaban antes y sí después, ordenados;\n"
+                    "- `'solo_en_uno'`: ids que están en una sola versión, ordenados;\n"
+                    "- `'tasa_antes'` y `'tasa_despues'`: fracción de aprobados **sobre los casos comunes** (`0.0` si no hay comunes).\n"
                     "\n"
-                    "Solo los casos que estan en las dos versiones se comparan y cuentan para las tasas."
+                    "Solo los casos que están en las dos versiones se comparan y cuentan para las tasas."
                 ),
                 starter_code=(
                     "def comparar_versiones(antes, despues):\n"
-                    "    # TODO: casos comunes y casos que solo estan en una version\n"
+                    "    # TODO: casos comunes y casos que solo están en una versión\n"
                     "    # TODO: empeoran / mejoran entre los comunes\n"
                     "    # TODO: tasas sobre los comunes\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "set(antes) & set(despues) son los comunes; el operador ^ da los que estan en uno solo.",
+                    "set(antes) & set(despues) son los comunes; el operador ^ da los que están en uno solo.",
                     "Ordena las listas con sorted() para que el resultado sea estable.",
                     "sum(antes[c] for c in comunes) cuenta los True.",
-                    "Con dos versiones que suspenden los mismos casos, empeoran y mejoran quedan vacias.",
+                    "Con dos versiones que suspenden los mismos casos, empeoran y mejoran quedan vacías.",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "la misma nota esconde una regresion",
+                        "name": "la misma nota esconde una regresión",
                         "code": (
                             "r = comparar_versiones({'envio': True, 'pago': True, 'horario': False},\n"
                             "                       {'envio': True, 'pago': False, 'horario': True})\n"
@@ -35399,7 +35399,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "casos que solo estan en una version",
+                        "name": "casos que solo están en una versión",
                         "code": (
                             "r = comparar_versiones({'a': True, 'b': False, 'viejo': True}, {'a': False, 'b': False, 'nuevo': True})\n"
                             "assert r['solo_en_uno'] == ['nuevo', 'viejo'], r\n"
@@ -35424,10 +35424,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Correr la evaluacion completa",
-                description="Metricas deterministas + LLM juez sobre todo el conjunto de casos.",
+                title="Correr la evaluación completa",
+                description="Métricas deterministas + LLM juez sobre todo el conjunto de casos.",
                 instructions=(
-                    "Implementa `async def evaluar(casos, sistema_fn, juez_fn, nota_minima=4)`. Cada caso tiene `'id'`, `'pregunta'`, `'datos_clave'` y `'fuentes_esperadas'`. `sistema_fn(pregunta)` devuelve `{'respuesta': str, 'fuentes': list}` y `juez_fn(prompt)` devuelve el texto del juez; las dos son asincronas.\n"
+                    "Implementa `async def evaluar(casos, sistema_fn, juez_fn, nota_minima=4)`. Cada caso tiene `'id'`, `'pregunta'`, `'datos_clave'` y `'fuentes_esperadas'`. `sistema_fn(pregunta)` devuelve `{'respuesta': str, 'fuentes': list}` y `juez_fn(prompt)` devuelve el texto del juez; las dos son asíncronas.\n"
                     "\n"
                     "Para cada caso, **en orden**:\n"
                     "\n"
@@ -35503,14 +35503,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "async def evaluar(casos, sistema_fn, juez_fn, nota_minima=4):\n"
-                    "    # TODO: para cada caso: sistema -> metricas -> juez -> aprobado\n"
+                    "    # TODO: para cada caso: sistema -> métricas -> juez -> aprobado\n"
                     "    # TODO: guarda un dict por caso y los ids sin veredicto\n"
                     "    # TODO: tasa de aprobados (0.0 si no hay casos)\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Un veredicto None no aprueba, y su id va a sin_veredicto: no es lo mismo que una nota baja.",
-                    "La puntuacion del caso es veredicto['puntuacion'] o None si no hubo veredicto.",
+                    "La puntuación del caso es veredicto['puntuacion'] o None si no hubo veredicto.",
                     "sum(c['aprobado'] for c in resultados) cuenta los aprobados.",
                     "Para probarlo: resumen = await evaluar(casos, sistema_falso, juez_falso).",
                 ],
@@ -35518,7 +35518,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "combina metricas y juez por caso",
+                        "name": "combina métricas y juez por caso",
                         "code": (
                             "casos = [\n"
                             "    {'id': 'envio', 'pregunta': 'envio gratis?', 'datos_clave': ['50 euros'], 'fuentes_esperadas': ['envios.md']},\n"
@@ -35566,11 +35566,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "r = await evaluar(casos, sistema, juez)\n"
                             "assert r['sin_veredicto'] == ['e'], r\n"
                             "assert r['casos'][0]['puntuacion'] is None and r['casos'][0]['aprobado'] is False\n"
-                            "assert r['casos'][0]['cobertura'] == 1.0, 'las metricas deterministas se calculan igual'\n"
+                            "assert r['casos'][0]['cobertura'] == 1.0, 'las métricas deterministas se calculan igual'\n"
                         ),
                     },
                     {
-                        "name": "recall de fuentes y conjunto vacio",
+                        "name": "recall de fuentes y conjunto vacío",
                         "code": (
                             "async def sistema(pregunta):\n"
                             "    return {'respuesta': 'Gratis desde 50 euros', 'fuentes': []}\n"
@@ -35590,32 +35590,32 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="MLOps 1 · Reproducibilidad: semillas, huellas y manifiestos",
         description=(
-            "Repetir un experimento y explicar por que cambio un resultado: semillas, "
-            "division train/test reproducible, huellas SHA-256 de datos y configuracion "
-            "en formato canonico y un manifiesto con el entorno y las metricas."
+            "Repetir un experimento y explicar por qué cambió un resultado: semillas, "
+            "división train/test reproducible, huellas SHA-256 de datos y configuración "
+            "en formato canónico y un manifiesto con el entorno y las métricas."
         ),
         content=(
             "# MLOps 1: reproducibilidad\n"
             "\n"
-            "En los Tracks 3 y 4 entrenaste modelos que funcionaban en tu editor. Llevarlos a produccion empieza por una pregunta incomoda: **¿podrias volver a obtener exactamente el mismo modelo?** Esta leccion construye las piezas que lo hacen posible: semillas, huellas de los datos y de la configuracion, y un manifiesto que acompana a cada experimento.\n"
+            "En los Tracks 3 y 4 entrenaste modelos que funcionaban en tu editor. Llevarlos a producción empieza por una pregunta incomoda: **¿podrías volver a obtener exactamente el mismo modelo?** Esta lección construye las piezas que lo hacen posible: semillas, huellas de los datos y de la configuración, y un manifiesto que acompaña a cada experimento.\n"
             "\n"
-            "## Por que la reproducibilidad va primero\n"
+            "## Por qué la reproducibilidad va primero\n"
             "\n"
-            'Nebula entrena un modelo que predice que pedidos se van a devolver. El martes daba 0.91 de accuracy; hoy, con "el mismo codigo", da 0.87. ¿Que cambio? Pudo ser:\n'
+            'Nebula entrena un modelo que predice qué pedidos se van a devolver. El martes daba 0.91 de accuracy; hoy, con "el mismo código", da 0.87. ¿Qué cambió? Pudo ser:\n'
             "\n"
-            "1. **Los datos.** Alguien anadio los pedidos de ayer, o corrigio una columna.\n"
-            "2. **La configuracion.** Un `max_depth` de 4 paso a 5 en una rama que ya nadie recuerda.\n"
-            "3. **El azar.** La division train/test o la inicializacion salieron distintas.\n"
+            "1. **Los datos.** Alguien añadió los pedidos de ayer, o corrigió una columna.\n"
+            "2. **La configuración.** Un `max_depth` de 4 paso a 5 en una rama que ya nadie recuerda.\n"
+            "3. **El azar.** La división train/test o la inicialización salieron distintas.\n"
             "4. **El entorno.** Se actualizo numpy o scikit-learn.\n"
             "\n"
-            "Si no guardaste cual de las cuatro era, no hay forma de saberlo: solo queda volver a probar a ciegas. Al terminar tendras una funcion que ejecuta un experimento y devuelve un **manifiesto** con todo lo necesario para repetirlo y para explicar por que dos resultados difieren.\n"
+            "Si no guardaste cuál de las cuatro era, no hay forma de saberlo: solo queda volver a probar a ciegas. Al terminar tendrás una función que ejecuta un experimento y devuelve un **manifiesto** con todo lo necesario para repetirlo y para explicar por qué dos resultados difieren.\n"
             "\n"
             "## Semillas: el azar bajo control\n"
             "\n"
-            "Los ordenadores no generan azar de verdad: generan secuencias que *parecen* aleatorias a partir de un numero inicial, la **semilla**. Misma semilla, misma secuencia.\n"
+            "Los ordenadores no generan azar de verdad: generan secuencias que *parecen* aleatorias a partir de un número inicial, la **semilla**. Misma semilla, misma secuencia.\n"
             "\n"
             "```python\n"
-            "import random                                             # azar de la libreria estandar\n"
+            "import random                                             # azar de la librería estándar\n"
             "\n"
             "azar = random.Random(42)                                  # un generador propio, con semilla 42\n"
             "print([azar.randint(1, 100) for _ in range(3)])           # [82, 15, 4]\n"
@@ -35626,7 +35626,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(random.Random(7).randint(1, 100))                   # 42: otra semilla, otra secuencia\n"
             "```\n"
             "\n"
-            "Fijate en que se crea un **generador propio** con `random.Random(semilla)` en vez de llamar a `random.seed(42)`. La version global la comparte todo el programa: si otra funcion saca un numero al azar antes que tu, tu secuencia se desplaza y el resultado cambia sin que hayas tocado nada. numpy sigue la misma idea:\n"
+            "Fíjate en que se crea un **generador propio** con `random.Random(semilla)` en vez de llamar a `random.seed(42)`. La versión global la comparte todo el programa: si otra función saca un número al azar antes que tú, tu secuencia se desplaza y el resultado cambia sin que hayas tocado nada. numpy sigue la misma idea:\n"
             "\n"
             "```python\n"
             "import numpy as np                                         # numpy trae su propio generador\n"
@@ -35638,7 +35638,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "## Dividir en train y test siempre igual\n"
             "\n"
-            "La division train/test es el azar que mas afecta a una metrica: con pocos datos, dos divisiones distintas pueden dar varios puntos de diferencia. Hacerla reproducible es una funcion de cinco lineas.\n"
+            "La división train/test es el azar que más afecta a una métrica: con pocos datos, dos divisiones distintas pueden dar varios puntos de diferencia. Hacerla reproducible es una función de cinco líneas.\n"
             "\n"
             "```python\n"
             "import random                                                  # para barajar con semilla\n"
@@ -35646,27 +35646,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "def dividir(filas, fraccion_test, semilla):\n"
             "    copia = list(filas)                                        # no desordenar la lista de quien llama\n"
             "    random.Random(semilla).shuffle(copia)                      # barajar siempre igual con la misma semilla\n"
-            "    n_test = round(len(copia) * fraccion_test)                 # cuantas filas van a test\n"
+            "    n_test = round(len(copia) * fraccion_test)                 # cuántas filas van a test\n"
             "    return copia[n_test:], copia[:n_test]                      # (train, test)\n"
             "\n"
             "pedidos = list(range(10))                                      # 10 pedidos de ejemplo\n"
             "train, test = dividir(pedidos, 0.3, semilla=1)                 # 7 para entrenar, 3 para evaluar\n"
             "print(test)                                                    # [6, 8, 9]\n"
-            "print(dividir(pedidos, 0.3, semilla=1)[1] == test)             # True: la division se repite\n"
+            "print(dividir(pedidos, 0.3, semilla=1)[1] == test)             # True: la división se repite\n"
             "print(dividir(pedidos, 0.3, semilla=2)[1])                     # [5, 9, 3]: otra semilla, otra division\n"
             "print(pedidos)                                                 # [0, 1, ..., 9]: el original sigue intacto\n"
             "```\n"
             "\n"
-            "`shuffle` desordena la lista **en el sitio**. Sin la copia, la funcion alteraria los datos de quien la llama, y la siguiente division partiria de un orden distinto.\n"
+            "`shuffle` desordena la lista **en el sitio**. Sin la copia, la función alteraría los datos de quien la llama, y la siguiente división partiría de un orden distinto.\n"
             "\n"
             "## Huella de los datos con hashlib\n"
             "\n"
-            "Guardar una copia de los datos en cada experimento no escala. Lo que se guarda es su **huella**: un resumen corto que cambia en cuanto cambia un solo byte. `hashlib` calcula huellas criptograficas como SHA-256.\n"
+            "Guardar una copia de los datos en cada experimento no escala. Lo que se guarda es su **huella**: un resumen corto que cambia en cuanto cambia un solo byte. `hashlib` calcula huellas criptográficas como SHA-256.\n"
             "\n"
             "```python\n"
-            "import hashlib                                                         # huellas criptograficas\n"
+            "import hashlib                                                         # huellas criptográficas\n"
             "\n"
-            "texto = 'pedido,importe\\n1001,25.5\\n'                                  # un CSV pequeno\n"
+            "texto = 'pedido,importe\\n1001,25.5\\n'                                  # un CSV pequeño\n"
             "huella = hashlib.sha256(texto.encode('utf-8')).hexdigest()             # texto -> bytes -> 64 caracteres hex\n"
             "print(huella[:12])                                                     # bb1e500a95ba: con un prefijo basta\n"
             "cambiado = texto.replace('25.5', '25.6')                               # un solo digito distinto\n"
@@ -35675,9 +35675,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "`sha256` trabaja con **bytes**, no con texto: por eso el `.encode('utf-8')`. Doce caracteres hexadecimales son 48 bits: sobra para distinguir las versiones de un conjunto de datos.\n"
             "\n"
-            "## Filas en formato canonico\n"
+            "## Filas en formato canónico\n"
             "\n"
-            "Los datos casi nunca llegan como un texto fijo: son filas (diccionarios) que alguien construyo. El mismo contenido se puede escribir de varias formas, y la huella tiene que ser la misma en todas. Para eso se pasa cada fila a un **formato canonico** con `json.dumps(..., sort_keys=True)`.\n"
+            "Los datos casi nunca llegan como un texto fijo: son filas (diccionarios) que alguien construyo. El mismo contenido se puede escribir de varias formas, y la huella tiene que ser la misma en todas. Para eso se pasa cada fila a un **formato canónico** con `json.dumps(..., sort_keys=True)`.\n"
             "\n"
             "```python\n"
             "import hashlib                                                          # huellas\n"
@@ -35688,22 +35688,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "a = {'pedido': 1001, 'importe': 25.5}                                   # una fila...\n"
             "b = {'importe': 25.5, 'pedido': 1001}                                   # ...la misma, con las claves en otro orden\n"
-            "print(str(a) == str(b))                                                 # False: str respeta el orden de insercion\n"
+            "print(str(a) == str(b))                                                 # False: str respeta el orden de inserción\n"
             'print(json.dumps(a, sort_keys=True))                                    # {"importe": 25.5, "pedido": 1001}\n'
             "print(huella(json.dumps(a, sort_keys=True)) == huella(json.dumps(b, sort_keys=True)))  # True\n"
             "\n"
             "filas = [{'id': 2}, {'id': 1}]                                          # dos filas en un orden\n"
             "huellas = [huella(json.dumps(f, sort_keys=True)) for f in filas]        # una huella por fila\n"
-            "invertidas = list(reversed(huellas))                                    # las mismas filas al reves\n"
+            "invertidas = list(reversed(huellas))                                    # las mismas filas al revés\n"
             "print(huella(''.join(huellas)) == huella(''.join(invertidas)))          # False: el orden de las filas cuenta\n"
             "print(huella(''.join(sorted(huellas))) == huella(''.join(sorted(invertidas))))  # True: ordenadas, deja de contar\n"
             "```\n"
             "\n"
-            "Que el orden de las filas cuente o no es una **decision**: en una serie temporal importa; en una tabla de pedidos que se lee de una base de datos sin `ORDER BY`, no deberia, o cada consulta daria una huella distinta.\n"
+            "Que el orden de las filas cuente o no es una **decisión**: en una serie temporal importa; en una tabla de pedidos que se lee de una base de datos sin `ORDER BY`, no debería, o cada consulta daría una huella distinta.\n"
             "\n"
-            "## Huella de la configuracion\n"
+            "## Huella de la configuración\n"
             "\n"
-            "Con la configuracion pasa lo mismo que con las filas: un diccionario de hiperparametros tiene que dar la misma huella escriba quien lo escriba. Se anade `separators=(',', ':')` para que ni los espacios de `json.dumps` formen parte de lo que se compara.\n"
+            "Con la configuración pasa lo mismo que con las filas: un diccionario de hiperparámetros tiene que dar la misma huella escriba quien lo escriba. Se añade `separators=(',', ':')` para que ni los espacios de `json.dumps` formen parte de lo que se compara.\n"
             "\n"
             "```python\n"
             "import hashlib                                                               # huellas\n"
@@ -35713,35 +35713,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    canonico = json.dumps(config, sort_keys=True, separators=(',', ':'))     # claves ordenadas, sin espacios\n"
             "    return hashlib.sha256(canonico.encode('utf-8')).hexdigest()[:12]         # 12 caracteres\n"
             "\n"
-            "base = {'modelo': 'arbol', 'max_depth': 4, 'fraccion_test': 0.2}             # la configuracion del martes\n"
+            "base = {'modelo': 'arbol', 'max_depth': 4, 'fraccion_test': 0.2}             # la configuración del martes\n"
             "print(huella_config(base))                                                   # ad387d8b5a04\n"
             "reordenada = {'fraccion_test': 0.2, 'max_depth': 4, 'modelo': 'arbol'}       # mismos valores, otro orden\n"
             "print(huella_config(reordenada) == huella_config(base))                      # True\n"
-            "print(huella_config(dict(base, max_depth=5)) == huella_config(base))         # False: cambio un hiperparametro\n"
+            "print(huella_config(dict(base, max_depth=5)) == huella_config(base))         # False: cambio un hiperparámetro\n"
             "print(json.dumps(4), json.dumps(4.0))                                        # 4 4.0: para la huella no son iguales\n"
             "```\n"
             "\n"
-            "La ultima linea es un aviso: `4` y `4.0` valen lo mismo en Python, pero se escriben distinto y dan huellas distintas. Decide un tipo por hiperparametro y mantenlo.\n"
+            "La última línea es un aviso: `4` y `4.0` valen lo mismo en Python, pero se escriben distinto y dan huellas distintas. Decide un tipo por hiperparámetro y mantenlo.\n"
             "\n"
             "## El entorno y el manifiesto\n"
             "\n"
-            "El ultimo sospechoso es el entorno: la version de Python y de cada libreria. Se anota en un diccionario y, junto con todo lo anterior, forma el **manifiesto** del experimento.\n"
+            "El último sospechoso es el entorno: la versión de Python y de cada librería. Se anota en un diccionario y, junto con todo lo anterior, forma el **manifiesto** del experimento.\n"
             "\n"
             "```python\n"
             "import json                                                    # el manifiesto se guarda como JSON\n"
             "import sys                                                     # version de Python\n"
-            "import numpy as np                                             # una libreria cuya version importa\n"
+            "import numpy as np                                             # una librería cuya version importa\n"
             "\n"
             "entorno = {\n"
             "    'python': f'{sys.version_info.major}.{sys.version_info.minor}',  # p. ej. '3.12'\n"
-            "    'numpy': np.__version__,                                   # la version exacta instalada\n"
+            "    'numpy': np.__version__,                                   # la versión exacta instalada\n"
             "}\n"
             "manifiesto = {\n"
             "    'datos': {'huella': 'bb1e500a95ba', 'filas': 1200},        # que datos exactamente\n"
-            "    'config': {'huella': 'ad387d8b5a04', 'valores': {'max_depth': 4}},  # con que configuracion\n"
-            "    'semilla': 42,                                             # con que azar\n"
-            "    'entorno': entorno,                                        # con que librerias\n"
-            "    'metricas': {'accuracy': 0.91},                            # y que salio\n"
+            "    'config': {'huella': 'ad387d8b5a04', 'valores': {'max_depth': 4}},  # con qué configuración\n"
+            "    'semilla': 42,                                             # con qué azar\n"
+            "    'entorno': entorno,                                        # con qué librerías\n"
+            "    'metricas': {'accuracy': 0.91},                            # y que salió\n"
             "}\n"
             "texto = json.dumps(manifiesto, sort_keys=True, indent=2)       # se guarda junto al modelo entrenado\n"
             "print(json.loads(texto) == manifiesto)                         # True: ida y vuelta sin perder nada\n"
@@ -35751,24 +35751,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print([k for k in ('datos', 'config', 'semilla') if antes[k] != hoy[k]])     # ['datos']: cambiaron los datos\n"
             "```\n"
             "\n"
-            "Con dos manifiestos, la pregunta del principio tiene respuesta en una linea: la metrica bajo porque **cambiaron los datos**, no el codigo ni el azar. Las metricas van en el manifiesto pero no identifican el experimento: son su resultado, no su receta.\n"
+            "Con dos manifiestos, la pregunta del principio tiene respuesta en una línea: la métrica bajo porque **cambiaron los datos**, no el código ni el azar. Las métricas van en el manifiesto pero no identifican el experimento: son su resultado, no su receta.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            '- **Usar `hash()` para las huellas.** El `hash` de un texto cambia en cada ejecucion de Python (se aleatoriza por seguridad), asi que la "huella" de hoy no coincide con la de manana. Usa `hashlib.sha256`, que da siempre lo mismo en cualquier maquina.\n'
-            "- **Fijar la semilla global con `random.seed` y creer que basta.** Cualquier otra llamada a `random` en el programa consume numeros de esa misma secuencia y desplaza la tuya. Crea un generador propio, `random.Random(semilla)` o `np.random.default_rng(semilla)`, y pasalo a quien lo necesite.\n"
-            "- **Hashear `str(diccionario)` o `json.dumps` sin `sort_keys`.** El mismo contenido con las claves en otro orden da otra huella, y dos experimentos identicos parecen distintos. Pasa siempre por el formato canonico.\n"
-            "- **Barajar la lista original.** `random.shuffle(filas)` desordena los datos de quien llamo a la funcion, y la siguiente division ya no parte del mismo orden. Baraja una copia: `copia = list(filas)`.\n"
-            '- **Guardar solo la metrica.** "accuracy 0.91" sin datos, configuracion, semilla y entorno no se puede repetir ni comparar. El manifiesto entero se guarda con el modelo.\n'
+            '- **Usar `hash()` para las huellas.** El `hash` de un texto cambia en cada ejecución de Python (se aleatoriza por seguridad), así que la "huella" de hoy no coincide con la de mañana. Usa `hashlib.sha256`, que da siempre lo mismo en cualquier máquina.\n'
+            "- **Fijar la semilla global con `random.seed` y creer que basta.** Cualquier otra llamada a `random` en el programa consume números de esa misma secuencia y desplaza la tuya. Crea un generador propio, `random.Random(semilla)` o `np.random.default_rng(semilla)`, y pásalo a quien lo necesite.\n"
+            "- **Hashear `str(diccionario)` o `json.dumps` sin `sort_keys`.** El mismo contenido con las claves en otro orden da otra huella, y dos experimentos idénticos parecen distintos. Pasa siempre por el formato canónico.\n"
+            "- **Barajar la lista original.** `random.shuffle(filas)` desordena los datos de quien llamó a la función, y la siguiente división ya no parte del mismo orden. Baraja una copia: `copia = list(filas)`.\n"
+            '- **Guardar solo la métrica.** "accuracy 0.91" sin datos, configuración, semilla y entorno no se puede repetir ni comparar. El manifiesto entero se guarda con el modelo.\n'
             "\n"
             "## Resumen\n"
             "\n"
             "- **Semillas**: `random.Random(semilla)` y `np.random.default_rng(semilla)` dan secuencias repetibles sin depender del estado global.\n"
-            "- **Division reproducible**: copiar, barajar con semilla y cortar; misma semilla, mismos conjuntos, y el original intacto.\n"
+            "- **División reproducible**: copiar, barajar con semilla y cortar; misma semilla, mismos conjuntos, y el original intacto.\n"
             "- **Huella con hashlib**: `hashlib.sha256(texto.encode('utf-8')).hexdigest()[:12]` resume cualquier contenido y cambia con un solo byte.\n"
-            "- **Formato canonico**: `json.dumps(fila, sort_keys=True)` para que el orden de las claves no cambie la huella; ordenar las huellas de las filas si su orden no debe contar.\n"
-            "- **Huella de la configuracion**: el mismo formato canonico con `separators=(',', ':')`; cuidado con `4` frente a `4.0`.\n"
-            "- **Manifiesto**: datos, configuracion, semilla, entorno y metricas en un JSON junto al modelo; comparando dos se explica por que cambio un resultado.\n"
+            "- **Formato canónico**: `json.dumps(fila, sort_keys=True)` para que el orden de las claves no cambie la huella; ordenar las huellas de las filas si su orden no debe contar.\n"
+            "- **Huella de la configuración**: el mismo formato canónico con `separators=(',', ':')`; cuidado con `4` frente a `4.0`.\n"
+            "- **Manifiesto**: datos, configuración, semilla, entorno y métricas en un JSON junto al modelo; comparando dos se explica por qué cambió un resultado.\n"
         ),
         difficulty="intermediate",
         category="mlops",
@@ -35787,7 +35787,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "- `huella('hola')` → `'b221d9dbb083'`\n"
                     "- `huella('hola', n=6)` → `'b221d9'`\n"
-                    "- `huella('Hola')` → `'e633f4fc79ba'` (una mayuscula lo cambia todo)"
+                    "- `huella('Hola')` → `'e633f4fc79ba'` (una mayúscula lo cambia todo)"
                 ),
                 starter_code=(
                     "import hashlib\n"
@@ -35829,7 +35829,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `dividir(filas, fraccion_test, semilla)` que devuelva la tupla `(train, test)`:\n"
                     "\n"
                     "1. Haz una **copia** de `filas` (la lista original no se puede modificar).\n"
-                    "2. Barajala con `random.Random(semilla).shuffle(...)`.\n"
+                    "2. Barájala con `random.Random(semilla).shuffle(...)`.\n"
                     "3. `n_test = round(len(filas) * fraccion_test)`; `test` son las primeras `n_test` filas de la copia barajada y `train` el resto.\n"
                     "\n"
                     "Ejemplo: `dividir(list(range(10)), 0.3, 1)` → `([7, 5, 3, 0, 4, 1, 2], [6, 8, 9])`"
@@ -35850,7 +35850,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "division exacta y repetible",
+                        "name": "división exacta y repetible",
                         "code": (
                             "r = dividir(list(range(10)), 0.3, 1)\n"
                             "assert tuple(r) == ([7, 5, 3, 0, 4, 1, 2], [6, 8, 9]), r\n"
@@ -35871,10 +35871,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Huella de una configuracion",
-                description="Mismos hiperparametros, misma huella, en cualquier orden.",
+                title="Huella de una configuración",
+                description="Mismos hiperparámetros, misma huella, en cualquier orden.",
                 instructions=(
-                    "Implementa `huella_config(config)` que devuelva los primeros 12 caracteres del SHA-256 de la configuracion en formato canonico: `json.dumps(config, sort_keys=True, separators=(',', ':'))`, codificado en UTF-8.\n"
+                    "Implementa `huella_config(config)` que devuelva los primeros 12 caracteres del SHA-256 de la configuración en formato canónico: `json.dumps(config, sort_keys=True, separators=(',', ':'))`, codificado en UTF-8.\n"
                     "\n"
                     "- El orden de las claves no puede cambiar la huella, tampoco en diccionarios anidados.\n"
                     "- Cualquier cambio de valor si la cambia.\n"
@@ -35887,11 +35887,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def huella_config(config):\n"
-                    "    # TODO: formato canonico con json.dumps y huella de 12 caracteres\n"
+                    "    # TODO: formato canónico con json.dumps y huella de 12 caracteres\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "sort_keys=True ordena las claves en todos los niveles, tambien en los diccionarios anidados.",
+                    "sort_keys=True ordena las claves en todos los niveles, también en los diccionarios anidados.",
                     "separators=(',', ':') quita los espacios que json.dumps pone por defecto.",
                     "return hashlib.sha256(canonico.encode('utf-8')).hexdigest()[:12]",
                 ],
@@ -35934,10 +35934,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `huella_datos(filas, ignorar_orden=False)` para una lista de filas (diccionarios). Devuelve un `str` de 12 caracteres que:\n"
                     "\n"
                     "- no cambia si una fila tiene sus claves en otro orden;\n"
-                    "- cambia si cambia cualquier valor, o si se anade o se quita una fila (**tambien una repetida**);\n"
+                    "- cambia si cambia cualquier valor, o si se añade o se quita una fila (**también una repetida**);\n"
                     "- con `ignorar_orden=False` cambia si las filas cambian de orden; con `ignorar_orden=True`, no.\n"
                     "\n"
-                    "Usa `huella` (ya viene en el starter): una huella por fila con `json.dumps(fila, sort_keys=True)`, unelas en un solo texto (ordenadas si `ignorar_orden`) y devuelve la huella de ese texto."
+                    "Usa `huella` (ya viene en el starter): una huella por fila con `json.dumps(fila, sort_keys=True)`, únelas en un solo texto (ordenadas si `ignorar_orden`) y devuelve la huella de ese texto."
                 ),
                 starter_code=(
                     "import hashlib\n"
@@ -35949,14 +35949,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def huella_datos(filas, ignorar_orden=False):\n"
-                    "    # TODO: una huella por fila en formato canonico\n"
+                    "    # TODO: una huella por fila en formato canónico\n"
                     "    # TODO: si ignorar_orden, ordenarlas; unirlas y devolver la huella del conjunto\n"
                     "    pass\n"
                 ),
                 hints=[
                     "huellas = [huella(json.dumps(fila, sort_keys=True)) for fila in filas]",
-                    "Un set perderia las filas repetidas: ordena con sorted(huellas), no conviertas en set.",
-                    "return huella(''.join(huellas)) despues de ordenar o no segun ignorar_orden.",
+                    "Un set perdería las filas repetidas: ordena con sorted(huellas), no conviertas en set.",
+                    "return huella(''.join(huellas)) después de ordenar o no según ignorar_orden.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -35972,7 +35972,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el orden de las filas segun ignorar_orden",
+                        "name": "el orden de las filas según ignorar_orden",
                         "code": (
                             "a = [{'pedido': 1}, {'pedido': 2}, {'pedido': 3}]\n"
                             "b = [{'pedido': 3}, {'pedido': 1}, {'pedido': 2}]\n"
@@ -35995,7 +35995,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Explicar por que cambio un resultado",
+                title="Explicar por qué cambió un resultado",
                 description="Comparar dos manifiestos y listar las causas posibles.",
                 instructions=(
                     "Un manifiesto tiene esta forma:\n"
@@ -36005,14 +36005,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     " 'semilla': ..., 'entorno': {'python': '3.12', 'numpy': '2.0.2', ...}, 'metricas': {...}}\n"
                     "```\n"
                     "\n"
-                    "Implementa `diferencias(antes, despues)` que devuelva una **lista de textos** con lo que cambio, en este orden:\n"
+                    "Implementa `diferencias(antes, despues)` que devuelva una **lista de textos** con lo que cambió, en este orden:\n"
                     "\n"
-                    "1. `'datos'` si cambio la huella de los datos;\n"
-                    "2. `'config'` si cambio la huella de la configuracion;\n"
-                    "3. `'semilla'` si cambio la semilla;\n"
-                    "4. una entrada `'entorno: <paquete> <antes> -> <despues>'` por cada paquete con otra version, en orden alfabetico de paquete. Si un paquete falta en uno de los dos, su version se escribe `ausente`.\n"
+                    "1. `'datos'` si cambió la huella de los datos;\n"
+                    "2. `'config'` si cambió la huella de la configuración;\n"
+                    "3. `'semilla'` si cambió la semilla;\n"
+                    "4. una entrada `'entorno: <paquete> <antes> -> <despues>'` por cada paquete con otra versión, en orden alfabético de paquete. Si un paquete falta en uno de los dos, su versión se escribe `ausente`.\n"
                     "\n"
-                    "Las `metricas` no son una causa: no aparecen nunca. Si no cambio nada, devuelve `[]`.\n"
+                    "Las `metricas` no son una causa: no aparecen nunca. Si no cambió nada, devuelve `[]`.\n"
                     "\n"
                     "Ejemplo: `['datos', 'entorno: numpy 1.26.4 -> 2.0.2', 'entorno: sklearn ausente -> 1.5.0']`"
                 ),
@@ -36020,20 +36020,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "def diferencias(antes, despues):\n"
                     "    cambios = []\n"
                     "    # TODO: 'datos', 'config' y 'semilla', en ese orden\n"
-                    "    # TODO: paquetes del entorno (union de claves, orden alfabetico, 'ausente' si falta)\n"
+                    "    # TODO: paquetes del entorno (unión de claves, orden alfabético, 'ausente' si falta)\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Compara antes['datos']['huella'] con despues['datos']['huella']; igual con config.",
-                    "La union de paquetes: sorted(set(antes['entorno']) | set(despues['entorno'])).",
-                    "antes['entorno'].get(paquete, 'ausente') da la version o 'ausente'.",
+                    "La unión de paquetes: sorted(set(antes['entorno']) | set(despues['entorno'])).",
+                    "antes['entorno'].get(paquete, 'ausente') da la versión o 'ausente'.",
                     "cambios.append(f'entorno: {paquete} {va} -> {vd}') solo si va != vd; al final return cambios.",
                 ],
                 difficulty="hard",
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "nada cambia salvo las metricas",
+                        "name": "nada cambia salvo las métricas",
                         "code": (
                             "m = {'datos': {'huella': 'aaa', 'filas': 10}, 'config': {'huella': 'ccc', 'valores': {}},\n"
                             "     'semilla': 1, 'entorno': {'numpy': '2.0.2'}, 'metricas': {'accuracy': 0.9}}\n"
@@ -36083,10 +36083,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Ejecutar un experimento reproducible",
                 description="Dividir, entrenar y devolver el manifiesto con su identificador.",
                 instructions=(
-                    "Implementa `ejecutar_experimento(filas, config, semilla, entrenar_fn, entorno)`. `entrenar_fn(train, test, config)` es una funcion que entrena y devuelve un diccionario de metricas. Las funciones `huella`, `huella_config`, `huella_datos` y `dividir` ya vienen escritas.\n"
+                    "Implementa `ejecutar_experimento(filas, config, semilla, entrenar_fn, entorno)`. `entrenar_fn(train, test, config)` es una función que entrena y devuelve un diccionario de métricas. Las funciones `huella`, `huella_config`, `huella_datos` y `dividir` ya vienen escritas.\n"
                     "\n"
                     "1. Divide con `dividir(filas, config['fraccion_test'], semilla)`.\n"
-                    "2. Llama a `entrenar_fn(train, test, config)` y guarda sus metricas.\n"
+                    "2. Llama a `entrenar_fn(train, test, config)` y guarda sus métricas.\n"
                     "3. Construye el manifiesto:\n"
                     "\n"
                     "```\n"
@@ -36097,7 +36097,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     " 'metricas': metricas}\n"
                     "```\n"
                     "\n"
-                    "4. Anadele `'id'`: la `huella_config` de un diccionario con **solo** `datos`, `config`, `semilla` y `entorno` del manifiesto. Las metricas no forman parte del id: dos ejecuciones con la misma receta tienen el mismo id aunque el resultado cambie.\n"
+                    "4. Añádele `'id'`: la `huella_config` de un diccionario con **solo** `datos`, `config`, `semilla` y `entorno` del manifiesto. Las métricas no forman parte del id: dos ejecuciones con la misma receta tienen el mismo id aunque el resultado cambie.\n"
                     "\n"
                     "Devuelve el manifiesto."
                 ),
@@ -36135,7 +36135,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "train, test = dividir(filas, config['fraccion_test'], semilla); metricas = entrenar_fn(train, test, config)",
-                    "dict(entorno) crea una copia: si quien llama cambia su diccionario despues, el manifiesto no se entera.",
+                    "dict(entorno) crea una copia: si quien llama cambia su diccionario después, el manifiesto no se entera.",
                     "receta = {k: manifiesto[k] for k in ('datos', 'config', 'semilla', 'entorno')}",
                     "manifiesto['id'] = huella_config(receta) y return manifiesto.",
                 ],
@@ -36143,7 +36143,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "entrena con la division reproducible",
+                        "name": "entrena con la división reproducible",
                         "code": (
                             "filas = [{'pedido': i, 'devuelto': i % 3 == 0} for i in range(20)]\n"
                             "config = {'modelo': 'arbol', 'max_depth': 3, 'fraccion_test': 0.25}\n"
@@ -36176,7 +36176,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el id depende de la receta, no de las metricas",
+                        "name": "el id depende de la receta, no de las métricas",
                         "code": (
                             "filas = [{'pedido': i} for i in range(8)]\n"
                             "config = {'max_depth': 2, 'fraccion_test': 0.25}\n"
@@ -36211,54 +36211,54 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="MLOps 2 · Seguimiento de experimentos y registro de modelos",
         description=(
-            "Lo que hace MLflow, desde cero: runs con parametros y metricas en JSON "
-            "Lines, eleccion del mejor run, modelo guardado con checksum y un registro "
+            "Lo que hace MLflow, desde cero: runs con parámetros y métricas en JSON "
+            "Lines, elección del mejor run, modelo guardado con checksum y un registro "
             "de versiones con etapas y rollback."
         ),
         content=(
             "# MLOps 2: seguimiento de experimentos y registro de modelos\n"
             "\n"
-            "En MLOps 1 cada experimento dejaba un manifiesto. Pero nadie entrena una sola vez: se prueban decenas de configuraciones, unas fallan, otras empatan, y al final hay que decidir **cual se despliega** y poder decir **de donde salio**. Esta leccion construye, desde cero, lo que hacen herramientas como MLflow: un registro de runs, la eleccion del mejor, el modelo guardado con su checksum y un registro de versiones con etapas.\n"
+            "En MLOps 1 cada experimento dejaba un manifiesto. Pero nadie entrena una sola vez: se prueban decenas de configuraciones, unas fallan, otras empatan, y al final hay que decidir **cuál se despliega** y poder decir **de donde salió**. Esta lección construye, desde cero, lo que hacen herramientas como MLflow: un registro de runs, la elección del mejor, el modelo guardado con su checksum y un registro de versiones con etapas.\n"
             "\n"
-            "## Por que registrar cada experimento\n"
+            "## Por qué registrar cada experimento\n"
             "\n"
-            "Nebula probo la semana pasada treinta configuraciones de su modelo de devoluciones. Hoy toca desplegar y aparecen las preguntas:\n"
+            "Nebula probó la semana pasada treinta configuraciones de su modelo de devoluciones. Hoy toca desplegar y aparecen las preguntas:\n"
             "\n"
-            "1. **¿Cual era la buena?** El AUC de 0.86 esta en un mensaje de chat, sin los parametros que lo produjeron.\n"
-            "2. **¿Donde esta ese modelo?** Hay tres archivos `modelo_final.pkl`, `modelo_final2.pkl` y `modelo_bueno.pkl`.\n"
-            "3. **¿Que hay en produccion ahora?** Y si el nuevo falla, ¿a cual se vuelve?\n"
+            "1. **¿Cuál era la buena?** El AUC de 0.86 está en un mensaje de chat, sin los parámetros que lo produjeron.\n"
+            "2. **¿Dónde está ese modelo?** Hay tres archivos `modelo_final.pkl`, `modelo_final2.pkl` y `modelo_bueno.pkl`.\n"
+            "3. **¿Qué hay en producción ahora?** Y si el nuevo falla, ¿a cuál se vuelve?\n"
             "\n"
-            "Todo eso se resuelve anotando cada run en el momento en que ocurre, no reconstruyendolo despues. Al terminar tendras una funcion que entrena varios candidatos, registra cada run, elige el mejor, guarda su modelo con checksum y lo deja como version en el registro.\n"
+            "Todo eso se resuelve anotando cada run en el momento en que ocurre, no reconstruyéndolo después. Al terminar tendrás una función que entrena varios candidatos, registra cada run, elige el mejor, guarda su modelo con checksum y lo deja como versión en el registro.\n"
             "\n"
-            "## Un run: parametros y metricas\n"
+            "## Un run: parámetros y métricas\n"
             "\n"
-            "Un **run** es una ejecucion de entrenamiento. Los **parametros** se fijan al empezar (la configuracion); las **metricas** se van anotando mientras entrena. Se guarda el historial completo, para ver la curva, y el ultimo valor, para comparar runs rapido.\n"
+            "Un **run** es una ejecución de entrenamiento. Los **parámetros** se fijan al empezar (la configuración); las **métricas** se van anotando mientras entrena. Se guarda el historial completo, para ver la curva, y el último valor, para comparar runs rápido.\n"
             "\n"
             "```python\n"
             "def nuevo_run(run_id, params):\n"
-            "    return {'id': run_id, 'params': dict(params),                   # la configuracion, copiada\n"
+            "    return {'id': run_id, 'params': dict(params),                   # la configuración, copiada\n"
             "            'metricas': {}, 'historial': {}, 'estado': 'en_curso'}  # se rellenan durante el entrenamiento\n"
             "\n"
             "def registrar_metrica(run, nombre, valor, paso):\n"
             "    run['historial'].setdefault(nombre, []).append([paso, valor])   # la curva completa, paso a paso\n"
-            "    run['metricas'][nombre] = valor                                 # y el ultimo valor, para comparar\n"
+            "    run['metricas'][nombre] = valor                                 # y el último valor, para comparar\n"
             "\n"
-            "run = nuevo_run('run-1', {'max_depth': 4, 'lr': 0.1})               # parametros: al empezar\n"
-            "for paso, perdida in enumerate([0.9, 0.6, 0.45]):                   # tres epocas de entrenamiento\n"
+            "run = nuevo_run('run-1', {'max_depth': 4, 'lr': 0.1})               # parámetros: al empezar\n"
+            "for paso, perdida in enumerate([0.9, 0.6, 0.45]):                   # tres épocas de entrenamiento\n"
             "    registrar_metrica(run, 'perdida', perdida, paso)                # metricas: sobre la marcha\n"
-            "run['estado'] = 'terminado'                                         # sin esto, un run que fallo parece valido\n"
+            "run['estado'] = 'terminado'                                         # sin esto, un run que fallo parece válido\n"
             "print(run['metricas'])                                              # {'perdida': 0.45}\n"
             "print(run['historial']['perdida'])                                  # [[0, 0.9], [1, 0.6], [2, 0.45]]\n"
             "```\n"
             "\n"
-            "`setdefault(nombre, [])` devuelve la lista de esa metrica y, si todavia no existia, la crea vacia. Los pares van como **listas** `[paso, valor]` y no como tuplas: al guardarlos en JSON las tuplas vuelven convertidas en listas, y un run leido del disco dejaria de ser igual al original.\n"
+            "`setdefault(nombre, [])` devuelve la lista de esa métrica y, si todavía no existía, la crea vacía. Los pares van como **listas** `[paso, valor]` y no como tuplas: al guardarlos en JSON las tuplas vuelven convertidas en listas, y un run leído del disco dejaría de ser igual al original.\n"
             "\n"
             "## Los runs en disco: JSON Lines\n"
             "\n"
-            "Los runs se guardan en un archivo **JSON Lines**: un objeto JSON por linea. Anadir un run es escribir una linea al final, sin leer ni reescribir el resto, y si el proceso muere a mitad solo se pierde la ultima linea.\n"
+            "Los runs se guardan en un archivo **JSON Lines**: un objeto JSON por línea. Añadir un run es escribir una línea al final, sin leer ni reescribir el resto, y si el proceso muere a mitad solo se pierde la última línea.\n"
             "\n"
             "```python\n"
-            "import json                                                         # un run por linea, en JSON\n"
+            "import json                                                         # un run por línea, en JSON\n"
             "from pathlib import Path                                            # rutas y archivos\n"
             "\n"
             "ruta = Path('runs.jsonl')                                           # la extension habitual de JSON Lines\n"
@@ -36266,51 +36266,51 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "def guardar_run(run, ruta):\n"
             "    with open(ruta, 'a', encoding='utf-8') as f:                    # 'a': anadir al final, nunca reescribir\n"
-            "        f.write(json.dumps(run) + '\\n')                             # una linea por run\n"
+            "        f.write(json.dumps(run) + '\\n')                             # una línea por run\n"
             "\n"
             "def leer_runs(ruta):\n"
-            "    if not Path(ruta).exists():                                     # todavia no hay experimentos\n"
+            "    if not Path(ruta).exists():                                     # todavía no hay experimentos\n"
             "        return []\n"
-            "    lineas = Path(ruta).read_text(encoding='utf-8').splitlines()    # una linea, un run\n"
-            "    return [json.loads(linea) for linea in lineas if linea.strip()] # las lineas vacias no son runs\n"
+            "    lineas = Path(ruta).read_text(encoding='utf-8').splitlines()    # una línea, un run\n"
+            "    return [json.loads(linea) for linea in lineas if linea.strip()] # las líneas vacías no son runs\n"
             "\n"
             "guardar_run({'id': 'run-1', 'metricas': {'auc': 0.81}}, ruta)       # primer experimento\n"
-            "guardar_run({'id': 'run-2', 'metricas': {'auc': 0.86}}, ruta)       # segundo, en otra linea\n"
+            "guardar_run({'id': 'run-2', 'metricas': {'auc': 0.86}}, ruta)       # segundo, en otra línea\n"
             "print([r['id'] for r in leer_runs(ruta)])                           # ['run-1', 'run-2']\n"
             "print(leer_runs('no_existe.jsonl'))                                 # []: sin archivo no hay runs, no un error\n"
             "```\n"
             "\n"
             "## Elegir el mejor run\n"
             "\n"
-            "Comparar runs parece un `max`, pero antes hay que decidir **cuales son comparables**: un run que fallo a mitad puede tener una metrica espectacular de una epoca a medias, y uno que no midio la metrica no se puede ordenar.\n"
+            "Comparar runs parece un `max`, pero antes hay que decidir **cuáles son comparables**: un run que falló a mitad puede tener una métrica espectacular de una época a medias, y uno que no midió la métrica no se puede ordenar.\n"
             "\n"
             "```python\n"
             "runs = [\n"
             "    {'id': 'run-1', 'estado': 'terminado', 'metricas': {'auc': 0.81}},\n"
             "    {'id': 'run-2', 'estado': 'fallido', 'metricas': {'auc': 0.95}},     # fallo a mitad: su auc no vale\n"
             "    {'id': 'run-3', 'estado': 'terminado', 'metricas': {'auc': 0.86}},\n"
-            "    {'id': 'run-4', 'estado': 'terminado', 'metricas': {'perdida': 0.3}},  # no midio auc\n"
+            "    {'id': 'run-4', 'estado': 'terminado', 'metricas': {'perdida': 0.3}},  # no midió auc\n"
             "]\n"
             "validos = [r for r in runs if r['estado'] == 'terminado' and 'auc' in r['metricas']]  # solo los comparables\n"
             "mejor = max(validos, key=lambda r: r['metricas']['auc'])           # el de mayor auc\n"
             "print(mejor['id'])                                                  # run-3 (no run-2, que fallo)\n"
-            "peor = min(validos, key=lambda r: r['metricas']['auc'])             # para una perdida, gana el minimo\n"
+            "peor = min(validos, key=lambda r: r['metricas']['auc'])             # para una pérdida, gana el mínimo\n"
             "print(peor['id'])                                                   # run-1\n"
             "print(max([], key=len, default=None))                               # None: sin candidatos, sin error\n"
             "```\n"
             "\n"
-            "`key=lambda r: ...` le dice a `max` que numero comparar de cada run. Si dos runs empatan, `max` y `min` devuelven **el primero** que aparece: con los runs en orden de ejecucion, gana el mas antiguo, que es un desempate estable.\n"
+            "`key=lambda r: ...` le dice a `max` qué número comparar de cada run. Si dos runs empatan, `max` y `min` devuelven **el primero** que aparece: con los runs en orden de ejecución, gana el más antiguo, que es un desempate estable.\n"
             "\n"
             "## Guardar el modelo con su checksum\n"
             "\n"
-            "El modelo entrenado es un objeto de Python. `pickle` lo convierte en bytes para guardarlo, y un **checksum** SHA-256 de esos bytes permite comprobar, antes de cargarlo, que el archivo es exactamente el que se registro.\n"
+            "El modelo entrenado es un objeto de Python. `pickle` lo convierte en bytes para guardarlo, y un **checksum** SHA-256 de esos bytes permite comprobar, antes de cargarlo, que el archivo es exactamente el que se registró.\n"
             "\n"
             "```python\n"
             "import hashlib                                                      # checksum del artefacto\n"
             "import pickle                                                       # objetos de Python <-> bytes\n"
             "from pathlib import Path                                            # para escribir y leer bytes\n"
             "\n"
-            "modelo = {'tipo': 'umbral', 'columna': 'importe', 'umbral': 120.0}  # un \"modelo\" minimo\n"
+            "modelo = {'tipo': 'umbral', 'columna': 'importe', 'umbral': 120.0}  # un \"modelo\" mínimo\n"
             "datos = pickle.dumps(modelo)                                        # objeto -> bytes\n"
             "checksum = hashlib.sha256(datos).hexdigest()                        # huella de esos bytes exactos\n"
             "ruta = Path('modelo-run-3.pkl')                                     # el artefacto del run-3\n"
@@ -36324,17 +36324,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(hashlib.sha256(ruta.read_bytes()).hexdigest() == checksum)    # False: este archivo no se carga\n"
             "```\n"
             "\n"
-            "La comprobacion va **antes** de `pickle.loads`, nunca despues: cargar un pickle ejecuta el codigo que el archivo indique. Un `.pkl` de origen desconocido o alterado no se abre.\n"
+            "La comprobación va **antes** de `pickle.loads`, nunca después: cargar un pickle ejecuta el código que el archivo indique. Un `.pkl` de origen desconocido o alterado no se abre.\n"
             "\n"
             "## El registro de modelos: versiones y etapas\n"
             "\n"
-            "El **registro** asigna a cada modelo una lista de versiones numeradas. Cada version apunta al run que la produjo y a su checksum, y tiene una **etapa**: `staging` (en pruebas), `production` (sirviendo) o `archivado`. Solo una version puede estar en produccion a la vez.\n"
+            "El **registro** asigna a cada modelo una lista de versiones numeradas. Cada versión apunta al run que la produjo y a su checksum, y tiene una **etapa**: `staging` (en pruebas), `production` (sirviendo) o `archivado`. Solo una versión puede estar en producción a la vez.\n"
             "\n"
             "```python\n"
             "registro = {}                                                       # nombre del modelo -> lista de versiones\n"
             "\n"
             "def registrar_version(registro, nombre, run_id, checksum):\n"
-            "    versiones = registro.setdefault(nombre, [])                     # la primera vez, lista vacia\n"
+            "    versiones = registro.setdefault(nombre, [])                     # la primera vez, lista vacía\n"
             "    entrada = {'version': len(versiones) + 1, 'run_id': run_id,     # numeradas desde 1\n"
             "               'checksum': checksum, 'etapa': 'ninguna'}            # nace sin etapa\n"
             "    versiones.append(entrada)                                       # las versiones nunca se borran\n"
@@ -36345,34 +36345,34 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        for v in registro[nombre]:\n"
             "            if v['etapa'] == 'production':\n"
             "                v['etapa'] = 'archivado'                            # la anterior se archiva, no se borra\n"
-            "    registro[nombre][version - 1]['etapa'] = etapa                  # la version N esta en la posicion N-1\n"
+            "    registro[nombre][version - 1]['etapa'] = etapa                  # la versión N está en la posición N-1\n"
             "\n"
             "registrar_version(registro, 'devoluciones', 'run-1', 'aa11')        # v1\n"
             "registrar_version(registro, 'devoluciones', 'run-3', 'bb22')        # v2\n"
             "promover(registro, 'devoluciones', 1, 'production')                 # v1 sirve\n"
             "promover(registro, 'devoluciones', 2, 'production')                 # v2 la sustituye\n"
             "print([(v['version'], v['etapa']) for v in registro['devoluciones']])  # [(1, 'archivado'), (2, 'production')]\n"
-            "promover(registro, 'devoluciones', 1, 'production')                 # rollback: la v2 falla en produccion\n"
+            "promover(registro, 'devoluciones', 1, 'production')                 # rollback: la v2 falla en producción\n"
             "print([(v['version'], v['etapa']) for v in registro['devoluciones']])  # [(1, 'production'), (2, 'archivado')]\n"
             "```\n"
             "\n"
-            'Como nada se borra, volver atras (**rollback**) es promover otra vez una version anterior: el checksum y el run siguen ahi. Por eso el registro guarda referencias (run y checksum) y no solo "el modelo actual".\n'
+            'Como nada se borra, volver atrás (**rollback**) es promover otra vez una versión anterior: el checksum y el run siguen ahí. Por eso el registro guarda referencias (run y checksum) y no solo "el modelo actual".\n'
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Anotar solo el mejor resultado.** Si solo se guarda el run ganador no se puede saber cuantas configuraciones se probaron ni si la mejora es real o suerte. Se registra cada run, tambien los que fallan, con su estado.\n"
-            "- **Comparar runs que no terminaron.** Un run que se corto en la epoca 3 puede tener una metrica que no significa nada, y `max` lo eligira encantado. Filtra por `estado == 'terminado'` y por que la metrica exista antes de comparar.\n"
-            "- **Guardar tuplas en lo que ira a JSON.** `json.dumps((0, 0.9))` escribe `[0, 0.9]` y al leerlo vuelve una lista: el run leido ya no es igual al original. Usa listas desde el principio.\n"
+            "- **Anotar solo el mejor resultado.** Si solo se guarda el run ganador no se puede saber cuántas configuraciones se probaron ni si la mejora es real o suerte. Se registra cada run, también los que fallan, con su estado.\n"
+            "- **Comparar runs que no terminaron.** Un run que se cortó en la época 3 puede tener una métrica que no significa nada, y `max` lo eligirá encantado. Filtra por `estado == 'terminado'` y por qué la métrica exista antes de comparar.\n"
+            "- **Guardar tuplas en lo que ira a JSON.** `json.dumps((0, 0.9))` escribe `[0, 0.9]` y al leerlo vuelve una lista: el run leído ya no es igual al original. Usa listas desde el principio.\n"
             "- **Cargar un pickle sin comprobar el checksum.** `pickle.loads` ejecuta instrucciones del archivo; uno alterado puede hacer cualquier cosa. Compara el SHA-256 **antes** de cargar y lanza un error si no coincide.\n"
-            '- **Sobrescribir la version en produccion.** Si "desplegar" es reemplazar `modelo.pkl`, el anterior desaparece y no hay rollback. Registra versiones nuevas y cambia etapas.\n'
+            '- **Sobrescribir la versión en producción.** Si "desplegar" es reemplazar `modelo.pkl`, el anterior desaparece y no hay rollback. Registra versiones nuevas y cambia etapas.\n'
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Run**: parametros al empezar, metricas con `registrar_metrica` (historial y ultimo valor) y un estado que dice si termino.\n"
-            "- **JSON Lines**: un run por linea, `open(ruta, 'a')` para anadir y `json.loads` por linea para leer; sin archivo, lista vacia.\n"
+            "- **Run**: parámetros al empezar, métricas con `registrar_metrica` (historial y último valor) y un estado que dice si terminó.\n"
+            "- **JSON Lines**: un run por línea, `open(ruta, 'a')` para añadir y `json.loads` por línea para leer; sin archivo, lista vacía.\n"
             "- **Mejor run**: filtrar los comparables y `max`/`min` con `key=lambda`; en empate gana el primero.\n"
             "- **Artefacto con checksum**: `pickle.dumps` + `hashlib.sha256`; comprobar el checksum antes de `pickle.loads`.\n"
-            "- **Registro de modelos**: versiones numeradas que apuntan a run y checksum, etapas `staging`/`production`/`archivado`, una sola en produccion y rollback promoviendo una anterior.\n"
+            "- **Registro de modelos**: versiones numeradas que apuntan a run y checksum, etapas `staging`/`production`/`archivado`, una sola en producción y rollback promoviendo una anterior.\n"
         ),
         difficulty="intermediate",
         category="mlops",
@@ -36384,15 +36384,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
         exercises=[
             ExerciseTemplate(
-                title="Anotar una metrica",
-                description="Guardar el historial de una metrica y su ultimo valor.",
+                title="Anotar una métrica",
+                description="Guardar el historial de una métrica y su último valor.",
                 instructions=(
                     "Un run es un diccionario con, entre otras, las claves `'metricas'` y `'historial'` (ambas diccionarios).\n"
                     "\n"
                     "Implementa `registrar_metrica(run, nombre, valor, paso)` que modifique el run:\n"
                     "\n"
-                    "- anade `[paso, valor]` (una **lista**) al final de `run['historial'][nombre]`, creando la lista si no existia;\n"
-                    "- guarda `valor` como ultimo valor en `run['metricas'][nombre]`.\n"
+                    "- añade `[paso, valor]` (una **lista**) al final de `run['historial'][nombre]`, creando la lista si no existía;\n"
+                    "- guarda `valor` como último valor en `run['metricas'][nombre]`.\n"
                     "\n"
                     "No devuelve nada.\n"
                     "\n"
@@ -36400,19 +36400,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 starter_code=(
                     "def registrar_metrica(run, nombre, valor, paso):\n"
-                    "    # TODO: anadir [paso, valor] al historial de la metrica\n"
-                    "    # TODO: guardar el ultimo valor en run['metricas']\n"
+                    "    # TODO: anadir [paso, valor] al historial de la métrica\n"
+                    "    # TODO: guardar el último valor en run['metricas']\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "run['historial'].setdefault(nombre, []) devuelve la lista de la metrica, creandola si hace falta.",
-                    "Encadena .append([paso, valor]) y despues run['metricas'][nombre] = valor.",
+                    "run['historial'].setdefault(nombre, []) devuelve la lista de la métrica, creándola si hace falta.",
+                    "Encadena .append([paso, valor]) y después run['metricas'][nombre] = valor.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "historial y ultimo valor",
+                        "name": "historial y último valor",
                         "code": (
                             "run = {'id': 'run-1', 'params': {}, 'metricas': {}, 'historial': {}, 'estado': 'en_curso'}\n"
                             "for paso, v in enumerate([0.9, 0.6, 0.45]):\n"
@@ -36422,7 +36422,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "varias metricas y sobrevive a JSON",
+                        "name": "varias métricas y sobrevive a JSON",
                         "code": (
                             "import json\n"
                             "run = {'id': 'run-1', 'params': {}, 'metricas': {}, 'historial': {}, 'estado': 'en_curso'}\n"
@@ -36440,13 +36440,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Leer el registro de runs",
                 description="Un archivo JSON Lines de vuelta a una lista de runs.",
                 instructions=(
-                    "Implementa `leer_runs(ruta)` que lea un archivo **JSON Lines** (un objeto JSON por linea) y devuelva la lista de runs en el orden del archivo.\n"
+                    "Implementa `leer_runs(ruta)` que lea un archivo **JSON Lines** (un objeto JSON por línea) y devuelva la lista de runs en el orden del archivo.\n"
                     "\n"
                     "- `ruta` puede ser un `str` o un `Path`.\n"
-                    "- Si el archivo no existe, devuelve `[]` (todavia no hay experimentos, no es un error).\n"
-                    "- Las lineas vacias o solo con espacios se ignoran.\n"
+                    "- Si el archivo no existe, devuelve `[]` (todavía no hay experimentos, no es un error).\n"
+                    "- Las líneas vacías o solo con espacios se ignoran.\n"
                     "\n"
-                    "Ejemplo: un archivo con las lineas `{\"id\": \"run-1\"}` y `{\"id\": \"run-2\"}` → `[{'id': 'run-1'}, {'id': 'run-2'}]`"
+                    "Ejemplo: un archivo con las líneas `{\"id\": \"run-1\"}` y `{\"id\": \"run-2\"}` → `[{'id': 'run-1'}, {'id': 'run-2'}]`"
                 ),
                 starter_code=(
                     "import json\n"
@@ -36455,18 +36455,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def leer_runs(ruta):\n"
                     "    # TODO: si no existe -> []\n"
-                    "    # TODO: json.loads de cada linea que no este vacia\n"
+                    "    # TODO: json.loads de cada línea que no este vacía\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "Path(ruta) acepta tanto un str como un Path; .exists() dice si el archivo esta.",
-                    "Path(ruta).read_text(encoding='utf-8').splitlines() da las lineas; linea.strip() es '' si esta vacia.",
+                    "Path(ruta) acepta tanto un str como un Path; .exists() dice si el archivo está.",
+                    "Path(ruta).read_text(encoding='utf-8').splitlines() da las líneas; linea.strip() es '' si está vacía.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "lee los runs en orden e ignora lineas vacias",
+                        "name": "lee los runs en orden e ignora líneas vacías",
                         "code": (
                             "import json\n"
                             "from pathlib import Path\n"
@@ -36476,12 +36476,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "                + json.dumps({'id': 'run-2', 'metricas': {}}) + '\\n', encoding='utf-8')\n"
                             "r = leer_runs(ruta)\n"
                             "assert r == [{'id': 'run-1', 'metricas': {'auc': 0.8}}, {'id': 'run-2', 'metricas': {}}], r\n"
-                            "assert leer_runs(str(ruta)) == r, 'tambien con la ruta como str'\n"
+                            "assert leer_runs(str(ruta)) == r, 'también con la ruta como str'\n"
                             "ruta.unlink()\n"
                         ),
                     },
                     {
-                        "name": "sin archivo, lista vacia",
+                        "name": "sin archivo, lista vacía",
                         "code": (
                             "from pathlib import Path\n"
                             "Path('runs_que_no_existen.jsonl').unlink(missing_ok=True)\n"
@@ -36493,14 +36493,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Elegir el mejor run",
-                description="Solo runs terminados que midieron la metrica; en empate, el primero.",
+                description="Solo runs terminados que midieron la métrica; en empate, el primero.",
                 instructions=(
                     "Implementa `mejor_run(runs, metrica, mayor_es_mejor=True)` que devuelva el run con el mejor valor de `metrica` en `run['metricas']`:\n"
                     "\n"
-                    "- solo cuentan los runs con `estado == 'terminado'` **y** que tengan esa metrica;\n"
-                    "- con `mayor_es_mejor=True` gana el mayor; con `False`, el menor (para perdidas o errores);\n"
+                    "- solo cuentan los runs con `estado == 'terminado'` **y** que tengan esa métrica;\n"
+                    "- con `mayor_es_mejor=True` gana el mayor; con `False`, el menor (para pérdidas o errores);\n"
                     "- si empatan, gana el que aparece **antes** en la lista;\n"
-                    "- si no hay ninguno valido, devuelve `None`.\n"
+                    "- si no hay ninguno válido, devuelve `None`.\n"
                     "\n"
                     "Devuelve el diccionario del run, no su id."
                 ),
@@ -36512,14 +36512,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ),
                 hints=[
                     "validos = [r for r in runs if r['estado'] == 'terminado' and metrica in r['metricas']]",
-                    "Si validos esta vacio, return None antes de llamar a max o min.",
+                    "Si válidos está vacío, return None antes de llamar a max o min.",
                     "elegir = max if mayor_es_mejor else min; return elegir(validos, key=lambda r: r['metricas'][metrica]) (en empate ambos devuelven el primero).",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "ignora runs fallidos y sin la metrica",
+                        "name": "ignora runs fallidos y sin la métrica",
                         "code": (
                             "runs = [\n"
                             "    {'id': 'a', 'estado': 'terminado', 'metricas': {'auc': 0.81}},\n"
@@ -36647,16 +36647,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Registro de modelos con etapas",
-                description="Versiones numeradas, una sola en produccion y rollback.",
+                description="Versiones numeradas, una sola en producción y rollback.",
                 instructions=(
                     "El registro es un diccionario `nombre -> lista de versiones`. Implementa:\n"
                     "\n"
-                    "- `registrar_version(registro, nombre, run_id, checksum)`: anade y devuelve `{'version': N, 'run_id': run_id, 'checksum': checksum, 'etapa': 'ninguna'}`, con `N` = 1 para la primera version de ese nombre, 2 para la segunda...\n"
-                    "- `promover(registro, nombre, version, etapa)`: cambia la etapa de esa version y la devuelve.\n"
+                    "- `registrar_version(registro, nombre, run_id, checksum)`: añade y devuelve `{'version': N, 'run_id': run_id, 'checksum': checksum, 'etapa': 'ninguna'}`, con `N` = 1 para la primera versión de ese nombre, 2 para la segunda...\n"
+                    "- `promover(registro, nombre, version, etapa)`: cambia la etapa de esa versión y la devuelve.\n"
                     "  - `etapa` tiene que ser `'staging'`, `'production'` o `'archivado'`; si no, `ValueError`.\n"
-                    "  - Si el nombre o la version no existen, `KeyError`.\n"
-                    "  - Al promover a `'production'`, la version que estuviera en produccion pasa a `'archivado'` (las de `staging` no se tocan).\n"
-                    "- `en_produccion(registro, nombre)`: la version en produccion, o `None` si no hay (o el nombre no existe)."
+                    "  - Si el nombre o la versión no existen, `KeyError`.\n"
+                    "  - Al promover a `'production'`, la versión que estuviera en producción pasa a `'archivado'` (las de `staging` no se tocan).\n"
+                    "- `en_produccion(registro, nombre)`: la versión en producción, o `None` si no hay (o el nombre no existe)."
                 ),
                 starter_code=(
                     "ETAPAS = ('staging', 'production', 'archivado')\n"
@@ -36678,9 +36678,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "registro.setdefault(nombre, []) crea la lista la primera vez; la version es len(versiones) + 1.",
+                    "registro.setdefault(nombre, []) crea la lista la primera vez; la versión es len(versiones) + 1.",
                     "if etapa not in ETAPAS: raise ValueError(...). registro[nombre] ya lanza KeyError si el nombre no existe.",
-                    "Busca la version con un bucle; si no aparece, raise KeyError(version). Comprueba que existe antes de archivar la anterior.",
+                    "Busca la versión con un bucle; si no aparece, raise KeyError(version). Comprueba que existe antes de archivar la anterior.",
                     "en_produccion: recorre registro.get(nombre, []) y devuelve la que tenga etapa 'production'; al final, return None.",
                 ],
                 difficulty="hard",
@@ -36699,7 +36699,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "una sola version en produccion y rollback",
+                        "name": "una sola versión en producción y rollback",
                         "code": (
                             "registro = {}\n"
                             "for run in ('run-1', 'run-2', 'run-3'):\n"
@@ -36728,11 +36728,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "        pass\n"
                             "    else:\n"
                             "        raise AssertionError(f'{args} deberia lanzar {error.__name__}')\n"
-                            "assert registro['m'][0]['etapa'] == 'production', 'un error no puede archivar la version en produccion'\n"
+                            "assert registro['m'][0]['etapa'] == 'production', 'un error no puede archivar la versión en producción'\n"
                         ),
                     },
                     {
-                        "name": "en_produccion sin version en produccion",
+                        "name": "en_produccion sin versión en produccion",
                         "code": (
                             "registro = {}\n"
                             "assert en_produccion(registro, 'm') is None\n"
@@ -36749,16 +36749,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 title="Del experimento al registro",
                 description="Entrenar candidatos, registrar runs, elegir, guardar y versionar.",
                 instructions=(
-                    "Implementa `experimentar(candidatos, entrenar_fn, metrica, minimo, registro, nombre, carpeta)`. `candidatos` es una lista de diccionarios de parametros y `entrenar_fn(params)` devuelve la tupla `(modelo, metricas)` (puede lanzar una excepcion si el entrenamiento falla). `nuevo_run`, `registrar_metrica`, `mejor_run`, `guardar_modelo` y `registrar_version` ya vienen escritas.\n"
+                    "Implementa `experimentar(candidatos, entrenar_fn, metrica, minimo, registro, nombre, carpeta)`. `candidatos` es una lista de diccionarios de parámetros y `entrenar_fn(params)` devuelve la tupla `(modelo, metricas)` (puede lanzar una excepción si el entrenamiento falla). `nuevo_run`, `registrar_metrica`, `mejor_run`, `guardar_modelo` y `registrar_version` ya vienen escritas.\n"
                     "\n"
                     "1. Para cada candidato, en orden, crea `nuevo_run(f'run-{i}', params)` con `i` desde 1. Entrena:\n"
-                    "   - si `entrenar_fn` lanza una excepcion, el run queda con `estado = 'fallido'` y se sigue con el siguiente;\n"
-                    "   - si no, anota cada metrica con `registrar_metrica(run, nombre, valor, 0)` y pon `estado = 'terminado'`.\n"
+                    "   - si `entrenar_fn` lanza una excepción, el run queda con `estado = 'fallido'` y se sigue con el siguiente;\n"
+                    "   - si no, anota cada métrica con `registrar_metrica(run, nombre, valor, 0)` y pon `estado = 'terminado'`.\n"
                     "2. Elige `mejor_run(runs, metrica)` (mayor es mejor).\n"
-                    "3. Si no hay mejor, o su metrica es menor que `minimo`, no se registra nada: devuelve `{'runs': runs, 'mejor': <id o None>, 'version': None}`.\n"
-                    "4. Si no, guarda su modelo en `Path(carpeta) / f'{run_id}.pkl'`, registra la version con ese checksum, ponla en etapa `'staging'` y devuelve `{'runs': runs, 'mejor': run_id, 'version': N}`.\n"
+                    "3. Si no hay mejor, o su métrica es menor que `minimo`, no se registra nada: devuelve `{'runs': runs, 'mejor': <id o None>, 'version': None}`.\n"
+                    "4. Si no, guarda su modelo en `Path(carpeta) / f'{run_id}.pkl'`, registra la versión con ese checksum, ponla en etapa `'staging'` y devuelve `{'runs': runs, 'mejor': run_id, 'version': N}`.\n"
                     "\n"
-                    "Nunca se promueve a produccion desde aqui: eso es otra decision (MLOps 5)."
+                    "Nunca se promueve a producción desde aquí: eso es otra decisión (MLOps 5)."
                 ),
                 starter_code=(
                     "import hashlib\n"
@@ -36807,7 +36807,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "for i, params in enumerate(candidatos, start=1): run = nuevo_run(f'run-{i}', params); runs.append(run)",
                     "try: modelo, metricas = entrenar_fn(params) / except Exception: run['estado'] = 'fallido'; continue",
-                    "Guarda modelos[run['id']] = modelo para recuperar despues el del mejor run.",
+                    "Guarda modelos[run['id']] = modelo para recuperar después el del mejor run.",
                     "checksum = guardar_modelo(modelos[mejor['id']], Path(carpeta) / f\"{mejor['id']}.pkl\"); entrada = registrar_version(...); entrada['etapa'] = 'staging'",
                 ],
                 difficulty="hard",
@@ -36851,7 +36851,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "por debajo del minimo no se registra nada",
+                        "name": "por debajo del mínimo no se registra nada",
                         "code": (
                             "import tempfile\n"
                             "from pathlib import Path\n"
@@ -36868,7 +36868,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "un segundo experimento crea la version 2",
+                        "name": "un segundo experimento crea la versión 2",
                         "code": (
                             "import tempfile\n"
                             "carpeta = tempfile.mkdtemp()\n"
@@ -36885,30 +36885,30 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="MLOps 3 · Servir un modelo: contrato de entrada y validacion",
+        title="MLOps 3 · Servir un modelo: contrato de entrada y validación",
         description=(
             "Poner el modelo a atender peticiones: el contrato de entrada como "
-            "esquema, validacion que acumula todos los errores, vector de "
-            "caracteristicas en el orden del entrenamiento y respuestas 200/422/500/503."
+            "esquema, validación que acumula todos los errores, vector de "
+            "características en el orden del entrenamiento y respuestas 200/422/500/503."
         ),
         content=(
-            "# MLOps 3: servir un modelo, contrato de entrada y validacion\n"
+            "# MLOps 3: servir un modelo, contrato de entrada y validación\n"
             "\n"
-            "El modelo que en MLOps 2 quedo registrado como version 2 en `staging` todavia no sirve a nadie: vive en un `.pkl`. Servirlo es poner delante una funcion que recibe una peticion del mundo real —un diccionario que escribio otro equipo— y devuelve una respuesta. Esta leccion construye esa funcion: el **contrato** de entrada, la validacion que lo hace cumplir y la respuesta, incluida la que dice que algo fue mal.\n"
+            "El modelo que en MLOps 2 quedó registrado como versión 2 en `staging` todavía no sirve a nadie: vive en un `.pkl`. Servirlo es poner delante una función que recibe una petición del mundo real —un diccionario que escribió otro equipo— y devuelve una respuesta. Esta lección construye esa función: el **contrato** de entrada, la validación que lo hace cumplir y la respuesta, incluida la que dice que algo fue mal.\n"
             "\n"
-            "## Por que el contrato es la mitad del trabajo\n"
+            "## Por qué el contrato es la mitad del trabajo\n"
             "\n"
-            'El modelo de devoluciones se entreno con importes en euros, paises en mayusculas y un booleano. La app movil de Nebula manda `{"importe": "120.50", "pais": "es", "urgente": "si"}`, porque en su formulario todo es texto. Tres cosas pueden pasar:\n'
+            'El modelo de devoluciones se entrenó con importes en euros, países en mayúsculas y un booleano. La app móvil de Nebula manda `{"importe": "120.50", "pais": "es", "urgente": "si"}`, porque en su formulario todo es texto. Tres cosas pueden pasar:\n'
             "\n"
-            "1. **Revienta**: el servicio devuelve un error y el equipo movil no sabe que campo arreglar.\n"
-            "2. **Peor: no revienta.** `float(\"120.50\")` funciona, `'es'` no esta en el mapa de paises y alguien decidio que eso vale 0. El modelo predice sobre un pais que no existe y nadie se entera.\n"
+            "1. **Revienta**: el servicio devuelve un error y el equipo móvil no sabe qué campo arreglar.\n"
+            "2. **Peor: no revienta.** `float(\"120.50\")` funciona, `'es'` no está en el mapa de países y alguien decidió que eso vale 0. El modelo predice sobre un país que no existe y nadie se entera.\n"
             "3. **Lo correcto**: el servicio contesta `pais: valor no permitido`, y el que llama lo arregla en cinco minutos.\n"
             "\n"
-            "Un modelo servido sin contrato falla en silencio, que es la forma cara de fallar. Al terminar tendras un `servir(peticion, servicio, peticion_id)` que valida, predice, nunca revienta y deja registrada cada peticion.\n"
+            "Un modelo servido sin contrato falla en silencio, que es la forma cara de fallar. Al terminar tendrás un `servir(peticion, servicio, peticion_id)` que valida, predice, nunca revienta y deja registrada cada petición.\n"
             "\n"
-            "## El esquema: que campos y de que tipo\n"
+            "## El esquema: qué campos y de qué tipo\n"
             "\n"
-            "El contrato se escribe como datos, no como una cadena de `if`. Cada campo declara su tipo y sus limites; los que tienen `por_defecto` son opcionales, el resto son obligatorios.\n"
+            "El contrato se escribe como datos, no como una cadena de `if`. Cada campo declara su tipo y sus límites; los que tienen `por_defecto` son opcionales, el resto son obligatorios.\n"
             "\n"
             "```python\n"
             "ESQUEMA = {                                                          # el contrato, como diccionario\n"
@@ -36923,37 +36923,37 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print('opciones' in ESQUEMA['urgente'])                              # False: no todo campo tiene todo\n"
             "```\n"
             "\n"
-            "Escrito asi, el contrato se puede imprimir, versionar junto al modelo y mandar a quien llama. Con `if` repartidos por el codigo, el contrato solo existe en la cabeza de quien lo escribio.\n"
+            "Escrito así, el contrato se puede imprimir, versionar junto al modelo y mandar a quien llama. Con `if` repartidos por el código, el contrato solo existe en la cabeza de quien lo escribió.\n"
             "\n"
             "## Coaccionar: aceptar texto sin tragarse cualquier cosa\n"
             "\n"
-            "Quien llama manda texto muchas veces. Convertirlo es razonable; adivinar, no. `coaccionar` convierte lo que tiene una lectura unica y lanza `ValueError` con el resto.\n"
+            "Quien llama manda texto muchas veces. Convertirlo es razonable; adivinar, no. `coaccionar` convierte lo que tiene una lectura única y lanza `ValueError` con el resto.\n"
             "\n"
             "```python\n"
             "def coaccionar(valor, tipo):                                         # convierte lo que tiene una sola lectura\n"
             "    if tipo == 'numero':                                             # una rama por cada tipo del esquema\n"
             "        if isinstance(valor, bool):                                  # True es int en Python: isinstance(True, int) da True\n"
-            "            raise ValueError('booleano no es numero')                # sin esta linea, urgente=True entraria como 1.0\n"
-            "        if isinstance(valor, (int, float)):                          # ya es un numero de verdad\n"
+            "            raise ValueError('booleano no es numero')                # sin esta línea, urgente=True entraria como 1.0\n"
+            "        if isinstance(valor, (int, float)):                          # ya es un número de verdad\n"
             "            return float(valor)                                      # int o float: a float y listo\n"
             "        if isinstance(valor, str):                                   # texto: se intenta leer como numero\n"
             "            return float(valor.strip())                              # '  120.5 ' -> 120.5; 'doce' lanza ValueError\n"
-            "        raise ValueError('no es numero')                             # None, una lista, un dict: no hay conversion posible\n"
+            "        raise ValueError('no es numero')                             # None, una lista, un dict: no hay conversión posible\n"
             "    raise ValueError('tipo desconocido')                             # un tipo que no existe es un error del esquema\n"
             "\n"
             "print(coaccionar('  120.5 ', 'numero'))                              # 120.5\n"
-            "print(isinstance(True, int))                                         # True: el motivo de la primera comprobacion\n"
+            "print(isinstance(True, int))                                         # True: el motivo de la primera comprobación\n"
             "try:\n"
             "    coaccionar('doce', 'numero')                                     # float('doce') lanza ValueError...\n"
             "except ValueError as e:\n"
             "    print('rechazado:', e)                                           # rechazado: could not convert string to float: 'doce'\n"
             "```\n"
             "\n"
-            "La regla es **convertir lo inequivoco y rechazar lo demas**: `'120'` es 120.0 sin discusion, pero `'si'` no es `True` mas que para nosotros, y `''` no es 0. Lo que el servicio adivina hoy es la fila rara que mañana nadie sabe explicar.\n"
+            "La regla es **convertir lo inequívoco y rechazar lo demás**: `'120'` es 120.0 sin discusión, pero `'si'` no es `True` más que para nosotros, y `''` no es 0. Lo que el servicio adivina hoy es la fila rara que mañana nadie sabe explicar.\n"
             "\n"
             "## Validar: todos los errores, no el primero\n"
             "\n"
-            "Un `return` al primer fallo obliga a quien llama a arreglar los campos de uno en uno, un viaje por campo. La validacion recorre el esquema entero y **acumula** los errores.\n"
+            "Un `return` al primer fallo obliga a quien llama a arreglar los campos de uno en uno, un viaje por campo. La validación recorre el esquema entero y **acumula** los errores.\n"
             "\n"
             "```python\n"
             "esquema = {'importe': {'tipo': 'numero', 'min': 0},                  # el contrato contra el que se revisa\n"
@@ -36961,10 +36961,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "           'urgente': {'tipo': 'booleano', 'por_defecto': False}}\n"
             "peticion = {'importe': -5, 'pais': 'DE', 'extra': 1}                 # tres problemas a la vez\n"
             "errores = []                                                         # se acumulan, no se lanzan\n"
-            "datos = {}                                                           # solo lo que paso la revision\n"
+            "datos = {}                                                           # solo lo que paso la revisión\n"
             "\n"
             "for nombre, regla in esquema.items():                                # el orden del esquema manda\n"
-            "    if nombre not in peticion:                                       # el campo no llego\n"
+            "    if nombre not in peticion:                                       # el campo no llegó\n"
             "        if 'por_defecto' in regla:                                   # era opcional\n"
             "            datos[nombre] = regla['por_defecto']                     # opcional ausente: se rellena\n"
             "        else:\n"
@@ -36979,33 +36979,33 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "        datos[nombre] = valor                                        # sin peros: entra en los datos limpios\n"
             "\n"
             "for extra in sorted(set(peticion) - set(esquema)):                   # sorted: el mismo orden siempre\n"
-            "    errores.append(f'{extra}: campo desconocido')                    # lo que nadie declaro tambien es un error\n"
+            "    errores.append(f'{extra}: campo desconocido')                    # lo que nadie declaro también es un error\n"
             "\n"
             "print(errores)      # ['importe: minimo 0', 'pais: valor no permitido', 'extra: campo desconocido']\n"
             "print(datos)        # {'urgente': False}: ningun campo con error entra aqui\n"
             "```\n"
             "\n"
-            "Los **campos desconocidos son un error, no algo que se ignora**: casi siempre son un `pais` escrito `Pais`, y un campo ignorado en silencio es un modelo prediciendo sin el dato que el que llama creia estar mandando. `sorted(set(a) - set(b))` da la diferencia en orden alfabetico, asi que la lista de errores no depende del orden en que llegue el diccionario.\n"
+            "Los **campos desconocidos son un error, no algo que se ignora**: casi siempre son un `pais` escrito `Pais`, y un campo ignorado en silencio es un modelo prediciendo sin el dato que el que llama creía estar mandando. `sorted(set(a) - set(b))` da la diferencia en orden alfabético, así que la lista de errores no depende del orden en que llegue el diccionario.\n"
             "\n"
             "## Del diccionario al vector: el orden lo fija el entrenamiento\n"
             "\n"
-            "El modelo no recibe un diccionario, recibe una lista de numeros **en el orden en que se entreno**. Ese orden y los mapas de categorias se guardan junto al modelo, porque son parte de el.\n"
+            "El modelo no recibe un diccionario, recibe una lista de números **en el orden en que se entrenó**. Ese orden y los mapas de categorías se guardan junto al modelo, porque son parte de él.\n"
             "\n"
             "```python\n"
             "ORDEN = ['importe', 'pais', 'urgente']                               # el orden del entrenamiento, congelado\n"
-            "MAPAS = {'pais': {'ES': 0, 'PT': 1, 'FR': 2}}                        # categoria -> numero, igual que al entrenar\n"
+            "MAPAS = {'pais': {'ES': 0, 'PT': 1, 'FR': 2}}                        # categoria -> número, igual que al entrenar\n"
             "\n"
-            "def vector(datos, orden, mapas):                                     # de datos validados a numeros\n"
-            "    fila = []                                                        # una posicion por caracteristica\n"
+            "def vector(datos, orden, mapas):                                     # de datos validados a números\n"
+            "    fila = []                                                        # una posición por caracteristica\n"
             "    for nombre in orden:                                             # se recorre el orden, no el diccionario\n"
             "        valor = datos[nombre]                                        # el valor ya viene validado y convertido\n"
-            "        if nombre in mapas:                                          # esta columna es categorica\n"
+            "        if nombre in mapas:                                          # esta columna es categórica\n"
             "            if valor not in mapas[nombre]:\n"
             "                raise ValueError(f'{nombre}: categoria desconocida') # nunca un 0 por defecto\n"
-            "            fila.append(float(mapas[nombre][valor]))                 # la categoria entra como el numero que se entreno\n"
+            "            fila.append(float(mapas[nombre][valor]))                 # la categoría entra como el número que se entrenó\n"
             "        else:\n"
             "            fila.append(float(valor))                                # float(True) es 1.0: el booleano entra solo\n"
-            "    return fila                                                      # tantos numeros como nombres tiene orden\n"
+            "    return fila                                                      # tantos números como nombres tiene orden\n"
             "\n"
             "print(vector({'urgente': True, 'importe': 120.5, 'pais': 'PT'}, ORDEN, MAPAS))  # [120.5, 1.0, 1.0]\n"
             "try:\n"
@@ -37014,69 +37014,69 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    print(e)                                                         # pais: categoria desconocida\n"
             "```\n"
             "\n"
-            "Recorrer `datos.items()` en vez de `orden` es el error clasico: el dia que la peticion llegue con las claves en otro orden, el modelo recibira el importe donde esperaba el pais y seguira contestando numeros con toda tranquilidad. A esa diferencia entre lo que vio al entrenar y lo que ve al servir se le llama **training/serving skew**, y es una de las causas mas comunes de modelos que rinden peor en produccion que en el cuaderno.\n"
+            "Recorrer `datos.items()` en vez de `orden` es el error clásico: el día que la petición llegue con las claves en otro orden, el modelo recibirá el importe donde esperaba el país y seguirá contestando números con toda tranquilidad. A esa diferencia entre lo que vio al entrenar y lo que ve al servir se le llama **training/serving skew**, y es una de las causas más comunes de modelos que rinden peor en producción que en el cuaderno.\n"
             "\n"
             "## La respuesta: siempre la misma forma\n"
             "\n"
-            "Quien llama tiene que poder leer la respuesta sin saber de antemano si fue bien. Por eso todas las respuestas —las buenas y las malas— tienen las mismas claves: un **codigo**, el id de la peticion, la version del modelo y un cuerpo.\n"
+            "Quien llama tiene que poder leer la respuesta sin saber de antemano si fue bien. Por eso todas las respuestas —las buenas y las malas— tienen las mismas claves: un **código**, el id de la petición, la versión del modelo y un cuerpo.\n"
             "\n"
             "```python\n"
             "def respuesta(codigo, cuerpo, version, peticion_id):                 # una sola forma para todas las respuestas\n"
-            "    return {'codigo': codigo, 'peticion_id': peticion_id,            # el id permite rastrear la peticion en el log\n"
-            "            'version': version, 'cuerpo': cuerpo}                    # version: que modelo contesto esto\n"
+            "    return {'codigo': codigo, 'peticion_id': peticion_id,            # el id permite rastrear la petición en el log\n"
+            "            'version': version, 'cuerpo': cuerpo}                    # versión: qué modelo contestó esto\n"
             "\n"
             "print(respuesta(200, {'prediccion': 0.82}, 3, 'p-1'))                # ok\n"
-            "print(respuesta(422, {'errores': ['importe: requerido']}, 3, 'p-2')) # la peticion no cumple el contrato\n"
-            "print(respuesta(503, {'error': 'modelo no cargado'}, None, 'p-3'))   # el servicio aun no puede atender\n"
+            "print(respuesta(422, {'errores': ['importe: requerido']}, 3, 'p-2')) # la petición no cumple el contrato\n"
+            "print(respuesta(503, {'error': 'modelo no cargado'}, None, 'p-3'))   # el servicio aún no puede atender\n"
             "```\n"
             "\n"
-            "Los codigos son los de HTTP porque es lo que hablan las herramientas: **200** todo bien, **422** la peticion no cumple el contrato (culpa de quien llama, y el cuerpo dice de que campo), **500** fallo del servicio (culpa nuestra), **503** el servicio no esta listo. Incluir la **version** en cada respuesta es lo que permite, tres semanas despues, saber que modelo produjo una prediccion rara.\n"
+            "Los códigos son los de HTTP porque es lo que hablan las herramientas: **200** todo bien, **422** la petición no cumple el contrato (culpa de quien llama, y el cuerpo dice de qué campo), **500** fallo del servicio (culpa nuestra), **503** el servicio no está listo. Incluir la **versión** en cada respuesta es lo que permite, tres semanas después, saber qué modelo produjo una predicción rara.\n"
             "\n"
             "## Que nunca reviente y que quede registrado\n"
             "\n"
-            "El modelo puede lanzar una excepcion con una entrada perfectamente valida: una division por cero, un `nan`, un archivo que ya no esta. Servir significa que eso se convierte en un 500, no en un servicio caido, y que el detalle va al log y no al que llama.\n"
+            "El modelo puede lanzar una excepción con una entrada perfectamente válida: una división por cero, un `nan`, un archivo que ya no está. Servir significa que eso se convierte en un 500, no en un servicio caído, y que el detalle va al log y no al que llama.\n"
             "\n"
             "```python\n"
-            "log = []                                                             # lo que se guarda de cada peticion\n"
+            "log = []                                                             # lo que se guarda de cada petición\n"
             "\n"
             "def predecir(modelo_fn, fila, peticion_id, log):                     # la llamada al modelo, blindada\n"
             "    try:\n"
-            "        valor = modelo_fn(fila)                                      # el modelo es codigo ajeno: puede fallar\n"
+            "        valor = modelo_fn(fila)                                      # el modelo es código ajeno: puede fallar\n"
             "    except Exception as e:                                           # se atrapa todo, no solo lo previsto\n"
-            "        log.append({'id': peticion_id, 'codigo': 500, 'detalle': str(e)})   # el detalle, aqui dentro\n"
-            "        return {'codigo': 500, 'cuerpo': {'error': 'error interno'}}        # y fuera un mensaje generico\n"
+            "        log.append({'id': peticion_id, 'codigo': 500, 'detalle': str(e)})   # el detalle, aquí dentro\n"
+            "        return {'codigo': 500, 'cuerpo': {'error': 'error interno'}}        # y fuera un mensaje genérico\n"
             "    log.append({'id': peticion_id, 'codigo': 200,                    # entrada y salida: el material del monitoreo\n"
             "                'entrada': fila, 'prediccion': valor})\n"
-            "    return {'codigo': 200, 'cuerpo': {'prediccion': valor}}          # y la prediccion, para el que llama\n"
+            "    return {'codigo': 200, 'cuerpo': {'prediccion': valor}}          # y la predicción, para el que llama\n"
             "\n"
-            "def rompe(fila):                                                     # un modelo que falla con una entrada valida\n"
+            "def rompe(fila):                                                     # un modelo que falla con una entrada válida\n"
             "    return 1 / 0                                                     # ZeroDivisionError\n"
             "\n"
             "print(predecir(lambda f: sum(f) / 100, [120.5, 1.0], 'p-1', log))    # {'codigo': 200, ...}\n"
             "print(predecir(rompe, [1.0], 'p-2', log))                            # {'codigo': 500, 'cuerpo': {'error': 'error interno'}}\n"
             "print([(r['id'], r['codigo']) for r in log])                         # [('p-1', 200), ('p-2', 500)]\n"
-            "print(log[1]['detalle'])                                             # division by zero: el detalle vive en el log\n"
+            "print(log[1]['detalle'])                                             # división by zero: el detalle vive en el log\n"
             "```\n"
             "\n"
-            "Devolver `str(e)` al que llama filtra rutas, nombres de columnas y, con un pickle de por medio, cosas peores; el mensaje generico fuera y el detalle dentro es la forma estandar. Y ese `log` con la entrada y la prediccion de cada peticion no es solo para depurar: es exactamente el material con el que la proxima leccion detecta que los datos de produccion se han movido.\n"
+            "Devolver `str(e)` al que llama filtra rutas, nombres de columnas y, con un pickle de por medio, cosas peores; el mensaje genérico fuera y el detalle dentro es la forma estándar. Y ese `log` con la entrada y la predicción de cada petición no es solo para depurar: es exactamente el material con el que la próxima lección detecta que los datos de producción se han movido.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Adivinar en la coaccion.** Aceptar `'si'` como `True` o `''` como `0` mete filas inventadas en el modelo. Convierte solo lo inequivoco (`'120'` -> 120.0) y lanza `ValueError` con lo demas.\n"
-            "- **Olvidar que `True` es un `int`.** `isinstance(True, int)` da `True`, asi que un booleano pasa como numero si no se comprueba `bool` **antes**. Es el bug que mete un 1.0 donde iba un importe.\n"
-            "- **Devolver al primer error.** Quien llama arregla un campo, reintenta y descubre el siguiente. Acumula los errores en una lista y devuelvelos juntos.\n"
-            "- **Ignorar los campos desconocidos.** Un `Pais` con mayuscula se traga en silencio y el modelo predice sin ese dato. Los campos que no estan en el esquema son un error de contrato.\n"
-            "- **Construir el vector recorriendo el diccionario.** El orden de las claves de la peticion no es el del entrenamiento. Recorre siempre la lista `orden` guardada con el modelo.\n"
-            "- **Dejar salir la excepcion del modelo tal cual.** Filtra detalles internos y tumba el servicio. `try`/`except` alrededor de la llamada, 500 generico fuera, detalle en el log.\n"
+            "- **Adivinar en la coacción.** Aceptar `'si'` como `True` o `''` como `0` mete filas inventadas en el modelo. Convierte solo lo inequívoco (`'120'` -> 120.0) y lanza `ValueError` con lo demás.\n"
+            "- **Olvidar que `True` es un `int`.** `isinstance(True, int)` da `True`, así que un booleano pasa como número si no se comprueba `bool` **antes**. Es el bug que mete un 1.0 donde iba un importe.\n"
+            "- **Devolver al primer error.** Quien llama arregla un campo, reintenta y descubre el siguiente. Acumula los errores en una lista y devuélvelos juntos.\n"
+            "- **Ignorar los campos desconocidos.** Un `Pais` con mayúscula se traga en silencio y el modelo predice sin ese dato. Los campos que no están en el esquema son un error de contrato.\n"
+            "- **Construir el vector recorriendo el diccionario.** El orden de las claves de la petición no es el del entrenamiento. Recorre siempre la lista `orden` guardada con el modelo.\n"
+            "- **Dejar salir la excepción del modelo tal cual.** Filtra detalles internos y tumba el servicio. `try`/`except` alrededor de la llamada, 500 genérico fuera, detalle en el log.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Esquema**: el contrato como diccionario, con tipo, limites, `opciones` y `por_defecto` (que es lo que hace opcional a un campo).\n"
-            "- **Coaccion**: `float(texto)` para lo inequivoco, `ValueError` para lo demas, y `bool` comprobado antes que `int`.\n"
-            "- **Validacion**: recorrer el esquema, acumular **todos** los errores, rellenar los opcionales y tratar los campos desconocidos como error.\n"
-            "- **Vector**: recorrer el `orden` del entrenamiento, mapear categorias con el mapa guardado y fallar ante una categoria desconocida.\n"
+            "- **Esquema**: el contrato como diccionario, con tipo, límites, `opciones` y `por_defecto` (que es lo que hace opcional a un campo).\n"
+            "- **Coacción**: `float(texto)` para lo inequívoco, `ValueError` para lo demás, y `bool` comprobado antes que `int`.\n"
+            "- **Validación**: recorrer el esquema, acumular **todos** los errores, rellenar los opcionales y tratar los campos desconocidos como error.\n"
+            "- **Vector**: recorrer el `orden` del entrenamiento, mapear categorías con el mapa guardado y fallar ante una categoría desconocida.\n"
             "- **Respuesta**: misma forma siempre (`codigo`, `peticion_id`, `version`, `cuerpo`); 200 / 422 / 500 / 503.\n"
-            "- **Robustez**: `try`/`except` alrededor del modelo, mensaje generico fuera, detalle y entrada en el log que alimentara el monitoreo.\n"
+            "- **Robustez**: `try`/`except` alrededor del modelo, mensaje genérico fuera, detalle y entrada en el log que alimentará el monitoreo.\n"
         ),
         difficulty="intermediate",
         category="mlops",
@@ -37089,13 +37089,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         exercises=[
             ExerciseTemplate(
                 title="Coaccionar un valor al tipo del contrato",
-                description="Convertir lo inequivoco y rechazar lo demas con ValueError.",
+                description="Convertir lo inequívoco y rechazar lo demás con ValueError.",
                 instructions=(
                     "Implementa `coaccionar(valor, tipo)`, que devuelve el valor convertido o lanza `ValueError` si no encaja.\n"
                     "\n"
-                    "- `'numero'`: un `int` o un `float` se devuelve como `float`; un `str` se convierte con `float(valor.strip())`. Un `bool` **no** es un numero valido (recuerda que `isinstance(True, int)` da `True`: comprueba `bool` primero).\n"
+                    "- `'numero'`: un `int` o un `float` se devuelve como `float`; un `str` se convierte con `float(valor.strip())`. Un `bool` **no** es un número válido (recuerda que `isinstance(True, int)` da `True`: comprueba `bool` primero).\n"
                     "- `'texto'`: un `str` se devuelve con `.strip()` aplicado; cualquier otra cosa es error.\n"
-                    "- `'booleano'`: un `bool` se devuelve tal cual; los textos `'true'` y `'false'` (ignorando espacios y mayusculas) se convierten a `True` y `False`; nada mas, ni `1` ni `'si'`.\n"
+                    "- `'booleano'`: un `bool` se devuelve tal cual; los textos `'true'` y `'false'` (ignorando espacios y mayúsculas) se convierten a `True` y `False`; nada más, ni `1` ni `'si'`.\n"
                     "- Cualquier otro `tipo` lanza `ValueError`.\n"
                     "\n"
                     "Ejemplos: `coaccionar('  120.5 ', 'numero')` es `120.5`, `coaccionar(' ES ', 'texto')` es `'ES'`, `coaccionar('TRUE', 'booleano')` es `True` y `coaccionar(1, 'booleano')` lanza `ValueError`."
@@ -37109,7 +37109,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "Empieza cada rama con if tipo == 'numero': ... y termina la funcion con raise ValueError('tipo desconocido').",
+                    "Empieza cada rama con if tipo == 'numero': ... y termina la función con raise ValueError('tipo desconocido').",
                     "isinstance(valor, bool) tiene que ir ANTES de isinstance(valor, (int, float)), porque bool es subclase de int.",
                     "float('doce') ya lanza ValueError por su cuenta: no hace falta comprobar el texto antes de convertirlo.",
                     "Para el booleano: valor.strip().lower() in ('true', 'false') y luego == 'true' da el resultado.",
@@ -37118,7 +37118,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "numeros y textos",
+                        "name": "números y textos",
                         "code": (
                             "assert coaccionar('  120.5 ', 'numero') == 120.5\n"
                             "assert coaccionar(3, 'numero') == 3.0 and isinstance(coaccionar(3, 'numero'), float)\n"
@@ -37146,7 +37146,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "un booleano no es un numero",
+                        "name": "un booleano no es un número",
                         "code": (
                             "for valor in (True, False):\n"
                             "    try:\n"
@@ -37159,26 +37159,26 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Que falta y que sobra en la peticion",
-                description="Comparar la peticion con el esquema antes de mirar los valores.",
+                title="Qué falta y qué sobra en la petición",
+                description="Comparar la petición con el esquema antes de mirar los valores.",
                 instructions=(
                     "Implementa `revisar_campos(peticion, esquema)` que devuelva un diccionario con dos listas:\n"
                     "\n"
-                    "- `'faltan'`: los campos **obligatorios** del esquema que no estan en la peticion, en el orden del esquema. Un campo es obligatorio cuando su regla **no** tiene la clave `'por_defecto'`.\n"
-                    "- `'sobran'`: los campos de la peticion que no estan en el esquema, **ordenados alfabeticamente**.\n"
+                    "- `'faltan'`: los campos **obligatorios** del esquema que no están en la petición, en el orden del esquema. Un campo es obligatorio cuando su regla **no** tiene la clave `'por_defecto'`.\n"
+                    "- `'sobran'`: los campos de la petición que no están en el esquema, **ordenados alfabéticamente**.\n"
                     "\n"
                     "Ejemplo con el esquema de `importe`/`pais`/`urgente`: `revisar_campos({'pais': 'ES', 'Pais': 'ES'}, esquema)` devuelve `{'faltan': ['importe'], 'sobran': ['Pais']}` (`urgente` no falta: es opcional)."
                 ),
                 starter_code=(
                     "def revisar_campos(peticion, esquema):\n"
                     "    # TODO: faltan = obligatorios ausentes, en el orden del esquema\n"
-                    "    # TODO: sobran = claves de la peticion que no estan en el esquema, ordenadas\n"
+                    "    # TODO: sobran = claves de la petición que no están en el esquema, ordenadas\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Recorre esquema.items(): un campo es obligatorio si 'por_defecto' not in regla.",
                     "faltan = [n for n, r in esquema.items() if 'por_defecto' not in r and n not in peticion]",
-                    "sorted(set(peticion) - set(esquema)) da los que sobran en orden alfabetico y sin repetir.",
+                    "sorted(set(peticion) - set(esquema)) da los que sobran en orden alfabético y sin repetir.",
                 ],
                 difficulty="easy",
                 points=10,
@@ -37212,34 +37212,34 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "orden del esquema y no de la peticion",
+                        "name": "orden del esquema y no de la petición",
                         "code": (
                             "esquema = {'b': {'tipo': 'numero'}, 'a': {'tipo': 'numero'}, 'c': {'tipo': 'numero', 'por_defecto': 0}}\n"
                             "r = revisar_campos({'x': 1}, esquema)\n"
                             "assert r == {'faltan': ['b', 'a'], 'sobran': ['x']}, r\n"
                             "peticion = {'x': 1}\n"
                             "revisar_campos(peticion, esquema)\n"
-                            "assert peticion == {'x': 1}, 'no se toca la peticion'\n"
+                            "assert peticion == {'x': 1}, 'no se toca la petición'\n"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
-                title="Validar la peticion entera",
+                title="Validar la petición entera",
                 description="Recorrer el esquema y acumular todos los errores de una vez.",
                 instructions=(
                     "Implementa `validar(peticion, esquema)` que devuelva la tupla `(datos, errores)`. `coaccionar` ya viene escrita.\n"
                     "\n"
                     "Recorre el esquema **en su orden** y, para cada campo:\n"
                     "\n"
-                    "1. Si no esta en la peticion: si la regla tiene `'por_defecto'`, copia ese valor a `datos`; si no, anade `f'{nombre}: requerido'` a los errores.\n"
-                    "2. Si esta, conviertelo con `coaccionar(valor, regla['tipo'])`. Si lanza `ValueError`, anade `f\"{nombre}: se esperaba {regla['tipo']}\"` y pasa al siguiente campo.\n"
-                    "3. Con el valor ya convertido, comprueba **solo el primer limite que falle**, en este orden: `'min'` da `f\"{nombre}: minimo {regla['min']}\"`, `'max'` da `f\"{nombre}: maximo {regla['max']}\"`, `'opciones'` da `f'{nombre}: valor no permitido'`.\n"
-                    "4. Si no fallo ningun limite, guarda el valor convertido en `datos`.\n"
+                    "1. Si no está en la petición: si la regla tiene `'por_defecto'`, copia ese valor a `datos`; si no, añade `f'{nombre}: requerido'` a los errores.\n"
+                    "2. Si está, conviértelo con `coaccionar(valor, regla['tipo'])`. Si lanza `ValueError`, añade `f\"{nombre}: se esperaba {regla['tipo']}\"` y pasa al siguiente campo.\n"
+                    "3. Con el valor ya convertido, comprueba **solo el primer límite que falle**, en este orden: `'min'` da `f\"{nombre}: minimo {regla['min']}\"`, `'max'` da `f\"{nombre}: maximo {regla['max']}\"`, `'opciones'` da `f'{nombre}: valor no permitido'`.\n"
+                    "4. Si no falló ningún límite, guarda el valor convertido en `datos`.\n"
                     "\n"
-                    "Al final, por cada campo de la peticion que no este en el esquema y **en orden alfabetico**, anade `f'{nombre}: campo desconocido'`.\n"
+                    "Al final, por cada campo de la petición que no esté en el esquema y **en orden alfabético**, añade `f'{nombre}: campo desconocido'`.\n"
                     "\n"
-                    "En `datos` solo entran los campos validos: si un campo da error, no aparece."
+                    "En `datos` solo entran los campos válidos: si un campo da error, no aparece."
                 ),
                 starter_code=(
                     "def coaccionar(valor, tipo):\n"
@@ -37266,21 +37266,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def validar(peticion, esquema):\n"
                     "    datos, errores = {}, []\n"
-                    "    # TODO: recorrer el esquema; ausentes, coaccion y limites\n"
+                    "    # TODO: recorrer el esquema; ausentes, coacción y límites\n"
                     "    # TODO: campos desconocidos al final, ordenados\n"
                     "    return datos, errores\n"
                 ),
                 hints=[
                     "for nombre, regla in esquema.items(): y dentro un continue en cuanto un campo quede resuelto.",
-                    "Envuelve la coaccion: try: valor = coaccionar(peticion[nombre], regla['tipo']) / except ValueError: errores.append(...); continue",
-                    "Encadena if 'min' ... elif 'max' ... elif 'opciones' ... else: datos[nombre] = valor, para que solo se anote un limite por campo.",
+                    "Envuelve la coacción: try: valor = coaccionar(peticion[nombre], regla['tipo']) / except ValueError: errores.append(...); continue",
+                    "Encadena if 'min' ... elif 'max' ... elif 'opciones' ... else: datos[nombre] = valor, para que solo se anote un límite por campo.",
                     "Los desconocidos, al final: for extra in sorted(set(peticion) - set(esquema)): errores.append(f'{extra}: campo desconocido')",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "peticion valida, con coaccion y por defecto",
+                        "name": "peticion válida, con coacción y por defecto",
                         "code": (
                             "esquema = {\n"
                             "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
@@ -37310,7 +37310,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "limites y tipos",
+                        "name": "límites y tipos",
                         "code": (
                             "esquema = {\n"
                             "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
@@ -37340,34 +37340,34 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="El vector de caracteristicas",
-                description="Del diccionario validado a la lista de numeros del entrenamiento.",
+                title="El vector de características",
+                description="Del diccionario validado a la lista de números del entrenamiento.",
                 instructions=(
                     "Implementa `vector(datos, orden, mapas)` que devuelva la lista de `float` que espera el modelo.\n"
                     "\n"
-                    "- Recorre `orden` (la lista de nombres tal como se entreno), **no** las claves de `datos`.\n"
-                    "- Si un nombre de `orden` no esta en `datos`, lanza `ValueError(f'{nombre}: ausente')`.\n"
-                    "- Si el nombre esta en `mapas`, el valor es una categoria: usa `mapas[nombre][valor]` convertido a `float`. Si esa categoria no esta en el mapa, lanza `ValueError(f'{nombre}: categoria desconocida')` (nunca un 0 por defecto: eso es inventarse un dato).\n"
-                    "- Si no, convierte el valor con `float` (`float(True)` es `1.0`, asi que los booleanos entran solos).\n"
+                    "- Recorre `orden` (la lista de nombres tal como se entrenó), **no** las claves de `datos`.\n"
+                    "- Si un nombre de `orden` no está en `datos`, lanza `ValueError(f'{nombre}: ausente')`.\n"
+                    "- Si el nombre está en `mapas`, el valor es una categoría: usa `mapas[nombre][valor]` convertido a `float`. Si esa categoría no está en el mapa, lanza `ValueError(f'{nombre}: categoria desconocida')` (nunca un 0 por defecto: eso es inventarse un dato).\n"
+                    "- Si no, convierte el valor con `float` (`float(True)` es `1.0`, así que los booleanos entran solos).\n"
                     "\n"
                     "Ejemplo: con `orden = ['importe', 'pais', 'urgente']` y `mapas = {'pais': {'ES': 0, 'PT': 1}}`, `vector({'urgente': True, 'importe': 120.5, 'pais': 'PT'}, orden, mapas)` es `[120.5, 1.0, 1.0]`."
                 ),
                 starter_code=(
                     "def vector(datos, orden, mapas):\n"
-                    "    # TODO: recorrer orden, mapear categorias y convertir a float\n"
+                    "    # TODO: recorrer orden, mapear categorías y convertir a float\n"
                     "    pass\n"
                 ),
                 hints=[
                     "fila = [] y for nombre in orden: ... fila.append(...) y al final return fila.",
                     "if nombre not in datos: raise ValueError(f'{nombre}: ausente')",
                     "if nombre in mapas: comprueba antes que el valor este en mapas[nombre].",
-                    "float(mapas[nombre][valor]) para la categoria y float(valor) para el resto.",
+                    "float(mapas[nombre][valor]) para la categoría y float(valor) para el resto.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "orden del entrenamiento y categorias",
+                        "name": "orden del entrenamiento y categorías",
                         "code": (
                             "orden = ['importe', 'pais', 'urgente']\n"
                             "mapas = {'pais': {'ES': 0, 'PT': 1, 'FR': 2}}\n"
@@ -37379,7 +37379,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "categoria desconocida y campo ausente",
+                        "name": "categoría desconocida y campo ausente",
                         "code": (
                             "orden = ['importe', 'pais']\n"
                             "mapas = {'pais': {'ES': 0}}\n"
@@ -37402,22 +37402,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "uno = vector({'a': 1, 'b': 2, 'c': 3}, orden, {})\n"
                             "otro = vector({'c': 3, 'a': 1, 'b': 2}, orden, {})\n"
                             "assert uno == otro == [1.0, 2.0, 3.0], (uno, otro)\n"
-                            "assert vector({'a': 1, 'b': 2, 'c': 3, 'extra': 9}, orden, {}) == [1.0, 2.0, 3.0], 'lo que no esta en orden no entra'\n"
+                            "assert vector({'a': 1, 'b': 2, 'c': 3, 'extra': 9}, orden, {}) == [1.0, 2.0, 3.0], 'lo que no está en orden no entra'\n"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
                 title="Preparar la entrada del modelo",
-                description="Validacion y vector encadenados en un solo paso.",
+                description="Validación y vector encadenados en un solo paso.",
                 instructions=(
                     "Implementa `preparar(peticion, esquema, orden, mapas)` que devuelva la tupla `(fila, errores)`. `validar`, `coaccionar` y `vector` ya vienen escritas.\n"
                     "\n"
-                    "1. Valida la peticion. Si hay errores, devuelve `(None, errores)` **sin** llamar a `vector`: con datos invalidos no se construye nada.\n"
+                    "1. Valida la petición. Si hay errores, devuelve `(None, errores)` **sin** llamar a `vector`: con datos inválidos no se construye nada.\n"
                     "2. Si no hay errores, construye el vector con los datos validados y devuelve `(fila, [])`.\n"
-                    "3. `vector` todavia puede lanzar `ValueError` (una categoria que el esquema permite pero el mapa no conoce). Atrapalo y devuelve `(None, [str(e)])`: es un error mas de la peticion, no una caida del servicio.\n"
+                    "3. `vector` todavía puede lanzar `ValueError` (una categoría que el esquema permite pero el mapa no conoce). Atrápalo y devuelve `(None, [str(e)])`: es un error más de la petición, no una caída del servicio.\n"
                     "\n"
-                    "Ejemplo: una peticion valida da `([120.5, 0.0, 0.0], [])`; una sin importe da `(None, ['importe: requerido'])`."
+                    "Ejemplo: una petición válida da `([120.5, 0.0, 0.0], [])`; una sin importe da `(None, ['importe: requerido'])`."
                 ),
                 starter_code=(
                     "def coaccionar(valor, tipo):\n"
@@ -37490,8 +37490,8 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "datos, errores = validar(peticion, esquema) y despues if errores: return None, errores",
-                    "El try solo envuelve la llamada a vector, no la validacion.",
+                    "datos, errores = validar(peticion, esquema) y después if errores: return None, errores",
+                    "El try solo envuelve la llamada a vector, no la validación.",
                     "except ValueError as e: return None, [str(e)] — el mensaje ya viene formado desde vector.",
                     "En el camino bueno se devuelve la tupla (vector(datos, orden, mapas), []).",
                 ],
@@ -37499,7 +37499,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=20,
                 hidden_tests=[
                     {
-                        "name": "peticion valida",
+                        "name": "peticion válida",
                         "code": (
                             "esquema = {\n"
                             "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
@@ -37530,7 +37530,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "categoria valida para el esquema pero fuera del mapa",
+                        "name": "categoría válida para el esquema pero fuera del mapa",
                         "code": (
                             "esquema = {\n"
                             "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
@@ -37555,22 +37555,22 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Servir el modelo",
-                description="El pipeline entero: contrato, prediccion, codigos de respuesta y log.",
+                description="El pipeline entero: contrato, predicción, códigos de respuesta y log.",
                 instructions=(
-                    "Implementa `servir(peticion, servicio, peticion_id)`, la funcion que atiende una peticion. `preparar`, `validar`, `coaccionar` y `vector` ya vienen escritas.\n"
+                    "Implementa `servir(peticion, servicio, peticion_id)`, la función que atiende una petición. `preparar`, `validar`, `coaccionar` y `vector` ya vienen escritas.\n"
                     "\n"
-                    "`servicio` es un diccionario con `'esquema'`, `'orden'`, `'mapas'`, `'version'`, `'log'` (una lista) y `'modelo_fn'`, que puede ser `None` si el modelo aun no esta cargado.\n"
+                    "`servicio` es un diccionario con `'esquema'`, `'orden'`, `'mapas'`, `'version'`, `'log'` (una lista) y `'modelo_fn'`, que puede ser `None` si el modelo aún no está cargado.\n"
                     "\n"
-                    "Devuelve **siempre** un diccionario con las mismas cuatro claves: `{'codigo': ..., 'peticion_id': peticion_id, 'version': ..., 'cuerpo': ...}`, asi:\n"
+                    "Devuelve **siempre** un diccionario con las mismas cuatro claves: `{'codigo': ..., 'peticion_id': peticion_id, 'version': ..., 'cuerpo': ...}`, así:\n"
                     "\n"
                     "- **503** si `servicio['modelo_fn']` es `None`: cuerpo `{'error': 'modelo no cargado'}` y `version` `None`.\n"
                     "- **422** si `preparar` devuelve errores: cuerpo `{'errores': errores}`.\n"
-                    "- **500** si `modelo_fn(fila)` lanza cualquier excepcion: cuerpo `{'error': 'error interno'}`. El mensaje de la excepcion **no** sale en la respuesta.\n"
-                    "- **200** si todo va bien: cuerpo `{'prediccion': valor}` con lo que devolvio el modelo.\n"
+                    "- **500** si `modelo_fn(fila)` lanza cualquier excepción: cuerpo `{'error': 'error interno'}`. El mensaje de la excepción **no** sale en la respuesta.\n"
+                    "- **200** si todo va bien: cuerpo `{'prediccion': valor}` con lo que devolvió el modelo.\n"
                     "\n"
                     "Salvo en el 503, `version` es `servicio['version']`.\n"
                     "\n"
-                    "Ademas, en los tres casos que no son 503, anade al final de `servicio['log']` un diccionario con `'id'` y `'codigo'` mas, **segun el caso**: `'errores'` con la lista (422), `'detalle'` con `str(e)` (500), o `'entrada'` con la fila y `'prediccion'` con el valor (200). El 503 no se registra: el servicio no llego a atender."
+                    "Además, en los tres casos que no son 503, añade al final de `servicio['log']` un diccionario con `'id'` y `'codigo'` más, **según el caso**: `'errores'` con la lista (422), `'detalle'` con `str(e)` (500), o `'entrada'` con la fila y `'prediccion'` con el valor (200). El 503 no se registra: el servicio no llegó a atender."
                 ),
                 starter_code=(
                     "def coaccionar(valor, tipo):\n"
@@ -37650,21 +37650,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "def servir(peticion, servicio, peticion_id):\n"
                     "    # TODO: 503 si no hay modelo cargado\n"
                     "    # TODO: preparar -> 422 con los errores\n"
-                    "    # TODO: modelo_fn dentro de try/except -> 500 generico, detalle al log\n"
-                    "    # TODO: 200 con la prediccion, y la entrada al log\n"
+                    "    # TODO: modelo_fn dentro de try/except -> 500 genérico, detalle al log\n"
+                    "    # TODO: 200 con la predicción, y la entrada al log\n"
                     "    pass\n"
                 ),
                 hints=[
                     "Escribe primero un ayudante dentro: def respuesta(codigo, cuerpo, version): return {'codigo': codigo, 'peticion_id': peticion_id, 'version': version, 'cuerpo': cuerpo}",
-                    "El 503 va antes que nada y es el unico que no toca el log ni usa servicio['version'].",
+                    "El 503 va antes que nada y es el único que no toca el log ni usa servicio['version'].",
                     "fila, errores = preparar(peticion, servicio['esquema'], servicio['orden'], servicio['mapas'])",
-                    "try: valor = servicio['modelo_fn'](fila) / except Exception as e: servicio['log'].append({'id': peticion_id, 'codigo': 500, 'detalle': str(e)}) y devuelve el 500 generico.",
+                    "try: valor = servicio['modelo_fn'](fila) / except Exception as e: servicio['log'].append({'id': peticion_id, 'codigo': 500, 'detalle': str(e)}) y devuelve el 500 genérico.",
                 ],
                 difficulty="hard",
                 points=25,
                 hidden_tests=[
                     {
-                        "name": "peticion buena: 200 con prediccion y log",
+                        "name": "peticion buena: 200 con predicción y log",
                         "code": (
                             "esquema = {\n"
                             "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
@@ -37764,29 +37764,29 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         title="MLOps 4 · Monitoreo y drift: cuando el modelo deja de servir",
         description=(
             "Vigilar el modelo con el log de peticiones, sin esperar a las etiquetas: "
-            "metricas del servicio, histogramas con bordes fijos, PSI, categorias nuevas, "
-            "drift de la prediccion y alertas con severidad y minimo de muestra."
+            "métricas del servicio, histogramas con bordes fijos, PSI, categorías nuevas, "
+            "drift de la predicción y alertas con severidad y mínimo de muestra."
         ),
         content=(
             "# MLOps 4: monitoreo y drift, cuando el modelo deja de servir\n"
             "\n"
-            "El modelo de devoluciones lleva tres semanas en produccion y nadie lo ha tocado. Aun asi, sus predicciones son cada vez peores. El modelo no cambio: cambio el mundo que mira. Esta leccion construye la vigilancia que lo detecta, y lo hace con el unico material disponible el dia en que pasa: el **log de peticiones** que `servir` dejaba escrito en MLOps 3.\n"
+            "El modelo de devoluciones lleva tres semanas en producción y nadie lo ha tocado. Aun así, sus predicciones son cada vez peores. El modelo no cambió: cambió el mundo que mira. Esta lección construye la vigilancia que lo detecta, y lo hace con el único material disponible el día en que pasa: el **log de peticiones** que `servir` dejaba escrito en MLOps 3.\n"
             "\n"
-            "## Por que un modelo se estropea solo\n"
+            "## Por qué un modelo se estropea solo\n"
             "\n"
-            "La pregunta obvia seria mirar el acierto del modelo. El problema es que hoy no se puede: saber si un pedido se devolvio de verdad tarda sesenta dias, asi que la etiqueta real de lo que predijiste esta semana llegara en noviembre. Mientras tanto solo tienes las entradas y las salidas.\n"
+            "La pregunta obvia sería mirar el acierto del modelo. El problema es que hoy no se puede: saber si un pedido se devolvió de verdad tarda sesenta días, así que la etiqueta real de lo que predijiste esta semana llegará en noviembre. Mientras tanto solo tienes las entradas y las salidas.\n"
             "\n"
-            "Y ahi ya se ve casi todo:\n"
+            "Y ahí ya se ve casi todo:\n"
             "\n"
-            "1. **Cambia lo que entra** (*data drift*): en marzo Nebula abrio en Francia y el 30% de los pedidos son de un pais que casi no aparecia al entrenar.\n"
-            "2. **Cambia lo que sale** (*prediction drift*): la prediccion media pasa de 0.12 a 0.31 sin que nadie haya desplegado nada.\n"
-            "3. **Se rompe el contrato**: los 422 se disparan porque la app movil ahora manda el importe con simbolo de euro.\n"
+            "1. **Cambia lo que entra** (*data drift*): en marzo Nebula abrió en Francia y el 30% de los pedidos son de un país que casi no aparecía al entrenar.\n"
+            "2. **Cambia lo que sale** (*prediction drift*): la predicción media pasa de 0.12 a 0.31 sin que nadie haya desplegado nada.\n"
+            "3. **Se rompe el contrato**: los 422 se disparan porque la app móvil ahora manda el importe con símbolo de euro.\n"
             "\n"
-            "Las tres se ven en el log del dia, sin esperar a ninguna etiqueta. Al terminar tendras un `monitorear` que revisa el log y devuelve una lista de alertas ordenadas por gravedad.\n"
+            "Las tres se ven en el log del día, sin esperar a ninguna etiqueta. Al terminar tendrás un `monitorear` que revisa el log y devuelve una lista de alertas ordenadas por gravedad.\n"
             "\n"
-            "## Las metricas del servicio van primero\n"
+            "## Las métricas del servicio van primero\n"
             "\n"
-            "Antes de hablar de distribuciones hay que separar dos cosas que se confunden a diario: que el **servicio** este mal y que el **modelo** este mal. Lo primero se ve contando codigos de respuesta.\n"
+            "Antes de hablar de distribuciones hay que separar dos cosas que se confunden a diario: que el **servicio** esté mal y que el **modelo** esté mal. Lo primero se ve contando códigos de respuesta.\n"
             "\n"
             "```python\n"
             "log = [                                                              # el log que deja servir(), de MLOps 3\n"
@@ -37796,30 +37796,30 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    {'id': 'p-4', 'codigo': 500, 'detalle': 'division by zero'},     # reventada: el detalle se quedo dentro\n"
             "]\n"
             "\n"
-            "por_codigo = {}                                                      # cuantas respuestas de cada tipo\n"
-            "for r in log:                                                        # una pasada por el log del dia\n"
-            "    por_codigo[r['codigo']] = por_codigo.get(r['codigo'], 0) + 1     # .get(clave, 0): el primero tambien suma\n"
+            "por_codigo = {}                                                      # cuántas respuestas de cada tipo\n"
+            "for r in log:                                                        # una pasada por el log del día\n"
+            "    por_codigo[r['codigo']] = por_codigo.get(r['codigo'], 0) + 1     # .get(clave, 0): el primero también suma\n"
             "errores = sum(n for c, n in por_codigo.items() if c >= 400)          # 4xx y 5xx son errores; 2xx no\n"
             "print(por_codigo)                                                    # {200: 2, 422: 1, 500: 1}\n"
             "print(round(errores / len(log), 3))                                  # 0.5: la mitad de las peticiones fallaron\n"
             "```\n"
             "\n"
-            "Cada codigo acusa a alguien distinto: **422 al que llama** (manda algo que el contrato no acepta), **500 a nosotros** (el modelo o el servicio revientan), y un 200 impecable **no dice nada** del acierto. Por eso la tasa de error se mira primero: si esta disparada, el drift es el segundo problema del dia, no el primero.\n"
+            "Cada código acusa a alguien distinto: **422 al que llama** (manda algo que el contrato no acepta), **500 a nosotros** (el modelo o el servicio revientan), y un 200 impecable **no dice nada** del acierto. Por eso la tasa de error se mira primero: si está disparada, el drift es el segundo problema del día, no el primero.\n"
             "\n"
             "## Comparar dos distribuciones: los bordes se fijan una vez\n"
             "\n"
-            "Para saber si los importes de hoy se parecen a los del entrenamiento hay que contarlos por tramos. Y los tramos —los **bordes**— tienen que ser los mismos siempre: si cada dia se recalculan, las dos distribuciones siempre encajan y nunca detectas nada.\n"
+            "Para saber si los importes de hoy se parecen a los del entrenamiento hay que contarlos por tramos. Y los tramos —los **bordes**— tienen que ser los mismos siempre: si cada día se recalculan, las dos distribuciones siempre encajan y nunca detectas nada.\n"
             "\n"
             "```python\n"
             "BORDES = [0, 50, 100, 200]                                           # se guardan junto al modelo, como el orden\n"
             "\n"
-            "def histograma(valores, bordes):                                     # cuenta cuantos valores caen en cada tramo\n"
+            "def histograma(valores, bordes):                                     # cuenta cuántos valores caen en cada tramo\n"
             "    conteos = [0] * (len(bordes) - 1)                                # un tramo menos que bordes\n"
             "    for v in valores:                                                # cada valor cae en uno y solo un tramo\n"
             "        if v < bordes[0]:                                            # por debajo del primer borde\n"
             "            i = 0                                                    # cae en el primer tramo\n"
-            "        elif v >= bordes[-1]:                                        # por encima del ultimo\n"
-            "            i = len(conteos) - 1                                     # cae en el ultimo tramo\n"
+            "        elif v >= bordes[-1]:                                        # por encima del último\n"
+            "            i = len(conteos) - 1                                     # cae en el último tramo\n"
             "        else:\n"
             "            i = 0                                                    # empieza por la izquierda...\n"
             "            while v >= bordes[i + 1]:                                # busca el tramo [bordes[i], bordes[i+1])\n"
@@ -37832,20 +37832,20 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(sum(histograma([10, 60, 999], BORDES)) == 3)                   # True: no se pierde ni se duplica nada\n"
             "```\n"
             "\n"
-            "Meter lo que se sale por los extremos en el primer y el ultimo tramo (*clip*) mantiene una propiedad que hace falta luego: **la suma de los conteos es siempre el numero de valores**. Un valor que no cae en ningun tramo desaparece del histograma y falsea la comparacion.\n"
+            "Meter lo que se sale por los extremos en el primer y el último tramo (*clip*) mantiene una propiedad que hace falta luego: **la suma de los conteos es siempre el número de valores**. Un valor que no cae en ningún tramo desaparece del histograma y falsea la comparación.\n"
             "\n"
-            "## PSI: cuanto se ha movido una variable\n"
+            "## PSI: cuánto se ha movido una variable\n"
             "\n"
-            "El **PSI** (*Population Stability Index*) pone un numero a la diferencia entre dos histogramas. Compara la proporcion de cada tramo en la referencia (`e`, de esperado) y en la ventana de hoy (`a`, de actual), y suma `(a - e) * ln(a / e)` sobre todos los tramos.\n"
+            "El **PSI** (*Population Stability Index*) pone un número a la diferencia entre dos histogramas. Compara la proporción de cada tramo en la referencia (`e`, de esperado) y en la ventana de hoy (`a`, de actual), y suma `(a - e) * ln(a / e)` sobre todos los tramos.\n"
             "\n"
             "```python\n"
             "import math                                                          # ln: math.log\n"
             "\n"
-            "def psi(referencia, actual):                                         # cuanto se movio, en un solo numero\n"
+            "def psi(referencia, actual):                                         # cuánto se movió, en un solo número\n"
             "    total_e, total_a = sum(referencia), sum(actual)                  # conteos -> proporciones\n"
             "    acumulado = 0.0                                                  # el PSI es una suma sobre los tramos\n"
             "    for e, a in zip(referencia, actual):                             # zip: los dos histogramas a la vez\n"
-            "        pe = max(e / total_e, 1e-6)                                  # un tramo vacio daria log(0)\n"
+            "        pe = max(e / total_e, 1e-6)                                  # un tramo vacío daría log(0)\n"
             "        pa = max(a / total_a, 1e-6)                                  # el suelo evita el infinito\n"
             "        acumulado += (pa - pe) * math.log(pa / pe)                   # cada tramo aporta lo suyo\n"
             "    return acumulado                                                 # 0 si son identicas; crece con la diferencia\n"
@@ -37857,17 +37857,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(round(psi(REF, [40, 30, 20, 10]), 4))                          # 0.5545: otra poblacion\n"
             "```\n"
             "\n"
-            "Los umbrales de siempre: **por debajo de 0.1** no pasa nada, **entre 0.1 y 0.25** hay que mirarlo, **por encima de 0.25** los datos de hoy ya no son los del entrenamiento. El PSI no dice que el modelo prediga peor —eso solo lo dicen las etiquetas—, dice que **esta prediciendo sobre datos que no vio**, que es lo mas parecido a un aviso previo que existe.\n"
+            "Los umbrales de siempre: **por debajo de 0.1** no pasa nada, **entre 0.1 y 0.25** hay que mirarlo, **por encima de 0.25** los datos de hoy ya no son los del entrenamiento. El PSI no dice que el modelo prediga peor —eso solo lo dicen las etiquetas—, dice que **está prediciendo sobre datos que no vio**, que es lo más parecido a un aviso previo que existe.\n"
             "\n"
-            "## Categorias: lo que no estaba antes\n"
+            "## Categorías: lo que no estaba antes\n"
             "\n"
-            "Con un pais o un canal no hay tramos que valgan: se cuentan las categorias. Ahi aparece un aviso que el PSI solo no da, y es el mas urgente de todos: una categoria **nueva**, que en MLOps 3 ni siquiera pasaria del vector de caracteristicas.\n"
+            "Con un país o un canal no hay tramos que valgan: se cuentan las categorías. Ahí aparece un aviso que el PSI solo no da, y es el más urgente de todos: una categoría **nueva**, que en MLOps 3 ni siquiera pasaría del vector de características.\n"
             "\n"
             "```python\n"
-            "referencia = {'ES': 500, 'PT': 300, 'IT': 200}                       # los paises del entrenamiento\n"
+            "referencia = {'ES': 500, 'PT': 300, 'IT': 200}                       # los países del entrenamiento\n"
             "actual = {'ES': 400, 'PT': 250, 'FR': 350}                           # los de esta semana\n"
             "\n"
-            "universo = sorted(set(referencia) | set(actual))                     # la union, en orden estable\n"
+            "universo = sorted(set(referencia) | set(actual))                     # la unión, en orden estable\n"
             "print(universo)                                                      # ['ES', 'FR', 'IT', 'PT']\n"
             "nuevas = [c for c in universo if referencia.get(c, 0) == 0 and actual.get(c, 0) > 0] # hoy si, antes no\n"
             "idas = [c for c in universo if referencia.get(c, 0) > 0 and actual.get(c, 0) == 0] # antes si, hoy no\n"
@@ -37877,11 +37877,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print({c: round(actual.get(c, 0) / total, 2) for c in universo})     # {'ES': 0.4, 'FR': 0.35, 'IT': 0.0, 'PT': 0.25}\n"
             "```\n"
             "\n"
-            "`referencia.get(c, 0)` evita el `KeyError` de una categoria que solo existe en uno de los dos lados, que es justo el caso interesante. Y `sorted(set(a) | set(b))` fija un orden que no depende de en que diccionario aparecio cada una: sin eso, dos ejecuciones sobre los mismos datos darian listas distintas.\n"
+            "`referencia.get(c, 0)` evita el `KeyError` de una categoría que solo existe en uno de los dos lados, que es justo el caso interesante. Y `sorted(set(a) | set(b))` fija un orden que no depende de en qué diccionario apareció cada una: sin eso, dos ejecuciones sobre los mismos datos darían listas distintas.\n"
             "\n"
-            "## La prediccion tambien es una distribucion\n"
+            "## La predicción también es una distribución\n"
             "\n"
-            "La salida del modelo se vigila igual que una entrada, y tiene una ventaja: **resume todas las columnas a la vez**. Si ninguna entrada se movio pero la prediccion media se dispara, lo que se movio fue una combinacion de varias.\n"
+            "La salida del modelo se vigila igual que una entrada, y tiene una ventaja: **resume todas las columnas a la vez**. Si ninguna entrada se movió pero la predicción media se dispara, lo que se movió fue una combinación de varias.\n"
             "\n"
             "```python\n"
             "import math\n"
@@ -37892,7 +37892,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "               for e, a in zip(referencia, actual))\n"
             "\n"
             "log = [{'codigo': 200, 'prediccion': p} for p in [0.31, 0.44, 0.52, 0.28, 0.61]] # cinco peticiones atendidas\n"
-            "log.append({'codigo': 422, 'errores': ['pais: valor no permitido']}) # sin prediccion: no entra en el histograma\n"
+            "log.append({'codigo': 422, 'errores': ['pais: valor no permitido']}) # sin predicción: no entra en el histograma\n"
             "\n"
             "predicciones = [r['prediccion'] for r in log if r['codigo'] == 200]  # solo las peticiones atendidas\n"
             "print(predicciones)                                                  # [0.31, 0.44, 0.52, 0.28, 0.61]\n"
@@ -37901,16 +37901,16 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(round(psi([40, 35, 15, 10], conteos), 3))                      # 0.727: el modelo dice que si mucho mas que antes\n"
             "```\n"
             "\n"
-            "Filtrar por `codigo == 200` no es un detalle: las peticiones rechazadas **no tienen** `'prediccion'` ni `'entrada'`, y meterlas en el calculo es un `KeyError` o, peor, un cero inventado. La vigilancia mira solo lo que el modelo llego a contestar.\n"
+            "Filtrar por `codigo == 200` no es un detalle: las peticiones rechazadas **no tienen** `'prediccion'` ni `'entrada'`, y meterlas en el cálculo es un `KeyError` o, peor, un cero inventado. La vigilancia mira solo lo que el modelo llegó a contestar.\n"
             "\n"
             "## Alertas: reglas, no graficas\n"
             "\n"
-            "Un panel de graficas exige que alguien lo mire. Una alerta es una regla que decide sola, y necesita dos cosas: convertir el PSI en una **severidad** y no disparar con cuatro peticiones, porque con muestras pequeñas el PSI se mueve solo.\n"
+            "Un panel de gráficas exige que alguien lo mire. Una alerta es una regla que decide sola, y necesita dos cosas: convertir el PSI en una **severidad** y no disparar con cuatro peticiones, porque con muestras pequeñas el PSI se mueve solo.\n"
             "\n"
             "```python\n"
-            "def severidad(valor):                                                # del PSI a una decision\n"
-            "    if valor >= 0.25:                                                # los umbrales estandar del PSI\n"
-            "        return 'critico'                                             # otra poblacion: hay que actuar\n"
+            "def severidad(valor):                                                # del PSI a una decisión\n"
+            "    if valor >= 0.25:                                                # los umbrales estándar del PSI\n"
+            "        return 'critico'                                             # otra población: hay que actuar\n"
             "    if valor >= 0.1:                                                 # la banda intermedia\n"
             "        return 'aviso'                                               # mirarlo, sin alarma\n"
             "    return None                                                      # por debajo de 0.1 no hay alerta\n"
@@ -37918,35 +37918,35 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(severidad(0.5545), severidad(0.1676), severidad(0.0081))       # critico aviso None\n"
             "\n"
             "MINIMO = 200                                                         # peticiones atendidas antes de opinar\n"
-            "atendidas = 37                                                       # las peticiones de codigo 200 que llevamos\n"
+            "atendidas = 37                                                       # las peticiones de código 200 que llevamos\n"
             "if atendidas < MINIMO:                                               # con pocos datos el PSI baila solo\n"
             "    print({'tipo': 'muestra', 'valor': atendidas, 'severidad': 'aviso'})\n"
             "\n"
             "alertas = [{'columna': 'importe', 'severidad': 'aviso'},             # generadas en el orden de las columnas\n"
-            "           {'columna': 'prediccion', 'severidad': 'critico'}]        # la grave se genero la ultima\n"
+            "           {'columna': 'prediccion', 'severidad': 'critico'}]        # la grave se genero la última\n"
             "alertas = sorted(alertas, key=lambda a: 0 if a['severidad'] == 'critico' else 1) # critico -> 0, aviso -> 1\n"
             "print([a['columna'] for a in alertas])                               # ['prediccion', 'importe']: lo grave primero\n"
             "```\n"
             "\n"
-            "`sorted` es **estable**: las alertas de la misma severidad conservan el orden en que se generaron, asi que dos ejecuciones sobre el mismo log dan exactamente la misma lista. Y la alerta de muestra insuficiente no es un fallo, es la respuesta honesta: *todavia no hay datos para decir nada*.\n"
+            "`sorted` es **estable**: las alertas de la misma severidad conservan el orden en que se generaron, así que dos ejecuciones sobre el mismo log dan exactamente la misma lista. Y la alerta de muestra insuficiente no es un fallo, es la respuesta honesta: *todavía no hay datos para decir nada*.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Esperar a las etiquetas para vigilar.** Si el acierto real tarda sesenta dias, el modelo lleva dos meses fallando cuando te enteras. Las entradas y las salidas se vigilan hoy.\n"
+            "- **Esperar a las etiquetas para vigilar.** Si el acierto real tarda sesenta días, el modelo lleva dos meses fallando cuando te enteras. Las entradas y las salidas se vigilan hoy.\n"
             "- **Recalcular los bordes en cada ventana.** Con bordes nuevos las dos distribuciones siempre encajan y el PSI da casi cero para siempre. Los bordes se calculan una vez, con el entrenamiento, y se guardan con el modelo.\n"
-            "- **Dividir entre cero en el PSI.** Un tramo vacio da `log(0)`. Pon un suelo a las proporciones (`max(p, 1e-6)`) o el resultado sera `inf` o una excepcion.\n"
+            "- **Dividir entre cero en el PSI.** Un tramo vacío da `log(0)`. Pon un suelo a las proporciones (`max(p, 1e-6)`) o el resultado será `inf` o una excepción.\n"
             "- **Mezclar las peticiones rechazadas.** Un 422 no tiene `'prediccion'` ni `'entrada'`. Filtra por `codigo == 200` antes de construir cualquier histograma.\n"
-            "- **Alertar con la muestra de la primera hora.** Con 30 peticiones el PSI supera 0.25 por puro azar. Exige un minimo de peticiones atendidas y, mientras no llegue, di que no hay datos.\n"
-            "- **Confundir drift con degradacion.** El PSI alto dice que los datos cambiaron, no que el modelo acierte menos. Es motivo de mirar y de reentrenar, no de anunciar que el modelo esta roto.\n"
+            "- **Alertar con la muestra de la primera hora.** Con 30 peticiones el PSI supera 0.25 por puro azar. Exige un mínimo de peticiones atendidas y, mientras no llegue, di que no hay datos.\n"
+            "- **Confundir drift con degradación.** El PSI alto dice que los datos cambiaron, no que el modelo acierte menos. Es motivo de mirar y de reentrenar, no de anunciar que el modelo está roto.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Metricas del servicio**: contar codigos y sacar la tasa de error; 422 acusa al que llama, 500 a nosotros, 200 no dice nada del acierto.\n"
-            "- **Histograma**: bordes fijos guardados con el modelo, y lo que se sale por los extremos al primer o ultimo tramo para que los conteos sumen siempre.\n"
-            "- **PSI**: `sum((a - e) * ln(a / e))` sobre proporciones con suelo; < 0.1 nada, 0.1-0.25 mirarlo, > 0.25 otra poblacion.\n"
-            "- **Categorias**: union ordenada de las dos, `.get(c, 0)` para las que faltan, y las **nuevas** como el aviso mas urgente.\n"
-            "- **Prediccion**: se vigila como una entrada mas y resume el efecto de todas las columnas juntas; solo con las peticiones de codigo 200.\n"
-            "- **Alertas**: PSI a severidad con los umbrales, minimo de muestra antes de opinar y `sorted` estable para que lo grave salga primero.\n"
+            "- **Métricas del servicio**: contar códigos y sacar la tasa de error; 422 acusa al que llama, 500 a nosotros, 200 no dice nada del acierto.\n"
+            "- **Histograma**: bordes fijos guardados con el modelo, y lo que se sale por los extremos al primer o último tramo para que los conteos sumen siempre.\n"
+            "- **PSI**: `sum((a - e) * ln(a / e))` sobre proporciones con suelo; < 0.1 nada, 0.1-0.25 mirarlo, > 0.25 otra población.\n"
+            "- **Categorías**: unión ordenada de las dos, `.get(c, 0)` para las que faltan, y las **nuevas** como el aviso más urgente.\n"
+            "- **Predicción**: se vigila como una entrada más y resume el efecto de todas las columnas juntas; solo con las peticiones de código 200.\n"
+            "- **Alertas**: PSI a severidad con los umbrales, mínimo de muestra antes de opinar y `sorted` estable para que lo grave salga primero.\n"
         ),
         difficulty="intermediate",
         category="mlops",
@@ -37954,40 +37954,40 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         track="track-6",
         estimated_duration=65,
         prerequisites_titles=[
-            "MLOps 3 · Servir un modelo: contrato de entrada y validacion"
+            "MLOps 3 · Servir un modelo: contrato de entrada y validación"
         ],
         exercises=[
             ExerciseTemplate(
                 title="El resumen del servicio",
-                description="Contar codigos de respuesta y sacar la tasa de error del log.",
+                description="Contar códigos de respuesta y sacar la tasa de error del log.",
                 instructions=(
-                    "Implementa `resumen_del_servicio(log)`, donde `log` es la lista de peticiones que dejo `servir` (cada una con al menos la clave `'codigo'`). Devuelve un diccionario con:\n"
+                    "Implementa `resumen_del_servicio(log)`, donde `log` es la lista de peticiones que dejó `servir` (cada una con al menos la clave `'codigo'`). Devuelve un diccionario con:\n"
                     "\n"
-                    "- `'peticiones'`: cuantas peticiones hay en el log;\n"
-                    "- `'por_codigo'`: cuantas de cada codigo, como `{codigo: cantidad}`;\n"
-                    "- `'tasa_error'`: la proporcion de peticiones con codigo **mayor o igual que 400**, redondeada a 4 decimales.\n"
+                    "- `'peticiones'`: cuántas peticiones hay en el log;\n"
+                    "- `'por_codigo'`: cuántas de cada código, como `{codigo: cantidad}`;\n"
+                    "- `'tasa_error'`: la proporción de peticiones con código **mayor o igual que 400**, redondeada a 4 decimales.\n"
                     "\n"
-                    "Con el log vacio devuelve `{'peticiones': 0, 'por_codigo': {}, 'tasa_error': 0.0}` (no hay peticiones, asi que tampoco hay division que hacer).\n"
+                    "Con el log vacío devuelve `{'peticiones': 0, 'por_codigo': {}, 'tasa_error': 0.0}` (no hay peticiones, así que tampoco hay división que hacer).\n"
                     "\n"
                     "Ejemplo: con dos 200, un 422 y un 500 devuelve `{'peticiones': 4, 'por_codigo': {200: 2, 422: 1, 500: 1}, 'tasa_error': 0.5}`."
                 ),
                 starter_code=(
                     "def resumen_del_servicio(log):\n"
-                    "    # TODO: contar cuantas peticiones hay de cada codigo\n"
-                    "    # TODO: tasa_error con los codigos >= 400, y el caso del log vacio\n"
+                    "    # TODO: contar cuántas peticiones hay de cada código\n"
+                    "    # TODO: tasa_error con los codigos >= 400, y el caso del log vacío\n"
                     "    pass\n"
                 ),
                 hints=[
                     "por_codigo[r['codigo']] = por_codigo.get(r['codigo'], 0) + 1 dentro de un for sobre el log.",
                     "errores = sum(n for c, n in por_codigo.items() if c >= 400)",
-                    "Trata el log vacio antes de dividir: len(log) valdria 0.",
+                    "Trata el log vacío antes de dividir: len(log) valdría 0.",
                     "round(errores / len(log), 4) para la tasa.",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "cuenta codigos y tasa",
+                        "name": "cuenta códigos y tasa",
                         "code": (
                             "log = [{'id': 'p-1', 'codigo': 200}, {'id': 'p-2', 'codigo': 422},\n"
                             "       {'id': 'p-3', 'codigo': 200}, {'id': 'p-4', 'codigo': 500}]\n"
@@ -37996,7 +37996,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "log vacio y log perfecto",
+                        "name": "log vacío y log perfecto",
                         "code": (
                             "assert resumen_del_servicio([]) == {'peticiones': 0, 'por_codigo': {}, 'tasa_error': 0.0}\n"
                             "r = resumen_del_servicio([{'codigo': 200}] * 3)\n"
@@ -38006,7 +38006,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "el redondeo y el limite del 400",
+                        "name": "el redondeo y el límite del 400",
                         "code": (
                             "log = [{'codigo': 200}] * 2 + [{'codigo': 422}]\n"
                             "assert resumen_del_servicio(log)['tasa_error'] == 0.3333, resumen_del_servicio(log)\n"
@@ -38025,21 +38025,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "Implementa `histograma(valores, bordes)` que devuelva la lista de conteos, uno por tramo. Con `bordes = [0, 50, 100, 200]` hay **tres** tramos: `[0, 50)`, `[50, 100)` y `[100, 200]`.\n"
                     "\n"
                     "- Un valor menor que el primer borde cuenta en el **primer** tramo.\n"
-                    "- Un valor mayor o igual que el ultimo borde cuenta en el **ultimo** tramo.\n"
-                    "- Asi, `sum(histograma(valores, bordes)) == len(valores)` siempre.\n"
-                    "- Si `bordes` tiene menos de dos elementos, lanza `ValueError` (no hay ningun tramo que contar).\n"
+                    "- Un valor mayor o igual que el último borde cuenta en el **último** tramo.\n"
+                    "- Así, `sum(histograma(valores, bordes)) == len(valores)` siempre.\n"
+                    "- Si `bordes` tiene menos de dos elementos, lanza `ValueError` (no hay ningún tramo que contar).\n"
                     "\n"
                     "Ejemplo: `histograma([10, 60, 70, 120, 999], [0, 50, 100, 200])` es `[1, 2, 2]`."
                 ),
                 starter_code=(
                     "def histograma(valores, bordes):\n"
                     "    # TODO: ValueError si no hay al menos dos bordes\n"
-                    "    # TODO: un conteo por tramo; los extremos al primero y al ultimo\n"
+                    "    # TODO: un conteo por tramo; los extremos al primero y al último\n"
                     "    pass\n"
                 ),
                 hints=[
                     "conteos = [0] * (len(bordes) - 1): siempre hay un tramo menos que bordes.",
-                    "Trata primero los dos extremos: v < bordes[0] va al tramo 0 y v >= bordes[-1] al ultimo.",
+                    "Trata primero los dos extremos: v < bordes[0] va al tramo 0 y v >= bordes[-1] al último.",
                     "Para el resto, avanza mientras v >= bordes[i + 1] y ese i es el tramo.",
                     "Comprueba len(bordes) < 2 antes de nada y lanza ValueError.",
                 ],
@@ -38054,7 +38054,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert histograma([-5, 0, 49.9], bordes) == [3, 0, 0]\n"
                             "assert histograma([], bordes) == [0, 0, 0]\n"
                             "assert histograma([50, 99.99], bordes) == [0, 2, 0], 'el borde pertenece al tramo de la derecha'\n"
-                            "assert histograma([200, 1e9], bordes) == [0, 0, 2], 'lo que se pasa va al ultimo tramo'\n"
+                            "assert histograma([200, 1e9], bordes) == [0, 0, 2], 'lo que se pasa va al último tramo'\n"
                         ),
                     },
                     {
@@ -38064,7 +38064,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "valores = [-100, 0, 5, 10, 19, 20, 29, 30, 39, 40, 1000]\n"
                             "c = histograma(valores, bordes)\n"
                             "assert len(c) == 4, c\n"
-                            "assert sum(c) == len(valores), 'la suma de los conteos es el numero de valores'\n"
+                            "assert sum(c) == len(valores), 'la suma de los conteos es el número de valores'\n"
                             "assert c == [3, 2, 2, 4], c\n"
                         ),
                     },
@@ -38084,13 +38084,13 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="El PSI de dos histogramas",
-                description="Poner un numero a cuanto se movio una distribucion.",
+                description="Poner un número a cuánto se movió una distribución.",
                 instructions=(
                     "Implementa `psi(referencia, actual)`, que recibe **dos listas de conteos** con los mismos tramos y devuelve el *Population Stability Index*:\n"
                     "\n"
                     "1. Pasa cada lista a proporciones dividiendo por su total.\n"
-                    "2. Ponle un suelo de `1e-6` a cada proporcion, con `max(p, 1e-6)`, para que un tramo vacio no acabe en `log(0)`.\n"
-                    "3. Devuelve la suma de `(pa - pe) * math.log(pa / pe)` sobre todos los tramos, donde `pe` es la proporcion en la referencia y `pa` la de la ventana actual.\n"
+                    "2. Ponle un suelo de `1e-6` a cada proporción, con `max(p, 1e-6)`, para que un tramo vacío no acabe en `log(0)`.\n"
+                    "3. Devuelve la suma de `(pa - pe) * math.log(pa / pe)` sobre todos los tramos, donde `pe` es la proporción en la referencia y `pa` la de la ventana actual.\n"
                     "\n"
                     "Lanza `ValueError` si las dos listas no tienen la misma longitud, o si alguna suma 0 (sin datos no hay nada que comparar).\n"
                     "\n"
@@ -38106,7 +38106,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "Empieza con las dos comprobaciones: longitudes distintas y algun total a 0 -> raise ValueError.",
+                    "Empieza con las dos comprobaciones: longitudes distintas y algún total a 0 -> raise ValueError.",
                     "total_e, total_a = sum(referencia), sum(actual)",
                     "for e, a in zip(referencia, actual): recorre los dos histogramas a la vez.",
                     "pe = max(e / total_e, 1e-6) y pa = max(a / total_a, 1e-6); acumula (pa - pe) * math.log(pa / pe).",
@@ -38115,7 +38115,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "identicas, ruido y movimiento",
+                        "name": "idénticas, ruido y movimiento",
                         "code": (
                             "ref = [10, 40, 30, 20]\n"
                             "assert psi(ref, ref) == 0.0, psi(ref, ref)\n"
@@ -38125,7 +38125,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "no depende del tamano de la muestra",
+                        "name": "no depende del tamaño de la muestra",
                         "code": (
                             "ref = [10, 40, 30, 20]\n"
                             "a = psi(ref, [20, 80, 60, 40])\n"
@@ -38135,7 +38135,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "un tramo vacio no rompe el calculo",
+                        "name": "un tramo vacío no rompe el cálculo",
                         "code": (
                             "v = psi([10, 40, 30, 20], [0, 40, 30, 30])\n"
                             "assert v == v and v not in (float('inf'), float('-inf')), 'el suelo evita el infinito'\n"
@@ -38157,14 +38157,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Drift de una variable categorica",
-                description="Categorias nuevas, desaparecidas y cuanto se movio el reparto.",
+                title="Drift de una variable categórica",
+                description="Categorías nuevas, desaparecidas y cuánto se movió el reparto.",
                 instructions=(
                     "Implementa `drift_categorico(referencia, actual)`. Los dos argumentos son diccionarios `{categoria: cantidad}`. `psi` ya viene escrita. Devuelve un diccionario con:\n"
                     "\n"
-                    "- `'nuevas'`: las categorias que aparecen en `actual` (con cantidad mayor que 0) y que en `referencia` no estan o valen 0, **en orden alfabetico**;\n"
-                    "- `'desaparecidas'`: al reves, las que estaban en la referencia y hoy no aparecen, tambien ordenadas;\n"
-                    "- `'psi'`: el PSI de las dos, redondeado a 4 decimales, contando las categorias en el **orden alfabetico de la union** de ambas y usando `.get(c, 0)` para las que falten en un lado.\n"
+                    "- `'nuevas'`: las categorías que aparecen en `actual` (con cantidad mayor que 0) y que en `referencia` no están o valen 0, **en orden alfabético**;\n"
+                    "- `'desaparecidas'`: al revés, las que estaban en la referencia y hoy no aparecen, también ordenadas;\n"
+                    "- `'psi'`: el PSI de las dos, redondeado a 4 decimales, contando las categorías en el **orden alfabético de la unión** de ambas y usando `.get(c, 0)` para las que falten en un lado.\n"
                     "\n"
                     "Ejemplo: con `{'ES': 500, 'PT': 300, 'IT': 200}` y `{'ES': 400, 'PT': 250, 'FR': 350}` devuelve `'nuevas': ['FR']` y `'desaparecidas': ['IT']`."
                 ),
@@ -38192,10 +38192,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "    pass\n"
                 ),
                 hints=[
-                    "universo = sorted(set(referencia) | set(actual)) fija el orden de todo lo demas.",
-                    "referencia.get(c, 0) devuelve 0 para una categoria que solo existe en el otro lado.",
+                    "universo = sorted(set(referencia) | set(actual)) fija el orden de todo lo demás.",
+                    "referencia.get(c, 0) devuelve 0 para una categoría que solo existe en el otro lado.",
                     "nuevas = [c for c in universo if referencia.get(c, 0) == 0 and actual.get(c, 0) > 0]",
-                    "Construye las dos listas de conteos recorriendo el universo y pasaselas a psi.",
+                    "Construye las dos listas de conteos recorriendo el universo y pásaselas a psi.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -38219,7 +38219,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "orden alfabetico y categorias a cero",
+                        "name": "orden alfabético y categorías a cero",
                         "code": (
                             "r = drift_categorico({'zeta': 10, 'alfa': 10}, {'omega': 5, 'beta': 5, 'alfa': 10, 'zeta': 0})\n"
                             "assert r['nuevas'] == ['beta', 'omega'], r['nuevas']\n"
@@ -38232,7 +38232,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Vigilar una columna",
-                description="Histograma, PSI y severidad, con un minimo de muestra.",
+                description="Histograma, PSI y severidad, con un mínimo de muestra.",
                 instructions=(
                     "Implementa `vigilar_columna(valores, columna, minimo)`. `histograma`, `psi` y `severidad` ya vienen escritas. `columna` es la referencia guardada con el modelo: `{'bordes': [...], 'conteos': [...]}`.\n"
                     "\n"
@@ -38318,15 +38318,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "code": (
                             "columna = {'bordes': [0, 50, 100, 200], 'conteos': [10, 40, 30]}\n"
                             "valores = [10] * 10 + [60] * 40 + [150] * 30\n"
-                            "assert vigilar_columna(valores, columna, 10) is None, 'la misma distribucion no alerta'\n"
+                            "assert vigilar_columna(valores, columna, 10) is None, 'la misma distribución no alerta'\n"
                             "valores = [10] * 12 + [60] * 38 + [150] * 32\n"
                             "assert vigilar_columna(valores, columna, 10) is None, 'el ruido tampoco'\n"
                             "movidos = [10] * 40 + [60] * 30 + [150] * 20\n"
-                            "assert vigilar_columna(movidos, columna, 10) is not None, 'pero un cambio real si alerta'\n"
+                            "assert vigilar_columna(movidos, columna, 10) is not None, 'pero un cambio real sí alerta'\n"
                         ),
                     },
                     {
-                        "name": "aviso y critico",
+                        "name": "aviso y crítico",
                         "code": (
                             "columna = {'bordes': [0, 50, 100, 200], 'conteos': [10, 40, 30]}\n"
                             "r = vigilar_columna([10] * 40 + [60] * 30 + [150] * 20, columna, 10)\n"
@@ -38351,19 +38351,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Monitorear el log del dia",
-                description="Servicio, columnas y prediccion en una lista de alertas ordenada.",
+                title="Monitorear el log del día",
+                description="Servicio, columnas y predicción en una lista de alertas ordenada.",
                 instructions=(
                     "Implementa `monitorear(log, referencia, config)`. Ya vienen escritas `resumen_del_servicio`, `histograma`, `psi`, `severidad` y `vigilar_columna`.\n"
                     "\n"
                     "- `referencia` tiene `'columnas'` (`{nombre: {'bordes', 'conteos'}}`) y `'prediccion'` (la misma forma, para la salida del modelo).\n"
-                    "- `config` tiene `'orden'` (los nombres de las caracteristicas, en el orden del vector), `'minimo'` (peticiones atendidas antes de opinar) y `'tasa_error_maxima'`.\n"
+                    "- `config` tiene `'orden'` (los nombres de las características, en el orden del vector), `'minimo'` (peticiones atendidas antes de opinar) y `'tasa_error_maxima'`.\n"
                     "\n"
-                    "Devuelve `{'resumen': <el resumen del servicio>, 'alertas': [...]}` construyendo las alertas asi:\n"
+                    "Devuelve `{'resumen': <el resumen del servicio>, 'alertas': [...]}` construyendo las alertas así:\n"
                     "\n"
-                    "1. Si la `tasa_error` del resumen **supera** `config['tasa_error_maxima']`, anade `{'tipo': 'errores', 'valor': <la tasa>, 'severidad': 'critico'}`.\n"
-                    "2. Quedate con las peticiones de codigo 200 (las unicas con `'entrada'` y `'prediccion'`). Si hay menos de `config['minimo']`, anade `{'tipo': 'muestra', 'valor': <cuantas hay>, 'severidad': 'aviso'}` y **no revises ningun drift**.\n"
-                    "3. Si hay muestra suficiente, recorre `config['orden']`: para cada nombre que este en `referencia['columnas']`, junta sus valores (la posicion `i` de cada `'entrada'`) y llama a `vigilar_columna`. Si devuelve algo, anade `{'tipo': 'drift', 'columna': <nombre>, 'psi': ..., 'severidad': ...}`.\n"
+                    "1. Si la `tasa_error` del resumen **supera** `config['tasa_error_maxima']`, añade `{'tipo': 'errores', 'valor': <la tasa>, 'severidad': 'critico'}`.\n"
+                    "2. Quédate con las peticiones de código 200 (las únicas con `'entrada'` y `'prediccion'`). Si hay menos de `config['minimo']`, añade `{'tipo': 'muestra', 'valor': <cuantas hay>, 'severidad': 'aviso'}` y **no revises ningún drift**.\n"
+                    "3. Si hay muestra suficiente, recorre `config['orden']`: para cada nombre que esté en `referencia['columnas']`, junta sus valores (la posición `i` de cada `'entrada'`) y llama a `vigilar_columna`. Si devuelve algo, añade `{'tipo': 'drift', 'columna': <nombre>, 'psi': ..., 'severidad': ...}`.\n"
                     "4. Haz lo mismo con las predicciones y `referencia['prediccion']`, con `'columna': 'prediccion'`.\n"
                     "5. Ordena las alertas dejando las `'critico'` delante, **sin alterar el orden** entre las de la misma severidad (`sorted` es estable)."
                 ),
@@ -38434,15 +38434,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def monitorear(log, referencia, config):\n"
                     "    # TODO: resumen del servicio y alerta de tasa de error\n"
-                    "    # TODO: quedarse con los 200; si no llegan al minimo, alerta de muestra y parar\n"
-                    "    # TODO: vigilar cada columna del orden y la prediccion\n"
+                    "    # TODO: quedarse con los 200; si no llegan al mínimo, alerta de muestra y parar\n"
+                    "    # TODO: vigilar cada columna del orden y la predicción\n"
                     "    # TODO: ordenar dejando lo critico delante\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "atendidas = [r for r in log if r['codigo'] == 200] y el minimo se compara contra len(atendidas).",
+                    "atendidas = [r for r in log if r['codigo'] == 200] y el mínimo se compara contra len(atendidas).",
                     "Para la columna i: valores = [r['entrada'][i] for r in atendidas], con i = config['orden'].index(nombre) o un enumerate.",
-                    "Cada alerta de drift es {'tipo': 'drift', 'columna': nombre, **resultado} usando lo que devolvio vigilar_columna.",
+                    "Cada alerta de drift es {'tipo': 'drift', 'columna': nombre, **resultado} usando lo que devolvió vigilar_columna.",
                     "alertas = sorted(alertas, key=lambda a: 0 if a['severidad'] == 'critico' else 1) conserva el orden dentro de cada nivel.",
                 ],
                 difficulty="hard",
@@ -38484,7 +38484,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "drift de una columna y de la prediccion",
+                        "name": "drift de una columna y de la predicción",
                         "code": (
                             "referencia = {\n"
                             "    'columnas': {'importe': {'bordes': [0, 50, 100, 200], 'conteos': [10, 40, 30]},\n"
@@ -38521,7 +38521,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "lo critico primero, sin barajar el resto",
+                        "name": "lo crítico primero, sin barajar el resto",
                         "code": (
                             "referencia = {\n"
                             "    'columnas': {'a': {'bordes': [0, 1, 2], 'conteos': [50, 50]},\n"
@@ -38542,42 +38542,42 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="MLOps 5 · CI/CD de modelos: de candidato a produccion",
+        title="MLOps 5 · CI/CD de modelos: de candidato a producción",
         description=(
-            "La decision de desplegar, escrita como codigo: puerta de calidad, "
+            "La decisión de desplegar, escrita como código: puerta de calidad, "
             "champion contra challenger con margen, rollout por porcentajes con huella "
-            "del id, criterio de rollback y una tuberia con cuatro finales."
+            "del id, criterio de rollback y una tubería con cuatro finales."
         ),
         content=(
-            "# MLOps 5: CI/CD de modelos, de candidato a produccion\n"
+            "# MLOps 5: CI/CD de modelos, de candidato a producción\n"
             "\n"
-            "En MLOps 2 el mejor run quedo registrado como una version en `staging`. En MLOps 3 aprendio a atender peticiones y en MLOps 4 a vigilarse. Falta la decision que nadie quiere firmar a mano un viernes: **¿esta version sustituye a la que hay sirviendo?** Esta leccion escribe esa decision como codigo, con sus reglas, su reparto de trafico y su marcha atras.\n"
+            "En MLOps 2 el mejor run quedó registrado como una versión en `staging`. En MLOps 3 aprendió a atender peticiones y en MLOps 4 a vigilarse. Falta la decisión que nadie quiere firmar a mano un viernes: **¿esta versión sustituye a la que hay sirviendo?** Esta lección escribe esa decisión como código, con sus reglas, su reparto de tráfico y su marcha atrás.\n"
             "\n"
-            "## Por que la decision no puede ser de alguien mirando una metrica\n"
+            "## Por qué la decisión no puede ser de alguien mirando una métrica\n"
             "\n"
             "El candidato de Nebula tiene un AUC de 0.87 y el modelo que sirve hoy tiene 0.86. ¿Se despliega? Con esa pregunta sobre la mesa aparecen siempre las mismas tres trampas:\n"
             "\n"
-            "1. **El 0.01 de mas es ruido.** Con 400 casos de test, esa diferencia cabe entera dentro del azar.\n"
-            "2. **Nadie comparo contra lo correcto.** El liston no es 0.8 ni lo que diga el ticket: es **el modelo que ya esta sirviendo**.\n"
-            "3. **Si sale mal, la vuelta atras se improvisa.** A las dos de la mañana, con el trafico entrando.\n"
+            "1. **El 0.01 de más es ruido.** Con 400 casos de test, esa diferencia cabe entera dentro del azar.\n"
+            "2. **Nadie comparó contra lo correcto.** El listón no es 0.8 ni lo que diga el ticket: es **el modelo que ya está sirviendo**.\n"
+            "3. **Si sale mal, la vuelta atrás se improvisa.** A las dos de la mañana, con el tráfico entrando.\n"
             "\n"
-            "Lo que sigue convierte cada una de esas trampas en una regla que se cumple o no se cumple, y que corre igual el martes que el viernes. Al terminar tendras un `desplegar` que rechaza, promueve o da marcha atras, y que deja escrito por que.\n"
+            "Lo que sigue convierte cada una de esas trampas en una regla que se cumple o no se cumple, y que corre igual el martes que el viernes. Al terminar tendrás un `desplegar` que rechaza, promueve o da marcha atrás, y que deja escrito por qué.\n"
             "\n"
             "## La puerta de calidad: reglas escritas, no criterio\n"
             "\n"
             "Una **puerta de calidad** es una lista de requisitos que el candidato cumple o no. Se escriben como datos, igual que el contrato de MLOps 3, y se revisan **todos**: quien entrega el modelo quiere la lista completa de lo que le falta, no el primer problema.\n"
             "\n"
             "```python\n"
-            "requisitos = {'auc': {'minimo': 0.85},                               # cuanto hay que acertar como minimo\n"
-            "              'latencia_ms': {'maximo': 200}}                        # y en cuanto tiempo como maximo\n"
+            "requisitos = {'auc': {'minimo': 0.85},                               # cuánto hay que acertar como minimo\n"
+            "              'latencia_ms': {'maximo': 200}}                        # y en cuánto tiempo como máximo\n"
             "\n"
             "def revisar_requisitos(metricas, requisitos):                        # la puerta, escrita una vez\n"
             "    motivos = []                                                     # se acumulan, como los errores de MLOps 3\n"
             "    for nombre, regla in requisitos.items():                         # el orden del diccionario manda\n"
-            "        if nombre not in metricas:                                   # el caso que mas se cuela\n"
+            "        if nombre not in metricas:                                   # el caso que más se cuela\n"
             "            motivos.append(f'{nombre}: no medida')                   # no medir no es aprobar\n"
             "        elif 'minimo' in regla and metricas[nombre] < regla['minimo']: # elif: un motivo por requisito\n"
-            "            motivos.append(f\"{nombre}: {metricas[nombre]} < {regla['minimo']}\") # el motivo dice el numero y el liston\n"
+            "            motivos.append(f\"{nombre}: {metricas[nombre]} < {regla['minimo']}\") # el motivo dice el número y el listón\n"
             "        elif 'maximo' in regla and metricas[nombre] > regla['maximo']: # el mismo requisito puede traer los dos\n"
             "            motivos.append(f\"{nombre}: {metricas[nombre]} > {regla['maximo']}\")\n"
             "    return motivos                                                   # vacia = pasa\n"
@@ -38587,37 +38587,37 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(revisar_requisitos({'auc': 0.9}, requisitos))                       # ['latencia_ms: no medida']\n"
             "```\n"
             "\n"
-            "Que una metrica **no este medida** cuente como fallo es lo que impide el truco mas comun: quitar del informe la metrica incomoda. Y como los motivos son texto, la puerta explica su decision sin que nadie tenga que leer el codigo.\n"
+            "Que una métrica **no esté medida** cuente como fallo es lo que impide el truco más común: quitar del informe la métrica incomoda. Y como los motivos son texto, la puerta explica su decisión sin que nadie tenga que leer el código.\n"
             "\n"
-            "## Champion y challenger: el liston es lo que ya sirve\n"
+            "## Champion y challenger: el listón es lo que ya sirve\n"
             "\n"
-            "El modelo en produccion es el **champion**; el candidato que quiere sustituirlo, el **challenger**. Se comparan sobre el mismo conjunto de test, y para promover no basta con ganar: hay que ganar por un **margen**, porque una diferencia diminuta es ruido de muestreo.\n"
+            "El modelo en producción es el **champion**; el candidato que quiere sustituirlo, el **challenger**. Se comparan sobre el mismo conjunto de test, y para promover no basta con ganar: hay que ganar por un **margen**, porque una diferencia diminuta es ruido de muestreo.\n"
             "\n"
             "```python\n"
-            "def comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True): # por defecto, mas alto es mejor\n"
+            "def comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True): # por defecto, más alto es mejor\n"
             "    if metrica not in campeon or metrica not in retador:             # tiene que estar medida en los dos\n"
-            "        raise ValueError(f'{metrica}: no medida en los dos modelos')  # sin el mismo numero no hay comparacion\n"
+            "        raise ValueError(f'{metrica}: no medida en los dos modelos')  # sin el mismo número no hay comparación\n"
             "    delta = retador[metrica] - campeon[metrica]                      # cuanto mejora el retador\n"
-            "    if not mayor_es_mejor:                                           # con una perdida, bajar es mejorar\n"
-            "        delta = -delta                                               # invertido: el resto del codigo no se entera\n"
+            "    if not mayor_es_mejor:                                           # con una pérdida, bajar es mejorar\n"
+            "        delta = -delta                                               # invertido: el resto del código no se entera\n"
             "    return {'delta': round(delta, 4), 'gana': delta >= margen}       # ganar por menos del margen no cuenta\n"
             "\n"
             "print(comparar_modelos({'auc': 0.86}, {'auc': 0.87}, 'auc', 0.02))   # {'delta': 0.01, 'gana': False}: ruido\n"
             "print(comparar_modelos({'auc': 0.86}, {'auc': 0.91}, 'auc', 0.02))   # {'delta': 0.05, 'gana': True}\n"
-            "print(comparar_modelos({'perdida': 0.30}, {'perdida': 0.22},              # bajar la perdida es mejorar\n"
+            "print(comparar_modelos({'perdida': 0.30}, {'perdida': 0.22},              # bajar la pérdida es mejorar\n"
             "                       'perdida', 0.05, mayor_es_mejor=False))        # {'delta': 0.08, 'gana': True}\n"
             "```\n"
             "\n"
-            "`mayor_es_mejor=False` existe porque la mitad de las metricas se leen al reves: en el AUC gana el mas alto y en la perdida el mas bajo. Y el **primer** modelo de todos no tiene contra quien competir: cuando no hay champion, la comparacion se salta y basta con la puerta de calidad.\n"
+            "`mayor_es_mejor=False` existe porque la mitad de las métricas se leen al revés: en el AUC gana el más alto y en la pérdida el más bajo. Y el **primer** modelo de todos no tiene contra quien competir: cuando no hay champion, la comparación se salta y basta con la puerta de calidad.\n"
             "\n"
-            "## Repartir el trafico sin sorteos\n"
+            "## Repartir el tráfico sin sorteos\n"
             "\n"
-            "Aunque gane en el test, el challenger no se lleva el 100% del trafico de golpe: se le da **1%, luego 10%, luego 50%**. Y el reparto no se sortea con `random`, se calcula con una huella del id de la peticion, por dos motivos que importan.\n"
+            "Aunque gane en el test, el challenger no se lleva el 100% del tráfico de golpe: se le da **1%, luego 10%, luego 50%**. Y el reparto no se sortea con `random`, se calcula con una huella del id de la petición, por dos motivos que importan.\n"
             "\n"
             "```python\n"
             "import hashlib                                                       # la misma huella de MLOps 1 y 2\n"
             "\n"
-            "def asignar_variante(peticion_id, porcentaje):                       # que variante atiende esta peticion\n"
+            "def asignar_variante(peticion_id, porcentaje):                       # que variante atiende esta petición\n"
             "    if not 0 <= porcentaje <= 100:                                   # un porcentaje imposible es un error, no un 0\n"
             "        raise ValueError('el porcentaje va de 0 a 100')\n"
             "    huella = hashlib.sha256(peticion_id.encode('utf-8')).hexdigest() # texto -> huella estable\n"
@@ -38633,9 +38633,9 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(diez <= cincuenta)                                             # True: al subir al 50% nadie sale del grupo\n"
             "```\n"
             "\n"
-            "El primero: **el mismo usuario ve siempre la misma version**, porque su id cae siempre en el mismo cubo; con `random` le tocaria una distinta en cada peticion y la experiencia seria un sorteo. El segundo: **al ampliar del 10% al 50% nadie se sale**, solo entran mas, asi que la comparacion no se reinicia a cada paso.\n"
+            "El primero: **el mismo usuario ve siempre la misma versión**, porque su id cae siempre en el mismo cubo; con `random` le tocaría una distinta en cada petición y la experiencia sería un sorteo. El segundo: **al ampliar del 10% al 50% nadie se sale**, solo entran más, así que la comparación no se reinicia a cada paso.\n"
             "\n"
-            "## Cuando dar marcha atras\n"
+            "## Cuando dar marcha atrás\n"
             "\n"
             "Durante el rollout las dos versiones sirven a la vez, y cada una deja su log de MLOps 3. Comparar sus tasas de error es lo que decide seguir o volver — con la misma cautela de MLOps 4: **con poca muestra no se decide nada**.\n"
             "\n"
@@ -38647,10 +38647,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "def evaluar_rollout(log_champion, log_challenger, minimo, tolerancia): # que hacer con este paso\n"
             "    if len(log_champion) < minimo or len(log_challenger) < minimo:   # los dos lados necesitan muestra\n"
-            "        return 'sin datos'                                           # todavia no toca opinar\n"
-            "    if tasa_error(log_challenger) > tasa_error(log_champion) + tolerancia: # peor que el campeon, y no por poco\n"
-            "        return 'rollback'                                            # el nuevo rompe mas: fuera\n"
-            "    return 'seguir'                                                  # aguanta: se le puede dar mas trafico\n"
+            "        return 'sin datos'                                           # todavía no toca opinar\n"
+            "    if tasa_error(log_challenger) > tasa_error(log_champion) + tolerancia: # peor que el campeón, y no por poco\n"
+            "        return 'rollback'                                            # el nuevo rompe más: fuera\n"
+            "    return 'seguir'                                                  # aguanta: se le puede dar más tráfico\n"
             "\n"
             "bueno = [{'codigo': 200}] * 95 + [{'codigo': 500}] * 5               # 5% de errores\n"
             "malo = [{'codigo': 200}] * 80 + [{'codigo': 500}] * 20               # 20% de errores\n"
@@ -38659,43 +38659,43 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "print(evaluar_rollout(bueno, malo, 500, 0.02))                       # sin datos: 100 peticiones no bastan\n"
             "```\n"
             "\n"
-            "La **tolerancia** evita el rollback nervioso: dos errores de diferencia en cien peticiones no son una regresion. Y `'sin datos'` es su propia respuesta, distinta de `'seguir'`: no es que vaya bien, es que todavia no se sabe, y con eso no se amplia el trafico.\n"
+            "La **tolerancia** evita el rollback nervioso: dos errores de diferencia en cien peticiones no son una regresión. Y `'sin datos'` es su propia respuesta, distinta de `'seguir'`: no es que vaya bien, es que todavía no se sabe, y con eso no se amplía el tráfico.\n"
             "\n"
             "## Promover es cambiar una etapa, no sobrescribir un archivo\n"
             "\n"
-            "Cuando el rollout termina bien, promover es exactamente lo que ya hacia el registro de MLOps 2: la version nueva pasa a `production` y la anterior se **archiva**, no se borra. Por eso el rollback es barato.\n"
+            "Cuando el rollout termina bien, promover es exactamente lo que ya hacía el registro de MLOps 2: la versión nueva pasa a `production` y la anterior se **archiva**, no se borra. Por eso el rollback es barato.\n"
             "\n"
             "```python\n"
             "registro = [{'version': 1, 'run_id': 'run-7', 'etapa': 'production'},   # el champion de hoy\n"
             "            {'version': 2, 'run_id': 'run-9', 'etapa': 'staging'}]     # el challenger\n"
             "\n"
             "def promover(registro, version):                                     # el registro de MLOps 2, tal cual\n"
-            "    for v in registro:                                               # solo una version en produccion\n"
+            "    for v in registro:                                               # solo una versión en producción\n"
             "        if v['etapa'] == 'production':\n"
             "            v['etapa'] = 'archivado'                                 # la anterior se guarda, no se pierde\n"
-            "    registro[version - 1]['etapa'] = 'production'                    # la version N esta en la posicion N-1\n"
+            "    registro[version - 1]['etapa'] = 'production'                    # la versión N está en la posición N-1\n"
             "\n"
-            "promover(registro, 2)                                                # el challenger pasa a produccion\n"
+            "promover(registro, 2)                                                # el challenger pasa a producción\n"
             "print([(v['version'], v['etapa']) for v in registro])                # [(1, 'archivado'), (2, 'production')]\n"
             "promover(registro, 1)                                                # rollback: volver al de siempre\n"
             "print([(v['version'], v['etapa']) for v in registro])                # [(1, 'production'), (2, 'archivado')]\n"
             "```\n"
             "\n"
-            "Un despliegue que consiste en copiar `modelo.pkl` encima del anterior no tiene esta propiedad: la marcha atras exige encontrar el archivo viejo, si es que alguien lo guardo. Con etapas, volver es una linea.\n"
+            "Un despliegue que consiste en copiar `modelo.pkl` encima del anterior no tiene esta propiedad: la marcha atrás exige encontrar el archivo viejo, si es que alguien lo guardó. Con etapas, volver es una línea.\n"
             "\n"
-            "## La tuberia entera y sus cuatro finales\n"
+            "## La tubería entera y sus cuatro finales\n"
             "\n"
-            "Todo junto es una funcion que recibe al candidato y devuelve **siempre la misma forma**: un estado, los motivos y el historial de lo que fue pasando. Cuatro finales posibles, y ninguno es una excepcion que alguien tenga que atrapar.\n"
+            "Todo junto es una función que recibe al candidato y devuelve **siempre la misma forma**: un estado, los motivos y el historial de lo que fue pasando. Cuatro finales posibles, y ninguno es una excepción que alguien tenga que atrapar.\n"
             "\n"
             "```python\n"
-            "def desplegar_demo(candidato, campeon, pasos, medir_fn):             # la tuberia, recortada al esqueleto\n"
+            "def desplegar_demo(candidato, campeon, pasos, medir_fn):             # la tubería, recortada al esqueleto\n"
             "    historial = []                                                   # lo que fue pasando, paso a paso\n"
             "    if candidato['metricas']['auc'] < 0.85:                          # la puerta, resumida para el ejemplo\n"
             "        return {'estado': 'rechazado', 'motivos': ['auc baja'], 'historial': historial}\n"
             "    for porcentaje in pasos:                                         # 1% -> 10% -> 50%\n"
             "        decision = medir_fn(porcentaje)                              # lo que digan los logs de ese paso\n"
-            "        historial.append({'porcentaje': porcentaje, 'decision': decision}) # queda escrito aunque se pare aqui\n"
-            "        if decision != 'seguir':                                     # rollback o sin datos: se para aqui\n"
+            "        historial.append({'porcentaje': porcentaje, 'decision': decision}) # queda escrito aunque se pare aquí\n"
+            "        if decision != 'seguir':                                     # rollback o sin datos: se para aquí\n"
             "            estado = 'rollback' if decision == 'rollback' else 'pausado' # romper y no saber no son lo mismo\n"
             "            return {'estado': estado, 'motivos': [], 'historial': historial}\n"
             "    return {'estado': 'promovido', 'motivos': [], 'historial': historial} # todos los pasos aguantaron\n"
@@ -38703,28 +38703,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "bueno = {'metricas': {'auc': 0.9}}                                   # un candidato que pasa la puerta\n"
             "print(desplegar_demo(bueno, None, [1, 10, 50], lambda p: 'seguir')['estado'])        # promovido\n"
             "print(desplegar_demo(bueno, None, [1, 10, 50], lambda p: 'rollback')['historial'])   # se paro en el 1%\n"
-            "print(desplegar_demo({'metricas': {'auc': 0.5}}, None, [1], lambda p: 'seguir'))     # rechazado, sin tocar trafico\n"
+            "print(desplegar_demo({'metricas': {'auc': 0.5}}, None, [1], lambda p: 'seguir'))     # rechazado, sin tocar tráfico\n"
             "```\n"
             "\n"
-            "Los cuatro finales dicen cosas distintas y se tratan distinto: **rechazado** (no paso la puerta, el trafico ni se toco), **rollback** (rompia mas y se volvio atras), **pausado** (no hay datos suficientes todavia, se espera) y **promovido**. Meter los cuatro en un `True`/`False` es perder justo la informacion por la que se monta todo esto.\n"
+            "Los cuatro finales dicen cosas distintas y se tratan distinto: **rechazado** (no paso la puerta, el tráfico ni se tocó), **rollback** (rompía más y se volvió atrás), **pausado** (no hay datos suficientes todavía, se espera) y **promovido**. Meter los cuatro en un `True`/`False` es perder justo la información por la que se monta todo esto.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            '- **Comparar contra un numero fijo.** "AUC mayor que 0.8" aprueba un modelo peor que el que ya sirve. El liston es el champion, medido sobre el mismo test.\n'
-            "- **Promover por una mejora minuscula.** Un +0.002 es ruido de muestreo y cuesta un despliegue entero. Exige un margen y escribelo en la configuracion.\n"
-            "- **Repartir el trafico con `random`.** El mismo usuario veria una version distinta en cada peticion y al ampliar el porcentaje cambiaria el grupo entero. Usa una huella del id: estable y monotona.\n"
+            '- **Comparar contra un número fijo.** "AUC mayor que 0.8" aprueba un modelo peor que el que ya sirve. El listón es el champion, medido sobre el mismo test.\n'
+            "- **Promover por una mejora minúscula.** Un +0.002 es ruido de muestreo y cuesta un despliegue entero. Exige un margen y escríbelo en la configuración.\n"
+            "- **Repartir el tráfico con `random`.** El mismo usuario vería una versión distinta en cada petición y al ampliar el porcentaje cambiaría el grupo entero. Usa una huella del id: estable y monótona.\n"
             '- **Tratar "sin datos" como "va bien".** Si el paso del 1% acumulo 30 peticiones, no ha demostrado nada. Estado propio y a esperar, sin ampliar.\n'
-            "- **Dar marcha atras al primer error.** Sin tolerancia, un 500 aislado tumba el despliegue. Compara tasas con un margen.\n"
-            "- **Desplegar sobrescribiendo el artefacto.** Sin la version anterior registrada no hay rollback, solo un reentrenamiento de urgencia.\n"
+            "- **Dar marcha atrás al primer error.** Sin tolerancia, un 500 aislado tumba el despliegue. Compara tasas con un margen.\n"
+            "- **Desplegar sobrescribiendo el artefacto.** Sin la versión anterior registrada no hay rollback, solo un reentrenamiento de urgencia.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Puerta de calidad**: requisitos como datos, todos los motivos juntos y una metrica no medida cuenta como fallo.\n"
-            "- **Champion/challenger**: se compara contra lo que sirve hoy, con un margen y sabiendo si la metrica se lee al alza o a la baja.\n"
-            "- **Rollout**: 1% -> 10% -> 50% con `sha256(id) % 100`, que es estable por usuario y monotono al ampliar.\n"
-            "- **Rollback**: tasas de error con tolerancia y un minimo de peticiones; `'sin datos'` no es `'seguir'`.\n"
-            "- **Promover**: cambiar la etapa en el registro y archivar la anterior, que es lo que hace barata la vuelta atras.\n"
-            "- **La tuberia**: misma forma siempre (`estado`, `motivos`, `historial`) y cuatro finales: rechazado, rollback, pausado, promovido.\n"
+            "- **Puerta de calidad**: requisitos como datos, todos los motivos juntos y una métrica no medida cuenta como fallo.\n"
+            "- **Champion/challenger**: se compara contra lo que sirve hoy, con un margen y sabiendo si la métrica se lee al alza o a la baja.\n"
+            "- **Rollout**: 1% -> 10% -> 50% con `sha256(id) % 100`, que es estable por usuario y monótono al ampliar.\n"
+            "- **Rollback**: tasas de error con tolerancia y un mínimo de peticiones; `'sin datos'` no es `'seguir'`.\n"
+            "- **Promover**: cambiar la etapa en el registro y archivar la anterior, que es lo que hace barata la vuelta atrás.\n"
+            "- **La tubería**: misma forma siempre (`estado`, `motivos`, `historial`) y cuatro finales: rechazado, rollback, pausado, promovido.\n"
         ),
         difficulty="intermediate",
         category="mlops",
@@ -38743,24 +38743,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "Recorre los requisitos **en su orden** y, por cada uno:\n"
                     "\n"
-                    "- si la metrica no esta en `metricas`, anade `f'{nombre}: no medida'` (no medir no es aprobar);\n"
-                    "- si hay `'minimo'` y el valor es **menor**, anade `f\"{nombre}: {valor} < {minimo}\"`;\n"
-                    "- si no, si hay `'maximo'` y el valor es **mayor**, anade `f\"{nombre}: {valor} > {maximo}\"`.\n"
+                    "- si la métrica no está en `metricas`, añade `f'{nombre}: no medida'` (no medir no es aprobar);\n"
+                    "- si hay `'minimo'` y el valor es **menor**, añade `f\"{nombre}: {valor} < {minimo}\"`;\n"
+                    "- si no, si hay `'maximo'` y el valor es **mayor**, añade `f\"{nombre}: {valor} > {maximo}\"`.\n"
                     "\n"
-                    "Un requisito aporta **como mucho un motivo**. Si el candidato cumple todo, devuelve la lista vacia.\n"
+                    "Un requisito aporta **como mucho un motivo**. Si el candidato cumple todo, devuelve la lista vacía.\n"
                     "\n"
-                    "Ejemplo: con `{'auc': {'minimo': 0.85}, 'latencia_ms': {'maximo': 200}}` y unas metricas `{'auc': 0.81, 'latencia_ms': 350}` devuelve `['auc: 0.81 < 0.85', 'latencia_ms: 350 > 200']`."
+                    "Ejemplo: con `{'auc': {'minimo': 0.85}, 'latencia_ms': {'maximo': 200}}` y unas métricas `{'auc': 0.81, 'latencia_ms': 350}` devuelve `['auc: 0.81 < 0.85', 'latencia_ms: 350 > 200']`."
                 ),
                 starter_code=(
                     "def revisar_requisitos(metricas, requisitos):\n"
                     "    # TODO: recorrer los requisitos y acumular los motivos\n"
-                    "    # TODO: no medida / por debajo del minimo / por encima del maximo\n"
+                    "    # TODO: no medida / por debajo del minimo / por encima del máximo\n"
                     "    pass\n"
                 ),
                 hints=[
                     "motivos = [] y un for nombre, regla in requisitos.items(): al final return motivos.",
                     "Primero if nombre not in metricas, y el resto con elif para que solo salga un motivo por requisito.",
-                    "'minimo' in regla and metricas[nombre] < regla['minimo'] es la condicion del segundo caso.",
+                    "'minimo' in regla and metricas[nombre] < regla['minimo'] es la condición del segundo caso.",
                     "Los mensajes salen de f-strings: f'{nombre}: no medida' y f\"{nombre}: {metricas[nombre]} < {regla['minimo']}\".",
                 ],
                 difficulty="easy",
@@ -38773,11 +38773,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert revisar_requisitos({'auc': 0.87, 'latencia_ms': 120}, requisitos) == []\n"
                             "r = revisar_requisitos({'auc': 0.81, 'latencia_ms': 350}, requisitos)\n"
                             "assert r == ['auc: 0.81 < 0.85', 'latencia_ms: 350 > 200'], r\n"
-                            "assert revisar_requisitos({'auc': 0.85, 'latencia_ms': 200}, requisitos) == [], 'el limite justo pasa'\n"
+                            "assert revisar_requisitos({'auc': 0.85, 'latencia_ms': 200}, requisitos) == [], 'el límite justo pasa'\n"
                         ),
                     },
                     {
-                        "name": "una metrica que falta es un fallo",
+                        "name": "una métrica que falta es un fallo",
                         "code": (
                             "requisitos = {'auc': {'minimo': 0.85}, 'latencia_ms': {'maximo': 200}}\n"
                             "assert revisar_requisitos({'auc': 0.9}, requisitos) == ['latencia_ms: no medida']\n"
@@ -38798,17 +38798,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Repartir el trafico",
-                description="Asignar cada peticion a una variante sin sortearla.",
+                title="Repartir el tráfico",
+                description="Asignar cada petición a una variante sin sortearla.",
                 instructions=(
                     "Implementa `asignar_variante(peticion_id, porcentaje)` que devuelva `'challenger'` o `'champion'`.\n"
                     "\n"
-                    "1. Si `porcentaje` no esta entre 0 y 100 (ambos incluidos), lanza `ValueError`.\n"
+                    "1. Si `porcentaje` no está entre 0 y 100 (ambos incluidos), lanza `ValueError`.\n"
                     "2. Calcula la huella `hashlib.sha256(peticion_id.encode('utf-8')).hexdigest()`.\n"
-                    "3. Conviertela a numero con `int(huella, 16)` y quedate con `% 100`: el **cubo** de esa peticion, de 0 a 99.\n"
+                    "3. Conviértela a número con `int(huella, 16)` y quédate con `% 100`: el **cubo** de esa petición, de 0 a 99.\n"
                     "4. Devuelve `'challenger'` si el cubo es **menor** que `porcentaje`, y `'champion'` si no.\n"
                     "\n"
-                    "Asi el reparto tiene dos propiedades que un `random` no da: el mismo id cae siempre en la misma variante, y al subir el porcentaje solo entra gente nueva, nadie sale.\n"
+                    "Así el reparto tiene dos propiedades que un `random` no da: el mismo id cae siempre en la misma variante, y al subir el porcentaje solo entra gente nueva, nadie sale.\n"
                     "\n"
                     "Ejemplo: con `porcentaje` 0 todas las peticiones son `'champion'`; con 100, todas `'challenger'`."
                 ),
@@ -38824,14 +38824,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 hints=[
                     "if not 0 <= porcentaje <= 100: raise ValueError(...) va lo primero.",
                     "hashlib.sha256 necesita bytes: peticion_id.encode('utf-8').",
-                    "int(huella, 16) lee la huella como numero en base 16; el % 100 lo mete en 0..99.",
+                    "int(huella, 16) lee la huella como número en base 16; el % 100 lo mete en 0..99.",
                     "return 'challenger' if cubo < porcentaje else 'champion'",
                 ],
                 difficulty="easy",
                 points=10,
                 hidden_tests=[
                     {
-                        "name": "los extremos y el porcentaje invalido",
+                        "name": "los extremos y el porcentaje inválido",
                         "code": (
                             "ids = [f'p-{i}' for i in range(200)]\n"
                             "assert all(asignar_variante(i, 0) == 'champion' for i in ids), 'con 0 no entra nadie'\n"
@@ -38845,7 +38845,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "estable y monotono",
+                        "name": "estable y monótono",
                         "code": (
                             "ids = [f'p-{i}' for i in range(2000)]\n"
                             "assert all(asignar_variante(i, 10) == asignar_variante(i, 10) for i in ids), 'el mismo id, lo mismo'\n"
@@ -38869,17 +38869,17 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="La puerta de calidad",
-                description="Requisitos y tamano del test, con el veredicto y sus motivos.",
+                description="Requisitos y tamaño del test, con el veredicto y sus motivos.",
                 instructions=(
                     "Implementa `puerta_de_calidad(candidato, requisitos, minimo_casos)`. `revisar_requisitos` ya viene escrita.\n"
                     "\n"
-                    "`candidato` es un diccionario con `'metricas'` (otro diccionario) y `'casos'` (cuantos casos de test se usaron para medirlo).\n"
+                    "`candidato` es un diccionario con `'metricas'` (otro diccionario) y `'casos'` (cuántos casos de test se usaron para medirlo).\n"
                     "\n"
                     "1. Empieza por los motivos que devuelva `revisar_requisitos`, en ese orden.\n"
-                    "2. Si `candidato['casos']` es **menor** que `minimo_casos`, anade al final `f\"casos: {candidato['casos']} < {minimo_casos}\"`: una metrica medida sobre cuatro casos no demuestra nada, por buena que sea.\n"
+                    "2. Si `candidato['casos']` es **menor** que `minimo_casos`, añade al final `f\"casos: {candidato['casos']} < {minimo_casos}\"`: una métrica medida sobre cuatro casos no demuestra nada, por buena que sea.\n"
                     "3. Devuelve `{'pasa': <True si no hay ningun motivo>, 'motivos': <la lista>}`.\n"
                     "\n"
-                    "Ejemplo: un candidato con `auc` 0.9 y 400 casos, contra `{'auc': {'minimo': 0.85}}` y un minimo de 100 casos, da `{'pasa': True, 'motivos': []}`."
+                    "Ejemplo: un candidato con `auc` 0.9 y 400 casos, contra `{'auc': {'minimo': 0.85}}` y un mínimo de 100 casos, da `{'pasa': True, 'motivos': []}`."
                 ),
                 starter_code=(
                     "def revisar_requisitos(metricas, requisitos):\n"
@@ -38895,15 +38895,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def puerta_de_calidad(candidato, requisitos, minimo_casos):\n"
-                    "    # TODO: los motivos de los requisitos, y despues el de los casos\n"
-                    "    # TODO: pasa solo si no hay ningun motivo\n"
+                    "    # TODO: los motivos de los requisitos, y después el de los casos\n"
+                    "    # TODO: pasa solo si no hay ningún motivo\n"
                     "    pass\n"
                 ),
                 hints=[
                     "motivos = revisar_requisitos(candidato['metricas'], requisitos) ya te da la primera parte.",
-                    "El motivo de los casos va despues: motivos.append(...) solo si candidato['casos'] < minimo_casos.",
-                    "'pasa': not motivos aprovecha que una lista vacia es falsa.",
-                    "Devuelve el diccionario con las dos claves, siempre, tambien cuando pasa.",
+                    "El motivo de los casos va después: motivos.append(...) solo si candidato['casos'] < minimo_casos.",
+                    "'pasa': not motivos aprovecha que una lista vacía es falsa.",
+                    "Devuelve el diccionario con las dos claves, siempre, también cuando pasa.",
                 ],
                 difficulty="medium",
                 points=15,
@@ -38924,7 +38924,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "r = puerta_de_calidad(c, requisitos, 100)\n"
                             "assert r == {'pasa': False, 'motivos': ['casos: 7 < 100']}, r\n"
                             "c2 = {'metricas': {'auc': 0.99}, 'casos': 100}\n"
-                            "assert puerta_de_calidad(c2, requisitos, 100)['pasa'] is True, 'el minimo justo pasa'\n"
+                            "assert puerta_de_calidad(c2, requisitos, 100)['pasa'] is True, 'el mínimo justo pasa'\n"
                         ),
                     },
                     {
@@ -38941,29 +38941,29 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
             ExerciseTemplate(
                 title="Champion contra challenger",
-                description="Comparar con margen, y en el sentido correcto de la metrica.",
+                description="Comparar con margen, y en el sentido correcto de la métrica.",
                 instructions=(
-                    "Implementa `comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True)`. Los dos primeros argumentos son diccionarios de metricas.\n"
+                    "Implementa `comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True)`. Los dos primeros argumentos son diccionarios de métricas.\n"
                     "\n"
-                    "1. Si la metrica falta en cualquiera de los dos, lanza `ValueError`: sin el mismo numero medido en ambos no hay comparacion posible.\n"
+                    "1. Si la métrica falta en cualquiera de los dos, lanza `ValueError`: sin el mismo número medido en ambos no hay comparación posible.\n"
                     "2. Calcula `delta = retador[metrica] - campeon[metrica]`.\n"
-                    "3. Si `mayor_es_mejor` es `False` (una perdida, una latencia), cambiale el signo: bajar es mejorar.\n"
+                    "3. Si `mayor_es_mejor` es `False` (una pérdida, una latencia), cámbiale el signo: bajar es mejorar.\n"
                     "4. Devuelve `{'delta': <delta redondeado a 4 decimales>, 'gana': <True si delta >= margen>}`.\n"
                     "\n"
-                    "Fijate en que se gana **por el margen o mas**: una mejora menor que el margen es ruido de muestreo y no justifica un despliegue.\n"
+                    "Fíjate en que se gana **por el margen o más**: una mejora menor que el margen es ruido de muestreo y no justifica un despliegue.\n"
                     "\n"
                     "Ejemplo: `comparar_modelos({'auc': 0.86}, {'auc': 0.87}, 'auc', 0.02)` da `{'delta': 0.01, 'gana': False}`."
                 ),
                 starter_code=(
                     "def comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True):\n"
-                    "    # TODO: ValueError si la metrica no esta en los dos\n"
+                    "    # TODO: ValueError si la métrica no está en los dos\n"
                     "    # TODO: delta, invertido si menor es mejor, y el veredicto con el margen\n"
                     "    pass\n"
                 ),
                 hints=[
                     "if metrica not in campeon or metrica not in retador: raise ValueError(...)",
                     "delta = retador[metrica] - campeon[metrica]",
-                    "if not mayor_es_mejor: delta = -delta, y el resto del codigo no se entera.",
+                    "if not mayor_es_mejor: delta = -delta, y el resto del código no se entera.",
                     "return {'delta': round(delta, 4), 'gana': delta >= margen}",
                 ],
                 difficulty="medium",
@@ -38979,18 +38979,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "metricas donde menor es mejor",
+                        "name": "métricas donde menor es mejor",
                         "code": (
                             "r = comparar_modelos({'perdida': 0.30}, {'perdida': 0.22}, 'perdida', 0.05, mayor_es_mejor=False)\n"
                             "assert r == {'delta': 0.08, 'gana': True}, r\n"
                             "r = comparar_modelos({'perdida': 0.30}, {'perdida': 0.42}, 'perdida', 0.05, mayor_es_mejor=False)\n"
                             "assert r == {'delta': -0.12, 'gana': False}, r\n"
                             "r = comparar_modelos({'perdida': 0.30}, {'perdida': 0.22}, 'perdida', 0.05)\n"
-                            "assert r['gana'] is False, 'por defecto mayor es mejor: bajar la perdida no gana'\n"
+                            "assert r['gana'] is False, 'por defecto mayor es mejor: bajar la pérdida no gana'\n"
                         ),
                     },
                     {
-                        "name": "sin la metrica en los dos no hay comparacion",
+                        "name": "sin la métrica en los dos no hay comparación",
                         "code": (
                             "for campeon, retador in ([{'auc': 0.8}, {}], [{}, {'auc': 0.8}], [{'f1': 0.8}, {'auc': 0.9}]):\n"
                             "    try:\n"
@@ -39003,18 +39003,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Seguir, parar o volver atras",
+                title="Seguir, parar o volver atrás",
                 description="Decidir un paso del rollout comparando los dos logs.",
                 instructions=(
-                    "Implementa `evaluar_rollout(log_champion, log_challenger, minimo, tolerancia)`, que decide que hacer en un paso del rollout mirando los logs de las dos variantes (peticiones con su `'codigo'`, como las de MLOps 3).\n"
+                    "Implementa `evaluar_rollout(log_champion, log_challenger, minimo, tolerancia)`, que decide qué hacer en un paso del rollout mirando los logs de las dos variantes (peticiones con su `'codigo'`, como las de MLOps 3).\n"
                     "\n"
                     "Devuelve una de estas tres cadenas:\n"
                     "\n"
-                    "- `'sin datos'` si **cualquiera** de los dos logs tiene menos de `minimo` peticiones. No es que vaya bien: es que todavia no se sabe.\n"
-                    "- `'rollback'` si la tasa de error del challenger supera la del champion **mas** la `tolerancia`.\n"
+                    "- `'sin datos'` si **cualquiera** de los dos logs tiene menos de `minimo` peticiones. No es que vaya bien: es que todavía no se sabe.\n"
+                    "- `'rollback'` si la tasa de error del challenger supera la del champion **más** la `tolerancia`.\n"
                     "- `'seguir'` en cualquier otro caso.\n"
                     "\n"
-                    "La tasa de error de un log es la proporcion de peticiones con codigo mayor o igual que 400, y la de un log vacio es `0.0`.\n"
+                    "La tasa de error de un log es la proporción de peticiones con código mayor o igual que 400, y la de un log vacío es `0.0`.\n"
                     "\n"
                     "Ejemplo: con un champion al 5% de errores, un challenger al 20% y tolerancia 0.02, devuelve `'rollback'`."
                 ),
@@ -39026,15 +39026,15 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "\n"
                     "def evaluar_rollout(log_champion, log_challenger, minimo, tolerancia):\n"
-                    "    # TODO: 'sin datos' si alguno no llega al minimo de peticiones\n"
-                    "    # TODO: 'rollback' si el challenger rompe mas alla de la tolerancia\n"
+                    "    # TODO: 'sin datos' si alguno no llega al mínimo de peticiones\n"
+                    "    # TODO: 'rollback' si el challenger rompe más allá de la tolerancia\n"
                     "    # TODO: 'seguir' en el resto de casos\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "La comprobacion del minimo va la primera, antes de calcular ninguna tasa.",
+                    "La comprobación del mínimo va la primera, antes de calcular ninguna tasa.",
                     "len(log_champion) < minimo or len(log_challenger) < minimo cubre los dos logs.",
-                    "tasa_error(log_challenger) > tasa_error(log_champion) + tolerancia es la condicion del rollback.",
+                    "tasa_error(log_challenger) > tasa_error(log_champion) + tolerancia es la condición del rollback.",
                     "Si ninguna de las dos se cumple, el paso va bien: devuelve 'seguir'.",
                 ],
                 difficulty="hard",
@@ -39047,19 +39047,19 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "malo = [{'codigo': 200}] * 80 + [{'codigo': 500}] * 20\n"
                             "assert evaluar_rollout(bueno, malo, 50, 0.02) == 'rollback'\n"
                             "assert evaluar_rollout(bueno, bueno, 50, 0.02) == 'seguir'\n"
-                            "assert evaluar_rollout(bueno, malo, 500, 0.02) == 'sin datos', 'el minimo manda sobre todo lo demas'\n"
+                            "assert evaluar_rollout(bueno, malo, 500, 0.02) == 'sin datos', 'el mínimo manda sobre todo lo demás'\n"
                             "assert evaluar_rollout([], [], 1, 0.02) == 'sin datos'\n"
                         ),
                     },
                     {
-                        "name": "la tolerancia y su limite",
+                        "name": "la tolerancia y su límite",
                         "code": (
                             "champion = [{'codigo': 200}] * 90 + [{'codigo': 500}] * 10\n"
                             "igual = [{'codigo': 200}] * 88 + [{'codigo': 500}] * 12\n"
                             "assert evaluar_rollout(champion, igual, 50, 0.02) == 'seguir', 'justo en la tolerancia aguanta'\n"
                             "peor = [{'codigo': 200}] * 87 + [{'codigo': 500}] * 13\n"
                             "assert evaluar_rollout(champion, peor, 50, 0.02) == 'rollback'\n"
-                            "assert evaluar_rollout(champion, peor, 50, 0.1) == 'seguir', 'con mas tolerancia, aguanta'\n"
+                            "assert evaluar_rollout(champion, peor, 50, 0.1) == 'seguir', 'con más tolerancia, aguanta'\n"
                         ),
                     },
                     {
@@ -39068,12 +39068,12 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "champion = [{'codigo': 200}] * 70 + [{'codigo': 422}] * 30\n"
                             "mejor = [{'codigo': 200}] * 100\n"
                             "assert evaluar_rollout(champion, mejor, 50, 0.0) == 'seguir'\n"
-                            "assert evaluar_rollout(mejor, champion, 50, 0.0) == 'rollback', 'y al reves si'\n"
+                            "assert evaluar_rollout(mejor, champion, 50, 0.0) == 'rollback', 'y al revés si'\n"
                             "assert evaluar_rollout(mejor, mejor, 50, 0.0) == 'seguir', 'dos logs perfectos siguen'\n"
                         ),
                     },
                     {
-                        "name": "los 4xx tambien cuentan",
+                        "name": "los 4xx también cuentan",
                         "code": (
                             "champion = [{'codigo': 200}] * 100\n"
                             "challenger = [{'codigo': 200}] * 80 + [{'codigo': 422}] * 20\n"
@@ -39085,21 +39085,21 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="La tuberia de despliegue",
-                description="De candidato a produccion: puerta, comparacion, rollout y final.",
+                title="La tubería de despliegue",
+                description="De candidato a producción: puerta, comparación, rollout y final.",
                 instructions=(
                     "Implementa `desplegar(candidato, campeon, config, medir_fn)`. Ya vienen escritas `revisar_requisitos`, `puerta_de_calidad`, `comparar_modelos`, `tasa_error` y `evaluar_rollout`.\n"
                     "\n"
-                    "- `candidato` y `campeon` son diccionarios con `'metricas'` y `'casos'`; `campeon` puede ser `None` si todavia no hay nada en produccion.\n"
+                    "- `candidato` y `campeon` son diccionarios con `'metricas'` y `'casos'`; `campeon` puede ser `None` si todavía no hay nada en producción.\n"
                     "- `config` trae `'requisitos'`, `'minimo_casos'`, `'metrica'`, `'margen'`, `'pasos'` (la lista de porcentajes), `'minimo_peticiones'` y `'tolerancia'`.\n"
-                    "- `medir_fn(porcentaje)` devuelve `{'champion': <log>, 'challenger': <log>}` con lo que paso en ese paso del rollout.\n"
+                    "- `medir_fn(porcentaje)` devuelve `{'champion': <log>, 'challenger': <log>}` con lo que pasó en ese paso del rollout.\n"
                     "\n"
                     "Devuelve **siempre** `{'estado': ..., 'motivos': [...], 'historial': [...]}`:\n"
                     "\n"
-                    "1. Pasa la puerta de calidad. Si no pasa: estado `'rechazado'`, sus motivos y el historial vacio (el trafico no se toca).\n"
-                    "2. Si hay campeon, compara con `config['metrica']` y `config['margen']`. Si el candidato no gana: estado `'rechazado'` y motivos `[f\"no mejora al campeon: delta {delta}\"]`. Sin campeon, este paso se salta.\n"
-                    "3. Recorre `config['pasos']`. En cada uno llama a `medir_fn(porcentaje)`, decide con `evaluar_rollout(logs['champion'], logs['challenger'], config['minimo_peticiones'], config['tolerancia'])` y anade `{'porcentaje': porcentaje, 'decision': decision}` al historial.\n"
-                    "4. Si la decision es `'rollback'`, para ahi con estado `'rollback'`; si es `'sin datos'`, para con estado `'pausado'`. En los dos casos los motivos van vacios: el historial ya lo cuenta.\n"
+                    "1. Pasa la puerta de calidad. Si no pasa: estado `'rechazado'`, sus motivos y el historial vacío (el tráfico no se toca).\n"
+                    "2. Si hay campeón, compara con `config['metrica']` y `config['margen']`. Si el candidato no gana: estado `'rechazado'` y motivos `[f\"no mejora al campeon: delta {delta}\"]`. Sin campeón, este paso se salta.\n"
+                    "3. Recorre `config['pasos']`. En cada uno llama a `medir_fn(porcentaje)`, decide con `evaluar_rollout(logs['champion'], logs['challenger'], config['minimo_peticiones'], config['tolerancia'])` y añade `{'porcentaje': porcentaje, 'decision': decision}` al historial.\n"
+                    "4. Si la decisión es `'rollback'`, para ahí con estado `'rollback'`; si es `'sin datos'`, para con estado `'pausado'`. En los dos casos los motivos van vacíos: el historial ya lo cuenta.\n"
                     "5. Si todos los pasos dicen `'seguir'`, estado `'promovido'`.\n"
                     "\n"
                     "Los cuatro finales son `'rechazado'`, `'rollback'`, `'pausado'` y `'promovido'`."
@@ -39149,14 +39149,14 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "\n"
                     "def desplegar(candidato, campeon, config, medir_fn):\n"
                     "    # TODO: puerta de calidad -> rechazado con sus motivos\n"
-                    "    # TODO: comparacion con el campeon, si lo hay\n"
+                    "    # TODO: comparación con el campeón, si lo hay\n"
                     "    # TODO: recorrer los pasos, llamar a medir_fn y anotar el historial\n"
                     "    # TODO: rollback / pausado / promovido\n"
                     "    pass\n"
                 ),
                 hints=[
                     "veredicto = puerta_de_calidad(candidato, config['requisitos'], config['minimo_casos']) y si no pasa, vuelve ya.",
-                    "La comparacion solo si campeon is not None: comparar_modelos(campeon['metricas'], candidato['metricas'], config['metrica'], config['margen']).",
+                    "La comparación solo si campeon is not None: comparar_modelos(campeon['metricas'], candidato['metricas'], config['metrica'], config['margen']).",
                     "historial = [] fuera del bucle; dentro, historial.append({'porcentaje': p, 'decision': decision}).",
                     "Un solo return al final con 'promovido', y returns tempranos para rechazado, rollback y pausado.",
                 ],
@@ -39192,7 +39192,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ),
                     },
                     {
-                        "name": "la puerta rechaza sin tocar el trafico",
+                        "name": "la puerta rechaza sin tocar el tráfico",
                         "code": (
                             "config = {\n"
                             "    'requisitos': {'auc': {'minimo': 0.85}},\n"
@@ -39215,11 +39215,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "r = desplegar(malo, campeon, config, medir_fn)\n"
                             "assert r['estado'] == 'rechazado', r\n"
                             "assert r['motivos'] == ['auc: 0.5 < 0.85', 'casos: 10 < 100'], r['motivos']\n"
-                            "assert r['historial'] == [] and llamadas == [], 'sin pasar la puerta no se reparte trafico'\n"
+                            "assert r['historial'] == [] and llamadas == [], 'sin pasar la puerta no se reparte tráfico'\n"
                         ),
                     },
                     {
-                        "name": "no mejora al campeon",
+                        "name": "no mejora al campeón",
                         "code": (
                             "config = {\n"
                             "    'requisitos': {'auc': {'minimo': 0.85}},\n"
@@ -39243,7 +39243,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "assert r['estado'] == 'rechazado' and llamadas == [], r\n"
                             "assert r['motivos'] == ['no mejora al campeon: delta 0.01'], r['motivos']\n"
                             "r = desplegar(justo, None, config, medir_fn)\n"
-                            "assert r['estado'] == 'promovido', 'sin campeon no hay contra quien comparar'\n"
+                            "assert r['estado'] == 'promovido', 'sin campeón no hay contra quién comparar'\n"
                         ),
                     },
                     {

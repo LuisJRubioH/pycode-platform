@@ -1,6 +1,7 @@
 import React from 'react'
 import Flowchart, { NodoDiagrama } from './Flowchart'
 import type { PropsTipo } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 export interface SpecFlowchartMatch {
   /** Cada fragmento de pseudocodigo que hay que emparejar. */
@@ -38,7 +39,7 @@ const FlowchartMatch: React.FC<PropsTipo<SpecFlowchartMatch>> = ({
 
   return (
     <div className="mt-3">
-      {spec.ayuda && <p className="text-xs text-texto-suave">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave"><TextoConCodigo>{spec.ayuda}</TextoConCodigo></p>}
 
       <div className="mt-3 flex flex-wrap gap-6">
         {diagramas.map((diagrama, i) => (

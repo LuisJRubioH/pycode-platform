@@ -103,9 +103,9 @@ describe('Retos — progresion por niveles', () => {
     const progresion = screen.getByRole('list')
     const botones = within(progresion).getAllByRole('button')
     expect(botones.map((b) => b.textContent)).toEqual([
-      'Nivel 1 · Facil',
+      'Nivel 1 · Fácil',
       'Nivel 2 · Medio',
-      'Nivel 3 · Dificil',
+      'Nivel 3 · Difícil',
     ])
     // El nivel en el que estas no es un enlace a si mismo.
     expect(botones[1]).toHaveAttribute('aria-current', 'step')

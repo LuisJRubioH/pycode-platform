@@ -45,11 +45,11 @@ const InterviewProblems: React.FC = () => {
         const res = await api.get('/elo/interview-problems?limit=40')
         if (!res.ok) {
           if (res.status === 401) {
-            setError('Tu sesion expiro. Inicia sesion para cargar ejercicios de entrevista.')
+            setError('Tu sesión expiró. Inicia sesión para cargar ejercicios de entrevista.')
           } else if (res.status === 404) {
-            setError('El endpoint de entrevista aun no esta activo en backend. Reinicia el backend.')
+            setError('El endpoint de entrevista aún no está activo en backend. Reinicia el backend.')
           } else {
-            setError('No pudimos cargar los ejercicios de entrevista tecnica.')
+            setError('No pudimos cargar los ejercicios de entrevista técnica.')
           }
           setItems([])
           setSelected(null)
@@ -61,7 +61,7 @@ const InterviewProblems: React.FC = () => {
         setSelected(loaded.find((p) => String(p.id) === pedido) || loaded[0] || null)
       } catch (loadError) {
         console.error('Error loading interview problems:', loadError)
-        setError('Hubo un problema de conexion al cargar esta seccion.')
+        setError('Hubo un problema de conexión al cargar esta sección.')
       } finally {
         setLoading(false)
       }
@@ -144,7 +144,7 @@ const InterviewProblems: React.FC = () => {
   const reviewWithTutor = () => {
     if (!selected) return
     saveTutorContext({
-      problem_description: `[Entrevista tecnica] ${selected.title}`,
+      problem_description: `[Entrevista técnica] ${selected.title}`,
       student_code: selected.code_snippet,
       actual_output: answer,
       expected_output: result?.correct_output || '',
@@ -157,7 +157,7 @@ const InterviewProblems: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-texto">Problemas de Entrevista Tecnica</h1>
+        <h1 className="text-3xl font-bold text-texto">Problemas de Entrevista Técnica</h1>
         <p className="text-texto-suave mt-2">
           Sección separada para practicar patrones de entrevista. El ELO cuenta en tu primer intento de cada problema.
         </p>
@@ -179,7 +179,7 @@ const InterviewProblems: React.FC = () => {
           {loading ? (
             <p role="status" className="text-sm text-texto-suave">Cargando ejercicios...</p>
           ) : items.length === 0 ? (
-            <p className="text-sm text-texto-suave">Aun no hay ejercicios de entrevista disponibles.</p>
+            <p className="text-sm text-texto-suave">Aún no hay ejercicios de entrevista disponibles.</p>
           ) : (
             <div className="space-y-3 max-h-[70vh] overflow-auto pr-1">
               {items.map((item) => (

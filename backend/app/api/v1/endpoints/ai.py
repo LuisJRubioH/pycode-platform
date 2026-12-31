@@ -29,14 +29,14 @@ MAX_PROMPT_CHARS = 4000
 MAX_TOKENS_CAP = 400
 
 _STUB_COMPLETION = (
-    "[LLM no configurado en este entorno. En produccion veras aqui la "
-    "respuesta real del modelo; tu prompt se recibio correctamente.]"
+    "[LLM no configurado en este entorno. En producción verás aquí la "
+    "respuesta real del modelo; tu prompt se recibió correctamente.]"
 )
 
 
 class CompletionRequest(BaseModel):
     prompt: str = Field(..., min_length=1, max_length=MAX_PROMPT_CHARS)
-    system: str = Field(default="Eres un asistente conciso y util.", max_length=2000)
+    system: str = Field(default="Eres un asistente conciso y útil.", max_length=2000)
     max_tokens: int = Field(default=256, ge=1, le=MAX_TOKENS_CAP)
     temperature: float = Field(default=0.4, ge=0.0, le=1.5)
 

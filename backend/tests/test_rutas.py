@@ -20,7 +20,7 @@ from app.services.lesson_seed import LESSON_TEMPLATES, seed_lessons_with_exercis
 
 TITULOS = {t.title for t in LESSON_TEMPLATES}
 COMPRENSIONES = "Comprensiones y Manejo de Errores"
-ESTADISTICA = "Estadistica descriptiva: resumir un dataset"
+ESTADISTICA = "Estadística descriptiva: resumir un dataset"
 
 
 @pytest_asyncio.fixture(autouse=True)

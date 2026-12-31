@@ -16,7 +16,7 @@ lo consume. Regla:
   (no un acumulador), así reintentar un ejercicio ya aprobado nunca duplica XP.
 
 Nota de contenido: dos lecciones puramente conceptuales ("Testing con pytest"
-y "Modulos, Paquetes y Entornos") tienen su único ejercicio SIN ``hidden_tests``,
+y "Módulos, Paquetes y Entornos") tienen su único ejercicio SIN ``hidden_tests``,
 por lo que el cliente nunca puede reportar ``success`` y no se auto-completan
 (quedan en 0% / in_progress). Es una deuda de contenido: necesitan
 ``hidden_tests`` para poder cerrarse (pendiente Bloque 4).

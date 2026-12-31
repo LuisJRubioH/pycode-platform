@@ -101,7 +101,7 @@ test('flujo completo: editar archivos + enviar capstone + 8/8 passed', async ({
     timeout: 60_000,
   })
   await expect(
-    page.getByRole('heading', { name: /CLI de gestion de ventas/i }),
+    page.getByRole('heading', { name: /CLI de gestión de ventas/i }),
   ).toBeVisible()
 
   await editFile(page, 'store.py', STORE_PY)

@@ -1,6 +1,7 @@
 import React from 'react'
 import Flowchart, { NodoDiagrama } from './Flowchart'
 import type { PropsTipo } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 export interface SpecFlowchartFill {
   pseudocodigo?: string
@@ -54,7 +55,7 @@ const FlowchartFill: React.FC<PropsTipo<SpecFlowchartFill>> = ({
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
-      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2"><TextoConCodigo>{spec.ayuda}</TextoConCodigo></p>}
 
       <Flowchart
         nodos={nodos}

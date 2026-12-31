@@ -33,7 +33,7 @@ describe('MarkdownCodeBlock', () => {
       </MarkdownCodeBlock>
     )
 
-    await user.click(screen.getByRole('button', { name: /Copiar codigo/ }))
+    await user.click(screen.getByRole('button', { name: /Copiar código/ }))
 
     expect(writeText).toHaveBeenCalledWith('import pandas')
   })
@@ -46,10 +46,10 @@ describe('MarkdownCodeBlock', () => {
       </MarkdownCodeBlock>
     )
 
-    expect(screen.getByRole('button', { name: /Copiar codigo/ })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /Copiar codigo/ }))
+    expect(screen.getByRole('button', { name: /Copiar código/ })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Copiar código/ }))
     expect(
-      await screen.findByRole('button', { name: /Codigo copiado/ })
+      await screen.findByRole('button', { name: /Código copiado/ })
     ).toBeInTheDocument()
   })
 })

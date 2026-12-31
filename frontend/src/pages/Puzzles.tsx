@@ -166,7 +166,7 @@ const Puzzles: React.FC = () => {
       <div>
         <h1 className="text-3xl font-bold text-texto">Puzzles ELO</h1>
         <p className="text-texto-suave mt-2">
-          Selecciona un puzzle, responde y sube de rating segun tu resultado.
+          Selecciona un puzzle, responde y sube de rating según tu resultado.
         </p>
         <div className="flex flex-wrap gap-2 mt-4">
           {(['python', 'numpy', 'pandas'] as const).map((value) => (
@@ -205,7 +205,7 @@ const Puzzles: React.FC = () => {
             <p role="status" className="text-sm text-texto-suave">{waking ? WAKING_MESSAGE : 'Cargando puzzles...'}</p>
           ) : items.length === 0 ? (
             <div className="space-y-3">
-              <p className="text-sm text-texto-suave">No hay puzzles activos en la categoria {category.toUpperCase()}.</p>
+              <p className="text-sm text-texto-suave">No hay puzzles activos en la categoría {category.toUpperCase()}.</p>
               <Link to="/challenges" className="btn-secondary inline-flex">
                 Ir a retos
               </Link>

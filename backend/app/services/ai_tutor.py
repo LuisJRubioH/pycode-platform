@@ -212,33 +212,33 @@ class AITutorService:
         if str((context or {}).get("track") or "").strip() == "track-0":
             return (
                 "Vamos a seguirlo juntos, sin mirar la respuesta.\n\n"
-                "- Empieza por el estado inicial: que valor tiene cada variable "
+                "- Empieza por el estado inicial: ¿qué valor tiene cada variable "
                 "ANTES de entrar al bucle?\n"
                 "- Haz una vuelta entera a mano y anota los valores al terminarla. "
-                "Coinciden con lo que esperabas?\n"
-                "- Mira la condicion: que tendria que pasar para que dejara de "
-                "ser cierta, y que linea de dentro lo acerca?\n\n"
+                "¿Coinciden con lo que esperabas?\n"
+                "- Mira la condición: ¿qué tendría que pasar para que dejara de "
+                "ser cierta, y qué línea de dentro lo acerca?\n\n"
                 "Cuando llegues a la primera fila donde tu tabla y el algoritmo "
-                "no coinciden, ahi esta el fallo. Cuentame que encuentras."
+                "no coinciden, ahí está el fallo. Cuéntame qué encuentras."
             )
         actual_output = (context or {}).get("actual_output")
         expected_output = (context or {}).get("expected_output")
 
         if not problem_description or not student_code:
             return (
-                "CALIFICACION:\n"
-                "- Logica: 0/100 (aun no puedo evaluarla sin el enunciado y el codigo del estudiante)\n"
-                "- Solucion General: 0/100 (necesito mas contexto para hacer una revision justa)\n\n"
-                "ANALISIS DETALLADO:\n\n"
+                "CALIFICACIÓN:\n"
+                "- Lógica: 0/100 (aún no puedo evaluarla sin el enunciado y el código del estudiante)\n"
+                "- Solución General: 0/100 (necesito más contexto para hacer una revisión justa)\n\n"
+                "ANÁLISIS DETALLADO:\n\n"
                 "PUNTOS FUERTES:\n"
-                "- Estas pidiendo retroalimentacion antes de seguir avanzando.\n"
-                "- Hay intencion de aprender el razonamiento, no solo copiar una solucion.\n\n"
-                "AREAS DE MEJORA:\n"
+                "- Estás pidiendo retroalimentación antes de seguir avanzando.\n"
+                "- Hay intención de aprender el razonamiento, no solo copiar una solución.\n\n"
+                "ÁREAS DE MEJORA:\n"
                 "- Comparte el enunciado exacto del problema.\n"
-                "- Comparte tambien tu codigo actual para poder revisar logica y claridad.\n\n"
+                "- Comparte también tu código actual para poder revisar lógica y claridad.\n\n"
                 "RECOMENDACIONES:\n"
-                "- Que resultado exacto te pide el ejercicio?\n"
-                "- Que parte de tu intento sientes que funciona y cual te genera duda?\n"
+                "- ¿Qué resultado exacto te pide el ejercicio?\n"
+                "- ¿Qué parte de tu intento sientes que funciona y cuál te genera duda?\n"
             )
 
         matches_expected_output = (
@@ -253,19 +253,19 @@ class AITutorService:
             output_note = f" La salida actual es `{actual_output}` y la esperada es `{expected_output}`."
 
         return (
-            "CALIFICACION:\n"
-            f"- Logica: {logic_score}/100 (estimacion inicial basada en el contexto disponible.{output_note})\n"
-            f"- Solucion General: {general_score}/100 (estimacion inicial segun claridad y tamano de la solucion)\n\n"
-            "ANALISIS DETALLADO:\n\n"
+            "CALIFICACIÓN:\n"
+            f"- Lógica: {logic_score}/100 (estimación inicial basada en el contexto disponible.{output_note})\n"
+            f"- Solución General: {general_score}/100 (estimación inicial según claridad y tamaño de la solución)\n\n"
+            "ANÁLISIS DETALLADO:\n\n"
             "PUNTOS FUERTES:\n"
-            "- Ya hay una propuesta concreta de solucion para analizar.\n"
-            "- Estas buscando mejorar tanto la logica como la claridad del codigo.\n\n"
-            "AREAS DE MEJORA:\n"
-            "- Revisa si cada parte del codigo responde exactamente a lo que pide el enunciado.\n"
-            "- Valida al menos un caso borde adicional para confirmar que la solucion generaliza.\n\n"
+            "- Ya hay una propuesta concreta de solución para analizar.\n"
+            "- Estás buscando mejorar tanto la lógica como la claridad del código.\n\n"
+            "ÁREAS DE MEJORA:\n"
+            "- Revisa si cada parte del código responde exactamente a lo que pide el enunciado.\n"
+            "- Valida al menos un caso borde adicional para confirmar que la solución generaliza.\n\n"
             "RECOMENDACIONES:\n"
-            "- Que pasaria si pruebas tu solucion con un caso pequeno y otro extremo?\n"
-            "- Que nombres o estructuras podrias ajustar para que tu idea se entienda mas rapido?\n"
+            "- ¿Qué pasaría si pruebas tu solución con un caso pequeño y otro extremo?\n"
+            "- ¿Qué nombres o estructuras podrías ajustar para que tu idea se entienda más rápido?\n"
         )
 
 

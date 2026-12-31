@@ -3,6 +3,7 @@ import DatosIniciales from './DatosIniciales'
 import DiagramaFlujo from './DiagramaFlujo'
 import { esDiagrama } from './diagrama'
 import type { PropsTipo, SpecPredictOutput } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 /**
  * Qué escribe el algoritmo: el alumno anota la salida, una línea por Escribir.
@@ -28,7 +29,7 @@ const PredictOutput: React.FC<PropsTipo<SpecPredictOutput>> = ({
       )}
       {esDiagrama(spec.diagrama) && <DiagramaFlujo diagrama={spec.diagrama} />}
       <DatosIniciales spec={spec} />
-      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2"><TextoConCodigo>{spec.ayuda}</TextoConCodigo></p>}
 
       <label className="block mt-3">
         <span className="text-xs font-semibold text-texto-suave">

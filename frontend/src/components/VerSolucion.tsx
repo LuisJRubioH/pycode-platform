@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { pedirSolucion, type Solucion } from '../services/solucion'
+import TextoConCodigo from './TextoConCodigo'
 
 interface Props {
   puzzleId: number
@@ -37,7 +38,9 @@ const VerSolucion: React.FC<Props> = ({ puzzleId, intentado, cerrado, onRevealed
         <code className="block text-sm font-mono text-texto whitespace-pre-wrap break-words">
           {solucion.correct_output}
         </code>
-        <p className="text-sm text-texto-suave">{solucion.explanation}</p>
+        <p className="text-sm text-texto-suave">
+          <TextoConCodigo>{solucion.explanation}</TextoConCodigo>
+        </p>
         {solucion.elo_delta_user !== 0 && (
           <p className="text-xs text-error">{solucion.elo_delta_user} pts de ELO</p>
         )}

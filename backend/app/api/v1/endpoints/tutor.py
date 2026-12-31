@@ -73,7 +73,7 @@ async def evaluate_code(
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"El evaluador no pudo procesar el codigo: {exc}",
+            detail=f"El evaluador no pudo procesar el código: {exc}",
         )
 
     record = CodeEvaluation(

@@ -89,7 +89,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="strings-palindromo",
-        title="Palindromo Robusto",
+        title="Palíndromo Robusto",
         topic="strings",
         easy=NivelReto(
             prompt=(
@@ -168,7 +168,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="arrays-rotacion",
-        title="Rotacion de Arreglo",
+        title="Rotación de Arreglo",
         topic="arrays",
         easy=NivelReto(
             prompt=(
@@ -321,7 +321,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="search-binary",
-        title="Busqueda Binaria",
+        title="Búsqueda Binaria",
         topic="search",
         easy=NivelReto(
             prompt=(
@@ -356,7 +356,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="recursion-factorial",
-        title="Factorial y Memoizacion",
+        title="Factorial y Memoización",
         topic="recursion",
         easy=NivelReto(
             prompt=(
@@ -452,7 +452,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="stack-parentesis",
-        title="Parentesis Balanceados",
+        title="Paréntesis Balanceados",
         topic="stacks",
         easy=NivelReto(
             prompt=(
@@ -533,7 +533,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="regex-validacion",
-        title="Validacion con Regex",
+        title="Validación con Regex",
         topic="regex",
         easy=NivelReto(
             prompt=(
@@ -826,7 +826,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="numpy-vectorization",
-        title="Vectorizacion con NumPy",
+        title="Vectorización con NumPy",
         topic="numpy",
         easy=NivelReto(
             prompt=(
@@ -907,7 +907,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="ml-metricas",
-        title="Metricas de Clasificacion",
+        title="Métricas de Clasificación",
         topic="ml",
         easy=NivelReto(
             prompt=(
@@ -948,7 +948,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="ml-regresion-lineal",
-        title="Regresion Lineal con NumPy",
+        title="Regresión Lineal con NumPy",
         topic="ml",
         easy=NivelReto(
             prompt=(
@@ -1039,7 +1039,7 @@ CHALLENGE_TEMPLATES: list[ChallengeTemplate] = [
     ),
     ChallengeTemplate(
         slug_base="ml-anomalias",
-        title="Deteccion de Anomalias",
+        title="Detección de Anomalías",
         topic="ml",
         easy=NivelReto(
             prompt=(
@@ -1694,7 +1694,7 @@ CURATED_NUMPY_PUZZLES: list[CuratedPuzzle] = [
         code_snippet="import numpy as np\nz = np.zeros((2, 3), dtype=int)\nprint(z.tolist())",
         correct_output="[[0, 0, 0], [0, 0, 0]]",
         explanation="`np.zeros((m, n))` crea matriz m×n llena de ceros. `dtype=int` evita que sean floats por defecto.",
-        hint="Util para inicializar matrices vacías.",
+        hint="Útil para inicializar matrices vacías.",
         elo_rating=950,
     ),
     CuratedPuzzle(
@@ -2072,7 +2072,7 @@ CURATED_INTERVIEW_PUZZLES: list[CuratedPuzzle] = [
         code_snippet="n = 1234\ntotal = 0\nwhile n:\n    total += n % 10\n    n //= 10\nprint(total)",
         correct_output="10",
         explanation="1+2+3+4 = 10. `% 10` extrae último dígito; `// 10` lo descarta.",
-        hint="Modulo y división entera son la herramienta clásica.",
+        hint="Módulo y división entera son la herramienta clásica.",
         elo_rating=1430,
     ),
     CuratedPuzzle(

@@ -160,17 +160,17 @@ def _validar_por_posiciones(clave, respuesta, campo, etiquetas, singular):
     nombres = clave.get(etiquetas) or []
     for i, (ok, dada) in enumerate(zip(esperadas, dadas)):
         if dada is None:
-            nombre = nombres[i] if i < len(nombres) else f"el numero {i + 1}"
+            nombre = nombres[i] if i < len(nombres) else f"el número {i + 1}"
             return Veredicto(False, f"Te falta «{nombre}».", {"posicion": i})
         if not isinstance(dada, int) or isinstance(dada, bool) or dada != ok:
-            nombre = nombres[i] if i < len(nombres) else f"el numero {i + 1}"
+            nombre = nombres[i] if i < len(nombres) else f"el número {i + 1}"
             return Veredicto(
                 False,
-                f"Repasa «{nombre}»: compara el diagrama con el pseudocodigo "
-                "linea a linea.",
+                f"Repasa «{nombre}»: compara el diagrama con el pseudocódigo "
+                "línea a línea.",
                 {"posicion": i},
             )
-    return Veredicto(True, "Correcto: el diagrama y el pseudocodigo dicen lo mismo.")
+    return Veredicto(True, "Correcto: el diagrama y el pseudocódigo dicen lo mismo.")
 
 
 def _validar_flowchart_match(clave: dict, respuesta: dict) -> Veredicto:

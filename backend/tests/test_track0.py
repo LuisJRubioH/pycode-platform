@@ -438,13 +438,13 @@ def test_sin_modelo_el_tutor_de_track0_pregunta_por_la_traza():
     }
     respuesta = tutor._get_fallback_response("no me sale", contexto)
 
-    assert "CALIFICACION" not in respuesta
+    assert "CALIFICACIÓN" not in respuesta
     assert "/100" not in respuesta
-    assert "bucle" in respuesta and "condicion" in respuesta
+    assert "bucle" in respuesta and "condición" in respuesta
 
     # Y un ejercicio de código sigue recibiendo la evaluación de siempre.
     de_codigo = tutor._get_fallback_response(
         "no me sale",
         {"problem_description": "Suma", "student_code": "def f(): pass"},
     )
-    assert "CALIFICACION" in de_codigo
+    assert "CALIFICACIÓN" in de_codigo

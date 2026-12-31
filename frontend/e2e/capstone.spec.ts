@@ -12,7 +12,7 @@ test('capstone detail muestra titulo, requisitos y archivos starter', async ({
   await page.goto('/capstones/track-1-cli-ventas')
 
   await expect(
-    page.getByRole('heading', { name: /CLI de gestion de ventas/i }),
+    page.getByRole('heading', { name: /CLI de gestión de ventas/i }),
   ).toBeVisible()
   await expect(page.getByText(/Track 1 . Python . Capstone/i)).toBeVisible()
   await expect(page.getByText(/Intermedio/i)).toBeVisible()
@@ -52,6 +52,6 @@ test('competencias muestra CTA Capstone Track 1', async ({ page }) => {
   await cta.click()
   await expect(page).toHaveURL(/\/capstones\/track-1-cli-ventas/)
   await expect(
-    page.getByRole('heading', { name: /CLI de gestion de ventas/i }),
+    page.getByRole('heading', { name: /CLI de gestión de ventas/i }),
   ).toBeVisible()
 })

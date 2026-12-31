@@ -1,15 +1,15 @@
 {
  "Fundamentos · Qué es un algoritmo": {
-  "contenido": "6b56a2241e5b5abe",
+  "contenido": "10e66407fd7cad1d",
   "practicas": {
    "La propiedad que falta": "9fa235eabfd170e2",
    "El símbolo de cada paso": "e151f092a8063803",
-   "Entrada, proceso y salida": "e8d7881217ee318d",
-   "Que escribe este algoritmo": "eb047a75381fc5f9",
-   "El paso que no se puede ejecutar": "14f6177febe69425",
-   "El bucle que no termina": "9dbe63740225ad3d",
-   "El orden lo cambia todo": "a78d8143ffdec32f",
-   "Un algoritmo entero, paso a paso": "15038c2b89f12c1c",
+   "Entrada, proceso y salida": "f29c8becb85a6047",
+   "Qué escribe este algoritmo": "8630f5826e5b73e4",
+   "El paso que no se puede ejecutar": "a080fcb8f0c41692",
+   "El bucle que no termina": "a9f58b3bf505fd39",
+   "El orden lo cambia todo": "fada2d5ddb5a92d0",
+   "Un algoritmo entero, paso a paso": "4a5c0051a30940cf",
    "Traza del algoritmo de Euclides": "9b16fedf508954bf",
    "Sigue el diagrama de Euclides": "0bc5ae47300646a7"
   }
@@ -27,33 +27,33 @@
   }
  },
  "Fundamentos · Variables, tipos y expresiones": {
-  "contenido": "41a2376070268f85",
+  "contenido": "ac5c1104b486f033",
   "practicas": {
-   "Reasignar una variable": "4a10877a88893b97",
-   "La caja que se actualiza sola": "3687fcbbc7462378",
-   "Copiar no es enlazar": "e44d7280ea2573d9",
-   "Dos variables a la vez": "d7b2cd2f28661f2c",
+   "Reasignar una variable": "9fc739821be87cd5",
+   "La caja que se actualiza sola": "882ce9cd4826f134",
+   "Copiar no es enlazar": "23ac9a3da5b2795c",
+   "Dos variables a la vez": "d9eb6b966caa3155",
    "Intercambio con variable auxiliar": "3f0c041ffe568a14",
    "El intercambio que falla": "ee808aec3d4f8b3e",
    "Sigue el diagrama del intercambio": "847d19be546c91c3",
    "Números o textos": "297f4b0f61aa2cd9",
-   "El orden de las operaciones": "0dcdce876366221f",
+   "El orden de las operaciones": "70ad9133cb37c235",
    "Cociente y resto": "f7fc1295d9a82501",
    "Sigue el diagrama de las cifras": "50836d812173e359",
    "Segundos a horas, minutos y segundos": "380d9ee2a296b25f",
-   "Guardar o preguntar": "b21e91d14cc0d1ec"
+   "Guardar o preguntar": "5c38ef01ddf22cd1"
   }
  },
  "Fundamentos · Traza de ejecución": {
-  "contenido": "afb687dbaaf622d7",
+  "contenido": "bd17cd89f76cd5d5",
   "practicas": {
-   "La variable que nadie toca": "de6cdaa86273feaa",
-   "Que rama toma": "5856ea8eacb39cf2",
-   "Traza de un condicional": "b8b17b9511e9b852",
+   "La variable que nadie toca": "004a2fb2903df156",
+   "Qué rama toma": "57d94baf7a0b5dc6",
+   "Traza de un condicional": "ec8cd7afc08073ad",
    "Sigue el diagrama del descuento": "ec1b772c028d8385",
-   "Cuantas vueltas da": "3880d7fed8a1e41d",
-   "Traza de un bucle acumulador": "8116ee947b30214a",
-   "Bucle con condicional dentro": "00b7e6e0001e1097",
+   "Cuántas vueltas da": "cc8664268a7638be",
+   "Traza de un bucle acumulador": "fd7448a9d8de6a84",
+   "Bucle con condicional dentro": "2f97c85e9613f730",
    "Traza de invertir las cifras": "9ae2733c7e17b713",
    "Sigue el diagrama de invertir las cifras": "6d80692f55b52d8d",
    "La línea culpable": "76349789e1c99265",
@@ -61,16 +61,16 @@
   }
  },
  "Fundamentos · Condicionales": {
-  "contenido": "b31c83902d59149d",
+  "contenido": "58378e0b394aeb05",
   "practicas": {
-   "Que rama se ejecuta": "f07a0341785324e1",
+   "Qué rama se ejecuta": "0d0e35ca3c84bf6d",
    "Sigue el diagrama del envío": "b31e786d916f563c",
-   "Las dos ramas": "6789658ee2b6c773",
-   "Decisiones encadenadas": "ebb813541d293a74",
-   "El orden de las condiciones": "3c08f1d9ebd8adbf",
+   "Las dos ramas": "3b129c2efa1ad7e5",
+   "Decisiones encadenadas": "41f6a6c6a3f2c5a4",
+   "El orden de las condiciones": "1022c5b3462e551e",
    "Sigue el diagrama de la nota": "ae93ecc0e1fb6bb0",
-   "Condiciones compuestas": "5dd440769d96e8f3",
-   "La rama que no salta nunca": "0bcae478bf4e4da1",
+   "Condiciones compuestas": "8d4d169ba9a8f7eb",
+   "La rama que no salta nunca": "d4ce9dde77ea541e",
    "Tabla de verdad": "9f8b5665960c5f89",
    "Años bisiestos": "62b35241accb6499",
    "El mayor de tres": "e8c9e1a473d10da8"
@@ -87,19 +87,19 @@
   }
  },
  "Fundamentos · Bucles": {
-  "contenido": "a28f0c2cd71cbc96",
+  "contenido": "c4df659983739b88",
   "practicas": {
-   "Cuantas vueltas da este Mientras": "c3a59e3d46f6c51d",
-   "Contador y acumulador": "3572ea82b98d510b",
-   "Un acumulador que multiplica": "a2eaf1b88bb25f36",
-   "Un Para sencillo": "d2ef4f0becefecfa",
+   "Cuántas vueltas da este Mientras": "1bce74f260293720",
+   "Contador y acumulador": "20766be3f155c363",
+   "Un acumulador que multiplica": "be9cd9dec99c7fa8",
+   "Un Para sencillo": "46f77231ed22a129",
    "Sigue el diagrama del factorial": "bd4ae60ff7810125",
    "Para con paso": "21df759a57009b33",
    "Bucles anidados": "3333317215f234c3",
    "Cuántas veces se ejecuta": "3f634e68aed66c7d",
-   "El bucle que sale por dos motivos": "5c69cbcefc30f483",
+   "El bucle que sale por dos motivos": "444cf50a8e3108e7",
    "Traza de Collatz": "83544905791b6fad",
-   "Bucle con decision dentro": "a0efda2f3e2e67c1"
+   "Bucle con decisión dentro": "f3bb1ac0b1b70649"
   }
  },
  "Fundamentos · Repetir, centinelas y banderas": {
@@ -115,27 +115,27 @@
   }
  },
  "Fundamentos · Diagramas de flujo": {
-  "contenido": "bd026a81858bba84",
+  "contenido": "148944db4f2f86b0",
   "practicas": {
-   "El simbolo de la decision": "592550c625bacb8b",
+   "El símbolo de la decisión": "8566c9c1b55f0608",
    "Qué estructura es": "24931399ee5fd418",
-   "Completar un diagrama lineal": "7863ec99fe5725cd",
-   "Un Si sin SiNo": "90075cb1fb21fd7c",
-   "La condicion del bucle": "b198ff1eff87ced4",
-   "Cada trozo con su diagrama": "88b1148546f84daf",
+   "Completar un diagrama lineal": "ab6086e9a5ee9e5e",
+   "Un Si sin SiNo": "45a135bb2504727e",
+   "La condición del bucle": "9cab75498799c2dc",
+   "Cada trozo con su diagrama": "4fe3122d73e7e4b9",
    "Sigue el diagrama de los divisores": "31fff81cbd1e6ef8",
-   "Trazar un diagrama": "19bf66a657a3a47e",
+   "Trazar un diagrama": "d1791b00f2bc2370",
    "Leer un diagrama": "8f1c79048aad51f1"
   }
  },
  "Fundamentos · Descomposición": {
-  "contenido": "5a70e7ff583f7f11",
+  "contenido": "a456367d0dc71e0e",
   "practicas": {
-   "Llamar a una funcion": "54e1c26aa6ba86c0",
-   "La funcion que no devuelve nada": "8fc8eedc1abadc54",
-   "La variable que no sale de la funcion": "5495f61c043210cb",
-   "El parametro es una copia": "e0139d356be8a594",
-   "Retornar corta la funcion": "6019a6be83819cbd",
+   "Llamar a una función": "707800a4c7244067",
+   "La función que no devuelve nada": "37dfd11029d23068",
+   "La variable que no sale de la función": "49dd556594129b2b",
+   "El parámetro es una copia": "fb945b7a26d6d5f2",
+   "Retornar corta la función": "a8353aee04d974e6",
    "Funciones compuestas": "50c4481f4106d613",
    "Simplificar la fracción": "0fdd966446562ca2",
    "El símbolo de una llamada": "92ee2a81a3b880dc",
@@ -168,15 +168,15 @@
   }
  },
  "Fundamentos · Arreglos y recorridos": {
-  "contenido": "1bb1afabb79f1bd5",
+  "contenido": "ad08289ebe325fb4",
   "practicas": {
-   "Posiciones de un arreglo": "ec39c64c976a6577",
-   "La posicion que no existe": "45c66350153b2af6",
-   "Recorrer y acumular": "d4d2a97a56eee57a",
-   "El recorrido que se deja uno fuera": "2c96a7216f95b2e7",
+   "Posiciones de un arreglo": "2ca83f0212408c7b",
+   "La posición que no existe": "6dcb3bb5e2094f4b",
+   "Recorrer y acumular": "6e37717150fda709",
+   "El recorrido que se deja uno fuera": "6c1b03bd44a0ba17",
    "Contar apariciones": "31c2e0682e94c6fb",
-   "Busqueda lineal, encuentre o no": "f0761d9f3b70828d",
-   "El maximo, paso a paso": "8affeba7463002b3",
+   "Búsqueda lineal, encuentre o no": "ff71850cce48ca23",
+   "El máximo, paso a paso": "df7340a81854b0d5",
    "Sigue el diagrama del máximo": "2039fc040dffdd99",
    "Traza de invertir el arreglo": "4d9acd46866fac06",
    "Filtrar": "e4a2168ba195ad03",
@@ -184,7 +184,7 @@
   }
  },
  "Fundamentos · Cadenas de texto": {
-  "contenido": "d5ecb8ee849c503e",
+  "contenido": "2c98a4e533fbe2f0",
   "practicas": {
    "Posiciones en una cadena": "7180273d4bb4db72",
    "Contar vocales": "b551386e41abeec3",
@@ -216,35 +216,35 @@
   }
  },
  "Fundamentos · Algoritmos clásicos": {
-  "contenido": "ec1d72e0ad5c6479",
+  "contenido": "be683be7828add10",
   "practicas": {
-   "El intercambio que pierde un valor": "94a08a316e090a03",
-   "Para que sirve la tercera caja": "c3d391853eaededd",
+   "El intercambio que pierde un valor": "f238c24f832b18c9",
+   "Para qué sirve la tercera caja": "221f93df2be22665",
    "Contar los que cumplen": "39c35e0a3f2f317c",
-   "Ordenar por seleccion": "f64507969cde14a4",
-   "Una pasada de burbuja": "2b24afe061e389f5",
-   "Burbuja entera, pasada a pasada": "fc02d12d59ec5ff6",
+   "Ordenar por selección": "63c4cfaacea34f1e",
+   "Una pasada de burbuja": "1bbad2d4f4aaf7a8",
+   "Burbuja entera, pasada a pasada": "e8ff688155ea8a74",
    "Sigue el diagrama de la burbuja": "eb89118591471ca6",
    "Pasadas de la burbuja mejorada": "c36947624bf5f433"
   }
  },
  "Fundamentos · Cuánto cuesta un algoritmo": {
-  "contenido": "e8300f8302d1b89a",
+  "contenido": "4c88a16c191a0628",
   "practicas": {
-   "Cuantas veces se ejecuta": "56063cc6fdc997ac",
-   "La tabla del bucle simple": "a8622977de99a67b",
+   "Cuántas veces se ejecuta": "8ac47c88f3f08a26",
+   "La tabla del bucle simple": "1d0aa414b139fbb5",
    "Cuántas veces pregunta el rombo": "090cfdbaf584331f",
-   "Simple contra anidado": "df17ef7e9ac20fc5",
-   "Doblar los datos en un bucle anidado": "3ddf3328852572cc",
-   "Contar las comparaciones de la burbuja": "d646dfb1f4bee668",
+   "Simple contra anidado": "0bde3cd8faf60677",
+   "Doblar los datos en un bucle anidado": "853c7db0a9cdc647",
+   "Contar las comparaciones de la burbuja": "98431fb7e3537bb6",
    "Cada pareja una vez": "1923a171db24a49d",
    "Cuántas mitades": "8b7724ffc9388c11",
-   "Mejor caso y peor caso": "3cfbc498ca2e68c1",
+   "Mejor caso y peor caso": "0e2254fce346cb52",
    "Cuál crece más rápido": "e93123327fc71946"
   }
  },
  "Fundamentos · Búsqueda binaria y notación O": {
-  "contenido": "b3d3a04eef498cb4",
+  "contenido": "97250f6361d64a1c",
   "practicas": {
    "El peor caso de la búsqueda lineal": "4c1b17b2f005713a",
    "La precondición": "c3a202f7a4989e97",
@@ -320,7 +320,7 @@
   }
  },
  "Fundamentos · Pilas y colas": {
-  "contenido": "c7554302883d76f0",
+  "contenido": "ec98bc788615cbf8",
   "practicas": {
    "Qué sale de la pila": "44941e384ec8600e",
    "La pila, carácter por carácter": "009550d364e3de62",

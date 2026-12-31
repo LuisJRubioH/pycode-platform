@@ -21,7 +21,7 @@ se comparó por igualdad. Así el test estuvo **activo desde el primer día**:
   lista (impide que la deuda se quede escrita para siempre).
 
 Los 13 huecos se cerraron entre el 2026-09-03 y el 2026-09-09 reescribiendo
-"Funciones y Parametros", "Comprensiones y Manejo de Errores" y "POO en
+"Funciones y Parámetros", "Comprensiones y Manejo de Errores" y "POO en
 Python". La lista está vacía y el test es ya un guard rail permanente, sin
 haber tocado una línea de su lógica.
 
@@ -103,7 +103,7 @@ def detectar_huecos() -> set[tuple[str, str, str]]:
 
 # Deuda de contenido saldada. Empezo con 13 huecos el 2026-09-03 y se fue
 # encogiendo con la reescritura de Track 1 (plan en docs/PLANTILLA_LECCION.md):
-# 8 tras "Funciones y Parametros" (cerro los 5 de `def`), 6 tras "Comprensiones
+# 8 tras "Funciones y Parámetros" (cerro los 5 de `def`), 6 tras "Comprensiones
 # y Manejo de Errores" (`raise` de AI 2 y `with` del ejercicio de pytest) y 0
 # tras "POO en Python" (`class`, `self` e `__init__`, que hasta entonces solo
 # aparecian en la prosa y en el starter).

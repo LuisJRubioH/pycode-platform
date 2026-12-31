@@ -139,32 +139,32 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-medio-1",
-     "titulo": "Palindromo Robusto (medium)"
+     "titulo": "Palíndromo Robusto (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-dificil-1",
-     "titulo": "Palindromo Robusto (hard)"
+     "titulo": "Palíndromo Robusto (hard)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-arrays-rotacion-medio-1",
-     "titulo": "Rotacion de Arreglo (medium)"
+     "titulo": "Rotación de Arreglo (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-search-binary-facil-1",
-     "titulo": "Busqueda Binaria (easy)"
+     "titulo": "Búsqueda Binaria (easy)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-search-binary-medio-1",
-     "titulo": "Busqueda Binaria (medium)"
+     "titulo": "Búsqueda Binaria (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-search-binary-dificil-1",
-     "titulo": "Busqueda Binaria (hard)"
+     "titulo": "Búsqueda Binaria (hard)"
     },
     {
      "tipo": "reto",
@@ -194,12 +194,12 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-anomalias-medio-1",
-     "titulo": "Deteccion de Anomalias (medium)"
+     "titulo": "Detección de Anomalías (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-anomalias-dificil-1",
-     "titulo": "Deteccion de Anomalias (hard)"
+     "titulo": "Detección de Anomalías (hard)"
     },
     {
      "tipo": "reto",
@@ -264,12 +264,12 @@
     {
      "tipo": "proyecto",
      "slug": "track-4-mlp-desde-cero",
-     "titulo": "Red neuronal desde cero: tu propia mini-libreria de deep learning"
+     "titulo": "Red neuronal desde cero: tu propia mini-librería de deep learning"
     },
     {
      "tipo": "proyecto",
      "slug": "track-6-pipeline-produccion",
-     "titulo": "Pipeline de produccion: del experimento al despliegue"
+     "titulo": "Pipeline de producción: del experimento al despliegue"
     }
    ]
   },

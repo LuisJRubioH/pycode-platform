@@ -116,14 +116,14 @@ async def tutor_chat_ws(websocket: WebSocket):
                 payload = json.loads(data)
             except json.JSONDecodeError:
                 await websocket.send_json(
-                    {"type": "error", "content": "Mensaje no es JSON valido"}
+                    {"type": "error", "content": "Mensaje no es JSON válido"}
                 )
                 continue
 
             user_message = (payload.get("message") or "").strip()
             if not user_message:
                 await websocket.send_json(
-                    {"type": "error", "content": "El mensaje no puede ir vacio"}
+                    {"type": "error", "content": "El mensaje no puede ir vacío"}
                 )
                 continue
             if len(user_message) > _MAX_MESSAGE_CHARS:

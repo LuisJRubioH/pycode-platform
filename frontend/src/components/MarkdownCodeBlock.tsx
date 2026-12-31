@@ -27,7 +27,7 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement> & { node?
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      console.error('No se pudo copiar el codigo:', err)
+      console.error('No se pudo copiar el código:', err)
     }
   }
 
@@ -43,7 +43,7 @@ const MarkdownCodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement> & { node?
       </pre>
       <button
         onClick={copy}
-        aria-label={copied ? 'Codigo copiado' : 'Copiar codigo'}
+        aria-label={copied ? 'Código copiado' : 'Copiar código'}
         title={copied ? 'Copiado' : 'Copiar'}
         className="absolute right-2 top-2 rounded-md border border-white/20 bg-tablero p-1.5 text-texto-tablero-suave opacity-0 transition hover:text-texto-tablero focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-acento group-hover:opacity-100"
       >

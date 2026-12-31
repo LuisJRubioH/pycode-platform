@@ -240,7 +240,7 @@ que respetar los ejercicios existentes y limitarse a añadir los que falten hast
 seis. Es lo que se hizo en POO: "Clase Producto" y "Cuenta bancaria" conservan su
 título y su contrato (y por tanto su id y el progreso de quien los aprobó), solo se
 les añadieron enunciado, pistas y tests, y los otros cuatro son nuevos. Respetar el
-contrato no es respetar los tests: en "Refactor a modulo" tres de sus cuatro tests
+contrato no es respetar los tests: en "Refactor a módulo" tres de sus cuatro tests
 aprobaban con el starter intacto, y se endurecieron sin tocar lo que el ejercicio
 pide.
 
