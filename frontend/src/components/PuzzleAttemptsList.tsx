@@ -119,6 +119,9 @@ const PuzzleAttemptsList: React.FC<PuzzleAttemptsListProps> = ({
                     {it.user_answer}
                   </p>
                 )}
+                {it.user_answer === null && (
+                  <p className="text-sm italic text-texto-suave">Viste la solución</p>
+                )}
               </div>
               <span
                 className={`text-xs font-semibold whitespace-nowrap ${

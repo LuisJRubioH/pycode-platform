@@ -6,7 +6,10 @@ import { api } from '../services/api'
 import { getWithWake, WAKING_MESSAGE } from '../services/wake'
 import { saveTutorContext } from '../services/tutorContext'
 import EloResultModal, { EloAttemptResult } from '../components/EloResultModal'
+import ListaPistas from '../components/ListaPistas'
 import PuzzleAttemptsList from '../components/PuzzleAttemptsList'
+import VerSolucion from '../components/VerSolucion'
+import { pedirSolucion } from '../services/solucion'
 
 interface Puzzle {
   id: number
@@ -19,6 +22,7 @@ interface Puzzle {
   solve_rate: number
   attempted: boolean
   solved: boolean
+  revealed: boolean
 }
 
 const Puzzles: React.FC = () => {
@@ -33,6 +37,7 @@ const Puzzles: React.FC = () => {
   const [selected, setSelected] = useState<Puzzle | null>(null)
   const [answer, setAnswer] = useState('')
   const [result, setResult] = useState<EloAttemptResult | null>(null)
+  const [pistas, setPistas] = useState<Record<number, string[]>>({})
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -69,6 +74,34 @@ const Puzzles: React.FC = () => {
     loadPuzzles()
   }, [category, pedido])
 
+  const marcar = (id: number, cambio: (p: Puzzle) => Puzzle) => {
+    setItems((prev) => prev.map((p) => (p.id === id ? cambio(p) : p)))
+    setSelected((prev) => (prev && prev.id === id ? cambio(prev) : prev))
+  }
+
+  const marcarSolucionVista = (id: number) => {
+    marcar(id, (p) => ({ ...p, attempted: true, revealed: p.revealed || !p.solved }))
+    setAttemptsRefresh((n) => n + 1)
+  }
+
+  const revelarDesdeResultado = async () => {
+    if (!selected) return
+    const datos = await pedirSolucion(selected.id)
+    if (!datos) {
+      setResult(null)
+      setError('No pudimos cargar la solución. Vuelve a intentarlo.')
+      return
+    }
+    setResult((prev) =>
+      prev && {
+        ...prev,
+        correct_output: datos.correct_output,
+        explanation: datos.explanation,
+      }
+    )
+    marcarSolucionVista(selected.id)
+  }
+
   const submitAttempt = async () => {
     if (!selected || !answer.trim()) return
     setSending(true)
@@ -87,22 +120,12 @@ const Puzzles: React.FC = () => {
       setResult(attemptResult)
       // Marcar el puzzle como atacado y, si fue correcto, resuelto.
       // Optimista: evita re-pedir la lista entera al backend.
-      setItems((prev) =>
-        prev.map((p) =>
-          p.id === selected.id
-            ? {
-                ...p,
-                attempted: true,
-                solved: p.solved || attemptResult.correct,
-              }
-            : p
-        )
-      )
-      setSelected((prev) =>
-        prev && prev.id === selected.id
-          ? { ...prev, attempted: true, solved: prev.solved || attemptResult.correct }
-          : prev
-      )
+      marcar(selected.id, (p) => ({
+        ...p,
+        attempted: true,
+        solved: p.solved || (attemptResult.correct && !p.revealed),
+        revealed: p.revealed || attemptResult.revealed,
+      }))
       setAttemptsRefresh((n) => n + 1)
     } catch (submitError) {
       console.error('Error submitting attempt:', submitError)
@@ -262,6 +285,10 @@ const Puzzles: React.FC = () => {
                 className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
               />
 
+              {!selected.solved && !selected.revealed && (
+                <ListaPistas pistas={pistas[selected.id]} />
+              )}
+
               <div className="flex flex-wrap gap-3">
                 <button
                   onClick={submitAttempt}
@@ -281,6 +308,14 @@ const Puzzles: React.FC = () => {
                 </Link>
               </div>
 
+              <VerSolucion
+                key={selected.id}
+                puzzleId={selected.id}
+                intentado={selected.attempted}
+                cerrado={selected.solved || selected.revealed}
+                onRevealed={() => marcarSolucionVista(selected.id)}
+              />
+
               <PuzzleAttemptsList
                 puzzleId={selected.id}
                 refreshKey={attemptsRefresh}
@@ -296,6 +331,13 @@ const Puzzles: React.FC = () => {
           onClose={() => setResult(null)}
           onNext={goToNext}
           nextLabel="Siguiente puzzle"
+          onReveal={revelarDesdeResultado}
+          pistas={selected ? pistas[selected.id]?.length ?? 0 : 0}
+          onPista={() => {
+            if (!selected) return
+            const n = (pistas[selected.id]?.length ?? 0) + 1
+            setPistas({ ...pistas, [selected.id]: result.hints.slice(0, n) })
+          }}
         />
       )}
     </div>

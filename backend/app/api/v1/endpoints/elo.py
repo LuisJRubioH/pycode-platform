@@ -33,17 +33,45 @@ from app.schemas.elo_schemas import (
     PuzzleAttemptOut,
     PuzzleOfTheDayOut,
     PuzzleOut,
+    PuzzleSolutionOut,
 )
 from app.services.elo_service import (
+    expected_score,
     get_rank,
     get_rank_color,
     process_attempt,
     win_probability_label,
 )
 from app.services.profile_service import get_or_create_profile
+from app.services.puzzle_answer import describir_fallo, respuesta_correcta
+from app.services.puzzle_hints import PUZZLE_HINTS
 from app.services.puzzle_seed import seed_interview_puzzles
 
 router = APIRouter()
+
+# Con este número de fallos se muestra la solución.
+MAX_FALLOS = 3
+
+
+def _estado(filas) -> tuple[bool, bool, int]:
+    """(resuelto, solución vista, fallos) a partir de (correct, user_answer).
+
+    Una fila sin `user_answer` es un "Ver solución". No hay columnas nuevas:
+    todo se deriva de `puzzle_attempts`.
+    """
+    resuelto = any(correct for correct, _ in filas)
+    fallos = sum(1 for correct, answer in filas if not correct and answer is not None)
+    vista = any(answer is None for _, answer in filas) or (
+        not resuelto and fallos >= MAX_FALLOS
+    )
+    return resuelto, vista, fallos
+
+
+def _pistas(puzzle: Puzzle) -> list[str]:
+    pistas = PUZZLE_HINTS.get(puzzle.slug)
+    if pistas:
+        return list(pistas)
+    return [puzzle.hint] if puzzle.hint else []
 
 
 @router.get("/profile", response_model=EloProfileOut)
@@ -309,29 +337,30 @@ async def list_puzzles(
     # ser cross-dialect (bool_or no existe en SQLite y los tests corren
     # contra SQLite). El conjunto está acotado por `limit` puzzles.
     puzzle_ids = [p.id for p in items]
-    attempted_ids: set[int] = set()
-    solved_ids: set[int] = set()
+    filas: dict[int, list] = {}
     if puzzle_ids:
         progress_rows = await db.execute(
-            select(PuzzleAttempt.puzzle_id, PuzzleAttempt.correct).where(
+            select(
+                PuzzleAttempt.puzzle_id,
+                PuzzleAttempt.correct,
+                PuzzleAttempt.user_answer,
+            ).where(
                 and_(
                     PuzzleAttempt.user_id == current_user.id,
                     PuzzleAttempt.puzzle_id.in_(puzzle_ids),
                 )
             )
         )
-        for puzzle_id, correct in progress_rows:
-            attempted_ids.add(puzzle_id)
-            if correct:
-                solved_ids.add(puzzle_id)
+        for puzzle_id, correct, answer in progress_rows:
+            filas.setdefault(puzzle_id, []).append((correct, answer))
 
     await db.commit()
 
     out_items: list[PuzzleOut] = []
     for puzzle in items:
         po = PuzzleOut.model_validate(puzzle)
-        po.attempted = puzzle.id in attempted_ids
-        po.solved = puzzle.id in solved_ids
+        po.attempted = puzzle.id in filas
+        po.solved, po.revealed, _ = _estado(filas.get(puzzle.id, []))
         out_items.append(po)
     return PuzzleListOut(items=out_items, total=len(out_items))
 
@@ -391,25 +420,59 @@ async def get_puzzle_attempts(
     )
 
 
-@router.post("/attempt", response_model=PuzzleAttemptOut)
-async def submit_puzzle_attempt(
-    payload: PuzzleAttemptIn,
-    db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_active_user),
-):
-    puzzle = await db.get(Puzzle, payload.puzzle_id)
+async def _puzzle_activo(db: AsyncSession, puzzle_id: int) -> Puzzle:
+    puzzle = await db.get(Puzzle, puzzle_id)
     if not puzzle or not puzzle.is_active:
         raise HTTPException(status_code=404, detail="Puzzle not found")
+    return puzzle
 
-    profile = await get_or_create_profile(db, current_user.id)
-    user_answer = payload.user_answer.strip()
-    correct_output = puzzle.correct_output.strip()
-    is_correct = user_answer == correct_output
 
+async def _filas(db: AsyncSession, user_id: int, puzzle_id: int) -> list:
+    rows = await db.execute(
+        select(PuzzleAttempt.correct, PuzzleAttempt.user_answer).where(
+            and_(
+                PuzzleAttempt.user_id == user_id,
+                PuzzleAttempt.puzzle_id == puzzle_id,
+            )
+        )
+    )
+    return [tuple(row) for row in rows]
+
+
+def _sin_cambio(profile, puzzle: Puzzle) -> dict:
+    """Campos de ELO de un intento que no puntúa."""
+    rank = get_rank(profile.elo_rating)
+    probabilidad = expected_score(profile.elo_rating, puzzle.elo_rating)
+    return dict(
+        counted=False,
+        user_elo_before=profile.elo_rating,
+        user_elo_after=profile.elo_rating,
+        elo_delta_user=0,
+        puzzle_elo_before=puzzle.elo_rating,
+        puzzle_elo_after=puzzle.elo_rating,
+        rank_before=rank.value,
+        rank_after=rank.value,
+        rank_changed=False,
+        rank_color=get_rank_color(rank),
+        expected_probability=probabilidad,
+        win_probability_label=win_probability_label(probabilidad),
+    )
+
+
+async def _registrar_primero(
+    db: AsyncSession,
+    profile,
+    puzzle: Puzzle,
+    user_id: int,
+    correct: bool,
+    answer: str | None,
+    seconds: int | None,
+) -> dict:
+    """Primer intento del alumno en el puzzle: el único que mueve el ELO."""
     result = process_attempt(
         user_elo=profile.elo_rating,
         puzzle_elo=puzzle.elo_rating,
-        correct=is_correct,
+        correct=correct,
         advanced=puzzle.is_advanced,
     )
 
@@ -418,7 +481,7 @@ async def submit_puzzle_attempt(
     profile.rank = result.rank_after.value
     profile.puzzles_attempted += 1
     profile.last_activity = datetime.utcnow()
-    if is_correct:
+    if correct:
         profile.puzzles_correct += 1
         profile.streak_current += 1
         profile.streak_best = max(profile.streak_best, profile.streak_current)
@@ -427,14 +490,14 @@ async def submit_puzzle_attempt(
 
     puzzle.elo_rating = result.puzzle_elo_after
     puzzle.times_attempted += 1
-    if is_correct:
+    if correct:
         puzzle.times_correct += 1
 
     attempt = PuzzleAttempt(
-        user_id=current_user.id,
+        user_id=user_id,
         puzzle_id=puzzle.id,
-        correct=is_correct,
-        user_answer=user_answer,
+        correct=correct,
+        user_answer=answer,
         user_elo_before=result.user_elo_before,
         user_elo_after=result.user_elo_after,
         puzzle_elo_before=result.puzzle_elo_before,
@@ -442,7 +505,7 @@ async def submit_puzzle_attempt(
         elo_delta_user=result.delta_user,
         elo_delta_puzzle=result.delta_puzzle,
         expected_probability=result.expected_probability,
-        time_spent_seconds=payload.time_spent_seconds,
+        time_spent_seconds=seconds,
     )
     db.add(attempt)
     await db.flush()
@@ -453,7 +516,7 @@ async def submit_puzzle_attempt(
     # ELO global para dar continuidad al separar.
     track = await get_or_init_rating(
         db,
-        current_user.id,
+        user_id,
         DOMAIN_PUZZLE,
         puzzle.category,
         fallback_elo=result.user_elo_before,
@@ -461,31 +524,29 @@ async def submit_puzzle_attempt(
     track_result = process_attempt(
         user_elo=track.elo_rating,
         puzzle_elo=result.puzzle_elo_before,
-        correct=is_correct,
+        correct=correct,
         advanced=puzzle.is_advanced,
     )
     apply_result_to_rating(track, track_result)
 
     # El timeline vive por track: elo_value/delta/rank son los de la track.
-    history_point = EloHistory(
-        user_profile_id=profile.id,
-        puzzle_id=puzzle.id,
-        attempt_id=attempt.id,
-        elo_value=track_result.user_elo_after,
-        delta=track_result.delta_user,
-        correct=is_correct,
-        rank_label=track_result.rank_after.value,
-        puzzle_title=puzzle.title,
-        category=puzzle.category,
-        domain=DOMAIN_PUZZLE,
+    db.add(
+        EloHistory(
+            user_profile_id=profile.id,
+            puzzle_id=puzzle.id,
+            attempt_id=attempt.id,
+            elo_value=track_result.user_elo_after,
+            delta=track_result.delta_user,
+            correct=correct,
+            rank_label=track_result.rank_after.value,
+            puzzle_title=puzzle.title,
+            category=puzzle.category,
+            domain=DOMAIN_PUZZLE,
+        )
     )
-    db.add(history_point)
-    await db.commit()
 
-    return PuzzleAttemptOut(
-        correct=is_correct,
-        correct_output=puzzle.correct_output,
-        explanation=puzzle.explanation,
+    return dict(
+        counted=True,
         user_elo_before=result.user_elo_before,
         user_elo_after=result.user_elo_after,
         elo_delta_user=result.delta_user,
@@ -497,4 +558,117 @@ async def submit_puzzle_attempt(
         rank_color=get_rank_color(result.rank_after),
         expected_probability=result.expected_probability,
         win_probability_label=win_probability_label(result.expected_probability),
+    )
+
+
+def _fila_sin_puntos(profile, puzzle: Puzzle, user_id: int, **campos) -> PuzzleAttempt:
+    probabilidad = expected_score(profile.elo_rating, puzzle.elo_rating)
+    return PuzzleAttempt(
+        user_id=user_id,
+        puzzle_id=puzzle.id,
+        user_elo_before=profile.elo_rating,
+        user_elo_after=profile.elo_rating,
+        puzzle_elo_before=puzzle.elo_rating,
+        puzzle_elo_after=puzzle.elo_rating,
+        elo_delta_user=0,
+        elo_delta_puzzle=0,
+        expected_probability=probabilidad,
+        **campos,
+    )
+
+
+@router.post("/attempt", response_model=PuzzleAttemptOut)
+async def submit_puzzle_attempt(
+    payload: PuzzleAttemptIn,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """Califica una respuesta.
+
+    Solo el primer intento cambia ELO y racha. La solución y la explicación no
+    salen hasta acertar, pedirlas o llegar a `MAX_FALLOS`. Con el puzzle ya
+    cerrado se califica como práctica y no se guarda.
+    """
+    puzzle = await _puzzle_activo(db, payload.puzzle_id)
+    profile = await get_or_create_profile(db, current_user.id)
+    user_answer = payload.user_answer.strip()
+    is_correct = respuesta_correcta(user_answer, puzzle.correct_output)
+
+    filas = await _filas(db, current_user.id, puzzle.id)
+    resuelto, vista, fallos = _estado(filas)
+
+    if not filas:
+        elo = await _registrar_primero(
+            db,
+            profile,
+            puzzle,
+            current_user.id,
+            is_correct,
+            user_answer,
+            payload.time_spent_seconds,
+        )
+    else:
+        elo = _sin_cambio(profile, puzzle)
+        if not (resuelto or vista):
+            db.add(
+                _fila_sin_puntos(
+                    profile,
+                    puzzle,
+                    current_user.id,
+                    correct=is_correct,
+                    user_answer=user_answer,
+                    time_spent_seconds=payload.time_spent_seconds,
+                )
+            )
+    await db.commit()
+
+    if not is_correct and not (resuelto or vista):
+        fallos += 1
+    mostrar = is_correct or resuelto or vista or fallos >= MAX_FALLOS
+
+    return PuzzleAttemptOut(
+        correct=is_correct,
+        correct_output=puzzle.correct_output if mostrar else None,
+        explanation=puzzle.explanation if mostrar else None,
+        mismatch=(
+            None if is_correct else describir_fallo(user_answer, puzzle.correct_output)
+        ),
+        hints=[] if is_correct else _pistas(puzzle),
+        revealed=vista or (not is_correct and not resuelto and fallos >= MAX_FALLOS),
+        attempts_left=0 if mostrar else MAX_FALLOS - fallos,
+        **elo,
+    )
+
+
+@router.post("/puzzles/{puzzle_id}/solution", response_model=PuzzleSolutionOut)
+async def reveal_puzzle_solution(
+    puzzle_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """Muestra la solución. Antes de cualquier intento cuenta como fallo."""
+    puzzle = await _puzzle_activo(db, puzzle_id)
+    profile = await get_or_create_profile(db, current_user.id)
+    filas = await _filas(db, current_user.id, puzzle.id)
+    resuelto, vista, _ = _estado(filas)
+
+    delta = 0
+    if not filas:
+        elo = await _registrar_primero(
+            db, profile, puzzle, current_user.id, False, None, None
+        )
+        delta = elo["elo_delta_user"]
+    elif not (resuelto or vista):
+        db.add(
+            _fila_sin_puntos(
+                profile, puzzle, current_user.id, correct=False, user_answer=None
+            )
+        )
+    await db.commit()
+
+    return PuzzleSolutionOut(
+        correct_output=puzzle.correct_output,
+        explanation=puzzle.explanation,
+        elo_delta_user=delta,
+        user_elo_after=profile.elo_rating,
     )
