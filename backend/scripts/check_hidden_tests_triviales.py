@@ -22,8 +22,8 @@ ejercicio por hecho (y suma sus puntos) con el codigo vacio. Paso a paso:
 Es una **cota inferior**: CPython no es Pyodide (versiones de numpy/pandas
 distintas, sin paquetes que Pyodide carga solo), y un test que aqui falla por un
 import que falta cuenta como no trivial aunque en el navegador pasara. Por lo
-mismo, con la solucion de un reto no se comprueban los tests que usan scipy si
-no esta instalado.
+mismo, con la solucion de un reto no se comprueban los tests que usan scipy o
+statsmodels si no estan instalados.
 
 Uso:
     cd backend && python scripts/check_hidden_tests_triviales.py
@@ -146,15 +146,23 @@ def _aprueba(starter: str, test: str, archivos: dict[str, str] | None = None) ->
 
 
 def _tiene_sus_librerias(codigo: str) -> bool:
-    """scipy viene con Pyodide pero no se instala en el servidor. Un test que lo
-    use no se puede comprobar aqui con la solucion: queda sin veredicto."""
-    return "scipy" not in codigo or importlib.util.find_spec("scipy") is not None
+    """scipy y statsmodels vienen con Pyodide pero no se instalan en el servidor.
+    Un reto que los use no se puede comprobar aqui con la solucion: queda sin
+    veredicto."""
+    return all(
+        libreria not in codigo or importlib.util.find_spec(libreria) is not None
+        for libreria in ("scipy", "statsmodels")
+    )
 
 
 def _casos_retos():
     """(problema, nivel, starter, solucion, tests) de cada reto."""
     from app.services.curated_retos import CURATED_RETOS
-    from app.services.estadistica_retos import ESTADISTICA_RETOS, PROBABILIDAD_RETOS
+    from app.services.estadistica_retos import (
+        ESTADISTICA_RETOS,
+        INFERENCIA_RETOS,
+        PROBABILIDAD_RETOS,
+    )
     from app.services.generated_bank import CHALLENGE_TEMPLATES, NIVELES
     from app.services.logica_retos import LOGICA_RETOS
     from app.services.retos_validacion import TESTS_CURADOS, VALIDACION_GENERADOS
@@ -177,7 +185,12 @@ def _casos_retos():
             reto.reference_solution,
             TESTS_CURADOS[reto.slug_suffix],
         )
-    for reto in [*LOGICA_RETOS, *ESTADISTICA_RETOS, *PROBABILIDAD_RETOS]:
+    for reto in [
+        *LOGICA_RETOS,
+        *ESTADISTICA_RETOS,
+        *PROBABILIDAD_RETOS,
+        *INFERENCIA_RETOS,
+    ]:
         yield (
             reto["title"],
             reto["difficulty"],
@@ -189,7 +202,7 @@ def _casos_retos():
 
 #: Tracks cuyas practicas entregan una funcion con un error para corregir: ahi
 #: es normal que alguna comprobacion pase desde el principio, pero no todas.
-TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7", "track-8"}
+TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7", "track-8", "track-9"}
 
 
 def _marcar_triviales(resultados: list[dict]) -> None:
@@ -242,7 +255,7 @@ def barrer() -> list[dict]:
                     "aprueba_con_starter": _aprueba(starter, test["code"]),
                     "aprueba_con_solucion": (
                         _aprueba(solucion, test["code"])
-                        if _tiene_sus_librerias(test["code"])
+                        if _tiene_sus_librerias(solucion + test["code"])
                         else None
                     ),
                 }

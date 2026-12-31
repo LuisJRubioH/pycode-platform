@@ -1,6 +1,7 @@
 """
 Retos de la ruta Estadistica con Python: 8 del curso 1, estadistica descriptiva
-(tarea E1), y 8 del curso 2, probabilidad (tarea E2).
+(tarea E1), 8 del curso 2, probabilidad (tarea E2), y 10 del curso 3, inferencia
+(tarea E3).
 
 Como los curados, se completan pasando sus tests ocultos en el editor, y la
 `reference_solution` no sale nunca por la API.
@@ -16,6 +17,7 @@ from app.services.logica_retos import sincronizar_retos
 
 ESTADISTICA_SOURCE = "pycode-estadistica-descriptiva"
 PROBABILIDAD_SOURCE = "pycode-probabilidad"
+INFERENCIA_SOURCE = "pycode-inferencia"
 
 # Cada entrada lleva los campos de `coding_challenges` menos `source`.
 ESTADISTICA_RETOS: list[dict] = [
@@ -1307,8 +1309,744 @@ PROBABILIDAD_RETOS: list[dict] = [
     },
 ]
 
+INFERENCIA_RETOS: list[dict] = [
+    {
+        "slug": "pycode-inferencia-sesgo-de-s",
+        "title": "El sesgo de la desviación estándar muestral",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "S² es insesgado para σ² con datos independientes, pero S = √S² no lo es: con\n"
+            "datos normales, E[S] = c₄(n)·σ con\n"
+            "\n"
+            "    c₄(n) = √(2/(n − 1))·Γ(n/2)/Γ((n − 1)/2).\n"
+            "\n"
+            "Escribe `sesgo_de_s(n, sigma, R, semilla)` que simule R muestras normales de\n"
+            "tamaño n con `np.random.default_rng(semilla).normal(0, sigma, size=(R, n))` y\n"
+            "devuelva el diccionario\n"
+            "\n"
+            '    {"media_s": ..., "ee": ..., "teorica": ..., "sesgo_relativo": ...}\n'
+            "\n"
+            "con la media de las R desviaciones S (divisor n − 1), su error estándar de Monte\n"
+            "Carlo (desviación de las S entre √R), el valor teórico c₄(n)·σ y el sesgo\n"
+            "relativo (media_s − σ)/σ. Usa `math.lgamma` para c₄.\n"
+        ),
+        "starter_code": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def sesgo_de_s(n, sigma, R, semilla):\n"
+            "    x = np.random.default_rng(semilla).normal(0, sigma, size=(R, n))\n"
+            "    s = x.std(axis=1)        # TODO: ¿qué divisor usa S?\n"
+            "    # TODO: media, error de Monte Carlo, valor teórico y sesgo relativo\n"
+            '    return {"media_s": float(s.mean())}\n'
+        ),
+        "reference_solution": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def sesgo_de_s(n, sigma, R, semilla):\n"
+            "    x = np.random.default_rng(semilla).normal(0, sigma, size=(R, n))\n"
+            "    s = x.std(axis=1, ddof=1)\n"
+            "    c4 = math.sqrt(2 / (n - 1)) * math.exp(math.lgamma(n / 2) - math.lgamma((n - 1) / 2))\n"
+            "    media = float(s.mean())\n"
+            '    return {"media_s": media, "ee": float(s.std(ddof=1) / math.sqrt(R)),\n'
+            '            "teorica": c4 * sigma, "sesgo_relativo": (media - sigma) / sigma}\n'
+        ),
+        "hidden_tests": [
+            {
+                "name": "la simulación coincide con c4(n)·σ",
+                "code": (
+                    "r = sesgo_de_s(5, 2.0, 200_000, 1)\n"
+                    'assert abs(r["media_s"] - r["teorica"]) < 4 * r["ee"]\n'
+                    'assert abs(r["teorica"] - 2.0 * 0.939985603) < 1e-6\n'
+                ),
+            },
+            {
+                "name": "sesgo relativo negativo y pequeño con n grande",
+                "code": (
+                    "r = sesgo_de_s(100, 1.0, 20_000, 2)\n"
+                    'assert -0.01 < r["sesgo_relativo"] < 0\n'
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-emv-exponencial",
+        "title": "Máxima verosimilitud de una exponencial",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Para datos X₁, ..., Xₙ ~ Exp(tasa λ), la log-verosimilitud es\n"
+            "ℓ(λ) = n·log λ − λ·Σxᵢ, el EMV es λ̂ = 1/x̄ y la información de Fisher de una\n"
+            "observación es I(λ) = 1/λ². Así, el error estándar aproximado de λ̂ es\n"
+            "λ̂/√n (reemplazando λ por λ̂ en 1/√(n·I(λ))).\n"
+            "\n"
+            "Escribe `emv_exponencial(x, nivel=0.95)` que devuelva\n"
+            "\n"
+            '    {"lam": λ̂, "ee": λ̂/√n, "ic": (λ̂ − z·ee, λ̂ + z·ee), "logL": ℓ(λ̂)}\n'
+            "\n"
+            "con z = Φ⁻¹(1 − (1 − nivel)/2). Si algún dato es negativo o la lista está\n"
+            "vacía, lanza `ValueError`.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "def emv_exponencial(x, nivel=0.95):\n"
+            "    x = np.asarray(x, dtype=float)\n"
+            "    lam = x.mean()          # TODO: ¿es la media o su inverso?\n"
+            '    return {"lam": float(lam)}\n'
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "def emv_exponencial(x, nivel=0.95):\n"
+            "    x = np.asarray(x, dtype=float)\n"
+            "    if x.size == 0 or np.any(x < 0):\n"
+            '        raise ValueError("datos no válidos para una exponencial")\n'
+            "    n = x.size\n"
+            "    lam = 1 / x.mean()\n"
+            "    ee = lam / np.sqrt(n)\n"
+            "    z = stats.norm.ppf(1 - (1 - nivel) / 2)\n"
+            "    logL = n * np.log(lam) - lam * x.sum()\n"
+            '    return {"lam": float(lam), "ee": float(ee),\n'
+            '            "ic": (float(lam - z * ee), float(lam + z * ee)), "logL": float(logL)}\n'
+        ),
+        "hidden_tests": [
+            {
+                "name": "estimación y log-verosimilitud",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "x = [0.5, 2.0, 1.1, 0.3, 1.6]\n"
+                    "r = emv_exponencial(x)\n"
+                    'assert abs(r["lam"] - 1 / 1.1) < 1e-12\n'
+                    'assert abs(r["logL"] - stats.expon.logpdf(x, scale=1.1).sum()) < 1e-10\n'
+                ),
+            },
+            {
+                "name": "intervalo de Wald",
+                "code": (
+                    "from scipy import stats\n"
+                    "r = emv_exponencial([0.5, 2.0, 1.1, 0.3, 1.6], 0.9)\n"
+                    "z = stats.norm.ppf(0.95)\n"
+                    "lam = 1 / 1.1\n"
+                    'assert abs(r["ic"][0] - (lam - z * lam / 5 ** 0.5)) < 1e-12 and abs(r["ee"] - lam / 5 ** 0.5) < 1e-12\n'
+                ),
+            },
+            {
+                "name": "datos inválidos",
+                "code": (
+                    "for mal in ([], [1.0, -0.2]):\n"
+                    "    try:\n"
+                    "        emv_exponencial(mal)\n"
+                    "        assert False\n"
+                    "    except ValueError:\n"
+                    "        pass\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-cobertura-wald-wilson",
+        "title": "Cobertura exacta de Wald contra Wilson",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "hard",
+        "topic": "inferencia",
+        "prompt": (
+            "Sin statsmodels, compara la cobertura exacta de los intervalos de Wald y de\n"
+            "Wilson para una proporción.\n"
+            "\n"
+            "1. `ic_wald(k, n, z)`: p̂ ± z·√(p̂(1 − p̂)/n), sin recortar a [0, 1].\n"
+            "2. `ic_wilson(k, n, z)`: centro (p̂ + z²/(2n))/(1 + z²/n) y semiancho\n"
+            "   z/(1 + z²/n)·√(p̂(1 − p̂)/n + z²/(4n²)).\n"
+            "3. `cobertura(n, p, metodo, z)`: Σₖ P(X = k)·[p está en el intervalo de k],\n"
+            '   con X ~ Bin(n, p), para `metodo` igual a `"wald"` o `"wilson"`. Puedes usar\n'
+            "   `math.comb` o `scipy.stats.binom.pmf`.\n"
+            "4. `peor_cobertura(n, metodo, z, malla)`: el mínimo de `cobertura` sobre los\n"
+            "   valores de p de la lista `malla`.\n"
+            "\n"
+            "Con n = 30 y z = 1,96, la peor cobertura de Wald sobre una malla de p entre\n"
+            "0,01 y 0,99 baja de 0,6; la de Wilson se queda cerca de 0,8 o más.\n"
+        ),
+        "starter_code": (
+            "import math\n"
+            "\n"
+            "def ic_wald(k, n, z):\n"
+            "    p = k / n\n"
+            "    m = z * math.sqrt(p * (1 - p) / n)\n"
+            "    return p - m, p + m\n"
+            "\n"
+            "def ic_wilson(k, n, z):\n"
+            "    # TODO\n"
+            "    return ic_wald(k, n, z)\n"
+            "\n"
+            "def cobertura(n, p, metodo, z):\n"
+            "    # TODO: suma de probabilidades binomiales\n"
+            "    return 0.95\n"
+            "\n"
+            "def peor_cobertura(n, metodo, z, malla):\n"
+            "    return min(cobertura(n, p, metodo, z) for p in malla)\n"
+        ),
+        "reference_solution": (
+            "import math\n"
+            "\n"
+            "def ic_wald(k, n, z):\n"
+            "    p = k / n\n"
+            "    m = z * math.sqrt(p * (1 - p) / n)\n"
+            "    return p - m, p + m\n"
+            "\n"
+            "def ic_wilson(k, n, z):\n"
+            "    p = k / n\n"
+            "    d = 1 + z**2 / n\n"
+            "    centro = (p + z**2 / (2 * n)) / d\n"
+            "    semi = z / d * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2))\n"
+            "    return centro - semi, centro + semi\n"
+            "\n"
+            "def cobertura(n, p, metodo, z):\n"
+            '    f = ic_wald if metodo == "wald" else ic_wilson\n'
+            "    total = 0.0\n"
+            "    for k in range(n + 1):\n"
+            "        bajo, alto = f(k, n, z)\n"
+            "        if bajo <= p <= alto:\n"
+            "            total += math.comb(n, k) * p**k * (1 - p) ** (n - k)\n"
+            "    return total\n"
+            "\n"
+            "def peor_cobertura(n, metodo, z, malla):\n"
+            "    return min(cobertura(n, p, metodo, z) for p in malla)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "Wilson coincide con statsmodels",
+                "code": (
+                    "from statsmodels.stats.proportion import proportion_confint\n"
+                    "for k, n in [(0, 30), (4, 30), (29, 30)]:\n"
+                    "    a = ic_wilson(k, n, 1.959963984540054)\n"
+                    '    b = proportion_confint(k, n, alpha=0.05, method="wilson")\n'
+                    "    assert abs(a[0] - b[0]) < 1e-10 and abs(a[1] - b[1]) < 1e-10\n"
+                ),
+            },
+            {
+                "name": "cobertura exacta de Wald",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "z = 1.959963984540054\n"
+                    "k = np.arange(21)\n"
+                    "p = 0.1\n"
+                    "ph = k / 20\n"
+                    "m = z * np.sqrt(ph * (1 - ph) / 20)\n"
+                    "esperada = stats.binom.pmf(k, 20, p)[(ph - m <= p) & (p <= ph + m)].sum()\n"
+                    'assert abs(cobertura(20, 0.1, "wald", z) - esperada) < 1e-12\n'
+                ),
+            },
+            {
+                "name": "Wald cubre mucho peor que Wilson",
+                "code": (
+                    "malla = [i / 100 for i in range(1, 100)]\n"
+                    "z = 1.959963984540054\n"
+                    'w, s = peor_cobertura(30, "wald", z, malla), peor_cobertura(30, "wilson", z, malla)\n'
+                    "assert w < 0.6 and s > 0.8\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-valor-p-t-a-mano",
+        "title": "Valor p de una prueba t sin scipy",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "hard",
+        "topic": "inferencia",
+        "prompt": (
+            "Calcula el valor p bilateral de una prueba t de una muestra usando solo `math`\n"
+            "y `numpy`.\n"
+            "\n"
+            "1. `densidad_t(x, gl)`: la densidad de la t de Student,\n"
+            "   Γ((gl + 1)/2) / (√(gl·π)·Γ(gl/2)) · (1 + x²/gl)^(−(gl + 1)/2).\n"
+            "   Usa `math.lgamma`.\n"
+            "2. `cola_t(t, gl, m=20000)`: P(T ≥ t) para t ≥ 0, como 1/2 menos la integral de\n"
+            "   la densidad entre 0 y t, aproximada con la regla de Simpson con m\n"
+            "   subintervalos (m par).\n"
+            "3. `prueba_t(x, mu0)`: devuelve `(t, p)` con t = (x̄ − mu0)/(s/√n) y\n"
+            "   p = 2·P(Tₙ₋₁ ≥ |t|).\n"
+            "\n"
+            "El resultado debe coincidir con `scipy.stats.ttest_1samp` hasta 10⁻⁷.\n"
+        ),
+        "starter_code": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def densidad_t(x, gl):\n"
+            "    # TODO\n"
+            "    return math.exp(-x * x / 2) / math.sqrt(2 * math.pi)\n"
+            "\n"
+            "def cola_t(t, gl, m=20000):\n"
+            "    # TODO: Simpson entre 0 y t\n"
+            "    return 0.5\n"
+            "\n"
+            "def prueba_t(x, mu0):\n"
+            "    x = np.asarray(x, dtype=float)\n"
+            "    t = (x.mean() - mu0) / (x.std(ddof=1) / math.sqrt(x.size))\n"
+            "    return float(t), 2 * cola_t(abs(t), x.size - 1)\n"
+        ),
+        "reference_solution": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def densidad_t(x, gl):\n"
+            "    c = math.lgamma((gl + 1) / 2) - math.lgamma(gl / 2) - 0.5 * math.log(gl * math.pi)\n"
+            "    return np.exp(c) * (1 + np.asarray(x, float) ** 2 / gl) ** (-(gl + 1) / 2)\n"
+            "\n"
+            "def cola_t(t, gl, m=20000):\n"
+            "    if m % 2:\n"
+            "        m += 1\n"
+            "    u = np.linspace(0.0, t, m + 1)\n"
+            "    f = densidad_t(u, gl)\n"
+            "    h = t / m\n"
+            "    integral = h / 3 * (f[0] + f[-1] + 4 * f[1:-1:2].sum() + 2 * f[2:-1:2].sum())\n"
+            "    return float(0.5 - integral)\n"
+            "\n"
+            "def prueba_t(x, mu0):\n"
+            "    x = np.asarray(x, dtype=float)\n"
+            "    t = (x.mean() - mu0) / (x.std(ddof=1) / math.sqrt(x.size))\n"
+            "    return float(t), 2 * cola_t(abs(t), x.size - 1)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "densidad",
+                "code": (
+                    "from scipy import stats\n"
+                    "for x, gl in [(0.0, 3), (1.7, 5), (-2.2, 12)]:\n"
+                    "    assert abs(float(densidad_t(x, gl)) - stats.t.pdf(x, gl)) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "valor p igual al de scipy",
+                "code": (
+                    "from scipy import stats\n"
+                    "x = [3.4, 2.9, 4.1, 3.8, 2.7, 3.6, 4.4, 3.1, 3.9, 2.8]\n"
+                    "t, p = prueba_t(x, 3.0)\n"
+                    "r = stats.ttest_1samp(x, 3.0)\n"
+                    "assert abs(t - r.statistic) < 1e-10 and abs(p - r.pvalue) < 1e-7\n"
+                ),
+            },
+            {
+                "name": "cola de una t con pocos gl",
+                "code": (
+                    "from scipy import stats\n"
+                    "assert abs(cola_t(2.5, 2) - stats.t.sf(2.5, 2)) < 1e-8\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-potencia-t-no-central",
+        "title": "Potencia exacta de la t de una muestra",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Para la prueba t bilateral de una muestra, H₀: μ = μ₀, con datos normales de\n"
+            "desviación σ, el estadístico tiene, si la media real es μ₀ + δ, una t no\n"
+            "central con n − 1 gl y parámetro de no centralidad λ = (δ/σ)·√n.\n"
+            "\n"
+            "1. `potencia_t1(d, n, alfa=0.05)`: con d = δ/σ, devuelve\n"
+            "   P(T' > c) + P(T' < −c), c = t(1 − α/2; n − 1), usando `stats.nct`.\n"
+            "2. `n_minimo(d, potencia=0.8, alfa=0.05)`: el menor entero n ≥ 2 con\n"
+            "   potencia_t1(d, n, alfa) ≥ potencia.\n"
+            "\n"
+            "Comprueba tu resultado con `statsmodels.stats.power.TTestPower`.\n"
+        ),
+        "starter_code": (
+            "import math\n"
+            "from scipy import stats\n"
+            "\n"
+            "def potencia_t1(d, n, alfa=0.05):\n"
+            "    z = stats.norm.ppf(1 - alfa / 2)\n"
+            "    return float(stats.norm.sf(z - d * math.sqrt(n)))   # TODO: es la aproximación normal\n"
+            "\n"
+            "def n_minimo(d, potencia=0.8, alfa=0.05):\n"
+            "    n = 2\n"
+            "    while potencia_t1(d, n, alfa) < potencia:\n"
+            "        n += 1\n"
+            "    return n\n"
+        ),
+        "reference_solution": (
+            "import math\n"
+            "from scipy import stats\n"
+            "\n"
+            "def potencia_t1(d, n, alfa=0.05):\n"
+            "    gl, lam = n - 1, d * math.sqrt(n)\n"
+            "    c = stats.t.ppf(1 - alfa / 2, gl)\n"
+            "    return float(stats.nct.sf(c, gl, lam) + stats.nct.cdf(-c, gl, lam))\n"
+            "\n"
+            "def n_minimo(d, potencia=0.8, alfa=0.05):\n"
+            "    n = 2\n"
+            "    while potencia_t1(d, n, alfa) < potencia:\n"
+            "        n += 1\n"
+            "    return n\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con TTestPower",
+                "code": (
+                    "from statsmodels.stats.power import TTestPower\n"
+                    "for d, n in [(0.5, 20), (0.8, 10), (0.3, 60)]:\n"
+                    "    assert abs(potencia_t1(d, n) - TTestPower().power(effect_size=d, nobs=n, alpha=0.05)) < 1e-6\n"
+                ),
+            },
+            {
+                "name": "tamaño de muestra",
+                "code": (
+                    "import math\n"
+                    "from statsmodels.stats.power import TTestPower\n"
+                    "assert n_minimo(0.5) == math.ceil(TTestPower().solve_power(effect_size=0.5, power=0.8, alpha=0.05))\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-holm-desde-cero",
+        "title": "Valores p ajustados de Holm",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "El método de Holm controla la tasa de error por familia con m pruebas. Con los\n"
+            "valores p ordenados p₍₁₎ ≤ ... ≤ p₍ₘ₎, el valor p ajustado del j-ésimo es\n"
+            "\n"
+            "    p̃₍ⱼ₎ = max_{i ≤ j} min(1, (m − i + 1)·p₍ᵢ₎),\n"
+            "\n"
+            "y se rechaza Hᵢ si su p ajustado es ≤ α. Escribe `holm(p, alfa=0.05)` que\n"
+            "devuelva la tupla `(rechaza, p_ajustados)`, dos listas en el **orden original**\n"
+            'de `p`. Debe coincidir con `multipletests(p, method="holm")` de statsmodels.\n'
+        ),
+        "starter_code": (
+            "def holm(p, alfa=0.05):\n"
+            "    m = len(p)\n"
+            "    ajustados = [min(1.0, m * x) for x in p]      # TODO: esto es Bonferroni\n"
+            "    return [a <= alfa for a in ajustados], ajustados\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def holm(p, alfa=0.05):\n"
+            "    p = np.asarray(p, dtype=float)\n"
+            "    m = p.size\n"
+            "    orden = np.argsort(p)\n"
+            "    escalados = np.minimum(1.0, (m - np.arange(m)) * p[orden])\n"
+            "    ajust_ord = np.maximum.accumulate(escalados)\n"
+            "    ajustados = np.empty(m)\n"
+            "    ajustados[orden] = ajust_ord\n"
+            "    return [bool(a <= alfa) for a in ajustados], [float(a) for a in ajustados]\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con multipletests",
+                "code": (
+                    "import numpy as np\n"
+                    "from statsmodels.stats.multitest import multipletests\n"
+                    "p = [0.041, 0.001, 0.20, 0.012, 0.81, 0.030, 0.008, 0.47]\n"
+                    "r, a = holm(p)\n"
+                    'r2, a2, _, _ = multipletests(p, alpha=0.05, method="holm")\n'
+                    "assert list(r2) == r and np.allclose(a, a2)\n"
+                ),
+            },
+            {
+                "name": "monotonía",
+                "code": (
+                    "r, a = holm([0.01, 0.011, 0.02, 0.5])\n"
+                    "# escalados: 0.04, 0.033, 0.04, 0.5; el máximo acumulado los deja en 0.04\n"
+                    "assert all(abs(v - e) < 1e-12 for v, e in zip(a, [0.04, 0.04, 0.04, 0.5])) and r == [True, True, True, False]\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-bootstrap-percentil",
+        "title": "Intervalo bootstrap percentil para una correlación",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Sin `scipy.stats.bootstrap`, construye un intervalo percentil para el\n"
+            "coeficiente de correlación de Pearson remuestreando **pares** (xᵢ, yᵢ).\n"
+            "\n"
+            "Escribe `ic_correlacion(x, y, B, nivel, semilla)` que:\n"
+            "\n"
+            "1. genere los índices con `np.random.default_rng(semilla).integers(0, n, size=(B, n))`;\n"
+            "2. calcule la correlación de cada réplica (`np.corrcoef` de la fila de x y la\n"
+            "   de y con esos índices);\n"
+            "3. devuelva `(r, bajo, alto)`: la correlación de los datos originales y los\n"
+            "   cuantiles (1 − nivel)/2 y 1 − (1 − nivel)/2 de las réplicas, con\n"
+            "   `np.quantile`.\n"
+            "\n"
+            "Remuestrear x e y por separado rompería los pares y daría correlaciones\n"
+            "cercanas a 0.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def ic_correlacion(x, y, B, nivel, semilla):\n"
+            "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+            "    n = x.size\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    ix = rng.integers(0, n, size=(B, n))\n"
+            "    iy = rng.integers(0, n, size=(B, n))     # TODO: ¿índices distintos para x e y?\n"
+            "    reps = [np.corrcoef(x[a], y[b])[0, 1] for a, b in zip(ix, iy)]\n"
+            "    a = (1 - nivel) / 2\n"
+            "    bajo, alto = np.quantile(reps, [a, 1 - a])\n"
+            "    return float(np.corrcoef(x, y)[0, 1]), float(bajo), float(alto)\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def ic_correlacion(x, y, B, nivel, semilla):\n"
+            "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+            "    n = x.size\n"
+            "    idx = np.random.default_rng(semilla).integers(0, n, size=(B, n))\n"
+            "    reps = np.array([np.corrcoef(x[i], y[i])[0, 1] for i in idx])\n"
+            "    a = (1 - nivel) / 2\n"
+            "    bajo, alto = np.quantile(reps, [a, 1 - a])\n"
+            "    return float(np.corrcoef(x, y)[0, 1]), float(bajo), float(alto)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "reproduce la receta",
+                "code": (
+                    "import numpy as np\n"
+                    "rng = np.random.default_rng(3)\n"
+                    "x = rng.normal(size=40)\n"
+                    "y = 0.6 * x + rng.normal(size=40)\n"
+                    "r, b, a = ic_correlacion(x, y, 2000, 0.9, 7)\n"
+                    "idx = np.random.default_rng(7).integers(0, 40, size=(2000, 40))\n"
+                    "reps = [np.corrcoef(x[i], y[i])[0, 1] for i in idx]\n"
+                    "assert abs(b - np.quantile(reps, 0.05)) < 1e-12 and abs(a - np.quantile(reps, 0.95)) < 1e-12\n"
+                    "assert b < r < a\n"
+                ),
+            },
+            {
+                "name": "contiene una correlación fuerte",
+                "code": (
+                    "import numpy as np\n"
+                    "rng = np.random.default_rng(4)\n"
+                    "x = rng.normal(size=60)\n"
+                    "y = x + 0.5 * rng.normal(size=60)\n"
+                    "r, b, a = ic_correlacion(x, y, 2000, 0.95, 1)\n"
+                    "assert b > 0.6\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-permutacion-dos-medias",
+        "title": "Prueba de permutación para dos medias",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Escribe `p_permutacion(x, y, B, semilla)` para H₀: x e y vienen de la misma\n"
+            "distribución, con estadístico T = x̄ − ȳ y alternativa bilateral:\n"
+            "\n"
+            "1. junta los datos y genera B permutaciones con\n"
+            "   `rng.permutation(n)` en un ciclo, con `rng = np.random.default_rng(semilla)`;\n"
+            "2. en cada una, los primeros len(x) datos permutados forman el grupo x;\n"
+            "3. cuenta c = número de permutaciones con |T*| ≥ |T_obs| − 10⁻¹²;\n"
+            "4. devuelve (c + 1)/(B + 1).\n"
+            "\n"
+            "El +1 cuenta el reparto observado y evita valores p iguales a 0.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def p_permutacion(x, y, B, semilla):\n"
+            "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+            "    todos = np.concatenate([x, y])\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    t_obs = x.mean() - y.mean()\n"
+            "    c = 0\n"
+            "    for _ in range(B):\n"
+            "        perm = todos[rng.permutation(todos.size)]\n"
+            "        t = perm[:x.size].mean() - perm[x.size:].mean()\n"
+            "        c += abs(t) >= abs(t_obs) - 1e-12\n"
+            "    return c / B                    # TODO\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def p_permutacion(x, y, B, semilla):\n"
+            "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+            "    todos = np.concatenate([x, y])\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    t_obs = x.mean() - y.mean()\n"
+            "    c = 0\n"
+            "    for _ in range(B):\n"
+            "        perm = todos[rng.permutation(todos.size)]\n"
+            "        t = perm[:x.size].mean() - perm[x.size:].mean()\n"
+            "        c += abs(t) >= abs(t_obs) - 1e-12\n"
+            "    return (c + 1) / (B + 1)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "nunca 0",
+                "code": (
+                    "x = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19.0]\n"
+                    "y = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9.0]\n"
+                    "assert p_permutacion(x, y, 9, 1) == 0.1\n"
+                ),
+            },
+            {
+                "name": "cerca del valor exacto",
+                "code": (
+                    "from itertools import combinations\n"
+                    "import numpy as np\n"
+                    "x, y = [18.2, 21.5, 19.9, 22.8, 20.1], [15.1, 17.3, 16.8, 18.0, 19.5]\n"
+                    "todos = np.array(x + y)\n"
+                    "t_obs = np.mean(x) - np.mean(y)\n"
+                    "cuenta = 0\n"
+                    "for g in combinations(range(10), 5):\n"
+                    "    m = np.zeros(10, bool); m[list(g)] = True\n"
+                    "    cuenta += abs(todos[m].mean() - todos[~m].mean()) >= abs(t_obs) - 1e-12\n"
+                    "exacto = cuenta / 252\n"
+                    "p = p_permutacion(x, y, 20000, 2)\n"
+                    "assert abs(p - exacto) < 0.01\n"
+                    "assert p_permutacion(x, y, 1, 3) >= 0.5      # con B = 1, (c + 1)/2\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-minimos-cuadrados-lstsq",
+        "title": "Regresión múltiple con álgebra lineal",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Para el modelo y = Xβ + ε con X de n × p (incluida la columna de unos):\n"
+            "\n"
+            "    β̂ = solución de mínimos cuadrados (usa `np.linalg.lstsq`),\n"
+            "    σ̂² = ‖y − Xβ̂‖²/(n − p),\n"
+            "    ee(β̂) = √diag(σ̂²·(XᵀX)⁻¹),\n"
+            "    R² = 1 − SSE/SST.\n"
+            "\n"
+            "Escribe `ols(X, y)` que devuelva el diccionario\n"
+            '`{"beta": array, "ee": array, "sigma2": float, "r2": float}`. Debe coincidir\n'
+            "con `statsmodels.api.OLS(y, X).fit()`.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def ols(X, y):\n"
+            "    X, y = np.asarray(X, float), np.asarray(y, float)\n"
+            "    beta = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "    e = y - X @ beta\n"
+            "    sigma2 = e @ e / X.shape[0]          # TODO: grados de libertad\n"
+            '    return {"beta": beta, "sigma2": float(sigma2)}\n'
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def ols(X, y):\n"
+            "    X, y = np.asarray(X, float), np.asarray(y, float)\n"
+            "    n, p = X.shape\n"
+            "    beta = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "    e = y - X @ beta\n"
+            "    sigma2 = float(e @ e / (n - p))\n"
+            "    ee = np.sqrt(np.diag(sigma2 * np.linalg.inv(X.T @ X)))\n"
+            "    r2 = 1 - (e @ e) / np.sum((y - y.mean()) ** 2)\n"
+            '    return {"beta": beta, "ee": ee, "sigma2": sigma2, "r2": float(r2)}\n'
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con statsmodels",
+                "code": (
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "rng = np.random.default_rng(5)\n"
+                    "X = sm.add_constant(rng.normal(size=(50, 3)))\n"
+                    "y = X @ np.array([1.0, 2.0, -0.5, 0.0]) + rng.normal(size=50)\n"
+                    "r = ols(X, y)\n"
+                    "s = sm.OLS(y, X).fit()\n"
+                    'assert np.allclose(r["beta"], s.params) and np.allclose(r["ee"], s.bse)\n'
+                    'assert abs(r["sigma2"] - s.scale) < 1e-10 and abs(r["r2"] - s.rsquared) < 1e-10\n'
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-inferencia-vif-desde-cero",
+        "title": "Factor de inflación de la varianza desde cero",
+        "source_path": "estadistica/curso3_inferencia/retos_curso3.py",
+        "difficulty": "medium",
+        "topic": "inferencia",
+        "prompt": (
+            "Para la matriz de predictores Z (n × k, **sin** la columna de unos), el VIF de\n"
+            "la columna j es 1/(1 − R²ⱼ), con R²ⱼ el R² de la regresión de la columna j\n"
+            "sobre las demás **con intercepto**.\n"
+            "\n"
+            "Escribe `vif(Z)` que devuelva un array con los k VIF, usando\n"
+            "`np.linalg.lstsq`. Debe coincidir con\n"
+            "`variance_inflation_factor(sm.add_constant(Z), j + 1)` de statsmodels.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def vif(Z):\n"
+            "    Z = np.asarray(Z, float)\n"
+            "    k = Z.shape[1]\n"
+            "    r = np.corrcoef(Z, rowvar=False)\n"
+            "    return np.array([1 / (1 - r[j, (j + 1) % k] ** 2) for j in range(k)])   # TODO: una sola correlación no basta\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def vif(Z):\n"
+            "    Z = np.asarray(Z, float)\n"
+            "    n, k = Z.shape\n"
+            "    out = np.empty(k)\n"
+            "    for j in range(k):\n"
+            "        y = Z[:, j]\n"
+            "        X = np.column_stack([np.ones(n), np.delete(Z, j, axis=1)])\n"
+            "        b = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "        e = y - X @ b\n"
+            "        r2 = 1 - (e @ e) / np.sum((y - y.mean()) ** 2)\n"
+            "        out[j] = 1 / (1 - r2)\n"
+            "    return out\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con statsmodels",
+                "code": (
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "from statsmodels.stats.outliers_influence import variance_inflation_factor\n"
+                    "rng = np.random.default_rng(6)\n"
+                    "a = rng.normal(size=100)\n"
+                    "b = a + 0.4 * rng.normal(size=100)\n"
+                    "c = rng.normal(size=100)\n"
+                    "d = a - c + 0.3 * rng.normal(size=100)\n"
+                    "Z = np.column_stack([a, b, c, d])\n"
+                    "X = sm.add_constant(Z)\n"
+                    "esperado = [variance_inflation_factor(X, j + 1) for j in range(4)]\n"
+                    "assert np.allclose(vif(Z), esperado)\n"
+                ),
+            },
+        ],
+    },
+]
+
 
 async def seed_estadistica_retos(db: AsyncSession) -> int:
     """Sincroniza los retos de estadistica (idempotente por slug)."""
-    nuevos = await sincronizar_retos(db, ESTADISTICA_RETOS, ESTADISTICA_SOURCE)
-    return nuevos + await sincronizar_retos(db, PROBABILIDAD_RETOS, PROBABILIDAD_SOURCE)
+    nuevos = 0
+    for retos, source in (
+        (ESTADISTICA_RETOS, ESTADISTICA_SOURCE),
+        (PROBABILIDAD_RETOS, PROBABILIDAD_SOURCE),
+        (INFERENCIA_RETOS, INFERENCIA_SOURCE),
+    ):
+        nuevos += await sincronizar_retos(db, retos, source)
+    return nuevos

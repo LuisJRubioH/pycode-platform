@@ -50357,6 +50357,6146 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
         ],
     ),
+    LessonTemplate(
+        title="Inferencia 1 · Herramientas en Python para la inferencia",
+        description="Qué hace cada librería: resultados de pruebas de scipy como objetos, pruebas unilaterales, OLS de statsmodels y fórmulas tipo R.",
+        content=(
+            "## Qué librería hace qué\n"
+            "\n"
+            "La inferencia estadística saca conclusiones sobre una población a partir de una\n"
+            "muestra: estimar un parámetro, dar un intervalo, probar una hipótesis o ajustar\n"
+            "un modelo. En este curso se usan cuatro librerías, todas disponibles en el\n"
+            "editor de la plataforma:\n"
+            "\n"
+            "- **scipy.stats**: pruebas (t, χ², Mann–Whitney, Kruskal–Wallis...),\n"
+            "  intervalos, `bootstrap` y `permutation_test`. Cada prueba devuelve un objeto\n"
+            "  con el estadístico y el valor p.\n"
+            "- **statsmodels**: modelos (regresión lineal, logística, Poisson), intervalos\n"
+            "  para proporciones, potencia y comparaciones múltiples. Sus resultados traen\n"
+            "  errores estándar, intervalos y diagnósticos.\n"
+            "- **scipy.optimize**: maximizar una verosimilitud cuando no hay fórmula cerrada.\n"
+            "- **NumPy**: simular, para comprobar que cada procedimiento cumple lo que\n"
+            "  promete.\n"
+            "\n"
+            "Prerrequisitos: las distribuciones t, χ² y F (Probabilidad 11) y la\n"
+            "distribución muestral de la media (Probabilidad 9).\n"
+            "\n"
+            "Datos de esta lección: 12 bolsas de café de una máquina que debería llenarlas\n"
+            "con 500 g en promedio.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "pesos = np.array([498.2, 501.5, 497.9, 499.4, 496.8, 500.3,\n"
+            "                  498.7, 497.5, 499.9, 498.1, 501.0, 497.2])\n"
+            "res = stats.ttest_1samp(pesos, popmean=500)\n"
+            'print("estadistico t:", round(res.statistic, 4))\n'
+            'print("valor p:", round(res.pvalue, 4))\n'
+            'print("grados de libertad:", res.df)\n'
+            "ic = res.confidence_interval(confidence_level=0.95)\n"
+            'print("IC 95 % para la media:", round(ic.low, 3), "a", round(ic.high, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "estadistico t: -2.5445\n"
+            "valor p: 0.0273\n"
+            "grados de libertad: 11\n"
+            "IC 95 % para la media: 497.902 a 499.848\n"
+            "```\n"
+            "\n"
+            "El resultado es un objeto, no una tupla: se leen sus atributos por nombre\n"
+            "(`statistic`, `pvalue`, `df`) y el método `confidence_interval()` da el\n"
+            "intervalo t que corresponde a la misma prueba. Cada valor se puede reproducir\n"
+            "con la fórmula: t = (x̄ − 500)/(s/√n) con n − 1 = 11 grados de libertad.\n"
+            "\n"
+            "**Práctica 1 · Leer el resultado de una prueba t.** Extrae estadístico, valor p, grados de libertad e intervalo de una prueba de scipy.\n"
+            "\n"
+            "## Pruebas unilaterales con el argumento alternative\n"
+            "\n"
+            "Por defecto las pruebas de scipy son **bilaterales**: H₁: μ ≠ 500. Si la\n"
+            "pregunta es si la máquina llena **de menos**, la alternativa es H₁: μ < 500 y\n"
+            'se pasa `alternative="less"`. El intervalo que acompaña a una prueba\n'
+            "unilateral también es unilateral: una cota superior para μ.\n"
+            "\n"
+            "Cuando el estadístico cae del lado de la alternativa, el valor p unilateral es\n"
+            "la mitad del bilateral (la t es simétrica); cuando cae del otro lado, es 1\n"
+            "menos esa mitad.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "pesos = np.array([498.2, 501.5, 497.9, 499.4, 496.8, 500.3,\n"
+            "                  498.7, 497.5, 499.9, 498.1, 501.0, 497.2])\n"
+            'for alt in ["two-sided", "less", "greater"]:\n'
+            "    res = stats.ttest_1samp(pesos, 500, alternative=alt)\n"
+            "    ic = res.confidence_interval()\n"
+            '    print(f"{alt:<10} p = {res.pvalue:.4f}   IC: ({ic.low:.3f}, {ic.high:.3f})")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "two-sided  p = 0.0273   IC: (497.902, 499.848)\n"
+            "less       p = 0.0136   IC: (-inf, 499.669)\n"
+            "greater    p = 0.9864   IC: (498.081, inf)\n"
+            "```\n"
+            "\n"
+            'Con `"less"` el intervalo va de −∞ a una cota: la confianza del 95 % se pone\n'
+            "toda de un lado. Elegir la alternativa **después** de mirar los datos para\n"
+            "obtener un valor p más pequeño invalida la prueba: la dirección se decide\n"
+            "antes, con la pregunta.\n"
+            "\n"
+            "**Práctica 2 · Valor p unilateral desde el bilateral.** Relaciona el valor p de una prueba t bilateral con el de la unilateral.\n"
+            "\n"
+            "## Modelos con statsmodels: OLS y su tabla de resultados\n"
+            "\n"
+            "statsmodels ajusta modelos y devuelve un objeto de resultados. Para una recta\n"
+            "y = β₀ + β₁x + ε se arma la matriz de diseño con una columna de unos (el\n"
+            "intercepto) usando `sm.add_constant`, y se ajusta con `sm.OLS(y, X).fit()`.\n"
+            "\n"
+            "El método `summary()` imprime una tabla completa (con fecha y hora, por eso\n"
+            "aquí se muestran los atributos por separado). Lo que más se usa:\n"
+            "\n"
+            "- `params`: estimaciones β̂₀ y β̂₁.\n"
+            "- `bse`: sus errores estándar.\n"
+            "- `tvalues` y `pvalues`: la prueba t de H₀: βⱼ = 0 para cada coeficiente.\n"
+            "- `conf_int(alpha=0.05)`: intervalos de confianza del 95 %.\n"
+            "- `rsquared`: el coeficiente de determinación R².\n"
+            "\n"
+            "Ejemplo: temperatura del día (°C) y helados vendidos en 8 días.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "temp = np.array([18.0, 21.0, 24.0, 26.0, 28.0, 30.0, 31.0, 33.0])\n"
+            "ventas = np.array([120.0, 135.0, 160.0, 171.0, 190.0, 204.0, 210.0, 228.0])\n"
+            "X = sm.add_constant(temp)\n"
+            "res = sm.OLS(ventas, X).fit()\n"
+            'print("coeficientes:", np.round(res.params, 4))\n'
+            'print("errores estandar:", np.round(res.bse, 4))\n'
+            'print("valores p:", [f"{p:.2e}" for p in res.pvalues])\n'
+            'print("IC 95 % de la pendiente:", np.round(res.conf_int(alpha=0.05)[1], 4))\n'
+            'print("R2:", round(res.rsquared, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "coeficientes: [-15.0551   7.2912]\n"
+            "errores estandar: [5.3325 0.1989]\n"
+            "valores p: ['3.02e-02', '2.75e-08']\n"
+            "IC 95 % de la pendiente: [6.8045 7.7778]\n"
+            "R2: 0.9956\n"
+            "```\n"
+            "\n"
+            "Cada grado adicional se asocia con unas 7,3 ventas más en promedio. Los\n"
+            "errores estándar y los intervalos suponen errores independientes con varianza\n"
+            "constante; la lección 15 enseña a revisarlo.\n"
+            "\n"
+            "**Práctica 3 · Ajustar una recta con statsmodels.** Usa sm.OLS con intercepto y devuelve los coeficientes y el intervalo de la pendiente.\n"
+            "\n"
+            "## Fórmulas tipo R con statsmodels.formula\n"
+            "\n"
+            'Si los datos están en un DataFrame, `smf.ols("ventas ~ temp", data=df)` arma\n'
+            "la matriz de diseño a partir de una **fórmula**, como `lm()` en R. La fórmula\n"
+            "incluye el intercepto por defecto (se quita con `- 1`), y `C(grupo)` convierte\n"
+            "una columna en variable categórica con una categoría de referencia.\n"
+            "\n"
+            "Una trampa frecuente al pasar de fórmulas a `sm.OLS`: allí el intercepto **no**\n"
+            "se agrega solo. Sin `add_constant` se ajusta una recta por el origen, con otra\n"
+            "pendiente y un R² que no es comparable (se calcula sin centrar).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "import statsmodels.api as sm\n"
+            "import statsmodels.formula.api as smf\n"
+            "\n"
+            "df = pd.DataFrame({\n"
+            '    "temp": [18.0, 21.0, 24.0, 26.0, 28.0, 30.0, 31.0, 33.0],\n'
+            '    "ventas": [120.0, 135.0, 160.0, 171.0, 190.0, 204.0, 210.0, 228.0],\n'
+            "})\n"
+            'con_formula = smf.ols("ventas ~ temp", data=df).fit()\n'
+            'print("con formula:", np.round(con_formula.params.values, 4))\n'
+            'sin_constante = sm.OLS(df["ventas"], df["temp"]).fit()\n'
+            'print("sm.OLS sin add_constant: pendiente", round(sin_constante.params.iloc[0], 4))\n'
+            'print("R2 con intercepto:", round(con_formula.rsquared, 4),\n'
+            '      "| R2 por el origen:", round(sin_constante.rsquared, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "con formula: [-15.0551   7.2912]\n"
+            "sm.OLS sin add_constant: pendiente 6.7388\n"
+            "R2 con intercepto: 0.9956 | R2 por el origen: 0.9996\n"
+            "```\n"
+            "\n"
+            "El R² de la recta por el origen sale mayor y aun así el modelo es peor: mide\n"
+            "otra cosa (la variabilidad alrededor de 0, no alrededor de la media). Por eso\n"
+            "no se comparan R² de modelos con y sin intercepto.\n"
+            "\n"
+            "**Práctica 4 · Recta con fórmula.** Ajusta un modelo con smf.ols a partir de un DataFrame.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Tratar el resultado de una prueba como tupla y confundir el orden.** Se\n"
+            "  leen `statistic` y `pvalue` por nombre.\n"
+            "- **Olvidar `sm.add_constant`** en `sm.OLS`: la recta pasa por el origen.\n"
+            "- **Elegir `alternative` después de ver los datos.**\n"
+            "- **Copiar la tabla de `summary()` sin leerla**: cada valor p responde a una\n"
+            "  pregunta distinta (βⱼ = 0, con los demás términos en el modelo).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- scipy.stats: pruebas e intervalos, con resultados como objetos\n"
+            "  (`statistic`, `pvalue`, `confidence_interval()`).\n"
+            "- statsmodels: modelos con `params`, `bse`, `pvalues`, `conf_int()`,\n"
+            '  `rsquared`; fórmulas con `smf.ols("y ~ x", data=df)`.\n'
+            '- `alternative="less"` o `"greater"` da pruebas e intervalos unilaterales.\n'
+            "- Con `sm.OLS` el intercepto se agrega con `sm.add_constant`.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Introducción*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1392287\n"
+            "- Documentación de SciPy 1.12: `scipy.stats.ttest_1samp` y su objeto\n"
+            "  `TtestResult`.\n"
+            "- Documentación de statsmodels 0.14: `OLS`, `RegressionResults` y\n"
+            "  `statsmodels.formula.api`.\n"
+            "- Seabold, S. y Perktold, J. (2010). Statsmodels: Econometric and statistical\n"
+            "  modeling with Python. *Proceedings of the 9th Python in Science Conference*,\n"
+            "  92–96.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=72,
+        track="track-9",
+        estimated_duration=40,
+        prerequisites_titles=["Probabilidad 11 · Las distribuciones χ², t y F"],
+        exercises=[
+            ExerciseTemplate(
+                title="Leer el resultado de una prueba t",
+                section_anchor="Qué librería hace qué",
+                description=(
+                    "Extrae estadístico, valor p, grados de libertad e intervalo de una prueba de scipy."
+                ),
+                instructions=(
+                    'Implementa `resumen_prueba_t(x, mu0)` que use `stats.ttest_1samp(x, mu0)` y devuelva un diccionario con las claves `"t"`, `"p"`, `"gl"` y `"ic"`, donde `"ic"` es la tupla `(bajo, alto)` del intervalo de confianza del 95 %.'
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def resumen_prueba_t(x, mu0):\n"
+                    "    res = stats.ttest_1samp(x, mu0)\n"
+                    '    return {"t": res.statistic, "p": res.pvalue}\n'
+                ),
+                hints=[
+                    "`res.df` son los grados de libertad.",
+                    "`res.confidence_interval()` devuelve un objeto con `low` y `high`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "estadístico y grados de libertad",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([4.1, 5.3, 4.8, 5.9, 5.0, 4.4, 5.6])\n"
+                            "r = resumen_prueba_t(x, 5)\n"
+                            "t = (x.mean() - 5) / (x.std(ddof=1) / np.sqrt(7))\n"
+                            "assert abs(r['t'] - t) < 1e-10 and r['gl'] == 6"
+                        ),
+                    },
+                    {
+                        "name": "intervalo con la t de 6 gl",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = np.array([4.1, 5.3, 4.8, 5.9, 5.0, 4.4, 5.6])\n"
+                            "r = resumen_prueba_t(x, 5)\n"
+                            "m = stats.t.ppf(0.975, 6) * x.std(ddof=1) / np.sqrt(7)\n"
+                            "assert abs(r['ic'][0] - (x.mean() - m)) < 1e-10 and abs(r['ic'][1] - (x.mean() + m)) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Valor p unilateral desde el bilateral",
+                section_anchor="Pruebas unilaterales con el argumento alternative",
+                description=(
+                    "Relaciona el valor p de una prueba t bilateral con el de la unilateral."
+                ),
+                instructions=(
+                    'Implementa `p_menor(t, p_bilateral)` que, a partir del estadístico t y del valor p bilateral de una prueba t, devuelva el valor p de la alternativa `"less"` (H₁: μ < μ₀): p_bilateral/2 si t < 0 y 1 − p_bilateral/2 si t ≥ 0.'
+                ),
+                starter_code=(
+                    "def p_menor(t, p_bilateral):\n" "    return p_bilateral / 2\n"
+                ),
+                hints=[
+                    "Si t es positivo, los datos apuntan al lado contrario de la alternativa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy (t negativo)",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [9.1, 9.8, 10.2, 9.5, 9.0, 9.7]\n"
+                            "b = stats.ttest_1samp(x, 10)\n"
+                            "u = stats.ttest_1samp(x, 10, alternative='less')\n"
+                            "assert abs(p_menor(b.statistic, b.pvalue) - u.pvalue) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con scipy (t positivo)",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [10.9, 10.2, 9.8, 10.5, 11.0, 10.3]\n"
+                            "b = stats.ttest_1samp(x, 10)\n"
+                            "u = stats.ttest_1samp(x, 10, alternative='less')\n"
+                            "assert abs(p_menor(b.statistic, b.pvalue) - u.pvalue) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Ajustar una recta con statsmodels",
+                section_anchor="Modelos con statsmodels: OLS y su tabla de resultados",
+                description=(
+                    "Usa sm.OLS con intercepto y devuelve los coeficientes y el intervalo de la pendiente."
+                ),
+                instructions=(
+                    "Implementa `ajustar_recta(x, y)` que ajuste y = β₀ + β₁x con `sm.OLS` y `sm.add_constant`, y devuelva la tupla `(b0, b1, (bajo, alto))` con el intervalo del 95 % para β₁."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "\n"
+                    "def ajustar_recta(x, y):\n"
+                    "    res = sm.OLS(y, x).fit()\n"
+                    "    b1 = res.params[0]\n"
+                    "    lo, hi = res.conf_int()[0]\n"
+                    "    return 0.0, float(b1), (float(lo), float(hi))\n"
+                ),
+                hints=[
+                    "Sin `add_constant` la recta pasa por el origen.",
+                    "La fila 1 de `conf_int()` es la pendiente.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coeficientes iguales a polyfit",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([1, 2, 3, 4, 5, 6.0])\n"
+                            "y = np.array([2.9, 5.1, 7.2, 8.8, 11.1, 13.0])\n"
+                            "b0, b1, _ = ajustar_recta(x, y)\n"
+                            "p = np.polyfit(x, y, 1)\n"
+                            "assert abs(b1 - p[0]) < 1e-10 and abs(b0 - p[1]) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "intervalo de la pendiente",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = np.array([1, 2, 3, 4, 5, 6.0])\n"
+                            "y = np.array([2.9, 5.1, 7.2, 8.8, 11.1, 13.0])\n"
+                            "r = stats.linregress(x, y)\n"
+                            "m = stats.t.ppf(0.975, 4) * r.stderr\n"
+                            "_, _, ic = ajustar_recta(x, y)\n"
+                            "assert abs(ic[0] - (r.slope - m)) < 1e-8 and abs(ic[1] - (r.slope + m)) < 1e-8"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Recta con fórmula",
+                section_anchor="Fórmulas tipo R con statsmodels.formula",
+                description=("Ajusta un modelo con smf.ols a partir de un DataFrame."),
+                instructions=(
+                    'Implementa `pendiente_formula(df, respuesta, predictor)` que ajuste `smf.ols(f"{respuesta} ~ {predictor}", data=df)` y devuelva la pendiente como `float`.'
+                ),
+                starter_code=(
+                    "import statsmodels.api as sm\n"
+                    "\n"
+                    "def pendiente_formula(df, respuesta, predictor):\n"
+                    "    res = sm.OLS(df[respuesta], df[predictor]).fit()\n"
+                    "    return float(res.params.iloc[0])\n"
+                ),
+                hints=[
+                    "Los parámetros de un modelo con fórmula se indexan por nombre.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual que polyfit",
+                        "code": (
+                            "import numpy as np\n"
+                            "import pandas as pd\n"
+                            "df = pd.DataFrame({'a': [1, 2, 3, 4, 5.0], 'b': [12.0, 15.1, 15.9, 19.2, 21.0]})\n"
+                            "assert abs(pendiente_formula(df, 'b', 'a') - np.polyfit(df['a'], df['b'], 1)[0]) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 2 · Método de momentos y máxima verosimilitud",
+        description="Método de momentos, verosimilitud frente a probabilidad, máxima verosimilitud con fórmula y con scipy.optimize, y la entropía cruzada como log-verosimilitud.",
+        content=(
+            "## Estimadores y parámetros\n"
+            "\n"
+            "Un **modelo paramétrico** supone que los datos x₁, ..., xₙ son valores de\n"
+            "variables independientes con una densidad (o masa) f(x; θ) conocida salvo por\n"
+            "el parámetro θ. Un **estimador** es una función de la muestra, θ̂ = T(X₁, ...,\n"
+            "Xₙ), que se usa para aproximar θ. Como depende de la muestra, θ̂ es una\n"
+            "variable aleatoria; su valor con los datos observados se llama **estimación**.\n"
+            "\n"
+            "Esta lección presenta dos métodos generales para construir estimadores: el\n"
+            "método de momentos y la máxima verosimilitud. La lección 3 enseña a juzgar si\n"
+            "un estimador es bueno.\n"
+            "\n"
+            "## El método de momentos\n"
+            "\n"
+            "Si E[X] = g₁(θ) y E[X²] = g₂(θ), el **método de momentos** iguala esos\n"
+            "momentos teóricos con los muestrales, (1/n)Σxᵢ y (1/n)Σxᵢ², y despeja θ.\n"
+            "\n"
+            "Ejemplo: X ~ Gamma(α, θ) con forma α y escala θ tiene E[X] = αθ y\n"
+            "Var(X) = αθ². Igualando con la media muestral x̄ y la varianza con divisor n,\n"
+            "m₂ = (1/n)Σ(xᵢ − x̄)², resulta\n"
+            "\n"
+            "    α̂ = x̄²/m₂,     θ̂ = m₂/x̄.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(2)\n"
+            "x = rng.gamma(shape=3.0, scale=2.0, size=200)\n"
+            "media = x.mean()\n"
+            "m2 = x.var()                      # divisor n (ddof=0)\n"
+            'print("alfa por momentos:", round(media**2 / m2, 4), "| verdadero: 3")\n'
+            'print("escala por momentos:", round(m2 / media, 4), "| verdadera: 2")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "alfa por momentos: 2.6217 | verdadero: 3\n"
+            "escala por momentos: 2.271 | verdadera: 2\n"
+            "```\n"
+            "\n"
+            "Las estimaciones no coinciden con 3 y 2 porque dependen de la muestra: con\n"
+            "otra semilla saldrían otros valores. La lección 3 mide cuánto se alejan en\n"
+            "promedio; la sección de máxima verosimilitud numérica estima los mismos\n"
+            "parámetros con otro método.\n"
+            "\n"
+            "**Práctica 1 · Estimadores de momentos de una Gamma.** Iguala media y varianza muestrales con las de una Gamma(α, θ).\n"
+            "\n"
+            "## La verosimilitud no es una probabilidad\n"
+            "\n"
+            "Con los datos ya observados, la **función de verosimilitud** es\n"
+            "\n"
+            "    L(θ) = f(x₁; θ)·f(x₂; θ)···f(xₙ; θ),\n"
+            "\n"
+            "vista como función de θ. Para cada θ dice qué tan probable (o qué tan densa)\n"
+            "era la muestra que se obtuvo. **No** es una distribución de probabilidad\n"
+            "sobre θ: en general no integra 1.\n"
+            "\n"
+            "Ejemplo: 7 éxitos en 10 ensayos de Bernoulli dan L(p) = p⁷(1 − p)³ y\n"
+            "\n"
+            "    ∫₀¹ L(p) dp = B(8, 4) = 7!·3!/11! = 1/1320.\n"
+            "\n"
+            "El **estimador de máxima verosimilitud** (EMV, o MLE en inglés) es el θ que\n"
+            "maximiza L. Como el logaritmo es creciente, se maximiza\n"
+            "ℓ(θ) = log L(θ) = Σ log f(xᵢ; θ), que convierte el producto en suma y evita\n"
+            "que el producto de muchas densidades se redondee a 0.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from sympy import symbols, integrate\n"
+            "\n"
+            'p = symbols("p")\n'
+            'print("integral de L(p):", integrate(p**7 * (1 - p)**3, (p, 0, 1)))\n'
+            "\n"
+            "malla = np.linspace(0.001, 0.999, 999)\n"
+            "log_L = 7 * np.log(malla) + 3 * np.log(1 - malla)\n"
+            'print("maximo de la log-verosimilitud en p =", round(malla[np.argmax(log_L)], 3))\n'
+            "\n"
+            "x = np.random.default_rng(1).normal(0, 1, size=1000)\n"
+            'print("producto de 1000 densidades:", np.prod(stats.norm.pdf(x)))\n'
+            'print("suma de sus logaritmos:", round(np.sum(stats.norm.logpdf(x)), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "integral de L(p): 1/1320\n"
+            "maximo de la log-verosimilitud en p = 0.7\n"
+            "producto de 1000 densidades: 0.0\n"
+            "suma de sus logaritmos: -1406.77\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Log-verosimilitud de una muestra de Bernoulli.** Escribe ℓ(p) para datos 0 y 1.\n"
+            "\n"
+            "## Máxima verosimilitud con fórmula\n"
+            "\n"
+            "Cuando ℓ es derivable, el EMV se busca resolviendo ℓ′(θ) = 0 y comprobando que\n"
+            "es un máximo.\n"
+            "\n"
+            "- **Exponencial** con tasa λ: ℓ(λ) = n·log λ − λΣxᵢ, ℓ′(λ) = n/λ − Σxᵢ = 0, de\n"
+            "  donde λ̂ = 1/x̄. Como ℓ″(λ) = −n/λ² < 0, es un máximo.\n"
+            "- **Normal** N(μ, σ²): μ̂ = x̄ y σ̂² = (1/n)Σ(xᵢ − x̄)², con divisor n, no n − 1.\n"
+            "- **Uniforme** en [0, θ]: L(θ) = θ⁻ⁿ si θ ≥ max xᵢ y 0 si no. L decrece en θ,\n"
+            "  así que el máximo está en el borde: θ̂ = max xᵢ. Aquí la derivada no sirve,\n"
+            "  porque el máximo no es un punto crítico.\n"
+            "\n"
+            "**Invariancia**: si θ̂ es el EMV de θ, el EMV de g(θ) es g(θ̂). Por ejemplo, el\n"
+            "EMV de la media 1/λ de la exponencial es x̄.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(3)\n"
+            "x = rng.uniform(0, 10, size=20)\n"
+            'print("EMV de theta (maximo):", round(x.max(), 4))\n'
+            "R, n = 50_000, 20\n"
+            "maximos = rng.uniform(0, 10, size=(R, n)).max(axis=1)\n"
+            'print("media del maximo en", R, "muestras:", round(maximos.mean(), 3))\n'
+            'print("valor teorico n*theta/(n + 1):", round(n * 10 / (n + 1), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "EMV de theta (maximo): 9.5627\n"
+            "media del maximo en 50000 muestras: 9.525\n"
+            "valor teorico n*theta/(n + 1): 9.524\n"
+            "```\n"
+            "\n"
+            "El máximo siempre queda por debajo de θ, así que en promedio lo subestima:\n"
+            "E[max] = nθ/(n + 1). El estimador corregido (n + 1)/n · max es insesgado. Un\n"
+            "EMV puede tener sesgo; la lección 3 lo mide.\n"
+            "\n"
+            "**Práctica 3 · EMV de la uniforme y su corrección.** El máximo de la muestra y su versión insesgada.\n"
+            "\n"
+            "## Máxima verosimilitud numérica con scipy.optimize\n"
+            "\n"
+            "Para la forma α de una Gamma no hay fórmula cerrada: ℓ′ = 0 lleva a una\n"
+            "ecuación con la función digamma. Se maximiza ℓ numéricamente, lo que en la\n"
+            "práctica es **minimizar −ℓ** con `optimize.minimize`.\n"
+            "\n"
+            "Dos detalles que evitan fallos: se optimiza sobre log α y log θ (así cualquier\n"
+            "número real da parámetros positivos) y se usa `logpdf`, no el logaritmo de\n"
+            "`pdf`. `stats.gamma.fit(x, floc=0)` hace lo mismo con la localización fija en\n"
+            "0, y sirve para comprobar.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import optimize, stats\n"
+            "\n"
+            "rng = np.random.default_rng(2)\n"
+            "x = rng.gamma(shape=3.0, scale=2.0, size=200)\n"
+            "\n"
+            "def menos_log_veros(t):\n"
+            "    alfa, escala = np.exp(t)\n"
+            "    return -np.sum(stats.gamma.logpdf(x, a=alfa, scale=escala))\n"
+            "\n"
+            'res = optimize.minimize(menos_log_veros, x0=[0.0, 0.0], method="Nelder-Mead",\n'
+            '                        options={"xatol": 1e-10, "fatol": 1e-10, "maxiter": 4000})\n'
+            "alfa, escala = np.exp(res.x)\n"
+            'print("converge:", res.success)\n'
+            'print("EMV numerico: alfa =", round(alfa, 3), "| escala =", round(escala, 3))\n'
+            "a2, _, e2 = stats.gamma.fit(x, floc=0)\n"
+            'print("stats.gamma.fit: alfa =", round(a2, 3), "| escala =", round(e2, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "converge: True\n"
+            "EMV numerico: alfa = 2.706 | escala = 2.2\n"
+            "stats.gamma.fit: alfa = 2.706 | escala = 2.2\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · EMV de una Gamma con minimize.** Maximiza la log-verosimilitud de una Gamma minimizando su negativo.\n"
+            "\n"
+            "## La entropía cruzada es una log-verosimilitud\n"
+            "\n"
+            "En aprendizaje automático, un clasificador binario da una probabilidad pᵢ de\n"
+            "que yᵢ = 1, y se entrena minimizando la **entropía cruzada binaria**\n"
+            "\n"
+            "    EC = −(1/n)·Σ [yᵢ·log pᵢ + (1 − yᵢ)·log(1 − pᵢ)].\n"
+            "\n"
+            "Es exactamente −ℓ/n, la log-verosimilitud negativa media de un modelo en que\n"
+            "cada yᵢ es Bernoulli(pᵢ). Minimizar la entropía cruzada es estimar por máxima\n"
+            "verosimilitud; la regresión logística de la lección 16 es el caso en que\n"
+            "pᵢ depende de las variables por medio de una función logística.\n"
+            "\n"
+            "**Práctica 5 · Entropía cruzada binaria.** Calcula la pérdida de un clasificador y compárala con la log-verosimilitud.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer L(θ) como la probabilidad de θ.** Es la probabilidad (o densidad) de\n"
+            "  los datos para cada θ; no integra 1 en θ.\n"
+            "- **Maximizar el producto de densidades en lugar de la suma de logaritmos**:\n"
+            "  con muchos datos el producto se redondea a 0.\n"
+            "- **Derivar e igualar a 0 cuando el máximo está en el borde**, como en la\n"
+            "  uniforme.\n"
+            "- **Usar n − 1 en el EMV de σ² de la normal.** El EMV usa n; S² (con n − 1)\n"
+            "  es otro estimador.\n"
+            "- **Optimizar sin restringir los parámetros**: una escala negativa da `nan`.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Momentos: igualar momentos teóricos y muestrales; para la Gamma,\n"
+            "  α̂ = x̄²/m₂ y θ̂ = m₂/x̄.\n"
+            "- Verosimilitud L(θ) = Π f(xᵢ; θ); se maximiza ℓ = log L.\n"
+            "- Exponencial: λ̂ = 1/x̄. Normal: μ̂ = x̄, σ̂² con divisor n. Uniforme(0, θ):\n"
+            "  θ̂ = max xᵢ, sesgado hacia abajo.\n"
+            "- Sin fórmula: minimizar −ℓ con `optimize.minimize` sobre parámetros\n"
+            "  transformados.\n"
+            "- La entropía cruzada binaria es la log-verosimilitud negativa media.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Estimación puntual de parámetros*. Notas de\n"
+            "  clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1344804\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §7.2 (métodos para encontrar estimadores).\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole, cap. 9.\n"
+            "- Goodfellow, I., Bengio, Y. y Courville, A. (2016). *Deep Learning*. MIT\n"
+            "  Press, §5.5 (máxima verosimilitud).\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=73,
+        track="track-9",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Inferencia 1 · Herramientas en Python para la inferencia"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Estimadores de momentos de una Gamma",
+                section_anchor="El método de momentos",
+                description=(
+                    "Iguala media y varianza muestrales con las de una Gamma(α, θ)."
+                ),
+                instructions=(
+                    "Implementa `momentos_gamma(x)` que devuelva la tupla `(alfa, escala)` con α̂ = x̄²/m₂ y θ̂ = m₂/x̄, donde m₂ es la varianza con divisor n."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def momentos_gamma(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    m, s2 = x.mean(), x.var(ddof=1)\n"
+                    "    return m**2 / s2, s2 / m\n"
+                ),
+                hints=[
+                    "El método de momentos usa el segundo momento muestral, con divisor n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores exactos",
+                        "code": (
+                            "a, e = momentos_gamma([1.0, 2.0, 3.0, 6.0])\n"
+                            "assert abs(a - 3.0**2 / 3.5) < 1e-12 and abs(e - 3.5 / 3.0) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "producto igual a la media",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.random.default_rng(5).gamma(2.0, 4.0, size=500)\n"
+                            "a, e = momentos_gamma(x)\n"
+                            "assert abs(a * e - x.mean()) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Log-verosimilitud de una muestra de Bernoulli",
+                section_anchor="La verosimilitud no es una probabilidad",
+                description=("Escribe ℓ(p) para datos 0 y 1."),
+                instructions=(
+                    "Implementa `log_veros_bernoulli(p, x)` que devuelva Σ [xᵢ·log p + (1 − xᵢ)·log(1 − p)] para una lista de ceros y unos, con 0 < p < 1."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def log_veros_bernoulli(p, x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(np.prod(p**x * (1 - p)**(1 - x)))\n"
+                ),
+                hints=[
+                    "Es el logaritmo del producto: una suma.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = [1, 0, 1, 1, 0, 1, 1, 0, 1, 1]\n"
+                            "assert abs(log_veros_bernoulli(0.3, x) - stats.bernoulli.logpmf(x, 0.3).sum()) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "el máximo está en la proporción",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = [1, 0, 1, 1, 0, 1, 1, 0, 1, 1]\n"
+                            "malla = np.linspace(0.01, 0.99, 99)\n"
+                            "v = [log_veros_bernoulli(q, x) for q in malla]\n"
+                            "assert abs(malla[int(np.argmax(v))] - 0.7) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="EMV de la uniforme y su corrección",
+                section_anchor="Máxima verosimilitud con fórmula",
+                description=("El máximo de la muestra y su versión insesgada."),
+                instructions=(
+                    "Implementa `estimadores_uniforme(x)` para datos de una Uniforme(0, θ) y devuelve la tupla `(emv, insesgado)` con emv = max xᵢ e insesgado = (n + 1)/n · max xᵢ."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estimadores_uniforme(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(2 * x.mean()), float(2 * x.mean())\n"
+                ),
+                hints=[
+                    "2x̄ es el estimador de momentos, no el EMV.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "e, i = estimadores_uniforme([2.0, 7.5, 4.0, 1.0])\n"
+                            "assert e == 7.5 and abs(i - 7.5 * 5 / 4) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "el corregido es insesgado",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.random.default_rng(9).uniform(0, 4, size=(40000, 5))\n"
+                            "v = np.array([estimadores_uniforme(f)[1] for f in x])\n"
+                            "assert abs(v.mean() - 4) < 4 * v.std() / np.sqrt(v.size)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="EMV de una Gamma con minimize",
+                section_anchor="Máxima verosimilitud numérica con scipy.optimize",
+                description=(
+                    "Maximiza la log-verosimilitud de una Gamma minimizando su negativo."
+                ),
+                instructions=(
+                    "Implementa `emv_gamma(x)` que devuelva `(alfa, escala)` minimizando −Σ log f(xᵢ; α, θ) con `optimize.minimize` sobre (log α, log θ). Usa `stats.gamma.logpdf(x, a=alfa, scale=escala)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import optimize, stats\n"
+                    "\n"
+                    "def emv_gamma(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    m, v = x.mean(), x.var()\n"
+                    "    return m**2 / v, v / m\n"
+                ),
+                hints=[
+                    "Parte de un punto razonable, por ejemplo escala igual a la media.",
+                ],
+                difficulty="medium",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "coincide con stats.gamma.fit",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = np.random.default_rng(11).gamma(1.5, 3.0, size=300)\n"
+                            "a, e = emv_gamma(x)\n"
+                            "a2, _, e2 = stats.gamma.fit(x, floc=0)\n"
+                            "assert abs(a / a2 - 1) < 1e-3 and abs(e / e2 - 1) < 1e-3"
+                        ),
+                    },
+                    {
+                        "name": "verosimilitud mayor que la de momentos",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = np.random.default_rng(12).gamma(0.8, 2.0, size=150)\n"
+                            "a, e = emv_gamma(x)\n"
+                            "m, v = x.mean(), x.var()\n"
+                            "l1 = stats.gamma.logpdf(x, a=a, scale=e).sum()\n"
+                            "l2 = stats.gamma.logpdf(x, a=m**2/v, scale=v/m).sum()\n"
+                            "assert l1 > l2"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Entropía cruzada binaria",
+                section_anchor="La entropía cruzada es una log-verosimilitud",
+                description=(
+                    "Calcula la pérdida de un clasificador y compárala con la log-verosimilitud."
+                ),
+                instructions=(
+                    "Implementa `entropia_cruzada(y, p)` que devuelva −(1/n)Σ[yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ)], con y de ceros y unos y 0 < pᵢ < 1."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def entropia_cruzada(y, p):\n"
+                    "    y, p = np.asarray(y, float), np.asarray(p, float)\n"
+                    "    return float(np.mean((y - p) ** 2))\n"
+                ),
+                hints=[
+                    "Es el promedio de −log de la probabilidad asignada al valor observado.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual a −ℓ/n",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "y = np.array([1, 0, 0, 1, 1])\n"
+                            "p = np.array([0.9, 0.2, 0.4, 0.6, 0.7])\n"
+                            "assert abs(entropia_cruzada(y, p) + stats.bernoulli.logpmf(y, p).mean()) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "predicción perfecta casi 0",
+                        "code": (
+                            "assert entropia_cruzada([1, 0], [1 - 1e-12, 1e-12]) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 3 · Evaluación de estimadores",
+        description="Sesgo, varianza y error cuadrático medio, el sesgo de S, consistencia e información de Fisher con la cota de Cramér–Rao.",
+        content=(
+            "## Sesgo, varianza y error cuadrático medio\n"
+            "\n"
+            "Para juzgar un estimador θ̂ de θ se mira su distribución muestral:\n"
+            "\n"
+            "- **Sesgo**: b(θ̂) = E[θ̂] − θ. Si es 0 para todo θ, θ̂ es **insesgado**.\n"
+            "- **Varianza**: Var(θ̂) = E[(θ̂ − E[θ̂])²].\n"
+            "- **Error cuadrático medio**: ECM(θ̂) = E[(θ̂ − θ)²].\n"
+            "\n"
+            "Sumando y restando E[θ̂] dentro del cuadrado, el término cruzado tiene\n"
+            "esperanza 0 y queda la descomposición\n"
+            "\n"
+            "    ECM(θ̂) = Var(θ̂) + b(θ̂)².\n"
+            "\n"
+            "Ejemplo con datos N(μ, σ²): S² = Σ(Xᵢ − X̄)²/(n − 1) es insesgado, y el EMV\n"
+            "σ̂² = Σ(Xᵢ − X̄)²/n tiene sesgo −σ²/n. Con el teorema de Fisher\n"
+            "((n − 1)S²/σ² ~ χ²ₙ₋₁, Probabilidad 11) salen las fórmulas exactas\n"
+            "ECM(S²) = 2σ⁴/(n − 1) y ECM(σ̂²) = (2n − 1)σ⁴/n². Como\n"
+            "(2n − 1)(n − 1) < 2n² para todo n ≥ 1, el estimador sesgado tiene **menor**\n"
+            "ECM: insesgado no quiere decir mejor.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(3)\n"
+            "n, R, sigma2 = 10, 200_000, 4.0\n"
+            "x = rng.normal(0, np.sqrt(sigma2), size=(R, n))\n"
+            'for nombre, ddof in [("S2 (n - 1)", 1), ("EMV (n)", 0)]:\n'
+            "    est = x.var(axis=1, ddof=ddof)\n"
+            "    sesgo = est.mean() - sigma2\n"
+            '    print(f"{nombre:<11} sesgo {sesgo:7.4f}  varianza {est.var():.4f}  ECM {np.mean((est - sigma2)**2):.4f}")\n'
+            'print("ECM exactos:", round(2 * sigma2**2 / (n - 1), 4), "y", round((2*n - 1) * sigma2**2 / n**2, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "S2 (n - 1)  sesgo -0.0033  varianza 3.5338  ECM 3.5338\n"
+            "EMV (n)     sesgo -0.4030  varianza 2.8624  ECM 3.0248\n"
+            "ECM exactos: 3.5556 y 3.04\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Evaluar un estimador por simulación.** Calcula sesgo, varianza y ECM a partir de muchas muestras.\n"
+            "\n"
+            "## S² es insesgado, pero S no\n"
+            "\n"
+            "Que E[S²] = σ² no implica E[S] = σ. La raíz es cóncava, así que por la\n"
+            "desigualdad de Jensen E[S] = E[√S²] ≤ √E[S²] = σ, con desigualdad estricta\n"
+            "porque S² no es constante. Con datos normales se conoce el factor exacto:\n"
+            "\n"
+            "    E[S] = c₄(n)·σ,   c₄(n) = √(2/(n − 1))·Γ(n/2)/Γ((n − 1)/2).\n"
+            "\n"
+            "Para n = 2, c₄ = √(2/π) ≈ 0,7979; para n = 5, c₄ ≈ 0,9400: S subestima σ en\n"
+            "6 %. El sesgo desaparece cuando n crece.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def c4(n):\n"
+            "    return math.sqrt(2 / (n - 1)) * math.exp(math.lgamma(n / 2) - math.lgamma((n - 1) / 2))\n"
+            "\n"
+            "rng = np.random.default_rng(5)\n"
+            "for n in [2, 5, 30]:\n"
+            "    s = rng.normal(0, 1, size=(200_000, n)).std(axis=1, ddof=1)\n"
+            '    print(f"n = {n:<3} media de S: {s.mean():.4f}   c4(n): {c4(n):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n = 2   media de S: 0.7972   c4(n): 0.7979\n"
+            "n = 5   media de S: 0.9401   c4(n): 0.9400\n"
+            "n = 30  media de S: 0.9913   c4(n): 0.9914\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · El factor c₄.** Calcula el sesgo multiplicativo de S con datos normales.\n"
+            "\n"
+            "## Consistencia\n"
+            "\n"
+            "Un estimador θ̂ₙ es **consistente** si, para todo ε > 0,\n"
+            "P(|θ̂ₙ − θ| > ε) → 0 cuando n → ∞ (converge en probabilidad, Probabilidad 10).\n"
+            "Una condición suficiente, por la desigualdad de Markov aplicada a (θ̂ₙ − θ)²,\n"
+            "es que ECM(θ̂ₙ) → 0.\n"
+            "\n"
+            'X̄ es consistente para μ. En cambio, el estimador "primera observación", X₁,\n'
+            "es insesgado y **no** es consistente: su distribución no cambia con n. Con\n"
+            "datos N(μ, σ²) se puede calcular exactamente\n"
+            "\n"
+            "    P(|X̄ − μ| > ε) = 2·(1 − Φ(ε√n/σ)).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "sigma, eps = 2.0, 0.5\n"
+            "for n in [1, 10, 100, 1000]:\n"
+            "    p = 2 * stats.norm.sf(eps * n**0.5 / sigma)\n"
+            '    print(f"n = {n:<5} P(|media - mu| > 0.5) = {p:.4g}")\n'
+            'print("con X1, para todo n:", f"{2 * stats.norm.sf(eps / sigma):.4g}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n = 1     P(|media - mu| > 0.5) = 0.8026\n"
+            "n = 10    P(|media - mu| > 0.5) = 0.4292\n"
+            "n = 100   P(|media - mu| > 0.5) = 0.01242\n"
+            "n = 1000  P(|media - mu| > 0.5) = 2.664e-15\n"
+            "con X1, para todo n: 0.8026\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de quedar lejos.** Calcula P(|X̄ − μ| > ε) para datos normales.\n"
+            "\n"
+            "## Cota de Cramér–Rao\n"
+            "\n"
+            "¿Hay un límite para la varianza de un estimador insesgado? Bajo condiciones de\n"
+            "regularidad (el soporte no depende de θ y se puede derivar dentro de la\n"
+            "integral), la **información de Fisher** de una observación es\n"
+            "\n"
+            "    I(θ) = E[(∂/∂θ log f(X; θ))²],\n"
+            "\n"
+            "y para todo estimador insesgado T de θ con n datos independientes\n"
+            "\n"
+            "    Var(T) ≥ 1/(n·I(θ))      (cota de Cramér–Rao).\n"
+            "\n"
+            "Ejemplos: Bernoulli, I(p) = 1/(p(1 − p)), y la proporción muestral alcanza la\n"
+            "cota p(1 − p)/n; Poisson, I(λ) = 1/λ, y X̄ alcanza λ/n. Con datos normales la\n"
+            "mediana muestral también es insesgada para μ, pero su varianza es\n"
+            "aproximadamente πσ²/(2n): su **eficiencia** respecto de X̄ es 2/π ≈ 0,64.\n"
+            "\n"
+            "La uniforme en [0, θ] no cumple las condiciones (el soporte depende de θ), y\n"
+            "su estimador (n + 1)/n · max tiene varianza θ²/(n(n + 2)), del orden de 1/n²:\n"
+            "por debajo de lo que una cota 1/n permitiría.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(6)\n"
+            "n, R = 101, 40_000\n"
+            "x = rng.normal(0, 1, size=(R, n))\n"
+            "v_media = x.mean(axis=1).var()\n"
+            "v_mediana = np.median(x, axis=1).var()\n"
+            'print("Var(media):", round(v_media, 5), "| cota sigma2/n:", round(1 / n, 5))\n'
+            'print("Var(mediana):", round(v_mediana, 5), "| aproximacion pi/(2n):", round(np.pi / (2 * n), 5))\n'
+            'print("eficiencia de la mediana:", round(v_media / v_mediana, 3), "| 2/pi =", round(2 / np.pi, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Var(media): 0.00989 | cota sigma2/n: 0.0099\n"
+            "Var(mediana): 0.01538 | aproximacion pi/(2n): 0.01555\n"
+            "eficiencia de la mediana: 0.643 | 2/pi = 0.637\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Información de Fisher por simulación.** Estima I(λ) de una exponencial como el promedio del cuadrado de la función puntaje.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Creer que insesgado es mejor.** Un estimador con algo de sesgo puede tener\n"
+            "  menor ECM.\n"
+            "- **Suponer que una función de un estimador insesgado es insesgada**: S no lo\n"
+            "  es aunque S² sí.\n"
+            "- **Confundir insesgado con consistente.** X₁ es insesgado y no consistente.\n"
+            "- **Aplicar la cota de Cramér–Rao donde no vale**, como en la uniforme, cuyo\n"
+            "  soporte depende de θ.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- ECM = varianza + sesgo².\n"
+            "- S² es insesgado; σ̂² (divisor n) tiene menor ECM con datos normales.\n"
+            "- E[S] = c₄(n)σ < σ.\n"
+            "- Consistencia: P(|θ̂ₙ − θ| > ε) → 0; basta que el ECM tienda a 0.\n"
+            "- Cramér–Rao: Var(T) ≥ 1/(nI(θ)) para estimadores insesgados en modelos\n"
+            "  regulares.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Evaluación de estimadores*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1310998\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §7.3 (métodos para evaluar estimadores) y §10.1 (consistencia).\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole, caps. 8 y 9.\n"
+            "- Montgomery, D. C. (2009). *Introduction to Statistical Quality Control*\n"
+            "  (6.ª ed.). Wiley (constante c₄ de las cartas de control).\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=74,
+        track="track-9",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Inferencia 2 · Método de momentos y máxima verosimilitud"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Evaluar un estimador por simulación",
+                section_anchor="Sesgo, varianza y error cuadrático medio",
+                description=(
+                    "Calcula sesgo, varianza y ECM a partir de muchas muestras."
+                ),
+                instructions=(
+                    'Implementa `evaluar(estimador, theta, muestras)`: `muestras` es un array de R filas (una muestra por fila) y `estimador` una función que recibe una fila y devuelve un número. Devuelve el diccionario `{"sesgo": ..., "varianza": ..., "ecm": ...}` con la varianza calculada con divisor R.'
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def evaluar(estimador, theta, muestras):\n"
+                    "    est = np.array([estimador(m) for m in muestras])\n"
+                    '    return {"sesgo": float(est.mean() - theta), "varianza": float(est.var()),\n'
+                    '            "ecm": float(est.var())}\n'
+                ),
+                hints=[
+                    "El ECM mide la distancia a θ, no a la media de las estimaciones.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "descomposición del ECM",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.random.default_rng(4).uniform(0, 5, size=(3000, 8))\n"
+                            "r = evaluar(np.max, 5, m)\n"
+                            "assert abs(r['ecm'] - (r['varianza'] + r['sesgo']**2)) < 1e-9 and r['sesgo'] < 0"
+                        ),
+                    },
+                    {
+                        "name": "valores pequeños",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = evaluar(lambda f: f[0], 1.0, np.array([[1.0], [3.0]]))\n"
+                            "assert abs(r['sesgo'] - 1) < 1e-12 and abs(r['varianza'] - 1) < 1e-12 and abs(r['ecm'] - 2) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="El factor c₄",
+                section_anchor="S² es insesgado, pero S no",
+                description=(
+                    "Calcula el sesgo multiplicativo de S con datos normales."
+                ),
+                instructions=(
+                    "Implementa `c4(n)` para n ≥ 2 con la fórmula √(2/(n − 1))·Γ(n/2)/Γ((n − 1)/2). Usa `math.lgamma` para que no se desborde con n grande."
+                ),
+                starter_code=("import math\n" "\n" "def c4(n):\n" "    return 1.0\n"),
+                hints=[
+                    "Γ(a)/Γ(b) = exp(lgamma(a) − lgamma(b)).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "n = 2",
+                        "code": (
+                            "import math\n"
+                            "assert abs(c4(2) - math.sqrt(2 / math.pi)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "n grande sin desbordarse",
+                        "code": ("v = c4(5000)\n" "assert 0.99 < v < 1"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de quedar lejos",
+                section_anchor="Consistencia",
+                description=("Calcula P(|X̄ − μ| > ε) para datos normales."),
+                instructions=(
+                    "Implementa `prob_fuera(n, eps, sigma)` que devuelva 2·(1 − Φ(ε√n/σ)) usando `stats.norm.sf`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_fuera(n, eps, sigma):\n"
+                    "    return 2 * stats.norm.sf(eps / sigma)\n"
+                ),
+                hints=[
+                    "El error estándar de X̄ es σ/√n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(prob_fuera(25, 1, 5) - 2 * stats.norm.sf(1)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "tiende a 0",
+                        "code": ("assert prob_fuera(10**6, 0.01, 1) < 1e-20"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Información de Fisher por simulación",
+                section_anchor="Cota de Cramér–Rao",
+                description=(
+                    "Estima I(λ) de una exponencial como el promedio del cuadrado de la función puntaje."
+                ),
+                instructions=(
+                    "Para X ~ Exp(tasa λ), log f(x; λ) = log λ − λx y su derivada (la función puntaje) es 1/λ − x. Implementa `fisher_exponencial(lam, R, semilla)` que simule R valores con `np.random.default_rng(semilla).exponential(scale=1/lam, size=R)` y devuelva el promedio de (1/λ − x)²."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def fisher_exponencial(lam, R, semilla):\n"
+                    "    x = np.random.default_rng(semilla).exponential(scale=1 / lam, size=R)\n"
+                    "    return float(np.mean(1 / lam - x))\n"
+                ),
+                hints=[
+                    "La esperanza de la función puntaje es 0; la de su cuadrado es I(λ).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "cerca de 1/λ²",
+                        "code": (
+                            "assert abs(fisher_exponencial(2.0, 400_000, 1) - 0.25) < 0.005"
+                        ),
+                    },
+                    {
+                        "name": "escala con λ",
+                        "code": (
+                            "assert abs(fisher_exponencial(0.5, 400_000, 2) - 4.0) < 0.08"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 4 · Intervalos de confianza para la media",
+        description="Intervalos z y t para la media, cobertura comprobada por simulación, el costo exacto de usar z con S, poblaciones no normales y tamaño de muestra.",
+        content=(
+            "## Por qué un intervalo y no un solo número\n"
+            "\n"
+            "Una empresa llena bolsas de café de 500 g y quiere saber cuál es el peso medio\n"
+            "μ de **todas** las bolsas que produce su máquina. No puede pesarlas todas, así\n"
+            "que pesa una muestra y calcula la media muestral X̄.\n"
+            "\n"
+            "X̄ es un buen estimador de μ, pero tiene un problema: si el peso es una\n"
+            "variable continua, X̄ también lo es, y la probabilidad de que una variable\n"
+            "continua tome **exactamente** un valor dado es 0. Es decir, P(X̄ = μ) = 0: la\n"
+            "media de la muestra casi nunca coincide con la media de la población.\n"
+            "\n"
+            "Por eso, en lugar de un solo número se reporta un **intervalo** junto con una\n"
+            "medida de qué tan confiable es el procedimiento que lo produjo. Eso es un\n"
+            "intervalo de confianza, y en esta lección lo construyes, lo compruebas por\n"
+            "simulación y ves cuándo deja de cumplir lo que promete.\n"
+            "\n"
+            "Prerrequisitos: distribución normal y estandarización (Probabilidad 7),\n"
+            "distribución muestral de X̄ y error estándar (Probabilidad 9) y la\n"
+            "distribución t de Student (Probabilidad 11).\n"
+            "\n"
+            "## Qué es un intervalo de confianza\n"
+            "\n"
+            "Sea X₁, …, Xₙ una muestra aleatoria de una población con parámetro θ. Un\n"
+            "**intervalo de confianza del 100(1 − α) %** para θ es un par de estadísticos\n"
+            "L = L(X₁, …, Xₙ) y U = U(X₁, …, Xₙ) tales que\n"
+            "\n"
+            "    P(L ≤ θ ≤ U) = 1 − α   para todo valor posible de θ.\n"
+            "\n"
+            "Lo aleatorio son los extremos L y U, que dependen de la muestra; θ es un\n"
+            "número fijo y desconocido. El número 1 − α se llama **nivel de confianza**.\n"
+            "\n"
+            "**El caso más simple.** Si X₁, …, Xₙ son independientes con distribución\n"
+            "N(μ, σ²) y σ es conocida, entonces X̄ ~ N(μ, σ²/n) y\n"
+            "\n"
+            "    Z = (X̄ − μ) / (σ/√n) ~ N(0, 1).\n"
+            "\n"
+            "Llamando z al número que cumple P(−z ≤ Z ≤ z) = 0,95 (z ≈ 1,96) y despejando\n"
+            "μ de la desigualdad −z ≤ (X̄ − μ)/(σ/√n) ≤ z, se obtiene\n"
+            "\n"
+            "    P( X̄ − z·σ/√n ≤ μ ≤ X̄ + z·σ/√n ) = 0,95.\n"
+            "\n"
+            "El intervalo es X̄ ± z·σ/√n. La cantidad z·σ/√n se llama **margen de error**\n"
+            "y σ/√n es el **error estándar** de X̄.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "# pesos (g) de 12 bolsas de cafe; por el historial de la maquina, sigma = 2 g\n"
+            "x = np.array([498.2, 501.5, 499.8, 497.6, 502.3, 500.9,\n"
+            "              499.1, 498.7, 501.8, 500.4, 497.9, 499.6])\n"
+            "sigma = 2.0\n"
+            "n = x.size\n"
+            "xbarra = x.mean()\n"
+            "z = stats.norm.ppf(0.975)              # cuantil que deja 0,025 a la derecha\n"
+            "margen = z * sigma / np.sqrt(n)        # margen de error\n"
+            'print(f"n = {n}, media = {xbarra:.3f} g")\n'
+            'print(f"z = {z:.4f}, margen = {margen:.3f} g")\n'
+            'print(f"IC 95 %: [{xbarra - margen:.3f}; {xbarra + margen:.3f}] g")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n = 12, media = 499.817 g\n"
+            "z = 1.9600, margen = 1.132 g\n"
+            "IC 95 %: [498.685; 500.948] g\n"
+            "```\n"
+            "\n"
+            "**Cómo se lee.** El 95 % es una propiedad del **procedimiento**: si repitieras\n"
+            "el muestreo muchas veces y calcularas el intervalo con cada muestra, cerca del\n"
+            "95 % de esos intervalos contendría a μ. Una vez calculado [498,685; 500,948],\n"
+            "ese intervalo concreto contiene a μ o no lo contiene; no hay una probabilidad\n"
+            "frecuentista del 95 % sobre ese intervalo ya observado.\n"
+            "\n"
+            "Este intervalo exige dos supuestos: población normal y σ conocida. Más\n"
+            "adelante ves qué pasa cuando se rompe cada uno.\n"
+            "\n"
+            "**Práctica 1 · Intervalo z con sigma conocida.** Calcula el intervalo de confianza para la media cuando la población es normal y σ es conocida.\n"
+            "\n"
+            "## El cuantil z y el nivel de confianza\n"
+            "\n"
+            "Para un nivel 1 − α se necesita el número z_{1−α/2} que cumple\n"
+            "\n"
+            "    P(Z ≤ z_{1−α/2}) = 1 − α/2,\n"
+            "\n"
+            "porque así quedan α/2 de probabilidad en cada cola y 1 − α en el centro. En\n"
+            "scipy ese número es `stats.norm.ppf(1 - alfa/2)`: `ppf` es la función de\n"
+            "cuantiles, la inversa de la función de distribución `cdf`.\n"
+            "\n"
+            "Mientras más alto el nivel, más grande z y más ancho el intervalo. Más\n"
+            "confianza no es gratis: se paga con precisión.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "for nivel in [0.90, 0.95, 0.99]:\n"
+            "    alfa = 1 - nivel\n"
+            "    z = stats.norm.ppf(1 - alfa / 2)\n"
+            '    print(f"nivel {nivel:.2f}: z = {z:.4f}  P(-z <= Z <= z) = {stats.norm.cdf(z) - stats.norm.cdf(-z):.4f}")\n'
+            'print(f"norm.ppf(0.95) = {stats.norm.ppf(0.95):.4f}  <- este NO es el de un IC del 95 %")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "nivel 0.90: z = 1.6449  P(-z <= Z <= z) = 0.9000\n"
+            "nivel 0.95: z = 1.9600  P(-z <= Z <= z) = 0.9500\n"
+            "nivel 0.99: z = 2.5758  P(-z <= Z <= z) = 0.9900\n"
+            "norm.ppf(0.95) = 1.6449  <- este NO es el de un IC del 95 %\n"
+            "```\n"
+            "\n"
+            "La última línea muestra la trampa más frecuente: `norm.ppf(0.95)` deja 5 % en\n"
+            "**una** cola, así que con él el intervalo tendría confianza del 90 %, no del 95 %.\n"
+            "\n"
+            "**Práctica 2 · Cuantil para un nivel de confianza.** Devuelve el cuantil z_{1−α/2} de la normal estándar para un nivel dado.\n"
+            "\n"
+            "## Comprobar la cobertura por simulación\n"
+            "\n"
+            "La **cobertura** de un procedimiento es la probabilidad de que el intervalo\n"
+            "contenga al parámetro. Para el intervalo z con datos normales y σ conocida es\n"
+            "exactamente 0,95, por la deducción anterior. Una simulación permite comprobarlo\n"
+            "y, sobre todo, estudiar casos en los que no hay una fórmula a mano.\n"
+            "\n"
+            "El plan: generar M muestras de tamaño n de una población con μ conocida,\n"
+            "calcular el intervalo con cada una y contar qué proporción p̂ contiene a μ. Esa\n"
+            "proporción es a su vez una estimación, con error estándar de Monte Carlo\n"
+            "\n"
+            "    √( p(1 − p) / M ),\n"
+            "\n"
+            'así que la pregunta correcta no es "¿salió exactamente 0,95?", sino "¿la\n'
+            'diferencia con 0,95 es del tamaño que se espera por azar?". Con NumPy las M\n'
+            "muestras se generan de una vez como una matriz de M filas y n columnas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(2027)\n"
+            "mu, sigma, n, M = 10.0, 2.0, 30, 100_000\n"
+            "muestras = rng.normal(mu, sigma, size=(M, n))   # M muestras, una por fila\n"
+            "medias = muestras.mean(axis=1)\n"
+            "z = stats.norm.ppf(0.975)\n"
+            "margen = z * sigma / np.sqrt(n)\n"
+            "contiene = (medias - margen <= mu) & (mu <= medias + margen)\n"
+            "p_hat = contiene.mean()\n"
+            "ee = np.sqrt(0.95 * 0.05 / M)                  # error estandar de Monte Carlo\n"
+            'print(f"cobertura simulada = {p_hat:.5f}")\n'
+            'print(f"error estandar de la simulacion = {ee:.5f}")\n'
+            'print(f"diferencia con 0,95 en errores estandar = {(p_hat - 0.95) / ee:.2f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "cobertura simulada = 0.94939\n"
+            "error estandar de la simulacion = 0.00069\n"
+            "diferencia con 0,95 en errores estandar = -0.89\n"
+            "```\n"
+            "\n"
+            "La diferencia es menos de un error estándar: completamente compatible con una\n"
+            "cobertura real de 0,95. Los números aleatorios exactos pueden variar según la\n"
+            "versión de NumPy y el equipo; lo que debe mantenerse es que la diferencia sea de\n"
+            "pocos errores estándar.\n"
+            "\n"
+            "**Práctica 3 · Cobertura simulada del intervalo z.** Estima por simulación la cobertura del intervalo z con datos normales y σ conocida.\n"
+            "\n"
+            "## σ desconocida: el intervalo t\n"
+            "\n"
+            "Casi nunca se conoce σ. Lo natural es reemplazarla por la desviación estándar\n"
+            "muestral\n"
+            "\n"
+            "    S = √( Σ (Xᵢ − X̄)² / (n − 1) ),\n"
+            "\n"
+            "que en NumPy es `x.std(ddof=1)` (el valor por defecto de NumPy, `ddof=0`,\n"
+            "divide entre n). Pero al hacer ese reemplazo cambia la distribución del pivote.\n"
+            "\n"
+            "**Teorema (Student, 1908; demostración rigurosa de Fisher).** Si X₁, …, Xₙ son\n"
+            "independientes con distribución N(μ, σ²), entonces\n"
+            "\n"
+            "    T = (X̄ − μ) / (S/√n)\n"
+            "\n"
+            "tiene distribución t de Student con n − 1 grados de libertad, sin importar los\n"
+            "valores de μ y σ.\n"
+            "\n"
+            "Con el mismo despeje de antes, el intervalo del 100(1 − α) % es\n"
+            "\n"
+            "    X̄ ± t_{1−α/2, n−1} · S/√n,\n"
+            "\n"
+            "donde t_{1−α/2, n−1} es el cuantil 1 − α/2 de la t con n − 1 grados de libertad.\n"
+            "Como la t tiene colas más pesadas que la normal, ese cuantil es mayor que z.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([498.2, 501.5, 499.8, 497.6, 502.3, 500.9,\n"
+            "              499.1, 498.7, 501.8, 500.4, 497.9, 499.6])\n"
+            "n = x.size\n"
+            "s = x.std(ddof=1)                      # desviacion estandar MUESTRAL\n"
+            "ee = s / np.sqrt(n)                    # error estandar de la media\n"
+            "t = stats.t.ppf(0.975, df=n - 1)\n"
+            'print(f"s = {s:.4f} g, error estandar = {ee:.4f} g")\n'
+            'print(f"t(0,975; {n - 1}) = {t:.4f}  frente a  z = {stats.norm.ppf(0.975):.4f}")\n'
+            'print(f"IC 95 % con t: [{x.mean() - t * ee:.3f}; {x.mean() + t * ee:.3f}] g")\n'
+            "li, ls = stats.t.interval(0.95, df=n - 1, loc=x.mean(), scale=ee)\n"
+            'print(f"scipy.stats.t.interval: [{li:.3f}; {ls:.3f}] g")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "s = 1.5799 g, error estandar = 0.4561 g\n"
+            "t(0,975; 11) = 2.2010  frente a  z = 1.9600\n"
+            "IC 95 % con t: [498.813; 500.820] g\n"
+            "scipy.stats.t.interval: [498.813; 500.820] g\n"
+            "```\n"
+            "\n"
+            "Fíjate en dos cosas. El cuantil t (2,2010) es mayor que z (1,9600): eso\n"
+            "compensa la incertidumbre extra de estimar σ. Y aun así este intervalo salió\n"
+            "más angosto que el de la sección anterior, porque en esta muestra s = 1,58 g\n"
+            "es menor que el σ = 2 g que se había supuesto. Son dos situaciones distintas:\n"
+            "el intervalo z solo es válido si σ es de verdad conocida.\n"
+            "\n"
+            "**Práctica 4 · Intervalo t con σ desconocida.** Calcula el intervalo de confianza t para la media con la desviación estándar muestral.\n"
+            "\n"
+            "## Cuánto falla usar z con S: la cobertura exacta\n"
+            "\n"
+            "Un error frecuente es calcular X̄ ± z·S/√n, es decir, estimar σ con S pero\n"
+            "seguir usando el cuantil normal. Con datos normales su cobertura se puede\n"
+            "calcular **exactamente** con el teorema anterior. Como T tiene distribución\n"
+            "t con n − 1 grados de libertad, que es simétrica, y llamando F a su función de\n"
+            "distribución,\n"
+            "\n"
+            "    P( |X̄ − μ| ≤ z·S/√n ) = P( |T| ≤ z ) = F(z) − F(−z) = 2F(z) − 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "z = stats.norm.ppf(0.975)\n"
+            'print("n | cobertura exacta de media ± z·s/√n")\n'
+            "for n in [5, 10, 30, 100]:\n"
+            "    exacta = 2 * stats.t.cdf(z, df=n - 1) - 1\n"
+            '    print(f"{n} | {exacta:.4f}")\n'
+            "\n"
+            "# comprobacion por simulacion con n = 5\n"
+            "rng = np.random.default_rng(5)\n"
+            "M, n = 200_000, 5\n"
+            "X = rng.normal(0.0, 1.0, size=(M, n))\n"
+            "T = X.mean(axis=1) / (X.std(axis=1, ddof=1) / np.sqrt(n))\n"
+            "sim_z = np.mean(np.abs(T) <= z)\n"
+            "sim_t = np.mean(np.abs(T) <= stats.t.ppf(0.975, df=n - 1))\n"
+            "exacta = 2 * stats.t.cdf(z, df=n - 1) - 1\n"
+            "ee = np.sqrt(exacta * (1 - exacta) / M)\n"
+            'print(f"n = 5, simulado con z: {sim_z:.4f} (exacto {exacta:.4f}, a {(sim_z - exacta) / ee:.2f} errores estandar)")\n'
+            'print(f"n = 5, simulado con t: {sim_t:.4f} (exacto 0.9500)")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n | cobertura exacta de media ± z·s/√n\n"
+            "5 | 0.8784\n"
+            "10 | 0.9184\n"
+            "30 | 0.9403\n"
+            "100 | 0.9472\n"
+            "n = 5, simulado con z: 0.8784 (exacto 0.8784, a -0.03 errores estandar)\n"
+            "n = 5, simulado con t: 0.9504 (exacto 0.9500)\n"
+            "```\n"
+            "\n"
+            'Con n = 5 el intervalo que "dice" 95 % en realidad cubre el 87,84 % de las\n'
+            "veces. La fórmula exacta y la simulación coinciden, y con el cuantil t la\n"
+            "simulación vuelve a dar cerca de 0,95. A medida que n crece, la t se parece a la\n"
+            "normal y la diferencia se reduce, pero con n = 30 la cobertura todavía es\n"
+            "0,9403, no 0,95. Simulamos con media 0 y desviación 1 sin perder generalidad,\n"
+            "porque la distribución de T no depende de μ ni de σ.\n"
+            "\n"
+            "**Práctica 5 · Cobertura exacta del intervalo z con S.** Calcula con la distribución t la cobertura real de X̄ ± z·S/√n para datos normales.\n"
+            "\n"
+            "## Poblaciones no normales: lo que garantiza el TLC\n"
+            "\n"
+            "El teorema de Student exige datos normales. Si la población no es normal pero\n"
+            "tiene varianza finita, el teorema central del límite dice que la distribución\n"
+            "de (X̄ − μ)/(S/√n) se acerca a N(0, 1) cuando n → ∞. Eso hace que el intervalo\n"
+            "t tenga cobertura **aproximadamente** 1 − α para n grande, pero no dice cuán\n"
+            "grande debe ser n: depende de la población, y en especial de su asimetría.\n"
+            "\n"
+            "Aquí no usamos una fórmula exacta: estimamos la cobertura por simulación con\n"
+            "una población exponencial de media 1, que es muy asimétrica.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(11)\n"
+            "M = 100_000\n"
+            'print("n | cobertura del IC t del 95 % con datos exponenciales (media real 1)")\n'
+            "for n in [5, 10, 30, 100]:\n"
+            "    X = rng.exponential(scale=1.0, size=(M, n))\n"
+            "    media = X.mean(axis=1)\n"
+            "    ee = X.std(axis=1, ddof=1) / np.sqrt(n)\n"
+            "    t = stats.t.ppf(0.975, df=n - 1)\n"
+            "    cob = np.mean(np.abs(media - 1.0) <= t * ee)\n"
+            '    print(f"{n} | {cob:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n | cobertura del IC t del 95 % con datos exponenciales (media real 1)\n"
+            "5 | 0.8838\n"
+            "10 | 0.9017\n"
+            "30 | 0.9271\n"
+            "100 | 0.9427\n"
+            "```\n"
+            "\n"
+            "Con M = 100 000 el error estándar de cada cobertura es menor que 0,0011, así\n"
+            "que las diferencias con 0,95 no son azar de la simulación. Con esta población,\n"
+            "incluso con n = 100 la cobertura (0,9427) sigue por debajo de lo nominal. La\n"
+            '"regla de n ≥ 30" no es un teorema: es una costumbre que puede fallar con datos\n'
+            "asimétricos. Cuando sospeches asimetría fuerte, mira los datos y compara con un\n"
+            "intervalo bootstrap (Inferencia 12).\n"
+            "\n"
+            "**Práctica 6 · Cobertura del intervalo t con datos exponenciales.** Estima por simulación la cobertura del intervalo t cuando la población es exponencial.\n"
+            "\n"
+            "## Tamaño de muestra para un margen de error\n"
+            "\n"
+            "Antes de recoger datos conviene preguntar: ¿cuántas observaciones necesito para\n"
+            "que el margen de error no pase de E? Con población normal y σ conocida, el\n"
+            "margen es z·σ/√n, y z·σ/√n ≤ E equivale a\n"
+            "\n"
+            "    n ≥ (z·σ / E)².\n"
+            "\n"
+            "Como n es entero, se toma el **menor entero** que cumple la desigualdad: se\n"
+            "redondea **hacia arriba** (`math.ceil`), nunca al entero más cercano. Si σ no se\n"
+            "conoce, se usa una estimación de un estudio piloto o de datos históricos, y\n"
+            "entonces el resultado es una aproximación.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "from scipy import stats\n"
+            "\n"
+            "sigma, E = 2.0, 0.5            # sigma en gramos; margen deseado: 0,5 g\n"
+            "for nivel in [0.90, 0.95, 0.99]:\n"
+            "    z = stats.norm.ppf(1 - (1 - nivel) / 2)\n"
+            "    n_real = (z * sigma / E) ** 2\n"
+            '    print(f"nivel {nivel:.2f}: (z·sigma/E)^2 = {n_real:.2f}  ->  n = {math.ceil(n_real)}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "nivel 0.90: (z·sigma/E)^2 = 43.29  ->  n = 44\n"
+            "nivel 0.95: (z·sigma/E)^2 = 61.46  ->  n = 62\n"
+            "nivel 0.99: (z·sigma/E)^2 = 106.16  ->  n = 107\n"
+            "```\n"
+            "\n"
+            "Redondear 61,46 a 61 daría un margen de 1,96·2/√61 ≈ 0,502 g, que ya pasa de\n"
+            "0,5 g. Y como n crece con el cuadrado de 1/E, reducir el margen a la mitad\n"
+            "exige cuatro veces más datos.\n"
+            "\n"
+            "**Práctica 7 · Tamaño de muestra.** Calcula el menor n que garantiza un margen de error máximo E.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            '- **"Hay 95 % de probabilidad de que μ esté en [498,7; 500,9]".** Después de\n'
+            "  observar los datos, ese intervalo contiene a μ o no. El 95 % describe el\n"
+            '  procedimiento antes de tomar la muestra. (La lectura "probabilidad de que μ\n'
+            '  esté en el intervalo" es la de un intervalo de credibilidad bayesiano, que se\n'
+            "  construye de otra forma: Bayesiana 5.)\n"
+            "- **Usar z cuando σ es desconocida y n es pequeño.** Con datos normales y n = 5,\n"
+            "  X̄ ± 1,96·S/√n cubre el 87,84 %, no el 95 %. Con σ desconocida va el cuantil t.\n"
+            "- **Calcular S con `np.std(x)`.** NumPy divide entre n por defecto (`ddof=0`);\n"
+            "  pandas, `x.std()`, divide entre n − 1. En el intervalo t va S con n − 1:\n"
+            "  escribe `ddof=1` de forma explícita.\n"
+            "- **Confundir desviación estándar con error estándar.** S mide la dispersión de\n"
+            "  los datos; S/√n mide la dispersión de X̄ entre muestras. El intervalo para μ\n"
+            "  usa el error estándar.\n"
+            "- **Usar `norm.ppf(0.95)` para un IC del 95 %.** Ese cuantil deja 5 % en una sola\n"
+            "  cola: el intervalo resultante es del 90 %.\n"
+            "- **Redondear n hacia abajo o al más cercano.** Se redondea hacia arriba, o el\n"
+            "  margen pedido no se cumple.\n"
+            "- **Creer que n ≥ 30 siempre basta.** Con una población exponencial y n = 100, el\n"
+            "  intervalo t del 95 % cubrió 94,27 % en la simulación.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Un IC del 100(1 − α) % es un intervalo aleatorio [L, U] con P(L ≤ θ ≤ U) = 1 − α\n"
+            "  para todo θ; el nivel describe el procedimiento.\n"
+            "- Población normal y σ conocida: X̄ ± z_{1−α/2}·σ/√n, cobertura exacta 1 − α.\n"
+            "- z_{1−α/2} = `stats.norm.ppf(1 - alfa/2)`; más confianza da intervalos más anchos.\n"
+            "- La cobertura se comprueba por simulación, con su error estándar √(p(1 − p)/M).\n"
+            "- σ desconocida y población normal: X̄ ± t_{1−α/2, n−1}·S/√n, por el teorema de Student.\n"
+            "- Usar z con S tiene cobertura exacta 2F(z) − 1 con F la cdf de la t con n − 1\n"
+            "  grados de libertad: 0,8784 con n = 5.\n"
+            "- Sin normalidad, el TLC solo da cobertura aproximada; con asimetría fuerte puede\n"
+            "  quedar por debajo de lo nominal aun con n = 100.\n"
+            "- Tamaño de muestra: n = ⌈(z·σ/E)²⌉, redondeando hacia arriba.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. y Buitrago, L. *Probabilidad y Estadística: Introducción a los\n"
+            "  intervalos de confianza*. Notas de clase en R, Departamento de Estadística,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1042269\n"
+            "- Sosa, J. *Probabilidad y Estadística: Intervalos de confianza 1* e\n"
+            "  *Inferencia Estadística: Intervalos de confianza*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1042272 y\n"
+            "  https://rpubs.com/jstats1702/1361982\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury. Capítulo 9, Interval Estimation (métodos de la cantidad pivote).\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole. Capítulo 8, Estimation.\n"
+            "  En español: *Estadística matemática con aplicaciones*, Cengage, 2010.\n"
+            "- Montgomery, D. C. y Runger, G. C. *Applied Statistics and Probability for\n"
+            "  Engineers*. Wiley. Capítulo 8, Statistical Intervals for a Single Sample.\n"
+            "- Documentación de SciPy: `scipy.stats.norm` y `scipy.stats.t` (métodos `ppf`,\n"
+            "  `cdf` e `interval`).\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=75,
+        track="track-9",
+        estimated_duration=75,
+        prerequisites_titles=["Inferencia 3 · Evaluación de estimadores"],
+        exercises=[
+            ExerciseTemplate(
+                title="Intervalo z con sigma conocida",
+                section_anchor="Qué es un intervalo de confianza",
+                description=(
+                    "Calcula el intervalo de confianza para la media cuando la población es normal y σ es conocida."
+                ),
+                instructions=(
+                    "Implementa `ic_z(x, sigma, nivel=0.95)` que reciba una lista o array `x`, la desviación estándar poblacional `sigma` y el nivel de confianza, y devuelva la tupla `(li, ls)` con los extremos de X̄ ± z·σ/√n, donde z = `stats.norm.ppf(1 - (1 - nivel) / 2)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ic_z(x, sigma, nivel=0.95):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    z = stats.norm.ppf(nivel)        # revisa este cuantil\n"
+                    "    margen = z * sigma / x.size      # y este denominador\n"
+                    "    return x.mean() - margen, x.mean() + margen\n"
+                ),
+                hints=[
+                    "El cuantil de un IC del 95 % deja 0,025 en cada cola: `stats.norm.ppf(0.975)`.",
+                    "El error estándar es σ/√n: usa `np.sqrt(x.size)`.",
+                    "Devuelve una tupla `(li, ls)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "x=[498.2,501.5,499.8,497.6,502.3,500.9,499.1,498.7,501.8,500.4,497.9,499.6]\n"
+                            "li, ls = ic_z(x, 2.0)\n"
+                            "assert abs(li-498.6852)<1e-3 and abs(ls-500.9481)<1e-3"
+                        ),
+                    },
+                    {
+                        "name": "centrado en la media",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[1,2,3,4,5,6,7,8,9]\n"
+                            "li, ls = ic_z(x, 3.0, 0.90)\n"
+                            "assert abs((li+ls)/2-5.0)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "ancho correcto al 99 %",
+                        "code": (
+                            "x=[0.0]*25\n"
+                            "li, ls = ic_z(x, 5.0, 0.99)\n"
+                            "assert abs((ls-li)-2*2.5758293035489*5/5)<1e-6"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cuantil para un nivel de confianza",
+                section_anchor="El cuantil z y el nivel de confianza",
+                description=(
+                    "Devuelve el cuantil z_{1−α/2} de la normal estándar para un nivel dado."
+                ),
+                instructions=(
+                    "Implementa `cuantil_z(nivel)` que devuelva el número z tal que P(−z ≤ Z ≤ z) = `nivel`, con Z ~ N(0, 1)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cuantil_z(nivel):\n"
+                    "    return stats.norm.ppf(nivel)\n"
+                ),
+                hints=[
+                    "Con α = 1 − nivel, en cada cola queda α/2.",
+                    "Busca el cuantil 1 − α/2 con `stats.norm.ppf`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "nivel 95 %",
+                        "code": ("assert abs(cuantil_z(0.95)-1.959964)<1e-5"),
+                    },
+                    {
+                        "name": "nivel 90 % y 99 %",
+                        "code": (
+                            "assert abs(cuantil_z(0.90)-1.644854)<1e-5 and abs(cuantil_z(0.99)-2.575829)<1e-5"
+                        ),
+                    },
+                    {
+                        "name": "deja el nivel en el centro",
+                        "code": (
+                            "from scipy import stats\n"
+                            "z=cuantil_z(0.8)\n"
+                            "assert abs((stats.norm.cdf(z)-stats.norm.cdf(-z))-0.8)<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cobertura simulada del intervalo z",
+                section_anchor="Comprobar la cobertura por simulación",
+                description=(
+                    "Estima por simulación la cobertura del intervalo z con datos normales y σ conocida."
+                ),
+                instructions=(
+                    "Implementa `cobertura_z(mu, sigma, n, M, semilla, nivel=0.95)` que, con `rng = np.random.default_rng(semilla)`, genere `M` muestras de tamaño `n` de N(mu, sigma²) en una matriz `(M, n)`, construya el intervalo X̄ ± z·σ/√n de cada fila y devuelva la proporción (un `float`) de intervalos que contienen a `mu`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cobertura_z(mu, sigma, n, M, semilla, nivel=0.95):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    # genera la matriz (M, n), calcula las medias por fila y cuenta\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "`rng.normal(mu, sigma, size=(M, n)).mean(axis=1)` da las M medias.",
+                    "μ está en el intervalo si |X̄ − μ| ≤ margen.",
+                    "La media de un array booleano es la proporción de `True`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "devuelve una proporción",
+                        "code": (
+                            "p = cobertura_z(0, 1, 10, 2000, 1)\n"
+                            "assert isinstance(p, float) and 0 <= p <= 1"
+                        ),
+                    },
+                    {
+                        "name": "cerca de 0,95 (dentro de 4 errores estándar)",
+                        "code": (
+                            "import math\n"
+                            "p = cobertura_z(5, 3, 20, 20000, 7)\n"
+                            "assert abs(p-0.95) < 4*math.sqrt(0.95*0.05/20000)"
+                        ),
+                    },
+                    {
+                        "name": "cerca de 0,80 con nivel 0,80",
+                        "code": (
+                            "import math\n"
+                            "p = cobertura_z(0, 1, 15, 20000, 3, nivel=0.80)\n"
+                            "assert abs(p-0.80) < 4*math.sqrt(0.8*0.2/20000)"
+                        ),
+                    },
+                    {
+                        "name": "reproducible con la misma semilla",
+                        "code": (
+                            "assert cobertura_z(1, 2, 8, 3000, 42) == cobertura_z(1, 2, 8, 3000, 42)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo t con σ desconocida",
+                section_anchor="σ desconocida: el intervalo t",
+                description=(
+                    "Calcula el intervalo de confianza t para la media con la desviación estándar muestral."
+                ),
+                instructions=(
+                    "Implementa `ic_t(x, nivel=0.95)` que devuelva la tupla `(li, ls)` con X̄ ± t·S/√n, donde S es la desviación estándar muestral (divisor n − 1) y t es el cuantil `1 - (1 - nivel) / 2` de la t con n − 1 grados de libertad."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ic_t(x, nivel=0.95):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    n = x.size\n"
+                    "    s = x.std()                                   # revisa el divisor\n"
+                    "    t = stats.norm.ppf(1 - (1 - nivel) / 2)       # revisa la distribucion\n"
+                    "    m = t * s / np.sqrt(n)\n"
+                    "    return x.mean() - m, x.mean() + m\n"
+                ),
+                hints=[
+                    "`x.std(ddof=1)` divide entre n − 1.",
+                    "El cuantil es `stats.t.ppf(q, df=n - 1)`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy.stats.t.interval",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x=np.array([2.1,3.4,1.9,4.2,3.3,2.8])\n"
+                            "li, ls = ic_t(x)\n"
+                            "r = stats.t.interval(0.95, df=5, loc=x.mean(), scale=stats.sem(x))\n"
+                            "assert abs(li-r[0])<1e-10 and abs(ls-r[1])<1e-10"
+                        ),
+                    },
+                    {
+                        "name": "usa n − 1 en S",
+                        "code": (
+                            "li, ls = ic_t([0.0, 2.0], 0.95)\n"
+                            "assert abs(ls-(1+12.706204736174707*1.0))<1e-6"
+                        ),
+                    },
+                    {
+                        "name": "nivel 90 %",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x=np.arange(1,11, dtype=float)\n"
+                            "li, ls = ic_t(x, 0.90)\n"
+                            "r = stats.t.interval(0.90, df=9, loc=x.mean(), scale=stats.sem(x))\n"
+                            "assert abs(li-r[0])<1e-10 and abs(ls-r[1])<1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cobertura exacta del intervalo z con S",
+                section_anchor="Cuánto falla usar z con S: la cobertura exacta",
+                description=(
+                    "Calcula con la distribución t la cobertura real de X̄ ± z·S/√n para datos normales."
+                ),
+                instructions=(
+                    "Implementa `cobertura_exacta(n, nivel=0.95)` que devuelva P(|T| ≤ z), donde z es el cuantil normal `1 - (1 - nivel) / 2` y T sigue una t con n − 1 grados de libertad. Usa `stats.t.cdf`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cobertura_exacta(n, nivel=0.95):\n"
+                    "    z = stats.norm.ppf(1 - (1 - nivel) / 2)\n"
+                    "    return nivel      # esto supone que no pasa nada al usar S\n"
+                ),
+                hints=[
+                    "P(|T| ≤ z) = F(z) − F(−z).",
+                    "Por la simetría de la t, F(−z) = 1 − F(z).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "n = 5",
+                        "code": ("assert abs(cobertura_exacta(5)-0.878440)<1e-5"),
+                    },
+                    {
+                        "name": "crece con n y queda por debajo de 0,95",
+                        "code": (
+                            "v=[cobertura_exacta(n) for n in (3,5,10,30,100)]\n"
+                            "assert all(a<b for a,b in zip(v,v[1:])) and v[-1] < 0.95"
+                        ),
+                    },
+                    {
+                        "name": "otro nivel",
+                        "code": (
+                            "from scipy import stats\n"
+                            "z=stats.norm.ppf(0.95)\n"
+                            "assert abs(cobertura_exacta(8, 0.90)-(stats.t.cdf(z,7)-stats.t.cdf(-z,7)))<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cobertura del intervalo t con datos exponenciales",
+                section_anchor="Poblaciones no normales: lo que garantiza el TLC",
+                description=(
+                    "Estima por simulación la cobertura del intervalo t cuando la población es exponencial."
+                ),
+                instructions=(
+                    "Implementa `cobertura_t_exponencial(n, M, semilla)` que, con `rng = np.random.default_rng(semilla)`, genere `M` muestras de tamaño `n` de una exponencial de media 1 (`rng.exponential(1.0, size=(M, n))`), construya el intervalo t del 95 % de cada fila y devuelva la proporción (un `float`) que contiene a la media real, 1."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cobertura_t_exponencial(n, M, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    X = rng.exponential(1.0, size=(M, n))\n"
+                    "    # calcula media, error estandar con ddof=1 y el cuantil t\n"
+                    "    return 0.95\n"
+                ),
+                hints=[
+                    "El error estándar de cada fila es `X.std(axis=1, ddof=1) / np.sqrt(n)`.",
+                    "La media real de la exponencial con `scale=1.0` es 1.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "devuelve una proporción",
+                        "code": (
+                            "p=cobertura_t_exponencial(10, 2000, 0)\n"
+                            "assert isinstance(p, float) and 0 <= p <= 1"
+                        ),
+                    },
+                    {
+                        "name": "n = 5 cubre claramente menos de 0,95",
+                        "code": (
+                            "p=cobertura_t_exponencial(5, 20000, 1)\n"
+                            "assert 0.87 < p < 0.90"
+                        ),
+                    },
+                    {
+                        "name": "mejora con n grande",
+                        "code": (
+                            "assert cobertura_t_exponencial(100, 20000, 2) > cobertura_t_exponencial(5, 20000, 2)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Tamaño de muestra",
+                section_anchor="Tamaño de muestra para un margen de error",
+                description=(
+                    "Calcula el menor n que garantiza un margen de error máximo E."
+                ),
+                instructions=(
+                    "Implementa `tamano_muestra(sigma, E, nivel=0.95)` que devuelva el menor entero n (tipo `int`) tal que z·σ/√n ≤ E, con z el cuantil normal `1 - (1 - nivel) / 2`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def tamano_muestra(sigma, E, nivel=0.95):\n"
+                    "    z = stats.norm.ppf(1 - (1 - nivel) / 2)\n"
+                    "    return round((z * sigma / E) ** 2)\n"
+                ),
+                hints=[
+                    "Despeja n de z·σ/√n ≤ E.",
+                    "El menor entero que cumple n ≥ c es `math.ceil(c)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": ("assert tamano_muestra(2.0, 0.5) == 62"),
+                    },
+                    {
+                        "name": "redondea hacia arriba",
+                        "code": (
+                            "r = tamano_muestra(3.0, 1.0, 0.90)\n"
+                            "assert r == 25 and isinstance(r, int)"
+                        ),
+                    },
+                    {
+                        "name": "el margen se cumple y con n − 1 no",
+                        "code": (
+                            "import math\n"
+                            "from scipy import stats\n"
+                            "z=stats.norm.ppf(0.995)\n"
+                            "n=tamano_muestra(7.5, 1.2, 0.99)\n"
+                            "assert z*7.5/math.sqrt(n) <= 1.2 < z*7.5/math.sqrt(n-1)"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 5 · Intervalos para proporciones, varianzas y dos poblaciones",
+        description="Intervalos para una proporción (Wald, Wilson, Clopper–Pearson) con su cobertura exacta, para una varianza y para la diferencia de medias con Welch.",
+        content=(
+            "## El intervalo de Wald para una proporción y su cobertura exacta\n"
+            "\n"
+            "Si X ~ Bin(n, p) y p̂ = X/n, el TLC da p̂ ≈ N(p, p(1 − p)/n), y reemplazando\n"
+            "p por p̂ en el error estándar se obtiene el **intervalo de Wald**\n"
+            "\n"
+            "    p̂ ± z·√(p̂(1 − p̂)/n).\n"
+            "\n"
+            "Como X solo toma los valores 0, 1, ..., n, la cobertura de cualquier método se\n"
+            "puede calcular **exactamente**, sin simular:\n"
+            "\n"
+            "    cobertura(p) = Σₖ P(X = k)·[p está en el intervalo que da k].\n"
+            "\n"
+            "`statsmodels.stats.proportion.proportion_confint` calcula varios intervalos;\n"
+            '`method="normal"` es el de Wald.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from statsmodels.stats.proportion import proportion_confint\n"
+            "\n"
+            "def cobertura(n, p, metodo):\n"
+            "    k = np.arange(n + 1)\n"
+            "    bajo, alto = proportion_confint(k, n, alpha=0.05, method=metodo)\n"
+            "    return np.sum(stats.binom.pmf(k, n, p) * ((bajo <= p) & (p <= alto)))\n"
+            "\n"
+            'print("n     p      Wald    Wilson  Clopper-Pearson")\n'
+            "for n, p in [(20, 0.1), (20, 0.5), (100, 0.02), (100, 0.5)]:\n"
+            '    c = [cobertura(n, p, m) for m in ["normal", "wilson", "beta"]]\n'
+            '    print(f"{n:<5} {p:<6} {c[0]:.4f}  {c[1]:.4f}  {c[2]:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n     p      Wald    Wilson  Clopper-Pearson\n"
+            "20    0.1    0.8760  0.9568  0.9887\n"
+            "20    0.5    0.9586  0.9586  0.9586\n"
+            "100   0.02   0.8664  0.9492  0.9845\n"
+            "100   0.5    0.9431  0.9431  0.9648\n"
+            "```\n"
+            "\n"
+            'Con p = 0,1 y n = 20, el intervalo de Wald "del 95 %" cubre solo el 87,6 % de\n'
+            "las veces, y con n = 100 y p = 0,02 el 86,6 %: tener muchos datos no basta si p\n"
+            "está cerca de 0 o de 1. Con p = 0,5 los tres coinciden en n = 20.\n"
+            "\n"
+            "**Práctica 1 · Cobertura exacta de un intervalo para una proporción.** Suma las probabilidades binomiales de los k cuyo intervalo contiene a p.\n"
+            "\n"
+            "## El intervalo de Wilson\n"
+            "\n"
+            "El intervalo de **Wilson** invierte la prueba z sin reemplazar p en el error\n"
+            "estándar: es el conjunto de p tales que |p̂ − p| ≤ z·√(p(1 − p)/n). Resolviendo\n"
+            "esa desigualdad cuadrática en p se obtiene\n"
+            "\n"
+            "    centro = (p̂ + z²/(2n)) / (1 + z²/n),\n"
+            "    semiancho = z/(1 + z²/n) · √(p̂(1 − p̂)/n + z²/(4n²)).\n"
+            "\n"
+            "El centro se corre hacia 1/2 y el intervalo nunca se sale de [0, 1]. Su\n"
+            "cobertura queda cerca del nivel nominal incluso con n pequeño (0,957 con\n"
+            "n = 20 y p = 0,1).\n"
+            "\n"
+            "**Práctica 2 · Intervalo de Wilson desde cero.** Programa la fórmula de Wilson y compárala con statsmodels.\n"
+            "\n"
+            "## Clopper–Pearson: el intervalo exacto\n"
+            "\n"
+            "El intervalo de **Clopper–Pearson** usa la binomial directamente: con k\n"
+            "éxitos, el extremo inferior es el p para el cual P(X ≥ k) = α/2 y el superior\n"
+            "el p para el cual P(X ≤ k) = α/2. Por la relación entre la binomial y la beta,\n"
+            "sus extremos son cuantiles de distribuciones beta:\n"
+            "\n"
+            "    bajo = Beta(k, n − k + 1).ppf(α/2),   alto = Beta(k + 1, n − k).ppf(1 − α/2),\n"
+            "\n"
+            "con bajo = 0 si k = 0 y alto = 1 si k = n. Garantiza cobertura **al menos**\n"
+            "1 − α para todo p; el precio es que es más ancho de lo necesario\n"
+            "(conservador).\n"
+            "\n"
+            "Caso extremo: 0 éxitos en 30 ensayos. Wald da [0, 0], un intervalo que afirma\n"
+            'con "95 % de confianza" que p = 0. Clopper–Pearson da [0; 0,1157], y ese\n'
+            "extremo es exactamente 1 − 0,025^(1/30).\n"
+            "\n"
+            "```python\n"
+            "from statsmodels.stats.proportion import proportion_confint\n"
+            "\n"
+            'for metodo in ["normal", "wilson", "beta"]:\n'
+            "    bajo, alto = proportion_confint(0, 30, alpha=0.05, method=metodo)\n"
+            '    print(f"{metodo:<7} [{bajo:.4f}, {alto:.4f}]")\n'
+            'print("1 - 0.025**(1/30) =", round(1 - 0.025 ** (1 / 30), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "normal  [0.0000, 0.0000]\n"
+            "wilson  [0.0000, 0.1135]\n"
+            "beta    [0.0000, 0.1157]\n"
+            "1 - 0.025**(1/30) = 0.1157\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Intervalo de Clopper–Pearson.** Calcula el intervalo exacto con cuantiles de la beta.\n"
+            "\n"
+            "## Intervalo para una varianza y su sensibilidad a la normalidad\n"
+            "\n"
+            "Con datos N(μ, σ²), (n − 1)S²/σ² ~ χ²ₙ₋₁ (teorema de Fisher). Despejando σ²:\n"
+            "\n"
+            "    [ (n − 1)S²/χ²(1 − α/2),  (n − 1)S²/χ²(α/2) ],\n"
+            "\n"
+            "con χ²(q) el cuantil q de la χ²ₙ₋₁. No es simétrico alrededor de S².\n"
+            "\n"
+            "A diferencia del intervalo t para la media, este intervalo **no** se vuelve\n"
+            "válido con n grande si los datos no son normales: la varianza de S² depende de\n"
+            "la curtosis de la población, y el TLC no la corrige. La simulación compara\n"
+            "datos normales y exponenciales, ambos con σ² = 4 y n = 30.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(7)\n"
+            "n, R, sigma2 = 30, 40_000, 4.0\n"
+            'for nombre, x in [("normal", rng.normal(0, 2, size=(R, n))),\n'
+            '                  ("exponencial", rng.exponential(2, size=(R, n)))]:\n'
+            "    s2 = x.var(axis=1, ddof=1)\n"
+            "    bajo = (n - 1) * s2 / stats.chi2.ppf(0.975, n - 1)\n"
+            "    alto = (n - 1) * s2 / stats.chi2.ppf(0.025, n - 1)\n"
+            '    print(f"{nombre:<12} cobertura: {np.mean((bajo <= sigma2) & (sigma2 <= alto)):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "normal       cobertura: 0.9481\n"
+            "exponencial  cobertura: 0.7164\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Intervalo χ² para la varianza.** Calcula el intervalo para σ² con datos normales.\n"
+            "\n"
+            "## Dos poblaciones: diferencia de medias con Welch\n"
+            "\n"
+            "Para comparar dos medias con muestras independientes se estima μ₁ − μ₂ con\n"
+            "X̄₁ − X̄₂, cuyo error estándar es √(S₁²/n₁ + S₂²/n₂). Si no se supone que las\n"
+            "varianzas sean iguales, el estadístico se aproxima por una t con los grados de\n"
+            "libertad de **Welch–Satterthwaite**\n"
+            "\n"
+            "    gl = (S₁²/n₁ + S₂²/n₂)² / [ (S₁²/n₁)²/(n₁ − 1) + (S₂²/n₂)²/(n₂ − 1) ],\n"
+            "\n"
+            "que en general no es entero. El intervalo es\n"
+            "(X̄₁ − X̄₂) ± t(1 − α/2; gl)·√(S₁²/n₁ + S₂²/n₂). En scipy:\n"
+            "`stats.ttest_ind(x, y, equal_var=False).confidence_interval()`. Suponer\n"
+            "varianzas iguales (`equal_var=True`, la t de Student) da intervalos con mala\n"
+            "cobertura cuando las varianzas y los tamaños difieren; la lección 8 lo mide.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a = np.array([12.1, 13.4, 11.8, 12.9, 13.1, 12.5])\n"
+            "b = np.array([10.2, 14.9, 8.7, 13.8, 9.9, 15.2, 11.1, 12.4])\n"
+            "res = stats.ttest_ind(a, b, equal_var=False)\n"
+            "ic = res.confidence_interval(confidence_level=0.95)\n"
+            'print("diferencia de medias:", round(a.mean() - b.mean(), 4))\n'
+            'print("gl de Welch:", round(res.df, 3))\n'
+            'print("IC 95 %:", round(ic.low, 3), "a", round(ic.high, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "diferencia de medias: 0.6083\n"
+            "gl de Welch: 8.151\n"
+            "IC 95 %: -1.45 a 2.666\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Intervalo de Welch a mano.** Calcula los grados de libertad de Welch y el intervalo para μ₁ − μ₂.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar el intervalo de Wald con n pequeño o p cerca de 0 o 1.** Con 0\n"
+            "  éxitos da el intervalo [0, 0].\n"
+            "- **Creer que n grande arregla el intervalo χ² para σ² con datos no\n"
+            "  normales.** No lo arregla: depende de la curtosis.\n"
+            "- **Suponer varianzas iguales sin motivo** al comparar dos medias.\n"
+            "- **Comparar dos intervalos individuales para decidir si dos medias difieren**:\n"
+            "  que se traslapen no implica que la diferencia no sea significativa. Se\n"
+            "  construye el intervalo de la diferencia.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- La cobertura de un intervalo para una proporción se calcula exactamente con\n"
+            "  la binomial.\n"
+            "- Wald: simple y con cobertura mala en los extremos. Wilson: buena cobertura.\n"
+            "  Clopper–Pearson: cobertura garantizada, conservador.\n"
+            "- σ²: intervalo con cuantiles χ²ₙ₋₁, válido solo con datos normales.\n"
+            "- μ₁ − μ₂: Welch, con gl de Satterthwaite (`equal_var=False`).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Intervalos de confianza 2*. Notas de\n"
+            "  clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1042274\n"
+            "- Brown, L. D., Cai, T. T. y DasGupta, A. (2001). Interval estimation for a\n"
+            "  binomial proportion. *Statistical Science*, 16(2), 101–133.\n"
+            '- Agresti, A. y Coull, B. A. (1998). Approximate is better than "exact" for\n'
+            "  interval estimation of binomial proportions. *The American Statistician*,\n"
+            "  52(2), 119–126.\n"
+            '- Welch, B. L. (1947). The generalization of "Student\'s" problem when several\n'
+            "  different population variances are involved. *Biometrika*, 34(1–2), 28–35.\n"
+            "- Documentación de statsmodels 0.14: `proportion_confint`.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=76,
+        track="track-9",
+        estimated_duration=45,
+        prerequisites_titles=["Inferencia 4 · Intervalos de confianza para la media"],
+        exercises=[
+            ExerciseTemplate(
+                title="Cobertura exacta de un intervalo para una proporción",
+                section_anchor="El intervalo de Wald para una proporción y su cobertura exacta",
+                description=(
+                    "Suma las probabilidades binomiales de los k cuyo intervalo contiene a p."
+                ),
+                instructions=(
+                    "Implementa `cobertura_exacta(n, p, metodo, nivel=0.95)` que devuelva Σₖ P(X = k)·1[p ∈ IC(k)] para X ~ Bin(n, p), con los intervalos de `proportion_confint(k, n, alpha=1 - nivel, method=metodo)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "from statsmodels.stats.proportion import proportion_confint\n"
+                    "\n"
+                    "def cobertura_exacta(n, p, metodo, nivel=0.95):\n"
+                    "    return nivel\n"
+                ),
+                hints=[
+                    "`proportion_confint` acepta un array de k y devuelve dos arrays.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "Wald con p pequeño",
+                        "code": (
+                            "from scipy import stats\n"
+                            "# con n = 20 y p = 0,1, el intervalo de Wald contiene a 0,1 solo para k = 1, ..., 6\n"
+                            "exacta = stats.binom.cdf(6, 20, 0.1) - stats.binom.pmf(0, 20, 0.1)\n"
+                            "assert abs(cobertura_exacta(20, 0.1, 'normal') - exacta) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "Clopper–Pearson nunca baja del nivel",
+                        "code": (
+                            "for p in [0.03, 0.2, 0.41, 0.77]:\n"
+                            "    assert cobertura_exacta(15, p, 'beta', 0.9) >= 0.9 - 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo de Wilson desde cero",
+                section_anchor="El intervalo de Wilson",
+                description=(
+                    "Programa la fórmula de Wilson y compárala con statsmodels."
+                ),
+                instructions=(
+                    "Implementa `wilson(k, n, nivel=0.95)` que devuelva la tupla `(bajo, alto)` con la fórmula de Wilson, usando z = `stats.norm.ppf(1 - (1 - nivel)/2)`."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def wilson(k, n, nivel=0.95):\n"
+                    "    z = stats.norm.ppf(1 - (1 - nivel) / 2)\n"
+                    "    p = k / n\n"
+                    "    m = z * math.sqrt(p * (1 - p) / n)\n"
+                    "    return p - m, p + m\n"
+                ),
+                hints=[
+                    "Con k = 0 el extremo inferior es 0 y el superior es positivo.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "from statsmodels.stats.proportion import proportion_confint\n"
+                            "for k, n in [(3, 20), (0, 30), (47, 50)]:\n"
+                            "    a = wilson(k, n)\n"
+                            "    b = proportion_confint(k, n, alpha=0.05, method='wilson')\n"
+                            "    assert abs(a[0] - b[0]) < 1e-10 and abs(a[1] - b[1]) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "otro nivel",
+                        "code": (
+                            "from statsmodels.stats.proportion import proportion_confint\n"
+                            "a = wilson(12, 40, 0.9)\n"
+                            "b = proportion_confint(12, 40, alpha=0.1, method='wilson')\n"
+                            "assert abs(a[0] - b[0]) < 1e-10 and abs(a[1] - b[1]) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo de Clopper–Pearson",
+                section_anchor="Clopper–Pearson: el intervalo exacto",
+                description=("Calcula el intervalo exacto con cuantiles de la beta."),
+                instructions=(
+                    "Implementa `clopper_pearson(k, n, nivel=0.95)` con α = 1 − nivel: bajo = `stats.beta.ppf(α/2, k, n - k + 1)` (0 si k = 0) y alto = `stats.beta.ppf(1 - α/2, k + 1, n - k)` (1 si k = n)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def clopper_pearson(k, n, nivel=0.95):\n"
+                    "    a = 1 - nivel\n"
+                    "    return stats.beta.ppf(a / 2, k, n - k + 1), stats.beta.ppf(1 - a / 2, k + 1, n - k)\n"
+                ),
+                hints=[
+                    "Con k = 0 la beta Beta(0, ·) no está definida: el extremo es 0.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "from statsmodels.stats.proportion import proportion_confint\n"
+                            "for k, n in [(3, 20), (17, 25)]:\n"
+                            "    a = clopper_pearson(k, n)\n"
+                            "    b = proportion_confint(k, n, alpha=0.05, method='beta')\n"
+                            "    assert abs(a[0] - b[0]) < 1e-10 and abs(a[1] - b[1]) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "extremos",
+                        "code": (
+                            "assert clopper_pearson(0, 30)[0] == 0 and abs(clopper_pearson(0, 30)[1] - (1 - 0.025 ** (1/30))) < 1e-10\n"
+                            "assert clopper_pearson(12, 12)[1] == 1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo χ² para la varianza",
+                section_anchor="Intervalo para una varianza y su sensibilidad a la normalidad",
+                description=("Calcula el intervalo para σ² con datos normales."),
+                instructions=(
+                    "Implementa `ic_varianza(x, nivel=0.95)` que devuelva `(bajo, alto)` con (n − 1)S²/χ²(1 − α/2) y (n − 1)S²/χ²(α/2), cuantiles de `stats.chi2` con n − 1 grados de libertad."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ic_varianza(x, nivel=0.95):\n"
+                    "    x = np.asarray(x, float)\n"
+                    "    s2, n = x.var(ddof=1), x.size\n"
+                    "    a = 1 - nivel\n"
+                    "    return (n - 1) * s2 / stats.chi2.ppf(a / 2, n - 1), (n - 1) * s2 / stats.chi2.ppf(1 - a / 2, n - 1)\n"
+                ),
+                hints=[
+                    "El cuantil grande va en el denominador del extremo inferior.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "orden y valores",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [10.2, 9.7, 10.9, 10.1, 9.4, 10.6, 10.0, 9.9]\n"
+                            "b, a = ic_varianza(x)\n"
+                            "import numpy as np\n"
+                            "s2 = np.var(x, ddof=1)\n"
+                            "assert b < s2 < a and abs(b - 7 * s2 / stats.chi2.ppf(0.975, 7)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo de Welch a mano",
+                section_anchor="Dos poblaciones: diferencia de medias con Welch",
+                description=(
+                    "Calcula los grados de libertad de Welch y el intervalo para μ₁ − μ₂."
+                ),
+                instructions=(
+                    "Implementa `ic_welch(x, y, nivel=0.95)` que devuelva `(bajo, alto, gl)` con la fórmula de Welch–Satterthwaite para gl y el cuantil `stats.t.ppf(1 - (1 - nivel)/2, gl)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ic_welch(x, y, nivel=0.95):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    gl = x.size + y.size - 2\n"
+                    "    ee = np.sqrt(x.var(ddof=1) / x.size + y.var(ddof=1) / y.size)\n"
+                    "    t = stats.t.ppf(1 - (1 - nivel) / 2, gl)\n"
+                    "    d = x.mean() - y.mean()\n"
+                    "    return d - t * ee, d + t * ee, gl\n"
+                ),
+                hints=[
+                    "Los grados de libertad de Welch no son n₁ + n₂ − 2.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [12.1, 13.4, 11.8, 12.9, 13.1, 12.5]\n"
+                            "y = [10.2, 14.9, 8.7, 13.8, 9.9, 15.2, 11.1, 12.4]\n"
+                            "b, a, gl = ic_welch(x, y)\n"
+                            "r = stats.ttest_ind(x, y, equal_var=False)\n"
+                            "ic = r.confidence_interval()\n"
+                            "assert abs(gl - r.df) < 1e-10 and abs(b - ic.low) < 1e-10 and abs(a - ic.high) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 6 · Lógica de las pruebas de hipótesis",
+        description="Hipótesis, errores tipo I y II, valor p y por qué no es P(H₀ | datos), potencia y dualidad entre pruebas e intervalos.",
+        content=(
+            "## Hipótesis, estadístico y región de rechazo\n"
+            "\n"
+            "Una **prueba de hipótesis** decide entre dos afirmaciones sobre un parámetro:\n"
+            "la **hipótesis nula** H₀ (por ejemplo, μ = 500) y la **alternativa** H₁\n"
+            "(μ ≠ 500, μ < 500 o μ > 500). Se elige un **estadístico de prueba** cuya\n"
+            "distribución se conoce cuando H₀ es cierta y una **región de rechazo**: si el\n"
+            "estadístico cae allí, se rechaza H₀.\n"
+            "\n"
+            "Hay dos maneras de equivocarse:\n"
+            "\n"
+            "- **Error tipo I**: rechazar H₀ cuando es cierta. Su probabilidad máxima es el\n"
+            "  **nivel de significancia** α, que se fija antes (por ejemplo 0,05).\n"
+            "- **Error tipo II**: no rechazar H₀ cuando es falsa. Su probabilidad se llama\n"
+            "  β, y **potencia** = 1 − β es la probabilidad de detectar una H₁ cierta.\n"
+            "\n"
+            "Ejemplo: bolsas con peso N(μ, σ = 2), n = 12, H₀: μ = 500 contra H₁: μ ≠ 500.\n"
+            "El estadístico Z = (X̄ − 500)/(2/√12) es N(0, 1) bajo H₀, y con α = 0,05 se\n"
+            "rechaza si |Z| > 1,96. No rechazar H₀ no demuestra que sea cierta: solo dice\n"
+            "que los datos no bastan para descartarla.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(8)\n"
+            "n, sigma, R = 12, 2.0, 100_000\n"
+            "for mu in [500.0, 501.0, 502.0]:\n"
+            "    medias = rng.normal(mu, sigma, size=(R, n)).mean(axis=1)\n"
+            "    z = (medias - 500) / (sigma / np.sqrt(n))\n"
+            '    print(f"mu = {mu}: proporcion de rechazos = {np.mean(np.abs(z) > 1.96):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "mu = 500.0: proporcion de rechazos = 0.0505\n"
+            "mu = 501.0: proporcion de rechazos = 0.4058\n"
+            "mu = 502.0: proporcion de rechazos = 0.9337\n"
+            "```\n"
+            "\n"
+            "Con μ = 500 (H₀ cierta) la proporción de rechazos es α ≈ 0,05: son errores\n"
+            "tipo I. Con μ = 501 y μ = 502 son aciertos, y su proporción es la potencia\n"
+            "contra esas alternativas.\n"
+            "\n"
+            "**Práctica 1 · Decidir con la región de rechazo.** Aplica la regla de decisión de la prueba z bilateral.\n"
+            "\n"
+            "## El valor p\n"
+            "\n"
+            "El **valor p** es la probabilidad, calculada suponiendo H₀ cierta, de obtener\n"
+            "un estadístico al menos tan extremo (en la dirección de H₁) como el observado.\n"
+            "Para la prueba z bilateral, p = 2·(1 − Φ(|z_obs|)). Se rechaza H₀ al nivel α\n"
+            "exactamente cuando p ≤ α.\n"
+            "\n"
+            "Si H₀ es cierta y el estadístico es continuo, el valor p tiene distribución\n"
+            "**uniforme** en (0, 1): P(p ≤ α) = α para todo α. Por eso, bajo H₀, uno de cada\n"
+            "20 estudios da p < 0,05 por azar.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(9)\n"
+            "x = rng.normal(500, 2, size=(50_000, 12))\n"
+            "z = (x.mean(axis=1) - 500) / (2 / np.sqrt(12))\n"
+            "p = 2 * stats.norm.sf(np.abs(z))\n"
+            "for a in [0.01, 0.05, 0.5]:\n"
+            '    print(f"P(p <= {a}) = {np.mean(p <= a):.4f}")\n'
+            'print("cuartiles de los valores p:", np.round(np.quantile(p, [0.25, 0.5, 0.75]), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(p <= 0.01) = 0.0099\n"
+            "P(p <= 0.05) = 0.0504\n"
+            "P(p <= 0.5) = 0.4990\n"
+            "cuartiles de los valores p: [0.249 0.501 0.75 ]\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Valor p de una prueba z.** Calcula el valor p con σ conocida para las tres alternativas.\n"
+            "\n"
+            "## El valor p no es la probabilidad de que H₀ sea cierta\n"
+            "\n"
+            "El valor p se calcula **suponiendo** H₀; no puede ser P(H₀ | datos). Para\n"
+            "hablar de esta última hace falta saber qué tan frecuentes son las H₀ ciertas\n"
+            "entre las hipótesis que se prueban, igual que en la prueba diagnóstica con\n"
+            "tasa base (Probabilidad 3).\n"
+            "\n"
+            "Supón que de cada 100 hipótesis que se prueban, 90 son nulas ciertas, que las\n"
+            "pruebas usan α = 0,05 y que tienen potencia 0,8 contra las alternativas\n"
+            "ciertas. Por la regla de Bayes,\n"
+            "\n"
+            "    P(H₀ | se rechaza) = 0,9·0,05 / (0,9·0,05 + 0,1·0,8) = 0,045/0,125 = 0,36.\n"
+            "\n"
+            'Más de un tercio de los resultados "significativos" serían falsos positivos,\n'
+            "aunque cada prueba tenga α = 0,05.\n"
+            "\n"
+            "**Práctica 3 · Proporción de falsos descubrimientos.** Aplica Bayes a los rechazos de muchas pruebas.\n"
+            "\n"
+            "## La potencia de una prueba\n"
+            "\n"
+            "Para la prueba z bilateral de nivel α y una diferencia real δ = μ − μ₀, la\n"
+            "potencia es\n"
+            "\n"
+            "    potencia(δ) = Φ(−z + δ√n/σ) + Φ(−z − δ√n/σ),   z = Φ⁻¹(1 − α/2).\n"
+            "\n"
+            "Crece con |δ|, con n y al bajar σ; con δ = 0 vale α. Con σ = 2 y n = 12, una\n"
+            "diferencia de 1 g se detecta con probabilidad 0,410: una prueba con esa\n"
+            "potencia fallaría más de la mitad de las veces.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "z = stats.norm.ppf(0.975)\n"
+            "sigma = 2.0\n"
+            'print("n     delta = 0.5   delta = 1   delta = 2")\n'
+            "for n in [12, 30, 100]:\n"
+            "    fila = []\n"
+            "    for d in [0.5, 1.0, 2.0]:\n"
+            "        c = d * np.sqrt(n) / sigma\n"
+            "        fila.append(stats.norm.cdf(-z + c) + stats.norm.cdf(-z - c))\n"
+            '    print(f"{n:<5} {fila[0]:.3f}         {fila[1]:.3f}       {fila[2]:.3f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n     delta = 0.5   delta = 1   delta = 2\n"
+            "12    0.139         0.410       0.934\n"
+            "30    0.278         0.782       1.000\n"
+            "100   0.705         0.999       1.000\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Potencia de la prueba z bilateral.** Programa la fórmula de la potencia.\n"
+            "\n"
+            "## Dualidad entre pruebas e intervalos\n"
+            "\n"
+            "Para la prueba t bilateral de H₀: μ = μ₀ y el intervalo t del mismo nivel vale\n"
+            "\n"
+            "    se rechaza H₀ al nivel α  ⇔  μ₀ no está en el intervalo del 100(1 − α) %.\n"
+            "\n"
+            "El intervalo es el conjunto de valores μ₀ que la prueba **no** rechaza. Por eso\n"
+            "un intervalo informa más que un valor p: además de decir si se rechaza un\n"
+            "valor, muestra todos los valores compatibles con los datos y el tamaño del\n"
+            "efecto.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([498.2, 501.5, 497.9, 499.4, 496.8, 500.3,\n"
+            "              498.7, 497.5, 499.9, 498.1, 501.0, 497.2])\n"
+            "ic = stats.ttest_1samp(x, 0).confidence_interval(0.95)\n"
+            'print("IC 95 %:", round(ic.low, 3), "a", round(ic.high, 3))\n'
+            "for mu0 in [497.8, 497.95, 499.0, 499.8, 499.9]:\n"
+            "    p = stats.ttest_1samp(x, mu0).pvalue\n"
+            "    dentro = ic.low <= mu0 <= ic.high\n"
+            '    print(f"mu0 = {mu0}: p = {p:.4f}  rechaza: {p < 0.05}  dentro del IC: {dentro}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "IC 95 %: 497.902 a 499.848\n"
+            "mu0 = 497.8: p = 0.0333  rechaza: True  dentro del IC: False\n"
+            "mu0 = 497.95: p = 0.0604  rechaza: False  dentro del IC: True\n"
+            "mu0 = 499.0: p = 0.7826  rechaza: False  dentro del IC: True\n"
+            "mu0 = 499.8: p = 0.0604  rechaza: False  dentro del IC: True\n"
+            "mu0 = 499.9: p = 0.0407  rechaza: True  dentro del IC: False\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Decidir con el intervalo.** Usa la dualidad para decidir una prueba t bilateral.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer el valor p como P(H₀ | datos)** o como la probabilidad de que el\n"
+            "  resultado se deba al azar.\n"
+            "- **Concluir que H₀ es cierta porque p > 0,05.** Con poca potencia es lo\n"
+            "  esperable aunque H₀ sea falsa.\n"
+            "- **Tomar p < 0,05 como prueba de un efecto importante.** Con n grande, una\n"
+            "  diferencia mínima da p pequeño: se reporta el tamaño del efecto y su\n"
+            "  intervalo.\n"
+            "- **Fijar α o la alternativa después de ver los datos.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Error tipo I con probabilidad α; error tipo II con probabilidad β; potencia\n"
+            "  1 − β.\n"
+            "- Valor p: probabilidad bajo H₀ de un resultado tan extremo; uniforme bajo H₀\n"
+            "  con estadísticos continuos.\n"
+            "- P(H₀ | rechazo) depende de la tasa base de nulas ciertas y de la potencia.\n"
+            "- Prueba bilateral de nivel α ⇔ el valor queda fuera del intervalo de nivel\n"
+            "  1 − α.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Introducción a las pruebas de\n"
+            "  hipótesis* e *Inferencia Estadística: Pruebas de hipótesis*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1047342 y\n"
+            "  https://rpubs.com/jstats1702/1362384\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, cap. 8 y §9.2.1 (inversión de pruebas).\n"
+            "- Wasserstein, R. L. y Lazar, N. A. (2016). The ASA statement on p-values:\n"
+            "  context, process, and purpose. *The American Statistician*, 70(2), 129–133.\n"
+            "- Ioannidis, J. P. A. (2005). Why most published research findings are false.\n"
+            "  *PLoS Medicine*, 2(8), e124.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=77,
+        track="track-9",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Inferencia 5 · Intervalos para proporciones, varianzas y dos poblaciones"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Decidir con la región de rechazo",
+                section_anchor="Hipótesis, estadístico y región de rechazo",
+                description=("Aplica la regla de decisión de la prueba z bilateral."),
+                instructions=(
+                    "Implementa `rechaza_z(media, mu0, sigma, n, alfa=0.05)` que calcule z = (media − mu0)/(σ/√n) y devuelva `True` si |z| > Φ⁻¹(1 − α/2) y `False` si no."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def rechaza_z(media, mu0, sigma, n, alfa=0.05):\n"
+                    "    z = (media - mu0) / sigma\n"
+                    "    return abs(z) > stats.norm.ppf(1 - alfa)\n"
+                ),
+                hints=[
+                    "El error estándar de X̄ es σ/√n y la prueba tiene dos colas.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cerca del límite",
+                        "code": (
+                            "assert rechaza_z(501.2, 500, 2, 12) is True and rechaza_z(501.1, 500, 2, 12) is False"
+                        ),
+                    },
+                    {
+                        "name": "otro nivel",
+                        "code": (
+                            "assert rechaza_z(501.1, 500, 2, 12, alfa=0.10) is True"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Valor p de una prueba z",
+                section_anchor="El valor p",
+                description=(
+                    "Calcula el valor p con σ conocida para las tres alternativas."
+                ),
+                instructions=(
+                    'Implementa `valor_p_z(media, mu0, sigma, n, alternativa)` con z = (media − mu0)/(σ/√n): para `"two-sided"` devuelve 2·(1 − Φ(|z|)), para `"greater"` 1 − Φ(z) y para `"less"` Φ(z). Usa `stats.norm.sf` y `stats.norm.cdf`.'
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def valor_p_z(media, mu0, sigma, n, alternativa):\n"
+                    "    z = (media - mu0) / (sigma / n ** 0.5)\n"
+                    "    return float(stats.norm.sf(z))\n"
+                ),
+                hints=[
+                    "`stats.norm.sf(z)` es 1 − Φ(z) sin perder precisión.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "bilateral",
+                        "code": (
+                            "assert abs(valor_p_z(501.1, 500, 2, 12, 'two-sided') - 0.0567468) < 1e-6"
+                        ),
+                    },
+                    {
+                        "name": "unilaterales",
+                        "code": (
+                            "a = valor_p_z(499.0, 500, 2, 12, 'less')\n"
+                            "b = valor_p_z(499.0, 500, 2, 12, 'greater')\n"
+                            "assert abs(a + b - 1) < 1e-12 and a < 0.05"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Proporción de falsos descubrimientos",
+                section_anchor="El valor p no es la probabilidad de que H₀ sea cierta",
+                description=("Aplica Bayes a los rechazos de muchas pruebas."),
+                instructions=(
+                    "Implementa `prob_h0_dado_rechazo(prior_h0, alfa, potencia)` que devuelva prior_h0·alfa / (prior_h0·alfa + (1 − prior_h0)·potencia)."
+                ),
+                starter_code=(
+                    "def prob_h0_dado_rechazo(prior_h0, alfa, potencia):\n"
+                    "    return alfa\n"
+                ),
+                hints=[
+                    "Es la regla de Bayes con dos causas: H₀ cierta o falsa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "assert abs(prob_h0_dado_rechazo(0.9, 0.05, 0.8) - 0.36) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "potencia baja",
+                        "code": (
+                            "assert abs(prob_h0_dado_rechazo(0.5, 0.05, 0.2) - 0.2) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Potencia de la prueba z bilateral",
+                section_anchor="La potencia de una prueba",
+                description=("Programa la fórmula de la potencia."),
+                instructions=(
+                    "Implementa `potencia_z(delta, sigma, n, alfa=0.05)` con la fórmula Φ(−z + δ√n/σ) + Φ(−z − δ√n/σ), z = Φ⁻¹(1 − α/2)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def potencia_z(delta, sigma, n, alfa=0.05):\n"
+                    "    z = stats.norm.ppf(1 - alfa / 2)\n"
+                    "    return float(stats.norm.cdf(-z + delta * n ** 0.5 / sigma))\n"
+                ),
+                hints=[
+                    "Hay dos colas de rechazo.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "sin diferencia vale α",
+                        "code": ("assert abs(potencia_z(0, 2, 12) - 0.05) < 1e-12"),
+                    },
+                    {
+                        "name": "simétrica en δ",
+                        "code": (
+                            "assert abs(potencia_z(1, 2, 12) - potencia_z(-1, 2, 12)) < 1e-12 and abs(potencia_z(1, 2, 12) - 0.40997) < 1e-4"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Decidir con el intervalo",
+                section_anchor="Dualidad entre pruebas e intervalos",
+                description=("Usa la dualidad para decidir una prueba t bilateral."),
+                instructions=(
+                    "Implementa `rechaza_por_intervalo(x, mu0, alfa=0.05)` que construya el intervalo t del 100(1 − α) % con `stats.ttest_1samp(x, mu0).confidence_interval(1 - alfa)` y devuelva `True` si mu0 queda fuera de él."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def rechaza_por_intervalo(x, mu0, alfa=0.05):\n"
+                    "    ic = stats.ttest_1samp(x, mu0).confidence_interval(alfa)\n"
+                    "    return not (ic.low <= mu0 <= ic.high)\n"
+                ),
+                hints=[
+                    "El argumento es el nivel de confianza 1 − α, no α.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con la prueba",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = [498.2, 501.5, 497.9, 499.4, 496.8, 500.3, 498.7, 497.5, 499.9, 498.1, 501.0, 497.2]\n"
+                            "for mu0 in np.linspace(497, 501, 41):\n"
+                            "    assert rechaza_por_intervalo(x, mu0) == (stats.ttest_1samp(x, mu0).pvalue < 0.05)"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 7 · Pruebas para una media y una proporción",
+        description="Prueba t para una media y su robustez, prueba binomial exacta y la aproximación normal para una proporción.",
+        content=(
+            "## La prueba t para una media\n"
+            "\n"
+            "Si X₁, ..., Xₙ son N(μ, σ²) con σ desconocida, bajo H₀: μ = μ₀ el estadístico\n"
+            "\n"
+            "    T = (X̄ − μ₀)/(S/√n)\n"
+            "\n"
+            "tiene distribución t con n − 1 grados de libertad. El valor p bilateral es\n"
+            "2·P(Tₙ₋₁ ≥ |t_obs|). Es la misma cantidad pivote del intervalo t (lección 4).\n"
+            "\n"
+            "Ejemplo: un centro de llamadas promete un tiempo medio de espera de 3 minutos.\n"
+            "Se miden 15 llamadas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "espera = np.array([3.4, 2.9, 4.1, 3.8, 2.7, 3.6, 4.4, 3.1, 3.9, 2.8,\n"
+            "                   3.5, 4.0, 3.3, 3.7, 3.2])\n"
+            "n = espera.size\n"
+            "t = (espera.mean() - 3) / (espera.std(ddof=1) / np.sqrt(n))\n"
+            "p = 2 * stats.t.sf(abs(t), df=n - 1)\n"
+            'print("a mano: t =", round(t, 4), "| p =", round(p, 5))\n'
+            "res = stats.ttest_1samp(espera, 3)\n"
+            'print("scipy:  t =", round(res.statistic, 4), "| p =", round(res.pvalue, 5))\n'
+            'print("media:", round(espera.mean(), 3), "| IC 95 %:", np.round(res.confidence_interval(), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "a mano: t = 3.8163 | p = 0.00189\n"
+            "scipy:  t = 3.8163 | p = 0.00189\n"
+            "media: 3.493 | IC 95 %: [3.216 3.771]\n"
+            "```\n"
+            "\n"
+            "El valor p es pequeño y el intervalo queda entero por encima de 3: la espera\n"
+            "media supera la prometida, en una cantidad que el intervalo estima entre unos\n"
+            "13 y 46 segundos.\n"
+            "\n"
+            "**Práctica 1 · Prueba t a mano.** Calcula el estadístico t y su valor p bilateral sin ttest_1samp.\n"
+            "\n"
+            "## Qué tan robusta es la prueba t\n"
+            "\n"
+            "La distribución t exacta supone datos normales. Con otra población, el TLC\n"
+            "hace que T se acerque a una normal cuando n crece, pero con n pequeño y datos\n"
+            "asimétricos el error tipo I real puede alejarse bastante de α, y más en las\n"
+            "pruebas **unilaterales**: la asimetría de X̄ y la correlación entre X̄ y S\n"
+            "hacen que una cola reciba muchos más rechazos que la otra.\n"
+            "\n"
+            "Simulación con datos exponenciales de media 1 y H₀: μ = 1 cierta.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(10)\n"
+            'print("n     bilateral  cola izquierda  cola derecha   (nominal 0.05)")\n'
+            "for n in [10, 30, 100]:\n"
+            "    x = rng.exponential(1.0, size=(40_000, n))\n"
+            "    t = (x.mean(axis=1) - 1) / (x.std(axis=1, ddof=1) / np.sqrt(n))\n"
+            "    dos = np.mean(np.abs(t) > stats.t.ppf(0.975, n - 1))\n"
+            "    izq = np.mean(t < stats.t.ppf(0.05, n - 1))\n"
+            "    der = np.mean(t > stats.t.ppf(0.95, n - 1))\n"
+            '    print(f"{n:<5} {dos:.4f}     {izq:.4f}          {der:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n     bilateral  cola izquierda  cola derecha   (nominal 0.05)\n"
+            "10    0.1011     0.1341          0.0150\n"
+            "30    0.0746     0.1020          0.0232\n"
+            "100   0.0575     0.0742          0.0337\n"
+            "```\n"
+            "\n"
+            "Con n = 10 la prueba bilateral rechaza el doble de lo prometido, y la\n"
+            "unilateral izquierda casi el triple. Con n = 100 todavía se nota. Antes de una\n"
+            "prueba t con pocos datos se mira la forma de los datos (gráfico Q-Q, Descriptiva\n"
+            "7); si son muy asimétricos, el bootstrap o una prueba de permutación (lecciones\n"
+            "12 y 13) son alternativas.\n"
+            "\n"
+            "**Práctica 2 · Error tipo I real por simulación.** Estima la tasa de rechazo de la prueba t bilateral bajo H₀ con cualquier población.\n"
+            "\n"
+            "## Prueba binomial exacta para una proporción\n"
+            "\n"
+            "Para H₀: p = p₀ con k éxitos en n ensayos independientes, el estadístico es el\n"
+            "propio número de éxitos, X ~ Bin(n, p₀) bajo H₀. El valor p se calcula con la\n"
+            "binomial, sin aproximar:\n"
+            "\n"
+            "- H₁: p > p₀: valor p = P(X ≥ k) = 1 − F(k − 1).\n"
+            "- H₁: p < p₀: valor p = P(X ≤ k).\n"
+            "- Bilateral: `stats.binomtest` suma las probabilidades de todos los valores\n"
+            "  cuya probabilidad es menor o igual que la del observado (no es el doble de\n"
+            "  una cola, porque la binomial no es simétrica si p₀ ≠ 1/2).\n"
+            "\n"
+            "Ejemplo: históricamente el 20 % de los clientes vuelve a comprar; tras una\n"
+            "campaña, 7 de 20 volvieron.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "k, n, p0 = 7, 20, 0.2\n"
+            'print("P(X >= 7) con la binomial:", round(stats.binom.sf(k - 1, n, p0), 5))\n'
+            'print("binomtest unilateral:", round(stats.binomtest(k, n, p0, alternative="greater").pvalue, 5))\n'
+            'print("binomtest bilateral:", round(stats.binomtest(k, n, p0).pvalue, 5))\n'
+            'print("doble de la cola (no es lo mismo):", round(2 * stats.binom.sf(k - 1, n, p0), 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X >= 7) con la binomial: 0.08669\n"
+            "binomtest unilateral: 0.08669\n"
+            "binomtest bilateral: 0.09822\n"
+            "doble de la cola (no es lo mismo): 0.17339\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Valor p binomial unilateral.** Calcula P(X ≥ k) bajo H₀ con la binomial.\n"
+            "\n"
+            "## La aproximación normal y cuándo falla\n"
+            "\n"
+            "La prueba z para una proporción usa, bajo H₀, el error estándar con p₀ (no con\n"
+            "p̂, porque H₀ fija p):\n"
+            "\n"
+            "    Z = (p̂ − p₀)/√(p₀(1 − p₀)/n) ≈ N(0, 1).\n"
+            "\n"
+            "En `statsmodels.stats.proportion.proportions_ztest` eso corresponde a\n"
+            "`prop_var=p0`; por defecto usa p̂. Es una aproximación: con n·p₀ pequeño\n"
+            "(en el ejemplo, 20·0,2 = 4) el valor p aproximado puede diferir bastante del\n"
+            "exacto. Con 7 de 20, la z da p = 0,0935 bilateral contra 0,0982 exacto, y la\n"
+            "diferencia crece cuando p₀ se acerca a 0 o a 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from statsmodels.stats.proportion import proportions_ztest\n"
+            "\n"
+            'print("k    n     p0     z bilateral   exacta")\n'
+            "for k, n, p0 in [(7, 20, 0.2), (3, 50, 0.02), (60, 200, 0.25)]:\n"
+            "    z, p_z = proportions_ztest(k, n, value=p0, prop_var=p0)\n"
+            "    p_exacta = stats.binomtest(k, n, p0).pvalue\n"
+            '    print(f"{k:<4} {n:<5} {p0:<6} {p_z:.4f}        {p_exacta:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "k    n     p0     z bilateral   exacta\n"
+            "7    20    0.2    0.0935        0.0982\n"
+            "3    50    0.02   0.0434        0.0784\n"
+            "60   200   0.25   0.1025        0.1030\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Prueba z para una proporción.** Programa el estadístico z con la varianza bajo H₀.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Aplicar la prueba t a pocos datos muy asimétricos** confiando en el TLC.\n"
+            "- **Duplicar una cola para el valor p bilateral binomial** cuando p₀ ≠ 1/2.\n"
+            "- **Usar p̂ en el error estándar de la prueba z** cuando H₀ fija p₀ (para el\n"
+            "  intervalo, en cambio, se usa p̂ o Wilson).\n"
+            "- **Confundir `binom.sf(k)` (P(X > k)) con P(X ≥ k).**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Media: T = (X̄ − μ₀)/(S/√n) ~ tₙ₋₁ con datos normales; con datos asimétricos\n"
+            "  y n pequeño el error tipo I real se aleja de α.\n"
+            "- Proporción: prueba binomial exacta (`binomtest`); la aproximación z usa\n"
+            "  p₀ en el error estándar.\n"
+            "- El valor p bilateral exacto de la binomial no es el doble de una cola.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Pruebas de hipótesis 1*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1047346\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §8.2 y §8.3.\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole, cap. 10.\n"
+            "- Documentación de SciPy 1.12: `ttest_1samp` y `binomtest`; de statsmodels:\n"
+            "  `proportions_ztest`.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=78,
+        track="track-9",
+        estimated_duration=40,
+        prerequisites_titles=["Inferencia 6 · Lógica de las pruebas de hipótesis"],
+        exercises=[
+            ExerciseTemplate(
+                title="Prueba t a mano",
+                section_anchor="La prueba t para una media",
+                description=(
+                    "Calcula el estadístico t y su valor p bilateral sin ttest_1samp."
+                ),
+                instructions=(
+                    "Implementa `prueba_t(x, mu0)` que devuelva la tupla `(t, p)` con t = (x̄ − mu0)/(s/√n) y p = 2·P(Tₙ₋₁ ≥ |t|), usando `stats.t.sf`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prueba_t(x, mu0):\n"
+                    "    x = np.asarray(x, float)\n"
+                    "    t = (x.mean() - mu0) / (x.std() / np.sqrt(x.size))\n"
+                    "    return float(t), float(2 * stats.norm.sf(abs(t)))\n"
+                ),
+                hints=[
+                    "S usa divisor n − 1 y la referencia es la t, no la normal.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [3.4, 2.9, 4.1, 3.8, 2.7, 3.6, 4.4, 3.1]\n"
+                            "t, p = prueba_t(x, 3.2)\n"
+                            "r = stats.ttest_1samp(x, 3.2)\n"
+                            "assert abs(t - r.statistic) < 1e-10 and abs(p - r.pvalue) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Error tipo I real por simulación",
+                section_anchor="Qué tan robusta es la prueba t",
+                description=(
+                    "Estima la tasa de rechazo de la prueba t bilateral bajo H₀ con cualquier población."
+                ),
+                instructions=(
+                    "Implementa `tasa_rechazo(datos, mu0, alfa=0.05)`: `datos` es un array de R filas (una muestra por fila). Devuelve la proporción de filas en que la prueba t bilateral de H₀: μ = mu0 da valor p ≤ alfa. Puedes usar `stats.ttest_1samp(datos, mu0, axis=1).pvalue`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def tasa_rechazo(datos, mu0, alfa=0.05):\n"
+                    "    p = stats.ttest_1samp(datos, mu0, axis=0).pvalue\n"
+                    "    return float(np.mean(p <= alfa))\n"
+                ),
+                hints=[
+                    "Cada fila es una muestra: la prueba va a lo largo del eje 1.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "con datos normales queda cerca de α",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.random.default_rng(1).normal(5, 2, size=(40000, 8))\n"
+                            "r = tasa_rechazo(d, 5)\n"
+                            "assert abs(r - 0.05) < 4 * (0.05 * 0.95 / 40000) ** 0.5"
+                        ),
+                    },
+                    {
+                        "name": "con exponenciales y n = 10 se pasa",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.random.default_rng(2).exponential(1.0, size=(40000, 10))\n"
+                            "assert tasa_rechazo(d, 1.0) > 0.08"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Valor p binomial unilateral",
+                section_anchor="Prueba binomial exacta para una proporción",
+                description=("Calcula P(X ≥ k) bajo H₀ con la binomial."),
+                instructions=(
+                    "Implementa `p_binomial_mayor(k, n, p0)` que devuelva P(X ≥ k) para X ~ Bin(n, p0). Cuidado: `stats.binom.sf(x)` es P(X > x)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def p_binomial_mayor(k, n, p0):\n"
+                    "    return float(stats.binom.sf(k, n, p0))\n"
+                ),
+                hints=[
+                    "P(X ≥ k) = P(X > k − 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con binomtest",
+                        "code": (
+                            "from scipy import stats\n"
+                            "for k, n, p in [(7, 20, 0.2), (12, 15, 0.5), (0, 10, 0.3)]:\n"
+                            "    assert abs(p_binomial_mayor(k, n, p) - stats.binomtest(k, n, p, alternative='greater').pvalue) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Prueba z para una proporción",
+                section_anchor="La aproximación normal y cuándo falla",
+                description=("Programa el estadístico z con la varianza bajo H₀."),
+                instructions=(
+                    "Implementa `prueba_z_proporcion(k, n, p0)` que devuelva `(z, p)` con z = (k/n − p0)/√(p0(1 − p0)/n) y p el valor p bilateral 2·(1 − Φ(|z|))."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prueba_z_proporcion(k, n, p0):\n"
+                    "    ph = k / n\n"
+                    "    z = (ph - p0) / math.sqrt(ph * (1 - ph) / n)\n"
+                    "    return z, float(2 * stats.norm.sf(abs(z)))\n"
+                ),
+                hints=[
+                    "Bajo H₀ la varianza se calcula con p₀.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "from statsmodels.stats.proportion import proportions_ztest\n"
+                            "z, p = prueba_z_proporcion(7, 20, 0.2)\n"
+                            "z2, p2 = proportions_ztest(7, 20, value=0.2, prop_var=0.2)\n"
+                            "assert abs(z - z2) < 1e-10 and abs(p - p2) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 8 · Comparar dos grupos",
+        description="Student frente a Welch, muestras pareadas, Mann–Whitney y Wilcoxon con la hipótesis que prueba cada una, y el tamaño del efecto.",
+        content=(
+            "## Student o Welch\n"
+            "\n"
+            "Para H₀: μ₁ = μ₂ con muestras independientes hay dos pruebas t:\n"
+            "\n"
+            "- **Student** (`ttest_ind(x, y)`, `equal_var=True` por defecto en scipy):\n"
+            "  supone σ₁ = σ₂ y usa la varianza combinada\n"
+            "  S²ₚ = ((n₁ − 1)S₁² + (n₂ − 1)S₂²)/(n₁ + n₂ − 2), con n₁ + n₂ − 2 gl.\n"
+            "- **Welch** (`equal_var=False`): no supone varianzas iguales; error estándar\n"
+            "  √(S₁²/n₁ + S₂²/n₂) y gl de Satterthwaite (lección 5).\n"
+            "\n"
+            "Si las varianzas difieren **y** los tamaños también, la prueba de Student\n"
+            "tiene un error tipo I muy distinto de α. La simulación usa H₀ cierta\n"
+            "(μ₁ = μ₂ = 0), el grupo pequeño con la varianza grande y luego al revés.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(11)\n"
+            "R = 20_000\n"
+            "for (n1, s1, n2, s2) in [(10, 4.0, 40, 1.0), (40, 4.0, 10, 1.0), (25, 1.0, 25, 1.0)]:\n"
+            "    x = rng.normal(0, s1, size=(R, n1))\n"
+            "    y = rng.normal(0, s2, size=(R, n2))\n"
+            "    p_s = stats.ttest_ind(x, y, axis=1).pvalue\n"
+            "    p_w = stats.ttest_ind(x, y, axis=1, equal_var=False).pvalue\n"
+            '    print(f"n1={n1:<3} s1={s1}  n2={n2:<3} s2={s2}:  Student {np.mean(p_s < 0.05):.4f}   Welch {np.mean(p_w < 0.05):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n1=10  s1=4.0  n2=40  s2=1.0:  Student 0.2905   Welch 0.0501\n"
+            "n1=40  s1=4.0  n2=10  s2=1.0:  Student 0.0008   Welch 0.0483\n"
+            "n1=25  s1=1.0  n2=25  s2=1.0:  Student 0.0503   Welch 0.0500\n"
+            "```\n"
+            "\n"
+            "Con la varianza grande en el grupo pequeño, Student rechaza H₀ cierta mucho\n"
+            "más del 5 %; al revés, casi nunca (y pierde potencia). Welch queda cerca de\n"
+            "0,05 en los tres casos y, con varianzas iguales, casi no pierde nada. Por eso\n"
+            "se recomienda Welch por defecto. Hacer antes una prueba de igualdad de\n"
+            "varianzas para elegir entre las dos también distorsiona el nivel.\n"
+            "\n"
+            "**Práctica 1 · Prueba t de Student con varianza combinada.** Calcula la prueba t que supone varianzas iguales.\n"
+            "\n"
+            "## Muestras pareadas\n"
+            "\n"
+            "Si cada unidad se mide dos veces (antes y después, ojo izquierdo y derecho),\n"
+            "las dos muestras **no** son independientes. Se trabaja con las diferencias\n"
+            "Dᵢ = Yᵢ − Xᵢ y se hace una prueba t de una muestra sobre ellas:\n"
+            "`stats.ttest_rel(despues, antes)` es exactamente\n"
+            "`stats.ttest_1samp(despues - antes, 0)`.\n"
+            "\n"
+            "Ignorar el pareamiento usa la variabilidad entre personas, que suele ser mucho\n"
+            "mayor que la variabilidad del cambio, y la prueba pierde potencia.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "antes = np.array([142, 128, 151, 136, 160, 147, 133, 155, 139, 149.0])\n"
+            "despues = np.array([138, 126, 146, 134, 155, 145, 130, 149, 137, 144.0])\n"
+            'print("pareada:          p =", f"{stats.ttest_rel(despues, antes).pvalue:.3e}")\n'
+            'print("t sobre D:        p =", f"{stats.ttest_1samp(despues - antes, 0).pvalue:.3e}")\n'
+            'print("como independientes (Welch): p =",\n'
+            "      round(stats.ttest_ind(despues, antes, equal_var=False).pvalue, 4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "pareada:          p = 4.996e-05\n"
+            "t sobre D:        p = 4.996e-05\n"
+            "como independientes (Welch): p = 0.4126\n"
+            "```\n"
+            "\n"
+            "Ejemplo: presión sistólica (mmHg) de 10 personas antes y después de un\n"
+            "tratamiento. La baja media de 3,6 mmHg es clara cuando se compara cada persona\n"
+            "consigo misma; tratada como dos grupos, queda escondida en las diferencias\n"
+            "entre personas.\n"
+            "\n"
+            "**Práctica 2 · Prueba t pareada.** Reduce la prueba pareada a una prueba de una muestra.\n"
+            "\n"
+            "## Mann–Whitney: qué hipótesis prueba\n"
+            "\n"
+            "La prueba de **Mann–Whitney** (o de Wilcoxon de suma de rangos) no usa los\n"
+            "valores sino su orden. Su estadístico U₁ cuenta, entre los n₁·n₂ pares\n"
+            "(xᵢ, yⱼ), cuántos tienen xᵢ > yⱼ (los empates cuentan 1/2). Por eso\n"
+            "\n"
+            "    U₁/(n₁n₂) estima θ = P(X > Y) + ½·P(X = Y),\n"
+            "\n"
+            "la **probabilidad de superioridad**, y la prueba contrasta H₀: θ = 1/2 (en su\n"
+            "versión exacta, H₀: las dos distribuciones son iguales). **No** es una prueba\n"
+            "de medianas: solo lo es si las dos distribuciones tienen la misma forma y\n"
+            "difieren en un desplazamiento. scipy devuelve U₁, el de la primera muestra.\n"
+            "\n"
+            "Ejemplo: dos poblaciones con la **misma mediana** (0) pero formas distintas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(12)\n"
+            "R, n = 4000, 100\n"
+            "x = rng.normal(0, 1, size=(R, n))                     # mediana 0\n"
+            "y = rng.exponential(1, size=(R, n)) - np.log(2)       # mediana 0, asimetrica\n"
+            "p = stats.mannwhitneyu(x, y, axis=1).pvalue           # una prueba por fila\n"
+            'print("proporcion de rechazos con medianas iguales:", np.mean(p < 0.05))\n'
+            "x = rng.normal(0, 1, size=200_000)\n"
+            "y = rng.exponential(1, size=200_000) - np.log(2)\n"
+            'print("P(X > Y) estimada:", round(np.mean(x > y), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "proporcion de rechazos con medianas iguales: 0.28525\n"
+            "P(X > Y) estimada: 0.4437\n"
+            "```\n"
+            "\n"
+            "Las medianas son iguales y aun así la prueba rechaza en el 28,5 % de las\n"
+            "muestras, no en el 5 %, porque P(X > Y) ≈ 0,444 ≠ 1/2; con más datos rechazaría\n"
+            'casi siempre. Reportar "las medianas difieren" sería falso.\n'
+            "\n"
+            "**Práctica 3 · Probabilidad de superioridad.** Calcula U₁/(n₁n₂) comparando todos los pares.\n"
+            "\n"
+            "## Wilcoxon de rangos con signo\n"
+            "\n"
+            "Para datos pareados, la prueba de **Wilcoxon de rangos con signo**\n"
+            "(`stats.wilcoxon(despues, antes)`) ordena los valores absolutos de las\n"
+            "diferencias y suma los rangos de las positivas. Contrasta H₀: la distribución\n"
+            "de las diferencias es simétrica alrededor de 0. Si esa distribución es\n"
+            "simétrica, es una prueba sobre su mediana (que entonces coincide con su\n"
+            "media). Sin simetría, igual que Mann–Whitney, no es una prueba de medianas.\n"
+            "Con las presiones del ejemplo anterior:\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "antes = np.array([142, 128, 151, 136, 160, 147, 133, 155, 139, 149.0])\n"
+            "despues = np.array([138, 126, 146, 134, 155, 145, 130, 149, 137, 144.0])\n"
+            "r = stats.wilcoxon(despues, antes)\n"
+            'print("estadistico:", r.statistic, "| p =", round(r.pvalue, 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "estadistico: 0.0 | p = 0.00195\n"
+            "```\n"
+            "\n"
+            "Las 10 diferencias son negativas, así que la suma de rangos positivos es 0, el\n"
+            "valor más extremo posible; el valor p exacto es 2·(1/2)¹⁰ = 1/512 ≈ 0,00195.\n"
+            "\n"
+            "**Práctica 4 · Suma de rangos positivos.** Calcula el estadístico W⁺ de Wilcoxon para datos pareados.\n"
+            "\n"
+            "## Tamaño del efecto: d de Cohen\n"
+            "\n"
+            "El valor p mezcla dos cosas: el tamaño de la diferencia y el tamaño de la\n"
+            "muestra. Con n enorme, una diferencia irrelevante da p minúsculo. Por eso se\n"
+            "reporta un **tamaño del efecto** con su intervalo. Para dos medias, la\n"
+            "**d de Cohen** es\n"
+            "\n"
+            "    d = (X̄₁ − X̄₂)/Sₚ,\n"
+            "\n"
+            "la diferencia medida en desviaciones estándar (Sₚ es la desviación combinada).\n"
+            "Con muestras pequeñas d sobrestima un poco el efecto; la **g de Hedges** lo\n"
+            "corrige con el factor J = 1 − 3/(4(n₁ + n₂) − 9). Los umbrales 0,2, 0,5 y 0,8\n"
+            '("pequeño", "mediano", "grande") son convenciones de Cohen, no leyes: lo que\n'
+            "importa es el efecto en las unidades del problema.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(13)\n"
+            "x = rng.normal(100.5, 15, size=20_000)\n"
+            "y = rng.normal(100.0, 15, size=20_000)\n"
+            "sp = np.sqrt(((x.size - 1) * x.var(ddof=1) + (y.size - 1) * y.var(ddof=1)) / (x.size + y.size - 2))\n"
+            'print("p =", f"{stats.ttest_ind(x, y, equal_var=False).pvalue:.2e}")\n'
+            'print("d de Cohen:", round((x.mean() - y.mean()) / sp, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "p = 5.45e-05\n"
+            "d de Cohen: 0.04\n"
+            "```\n"
+            "\n"
+            "Media diferencia de medio punto en una escala con desviación 15: p muy pequeño\n"
+            "y d ≈ 0,04, un efecto que casi nunca importaría.\n"
+            "\n"
+            "**Práctica 5 · d de Cohen y g de Hedges.** Calcula el tamaño del efecto de dos grupos independientes.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar Student por costumbre** con varianzas y tamaños distintos.\n"
+            "- **Tratar como independientes muestras pareadas.**\n"
+            "- **Decir que Mann–Whitney o Wilcoxon comparan medianas** sin el supuesto de\n"
+            "  igual forma (o de simetría).\n"
+            "- **Reportar solo el valor p.** Va con la diferencia, su intervalo y un tamaño\n"
+            "  del efecto.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Welch (`equal_var=False`) por defecto para dos medias independientes.\n"
+            "- Pareadas: prueba t sobre las diferencias (`ttest_rel`).\n"
+            "- Mann–Whitney contrasta P(X > Y) = 1/2; U₁/(n₁n₂) estima esa probabilidad.\n"
+            "- Wilcoxon de rangos con signo: simetría de las diferencias alrededor de 0.\n"
+            "- d de Cohen y g de Hedges miden el efecto en desviaciones estándar.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Pruebas de hipótesis 2*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1047347\n"
+            "- Delacre, M., Lakens, D. y Leys, C. (2017). Why psychologists should by\n"
+            "  default use Welch's t-test instead of Student's t-test. *International Review\n"
+            "  of Social Psychology*, 30(1), 92–101.\n"
+            "- Fagerland, M. W. (2012). t-tests, non-parametric tests, and large studies—a\n"
+            "  paradox of statistical practice? *BMC Medical Research Methodology*, 12, 78.\n"
+            "- Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences*\n"
+            "  (2.ª ed.). Lawrence Erlbaum.\n"
+            "- Hedges, L. V. y Olkin, I. (1985). *Statistical Methods for Meta-Analysis*.\n"
+            "  Academic Press.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=79,
+        track="track-9",
+        estimated_duration=45,
+        prerequisites_titles=["Inferencia 7 · Pruebas para una media y una proporción"],
+        exercises=[
+            ExerciseTemplate(
+                title="Prueba t de Student con varianza combinada",
+                section_anchor="Student o Welch",
+                description=("Calcula la prueba t que supone varianzas iguales."),
+                instructions=(
+                    "Implementa `t_student(x, y)` que devuelva `(t, gl, p)` con la varianza combinada S²ₚ = ((n₁ − 1)S₁² + (n₂ − 1)S₂²)/(n₁ + n₂ − 2), t = (x̄ − ȳ)/(Sₚ√(1/n₁ + 1/n₂)), gl = n₁ + n₂ − 2 y p el valor p bilateral."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def t_student(x, y):\n"
+                    "    r = stats.ttest_ind(x, y, equal_var=False)\n"
+                    "    return float(r.statistic), float(r.df), float(r.pvalue)\n"
+                ),
+                hints=[
+                    "Con varianzas iguales los grados de libertad son enteros.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con ttest_ind",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [12.1, 13.4, 11.8, 12.9, 13.1, 12.5]\n"
+                            "y = [10.2, 14.9, 8.7, 13.8, 9.9, 15.2, 11.1, 12.4]\n"
+                            "t, gl, p = t_student(x, y)\n"
+                            "r = stats.ttest_ind(x, y)\n"
+                            "assert abs(t - r.statistic) < 1e-10 and gl == 12 and abs(p - r.pvalue) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Prueba t pareada",
+                section_anchor="Muestras pareadas",
+                description=("Reduce la prueba pareada a una prueba de una muestra."),
+                instructions=(
+                    "Implementa `prueba_pareada(antes, despues)` que devuelva `(media_dif, t, p)` con D = despues − antes, media_dif = D̄, t = D̄/(S_D/√n) y p el valor p bilateral con n − 1 gl."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prueba_pareada(antes, despues):\n"
+                    "    r = stats.ttest_ind(despues, antes)\n"
+                    "    d = np.mean(despues) - np.mean(antes)\n"
+                    "    return float(d), float(r.statistic), float(r.pvalue)\n"
+                ),
+                hints=[
+                    "Todo se calcula sobre las diferencias.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con ttest_rel",
+                        "code": (
+                            "from scipy import stats\n"
+                            "a = [142, 128, 151, 136, 160, 147, 133, 155]\n"
+                            "b = [138, 126, 146, 134, 155, 145, 130, 149]\n"
+                            "m, t, p = prueba_pareada(a, b)\n"
+                            "r = stats.ttest_rel(b, a)\n"
+                            "assert abs(t - r.statistic) < 1e-10 and abs(p - r.pvalue) < 1e-10 and abs(m + 3.625) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de superioridad",
+                section_anchor="Mann–Whitney: qué hipótesis prueba",
+                description=("Calcula U₁/(n₁n₂) comparando todos los pares."),
+                instructions=(
+                    "Implementa `prob_superioridad(x, y)` que devuelva el promedio, sobre todos los pares (xᵢ, yⱼ), de 1 si xᵢ > yⱼ, 1/2 si son iguales y 0 si no. Debe coincidir con `stats.mannwhitneyu(x, y).statistic / (n1 * n2)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_superioridad(x, y):\n"
+                    "    return float(np.median(x) > np.median(y))\n"
+                ),
+                hints=[
+                    "Con broadcasting, x[:, None] > y[None, :] compara todos los pares.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con U de scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [3, 5, 5, 8, 9, 12]\n"
+                            "y = [1, 4, 5, 6, 7]\n"
+                            "assert abs(prob_superioridad(x, y) - stats.mannwhitneyu(x, y).statistic / 30) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "valor a mano",
+                        "code": ("assert prob_superioridad([2, 2], [2, 1]) == 0.75"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Suma de rangos positivos",
+                section_anchor="Wilcoxon de rangos con signo",
+                description=(
+                    "Calcula el estadístico W⁺ de Wilcoxon para datos pareados."
+                ),
+                instructions=(
+                    "Implementa `w_mas(antes, despues)`: con D = despues − antes, descarta las diferencias iguales a 0, ordena los |D| con `stats.rankdata` (los empates reciben el rango promedio) y devuelve la suma de los rangos de las diferencias positivas."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def w_mas(antes, despues):\n"
+                    "    d = np.asarray(despues, float) - np.asarray(antes, float)\n"
+                    "    return float(np.sum(d > 0))\n"
+                ),
+                hints=[
+                    "Los rangos se asignan a los valores absolutos, no a las diferencias con signo.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy (alternativa mayor)",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "a = np.array([10, 12, 9, 15, 11, 14, 13, 8.0])\n"
+                            "b = np.array([12, 11, 13, 18, 10.5, 17, 13, 12.0])\n"
+                            "assert abs(w_mas(a, b) - stats.wilcoxon(b - a, alternative='greater', zero_method='wilcox').statistic) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "valor a mano",
+                        "code": ("assert w_mas([0, 0, 0], [1, -2, 3]) == 4.0"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="d de Cohen y g de Hedges",
+                section_anchor="Tamaño del efecto: d de Cohen",
+                description=(
+                    "Calcula el tamaño del efecto de dos grupos independientes."
+                ),
+                instructions=(
+                    "Implementa `tamano_efecto(x, y)` que devuelva `(d, g)`: d = (x̄ − ȳ)/Sₚ con la desviación combinada Sₚ = √(((n₁ − 1)S₁² + (n₂ − 1)S₂²)/(n₁ + n₂ − 2)), y g = d·(1 − 3/(4(n₁ + n₂) − 9))."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def tamano_efecto(x, y):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    d = (x.mean() - y.mean()) / np.sqrt(x.var(ddof=1) + y.var(ddof=1))\n"
+                    "    return float(d), float(d)\n"
+                ),
+                hints=[
+                    "Sₚ es un promedio ponderado de las varianzas, no su suma.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "d, g = tamano_efecto([5, 7, 6, 8], [3, 4, 5, 4])\n"
+                            "sp = np.sqrt((3 * np.var([5,7,6,8], ddof=1) + 3 * np.var([3,4,5,4], ddof=1)) / 6)\n"
+                            "assert abs(d - 2.5 / sp) < 1e-12 and abs(g - d * (1 - 3 / 23)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 9 · Pruebas χ² y exacta de Fisher",
+        description="Bondad de ajuste con parámetros estimados, independencia en tablas de contingencia, corrección de Yates y prueba exacta de Fisher.",
+        content=(
+            "## Bondad de ajuste\n"
+            "\n"
+            "Con k categorías, frecuencias observadas O₁, ..., Oₖ (total n) y una\n"
+            "hipótesis H₀ que fija las probabilidades p₁, ..., pₖ, las frecuencias\n"
+            "esperadas son Eᵢ = n·pᵢ y el estadístico de Pearson es\n"
+            "\n"
+            "    X² = Σ (Oᵢ − Eᵢ)²/Eᵢ.\n"
+            "\n"
+            "Bajo H₀, X² se aproxima por una χ² con k − 1 grados de libertad (se pierde\n"
+            "uno porque las Oᵢ suman n). Valores grandes indican mal ajuste; la prueba es\n"
+            "de una cola. Ejemplo: 120 lanzamientos de un dado.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "obs = np.array([25, 17, 15, 23, 24, 16])\n"
+            "esp = np.full(6, obs.sum() / 6)\n"
+            "x2 = np.sum((obs - esp) ** 2 / esp)\n"
+            'print("X2 a mano:", round(x2, 4), "| p =", round(stats.chi2.sf(x2, df=5), 4))\n'
+            "res = stats.chisquare(obs, f_exp=esp)\n"
+            'print("scipy:    ", round(res.statistic, 4), "| p =", round(res.pvalue, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "X2 a mano: 5.0 | p = 0.4159\n"
+            "scipy:     5.0 | p = 0.4159\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Prueba de bondad de ajuste.** Calcula X² y su valor p para probabilidades dadas.\n"
+            "\n"
+            "## Grados de libertad cuando se estiman parámetros\n"
+            "\n"
+            "Si las probabilidades de H₀ no están fijas sino que dependen de m parámetros\n"
+            "estimados con los mismos datos, los grados de libertad bajan a k − 1 − m. En\n"
+            "`stats.chisquare` se indica con `ddof=m`. No descontarlos da valores p\n"
+            "demasiado grandes.\n"
+            "\n"
+            "Ejemplo: número de reclamos por día en 200 días. ¿Siguen una Poisson? Se\n"
+            'estima λ con la media (m = 1) y las categorías son 0, 1, 2, 3 y "4 o más"\n'
+            "(la última recoge la cola, para que las probabilidades sumen 1).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "conteos = np.array([0, 1, 2, 3, 4, 5, 6])\n"
+            "dias = np.array([38, 62, 50, 30, 13, 5, 2])\n"
+            "lam = np.sum(conteos * dias) / dias.sum()\n"
+            "obs = np.append(dias[:4], dias[4:].sum())\n"
+            "probs = np.append(stats.poisson.pmf([0, 1, 2, 3], lam), stats.poisson.sf(3, lam))\n"
+            "esp = dias.sum() * probs\n"
+            'print("lambda estimado:", lam)\n'
+            'print("esperadas:", np.round(esp, 2))\n'
+            "bien = stats.chisquare(obs, f_exp=esp, ddof=1)\n"
+            "mal = stats.chisquare(obs, f_exp=esp)\n"
+            'print("con ddof=1: p =", round(bien.pvalue, 4), "| sin descontar: p =", round(mal.pvalue, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "lambda estimado: 1.705\n"
+            "esperadas: [36.35 61.98 52.84 30.03 18.79]\n"
+            "con ddof=1: p = 0.959 | sin descontar: p = 0.9895\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Ajuste a una Poisson con λ estimado.** Agrupa la cola, estima λ y descuenta un grado de libertad.\n"
+            "\n"
+            "## Independencia en una tabla de contingencia\n"
+            "\n"
+            "Para una tabla r × c de frecuencias, H₀: las dos variables son\n"
+            "independientes. Las esperadas bajo H₀ son\n"
+            "\n"
+            "    Eᵢⱼ = (total de la fila i)·(total de la columna j)/n,\n"
+            "\n"
+            "y X² = Σ (Oᵢⱼ − Eᵢⱼ)²/Eᵢⱼ se compara con una χ² de (r − 1)(c − 1) gl.\n"
+            "`stats.chi2_contingency(tabla)` devuelve el estadístico, el valor p, los gl y\n"
+            "las esperadas.\n"
+            "\n"
+            "Trampa: en tablas 2 × 2, `chi2_contingency` aplica por defecto la\n"
+            "**corrección de Yates** (`correction=True`), que da otro estadístico y otro\n"
+            "valor p que la fórmula de Pearson. La V de Cramér (Descriptiva 8) mide la\n"
+            "fuerza de la asociación; la prueba, solo si es distinguible de 0.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "tabla = np.array([[45, 30],\n"
+            "                  [25, 40]])\n"
+            "con_yates = stats.chi2_contingency(tabla)\n"
+            "sin_yates = stats.chi2_contingency(tabla, correction=False)\n"
+            'print("esperadas:\\n", np.round(con_yates.expected_freq, 2))\n'
+            'print("con Yates: X2 =", round(con_yates.statistic, 4), "p =", round(con_yates.pvalue, 4))\n'
+            'print("Pearson:   X2 =", round(sin_yates.statistic, 4), "p =", round(sin_yates.pvalue, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "esperadas:\n"
+            " [[37.5 37.5]\n"
+            " [32.5 32.5]]\n"
+            "con Yates: X2 = 5.6287 p = 0.0177\n"
+            "Pearson:   X2 = 6.4615 p = 0.011\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Frecuencias esperadas bajo independencia.** Calcula la tabla de esperadas con los totales marginales.\n"
+            "\n"
+            "## Esperadas pequeñas y la prueba exacta de Fisher\n"
+            "\n"
+            "La aproximación χ² falla cuando hay esperadas pequeñas; una regla habitual\n"
+            "(Cochran) pide todas las Eᵢⱼ ≥ 1 y al menos el 80 % ≥ 5. En una tabla 2 × 2\n"
+            "con márgenes fijos, la celda superior izquierda tiene, bajo independencia,\n"
+            "distribución **hipergeométrica**, y eso da la **prueba exacta de Fisher**\n"
+            "(`stats.fisher_exact`). Su versión unilateral es una cola de esa\n"
+            "hipergeométrica.\n"
+            "\n"
+            "Ejemplo: 12 pacientes con tratamiento y 10 con placebo; mejoraron 9 y 3.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "tabla = np.array([[9, 3],      # tratamiento: mejora, no mejora\n"
+            "                  [3, 7]])     # placebo\n"
+            'print("esperadas minimas:", np.round(stats.chi2_contingency(tabla).expected_freq.min(), 2))\n'
+            "r = stats.fisher_exact(tabla)\n"
+            'print("Fisher bilateral: p =", round(r.pvalue, 4), "| razon de odds muestral:", round(r.statistic, 2))\n'
+            'print("Fisher unilateral: p =", round(stats.fisher_exact(tabla, alternative="greater").pvalue, 4))\n'
+            "total_mejora, n_trat, N = 12, 12, 22\n"
+            'print("cola hipergeometrica P(X >= 9):", round(stats.hypergeom.sf(8, N, total_mejora, n_trat), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "esperadas minimas: 4.55\n"
+            "Fisher bilateral: p = 0.0836 | razon de odds muestral: 7.0\n"
+            "Fisher unilateral: p = 0.0456\n"
+            "cola hipergeometrica P(X >= 9): 0.0456\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Fisher unilateral con la hipergeométrica.** Calcula el valor p exacto como cola de una hipergeométrica.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar χ² con esperadas pequeñas.** Se usa Fisher (2 × 2) o se agrupan\n"
+            "  categorías.\n"
+            "- **No descontar los parámetros estimados** en la bondad de ajuste.\n"
+            "- **Olvidar que `chi2_contingency` aplica Yates en 2 × 2.**\n"
+            "- **Pasar proporciones o porcentajes en lugar de frecuencias**: X² depende de n.\n"
+            "- **Leer un valor p pequeño como asociación fuerte**: con n grande basta una\n"
+            "  asociación débil. Se reporta la V de Cramér.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Bondad de ajuste: X² con k − 1 − m gl (`chisquare(..., ddof=m)`).\n"
+            "- Independencia: Eᵢⱼ = fila·columna/n; (r − 1)(c − 1) gl.\n"
+            "- 2 × 2: Yates por defecto en scipy; con esperadas pequeñas, Fisher exacta,\n"
+            "  que es una cola hipergeométrica.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Agresti, A. (2013). *Categorical Data Analysis* (3.ª ed.). Wiley, caps. 2 y 3.\n"
+            "- Cochran, W. G. (1954). Some methods for strengthening the common χ² tests.\n"
+            "  *Biometrics*, 10(4), 417–451.\n"
+            "- Fisher, R. A. (1922). On the interpretation of χ² from contingency tables,\n"
+            "  and the calculation of P. *Journal of the Royal Statistical Society*, 85(1),\n"
+            "  87–94.\n"
+            "- Documentación de SciPy 1.12: `chisquare`, `chi2_contingency` y\n"
+            "  `fisher_exact`.\n"
+        ),
+        difficulty="intermediate",
+        category="inferencia",
+        order=80,
+        track="track-9",
+        estimated_duration=35,
+        prerequisites_titles=["Inferencia 8 · Comparar dos grupos"],
+        exercises=[
+            ExerciseTemplate(
+                title="Prueba de bondad de ajuste",
+                section_anchor="Bondad de ajuste",
+                description=("Calcula X² y su valor p para probabilidades dadas."),
+                instructions=(
+                    "Implementa `bondad_ajuste(obs, probs)` que devuelva `(x2, p)` con Eᵢ = n·pᵢ, X² = Σ(Oᵢ − Eᵢ)²/Eᵢ y p = P(χ²ₖ₋₁ ≥ X²)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def bondad_ajuste(obs, probs):\n"
+                    "    obs, probs = np.asarray(obs, float), np.asarray(probs, float)\n"
+                    "    esp = obs.sum() * probs\n"
+                    "    x2 = np.sum((obs - esp) ** 2 / obs)\n"
+                    "    return float(x2), float(stats.chi2.sf(x2, obs.size))\n"
+                ),
+                hints=[
+                    "Se divide entre las esperadas y hay k − 1 grados de libertad.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con chisquare",
+                        "code": (
+                            "from scipy import stats\n"
+                            "obs = [30, 52, 18]\n"
+                            "x2, p = bondad_ajuste(obs, [0.25, 0.5, 0.25])\n"
+                            "r = stats.chisquare(obs, f_exp=[25, 50, 25])\n"
+                            "assert abs(x2 - r.statistic) < 1e-12 and abs(p - r.pvalue) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Ajuste a una Poisson con λ estimado",
+                section_anchor="Grados de libertad cuando se estiman parámetros",
+                description=(
+                    "Agrupa la cola, estima λ y descuenta un grado de libertad."
+                ),
+                instructions=(
+                    'Implementa `ajuste_poisson(conteos, frecuencias, k_max)`: estima λ con la media ponderada, arma las categorías 0, 1, ..., k_max − 1 y "k_max o más" (con probabilidad `stats.poisson.sf(k_max - 1, lam)`), y devuelve `(lam, x2, p)` usando `stats.chisquare(..., ddof=1)`.'
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ajuste_poisson(conteos, frecuencias, k_max):\n"
+                    "    c, f = np.asarray(conteos), np.asarray(frecuencias, float)\n"
+                    "    lam = c.mean()\n"
+                    "    obs = np.array([f[c == k].sum() for k in range(k_max)] + [f[c >= k_max].sum()])\n"
+                    "    probs = np.append(stats.poisson.pmf(np.arange(k_max), lam), stats.poisson.sf(k_max - 1, lam))\n"
+                    "    r = stats.chisquare(obs, f_exp=f.sum() * probs)\n"
+                    "    return float(lam), float(r.statistic), float(r.pvalue)\n"
+                ),
+                hints=[
+                    "λ es la media de los conteos ponderada por las frecuencias.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "from scipy import stats\n"
+                            "lam, x2, p = ajuste_poisson([0, 1, 2, 3, 4, 5, 6], [38, 62, 50, 30, 13, 5, 2], 4)\n"
+                            "assert abs(lam - 341 / 200) < 1e-12 and abs(p - stats.chi2.sf(x2, 3)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Frecuencias esperadas bajo independencia",
+                section_anchor="Independencia en una tabla de contingencia",
+                description=(
+                    "Calcula la tabla de esperadas con los totales marginales."
+                ),
+                instructions=(
+                    "Implementa `esperadas(tabla)` que devuelva el array de Eᵢⱼ = (fila i)(columna j)/n."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def esperadas(tabla):\n"
+                    "    t = np.asarray(tabla, float)\n"
+                    "    return np.full(t.shape, t.mean())\n"
+                ),
+                hints=[
+                    "`np.outer` multiplica cada total de fila por cada total de columna.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con chi2_contingency",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "t = [[12, 5, 9], [7, 14, 3]]\n"
+                            "assert np.allclose(esperadas(t), stats.chi2_contingency(t).expected_freq)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Fisher unilateral con la hipergeométrica",
+                section_anchor="Esperadas pequeñas y la prueba exacta de Fisher",
+                description=(
+                    "Calcula el valor p exacto como cola de una hipergeométrica."
+                ),
+                instructions=(
+                    "Para la tabla 2 × 2 [[a, b], [c, d]], implementa `fisher_mayor(a, b, c, d)` que devuelva P(X ≥ a) con X ~ hipergeométrica de población N = a + b + c + d, K = a + c éxitos y n = a + b extracciones (`stats.hypergeom.sf(a - 1, N, K, n)`)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def fisher_mayor(a, b, c, d):\n"
+                    "    N = a + b + c + d\n"
+                    "    return float(stats.hypergeom.sf(a, N, a + c, a + b))\n"
+                ),
+                hints=[
+                    "P(X ≥ a) = P(X > a − 1).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con fisher_exact",
+                        "code": (
+                            "from scipy import stats\n"
+                            "for t in [(9, 3, 3, 7), (5, 0, 1, 4), (2, 8, 6, 3)]:\n"
+                            "    a, b, c, d = t\n"
+                            "    assert abs(fisher_mayor(*t) - stats.fisher_exact([[a, b], [c, d]], alternative='greater').pvalue) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 10 · Potencia, tamaño de muestra y comparaciones múltiples",
+        description="Potencia exacta con la t no central, tamaño de muestra, resultados no significativos y comparaciones múltiples (Bonferroni, Holm, Benjamini–Hochberg).",
+        content=(
+            "## Potencia exacta de la prueba t con la t no central\n"
+            "\n"
+            "Para dos grupos independientes de tamaño n con datos normales y varianza común\n"
+            "σ², si la diferencia real es μ₁ − μ₂ = δ, el estadístico de Student no tiene\n"
+            "una t central sino una **t no central** con gl = 2n − 2 y parámetro de no\n"
+            "centralidad\n"
+            "\n"
+            "    λ = (δ/σ)·√(n·n/(n + n)) = d·√(n/2),\n"
+            "\n"
+            "donde d = δ/σ es el tamaño del efecto de Cohen. Con c el cuantil 1 − α/2 de la\n"
+            "t central, la potencia bilateral es\n"
+            "\n"
+            "    P(T' > c) + P(T' < −c),   T' ~ t no central(gl, λ),\n"
+            "\n"
+            "que en scipy es `stats.nct.sf(c, gl, lam) + stats.nct.cdf(-c, gl, lam)`.\n"
+            "statsmodels lo calcula con `TTestIndPower().power(...)`. La simulación\n"
+            "comprueba el resultado.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from statsmodels.stats.power import TTestIndPower\n"
+            "\n"
+            "d, n, alfa = 0.5, 20, 0.05\n"
+            "gl, lam = 2 * n - 2, d * np.sqrt(n / 2)\n"
+            "c = stats.t.ppf(1 - alfa / 2, gl)\n"
+            "exacta = stats.nct.sf(c, gl, lam) + stats.nct.cdf(-c, gl, lam)\n"
+            'print("potencia exacta (nct):", round(exacta, 4))\n'
+            'print("statsmodels:", round(TTestIndPower().power(effect_size=d, nobs1=n, alpha=alfa, ratio=1), 4))\n'
+            "rng = np.random.default_rng(14)\n"
+            "x = rng.normal(0.5, 1, size=(40_000, n))\n"
+            "y = rng.normal(0.0, 1, size=(40_000, n))\n"
+            'print("simulada:", round(np.mean(stats.ttest_ind(x, y, axis=1).pvalue < alfa), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "potencia exacta (nct): 0.3379\n"
+            "statsmodels: 0.3379\n"
+            "simulada: 0.3377\n"
+            "```\n"
+            "\n"
+            "Con un efecto mediano (d = 0,5) y 20 personas por grupo, la prueba lo detecta\n"
+            "solo una de cada tres veces.\n"
+            "\n"
+            "**Práctica 1 · Potencia de la t de dos muestras.** Calcula la potencia exacta con la distribución t no central.\n"
+            "\n"
+            "## Tamaño de muestra\n"
+            "\n"
+            "Al planear un estudio se fija el efecto mínimo que vale la pena detectar, α y\n"
+            "la potencia deseada (por convención 0,8), y se despeja n. Como la potencia\n"
+            "crece con n, se busca el menor n entero que la alcanza.\n"
+            "`TTestIndPower().solve_power(effect_size=..., power=..., alpha=...)` devuelve\n"
+            "un n no entero, que se redondea **hacia arriba**.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "from statsmodels.stats.power import TTestIndPower\n"
+            "\n"
+            "analisis = TTestIndPower()\n"
+            "for d in [0.2, 0.5, 0.8]:\n"
+            "    n = analisis.solve_power(effect_size=d, power=0.8, alpha=0.05, ratio=1)\n"
+            '    print(f"d = {d}: n por grupo = {n:.2f} -> {math.ceil(n)}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "d = 0.2: n por grupo = 393.41 -> 394\n"
+            "d = 0.5: n por grupo = 63.77 -> 64\n"
+            "d = 0.8: n por grupo = 25.52 -> 26\n"
+            "```\n"
+            "\n"
+            "El n necesario crece como 1/d²: pasar de d = 0,5 a d = 0,2 lo multiplica por\n"
+            "más de 6 (de 64 a 394), igual que el margen de error de un intervalo\n"
+            "(lección 4) exige 4 veces más datos para reducirse a la mitad.\n"
+            "\n"
+            "**Práctica 2 · Menor n con la potencia deseada.** Busca el menor n entero cuya potencia alcanza la meta.\n"
+            "\n"
+            "## No significativo no quiere decir sin efecto\n"
+            "\n"
+            "Si una prueba con poca potencia no rechaza H₀, el resultado es casi\n"
+            'inevitable aunque el efecto exista. "No se encontró diferencia significativa"\n'
+            'no equivale a "no hay diferencia". Lo que informa es el **intervalo** para la\n'
+            "diferencia: si es ancho, los datos son compatibles con efectos nulos y con\n"
+            "efectos importantes.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(17)\n"
+            "x = rng.normal(103, 10, size=20)       # efecto real: 3 puntos (d = 0.3)\n"
+            "y = rng.normal(100, 10, size=20)\n"
+            "r = stats.ttest_ind(x, y, equal_var=False)\n"
+            "ic = r.confidence_interval()\n"
+            'print("p =", round(r.pvalue, 3))\n'
+            'print("IC 95 % para la diferencia:", round(ic.low, 2), "a", round(ic.high, 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "p = 0.375\n"
+            "IC 95 % para la diferencia: -4.19 a 10.85\n"
+            "```\n"
+            "\n"
+            "El valor p es grande, pero el intervalo va de unos −4 a casi 11 puntos:\n"
+            "incluye el 0 y también diferencias grandes. Con 20 por grupo y d = 0,3, la potencia es apenas 0,15. Para\n"
+            "afirmar que un efecto es despreciable hace falta un intervalo estrecho\n"
+            "alrededor de 0 (o una prueba de equivalencia).\n"
+            "\n"
+            "## Comparaciones múltiples\n"
+            "\n"
+            "Si se hacen m pruebas independientes, todas con H₀ cierta y nivel α, la\n"
+            "probabilidad de al menos un falso positivo (la **tasa de error por familia**,\n"
+            "FWER) es 1 − (1 − α)ᵐ: con m = 20 y α = 0,05 vale 0,64. Tres correcciones\n"
+            "comunes, a partir de los valores p p₁, ..., pₘ:\n"
+            "\n"
+            "- **Bonferroni**: rechazar Hᵢ si pᵢ ≤ α/m. Controla la FWER siempre.\n"
+            "- **Holm**: ordenar p₍₁₎ ≤ ... ≤ p₍ₘ₎ y rechazar mientras\n"
+            "  p₍ⱼ₎ ≤ α/(m − j + 1); al primer fallo, parar. También controla la FWER y\n"
+            "  rechaza al menos lo mismo que Bonferroni.\n"
+            "- **Benjamini–Hochberg**: buscar el mayor k con p₍ₖ₎ ≤ (k/m)·q y rechazar las\n"
+            "  k hipótesis con los valores p más pequeños. Controla la **tasa de falsos\n"
+            "  descubrimientos** (FDR), la proporción esperada de rechazos falsos, con\n"
+            "  pruebas independientes.\n"
+            "\n"
+            'En statsmodels: `multipletests(p, alpha=0.05, method="bonferroni" | "holm" |\n'
+            '"fdr_bh")`, que devuelve qué hipótesis se rechazan y los valores p ajustados.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from statsmodels.stats.multitest import multipletests\n"
+            "\n"
+            "p = np.array([0.001, 0.008, 0.012, 0.030, 0.041, 0.20, 0.47, 0.81])\n"
+            'for metodo in ["bonferroni", "holm", "fdr_bh"]:\n'
+            "    rechaza, p_aj, _, _ = multipletests(p, alpha=0.05, method=metodo)\n"
+            '    print(f"{metodo:<11} rechaza {rechaza.sum()}: {np.round(p_aj, 3)}")\n'
+            'print("FWER con 20 pruebas independientes:", round(1 - 0.95 ** 20, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "bonferroni  rechaza 1: [0.008 0.064 0.096 0.24  0.328 1.    1.    1.   ]\n"
+            "holm        rechaza 1: [0.008 0.056 0.072 0.15  0.164 0.6   0.94  0.94 ]\n"
+            "fdr_bh      rechaza 3: [0.008 0.032 0.032 0.06  0.066 0.267 0.537 0.81 ]\n"
+            "FWER con 20 pruebas independientes: 0.6415\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Benjamini–Hochberg desde cero.** Decide qué hipótesis rechazar controlando la FDR.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            '- **Calcular la potencia después del estudio con el efecto observado** ("potencia\n'
+            '  post hoc"): es una función del valor p y no agrega información.\n'
+            "- **Interpretar un resultado no significativo como prueba de que no hay\n"
+            "  efecto.**\n"
+            "- **Hacer muchas pruebas y reportar solo las significativas** sin corregir.\n"
+            "- **Confundir FWER y FDR**: Benjamini–Hochberg tolera algunos falsos positivos\n"
+            "  a cambio de más potencia.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Potencia exacta de la t: distribución t no central con λ = d·√(n/2).\n"
+            "- n por grupo: menor entero que alcanza la potencia; d = 0,5 y potencia 0,8\n"
+            "  piden 64 por grupo.\n"
+            "- Un no rechazo con poca potencia es poco informativo: se mira el intervalo.\n"
+            "- m pruebas: Bonferroni y Holm controlan la FWER; Benjamini–Hochberg, la FDR.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences*\n"
+            "  (2.ª ed.). Lawrence Erlbaum.\n"
+            "- Holm, S. (1979). A simple sequentially rejective multiple test procedure.\n"
+            "  *Scandinavian Journal of Statistics*, 6(2), 65–70.\n"
+            "- Benjamini, Y. y Hochberg, Y. (1995). Controlling the false discovery rate: a\n"
+            "  practical and powerful approach to multiple testing. *Journal of the Royal\n"
+            "  Statistical Society, Series B*, 57(1), 289–300.\n"
+            "- Hoenig, J. M. y Heisey, D. M. (2001). The abuse of power: the pervasive\n"
+            "  fallacy of power calculations for data analysis. *The American\n"
+            "  Statistician*, 55(1), 19–24.\n"
+            "- Documentación de statsmodels 0.14: `TTestIndPower` y `multipletests`.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=81,
+        track="track-9",
+        estimated_duration=30,
+        prerequisites_titles=["Inferencia 9 · Pruebas χ² y exacta de Fisher"],
+        exercises=[
+            ExerciseTemplate(
+                title="Potencia de la t de dos muestras",
+                section_anchor="Potencia exacta de la prueba t con la t no central",
+                description=(
+                    "Calcula la potencia exacta con la distribución t no central."
+                ),
+                instructions=(
+                    "Implementa `potencia_t_dos(d, n, alfa=0.05)` para dos grupos de tamaño n: gl = 2n − 2, λ = d·√(n/2), c = `stats.t.ppf(1 - alfa/2, gl)` y potencia = `stats.nct.sf(c, gl, lam) + stats.nct.cdf(-c, gl, lam)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def potencia_t_dos(d, n, alfa=0.05):\n"
+                    "    z = stats.norm.ppf(1 - alfa / 2)\n"
+                    "    return float(stats.norm.sf(z - d * np.sqrt(n)))\n"
+                ),
+                hints=[
+                    "Con n por grupo, √(n₁n₂/(n₁ + n₂)) = √(n/2).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "from statsmodels.stats.power import TTestIndPower\n"
+                            "for d, n in [(0.5, 20), (0.3, 50), (1.0, 8)]:\n"
+                            "    assert abs(potencia_t_dos(d, n) - TTestIndPower().power(effect_size=d, nobs1=n, alpha=0.05, ratio=1)) < 1e-6"
+                        ),
+                    },
+                    {
+                        "name": "sin efecto vale α",
+                        "code": (
+                            "assert abs(potencia_t_dos(0, 15, 0.05) - 0.05) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Menor n con la potencia deseada",
+                section_anchor="Tamaño de muestra",
+                description=("Busca el menor n entero cuya potencia alcanza la meta."),
+                instructions=(
+                    "Implementa `n_por_grupo(d, potencia=0.8, alfa=0.05)` que devuelva el menor entero n ≥ 2 tal que la potencia exacta de la t de dos muestras (con `stats.nct`, como en la sección anterior) sea al menos `potencia`."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def n_por_grupo(d, potencia=0.8, alfa=0.05):\n"
+                    "    z = stats.norm.ppf(1 - alfa / 2) + stats.norm.ppf(potencia)\n"
+                    "    return math.ceil((z / d) ** 2)\n"
+                ),
+                hints=[
+                    "Recorre n = 2, 3, ... hasta que la potencia alcance la meta.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {"name": "d = 0,5", "code": ("assert n_por_grupo(0.5) == 64")},
+                    {
+                        "name": "coincide con solve_power redondeado",
+                        "code": (
+                            "import math\n"
+                            "from statsmodels.stats.power import TTestIndPower\n"
+                            "for d in [0.8, 0.35]:\n"
+                            "    assert n_por_grupo(d) == math.ceil(TTestIndPower().solve_power(effect_size=d, power=0.8, alpha=0.05, ratio=1))"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Benjamini–Hochberg desde cero",
+                section_anchor="Comparaciones múltiples",
+                description=("Decide qué hipótesis rechazar controlando la FDR."),
+                instructions=(
+                    "Implementa `bh_rechazos(p, q=0.05)` que devuelva un array booleano (en el orden original de `p`) con `True` en las hipótesis rechazadas por Benjamini–Hochberg: ordena los valores p, busca el mayor k con p₍ₖ₎ ≤ k·q/m y rechaza las k primeras en ese orden."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def bh_rechazos(p, q=0.05):\n"
+                    "    p = np.asarray(p, float)\n"
+                    "    return p <= q / p.size\n"
+                ),
+                hints=[
+                    "El criterio es el mayor k que cumple, aunque algún k menor no cumpla.",
+                ],
+                difficulty="medium",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "coincide con multipletests",
+                        "code": (
+                            "import numpy as np\n"
+                            "from statsmodels.stats.multitest import multipletests\n"
+                            "p = [0.041, 0.001, 0.20, 0.012, 0.81, 0.030, 0.008, 0.47]\n"
+                            "assert np.array_equal(bh_rechazos(p), multipletests(p, alpha=0.05, method='fdr_bh')[0])"
+                        ),
+                    },
+                    {
+                        "name": "salto hacia atrás",
+                        "code": (
+                            "import numpy as np\n"
+                            "from statsmodels.stats.multitest import multipletests\n"
+                            "p = [0.01, 0.03, 0.031, 0.04]\n"
+                            "assert np.array_equal(bh_rechazos(p), multipletests(p, alpha=0.05, method='fdr_bh')[0]) and bh_rechazos(p).all()"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 11 · ANOVA y Kruskal–Wallis",
+        description="ANOVA de una vía, η², Levene y Shapiro con sus trampas, Tukey HSD, Kruskal–Wallis y épsilon cuadrado.",
+        content=(
+            "## ANOVA de una vía\n"
+            "\n"
+            "Para comparar las medias de k grupos, hacer todas las pruebas t por pares\n"
+            "infla el error tipo I (lección 10). El **análisis de varianza** (ANOVA)\n"
+            "contrasta H₀: μ₁ = ... = μₖ con una sola prueba. Con N datos en total, media\n"
+            "general x̄ y medias de grupo x̄ⱼ con nⱼ datos, la variabilidad total se\n"
+            "descompone:\n"
+            "\n"
+            "    SST = Σ(xᵢⱼ − x̄)² = SSB + SSW,\n"
+            "    SSB = Σ nⱼ(x̄ⱼ − x̄)²   (entre grupos),\n"
+            "    SSW = ΣΣ (xᵢⱼ − x̄ⱼ)²  (dentro de los grupos).\n"
+            "\n"
+            "El estadístico F = [SSB/(k − 1)] / [SSW/(N − k)] tiene, bajo H₀ y con datos\n"
+            "normales de varianza común, distribución F con (k − 1, N − k) gl. El cociente\n"
+            "**η² = SSB/SST** mide qué fracción de la variabilidad explican los grupos.\n"
+            "\n"
+            "Ejemplo: altura (cm) de plantas con tres fertilizantes.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a = np.array([20.1, 22.4, 19.8, 21.5, 23.0, 20.7, 22.1])     # fertilizante A\n"
+            "b = np.array([23.5, 24.8, 22.9, 25.6, 24.1, 23.8, 25.0])     # fertilizante B\n"
+            "c = np.array([21.0, 22.2, 20.5, 23.1, 21.8, 22.6, 21.4])     # fertilizante C\n"
+            "\n"
+            "grupos = [a, b, c]\n"
+            "todos = np.concatenate(grupos)\n"
+            "N, k = todos.size, len(grupos)\n"
+            "ssb = sum(g.size * (g.mean() - todos.mean()) ** 2 for g in grupos)\n"
+            "ssw = sum(((g - g.mean()) ** 2).sum() for g in grupos)\n"
+            "F = (ssb / (k - 1)) / (ssw / (N - k))\n"
+            'print("F a mano:", round(F, 4), "| p =", f"{stats.f.sf(F, k - 1, N - k):.3e}")\n'
+            "r = stats.f_oneway(a, b, c)\n"
+            'print("f_oneway:", round(r.statistic, 4), "| p =", f"{r.pvalue:.3e}")\n'
+            'print("eta cuadrado:", round(ssb / (ssb + ssw), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "F a mano: 15.8521 | p = 1.071e-04\n"
+            "f_oneway: 15.8521 | p = 1.071e-04\n"
+            "eta cuadrado: 0.6379\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · ANOVA de una vía a mano.** Calcula F, su valor p y η².\n"
+            "\n"
+            "## Supuestos: varianzas iguales y normalidad\n"
+            "\n"
+            "El ANOVA clásico supone independencia, normalidad dentro de cada grupo y la\n"
+            "misma varianza en todos. Dos pruebas se usan para revisarlo, y las dos tienen\n"
+            "trampas:\n"
+            "\n"
+            "- **Levene** (`stats.levene`): H₀: varianzas iguales. Por defecto scipy usa\n"
+            '  `center="median"` (la variante de Brown–Forsythe, más robusta). Si las\n'
+            '  varianzas difieren, el ANOVA de Welch (`anova_oneway(..., use_var="unequal")`\n'
+            "  de statsmodels) no las supone iguales.\n"
+            "- **Shapiro–Wilk** (`stats.shapiro`): H₀: los datos son normales. Con n grande\n"
+            "  rechaza desviaciones mínimas, que no afectan al ANOVA; con n pequeño casi no\n"
+            "  tiene potencia. Un gráfico Q-Q de los residuos dice más.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from statsmodels.stats.oneway import anova_oneway\n"
+            "\n"
+            "a = np.array([20.1, 22.4, 19.8, 21.5, 23.0, 20.7, 22.1])     # fertilizante A\n"
+            "b = np.array([23.5, 24.8, 22.9, 25.6, 24.1, 23.8, 25.0])     # fertilizante B\n"
+            "c = np.array([21.0, 22.2, 20.5, 23.1, 21.8, 22.6, 21.4])     # fertilizante C\n"
+            "\n"
+            'print("Levene: p =", round(stats.levene(a, b, c).pvalue, 4))\n'
+            'print("ANOVA de Welch: p =", f"{anova_oneway([a, b, c], use_var=\'unequal\').pvalue:.3e}")\n'
+            "rng = np.random.default_rng(16)\n"
+            "for n in [30, 5000]:\n"
+            "    datos = rng.standard_t(df=10, size=n)\n"
+            '    print(f"Shapiro con datos t de 10 gl y n = {n}: p = {stats.shapiro(datos).pvalue:.3g}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Levene: p = 0.5862\n"
+            "ANOVA de Welch: p = 4.198e-04\n"
+            "Shapiro con datos t de 10 gl y n = 30: p = 0.31\n"
+            "Shapiro con datos t de 10 gl y n = 5000: p = 2.21e-09\n"
+            "```\n"
+            "\n"
+            "Es la misma distribución, una t de 10 gl (simétrica, con exceso de curtosis\n"
+            "6/(10 − 4) = 1). Con 30 datos Shapiro no la distingue de una normal; con 5000\n"
+            "la rechaza con un valor p minúsculo. El veredicto cambia con n, no con la\n"
+            "forma. Rechazar normalidad no es motivo automático para abandonar el ANOVA,\n"
+            "que con grupos grandes y balanceados es robusto a desviaciones moderadas.\n"
+            "\n"
+            "**Práctica 2 · Levene de Brown–Forsythe a mano.** La prueba de Levene con mediana es un ANOVA de las desviaciones absolutas.\n"
+            "\n"
+            "## Comparaciones por pares: Tukey HSD\n"
+            "\n"
+            "Si el ANOVA rechaza H₀, la pregunta siguiente es **qué** pares difieren. El\n"
+            "método de **Tukey HSD** compara todos los pares controlando la FWER, con la\n"
+            "distribución del rango estudentizado. `stats.tukey_hsd(a, b, c)` devuelve una\n"
+            "matriz de valores p ajustados y, con `confidence_interval()`, los intervalos\n"
+            "simultáneos para cada diferencia.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a = np.array([20.1, 22.4, 19.8, 21.5, 23.0, 20.7, 22.1])     # fertilizante A\n"
+            "b = np.array([23.5, 24.8, 22.9, 25.6, 24.1, 23.8, 25.0])     # fertilizante B\n"
+            "c = np.array([21.0, 22.2, 20.5, 23.1, 21.8, 22.6, 21.4])     # fertilizante C\n"
+            "\n"
+            "r = stats.tukey_hsd(a, b, c)\n"
+            "ic = r.confidence_interval(confidence_level=0.95)\n"
+            'nombres = ["A", "B", "C"]\n'
+            "for i in range(3):\n"
+            "    for j in range(i + 1, 3):\n"
+            '        print(f"{nombres[i]} - {nombres[j]}: diferencia {r.statistic[i, j]:6.3f}   "\n'
+            '              f"p = {r.pvalue[i, j]:.4f}   IC: ({ic.low[i, j]:.2f}, {ic.high[i, j]:.2f})")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "A - B: diferencia -2.871   p = 0.0002   IC: (-4.28, -1.47)\n"
+            "A - C: diferencia -0.429   p = 0.7204   IC: (-1.83, 0.98)\n"
+            "B - C: diferencia  2.443   p = 0.0009   IC: (1.04, 3.85)\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Pares significativos con Tukey.** Lista los pares de grupos cuya diferencia es significativa.\n"
+            "\n"
+            "## Kruskal–Wallis y épsilon cuadrado\n"
+            "\n"
+            "La prueba de **Kruskal–Wallis** (`stats.kruskal`) es la versión por rangos del\n"
+            "ANOVA y generaliza Mann–Whitney a k grupos: ordena todos los datos juntos y\n"
+            "compara los rangos promedio de los grupos. Contrasta H₀: las k distribuciones\n"
+            "son iguales; igual que Mann–Whitney, solo es una prueba de medianas si las\n"
+            "distribuciones tienen la misma forma.\n"
+            "\n"
+            "Su estadístico H se compara con una χ² de k − 1 gl. Un tamaño del efecto\n"
+            "asociado es **épsilon cuadrado**:\n"
+            "\n"
+            "    ε² = H / ((n² − 1)/(n + 1)) = H/(n − 1),\n"
+            "\n"
+            "con n el total de datos; va de 0 a 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a = np.array([20.1, 22.4, 19.8, 21.5, 23.0, 20.7, 22.1])     # fertilizante A\n"
+            "b = np.array([23.5, 24.8, 22.9, 25.6, 24.1, 23.8, 25.0])     # fertilizante B\n"
+            "c = np.array([21.0, 22.2, 20.5, 23.1, 21.8, 22.6, 21.4])     # fertilizante C\n"
+            "\n"
+            "r = stats.kruskal(a, b, c)\n"
+            "n = a.size + b.size + c.size\n"
+            'print("H =", round(r.statistic, 4), "| p =", round(r.pvalue, 5))\n'
+            'print("epsilon cuadrado:", round(r.statistic / (n - 1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "H = 12.5195 | p = 0.00191\n"
+            "epsilon cuadrado: 0.626\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Épsilon cuadrado de Kruskal–Wallis.** Calcula el tamaño del efecto a partir de H.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Hacer todas las pruebas t por pares en lugar de un ANOVA y Tukey.**\n"
+            "- **Decidir por Shapiro con n grande** que el ANOVA no sirve.\n"
+            "- **Concluir del ANOVA que todos los grupos difieren**: solo dice que no todos\n"
+            "  son iguales.\n"
+            "- **Reportar Kruskal–Wallis como prueba de medianas** sin el supuesto de igual\n"
+            "  forma.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- SST = SSB + SSW; F = [SSB/(k − 1)]/[SSW/(N − k)]; η² = SSB/SST.\n"
+            "- Levene para varianzas; ANOVA de Welch si difieren.\n"
+            "- Tukey HSD: todos los pares con la FWER controlada.\n"
+            "- Kruskal–Wallis: por rangos; ε² = H/(n − 1).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Montgomery, D. C. (2017). *Design and Analysis of Experiments* (9.ª ed.).\n"
+            "  Wiley, cap. 3.\n"
+            "- Kruskal, W. H. y Wallis, W. A. (1952). Use of ranks in one-criterion variance\n"
+            "  analysis. *Journal of the American Statistical Association*, 47(260),\n"
+            "  583–621.\n"
+            "- Tukey, J. W. (1949). Comparing individual means in the analysis of variance.\n"
+            "  *Biometrics*, 5(2), 99–114.\n"
+            "- Tomczak, M. y Tomczak, E. (2014). The need to report effect size estimates\n"
+            "  revisited. *Trends in Sport Sciences*, 1(21), 19–25.\n"
+            "- Documentación de SciPy 1.12: `f_oneway`, `levene`, `tukey_hsd`, `kruskal`.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=82,
+        track="track-9",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Inferencia 10 · Potencia, tamaño de muestra y comparaciones múltiples"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="ANOVA de una vía a mano",
+                section_anchor="ANOVA de una vía",
+                description=("Calcula F, su valor p y η²."),
+                instructions=(
+                    "Implementa `anova(grupos)` (una lista de arrays) que devuelva `(F, p, eta2)` con las fórmulas de SSB y SSW, p = P(F(k − 1, N − k) ≥ F) y η² = SSB/(SSB + SSW)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def anova(grupos):\n"
+                    "    grupos = [np.asarray(g, float) for g in grupos]\n"
+                    "    medias = np.array([g.mean() for g in grupos])\n"
+                    "    F = medias.var() / np.mean([g.var() for g in grupos])\n"
+                    "    return float(F), float(stats.f.sf(F, len(grupos) - 1, 10)), 0.0\n"
+                ),
+                hints=[
+                    "Los grupos pueden tener tamaños distintos: SSB se pondera por nⱼ.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con f_oneway (tamaños distintos)",
+                        "code": (
+                            "from scipy import stats\n"
+                            "g = [[4.1, 5.2, 3.9, 4.8], [5.9, 6.3, 5.1, 6.8, 6.0], [4.9, 5.5, 5.0]]\n"
+                            "F, p, e = anova(g)\n"
+                            "r = stats.f_oneway(*g)\n"
+                            "assert abs(F - r.statistic) < 1e-10 and abs(p - r.pvalue) < 1e-12 and 0 < e < 1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Levene de Brown–Forsythe a mano",
+                section_anchor="Supuestos: varianzas iguales y normalidad",
+                description=(
+                    "La prueba de Levene con mediana es un ANOVA de las desviaciones absolutas."
+                ),
+                instructions=(
+                    "Implementa `brown_forsythe(grupos)` que, para cada grupo, calcule |xᵢⱼ − mediana del grupo j| y devuelva el valor p de `stats.f_oneway` aplicado a esas desviaciones. Debe coincidir con `stats.levene(*grupos)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def brown_forsythe(grupos):\n"
+                    "    return float(stats.f_oneway(*grupos).pvalue)\n"
+                ),
+                hints=[
+                    "Se compara la dispersión, no los niveles: primero las desviaciones.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con levene",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "rng = np.random.default_rng(9)\n"
+                            "g = [rng.normal(0, 1, 12), rng.normal(3, 2.5, 15), rng.normal(1, 1, 10)]\n"
+                            "assert abs(brown_forsythe(g) - stats.levene(*g).pvalue) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Pares significativos con Tukey",
+                section_anchor="Comparaciones por pares: Tukey HSD",
+                description=(
+                    "Lista los pares de grupos cuya diferencia es significativa."
+                ),
+                instructions=(
+                    "Implementa `pares_tukey(grupos, nombres, alfa=0.05)` que use `stats.tukey_hsd(*grupos)` y devuelva la lista de tuplas `(nombre_i, nombre_j)` con i < j y valor p ajustado menor que alfa, en orden de i y luego j."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def pares_tukey(grupos, nombres, alfa=0.05):\n"
+                    "    pares = []\n"
+                    "    for i in range(len(grupos)):\n"
+                    "        for j in range(i + 1, len(grupos)):\n"
+                    "            if stats.ttest_ind(grupos[i], grupos[j]).pvalue < alfa:\n"
+                    "                pares.append((nombres[i], nombres[j]))\n"
+                    "    return pares\n"
+                ),
+                hints=[
+                    "Las pruebas t sin ajustar no controlan la FWER.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo con un par límite",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(3)\n"
+                            "g = [rng.normal(10, 1, 8), rng.normal(10.9, 1, 8), rng.normal(12, 1, 8), rng.normal(10.2, 1, 8)]\n"
+                            "from scipy import stats\n"
+                            "r = stats.tukey_hsd(*g)\n"
+                            "esperado = [(n1, n2) for i, n1 in enumerate('wxyz') for j, n2 in enumerate('wxyz') if i < j and r.pvalue[i, j] < 0.05]\n"
+                            "assert pares_tukey(g, list('wxyz')) == esperado and len(esperado) >= 1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Épsilon cuadrado de Kruskal–Wallis",
+                section_anchor="Kruskal–Wallis y épsilon cuadrado",
+                description=("Calcula el tamaño del efecto a partir de H."),
+                instructions=(
+                    "Implementa `kruskal_con_efecto(grupos)` que devuelva `(H, p, eps2)` con `stats.kruskal(*grupos)` y ε² = H/(n − 1), n = total de datos."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def kruskal_con_efecto(grupos):\n"
+                    "    r = stats.kruskal(*grupos)\n"
+                    "    return float(r.statistic), float(r.pvalue), float(r.statistic / len(grupos))\n"
+                ),
+                hints=[
+                    "n es el total de datos, no el número de grupos.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "from scipy import stats\n"
+                            "g = [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10, 11, 12]]\n"
+                            "H, p, e = kruskal_con_efecto(g)\n"
+                            "assert abs(e - stats.kruskal(*g).statistic / 11) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "separación total da ε² cerca de 1",
+                        "code": (
+                            "H, p, e = kruskal_con_efecto([[1, 2, 3, 4], [5, 6, 7], [8, 9, 10, 11, 12]])\n"
+                            "assert e > 0.8"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 12 · Bootstrap",
+        description="Principio de sustitución, error estándar e intervalos bootstrap (percentil y BCa), cobertura con muestras pequeñas y cuándo falla.",
+        content=(
+            "## El principio de sustitución\n"
+            "\n"
+            "La distribución muestral de un estimador depende de la población F, que no se\n"
+            "conoce. El **bootstrap** (Efron, 1979) la aproxima reemplazando F por la\n"
+            "**distribución empírica** F̂ₙ, que asigna probabilidad 1/n a cada dato. Tomar\n"
+            "una muestra de F̂ₙ es tomar n datos **con reemplazo** de la muestra original.\n"
+            "\n"
+            "Receta para el error estándar de un estadístico T (la mediana, un cociente,\n"
+            "una correlación...):\n"
+            "\n"
+            "1. Generar B muestras bootstrap x*¹, ..., x*ᴮ, cada una de n datos con\n"
+            "   reemplazo.\n"
+            "2. Calcular T en cada una: T*¹, ..., T*ᴮ.\n"
+            "3. El error estándar bootstrap es la desviación estándar de los T*.\n"
+            "\n"
+            "Sirve justo cuando no hay fórmula, como para la mediana.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "# tiempos de reparacion (horas) de 25 equipos: datos asimetricos\n"
+            "x = np.array([1.2, 0.8, 3.5, 2.1, 0.5, 7.9, 1.6, 2.8, 0.9, 4.4, 1.1, 0.7, 2.3,\n"
+            "              5.6, 1.4, 0.6, 3.1, 1.9, 12.4, 0.4, 2.6, 1.0, 1.8, 6.2, 1.3])\n"
+            "\n"
+            "rng = np.random.default_rng(20)\n"
+            "B = 5000\n"
+            "idx = rng.integers(0, x.size, size=(B, x.size))\n"
+            "medianas = np.median(x[idx], axis=1)\n"
+            'print("mediana:", np.median(x))\n'
+            'print("error estandar bootstrap de la mediana:", round(medianas.std(ddof=1), 4))\n'
+            'print("error estandar de la media (s/sqrt(n)):", round(x.std(ddof=1) / np.sqrt(x.size), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "mediana: 1.8\n"
+            "error estandar bootstrap de la mediana: 0.4237\n"
+            "error estandar de la media (s/sqrt(n)): 0.5559\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Error estándar bootstrap.** Remuestrea con reemplazo y calcula la desviación de las réplicas.\n"
+            "\n"
+            "## Intervalos bootstrap: percentil y BCa\n"
+            "\n"
+            "El **intervalo percentil** del 95 % toma los cuantiles 0,025 y 0,975 de las\n"
+            "réplicas T*. Funciona bien si la distribución de T es aproximadamente simétrica\n"
+            "y sin sesgo. El intervalo **BCa** (corregido por sesgo y acelerado) ajusta los\n"
+            'cuantiles que se toman según el sesgo de las réplicas y una "aceleración"\n'
+            "calculada con jackknife; corrige la asimetría y tiene mejor cobertura.\n"
+            "\n"
+            "`stats.bootstrap((x,), estadistico, method=...)` calcula ambos; el método por\n"
+            'defecto es `"BCa"`. Los datos se pasan como **tupla** de muestras.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "# tiempos de reparacion (horas) de 25 equipos: datos asimetricos\n"
+            "x = np.array([1.2, 0.8, 3.5, 2.1, 0.5, 7.9, 1.6, 2.8, 0.9, 4.4, 1.1, 0.7, 2.3,\n"
+            "              5.6, 1.4, 0.6, 3.1, 1.9, 12.4, 0.4, 2.6, 1.0, 1.8, 6.2, 1.3])\n"
+            "\n"
+            'for metodo in ["percentile", "BCa"]:\n'
+            "    r = stats.bootstrap((x,), np.median, n_resamples=4999, method=metodo,\n"
+            "                        random_state=np.random.default_rng(21))\n"
+            "    ic = r.confidence_interval\n"
+            '    print(f"{metodo:<10} IC 95 % para la mediana: ({ic.low:.3f}, {ic.high:.3f})  ee = {r.standard_error:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "percentile IC 95 % para la mediana: (1.100, 2.610)  ee = 0.4161\n"
+            "BCa        IC 95 % para la mediana: (1.100, 2.800)  ee = 0.4161\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Intervalo BCa con scipy.** Calcula un intervalo bootstrap BCa para cualquier estadístico.\n"
+            "\n"
+            "## Cobertura: bootstrap contra el intervalo t con datos asimétricos\n"
+            "\n"
+            "El bootstrap no hace milagros con muestras pequeñas: las réplicas solo pueden\n"
+            "mostrar lo que hay en la muestra. La simulación compara, para la media de una\n"
+            "población exponencial con n = 20, la cobertura del intervalo t y la del\n"
+            "percentil bootstrap (con B = 999 para que corra rápido).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(22)\n"
+            "R, n, B = 1000, 20, 999\n"
+            "cubre_t = cubre_p = 0\n"
+            "for _ in range(R):\n"
+            "    x = rng.exponential(1.0, size=n)\n"
+            "    m, ee = x.mean(), x.std(ddof=1) / np.sqrt(n)\n"
+            "    c = stats.t.ppf(0.975, n - 1)\n"
+            "    cubre_t += (m - c * ee <= 1.0 <= m + c * ee)\n"
+            "    medias = x[rng.integers(0, n, size=(B, n))].mean(axis=1)\n"
+            "    bajo, alto = np.quantile(medias, [0.025, 0.975])\n"
+            "    cubre_p += (bajo <= 1.0 <= alto)\n"
+            'print("cobertura del intervalo t:", cubre_t / R)\n'
+            'print("cobertura del percentil bootstrap:", cubre_p / R)\n'
+            'print("error de Monte Carlo aproximado:", round(np.sqrt(0.95 * 0.05 / R), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "cobertura del intervalo t: 0.929\n"
+            "cobertura del percentil bootstrap: 0.911\n"
+            "error de Monte Carlo aproximado: 0.0069\n"
+            "```\n"
+            "\n"
+            "Los dos quedan por debajo del 95 %, y el percentil no mejora al t con 20\n"
+            "datos: ambos dependen de que la muestra refleje la cola larga de la población.\n"
+            "Con n más grande los dos se acercan al nivel nominal.\n"
+            "\n"
+            "## Cuándo falla el bootstrap: el máximo de una muestra\n"
+            "\n"
+            'El bootstrap necesita que el estadístico dependa "suavemente" de F. El máximo\n'
+            "de una Uniforme(0, θ) no cumple: en una muestra bootstrap, el dato más grande\n"
+            "de la muestra original aparece al menos una vez con probabilidad\n"
+            "\n"
+            "    1 − (1 − 1/n)ⁿ → 1 − 1/e ≈ 0,632,\n"
+            "\n"
+            "así que T* = max(x) con probabilidad cercana a 0,632, sin importar n. Además,\n"
+            "todas las réplicas son ≤ max(x) < θ: el intervalo percentil **nunca** contiene\n"
+            "a θ. Su cobertura es 0.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(23)\n"
+            "x = rng.uniform(0, 10, size=50)\n"
+            "maxs = x[rng.integers(0, 50, size=(10_000, 50))].max(axis=1)\n"
+            'print("proporcion de replicas iguales al maximo:", np.mean(maxs == x.max()))\n'
+            'print("1 - (1 - 1/50)**50 =", round(1 - (1 - 1 / 50) ** 50, 4))\n'
+            'print("IC percentil:", np.round(np.quantile(maxs, [0.025, 0.975]), 3), "| theta = 10")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "proporcion de replicas iguales al maximo: 0.6417\n"
+            "1 - (1 - 1/50)**50 = 0.6358\n"
+            "IC percentil: [8.592 9.717] | theta = 10\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de repetir el máximo.** Calcula la probabilidad de que una réplica bootstrap contenga el máximo original.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Remuestrear sin reemplazo**: eso es una permutación, no un bootstrap.\n"
+            "- **Creer que el bootstrap funciona con cualquier estadístico**: falla con\n"
+            "  extremos como el máximo.\n"
+            "- **Esperar que el bootstrap arregle una muestra pequeña**: no inventa la cola\n"
+            "  que la muestra no vio.\n"
+            "- **Pasar `x` en lugar de `(x,)` a `stats.bootstrap`.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Bootstrap: remuestrear n datos con reemplazo y recalcular el estadístico.\n"
+            "- Error estándar: desviación de las réplicas.\n"
+            "- Intervalos: percentil (cuantiles de las réplicas) y BCa (corrige sesgo y\n"
+            "  asimetría; el que usa scipy por defecto).\n"
+            "- Falla con estadísticos no suaves, como el máximo de una uniforme.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Efron, B. (1979). Bootstrap methods: another look at the jackknife. *The\n"
+            "  Annals of Statistics*, 7(1), 1–26.\n"
+            "- Efron, B. y Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*.\n"
+            "  Chapman & Hall, caps. 6, 13 y 14.\n"
+            "- Davison, A. C. y Hinkley, D. V. (1997). *Bootstrap Methods and their\n"
+            "  Application*. Cambridge University Press.\n"
+            "- Hesterberg, T. C. (2015). What teachers should know about the bootstrap.\n"
+            "  *The American Statistician*, 69(4), 371–386.\n"
+            "- Documentación de SciPy 1.12: `scipy.stats.bootstrap`.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=83,
+        track="track-9",
+        estimated_duration=30,
+        prerequisites_titles=["Inferencia 11 · ANOVA y Kruskal–Wallis"],
+        exercises=[
+            ExerciseTemplate(
+                title="Error estándar bootstrap",
+                section_anchor="El principio de sustitución",
+                description=(
+                    "Remuestrea con reemplazo y calcula la desviación de las réplicas."
+                ),
+                instructions=(
+                    "Implementa `ee_bootstrap(x, estadistico, B, semilla)` que genere los índices con `np.random.default_rng(semilla).integers(0, n, size=(B, n))`, aplique `estadistico` a cada fila de `x[idx]` y devuelva la desviación estándar (ddof=1) de las B réplicas."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def ee_bootstrap(x, estadistico, B, semilla):\n"
+                    "    x = np.asarray(x, float)\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    idx = rng.permutation(x.size)\n"
+                    "    return float(np.std([estadistico(x[idx])], ddof=0))\n"
+                ),
+                hints=[
+                    "Una permutación no es una muestra con reemplazo.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media: cerca de s·√((n − 1)/n)/√n",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.random.default_rng(4).normal(0, 3, 40)\n"
+                            "e = ee_bootstrap(x, np.mean, 20000, 5)\n"
+                            "teo = x.std(ddof=0) / np.sqrt(40)\n"
+                            "assert abs(e - teo) < 0.03 * teo"
+                        ),
+                    },
+                    {
+                        "name": "reproducible",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = [3, 1, 4, 1, 5, 9, 2, 6]\n"
+                            "assert ee_bootstrap(x, np.median, 500, 1) == ee_bootstrap(x, np.median, 500, 1)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo BCa con scipy",
+                section_anchor="Intervalos bootstrap: percentil y BCa",
+                description=(
+                    "Calcula un intervalo bootstrap BCa para cualquier estadístico."
+                ),
+                instructions=(
+                    "Implementa `ic_bca(x, estadistico, nivel=0.95, B=2999, semilla=0)` que llame `stats.bootstrap((x,), estadistico, n_resamples=B, confidence_level=nivel, method='BCa', random_state=np.random.default_rng(semilla))` y devuelva `(bajo, alto)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def ic_bca(x, estadistico, nivel=0.95, B=2999, semilla=0):\n"
+                    "    r = stats.bootstrap(x, estadistico, n_resamples=B, method='percentile',\n"
+                    "                        random_state=np.random.default_rng(semilla))\n"
+                    "    return r.confidence_interval.low, r.confidence_interval.high\n"
+                ),
+                hints=[
+                    "Los datos van como tupla: `(x,)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x = np.random.default_rng(7).exponential(2, 30)\n"
+                            "b, a = ic_bca(x, np.mean, 0.9, 999, 3)\n"
+                            "r = stats.bootstrap((x,), np.mean, n_resamples=999, confidence_level=0.9, method='BCa', random_state=np.random.default_rng(3))\n"
+                            "assert abs(b - r.confidence_interval.low) < 1e-12 and abs(a - r.confidence_interval.high) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de repetir el máximo",
+                section_anchor="Cuándo falla el bootstrap: el máximo de una muestra",
+                description=(
+                    "Calcula la probabilidad de que una réplica bootstrap contenga el máximo original."
+                ),
+                instructions=(
+                    "Implementa `prob_max_en_replica(n)` que devuelva 1 − (1 − 1/n)ⁿ, la probabilidad de que una muestra de n datos con reemplazo incluya al menos una vez un dato fijo de la muestra original."
+                ),
+                starter_code=("def prob_max_en_replica(n):\n" "    return 1 / n\n"),
+                hints=[
+                    "Por complemento: P(no aparece en ninguna de las n extracciones).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "n = 2",
+                        "code": ("assert abs(prob_max_en_replica(2) - 0.75) < 1e-12"),
+                    },
+                    {
+                        "name": "límite 1 − 1/e",
+                        "code": (
+                            "import math\n"
+                            "assert abs(prob_max_en_replica(10**6) - (1 - 1 / math.e)) < 1e-6"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 13 · Pruebas de permutación",
+        description="Pruebas de permutación exactas y de Monte Carlo con el +1, permutation_test de scipy y el supuesto de intercambiabilidad.",
+        content=(
+            "## La idea: si H₀ es cierta, las etiquetas no importan\n"
+            "\n"
+            "Dos grupos, x (n₁ datos) e y (n₂ datos). Si H₀ dice que los n = n₁ + n₂ datos\n"
+            "vienen de la **misma** distribución (más en general, que son\n"
+            '**intercambiables**), la etiqueta "grupo x" o "grupo y" de cada dato es\n'
+            "arbitraria: cualquier reparto de los n datos en un grupo de n₁ y otro de n₂\n"
+            "era igual de probable.\n"
+            "\n"
+            "Una **prueba de permutación** calcula el estadístico T (por ejemplo,\n"
+            "x̄ − ȳ) en todos los repartos posibles. Esa es la distribución de T bajo H₀,\n"
+            "sin suponer normalidad. El valor p exacto es la fracción de repartos con un\n"
+            "estadístico al menos tan extremo como el observado.\n"
+            "\n"
+            "Ejemplo con 4 y 4 datos: hay C(8, 4) = 70 repartos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from itertools import combinations\n"
+            "\n"
+            "x = np.array([18.2, 21.5, 19.9, 22.8])\n"
+            "y = np.array([15.1, 17.3, 16.8, 18.0])\n"
+            "todos = np.concatenate([x, y])\n"
+            "t_obs = x.mean() - y.mean()\n"
+            "difs = []\n"
+            "for g in combinations(range(8), 4):\n"
+            "    m = np.zeros(8, dtype=bool)\n"
+            "    m[list(g)] = True\n"
+            "    difs.append(todos[m].mean() - todos[~m].mean())\n"
+            "difs = np.array(difs)\n"
+            'print("repartos:", difs.size, "| diferencia observada:", round(t_obs, 3))\n'
+            'print("valor p exacto bilateral:", np.sum(np.abs(difs) >= abs(t_obs) - 1e-12), "/", difs.size)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "repartos: 70 | diferencia observada: 3.8\n"
+            "valor p exacto bilateral: 2 / 70\n"
+            "```\n"
+            "\n"
+            "Solo el reparto observado y su espejo (los grupos intercambiados) son tan\n"
+            "extremos: p = 2/70 ≈ 0,029. Con 4 y 4 datos, ningún valor p bilateral puede\n"
+            "ser menor que 2/70.\n"
+            "\n"
+            "**Práctica 1 · Prueba de permutación exacta.** Enumera todos los repartos y calcula el valor p bilateral.\n"
+            "\n"
+            "## Monte Carlo: por qué se suma 1\n"
+            "\n"
+            "Con grupos grandes hay demasiados repartos (con 20 y 20 son más de 10¹¹), y se\n"
+            "toman B permutaciones al azar. Si c de ellas dan un estadístico al menos tan\n"
+            "extremo como el observado, el valor p de Monte Carlo es\n"
+            "\n"
+            "    p = (c + 1)/(B + 1).\n"
+            "\n"
+            "El +1 cuenta el reparto observado, que también es una permutación posible.\n"
+            "Así p nunca vale 0 y la prueba conserva su nivel: P(p ≤ α) ≤ α bajo H₀. Sin el\n"
+            "+1, con B pequeño la prueba rechaza de más.\n"
+            "\n"
+            '`stats.permutation_test((x, y), estadistico, permutation_type="independent",\n'
+            "n_resamples=B)` aplica esta corrección cuando no enumera todos los repartos.\n"
+            "Para la alternativa bilateral, scipy no cuenta |T*| ≥ |T|: toma el doble del\n"
+            "menor de los dos valores p unilaterales (con un tope de 1). Las dos versiones\n"
+            "coinciden cuando la distribución nula es simétrica, como en la enumeración\n"
+            "exacta de la sección anterior.\n"
+            'Para datos pareados, `permutation_type="samples"` permuta dentro de cada par\n'
+            "(equivale a cambiar al azar el signo de cada diferencia).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(30)\n"
+            "x = rng.normal(10.8, 2, size=20)\n"
+            "y = rng.normal(10.0, 2, size=20)\n"
+            "dif = lambda a, b, axis: np.mean(a, axis=axis) - np.mean(b, axis=axis)\n"
+            'r = stats.permutation_test((x, y), dif, permutation_type="independent",\n'
+            '                           n_resamples=9999, vectorized=True, alternative="greater",\n'
+            "                           random_state=np.random.default_rng(31))\n"
+            "c = np.sum(r.null_distribution >= r.statistic)\n"
+            'print("diferencia observada:", round(r.statistic, 4), "| permutaciones con T* >= T:", c)\n'
+            'print("p de scipy (H1: mayor):", round(r.pvalue, 4), "| (c + 1)/(B + 1):", round((c + 1) / 10000, 4))\n'
+            'print("p de Welch unilateral, para comparar:",\n'
+            '      round(stats.ttest_ind(x, y, equal_var=False, alternative="greater").pvalue, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "diferencia observada: 2.2963 | permutaciones con T* >= T: 4\n"
+            "p de scipy (H1: mayor): 0.0005 | (c + 1)/(B + 1): 0.0005\n"
+            "p de Welch unilateral, para comparar: 0.0002\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Valor p de Monte Carlo.** Aplica la corrección +1 al valor p de permutación.\n"
+            "\n"
+            "## La permutación exige intercambiabilidad\n"
+            "\n"
+            'Una prueba de permutación es exacta para H₀: "las dos distribuciones son\n'
+            'iguales". Si se usa para comparar **medias** cuando las varianzas difieren,\n'
+            "H₀ de medias iguales puede ser cierta y aun así los datos no ser\n"
+            "intercambiables: la prueba pierde su nivel, igual que la t de Student\n"
+            "(lección 8). La simulación repite ese caso: medias iguales, n₁ = 10 con\n"
+            "σ = 4 y n₂ = 40 con σ = 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(32)\n"
+            "R, B, n1, n2 = 400, 499, 10, 40\n"
+            "rechazos = 0\n"
+            "for _ in range(R):\n"
+            "    todos = np.concatenate([rng.normal(0, 4, n1), rng.normal(0, 1, n2)])\n"
+            "    t_obs = todos[:n1].mean() - todos[n1:].mean()\n"
+            "    perm = np.argsort(rng.random((B, n1 + n2)), axis=1)\n"
+            "    t = todos[perm[:, :n1]].mean(axis=1) - todos[perm[:, n1:]].mean(axis=1)\n"
+            "    p = (np.sum(np.abs(t) >= abs(t_obs)) + 1) / (B + 1)\n"
+            "    rechazos += p <= 0.05\n"
+            'print("error tipo I con medias iguales y varianzas distintas:", rechazos / R)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "error tipo I con medias iguales y varianzas distintas: 0.305\n"
+            "```\n"
+            "\n"
+            "El nivel nominal es 0,05 y la prueba rechaza muchas más veces: detecta que las\n"
+            "distribuciones difieren (en la varianza), no que las medias difieran. Si la\n"
+            "pregunta es solo por las medias, se usa Welch o un estadístico estudentizado.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar el +1** en el valor p de Monte Carlo.\n"
+            "- **Permutar cuando los datos no son intercambiables bajo H₀** (varianzas\n"
+            "  distintas, datos pareados tratados como independientes).\n"
+            "- **Confundir permutación con bootstrap**: la permutación reparte sin\n"
+            "  reemplazo para simular H₀; el bootstrap remuestrea con reemplazo para\n"
+            "  estimar la variabilidad.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- H₀ de intercambiabilidad: cualquier reparto de etiquetas es igual de probable.\n"
+            "- Valor p exacto: fracción de repartos tan extremos como el observado.\n"
+            "- Monte Carlo: p = (c + 1)/(B + 1).\n"
+            '- `stats.permutation_test`, con `permutation_type="independent"` o\n'
+            '  `"samples"` (pareados).\n'
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Good, P. I. (2005). *Permutation, Parametric, and Bootstrap Tests of\n"
+            "  Hypotheses* (3.ª ed.). Springer.\n"
+            "- Phipson, B. y Smyth, G. K. (2010). Permutation p-values should never be zero:\n"
+            "  calculating exact p-values when permutations are randomly drawn.\n"
+            "  *Statistical Applications in Genetics and Molecular Biology*, 9(1), art. 39.\n"
+            "- Ernst, M. D. (2004). Permutation methods: a basis for exact inference.\n"
+            "  *Statistical Science*, 19(4), 676–685.\n"
+            "- Documentación de SciPy 1.12: `scipy.stats.permutation_test`.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=84,
+        track="track-9",
+        estimated_duration=25,
+        prerequisites_titles=["Inferencia 12 · Bootstrap"],
+        exercises=[
+            ExerciseTemplate(
+                title="Prueba de permutación exacta",
+                section_anchor="La idea: si H₀ es cierta, las etiquetas no importan",
+                description=(
+                    "Enumera todos los repartos y calcula el valor p bilateral."
+                ),
+                instructions=(
+                    "Implementa `p_permutacion_exacta(x, y)` que enumere con `itertools.combinations` todos los repartos de los datos en grupos de tamaños len(x) y len(y), calcule la diferencia de medias en cada uno y devuelva la fracción con |T| ≥ |T_obs| (usa una tolerancia de 1e-12 al comparar)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from itertools import combinations\n"
+                    "\n"
+                    "def p_permutacion_exacta(x, y):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    t = x.mean() - y.mean()\n"
+                    "    s = np.sqrt(x.var(ddof=1) / x.size + y.var(ddof=1) / y.size)\n"
+                    "    from scipy import stats\n"
+                    "    return float(2 * stats.norm.sf(abs(t) / s))\n"
+                ),
+                hints=[
+                    "Cada combinación de n₁ índices define el grupo x del reparto.",
+                ],
+                difficulty="medium",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "assert abs(p_permutacion_exacta([18.2, 21.5, 19.9, 22.8], [15.1, 17.3, 16.8, 18.0]) - 2 / 70) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con la distribución nula de scipy",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x, y = [3.1, 4.5, 2.2, 5.0, 4.1], [2.0, 3.3, 1.9, 2.8]\n"
+                            "r = stats.permutation_test((x, y), lambda a, b: np.mean(a) - np.mean(b), permutation_type='independent', n_resamples=np.inf)\n"
+                            "esperado = np.mean(np.abs(r.null_distribution) >= abs(r.statistic) - 1e-12)\n"
+                            "assert r.null_distribution.size == 126 and abs(p_permutacion_exacta(x, y) - esperado) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Valor p de Monte Carlo",
+                section_anchor="Monte Carlo: por qué se suma 1",
+                description=("Aplica la corrección +1 al valor p de permutación."),
+                instructions=(
+                    "Implementa `p_monte_carlo(nula, observado)` que, a partir de un array `nula` con B estadísticos permutados y el estadístico observado, devuelva (c + 1)/(B + 1) con c = número de valores con |T*| ≥ |observado|."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def p_monte_carlo(nula, observado):\n"
+                    "    nula = np.asarray(nula, float)\n"
+                    "    return float(np.mean(np.abs(nula) >= abs(observado)))\n"
+                ),
+                hints=[
+                    "El reparto observado cuenta en el numerador y en el denominador.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "nunca 0",
+                        "code": (
+                            "assert p_monte_carlo([0.1, -0.2, 0.05], 5.0) == 0.25"
+                        ),
+                    },
+                    {
+                        "name": "valor",
+                        "code": (
+                            "assert abs(p_monte_carlo([1, -3, 2, 0.5, -2.5], 2) - 4 / 6) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 14 · Regresión lineal simple",
+        description="Mínimos cuadrados, inferencia sobre la pendiente, R² e intervalos para la media y de predicción.",
+        content=(
+            "## El modelo y los mínimos cuadrados\n"
+            "\n"
+            "El **modelo de regresión lineal simple** supone\n"
+            "\n"
+            "    Yᵢ = β₀ + β₁xᵢ + εᵢ,   con εᵢ independientes, E[εᵢ] = 0 y Var(εᵢ) = σ²,\n"
+            "\n"
+            "y, para la inferencia exacta con n pequeño, εᵢ ~ N(0, σ²). Los estimadores de\n"
+            "**mínimos cuadrados** minimizan la suma de cuadrados de los residuos\n"
+            "Σ(yᵢ − b₀ − b₁xᵢ)². Igualando a 0 las derivadas respecto de b₀ y b₁ (las\n"
+            "**ecuaciones normales**) se obtiene\n"
+            "\n"
+            "    β̂₁ = Sxy/Sxx,   β̂₀ = ȳ − β̂₁x̄,\n"
+            "\n"
+            "con Sxy = Σ(xᵢ − x̄)(yᵢ − ȳ) y Sxx = Σ(xᵢ − x̄)². Con errores normales, son\n"
+            "también los estimadores de máxima verosimilitud (lección 2).\n"
+            "\n"
+            "Ejemplo: horas de estudio y nota de 15 estudiantes.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "horas = np.array([2, 3, 5, 1, 4, 6, 8, 7, 3, 5, 9, 4, 6, 2, 7.0])             # horas de estudio\n"
+            "nota = np.array([52, 58, 66, 45, 60, 71, 80, 74, 55, 69, 86, 63, 70, 50, 77.0])  # nota del examen\n"
+            "\n"
+            "sxx = np.sum((horas - horas.mean()) ** 2)\n"
+            "sxy = np.sum((horas - horas.mean()) * (nota - nota.mean()))\n"
+            "b1 = sxy / sxx\n"
+            "b0 = nota.mean() - b1 * horas.mean()\n"
+            'print("b0 =", round(b0, 4), "| b1 =", round(b1, 4))\n'
+            'print("np.polyfit:", np.round(np.polyfit(horas, nota, 1)[::-1], 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "b0 = 41.3605 | b1 = 4.9388\n"
+            "np.polyfit: [41.3605  4.9388]\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Mínimos cuadrados con fórmulas.** Calcula β̂₀ y β̂₁ con Sxy y Sxx.\n"
+            "\n"
+            "## Inferencia sobre la pendiente\n"
+            "\n"
+            "La varianza σ² se estima con los residuos eᵢ = yᵢ − ŷᵢ:\n"
+            "\n"
+            "    σ̂² = SSE/(n − 2),   SSE = Σ eᵢ²,\n"
+            "\n"
+            "con n − 2 porque se estimaron dos parámetros. El error estándar de β̂₁ es\n"
+            "σ̂/√Sxx y, con errores normales,\n"
+            "\n"
+            "    T = (β̂₁ − β₁)/(σ̂/√Sxx) ~ tₙ₋₂.\n"
+            "\n"
+            "De ahí salen la prueba de H₀: β₁ = 0 (¿hay relación lineal?) y el intervalo\n"
+            "β̂₁ ± t(1 − α/2; n − 2)·σ̂/√Sxx. Es lo que reporta statsmodels en `bse`,\n"
+            "`pvalues` y `conf_int()`. El coeficiente de determinación R² = 1 − SSE/SST\n"
+            "coincide en la regresión simple con r², el cuadrado de la correlación de\n"
+            "Pearson.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "horas = np.array([2, 3, 5, 1, 4, 6, 8, 7, 3, 5, 9, 4, 6, 2, 7.0])             # horas de estudio\n"
+            "nota = np.array([52, 58, 66, 45, 60, 71, 80, 74, 55, 69, 86, 63, 70, 50, 77.0])  # nota del examen\n"
+            "\n"
+            "res = sm.OLS(nota, sm.add_constant(horas)).fit()\n"
+            "e = res.resid\n"
+            "sigma = np.sqrt(np.sum(e ** 2) / (horas.size - 2))\n"
+            "ee_b1 = sigma / np.sqrt(np.sum((horas - horas.mean()) ** 2))\n"
+            'print("ee de b1 a mano:", round(ee_b1, 4), "| statsmodels:", round(res.bse[1], 4))\n'
+            'print("t =", round(res.tvalues[1], 3), "| p =", f"{res.pvalues[1]:.2e}")\n'
+            'print("IC 95 % de b1:", np.round(res.conf_int()[1], 4))\n'
+            'print("R2 =", round(res.rsquared, 4), "| r2 =", round(np.corrcoef(horas, nota)[0, 1] ** 2, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "ee de b1 a mano: 0.1676 | statsmodels: 0.1676\n"
+            "t = 29.462 | p = 2.74e-13\n"
+            "IC 95 % de b1: [4.5766 5.3009]\n"
+            "R2 = 0.9852 | r2 = 0.9852\n"
+            "```\n"
+            "\n"
+            "Cada hora adicional de estudio se asocia, en promedio, con unos 4,9 puntos\n"
+            "más, con un intervalo que va de unos 4,6 a 5,3 puntos. Asociación no es\n"
+            "causalidad: el modelo no dice qué pasaría si se obligara a alguien a estudiar\n"
+            "una hora más.\n"
+            "\n"
+            "**Práctica 2 · Error estándar de la pendiente.** Calcula σ̂ y el error estándar de β̂₁ con los residuos.\n"
+            "\n"
+            "## Intervalo para la media y de predicción\n"
+            "\n"
+            "En un valor x₀ hay dos preguntas distintas:\n"
+            "\n"
+            "- ¿Cuál es la **nota media** de todos los que estudian x₀ horas? Se estima con\n"
+            "  ŷ₀ = β̂₀ + β̂₁x₀ y su error estándar σ̂·√(1/n + (x₀ − x̄)²/Sxx).\n"
+            "- ¿Qué nota sacará **una persona** que estudia x₀ horas? Además de la\n"
+            "  incertidumbre de la recta está su propio error ε, y el error estándar es\n"
+            "  σ̂·√(1 + 1/n + (x₀ − x̄)²/Sxx).\n"
+            "\n"
+            "Los dos usan el cuantil de la tₙ₋₂. El **intervalo de predicción** es siempre\n"
+            "más ancho y no se angosta a 0 cuando n crece: su ancho tiende a ±z·σ. Los dos\n"
+            "se ensanchan al alejarse x₀ de x̄. En statsmodels:\n"
+            "`res.get_prediction(X0).summary_frame(alpha=0.05)`, con columnas\n"
+            "`mean_ci_lower/upper` y `obs_ci_lower/upper`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "horas = np.array([2, 3, 5, 1, 4, 6, 8, 7, 3, 5, 9, 4, 6, 2, 7.0])             # horas de estudio\n"
+            "nota = np.array([52, 58, 66, 45, 60, 71, 80, 74, 55, 69, 86, 63, 70, 50, 77.0])  # nota del examen\n"
+            "\n"
+            "res = sm.OLS(nota, sm.add_constant(horas)).fit()\n"
+            'X0 = sm.add_constant(np.array([5.0, 9.0, 12.0]), has_constant="add")\n'
+            "tabla = res.get_prediction(X0).summary_frame(alpha=0.05)\n"
+            'print("x0    estimacion   IC para la media    intervalo de prediccion")\n'
+            "for x0, f in zip([5, 9, 12], tabla.itertuples()):\n"
+            '    print(f"{x0:<5} {f.mean:8.2f}     ({f.mean_ci_lower:.2f}, {f.mean_ci_upper:.2f})    ({f.obs_ci_lower:.2f}, {f.obs_ci_upper:.2f})")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "x0    estimacion   IC para la media    intervalo de prediccion\n"
+            "5        66.05     (65.22, 66.89)    (62.74, 69.37)\n"
+            "9        85.81     (84.08, 87.54)    (82.17, 89.45)\n"
+            "12      100.63     (97.89, 103.36)    (96.41, 104.84)\n"
+            "```\n"
+            "\n"
+            "x₀ = 12 está fuera del rango observado (de 1 a 9 horas): los intervalos solo\n"
+            "valen si la relación sigue siendo lineal allí, y los datos no pueden\n"
+            "comprobarlo. Es una **extrapolación**, y aquí se nota: si el examen se califica\n"
+            "sobre 100, la recta predice una nota imposible.\n"
+            "\n"
+            "**Práctica 3 · Los dos intervalos en un punto.** Calcula con fórmulas el intervalo para la media y el de predicción.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar el intervalo para la media cuando se quiere predecir a una persona.**\n"
+            "- **Extrapolar** fuera del rango de x observado.\n"
+            "- **Leer la pendiente como efecto causal** con datos observacionales.\n"
+            "- **Juzgar el modelo solo por R²**: un R² alto no garantiza que la relación\n"
+            "  sea lineal ni que los supuestos se cumplan (lección 15).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- β̂₁ = Sxy/Sxx, β̂₀ = ȳ − β̂₁x̄; σ̂² = SSE/(n − 2).\n"
+            "- (β̂₁ − β₁)/(σ̂/√Sxx) ~ tₙ₋₂ con errores normales.\n"
+            "- En la regresión simple, R² = r².\n"
+            "- Media en x₀: σ̂√(1/n + (x₀ − x̄)²/Sxx); predicción: con 1 + dentro de la\n"
+            "  raíz.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Montgomery, D. C., Peck, E. A. y Vining, G. G. (2012). *Introduction to\n"
+            "  Linear Regression Analysis* (5.ª ed.). Wiley, cap. 2.\n"
+            "- Kutner, M. H., Nachtsheim, C. J., Neter, J. y Li, W. (2005). *Applied Linear\n"
+            "  Statistical Models* (5.ª ed.). McGraw-Hill, caps. 1 y 2.\n"
+            "- Lay, D. C., Lay, S. R. y McDonald, J. J. (2016). *Álgebra lineal y sus\n"
+            "  aplicaciones* (5.ª ed.). Pearson, §6.5 y §6.6 (mínimos cuadrados).\n"
+            "- Documentación de statsmodels 0.14: `OLS`, `get_prediction`.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=85,
+        track="track-9",
+        estimated_duration=30,
+        prerequisites_titles=["Inferencia 13 · Pruebas de permutación"],
+        exercises=[
+            ExerciseTemplate(
+                title="Mínimos cuadrados con fórmulas",
+                section_anchor="El modelo y los mínimos cuadrados",
+                description=("Calcula β̂₀ y β̂₁ con Sxy y Sxx."),
+                instructions=(
+                    "Implementa `minimos_cuadrados(x, y)` que devuelva `(b0, b1)` con β̂₁ = Sxy/Sxx y β̂₀ = ȳ − β̂₁x̄, sin usar `polyfit` ni statsmodels."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def minimos_cuadrados(x, y):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    b1 = np.sum(x * y) / np.sum(x * x)\n"
+                    "    return float(y.mean() - b1 * x.mean()), float(b1)\n"
+                ),
+                hints=[
+                    "Las sumas van con los datos centrados en sus medias.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con polyfit",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([1, 2, 4, 5, 7.0])\n"
+                            "y = np.array([3.0, 4.9, 9.2, 10.8, 15.1])\n"
+                            "b0, b1 = minimos_cuadrados(x, y)\n"
+                            "p = np.polyfit(x, y, 1)\n"
+                            "assert abs(b1 - p[0]) < 1e-10 and abs(b0 - p[1]) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Error estándar de la pendiente",
+                section_anchor="Inferencia sobre la pendiente",
+                description=("Calcula σ̂ y el error estándar de β̂₁ con los residuos."),
+                instructions=(
+                    "Implementa `ee_pendiente(x, y)` que ajuste la recta de mínimos cuadrados, calcule σ̂ = √(SSE/(n − 2)) y devuelva σ̂/√Sxx."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def ee_pendiente(x, y):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    b1, b0 = np.polyfit(x, y, 1)\n"
+                    "    e = y - (b0 + b1 * x)\n"
+                    "    return float(np.std(e) / np.sqrt(np.sum((x - x.mean()) ** 2)))\n"
+                ),
+                hints=[
+                    "σ̂² divide SSE entre n − 2, no entre n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con linregress",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [1, 2, 4, 5, 7, 8]\n"
+                            "y = [3.0, 4.9, 9.2, 10.8, 15.1, 16.0]\n"
+                            "assert abs(ee_pendiente(x, y) - stats.linregress(x, y).stderr) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Los dos intervalos en un punto",
+                section_anchor="Intervalo para la media y de predicción",
+                description=(
+                    "Calcula con fórmulas el intervalo para la media y el de predicción."
+                ),
+                instructions=(
+                    "Implementa `intervalos_en(x, y, x0, nivel=0.95)` que devuelva `((bajo_m, alto_m), (bajo_p, alto_p))`: el intervalo para la media en x0 y el de predicción, con σ̂ = √(SSE/(n − 2)) y el cuantil `stats.t.ppf(1 - (1 - nivel)/2, n - 2)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def intervalos_en(x, y, x0, nivel=0.95):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    b1, b0 = np.polyfit(x, y, 1)\n"
+                    "    y0 = b0 + b1 * x0\n"
+                    "    e = y - (b0 + b1 * x)\n"
+                    "    s = np.sqrt(np.sum(e**2) / (x.size - 2))\n"
+                    "    t = stats.t.ppf(1 - (1 - nivel) / 2, x.size - 2)\n"
+                    "    m = t * s / np.sqrt(x.size)\n"
+                    "    return (y0 - m, y0 + m), (y0 - m, y0 + m)\n"
+                ),
+                hints=[
+                    "El de predicción suma 1 dentro de la raíz.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "x = np.array([1, 2, 4, 5, 7, 8.0])\n"
+                            "y = np.array([3.0, 4.9, 9.2, 10.8, 15.1, 16.0])\n"
+                            "res = sm.OLS(y, sm.add_constant(x)).fit()\n"
+                            "f = res.get_prediction(np.array([[1.0, 6.0]])).summary_frame(alpha=0.05).iloc[0]\n"
+                            "(a, b), (c, d) = intervalos_en(x, y, 6.0)\n"
+                            "assert np.allclose([a, b, c, d], [f.mean_ci_lower, f.mean_ci_upper, f.obs_ci_lower, f.obs_ci_upper])"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 15 · Regresión múltiple y diagnóstico",
+        description="Ceteris paribus y variable omitida, VIF, Breusch–Pagan y errores HC3, distancia de Cook y prueba RESET.",
+        content=(
+            "## Ceteris paribus: qué mide cada coeficiente\n"
+            "\n"
+            "El modelo de **regresión múltiple** es Y = β₀ + β₁x₁ + ... + βₚxₚ + ε. Cada\n"
+            "βⱼ es el cambio medio de Y cuando xⱼ aumenta en 1 **con las demás variables\n"
+            "fijas** (ceteris paribus). Por eso un coeficiente cambia al agregar o quitar\n"
+            "otras variables, si están correlacionadas con xⱼ.\n"
+            "\n"
+            "Ejemplo simulado (los valores verdaderos son conocidos): el salario depende de\n"
+            "la educación (0,30 por año) y de la experiencia (0,05 por año), y en esta\n"
+            "población quien tiene más experiencia estudió menos. La regresión simple de\n"
+            "salario sobre experiencia mezcla los dos efectos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "import statsmodels.formula.api as smf\n"
+            "\n"
+            "rng = np.random.default_rng(40)\n"
+            "n = 200\n"
+            "experiencia = rng.uniform(0, 30, n)                        # anios\n"
+            "educacion = 16 - 0.15 * experiencia + rng.normal(0, 2, n)  # anios de estudio\n"
+            "salario = 1.0 + 0.30 * educacion + 0.05 * experiencia + rng.normal(0, 0.8, n)\n"
+            'df = pd.DataFrame({"salario": salario, "educacion": educacion, "experiencia": experiencia})\n'
+            "\n"
+            'simple = smf.ols("salario ~ experiencia", data=df).fit()\n'
+            'multiple = smf.ols("salario ~ educacion + experiencia", data=df).fit()\n'
+            'print("pendiente de experiencia, simple:", round(simple.params["experiencia"], 4))\n'
+            'print("pendiente de experiencia, multiple:", round(multiple.params["experiencia"], 4), "| verdadera: 0.05")\n'
+            'print("pendiente de educacion, multiple:", round(multiple.params["educacion"], 4), "| verdadera: 0.30")\n'
+            'print("IC 95 % de experiencia:", np.round(multiple.conf_int().loc["experiencia"].values, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "pendiente de experiencia, simple: 0.0021\n"
+            "pendiente de experiencia, multiple: 0.0455 | verdadera: 0.05\n"
+            "pendiente de educacion, multiple: 0.2864 | verdadera: 0.30\n"
+            "IC 95 % de experiencia: [0.03  0.061]\n"
+            "```\n"
+            "\n"
+            "Sola, la experiencia casi no parece asociarse con el salario: su efecto\n"
+            "positivo se cancela con el de tener menos educación. Con la educación en el\n"
+            "modelo, el coeficiente recupera el efecto de la experiencia a educación fija.\n"
+            "Si se omite una variable que influye en Y y está correlacionada con un\n"
+            "predictor, el coeficiente de ese predictor queda sesgado (**sesgo por variable\n"
+            "omitida**).\n"
+            "\n"
+            "**Práctica 1 · Coeficientes de una regresión múltiple.** Ajusta un modelo con fórmula y devuelve sus coeficientes por nombre.\n"
+            "\n"
+            "## Multicolinealidad y el factor de inflación de la varianza\n"
+            "\n"
+            "Si un predictor xⱼ está muy correlacionado con los demás, los datos tienen\n"
+            "poca información para separar su efecto, y la varianza de β̂ⱼ crece. El\n"
+            "**factor de inflación de la varianza** es\n"
+            "\n"
+            "    VIFⱼ = 1/(1 − R²ⱼ),\n"
+            "\n"
+            "con R²ⱼ el R² de la regresión de xⱼ sobre los demás predictores. VIF = 1\n"
+            "indica ausencia de correlación; valores de 5 o 10 se usan como señales de\n"
+            "alerta (convenciones, no umbrales exactos). En statsmodels,\n"
+            "`variance_inflation_factor(X, j)` recibe la matriz de diseño **con** la\n"
+            "columna constante; el VIF de la constante no se interpreta.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "import statsmodels.api as sm\n"
+            "from statsmodels.stats.outliers_influence import variance_inflation_factor\n"
+            "\n"
+            "rng = np.random.default_rng(40)\n"
+            "n = 200\n"
+            "experiencia = rng.uniform(0, 30, n)                        # anios\n"
+            "educacion = 16 - 0.15 * experiencia + rng.normal(0, 2, n)  # anios de estudio\n"
+            "salario = 1.0 + 0.30 * educacion + 0.05 * experiencia + rng.normal(0, 0.8, n)\n"
+            'df = pd.DataFrame({"salario": salario, "educacion": educacion, "experiencia": experiencia})\n'
+            "\n"
+            'df["edad"] = 22 + df["experiencia"] + rng.normal(0, 1, n)   # casi igual a experiencia + 22\n'
+            'X = sm.add_constant(df[["educacion", "experiencia", "edad"]])\n'
+            "for j, nombre in enumerate(X.columns):\n"
+            '    if nombre != "const":\n'
+            '        print(f"VIF de {nombre}: {variance_inflation_factor(X.values, j):.1f}")\n'
+            'res = sm.OLS(df["salario"], X).fit()\n'
+            'print("ee de experiencia con edad en el modelo:", round(res.bse["experiencia"], 4))\n'
+            'res2 = sm.OLS(df["salario"], sm.add_constant(df[["educacion", "experiencia"]])).fit()\n'
+            'print("ee de experiencia sin edad:", round(res2.bse["experiencia"], 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "VIF de educacion: 1.4\n"
+            "VIF de experiencia: 70.9\n"
+            "VIF de edad: 70.4\n"
+            "ee de experiencia con edad en el modelo: 0.0564\n"
+            "ee de experiencia sin edad: 0.0079\n"
+            "```\n"
+            "\n"
+            "La edad es casi la experiencia más 22 años, así que el modelo no puede separar\n"
+            "sus efectos: el error estándar de la experiencia se multiplica por 7. Es lo\n"
+            "que anticipan los VIF: sin la edad, el de la experiencia es 1,4, y\n"
+            "√(70,9/1,4) ≈ 7,1. La educación, poco correlacionada con las otras, casi no se\n"
+            "afecta.\n"
+            "\n"
+            "**Práctica 2 · VIF de cada predictor.** Calcula los VIF con statsmodels a partir de un DataFrame de predictores.\n"
+            "\n"
+            "## Residuos, heterocedasticidad y errores robustos\n"
+            "\n"
+            "Los errores estándar de OLS suponen varianza constante (**homocedasticidad**).\n"
+            "Si la dispersión de los residuos crece con un predictor, los intervalos y\n"
+            "valores p clásicos son incorrectos (las estimaciones β̂ siguen siendo\n"
+            "insesgadas).\n"
+            "\n"
+            "- La **prueba de Breusch–Pagan** (`het_breuschpagan(residuos, X)`) regresa los\n"
+            "  residuos al cuadrado sobre los predictores; H₀: homocedasticidad. Devuelve\n"
+            "  el estadístico LM, su valor p, el estadístico F y su valor p.\n"
+            '- Los **errores estándar robustos** HC3 (`fit(cov_type="HC3")`) siguen siendo\n'
+            "  válidos con heterocedasticidad, para muestras grandes.\n"
+            "\n"
+            "Ejemplo simulado: el gasto en comida crece con el ingreso, y su dispersión\n"
+            "también; unos pocos hogares tienen ingresos muy altos. Como los valores\n"
+            "verdaderos se conocen (pendiente 0,4), se puede medir la cobertura de cada\n"
+            "intervalo repitiendo los errores.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "from statsmodels.stats.diagnostic import het_breuschpagan\n"
+            "\n"
+            "rng = np.random.default_rng(41)\n"
+            "ingreso = rng.lognormal(1, 0.6, 150)                 # pocos ingresos muy altos\n"
+            "X = sm.add_constant(ingreso)\n"
+            "gasto = 0.5 + 0.4 * ingreso + rng.normal(0, 0.15 * ingreso ** 1.5)\n"
+            "clasico = sm.OLS(gasto, X).fit()\n"
+            'robusto = sm.OLS(gasto, X).fit(cov_type="HC3")\n'
+            "lm, p_lm, f, p_f = het_breuschpagan(clasico.resid, X)\n"
+            'print("Breusch-Pagan: LM =", round(lm, 3), "| p =", f"{p_lm:.2e}")\n'
+            'print("ee clasico de la pendiente:", round(clasico.bse[1], 4), "| ee HC3:", round(robusto.bse[1], 4))\n'
+            'cubre = {"clasico": 0, "HC3": 0}\n'
+            "R = 400\n"
+            "for _ in range(R):                                   # mismos ingresos, nuevos errores\n"
+            "    g = 0.5 + 0.4 * ingreso + rng.normal(0, 0.15 * ingreso ** 1.5)\n"
+            '    for nombre, cov in [("clasico", "nonrobust"), ("HC3", "HC3")]:\n'
+            "        bajo, alto = sm.OLS(g, X).fit(cov_type=cov).conf_int()[1]\n"
+            "        cubre[nombre] += bajo <= 0.4 <= alto\n"
+            'print("cobertura del IC 95 % de la pendiente:", {k: v / R for k, v in cubre.items()})\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Breusch-Pagan: LM = 29.009 | p = 7.20e-08\n"
+            "ee clasico de la pendiente: 0.0516 | ee HC3: 0.0859\n"
+            "cobertura del IC 95 % de la pendiente: {'clasico': 0.6975, 'HC3': 0.9525}\n"
+            "```\n"
+            "\n"
+            'El intervalo clásico "del 95 %" cubre la pendiente verdadera solo un 70 % de\n'
+            "las veces, porque su error estándar ignora que los hogares de ingreso alto,\n"
+            "que más pesan en la pendiente, son también los más dispersos. El HC3 queda\n"
+            "cerca del 95 %.\n"
+            "\n"
+            "**Práctica 3 · Diagnóstico de heterocedasticidad.** Aplica Breusch–Pagan y compara errores estándar clásicos y HC3.\n"
+            "\n"
+            "## Puntos influyentes: distancia de Cook\n"
+            "\n"
+            "Un dato es **influyente** si quitarlo cambia mucho el ajuste. La **distancia de\n"
+            "Cook** del dato i mide cuánto se mueven todas las predicciones al quitarlo:\n"
+            "\n"
+            "    Dᵢ = Σⱼ (ŷⱼ − ŷⱼ₍ᵢ₎)² / (p·σ̂²),\n"
+            "\n"
+            "con p el número de coeficientes y ŷⱼ₍ᵢ₎ la predicción sin el dato i. Combina un\n"
+            "residuo grande con un valor de x alejado del resto (alto **apalancamiento**).\n"
+            "Una regla habitual marca los Dᵢ > 4/n para revisarlos, no para borrarlos: un\n"
+            "dato influyente puede ser un error de digitación o el caso más informativo.\n"
+            "En statsmodels: `res.get_influence().cooks_distance[0]`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "rng = np.random.default_rng(42)\n"
+            "x = np.append(rng.uniform(0, 10, 30), 25.0)          # un dato lejos del resto en x\n"
+            "y = np.append(2 + 1.5 * x[:30] + rng.normal(0, 1, 30), 15.0)\n"
+            "res = sm.OLS(y, sm.add_constant(x)).fit()\n"
+            "cook = res.get_influence().cooks_distance[0]\n"
+            'print("pendiente con todos:", round(res.params[1], 3))\n'
+            'print("Cook del dato 31:", round(cook[30], 2), "| umbral 4/n:", round(4 / x.size, 3))\n'
+            "sin = sm.OLS(y[:30], sm.add_constant(x[:30])).fit()\n"
+            'print("pendiente sin el dato 31:", round(sin.params[1], 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "pendiente con todos: 0.746\n"
+            "Cook del dato 31: 20.37 | umbral 4/n: 0.129\n"
+            "pendiente sin el dato 31: 1.485\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Datos con distancia de Cook alta.** Identifica los índices con Dᵢ por encima de 4/n.\n"
+            "\n"
+            "## Un R² alto no prueba que el modelo sea correcto\n"
+            "\n"
+            "Si la relación es curva, una recta puede tener R² alto y aun así estar mal\n"
+            "especificada: los residuos muestran un patrón sistemático (positivos en los\n"
+            "extremos y negativos en el centro). La **prueba RESET de Ramsey**\n"
+            "(`linear_reset` de statsmodels) agrega potencias de los valores ajustados y\n"
+            "contrasta si mejoran el modelo; un gráfico de residuos contra valores\n"
+            "ajustados lo muestra a simple vista.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "from statsmodels.stats.diagnostic import linear_reset\n"
+            "\n"
+            "rng = np.random.default_rng(43)\n"
+            "x = np.linspace(1, 10, 40)\n"
+            "y = 0.5 * x ** 2 + rng.normal(0, 1, 40)\n"
+            "res = sm.OLS(y, sm.add_constant(x)).fit()\n"
+            'print("R2 de la recta:", round(res.rsquared, 4))\n'
+            "tercios = np.array_split(res.resid, 3)\n"
+            'print("media de los residuos por tercio de x:", [round(t.mean(), 2) for t in tercios])\n'
+            'print("RESET: p =", f"{linear_reset(res, power=2, use_f=True).pvalue:.2e}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "R2 de la recta: 0.9508\n"
+            "media de los residuos por tercio de x: [1.42, -3.18, 1.65]\n"
+            "RESET: p = 3.37e-21\n"
+            "```\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Interpretar un coeficiente sin las demás variables fijas**, o comparar\n"
+            "  coeficientes de modelos con distintas variables como si midieran lo mismo.\n"
+            "- **Quitar variables solo porque su VIF es alto**, si son necesarias para la\n"
+            "  pregunta.\n"
+            "- **Usar errores estándar clásicos con heterocedasticidad.**\n"
+            "- **Borrar los puntos influyentes sin revisarlos.**\n"
+            "- **Dar por bueno un modelo por su R²** sin mirar los residuos.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- βⱼ: cambio medio de Y por unidad de xⱼ con las demás variables fijas.\n"
+            "- VIFⱼ = 1/(1 − R²ⱼ) mide cuánto se infla la varianza de β̂ⱼ.\n"
+            "- Breusch–Pagan para la varianza; errores HC3 si no es constante.\n"
+            "- Distancia de Cook para puntos influyentes (revisar los Dᵢ > 4/n).\n"
+            "- RESET y el gráfico de residuos para la forma funcional.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Montgomery, D. C., Peck, E. A. y Vining, G. G. (2012). *Introduction to\n"
+            "  Linear Regression Analysis* (5.ª ed.). Wiley, caps. 3, 4, 6 y 9.\n"
+            "- Wooldridge, J. M. (2019). *Introductory Econometrics: A Modern Approach*\n"
+            "  (7.ª ed.). Cengage, caps. 3 y 8.\n"
+            "- Breusch, T. S. y Pagan, A. R. (1979). A simple test for heteroscedasticity\n"
+            "  and random coefficient variation. *Econometrica*, 47(5), 1287–1294.\n"
+            "- Cook, R. D. (1977). Detection of influential observation in linear\n"
+            "  regression. *Technometrics*, 19(1), 15–18.\n"
+            "- Ramsey, J. B. (1969). Tests for specification errors in classical linear\n"
+            "  least-squares regression analysis. *Journal of the Royal Statistical\n"
+            "  Society, Series B*, 31(2), 350–371.\n"
+            "- Long, J. S. y Ervin, L. H. (2000). Using heteroscedasticity consistent\n"
+            "  standard errors in the linear regression model. *The American Statistician*,\n"
+            "  54(3), 217–224.\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=86,
+        track="track-9",
+        estimated_duration=45,
+        prerequisites_titles=["Inferencia 14 · Regresión lineal simple"],
+        exercises=[
+            ExerciseTemplate(
+                title="Coeficientes de una regresión múltiple",
+                section_anchor="Ceteris paribus: qué mide cada coeficiente",
+                description=(
+                    "Ajusta un modelo con fórmula y devuelve sus coeficientes por nombre."
+                ),
+                instructions=(
+                    'Implementa `coeficientes(df, formula)` que ajuste `smf.ols(formula, data=df)` y devuelva un diccionario `{nombre: valor}` con todos los coeficientes (incluido `"Intercept"`).'
+                ),
+                starter_code=(
+                    "import statsmodels.formula.api as smf\n"
+                    "\n"
+                    "def coeficientes(df, formula):\n"
+                    "    res = smf.ols(formula.split('+')[0], data=df).fit()\n"
+                    "    return dict(res.params)\n"
+                ),
+                hints=[
+                    "`res.params` es una serie indexada por el nombre de cada término.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con lstsq",
+                        "code": (
+                            "import numpy as np\n"
+                            "import pandas as pd\n"
+                            "rng = np.random.default_rng(1)\n"
+                            "d = pd.DataFrame({'a': rng.normal(size=30), 'b': rng.normal(size=30)})\n"
+                            "d['y'] = 2 + 3 * d.a - d.b + rng.normal(size=30)\n"
+                            "c = coeficientes(d, 'y ~ a + b')\n"
+                            "X = np.column_stack([np.ones(30), d.a, d.b])\n"
+                            "beta = np.linalg.lstsq(X, d.y, rcond=None)[0]\n"
+                            "assert np.allclose([c['Intercept'], c['a'], c['b']], beta)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="VIF de cada predictor",
+                section_anchor="Multicolinealidad y el factor de inflación de la varianza",
+                description=(
+                    "Calcula los VIF con statsmodels a partir de un DataFrame de predictores."
+                ),
+                instructions=(
+                    "Implementa `vifs(predictores)` que reciba un DataFrame solo con los predictores, agregue la constante con `sm.add_constant` y devuelva un diccionario `{columna: VIF}` sin la constante, usando `variance_inflation_factor`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "from statsmodels.stats.outliers_influence import variance_inflation_factor\n"
+                    "\n"
+                    "def vifs(predictores):\n"
+                    "    X = predictores.values\n"
+                    "    return {c: float(variance_inflation_factor(X, j)) for j, c in enumerate(predictores.columns)}\n"
+                ),
+                hints=[
+                    "Sin la constante, `variance_inflation_factor` calcula otra cosa.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "igual a 1/(1 − R²ⱼ)",
+                        "code": (
+                            "import numpy as np\n"
+                            "import pandas as pd\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(2)\n"
+                            "d = pd.DataFrame({'u': rng.normal(5, 1, 80)})\n"
+                            "d['v'] = d.u + rng.normal(0, 0.5, 80)\n"
+                            "d['w'] = rng.normal(10, 1, 80)\n"
+                            "v = vifs(d)\n"
+                            "r2 = sm.OLS(d.u, sm.add_constant(d[['v', 'w']])).fit().rsquared\n"
+                            "assert set(v) == {'u', 'v', 'w'} and abs(v['u'] - 1 / (1 - r2)) < 1e-8"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Diagnóstico de heterocedasticidad",
+                section_anchor="Residuos, heterocedasticidad y errores robustos",
+                description=(
+                    "Aplica Breusch–Pagan y compara errores estándar clásicos y HC3."
+                ),
+                instructions=(
+                    'Implementa `diagnostico_varianza(x, y)` que ajuste y = β₀ + β₁x con `sm.OLS`, y devuelva el diccionario `{"p_bp": ..., "ee_clasico": ..., "ee_hc3": ...}` con el valor p LM de `het_breuschpagan` y los errores estándar de la pendiente.'
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "from statsmodels.stats.diagnostic import het_breuschpagan\n"
+                    "\n"
+                    "def diagnostico_varianza(x, y):\n"
+                    "    X = sm.add_constant(np.asarray(x, float))\n"
+                    "    r = sm.OLS(y, X).fit()\n"
+                    '    return {"p_bp": 1.0, "ee_clasico": float(r.bse[1]), "ee_hc3": float(r.bse[1])}\n'
+                ),
+                hints=[
+                    "El valor p LM es el segundo elemento que devuelve `het_breuschpagan`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "detecta heterocedasticidad",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(5)\n"
+                            "x = rng.uniform(1, 10, 300)\n"
+                            "y = 1 + x + rng.normal(0, 0.3 * x)\n"
+                            "d = diagnostico_varianza(x, y)\n"
+                            "assert d['p_bp'] < 0.001 and d['ee_hc3'] > d['ee_clasico']"
+                        ),
+                    },
+                    {
+                        "name": "valores de statsmodels",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(6)\n"
+                            "x = rng.uniform(0, 5, 60)\n"
+                            "y = 2 - x + rng.normal(0, 1, 60)\n"
+                            "d = diagnostico_varianza(x, y)\n"
+                            "r = sm.OLS(y, sm.add_constant(x)).fit(cov_type='HC3')\n"
+                            "assert abs(d['ee_hc3'] - r.bse[1]) < 1e-12 and d['p_bp'] > 0.0"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Datos con distancia de Cook alta",
+                section_anchor="Puntos influyentes: distancia de Cook",
+                description=("Identifica los índices con Dᵢ por encima de 4/n."),
+                instructions=(
+                    "Implementa `influyentes(x, y)` que ajuste y = β₀ + β₁x con `sm.OLS` y devuelva la lista de índices (enteros) con distancia de Cook mayor que 4/n."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "\n"
+                    "def influyentes(x, y):\n"
+                    "    r = sm.OLS(y, sm.add_constant(np.asarray(x, float))).fit()\n"
+                    "    e = np.abs(r.resid)\n"
+                    "    return [int(i) for i in np.nonzero(e > 2 * e.std())[0]]\n"
+                ),
+                hints=[
+                    "Un dato puede ser influyente sin tener el residuo más grande.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "marca el dato lejano",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(42)\n"
+                            "x = np.append(rng.uniform(0, 10, 30), 25.0)\n"
+                            "y = np.append(2 + 1.5 * x[:30] + rng.normal(0, 1, 30), 15.0)\n"
+                            "assert 30 in influyentes(x, y)"
+                        ),
+                    },
+                    {
+                        "name": "coincide con statsmodels",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(8)\n"
+                            "x = rng.normal(0, 1, 50)\n"
+                            "y = x + rng.standard_t(3, 50)\n"
+                            "d = sm.OLS(y, sm.add_constant(x)).fit().get_influence().cooks_distance[0]\n"
+                            "assert influyentes(x, y) == [int(i) for i in np.nonzero(d > 4 / 50)[0]]"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Inferencia 16 · Regresión logística y de Poisson",
+        description="Regresión logística con odds y su estimación por máxima verosimilitud, la penalización por defecto de scikit-learn y regresión de Poisson con sobredispersión.",
+        content=(
+            "## Odds y el modelo logístico\n"
+            "\n"
+            "Cuando la respuesta es 0 o 1 (aprueba o no), una recta para P(Y = 1) puede\n"
+            "dar valores fuera de [0, 1]. La **regresión logística** modela el logaritmo de\n"
+            "los **odds**, p/(1 − p):\n"
+            "\n"
+            "    log(p/(1 − p)) = β₀ + β₁x,   es decir,   p = 1/(1 + e^(−(β₀ + β₁x))).\n"
+            "\n"
+            "Si x aumenta en 1, los odds se multiplican por e^β₁ (la **razón de odds**). No\n"
+            'es "la probabilidad aumenta β₁": el cambio en p depende de dónde se esté en la\n'
+            "curva. Ejemplo simulado con β₀ = −3 y β₁ = 0,6.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "rng = np.random.default_rng(50)\n"
+            "n = 400\n"
+            "horas = rng.uniform(0, 10, n)                       # horas de estudio\n"
+            "p_aprobar = 1 / (1 + np.exp(-(-3.0 + 0.6 * horas)))\n"
+            "aprueba = rng.binomial(1, p_aprobar)\n"
+            "X = sm.add_constant(horas)\n"
+            "\n"
+            "res = sm.Logit(aprueba, X).fit(disp=0)\n"
+            'print("coeficientes:", np.round(res.params, 4))\n'
+            'print("razon de odds por hora:", round(np.exp(res.params[1]), 4))\n'
+            'print("IC 95 % de la razon de odds:", np.round(np.exp(res.conf_int()[1]), 4))\n'
+            "for h in [2, 5, 8]:\n"
+            '    print(f"P(aprobar | {h} horas) = {res.predict([[1.0, h]])[0]:.3f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "coeficientes: [-3.6585  0.7168]\n"
+            "razon de odds por hora: 2.0478\n"
+            "IC 95 % de la razon de odds: [1.7984 2.3318]\n"
+            "P(aprobar | 2 horas) = 0.098\n"
+            "P(aprobar | 5 horas) = 0.481\n"
+            "P(aprobar | 8 horas) = 0.889\n"
+            "```\n"
+            "\n"
+            "Cada hora multiplica los odds de aprobar por cerca de 2 (el valor verdadero,\n"
+            "e^0,6 ≈ 1,82, está dentro del intervalo), pero la probabilidad sube de forma\n"
+            "desigual: el salto es grande cerca de la mitad de la curva y pequeño en los\n"
+            "extremos.\n"
+            "\n"
+            "**Práctica 1 · Razón de odds con su intervalo.** Ajusta una regresión logística y transforma un coeficiente.\n"
+            "\n"
+            "## Se estima por máxima verosimilitud\n"
+            "\n"
+            "Cada Yᵢ es Bernoulli(pᵢ) con pᵢ dada por la curva logística, así que la\n"
+            "log-verosimilitud es ℓ(β) = Σ[yᵢ log pᵢ + (1 − yᵢ) log(1 − pᵢ)]: la entropía\n"
+            "cruzada de la lección 2, cambiada de signo y multiplicada por n. No hay fórmula\n"
+            "cerrada; statsmodels la maximiza con el método de Newton. Los errores estándar\n"
+            "salen de la curvatura de ℓ en el máximo (la información de Fisher observada) y\n"
+            "las pruebas de `summary()` son pruebas z (de Wald), válidas para n grande.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "rng = np.random.default_rng(50)\n"
+            "n = 400\n"
+            "horas = rng.uniform(0, 10, n)                       # horas de estudio\n"
+            "p_aprobar = 1 / (1 + np.exp(-(-3.0 + 0.6 * horas)))\n"
+            "aprueba = rng.binomial(1, p_aprobar)\n"
+            "X = sm.add_constant(horas)\n"
+            "\n"
+            "res = sm.Logit(aprueba, X).fit(disp=0)\n"
+            "p = res.predict(X)\n"
+            "entropia = -np.mean(aprueba * np.log(p) + (1 - aprueba) * np.log(1 - p))\n"
+            'print("log-verosimilitud de statsmodels:", round(res.llf, 4))\n'
+            'print("-n * entropia cruzada:", round(-n * entropia, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "log-verosimilitud de statsmodels: -165.884\n"
+            "-n * entropia cruzada: -165.884\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Log-verosimilitud de la regresión logística.** Escribe ℓ(β₀, β₁) y comprueba que statsmodels la maximiza.\n"
+            "\n"
+            "## scikit-learn regulariza por defecto\n"
+            "\n"
+            "`sklearn.linear_model.LogisticRegression` **no** calcula el estimador de\n"
+            'máxima verosimilitud por defecto: usa `penalty="l2"` y `C=1.0`, es decir,\n'
+            "minimiza\n"
+            "\n"
+            "    −ℓ(β) + ‖w‖²/(2C),\n"
+            "\n"
+            "con w los coeficientes sin el intercepto. La penalización encoge los\n"
+            "coeficientes hacia 0. Para predecir puede ser útil, pero los coeficientes ya\n"
+            "no son los de la inferencia de esta lección (y sklearn no da errores\n"
+            "estándar). statsmodels no penaliza. Aquí se reproduce el objetivo con\n"
+            "`scipy.optimize`, para ver el efecto con pocos datos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "from scipy import optimize\n"
+            "\n"
+            "rng = np.random.default_rng(51)\n"
+            "x = rng.normal(0, 1, 40)\n"
+            "y = rng.binomial(1, 1 / (1 + np.exp(-(0.5 + 2.0 * x))))\n"
+            "X = sm.add_constant(x)\n"
+            "\n"
+            "def objetivo(b, C):\n"
+            "    eta = X @ b\n"
+            "    menos_l = np.sum(np.logaddexp(0, eta) - y * eta)       # -log-verosimilitud\n"
+            "    return menos_l + (b[1] ** 2) / (2 * C)                # sin penalizar el intercepto\n"
+            "\n"
+            "emv = sm.Logit(y, X).fit(disp=0).params\n"
+            'print("statsmodels (sin penalizar): pendiente", round(emv[1], 4))\n'
+            "for C in [1.0, 0.1]:\n"
+            '    b = optimize.minimize(objetivo, x0=np.zeros(2), args=(C,), method="BFGS").x\n'
+            '    print(f"penalizado con C = {C}: pendiente {b[1]:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "statsmodels (sin penalizar): pendiente 0.894\n"
+            "penalizado con C = 1.0: pendiente 0.7824\n"
+            "penalizado con C = 0.1: pendiente 0.3964\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Logística penalizada como sklearn.** Minimiza −ℓ + ‖w‖²/(2C) y comprueba que encoge la pendiente.\n"
+            "\n"
+            "## Regresión de Poisson y sobredispersión\n"
+            "\n"
+            "Para conteos (reclamos por día, visitas por hora) se usa la **regresión de\n"
+            "Poisson**: Yᵢ ~ Poisson(μᵢ) con log μᵢ = β₀ + β₁xᵢ. Si x aumenta en 1, la\n"
+            "media se multiplica por e^β₁ (razón de tasas). En statsmodels:\n"
+            "`sm.GLM(y, X, family=sm.families.Poisson()).fit()`.\n"
+            "\n"
+            "La Poisson obliga a que Var(Y) = E[Y]. Si los datos varían más\n"
+            "(**sobredispersión**), los errores estándar del modelo son demasiado\n"
+            "pequeños. Un diagnóstico es el **estadístico de dispersión**\n"
+            "χ²_Pearson/(n − p), que debe estar cerca de 1. Si es mucho mayor, se usa una\n"
+            'binomial negativa o se escalan los errores estándar (`scale="X2"`).\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "rng = np.random.default_rng(52)\n"
+            "n = 300\n"
+            "x = rng.uniform(0, 2, n)\n"
+            "mu = np.exp(0.5 + 0.8 * x)\n"
+            "y = rng.negative_binomial(n=2, p=2 / (2 + mu))      # media mu, varianza mu + mu**2/2\n"
+            "X = sm.add_constant(x)\n"
+            "pois = sm.GLM(y, X, family=sm.families.Poisson()).fit()\n"
+            'print("coeficientes:", np.round(pois.params, 4), "| verdaderos: [0.5 0.8]")\n'
+            'print("dispersion (Pearson / gl):", round(pois.pearson_chi2 / pois.df_resid, 3))\n'
+            'escalado = sm.GLM(y, X, family=sm.families.Poisson()).fit(scale="X2")\n'
+            'print("ee de la pendiente, Poisson:", round(pois.bse[1], 4), "| escalado:", round(escalado.bse[1], 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "coeficientes: [0.6632 0.6743] | verdaderos: [0.5 0.8]\n"
+            "dispersion (Pearson / gl): 3.47\n"
+            "ee de la pendiente, Poisson: 0.0505 | escalado: 0.0941\n"
+            "```\n"
+            "\n"
+            "La dispersión es 3,5, lejos de 1. La pendiente estimada, 0,674, está a 1,3\n"
+            "errores estándar escalados de la verdadera (0,8), pero a 2,5 errores estándar\n"
+            "de la Poisson: el intervalo del 95 % de la Poisson, de 0,575 a 0,773, la\n"
+            "excluye; el escalado, de 0,49 a 0,86, la incluye.\n"
+            "\n"
+            "**Práctica 4 · Estadístico de dispersión.** Ajusta una regresión de Poisson y mide la sobredispersión.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer β₁ de la logística como cambio en la probabilidad.** Es el cambio en\n"
+            "  el log de los odds.\n"
+            "- **Confundir razón de odds con razón de riesgos** cuando p no es pequeño.\n"
+            "- **Interpretar los coeficientes de `LogisticRegression` de sklearn como\n"
+            "  estimadores de máxima verosimilitud.** Están penalizados por defecto.\n"
+            "- **Usar Poisson con sobredispersión sin corregir los errores estándar.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Logística: log(p/(1 − p)) = β₀ + β₁x; e^β₁ es la razón de odds.\n"
+            "- Se estima por máxima verosimilitud; −ℓ es n veces la entropía cruzada.\n"
+            "- sklearn usa por defecto penalización L2 con C = 1; statsmodels no penaliza.\n"
+            "- Poisson: log μ = β₀ + β₁x; e^β₁ es la razón de tasas. Dispersión\n"
+            "  χ²_Pearson/(n − p) ≫ 1: binomial negativa o errores escalados.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Agresti, A. (2013). *Categorical Data Analysis* (3.ª ed.). Wiley, caps. 4 y 5.\n"
+            "- Hosmer, D. W., Lemeshow, S. y Sturdivant, R. X. (2013). *Applied Logistic\n"
+            "  Regression* (3.ª ed.). Wiley.\n"
+            "- McCullagh, P. y Nelder, J. A. (1989). *Generalized Linear Models* (2.ª ed.).\n"
+            "  Chapman & Hall.\n"
+            "- Cameron, A. C. y Trivedi, P. K. (2013). *Regression Analysis of Count Data*\n"
+            "  (2.ª ed.). Cambridge University Press.\n"
+            "- Documentación de statsmodels 0.14 (`Logit`, `GLM`) y de scikit-learn\n"
+            "  (`LogisticRegression`, parámetros `penalty` y `C`).\n"
+        ),
+        difficulty="advanced",
+        category="inferencia",
+        order=87,
+        track="track-9",
+        estimated_duration=40,
+        prerequisites_titles=["Inferencia 15 · Regresión múltiple y diagnóstico"],
+        exercises=[
+            ExerciseTemplate(
+                title="Razón de odds con su intervalo",
+                section_anchor="Odds y el modelo logístico",
+                description=(
+                    "Ajusta una regresión logística y transforma un coeficiente."
+                ),
+                instructions=(
+                    "Implementa `razon_odds(x, y)` que ajuste `sm.Logit(y, sm.add_constant(x)).fit(disp=0)` y devuelva `(rm, (bajo, alto))`: la razón de odds e^β̂₁ y su intervalo del 95 %, que es la exponencial de los extremos del intervalo para β₁."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "\n"
+                    "def razon_odds(x, y):\n"
+                    "    r = sm.Logit(y, sm.add_constant(x)).fit(disp=0)\n"
+                    "    b, (lo, hi) = r.params[1], r.conf_int()[1]\n"
+                    "    return float(b), (float(lo), float(hi))\n"
+                ),
+                hints=[
+                    "Se exponencia el coeficiente y también cada extremo del intervalo.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(2)\n"
+                            "x = rng.normal(0, 1, 300)\n"
+                            "y = rng.binomial(1, 1 / (1 + np.exp(-(0.2 + 0.9 * x))))\n"
+                            "rm, (b, a) = razon_odds(x, y)\n"
+                            "r = sm.Logit(y, sm.add_constant(x)).fit(disp=0)\n"
+                            "assert abs(rm - np.exp(r.params[1])) < 1e-12 and b < rm < a and abs(np.log(a) - r.conf_int()[1][1]) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Log-verosimilitud de la regresión logística",
+                section_anchor="Se estima por máxima verosimilitud",
+                description=(
+                    "Escribe ℓ(β₀, β₁) y comprueba que statsmodels la maximiza."
+                ),
+                instructions=(
+                    "Implementa `log_veros_logistica(b0, b1, x, y)` que devuelva Σ[yᵢηᵢ − log(1 + e^ηᵢ)], con ηᵢ = b0 + b1·xᵢ. Usa `np.logaddexp(0, eta)` para log(1 + e^η)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def log_veros_logistica(b0, b1, x, y):\n"
+                    "    x, y = np.asarray(x, float), np.asarray(y, float)\n"
+                    "    p = 1 / (1 + np.exp(-(b0 + b1 * x)))\n"
+                    "    return float(-np.sum((y - p) ** 2))\n"
+                ),
+                hints=[
+                    "y·log p + (1 − y)·log(1 − p) = y·η − log(1 + e^η).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "igual a llf en el EMV",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(6)\n"
+                            "x = rng.normal(0, 1, 200)\n"
+                            "y = rng.binomial(1, 1 / (1 + np.exp(-(0.4 + x))))\n"
+                            "r = sm.Logit(y, sm.add_constant(x)).fit(disp=0)\n"
+                            "b0, b1 = r.params\n"
+                            "assert abs(log_veros_logistica(b0, b1, x, y) - r.llf) < 1e-8\n"
+                            "assert log_veros_logistica(b0 + 0.1, b1, x, y) < r.llf and log_veros_logistica(b0, b1 - 0.1, x, y) < r.llf"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Logística penalizada como sklearn",
+                section_anchor="scikit-learn regulariza por defecto",
+                description=(
+                    "Minimiza −ℓ + ‖w‖²/(2C) y comprueba que encoge la pendiente."
+                ),
+                instructions=(
+                    "Implementa `logistica_l2(x, y, C)` que devuelva `(b0, b1)` minimizando Σ[log(1 + e^η) − yη] + b₁²/(2C), con η = b₀ + b₁x, usando `optimize.minimize` (por ejemplo con `method='BFGS'`). Usa `np.logaddexp(0, eta)` para log(1 + e^η)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "from scipy import optimize\n"
+                    "\n"
+                    "def logistica_l2(x, y, C):\n"
+                    "    r = sm.Logit(y, sm.add_constant(x)).fit(disp=0)\n"
+                    "    return float(r.params[0]), float(r.params[1])\n"
+                ),
+                hints=[
+                    "El intercepto no se penaliza.",
+                ],
+                difficulty="medium",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "encoge y se acerca al EMV con C grande",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(3)\n"
+                            "x = rng.normal(0, 1, 60)\n"
+                            "y = rng.binomial(1, 1 / (1 + np.exp(-(0.3 + 1.5 * x))))\n"
+                            "emv = sm.Logit(y, sm.add_constant(x)).fit(disp=0).params[1]\n"
+                            "b_pen = logistica_l2(x, y, 0.1)[1]\n"
+                            "b_casi = logistica_l2(x, y, 1e6)[1]\n"
+                            "assert abs(b_pen) < abs(emv) and abs(b_casi - emv) < 1e-3"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Estadístico de dispersión",
+                section_anchor="Regresión de Poisson y sobredispersión",
+                description=(
+                    "Ajusta una regresión de Poisson y mide la sobredispersión."
+                ),
+                instructions=(
+                    "Implementa `dispersion_poisson(x, y)` que ajuste `sm.GLM(y, sm.add_constant(x), family=sm.families.Poisson()).fit()` y devuelva `pearson_chi2 / df_resid`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "\n"
+                    "def dispersion_poisson(x, y):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    return float(y.var() / y.mean())\n"
+                ),
+                hints=[
+                    "La dispersión se mide alrededor de la media que da el modelo, no de la media global.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "Poisson verdadera: cerca de 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(4)\n"
+                            "x = rng.uniform(0, 2, 2000)\n"
+                            "y = rng.poisson(np.exp(1 + 0.7 * x))\n"
+                            "assert abs(dispersion_poisson(x, y) - 1) < 0.1"
+                        ),
+                    },
+                    {
+                        "name": "valor de statsmodels",
+                        "code": (
+                            "import numpy as np\n"
+                            "import statsmodels.api as sm\n"
+                            "rng = np.random.default_rng(5)\n"
+                            "x = rng.uniform(0, 2, 200)\n"
+                            "y = rng.poisson(np.exp(1 + 0.7 * x))\n"
+                            "r = sm.GLM(y, sm.add_constant(x), family=sm.families.Poisson()).fit()\n"
+                            "assert abs(dispersion_poisson(x, y) - r.pearson_chi2 / r.df_resid) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
 ]
 
 

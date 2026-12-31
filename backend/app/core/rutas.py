@@ -76,9 +76,9 @@ RUTAS: tuple[Ruta, ...] = (
         titulo="Estadística con Python",
         descripcion=(
             "Describir, resumir y graficar datos con Python, y entender qué mide "
-            "cada número. Estadística descriptiva y probabilidad."
+            "cada número. Estadística descriptiva, probabilidad e inferencia."
         ),
-        tracks=("track-7", "track-8"),
+        tracks=("track-7", "track-8", "track-9"),
         requiere="python",
     ),
 )

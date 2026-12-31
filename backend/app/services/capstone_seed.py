@@ -4233,6 +4233,464 @@ CAPSTONES: list[dict] = [
         "difficulty": "intermediate",
         "order_index": 0,
     },
+    {
+        "slug": "inferencia-proyecto-rendimiento-matematicas",
+        "track": "track-9",
+        "title": "Rendimiento en Matemáticas: inferencia y regresión",
+        "short_description": "Intervalos, pruebas con tamaño del efecto, tablas, regresión con diagnóstico y bootstrap sobre las notas de 395 estudiantes de secundaria.",
+        "description": (
+            "# Proyecto del Curso 3 · Rendimiento en Matemáticas: inferencia y regresión\n"
+            "\n"
+            "Vas a responder preguntas sobre 395 estudiantes de secundaria de Portugal en la\n"
+            "asignatura de Matemáticas con las herramientas de todo el curso: intervalos,\n"
+            "pruebas con su tamaño del efecto, pruebas para tablas, regresión con su\n"
+            "diagnóstico, bootstrap y comparaciones múltiples. Cada respuesta va con sus\n"
+            "supuestos revisados.\n"
+            "\n"
+            "Los datos están en `estudiantes_matematicas.csv`; lee `LEEME_datos.md` para su\n"
+            "origen, su licencia y qué significa cada variable. Escribe tu código en\n"
+            "`analisis.py`, completando cada función. Los tests ocultos revisan los\n"
+            "requisitos R1 a R12; el R13 lo revisa una persona.\n"
+            "\n"
+            "## Etapas\n"
+            "\n"
+            "1. **Cargar (R1)** y estimar la proporción de aprobados, con G3 ≥ 10 como en\n"
+            "   Cortez y Silva (2008), con un intervalo de Wilson **(R2)**.\n"
+            "2. **¿Difieren las notas por sexo? (R3).** Prueba de Welch con el intervalo de\n"
+            "   la diferencia, d de Cohen, Mann–Whitney y la probabilidad de superioridad.\n"
+            "   Recuerda qué hipótesis prueba cada una.\n"
+            "3. **Los ceros de la nota final (R4).** Hay estudiantes con G3 = 0. Mira la\n"
+            "   tabla de G3 = 0 contra no tener faltas y aplica la prueba exacta de Fisher:\n"
+            "   ¿qué sugiere sobre lo que significa un 0? La documentación no lo dice.\n"
+            "4. **Tiempo de estudio y aprobación (R5).** Prueba χ² de independencia, con\n"
+            "   las esperadas revisadas y la V de Cramér.\n"
+            "5. **Regresión de G3 sobre G2 (R6 a R10)**, sin los ceros: coeficientes e\n"
+            "   intervalos, intervalo para la media y de predicción, diagnóstico\n"
+            "   (Breusch–Pagan, RESET, distancia de Cook, errores HC3) e intervalo\n"
+            "   bootstrap para la pendiente.\n"
+            "6. **Regresión múltiple (R11)** con faltas, asignaturas perdidas y escuela:\n"
+            "   valores p ajustados por Holm y VIF.\n"
+            "7. **Gráfico (R12)** y **conclusiones (R13).**\n"
+            "\n"
+            "## Requisitos\n"
+            "\n"
+            "- **R1.** `cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 395 filas y 33 columnas.\n"
+            "- **R2.** `ic_aprobacion(df, nivel=0.95)` devuelve un `dict` con `n`, `p` (proporción con `G3 >= 10`) y `bajo`, `alto`: el intervalo de Wilson (`proportion_confint(..., method='wilson')`).\n"
+            "- **R3.** `comparar_sexo(df)` compara `G3` de las estudiantes (F) contra los estudiantes (M) y devuelve `diferencia` (media de F menos media de M), `ic` (tupla del intervalo del 95 % de Welch), `p_welch`, `d` (d de Cohen con la desviación combinada), `p_mw` (Mann–Whitney bilateral) y `prob_sup` (U de F entre n₁n₂).\n"
+            "- **R4.** `ceros_y_faltas(df)` devuelve `tabla`, un array 2 × 2 de enteros con filas `G3 == 0` / `G3 > 0` y columnas `absences == 0` / `absences > 0` (en ese orden), `p_fisher` (Fisher bilateral) y `n_ceros`.\n"
+            "- **R5.** `estudio_y_aprobacion(df)` aplica `chi2_contingency` **sin** corrección a la tabla de `studytime` contra `G3 >= 10` y devuelve `x2`, `p`, `gl`, `esperada_min` y `v_cramer`.\n"
+            "- **R6.** `sin_ceros(df)` devuelve una copia de `df` sin las filas con `G3 == 0`, sin modificar el original.\n"
+            "- **R7.** `regresion_simple(df)` ajusta `G3 ~ G2` con `smf.ols` sobre `sin_ceros(df)` y devuelve `n`, `b0`, `b1`, `ic_b1` (tupla del 95 %) y `r2`.\n"
+            "- **R8.** `intervalos_g2(df, g2)` devuelve, para el modelo de R7 en `G2 = g2`, `media` (la estimación), `ic_media` y `ic_prediccion` (tuplas del 95 %).\n"
+            "- **R9.** `diagnostico(df)` devuelve, para el modelo de R7, `p_bp` (valor p LM de Breusch–Pagan), `p_reset` (`linear_reset(..., power=2, use_f=True)`), `n_cook` (cuántas distancias de Cook superan 4/n), `ee_clasico` y `ee_hc3` (errores estándar de la pendiente).\n"
+            "- **R10.** `bootstrap_pendiente(df, B=2000, semilla=0)` remuestrea **pares** (G2, G3) de `sin_ceros(df)` con `np.random.default_rng(semilla).integers(0, n, size=(B, n))` y devuelve la tupla `(bajo, alto)` con los cuantiles 0,025 y 0,975 (`np.quantile`) de las B pendientes.\n"
+            "- **R11.** `regresion_multiple(df)` ajusta `G3 ~ G2 + failures + absences + C(school)` sobre `sin_ceros(df)` y devuelve `params` y `pvalues` (series de statsmodels), `p_holm` (serie con los valores p ajustados por Holm de todos los términos salvo el intercepto, con su mismo índice) y `vif` (dict con el VIF de `G2`, `failures` y `absences`, calculado con la constante).\n"
+            "- **R12.** `figura_regresion(df)` devuelve una `Figure` de matplotlib con dos ejes: la dispersión de G3 contra G2 (sin ceros) con la recta ajustada, y los residuos contra los valores ajustados, con sus ejes rotulados.\n"
+            "- **R13.** En `conclusiones.md`, entre 300 y 450 palabras: la proporción de aprobados con su intervalo; si las notas difieren por sexo y de qué tamaño es la diferencia (no solo el valor p); qué sugiere la tabla de los ceros y por qué se excluyen de la regresión; qué dice la pendiente de G3 sobre G2 y su intervalo, comparado con el bootstrap; qué muestra el diagnóstico y si cambia algo usar HC3; qué aportan las otras variables con el ajuste de Holm, y qué no permite concluir un estudio observacional de dos escuelas.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict secondary\n"
+            "  school student performance. *Proceedings of 5th Annual Future Business\n"
+            "  Technology Conference*, 5–12.\n"
+            "- Montgomery, D. C., Peck, E. A. y Vining, G. G. (2012). *Introduction to\n"
+            "  Linear Regression Analysis* (5.ª ed.). Wiley.\n"
+            "- Agresti, A. (2013). *Categorical Data Analysis* (3.ª ed.). Wiley.\n"
+        ),
+        "requirements": [
+            {
+                "id": "R1",
+                "text": (
+                    "`cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 395 filas y 33 columnas."
+                ),
+            },
+            {
+                "id": "R2",
+                "text": (
+                    "`ic_aprobacion(df, nivel=0.95)` devuelve un `dict` con `n`, `p` (proporción con `G3 >= 10`) y `bajo`, `alto`: el intervalo de Wilson (`proportion_confint(..., method='wilson')`)."
+                ),
+            },
+            {
+                "id": "R3",
+                "text": (
+                    "`comparar_sexo(df)` compara `G3` de las estudiantes (F) contra los estudiantes (M) y devuelve `diferencia` (media de F menos media de M), `ic` (tupla del intervalo del 95 % de Welch), `p_welch`, `d` (d de Cohen con la desviación combinada), `p_mw` (Mann–Whitney bilateral) y `prob_sup` (U de F entre n₁n₂)."
+                ),
+            },
+            {
+                "id": "R4",
+                "text": (
+                    "`ceros_y_faltas(df)` devuelve `tabla`, un array 2 × 2 de enteros con filas `G3 == 0` / `G3 > 0` y columnas `absences == 0` / `absences > 0` (en ese orden), `p_fisher` (Fisher bilateral) y `n_ceros`."
+                ),
+            },
+            {
+                "id": "R5",
+                "text": (
+                    "`estudio_y_aprobacion(df)` aplica `chi2_contingency` **sin** corrección a la tabla de `studytime` contra `G3 >= 10` y devuelve `x2`, `p`, `gl`, `esperada_min` y `v_cramer`."
+                ),
+            },
+            {
+                "id": "R6",
+                "text": (
+                    "`sin_ceros(df)` devuelve una copia de `df` sin las filas con `G3 == 0`, sin modificar el original."
+                ),
+            },
+            {
+                "id": "R7",
+                "text": (
+                    "`regresion_simple(df)` ajusta `G3 ~ G2` con `smf.ols` sobre `sin_ceros(df)` y devuelve `n`, `b0`, `b1`, `ic_b1` (tupla del 95 %) y `r2`."
+                ),
+            },
+            {
+                "id": "R8",
+                "text": (
+                    "`intervalos_g2(df, g2)` devuelve, para el modelo de R7 en `G2 = g2`, `media` (la estimación), `ic_media` y `ic_prediccion` (tuplas del 95 %)."
+                ),
+            },
+            {
+                "id": "R9",
+                "text": (
+                    "`diagnostico(df)` devuelve, para el modelo de R7, `p_bp` (valor p LM de Breusch–Pagan), `p_reset` (`linear_reset(..., power=2, use_f=True)`), `n_cook` (cuántas distancias de Cook superan 4/n), `ee_clasico` y `ee_hc3` (errores estándar de la pendiente)."
+                ),
+            },
+            {
+                "id": "R10",
+                "text": (
+                    "`bootstrap_pendiente(df, B=2000, semilla=0)` remuestrea **pares** (G2, G3) de `sin_ceros(df)` con `np.random.default_rng(semilla).integers(0, n, size=(B, n))` y devuelve la tupla `(bajo, alto)` con los cuantiles 0,025 y 0,975 (`np.quantile`) de las B pendientes."
+                ),
+            },
+            {
+                "id": "R11",
+                "text": (
+                    "`regresion_multiple(df)` ajusta `G3 ~ G2 + failures + absences + C(school)` sobre `sin_ceros(df)` y devuelve `params` y `pvalues` (series de statsmodels), `p_holm` (serie con los valores p ajustados por Holm de todos los términos salvo el intercepto, con su mismo índice) y `vif` (dict con el VIF de `G2`, `failures` y `absences`, calculado con la constante)."
+                ),
+            },
+            {
+                "id": "R12",
+                "text": (
+                    "`figura_regresion(df)` devuelve una `Figure` de matplotlib con dos ejes: la dispersión de G3 contra G2 (sin ceros) con la recta ajustada, y los residuos contra los valores ajustados, con sus ejes rotulados."
+                ),
+            },
+            {
+                "id": "R13",
+                "text": (
+                    "En `conclusiones.md`, entre 300 y 450 palabras: la proporción de aprobados con su intervalo; si las notas difieren por sexo y de qué tamaño es la diferencia (no solo el valor p); qué sugiere la tabla de los ceros y por qué se excluyen de la regresión; qué dice la pendiente de G3 sobre G2 y su intervalo, comparado con el bootstrap; qué muestra el diagnóstico y si cambia algo usar HC3; qué aportan las otras variables con el ajuste de Holm, y qué no permite concluir un estudio observacional de dos escuelas."
+                ),
+            },
+        ],
+        "starter_files": [
+            {
+                "path": "analisis.py",
+                "editable": True,
+                "content": (
+                    '"""Proyecto · Rendimiento en Matemáticas: inferencia y regresión.\n'
+                    "\n"
+                    "Completa cada función. Los tests importan este módulo, así que no cambies los\n"
+                    "nombres ni los argumentos.\n"
+                    '"""\n'
+                    "import os\n"
+                    "\n"
+                    "import numpy as np\n"
+                    "import pandas as pd\n"
+                    "from scipy import stats\n"
+                    "import statsmodels.api as sm\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "\n"
+                    'RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "estudiantes_matematicas.csv")\n'
+                    "\n"
+                    "\n"
+                    "def cargar(ruta=RUTA):\n"
+                    '    """R1. Lee el CSV (separador \';\') y devuelve un DataFrame."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def ic_aprobacion(df, nivel=0.95):\n"
+                    "    \"\"\"R2. Dict con 'n', 'p', 'bajo', 'alto': proporción de G3 >= 10 e intervalo de Wilson.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def comparar_sexo(df):\n"
+                    "    \"\"\"R3. Dict con 'diferencia', 'ic', 'p_welch', 'd', 'p_mw', 'prob_sup' (F menos M).\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def ceros_y_faltas(df):\n"
+                    "    \"\"\"R4. Dict con 'tabla' (2x2), 'p_fisher' y 'n_ceros'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def estudio_y_aprobacion(df):\n"
+                    "    \"\"\"R5. Dict con 'x2', 'p', 'gl', 'esperada_min' y 'v_cramer'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def sin_ceros(df):\n"
+                    '    """R6. Copia de df sin las filas con G3 = 0."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def regresion_simple(df):\n"
+                    "    \"\"\"R7. Dict con 'n', 'b0', 'b1', 'ic_b1', 'r2' de G3 ~ G2 sin los ceros.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def intervalos_g2(df, g2):\n"
+                    "    \"\"\"R8. Dict con 'media', 'ic_media' e 'ic_prediccion' en G2 = g2.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def diagnostico(df):\n"
+                    "    \"\"\"R9. Dict con 'p_bp', 'p_reset', 'n_cook', 'ee_clasico', 'ee_hc3'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def bootstrap_pendiente(df, B=2000, semilla=0):\n"
+                    '    """R10. Tupla (bajo, alto): intervalo percentil del 95 % para la pendiente."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def regresion_multiple(df):\n"
+                    "    \"\"\"R11. Dict con 'params', 'pvalues', 'p_holm' y 'vif'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def figura_regresion(df):\n"
+                    '    """R12. Figura con dos ejes: dispersión con la recta y residuos contra ajustados."""\n'
+                    "    raise NotImplementedError\n"
+                ),
+            },
+            {
+                "path": "conclusiones.md",
+                "editable": True,
+                "content": ("# Conclusiones\n" "\n"),
+            },
+            {
+                "path": "LEEME_datos.md",
+                "editable": False,
+                "content": (
+                    "# Datos del proyecto\n"
+                    "\n"
+                    "`estudiantes_matematicas.csv` es el archivo de la asignatura de Matemáticas\n"
+                    "del conjunto **Student Performance** del UCI Machine Learning Repository:\n"
+                    "395 estudiantes de dos escuelas de secundaria de Portugal (GP y MS),\n"
+                    "33 variables, separador `;`.\n"
+                    "\n"
+                    "- Datos: Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine\n"
+                    "  Learning Repository. https://doi.org/10.24432/C5TG7T\n"
+                    "- Artículo: Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict\n"
+                    "  secondary school student performance. En A. Brito y J. Teixeira (Eds.),\n"
+                    "  *Proceedings of 5th Annual Future Business Technology Conference* (pp. 5–12).\n"
+                    "  EUROSIS-ETI.\n"
+                    "- Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0),\n"
+                    "  https://creativecommons.org/licenses/by/4.0/\n"
+                    "\n"
+                    "Variables que usa el proyecto (descripción de la página del conjunto en UCI):\n"
+                    "\n"
+                    "- `school`: escuela (GP o MS). `sex`: F o M.\n"
+                    "- `studytime`: tiempo de estudio semanal (1: menos de 2 h, 2: de 2 a 5 h,\n"
+                    "  3: de 5 a 10 h, 4: más de 10 h).\n"
+                    "- `failures`: número de asignaturas perdidas antes (la documentación dice\n"
+                    '  "n si 1 <= n < 3, si no 4").\n'
+                    "- `absences`: número de faltas a la escuela.\n"
+                    "- `G1`, `G2`, `G3`: notas del primer periodo, del segundo y final, de 0 a 20.\n"
+                ),
+            },
+            {
+                "path": "estudiantes_matematicas.csv",
+                "editable": False,
+                "content": _archivo_de_datos("estudiantes_matematicas.csv"),
+            },
+        ],
+        "hidden_tests": [
+            {
+                "name": "R1 carga el archivo completo",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "assert df.shape == (395, 33), df.shape\n"
+                    "assert list(df.columns[-3:]) == ['G1', 'G2', 'G3']\n"
+                ),
+            },
+            {
+                "name": "R2 proporción de aprobados con Wilson",
+                "code": (
+                    "import analisis\n"
+                    "from statsmodels.stats.proportion import proportion_confint\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.ic_aprobacion(df)\n"
+                    "k = int((df['G3'] >= 10).sum())\n"
+                    "lo, hi = proportion_confint(k, 395, alpha=0.05, method='wilson')\n"
+                    "assert r['n'] == 395 and abs(r['p'] - k / 395) < 1e-12\n"
+                    "assert abs(r['bajo'] - lo) < 1e-12 and abs(r['alto'] - hi) < 1e-12\n"
+                    "r90 = analisis.ic_aprobacion(df, 0.90)\n"
+                    "assert r90['alto'] - r90['bajo'] < hi - lo\n"
+                ),
+            },
+            {
+                "name": "R3 comparación por sexo",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.comparar_sexo(df)\n"
+                    "f = df.loc[df.sex == 'F', 'G3'].to_numpy(float)\n"
+                    "m = df.loc[df.sex == 'M', 'G3'].to_numpy(float)\n"
+                    "w = stats.ttest_ind(f, m, equal_var=False)\n"
+                    "ic = w.confidence_interval()\n"
+                    "assert abs(r['diferencia'] - (f.mean() - m.mean())) < 1e-12 and r['diferencia'] < 0\n"
+                    "assert abs(r['ic'][0] - ic.low) < 1e-10 and abs(r['ic'][1] - ic.high) < 1e-10\n"
+                    "assert abs(r['p_welch'] - w.pvalue) < 1e-12\n"
+                    "sp = np.sqrt((207 * f.var(ddof=1) + 186 * m.var(ddof=1)) / 393)\n"
+                    "assert abs(r['d'] - (f.mean() - m.mean()) / sp) < 1e-12\n"
+                    "u = stats.mannwhitneyu(f, m)\n"
+                    "assert abs(r['p_mw'] - u.pvalue) < 1e-12 and abs(r['prob_sup'] - u.statistic / (208 * 187)) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "R4 ceros de G3 y faltas",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.ceros_y_faltas(df)\n"
+                    "t = np.asarray(r['tabla'])\n"
+                    "assert t.shape == (2, 2) and t.sum() == 395 and r['n_ceros'] == 38\n"
+                    "assert t[0, 0] == int(((df.G3 == 0) & (df.absences == 0)).sum()) and t[0, 1] == 0\n"
+                    "assert abs(r['p_fisher'] - stats.fisher_exact(t).pvalue) < 1e-15 and r['p_fisher'] < 1e-10\n"
+                ),
+            },
+            {
+                "name": "R5 tiempo de estudio y aprobación",
+                "code": (
+                    "import pandas as pd\n"
+                    "from scipy import stats\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.estudio_y_aprobacion(df)\n"
+                    "t = pd.crosstab(df.studytime, df.G3 >= 10).to_numpy()\n"
+                    "c = stats.chi2_contingency(t, correction=False)\n"
+                    "assert abs(r['x2'] - c.statistic) < 1e-10 and abs(r['p'] - c.pvalue) < 1e-12 and r['gl'] == 3\n"
+                    "assert abs(r['esperada_min'] - c.expected_freq.min()) < 1e-10\n"
+                    "assert abs(r['v_cramer'] - (c.statistic / 395) ** 0.5) < 1e-10\n"
+                ),
+            },
+            {
+                "name": "R6 excluye los ceros sin tocar el original",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "d = analisis.sin_ceros(df)\n"
+                    "assert len(d) == 357 and (d.G3 > 0).all() and len(df) == 395\n"
+                    "d.loc[d.index[0], 'G3'] = -1\n"
+                    "assert (df.G3 >= 0).all()\n"
+                ),
+            },
+            {
+                "name": "R7 regresión simple",
+                "code": (
+                    "import analisis\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.regresion_simple(df)\n"
+                    "m = smf.ols('G3 ~ G2', data=df[df.G3 > 0]).fit()\n"
+                    "assert r['n'] == 357\n"
+                    "assert abs(r['b1'] - m.params['G2']) < 1e-10 and abs(r['b0'] - m.params['Intercept']) < 1e-10\n"
+                    "lo, hi = m.conf_int().loc['G2']\n"
+                    "assert abs(r['ic_b1'][0] - lo) < 1e-10 and abs(r['ic_b1'][1] - hi) < 1e-10\n"
+                    "assert abs(r['r2'] - m.rsquared) < 1e-10\n"
+                ),
+            },
+            {
+                "name": "R8 intervalo para la media y de predicción",
+                "code": (
+                    "import pandas as pd\n"
+                    "import analisis\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "df = analisis.cargar()\n"
+                    "m = smf.ols('G3 ~ G2', data=df[df.G3 > 0]).fit()\n"
+                    "for g2 in [8, 15]:\n"
+                    "    r = analisis.intervalos_g2(df, g2)\n"
+                    "    f = m.get_prediction(pd.DataFrame({'G2': [g2]})).summary_frame(alpha=0.05).iloc[0]\n"
+                    "    assert abs(r['media'] - f['mean']) < 1e-10\n"
+                    "    assert abs(r['ic_media'][0] - f['mean_ci_lower']) < 1e-10 and abs(r['ic_prediccion'][1] - f['obs_ci_upper']) < 1e-10\n"
+                    "    assert r['ic_prediccion'][0] < r['ic_media'][0] < r['ic_media'][1] < r['ic_prediccion'][1]\n"
+                ),
+            },
+            {
+                "name": "R9 diagnóstico del modelo",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "from statsmodels.stats.diagnostic import het_breuschpagan, linear_reset\n"
+                    "df = analisis.cargar()\n"
+                    "m = smf.ols('G3 ~ G2', data=df[df.G3 > 0]).fit()\n"
+                    "r = analisis.diagnostico(df)\n"
+                    "assert abs(r['p_bp'] - het_breuschpagan(m.resid, m.model.exog)[1]) < 1e-12\n"
+                    "assert abs(r['p_reset'] - linear_reset(m, power=2, use_f=True).pvalue) < 1e-12\n"
+                    "assert r['n_cook'] == int(np.sum(m.get_influence().cooks_distance[0] > 4 / 357))\n"
+                    "h = smf.ols('G3 ~ G2', data=df[df.G3 > 0]).fit(cov_type='HC3')\n"
+                    "assert abs(r['ee_clasico'] - m.bse['G2']) < 1e-12 and abs(r['ee_hc3'] - h.bse['G2']) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "R10 bootstrap de pares para la pendiente",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "d = df[df.G3 > 0]\n"
+                    "x, y = d.G2.to_numpy(float), d.G3.to_numpy(float)\n"
+                    "idx = np.random.default_rng(5).integers(0, x.size, size=(500, x.size))\n"
+                    "p = [np.polyfit(x[i], y[i], 1)[0] for i in idx]\n"
+                    "lo, hi = np.quantile(p, [0.025, 0.975])\n"
+                    "b = analisis.bootstrap_pendiente(df, B=500, semilla=5)\n"
+                    "assert abs(b[0] - lo) < 1e-9 and abs(b[1] - hi) < 1e-9\n"
+                ),
+            },
+            {
+                "name": "R11 regresión múltiple con Holm y VIF",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "import statsmodels.api as sm\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "from statsmodels.stats.multitest import multipletests\n"
+                    "from statsmodels.stats.outliers_influence import variance_inflation_factor\n"
+                    "df = analisis.cargar()\n"
+                    "d = df[df.G3 > 0]\n"
+                    "m = smf.ols('G3 ~ G2 + failures + absences + C(school)', data=d).fit()\n"
+                    "r = analisis.regresion_multiple(df)\n"
+                    "assert np.allclose(r['params'].values, m.params.values) and np.allclose(r['pvalues'].values, m.pvalues.values)\n"
+                    "p = m.pvalues.drop('Intercept')\n"
+                    "assert list(r['p_holm'].index) == list(p.index)\n"
+                    "assert np.allclose(r['p_holm'].values, multipletests(p.values, method='holm')[1])\n"
+                    "X = sm.add_constant(d[['G2', 'failures', 'absences']].astype(float))\n"
+                    "assert set(r['vif']) == {'G2', 'failures', 'absences'}\n"
+                    "assert abs(r['vif']['failures'] - variance_inflation_factor(X.values, 2)) < 1e-10\n"
+                ),
+            },
+            {
+                "name": "R12 figura con dos ejes rotulados",
+                "code": (
+                    "import matplotlib\n"
+                    "matplotlib.use('Agg')\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "fig = analisis.figura_regresion(df)\n"
+                    "ejes = fig.get_axes()\n"
+                    "assert len(ejes) == 2\n"
+                    "for a in ejes:\n"
+                    "    assert a.get_xlabel() and a.get_ylabel()\n"
+                    "assert len(ejes[0].lines) >= 1, 'falta la recta ajustada'\n"
+                ),
+            },
+        ],
+        "estimated_hours": 8,
+        "difficulty": "advanced",
+        "order_index": 0,
+    },
 ]
 
 
