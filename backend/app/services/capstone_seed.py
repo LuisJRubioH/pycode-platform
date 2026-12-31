@@ -2,8 +2,8 @@
 Seed de capstones por Track.
 
 Cada capstone es un proyecto guiado: descripcion + requisitos + archivos
-starter + tests ocultos. El seeder es idempotente por slug (no sobrescribe
-submissions existentes; solo inserta capstones que falten).
+starter + tests ocultos. El seeder es idempotente por slug: inserta los que
+falten y actualiza los que ya existen, sin tocar id ni submissions.
 
 Patron replicable: los capstones de Tracks 2-6 se anaden a `CAPSTONES`
 con el mismo schema. El evaluador (D.3) corre los hidden_tests en Pyodide
@@ -2915,84 +2915,91 @@ CAPSTONES: list[dict] = [
         "track": "track-0",
         "title": "Del pseudocodigo al Python",
         "short_description": (
-            "El puente entre Track 0 y Track 1: implementa en Python los algoritmos que ya trazaste a mano. Traes los algoritmos aprendidos; lo unico nuevo es la sintaxis, y viene en una tabla de traduccion."
+            "El puente entre la ruta de Logica y la ruta Python: implementa en Python los algoritmos que ya trazaste a mano. Traes los algoritmos aprendidos; lo unico nuevo es la sintaxis, y viene en una tabla de traduccion."
         ),
         "description": (
-            "## Contexto\n"
-            "\n"
-            "Llevas diez lecciones razonando algoritmos sin escribir una linea de codigo: trazas, condicionales, bucles, funciones, arreglos, ordenamientos y cuanto cuesta cada cosa. Este capstone cierra Track 0 traduciendo todo eso a Python.\n"
-            "\n"
-            "Y ese es justo el reparto: **los algoritmos ya los sabes**. Lo unico que no has visto todavia es la sintaxis, asi que la tienes entera en la tabla de aqui abajo. No hay ningun algoritmo nuevo: los ocho que se piden salen de las lecciones 5, 8, 9 y 10.\n"
-            "\n"
-            "## De pseudocodigo a Python\n"
-            "\n"
-            "| Pseudocodigo | Python | Nota |\n"
-            "|---|---|---|\n"
-            "| `x <- 5` | `x = 5` | la flecha es un `=` |\n"
-            "| `x = 5` (comparar) | `x == 5` | comparar son **dos** iguales |\n"
-            "| `x <> 5` | `x != 5` | distinto |\n"
-            "| `Escribir x` | `print(x)` | |\n"
-            "| `Si c Entonces ... FinSi` | `if c:` + sangria | los `Fin...` desaparecen: manda la sangria |\n"
-            "| `SiNo` | `else:` | |\n"
-            "| `Y` / `O` / `NO` | `and` / `or` / `not` | |\n"
-            "| `Verdadero` / `Falso` | `True` / `False` | con mayuscula |\n"
-            "| `Mientras c Hacer ... FinMientras` | `while c:` | |\n"
-            "| `Para i <- 0 Hasta n - 1 Hacer` | `for i in range(n):` | `range(n)` da 0, 1, ..., n-1 |\n"
-            "| `Para i <- a Hasta b Hacer` | `for i in range(a, b + 1):` | ojo: el `b` hay que incluirlo a mano |\n"
-            "| `Funcion f(x) ... Retornar v ... FinFuncion` | `def f(x):` + `return v` | |\n"
-            "| `v <- [7, 4, 9]` | `v = [7, 4, 9]` | en Python se llama lista |\n"
-            "| `v[0]`, `v[i]` | igual | tambien se cuenta desde 0 |\n"
-            "| `Longitud(v)` | `len(v)` | |\n"
-            "| `n MOD 2` | `n % 2` | |\n"
-            "| `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una linea |\n"
-            "\n"
-            "Dos reglas que en pseudocodigo no existian y en Python mandan:\n"
-            "\n"
-            "1. **La sangria es obligatoria** y sustituye a los `FinSi` / `FinMientras` / `FinPara`. Lo que esta dentro de un `if` o de un `for` va cuatro espacios a la derecha, y lo que vuelve al margen ya esta fuera.\n"
-            "2. **Los dos puntos** cierran la linea que abre un bloque: `if`, `else`, `while`, `for` y `def`.\n"
-            "\n"
-            "## Que hay que hacer\n"
-            "\n"
-            "En `algoritmos.py` tienes las ocho funciones con su nombre, sus parametros y un comentario con el pseudocodigo que ya trazaste. Solo hay que escribir el cuerpo.\n"
-            "\n"
-            "```\n"
-            "algoritmos.py    las ocho funciones (R1-R8)\n"
-            "datos.py         unas listas de ejemplo (ya escrito)\n"
-            "demo.py          un paso opcional para probarlas a mano\n"
-            "```\n"
-            "\n"
-            "Ningun ejercicio pide nada que no hayas trazado ya:\n"
-            "\n"
-            "- `sumar` y `media` salen de **Arreglos y recorridos**.\n"
-            "- `contar_si` e `intercambiar`, de **Algoritmos clasicos**.\n"
-            "- `maximo` y `buscar`, de **Arreglos y recorridos**.\n"
-            "- `ordenar_burbuja` y `ordenar_seleccion`, de **Algoritmos clasicos**.\n"
-            "- `comparaciones_burbuja`, de **Cuanto cuesta un algoritmo**.\n"
-            "\n"
-            "## Como se evalua\n"
-            "\n"
-            'Al pulsar "Enviar capstone" corren **8 tests ocultos** en tu navegador, uno por requisito. Cada uno usa **sus propios datos**, no los de `datos.py`, asi que las funciones tienen que valer para cualquier lista, no solo para el ejemplo. Para aprobar hay que pasar los ocho.\n'
-            "\n"
-            "Los casos raros cuentan: una lista vacia, un valor que no esta, una lista que ya venia ordenada. Son los que se olvidan, y en las lecciones los trazaste a proposito.\n"
-            "\n"
-            "## Un aviso sobre las listas\n"
-            "\n"
-            "Dos de las funciones (`ordenar_burbuja` y `ordenar_seleccion`) tienen que devolver una lista **nueva** y dejar la original como estaba. En Python, `copia = valores` no copia nada: deja dos nombres apuntando a la misma lista, y ordenar una ordena la otra. Para copiarla de verdad:\n"
-            "\n"
-            "```python\n"
-            "copia = list(valores)\n"
-            "```\n"
-            "\n"
-            "Es el mismo aviso de la leccion 2 —copiar no es enlazar—, que en Python tiene esta forma concreta.\n"
+            (
+                "## Contexto\n"
+                "\n"
+                "Llevas toda la ruta de Logica razonando algoritmos sin escribir una linea de codigo: trazas, condicionales, bucles, funciones, arreglos, ordenamientos, pilas, programacion dinamica y cuanto cuesta cada cosa. Este capstone cierra la ruta traduciendo una parte de todo eso a Python.\n"
+                "\n"
+                "Y ese es justo el reparto: **los algoritmos ya los sabes**. Lo unico que no has visto todavia es la sintaxis, asi que la tienes entera en la tabla de aqui abajo. No hay ningun algoritmo nuevo: los diez que se piden salen de las lecciones Arreglos y recorridos, Algoritmos clasicos, Cuanto cuesta un algoritmo, Pilas y colas y Programacion dinamica.\n"
+                "\n"
+                "## De pseudocodigo a Python\n"
+                "\n"
+                "| Pseudocodigo | Python | Nota |\n"
+                "|---|---|---|\n"
+                "| `x <- 5` | `x = 5` | la flecha es un `=` |\n"
+                "| `x = 5` (comparar) | `x == 5` | comparar son **dos** iguales |\n"
+                "| `x <> 5` | `x != 5` | distinto |\n"
+                "| `Escribir x` | `print(x)` | |\n"
+                "| `Si c Entonces ... FinSi` | `if c:` + sangria | los `Fin...` desaparecen: manda la sangria |\n"
+                "| `SiNo` | `else:` | |\n"
+                "| `Y` / `O` / `NO` | `and` / `or` / `not` | |\n"
+                "| `Verdadero` / `Falso` | `True` / `False` | con mayuscula |\n"
+                "| `Mientras c Hacer ... FinMientras` | `while c:` | |\n"
+                "| `Para i <- 0 Hasta n - 1 Hacer` | `for i in range(n):` | `range(n)` da 0, 1, ..., n-1 |\n"
+                "| `Para i <- a Hasta b Hacer` | `for i in range(a, b + 1):` | ojo: el `b` hay que incluirlo a mano |\n"
+                "| `Funcion f(x) ... Retornar v ... FinFuncion` | `def f(x):` + `return v` | |\n"
+                "| `v <- [7, 4, 9]` | `v = [7, 4, 9]` | en Python se llama lista |\n"
+                "| `v[0]`, `v[i]` | igual | tambien se cuenta desde 0 |\n"
+                "| `Longitud(v)` | `len(v)` | |\n"
+                "| `n MOD 2` | `n % 2` | |\n"
+                "| `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una linea |\n"
+                "| `Agregar(v, x)` | `v.append(x)` | agrega al final |\n"
+                "| `QuitarUltimo(v)` | `v.pop()` | quita y devuelve el ultimo |\n"
+                "| `ArregloDe(n, x)` | `[x] * n` | n copias de un numero |\n"
+                "\n"
+                "Dos reglas que en pseudocodigo no existian y en Python mandan:\n"
+                "\n"
+                "1. **La sangria es obligatoria** y sustituye a los `FinSi` / `FinMientras` / `FinPara`. Lo que esta dentro de un `if` o de un `for` va cuatro espacios a la derecha, y lo que vuelve al margen ya esta fuera.\n"
+                "2. **Los dos puntos** cierran la linea que abre un bloque: `if`, `else`, `while`, `for` y `def`.\n"
+                "\n"
+                "## Que hay que hacer\n"
+                "\n"
+                "En `algoritmos.py` tienes las diez funciones con su nombre, sus parametros y un comentario con el pseudocodigo que ya trazaste. Solo hay que escribir el cuerpo.\n"
+                "\n"
+                "```\n"
+                "algoritmos.py    las diez funciones (R1-R10)\n"
+                "datos.py         unas listas de ejemplo (ya escrito)\n"
+                "demo.py          un paso opcional para probarlas a mano\n"
+                "```\n"
+                "\n"
+                "Ningun ejercicio pide nada que no hayas trazado ya:\n"
+                "\n"
+                "- `sumar` y `media` salen de **Arreglos y recorridos**.\n"
+                "- `contar_si` e `intercambiar`, de **Algoritmos clasicos**.\n"
+                "- `maximo` y `buscar`, de **Arreglos y recorridos**.\n"
+                "- `ordenar_burbuja` y `ordenar_seleccion`, de **Algoritmos clasicos**.\n"
+                "- `comparaciones_burbuja`, de **Cuanto cuesta un algoritmo**.\n"
+                "- `balanceados`, de **Pilas y colas**.\n"
+                "- `cambio_minimo`, de **Programacion dinamica**.\n"
+                "\n"
+                "## Como se evalua\n"
+                "\n"
+                'Al pulsar "Enviar capstone" corren **10 tests ocultos** en tu navegador, uno por requisito. Cada uno usa **sus propios datos**, no los de `datos.py`, asi que las funciones tienen que valer para cualquier lista, no solo para el ejemplo. Para aprobar hay que pasar los diez.\n'
+                "\n"
+                "Los casos raros cuentan: una lista vacia, un valor que no esta, una lista que ya venia ordenada. Son los que se olvidan, y en las lecciones los trazaste a proposito.\n"
+                "\n"
+                "## Un aviso sobre las listas\n"
+                "\n"
+                "Dos de las funciones (`ordenar_burbuja` y `ordenar_seleccion`) tienen que devolver una lista **nueva** y dejar la original como estaba. En Python, `copia = valores` no copia nada: deja dos nombres apuntando a la misma lista, y ordenar una ordena la otra. Para copiarla de verdad:\n"
+                "\n"
+                "```python\n"
+                "copia = list(valores)\n"
+                "```\n"
+                "\n"
+                "Es el mismo aviso de la leccion Variables, tipos y expresiones —copiar no es enlazar—, que en Python tiene esta forma concreta.\n"
+            )
         ),
         "requirements": [
             {
                 "id": "R1",
-                "text": "`sumar(valores)` devuelve la suma de todos los numeros de la lista, y `0` si la lista esta vacia. `media(valores)` devuelve la media, y `None` si la lista esta vacia (no se puede dividir entre cero). Son el recorrido con acumulador de la leccion 8.",
+                "text": "`sumar(valores)` devuelve la suma de todos los numeros de la lista, y `0` si la lista esta vacia. `media(valores)` devuelve la media, y `None` si la lista esta vacia (no se puede dividir entre cero). Son el recorrido con acumulador de la leccion Arreglos y recorridos.",
             },
             {
                 "id": "R2",
-                "text": "`contar_si(valores, minimo)` devuelve cuantos elementos son **mayores o iguales** que `minimo`. Recorre la lista entera, como el contador con condicion de la leccion 9; con la lista vacia devuelve `0`.",
+                "text": "`contar_si(valores, minimo)` devuelve cuantos elementos son **mayores o iguales** que `minimo`. Recorre la lista entera, como el contador con condicion de la leccion Algoritmos clasicos; con la lista vacia devuelve `0`.",
             },
             {
                 "id": "R3",
@@ -3004,7 +3011,7 @@ CAPSTONES: list[dict] = [
             },
             {
                 "id": "R5",
-                "text": "`intercambiar(valores, i, j)` intercambia los elementos de las posiciones `i` y `j` **en la propia lista** (la modifica) y no devuelve nada. Es el intercambio con variable temporal de la leccion 9.",
+                "text": "`intercambiar(valores, i, j)` intercambia los elementos de las posiciones `i` y `j` **en la propia lista** (la modifica) y no devuelve nada. Es el intercambio con variable temporal de la leccion Algoritmos clasicos.",
             },
             {
                 "id": "R6",
@@ -3016,7 +3023,15 @@ CAPSTONES: list[dict] = [
             },
             {
                 "id": "R8",
-                "text": "`comparaciones_burbuja(n)` devuelve cuantas comparaciones hace la burbuja de la leccion 9 con `n` elementos: `n - 1` pasadas por `n - 1` comparaciones cada una. Con `n` igual a 0 o 1 devuelve `0`.",
+                "text": "`comparaciones_burbuja(n)` devuelve cuantas comparaciones hace la burbuja de la leccion Algoritmos clasicos con `n` elementos: `n - 1` pasadas por `n - 1` comparaciones cada una. Con `n` igual a 0 o 1 devuelve `0`.",
+            },
+            {
+                "id": "R9",
+                "text": "`balanceados(texto)` devuelve `True` si los parentesis `()`, corchetes `[]` y llaves `{}` del texto estan bien cerrados, y `False` si no. Los demas caracteres se ignoran. Es la pila de la leccion Pilas y colas: se apila cada apertura y, en cada cierre, se desapila y se compara; al final la pila debe quedar vacia. El texto vacio esta balanceado.",
+            },
+            {
+                "id": "R10",
+                "text": "`cambio_minimo(monedas, monto)` devuelve el menor numero de monedas para pagar exactamente `monto` (se puede usar cada moneda las veces que haga falta), o `-1` si no se puede. Es la tabla de la leccion Programacion dinamica: `menos[m] = 1 + minimo de menos[m - c]`. Pagar `0` cuesta `0` monedas. Ojo: tomar siempre la moneda mas grande no sirve (con 1, 3 y 4, para 6, da 3 monedas y lo minimo son 2).",
             },
         ],
         "starter_files": [
@@ -3024,13 +3039,13 @@ CAPSTONES: list[dict] = [
                 "path": "algoritmos.py",
                 "editable": True,
                 "content": (
-                    '"""Los algoritmos de Track 0, ahora en Python."""\n'
+                    '"""Los algoritmos de la ruta de Logica, ahora en Python."""\n'
                     "\n"
                     "\n"
                     "def sumar(valores):\n"
                     '    """R1. Suma de todos los elementos; 0 si la lista esta vacia.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 8):\n"
+                    "    Pseudocodigo (leccion Arreglos y recorridos):\n"
                     "        suma <- 0\n"
                     "        Para i <- 0 Hasta Longitud(valores) - 1 Hacer\n"
                     "            suma <- suma + valores[i]\n"
@@ -3050,7 +3065,7 @@ CAPSTONES: list[dict] = [
                     "def contar_si(valores, minimo):\n"
                     '    """R2. Cuantos elementos son mayores o iguales que `minimo`.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 9):\n"
+                    "    Pseudocodigo (leccion Algoritmos clasicos):\n"
                     "        cuantos <- 0\n"
                     "        Para i <- 0 Hasta Longitud(valores) - 1 Hacer\n"
                     "            Si valores[i] >= minimo Entonces\n"
@@ -3066,7 +3081,7 @@ CAPSTONES: list[dict] = [
                     "def maximo(valores):\n"
                     '    """R3. El mayor elemento, o None si la lista esta vacia.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 8):\n"
+                    "    Pseudocodigo (leccion Arreglos y recorridos):\n"
                     "        maximo <- valores[0]\n"
                     "        Para i <- 1 Hasta Longitud(valores) - 1 Hacer\n"
                     "            Si valores[i] > maximo Entonces\n"
@@ -3082,7 +3097,7 @@ CAPSTONES: list[dict] = [
                     "def buscar(valores, buscado):\n"
                     '    """R4. Posicion de la primera aparicion de `buscado`, o -1 si no esta.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 8):\n"
+                    "    Pseudocodigo (leccion Arreglos y recorridos):\n"
                     "        posicion <- -1\n"
                     "        i <- 0\n"
                     "        Mientras i <= Longitud(valores) - 1 Y posicion = -1 Hacer\n"
@@ -3100,7 +3115,7 @@ CAPSTONES: list[dict] = [
                     "def intercambiar(valores, i, j):\n"
                     '    """R5. Intercambia las posiciones i y j de la propia lista. No devuelve nada.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 9):\n"
+                    "    Pseudocodigo (leccion Algoritmos clasicos):\n"
                     "        temporal <- valores[i]\n"
                     "        valores[i] <- valores[j]\n"
                     "        valores[j] <- temporal\n"
@@ -3112,7 +3127,7 @@ CAPSTONES: list[dict] = [
                     "def ordenar_burbuja(valores):\n"
                     '    """R6. Lista NUEVA ordenada de menor a mayor; la original no se toca.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 9):\n"
+                    "    Pseudocodigo (leccion Algoritmos clasicos):\n"
                     "        Para pasada <- 1 Hasta Longitud(v) - 1 Hacer\n"
                     "            Para j <- 0 Hasta Longitud(v) - 2 Hacer\n"
                     "                Si v[j] > v[j + 1] Entonces\n"
@@ -3128,7 +3143,7 @@ CAPSTONES: list[dict] = [
                     "def ordenar_seleccion(valores):\n"
                     '    """R7. Lo mismo que ordenar_burbuja, con el otro algoritmo.\n'
                     "\n"
-                    "    Pseudocodigo (leccion 9):\n"
+                    "    Pseudocodigo (leccion Algoritmos clasicos):\n"
                     "        Para i <- 0 Hasta Longitud(v) - 2 Hacer\n"
                     "            menor <- i\n"
                     "            Para j <- i + 1 Hasta Longitud(v) - 1 Hacer\n"
@@ -3144,8 +3159,50 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def comparaciones_burbuja(n):\n"
-                    '    """R8. Comparaciones que hace la burbuja con n elementos (leccion 10)."""\n'
+                    '    """R8. Comparaciones que hace la burbuja con n elementos (leccion Cuanto cuesta un algoritmo)."""\n'
                     "    # TODO: (n - 1) pasadas por (n - 1) comparaciones; con n de 0 o 1, ninguna\n"
+                    "    pass\n"
+                    "\n"
+                    "\n"
+                    "def balanceados(texto):\n"
+                    '    """R9. True si ( ) [ ] { } estan bien cerrados; los demas caracteres se ignoran.\n'
+                    "\n"
+                    "    Pseudocodigo (leccion Pilas y colas):\n"
+                    "        pila <- []\n"
+                    "        Para i <- 0 Hasta Longitud(texto) - 1 Hacer\n"
+                    "            c <- texto[i]\n"
+                    '            Si c es "(", "[" o "{" Entonces\n'
+                    "                Agregar(pila, c)\n"
+                    '            SiNo Si c es ")", "]" o "}" Entonces\n'
+                    "                Si Longitud(pila) = 0 Entonces Retornar Falso\n"
+                    "                abre <- QuitarUltimo(pila)\n"
+                    "                Si abre no es la pareja de c Entonces Retornar Falso\n"
+                    "            FinSi\n"
+                    "        FinPara\n"
+                    "        Retornar Longitud(pila) = 0\n"
+                    '    """\n'
+                    "    # TODO: una lista como pila; append para apilar y pop para desapilar\n"
+                    "    pass\n"
+                    "\n"
+                    "\n"
+                    "def cambio_minimo(monedas, monto):\n"
+                    '    """R10. Menor numero de monedas para pagar exactamente monto; -1 si no se puede.\n'
+                    "\n"
+                    "    Pseudocodigo (leccion Programacion dinamica):\n"
+                    "        tope <- monto + 1\n"
+                    "        menos <- ArregloDe(monto + 1, tope)\n"
+                    "        menos[0] <- 0\n"
+                    "        Para m <- 1 Hasta monto Hacer\n"
+                    "            Para cada moneda c Hacer\n"
+                    "                Si c <= m Y menos[m - c] + 1 < menos[m] Entonces\n"
+                    "                    menos[m] <- menos[m - c] + 1\n"
+                    "                FinSi\n"
+                    "            FinPara\n"
+                    "        FinPara\n"
+                    "        Si menos[monto] = tope Entonces Retornar -1\n"
+                    "        Retornar menos[monto]\n"
+                    '    """\n'
+                    "    # TODO: la tabla se llena de 1 hasta monto, con lo que ya esta calculado\n"
                     "    pass\n"
                 ),
             },
@@ -3174,7 +3231,7 @@ CAPSTONES: list[dict] = [
                     "from datos import CON_NEGATIVOS, DESORDENADA, NOTAS, VACIA, YA_ORDENADA\n"
                     "from algoritmos import (buscar, comparaciones_burbuja, contar_si, intercambiar,\n"
                     "                        maximo, media, ordenar_burbuja, ordenar_seleccion,\n"
-                    "                        sumar)\n"
+                    "                        sumar, balanceados, cambio_minimo)\n"
                     "\n"
                     "print('notas', NOTAS)\n"
                     "print('suma', sumar(NOTAS), '| media', media(NOTAS))\n"
@@ -3193,9 +3250,13 @@ CAPSTONES: list[dict] = [
                     "print('seleccion', ordenar_seleccion(DESORDENADA))\n"
                     "print('ya ordenada', ordenar_burbuja(YA_ORDENADA))\n"
                     "\n"
-                    "# Lo que cuesta, de la leccion 10.\n"
+                    "# Lo que cuesta, de la leccion Cuanto cuesta un algoritmo.\n"
                     "for n in (4, 10, 100):\n"
                     "    print(f'con {n} elementos, la burbuja hace {comparaciones_burbuja(n)} comparaciones')\n"
+                    "\n"
+                    "# Una pila y una tabla.\n"
+                    "print('balanceados', balanceados('{[()()]}'), balanceados('([)]'))\n"
+                    "print('cambio de 6 con 1, 3 y 4:', cambio_minimo([1, 3, 4], 6), 'monedas')\n"
                 ),
             },
         ],
@@ -3321,8 +3382,41 @@ CAPSTONES: list[dict] = [
                     "assert comparaciones_burbuja(2) == 1\n"
                 ),
             },
+            {
+                "name": "R9 · balanceados",
+                "code": (
+                    "from algoritmos import balanceados\n"
+                    "assert balanceados('') is True, 'el texto vacio esta balanceado'\n"
+                    "assert balanceados('()') is True\n"
+                    "assert balanceados('{[()()]}') is True\n"
+                    "assert balanceados('([)]') is False, 'cada cierre debe coincidir con el ultimo que se abrio'\n"
+                    "assert balanceados('(()') is False, 'sobra un parentesis sin cerrar'\n"
+                    "assert balanceados('())') is False, 'un cierre con la pila vacia'\n"
+                    "assert balanceados(')(') is False\n"
+                    "assert balanceados('f(x[1]) + {y}') is True, 'los demas caracteres se ignoran'\n"
+                    "assert balanceados('[') is False\n"
+                    "assert balanceados('}') is False\n"
+                ),
+            },
+            {
+                "name": "R10 · cambio_minimo",
+                "code": (
+                    "from algoritmos import cambio_minimo\n"
+                    "assert cambio_minimo([1, 3, 4], 6) == 2, 'con 3 + 3; el voraz daria 3'\n"
+                    "assert cambio_minimo([1, 3, 4], 0) == 0, 'pagar 0 no necesita monedas'\n"
+                    "assert cambio_minimo([1, 5, 6], 10) == 2\n"
+                    "assert cambio_minimo([2], 3) == -1, 'con monedas de 2 no se paga 3'\n"
+                    "assert cambio_minimo([5, 10], 1) == -1\n"
+                    "assert cambio_minimo([1], 7) == 7\n"
+                    "assert cambio_minimo([50, 100, 200, 500, 1000], 1950) == 5\n"
+                    "assert cambio_minimo([4, 3, 1], 6) == 2, 'el orden de las monedas no importa'\n"
+                    "m = [1, 3, 4]\n"
+                    "cambio_minimo(m, 6)\n"
+                    "assert m == [1, 3, 4], 'cambio_minimo no cambia la lista de monedas'\n"
+                ),
+            },
         ],
-        "estimated_hours": 6,
+        "estimated_hours": 8,
         "difficulty": "beginner",
         "order_index": 0,
     },
@@ -3330,17 +3424,23 @@ CAPSTONES: list[dict] = [
 
 
 async def seed_capstones_if_empty(db: AsyncSession) -> int:
-    """Inserta capstones que falten (idempotente por slug)."""
+    """Inserta los capstones que falten y pone al dia los que ya existen.
+
+    Empareja por slug y conserva el id, asi que las entregas y los
+    certificados no se tocan. Devuelve cuantos inserto.
+    """
     inserted = 0
     for data in CAPSTONES:
-        existing = await db.execute(
-            select(Capstone.id).where(Capstone.slug == data["slug"])
-        )
-        if existing.scalar_one_or_none() is not None:
+        capstone = (
+            await db.execute(select(Capstone).where(Capstone.slug == data["slug"]))
+        ).scalar_one_or_none()
+        if capstone is None:
+            db.add(Capstone(**data))
+            inserted += 1
             continue
-        db.add(Capstone(**data))
-        inserted += 1
+        for campo, valor in data.items():
+            if getattr(capstone, campo) != valor:
+                setattr(capstone, campo, valor)
 
-    if inserted:
-        await db.commit()
+    await db.commit()
     return inserted
