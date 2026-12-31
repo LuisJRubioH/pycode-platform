@@ -41463,6 +41463,4326 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
         ],
     ),
+    LessonTemplate(
+        title="Descriptiva 1 · Herramientas en Python para la estadística descriptiva",
+        description="NumPy, pandas, scipy.stats y matplotlib para describir datos: leer un CSV, describe(), ddof en NumPy y pandas, y un primer histograma.",
+        content=(
+            "## Por qué empezar por las herramientas\n"
+            "\n"
+            "La estadística descriptiva resume un conjunto de datos con números y gráficos:\n"
+            "cuántos hay, dónde se concentran, cuánto varían, cómo se relacionan. En este\n"
+            "curso cada concepto se define con precisión y se calcula en Python en la misma\n"
+            "sección. Para eso usas cuatro librerías:\n"
+            "\n"
+            "- **NumPy**: arreglos de números y operaciones sobre ellos (`np.mean`,\n"
+            "  `np.median`, `np.quantile`, `np.std`).\n"
+            "- **pandas**: tablas de datos con columnas de distinto tipo (`DataFrame`), y\n"
+            "  resúmenes por columna o por grupo.\n"
+            "- **scipy.stats**: estadísticos que NumPy no trae (`describe`, `trim_mean`,\n"
+            "  `skew`, `kurtosis`, correlaciones) y, en los cursos siguientes, las\n"
+            "  distribuciones y las pruebas.\n"
+            "- **matplotlib**: gráficos. En esta plataforma, `plt.show()` muestra la figura\n"
+            "  debajo del editor.\n"
+            "\n"
+            "Esta lección te enseña a leer datos, a obtener un resumen y a entender qué\n"
+            "calcula cada función por dentro, porque dos librerías pueden dar números\n"
+            "distintos para lo que parece la misma medida.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = [4, 8, 6, 5, 3, 7]\n"
+            "print(np.mean(x))               # NumPy\n"
+            "print(pd.Series(x).mean())      # pandas\n"
+            "print(stats.tmean(x))           # scipy.stats: media\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "5.5\n"
+            "5.5\n"
+            "5.5\n"
+            "```\n"
+            "\n"
+            "Las tres dan 5.5, que es (4 + 8 + 6 + 5 + 3 + 7)/6 = 33/6. Para la media las\n"
+            "librerías coinciden. Más adelante en esta lección verás un caso en el que no.\n"
+            "\n"
+            "## Leer datos con pandas\n"
+            "\n"
+            "Los datos suelen llegar en un archivo CSV: una fila por **observación** (un\n"
+            "estudiante, una compra) y una columna por **variable** (edad, monto). pandas lo\n"
+            "lee con `pd.read_csv`. Aquí el CSV está escrito dentro del código con\n"
+            "`io.StringIO`, que hace que un texto se comporte como un archivo; con un\n"
+            'archivo real escribirías `pd.read_csv("notas.csv")`.\n'
+            "\n"
+            "Tres atributos que conviene mirar siempre al abrir un conjunto de datos:\n"
+            "\n"
+            "- `df.shape`: (número de filas, número de columnas).\n"
+            "- `df.dtypes`: el tipo de cada columna. `int64` y `float64` son numéricas;\n"
+            "  `object` suele ser texto (pandas 3 lo muestra como `str`; la plataforma usa\n"
+            "  pandas 2.2).\n"
+            "- `df.head()`: las primeras filas, para ver si se leyó bien.\n"
+            "\n"
+            'Una celda vacía en el CSV se lee como `NaN` ("not a number"), el marcador de\n'
+            "valor faltante, y obliga a que la columna sea `float64` aunque el resto sean\n"
+            "enteros.\n"
+            "\n"
+            "```python\n"
+            "import io\n"
+            "import pandas as pd\n"
+            "\n"
+            'texto = """estudiante,grupo,nota,horas\n'
+            "Ana,A,4.5,10\n"
+            "Luis,A,3.2,6\n"
+            "Sara,B,,8\n"
+            "Juan,B,2.8,3\n"
+            'Eva,A,4.0,9"""\n'
+            "df = pd.read_csv(io.StringIO(texto))\n"
+            "print(df.shape)\n"
+            "print(df.dtypes)\n"
+            "print(df.head(3))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "(5, 4)\n"
+            "estudiante     object\n"
+            "grupo          object\n"
+            "nota          float64\n"
+            "horas           int64\n"
+            "dtype: object\n"
+            "  estudiante grupo  nota  horas\n"
+            "0        Ana     A   4.5     10\n"
+            "1       Luis     A   3.2      6\n"
+            "2       Sara     B   NaN      8\n"
+            "```\n"
+            "\n"
+            "La nota de Sara quedó como `NaN`: el dato falta, y pandas lo marca en lugar de\n"
+            "inventarlo. `horas` es `int64` porque no tiene faltantes; `nota` es `float64`.\n"
+            "\n"
+            "**Práctica 1 · Leer un CSV y contar faltantes.** Lee un CSV desde un texto y devuelve su tamaño y cuántos valores faltan en una columna.\n"
+            "\n"
+            "## describe(): qué calcula cada fila\n"
+            "\n"
+            "`df.describe()` resume cada columna numérica en ocho filas. Saber qué hay\n"
+            "detrás de cada una evita malas lecturas:\n"
+            "\n"
+            "- `count`: número de valores **no faltantes** (no el número de filas).\n"
+            "- `mean`: media aritmética de los valores no faltantes.\n"
+            "- `std`: desviación estándar **muestral**, con divisor n − 1.\n"
+            "- `min` y `max`: el menor y el mayor valor.\n"
+            "- `25%`, `50%`, `75%`: cuantiles 0,25, 0,50 (la mediana) y 0,75, calculados\n"
+            "  por interpolación lineal entre datos ordenados.\n"
+            "\n"
+            "pandas ignora los `NaN` en todos estos cálculos. Eso es cómodo, pero quiere\n"
+            "decir que la media de `nota` es la media de 4 notas, no de 5.\n"
+            "\n"
+            "```python\n"
+            "import io\n"
+            "import pandas as pd\n"
+            "\n"
+            'texto = """estudiante,grupo,nota,horas\n'
+            "Ana,A,4.5,10\n"
+            "Luis,A,3.2,6\n"
+            "Sara,B,,8\n"
+            "Juan,B,2.8,3\n"
+            'Eva,A,4.0,9"""\n'
+            "df = pd.read_csv(io.StringIO(texto))\n"
+            'print("Resumen de nota y horas:")\n'
+            'print(df[["nota", "horas"]].describe().round(3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Resumen de nota y horas:\n"
+            "        nota   horas\n"
+            "count  4.000   5.000\n"
+            "mean   3.625   7.200\n"
+            "std    0.768   2.775\n"
+            "min    2.800   3.000\n"
+            "25%    3.100   6.000\n"
+            "50%    3.600   8.000\n"
+            "75%    4.125   9.000\n"
+            "max    4.500  10.000\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Resumen de una columna.** Calcula a mano lo mismo que describe() para una columna con faltantes.\n"
+            "\n"
+            "## NumPy y pandas no calculan igual la desviación estándar\n"
+            "\n"
+            "Para n datos x₁, …, xₙ con media x̄ hay dos varianzas de uso común:\n"
+            "\n"
+            "    varianza poblacional:  σ̂² = Σ (xᵢ − x̄)² / n\n"
+            "    varianza muestral:      s² = Σ (xᵢ − x̄)² / (n − 1)\n"
+            "\n"
+            "La segunda se usa cuando los datos son una muestra y quieres estimar la\n"
+            "varianza de la población: dividir entre n − 1 hace que el estimador sea\n"
+            "insesgado (lo demostrarás en el curso de Inferencia). El parámetro `ddof`\n"
+            '("delta degrees of freedom") dice qué se resta a n en el divisor.\n'
+            "\n"
+            "La trampa: **NumPy usa `ddof=0` por defecto y pandas usa `ddof=1`**. La misma\n"
+            "palabra, `std`, da dos números distintos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "\n"
+            "x = [2, 4, 4, 4, 5, 5, 7, 9]\n"
+            "print(np.std(x))                  # divide entre n = 8\n"
+            "print(pd.Series(x).std())         # divide entre n - 1 = 7\n"
+            "print(np.std(x, ddof=1))          # NumPy con n - 1\n"
+            "print(pd.Series(x).std(ddof=0))   # pandas con n\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "2.0\n"
+            "2.138089935299395\n"
+            "2.138089935299395\n"
+            "2.0\n"
+            "```\n"
+            "\n"
+            "Con estos datos Σ (xᵢ − x̄)² = 32 y x̄ = 5, así que σ̂ = √(32/8) = 2 y\n"
+            "s = √(32/7) ≈ 2,1381. Cuando escribas un informe, di cuál usaste; cuando\n"
+            "programes, escribe siempre `ddof` de forma explícita.\n"
+            "\n"
+            "**Práctica 3 · Las dos desviaciones.** Devuelve la desviación estándar poblacional y la muestral de unos datos.\n"
+            "\n"
+            "## scipy.stats.describe: un resumen en una llamada\n"
+            "\n"
+            "`stats.describe(x)` devuelve un objeto con seis campos: `nobs` (número de\n"
+            "datos), `minmax`, `mean`, `variance` (con divisor n − 1), `skewness`\n"
+            "(asimetría) y `kurtosis` (exceso de curtosis). Los dos últimos los estudias en\n"
+            "la lección 6. Se accede a cada campo con un punto: `r.mean`, `r.variance`.\n"
+            "\n"
+            "A diferencia de pandas, `stats.describe` **no ignora** los `NaN` por defecto:\n"
+            "si hay uno, la media sale `nan`. Hay que quitar los faltantes antes o pasar\n"
+            '`nan_policy="omit"`.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([2, 4, 4, 4, 5, 5, 7, 9])\n"
+            "r = stats.describe(x)\n"
+            "print(r.nobs, int(r.minmax[0]), int(r.minmax[1]), float(r.mean))\n"
+            "print(round(r.variance, 4))       # 32 / 7\n"
+            "\n"
+            "y = np.array([1.0, 2.0, np.nan, 4.0])\n"
+            "print(stats.describe(y).mean)                       # nan\n"
+            'print(stats.describe(y, nan_policy="omit").mean)    # 7 / 3\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "8 2 9 5.0\n"
+            "4.5714\n"
+            "nan\n"
+            "2.3333333333333335\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Campos de stats.describe.** Usa scipy.stats.describe para obtener n, la media y la varianza muestral ignorando faltantes.\n"
+            "\n"
+            "## Un primer gráfico con matplotlib\n"
+            "\n"
+            "Un **histograma** divide el rango de los datos en intervalos (clases) y dibuja\n"
+            "una barra por intervalo, con altura igual a cuántos datos caen en él.\n"
+            "`plt.hist` dibuja y además devuelve los conteos; `np.histogram` calcula los\n"
+            "mismos conteos sin dibujar. Por convención de NumPy, cada intervalo incluye su\n"
+            "borde izquierdo y excluye el derecho, salvo el último, que incluye los dos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "notas = np.array([2.8, 3.2, 3.5, 3.6, 3.9, 4.0, 4.1, 4.5, 4.6, 5.0])\n"
+            "conteos, bordes = np.histogram(notas, bins=[2, 3, 4, 5])\n"
+            "print(conteos)       # [2, 3) , [3, 4) , [4, 5]\n"
+            "print(bordes)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[1 4 5]\n"
+            "[2 3 4 5]\n"
+            "```\n"
+            "\n"
+            "El 4.0 cuenta en [4, 5] y no en [3, 4), porque el borde derecho de un\n"
+            "intervalo no se incluye (salvo en el último). Por eso las clases tienen 1, 4 y\n"
+            "5 datos: 2.8; luego 3.2, 3.5, 3.6 y 3.9; y luego de 4.0 a 5.0.\n"
+            "\n"
+            "Para ver el gráfico en la plataforma:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "\n"
+            "notas = np.array([2.8, 3.2, 3.5, 3.6, 3.9, 4.0, 4.1, 4.5, 4.6, 5.0])\n"
+            'plt.hist(notas, bins=[2, 3, 4, 5], edgecolor="black")\n'
+            'plt.xlabel("Nota")\n'
+            'plt.ylabel("Número de estudiantes")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Conteos de un histograma.** Cuenta cuántos datos caen en cada intervalo con la misma convención de NumPy.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer `count` como el número de filas.** `count` excluye los faltantes; el\n"
+            "  número de filas es `len(df)` o `df.shape[0]`.\n"
+            "- **Comparar una desviación de NumPy con una de pandas sin mirar `ddof`.**\n"
+            "  `np.std` divide entre n y `Series.std` entre n − 1.\n"
+            '- **Pasar datos con `NaN` a `stats.describe` sin `nan_policy="omit"`.** El\n'
+            "  resultado sale `nan` sin ningún error.\n"
+            '- **Creer que pandas "rellena" los faltantes.** Los ignora: la media de una\n'
+            "  columna con faltantes es la media de los datos presentes.\n"
+            "- **Olvidar `plt.show()`.** Sin esa línea la figura no aparece en la plataforma.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- NumPy calcula sobre arreglos, pandas sobre tablas, scipy.stats agrega\n"
+            "  estadísticos y matplotlib dibuja.\n"
+            "- `pd.read_csv` lee los datos; `shape`, `dtypes` y `head()` muestran si se\n"
+            "  leyeron bien; una celda vacía se lee como `NaN`.\n"
+            "- `describe()` da count (sin faltantes), media, desviación con n − 1, mínimo,\n"
+            "  cuartiles y máximo.\n"
+            "- `ddof` decide el divisor de la varianza: NumPy usa 0 y pandas 1 por defecto.\n"
+            '- `stats.describe` necesita `nan_policy="omit"` si hay faltantes.\n'
+            "- Un histograma cuenta datos por intervalos [a, b), con el último cerrado.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Documentación de pandas: *10 minutes to pandas* e *IO tools* (`read_csv`).\n"
+            "- Documentación de SciPy: `scipy.stats.describe`.\n"
+            "- McKinney, W. (2022). *Python for Data Analysis* (3.ª ed.). O'Reilly.\n"
+            "  Capítulos 5 y 6.\n"
+            "- Sosa, J. *Probabilidad y Estadística: Introducción*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/999269\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=51,
+        track="track-7",
+        estimated_duration=50,
+        prerequisites_titles=["Comprensiones y Manejo de Errores"],
+        exercises=[
+            ExerciseTemplate(
+                title="Leer un CSV y contar faltantes",
+                section_anchor="Leer datos con pandas",
+                description=(
+                    "Lee un CSV desde un texto y devuelve su tamaño y cuántos valores faltan en una columna."
+                ),
+                instructions=(
+                    "Implementa `leer_y_contar(texto, columna)` que lea `texto` (un CSV completo, con encabezado) con `pd.read_csv(io.StringIO(texto))` y devuelva la tupla `(filas, columnas, faltantes)`, donde `faltantes` es el número de valores `NaN` en `columna`. Los tres deben ser `int`."
+                ),
+                starter_code=(
+                    "import io\n"
+                    "import pandas as pd\n"
+                    "\n"
+                    "def leer_y_contar(texto, columna):\n"
+                    "    df = pd.read_csv(io.StringIO(texto))\n"
+                    "    filas, columnas = df.shape\n"
+                    "    faltantes = len(df[columna])      # esto cuenta todas las filas\n"
+                    "    return filas, columnas, faltantes\n"
+                ),
+                hints=[
+                    "`df[columna].isna()` da `True` donde falta el dato.",
+                    "La suma de un booleano cuenta los `True`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "t='estudiante,grupo,nota,horas\\nAna,A,4.5,10\\nLuis,A,3.2,6\\nSara,B,,8\\nJuan,B,2.8,3\\nEva,A,4.0,9'\n"
+                            "assert leer_y_contar(t,'nota') == (5,4,1)"
+                        ),
+                    },
+                    {
+                        "name": "columna sin faltantes",
+                        "code": (
+                            "t='a,b\\n1,2\\n3,4\\n5,6'\n"
+                            "assert leer_y_contar(t,'b') == (3,2,0)"
+                        ),
+                    },
+                    {
+                        "name": "varios faltantes y tipo int",
+                        "code": (
+                            "t='x,y\\n1,\\n,\\n3,4\\n,7'\n"
+                            "r = leer_y_contar(t,'x')\n"
+                            "assert r == (4,2,2) and all(type(v) is int for v in r)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Resumen de una columna",
+                section_anchor="describe(): qué calcula cada fila",
+                description=(
+                    "Calcula a mano lo mismo que describe() para una columna con faltantes."
+                ),
+                instructions=(
+                    "Implementa `resumen(valores)` que reciba una lista con números y posiblemente `None` o `float('nan')`, descarte los faltantes y devuelva un diccionario con las claves `'n'` (cantidad de no faltantes, `int`), `'media'`, `'mediana'` y `'desv'` (desviación estándar con divisor n − 1)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import pandas as pd\n"
+                    "\n"
+                    "def resumen(valores):\n"
+                    "    x = pd.Series(valores, dtype=float)\n"
+                    "    return {'n': len(x), 'media': x.mean(), 'mediana': x.median(), 'desv': np.std(x)}\n"
+                ),
+                hints=[
+                    "`dropna()` quita los faltantes.",
+                    "`Series.std()` ya usa n − 1; `np.std` usa n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cuenta solo no faltantes",
+                        "code": (
+                            "r = resumen([4.5, 3.2, None, 2.8, 4.0])\n"
+                            "assert r['n'] == 4"
+                        ),
+                    },
+                    {
+                        "name": "media y mediana",
+                        "code": (
+                            "r = resumen([4.5, 3.2, None, 2.8, 4.0])\n"
+                            "assert abs(r['media']-3.625)<1e-12 and abs(r['mediana']-3.6)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "desviación con n − 1",
+                        "code": (
+                            "r = resumen([2, 4, 4, 4, 5, 5, 7, 9, float('nan')])\n"
+                            "assert abs(r['desv']-2.138089935299395)<1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Las dos desviaciones",
+                section_anchor="NumPy y pandas no calculan igual la desviación estándar",
+                description=(
+                    "Devuelve la desviación estándar poblacional y la muestral de unos datos."
+                ),
+                instructions=(
+                    "Implementa `desviaciones(x)` que devuelva la tupla `(poblacional, muestral)` con la desviación estándar de `x` dividiendo entre n y entre n − 1, respectivamente. Puedes usar NumPy con `ddof` explícito."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def desviaciones(x):\n"
+                    "    return np.std(x), np.std(x)\n"
+                ),
+                hints=[
+                    "`np.std(x, ddof=0)` divide entre n.",
+                    "`np.std(x, ddof=1)` divide entre n − 1.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "p, m = desviaciones([2,4,4,4,5,5,7,9])\n"
+                            "assert abs(p-2.0)<1e-12 and abs(m-(32/7)**0.5)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "dos datos",
+                        "code": (
+                            "p, m = desviaciones([0, 2])\n"
+                            "assert abs(p-1.0)<1e-12 and abs(m-2**0.5)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "la muestral es mayor",
+                        "code": (
+                            "p, m = desviaciones([1.5, 2.5, 7.0, 3.3])\n" "assert m > p"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Campos de stats.describe",
+                section_anchor="scipy.stats.describe: un resumen en una llamada",
+                description=(
+                    "Usa scipy.stats.describe para obtener n, la media y la varianza muestral ignorando faltantes."
+                ),
+                instructions=(
+                    "Implementa `resumen_scipy(x)` que use `stats.describe` con `nan_policy='omit'` y devuelva el diccionario `{'n': ..., 'media': ..., 'varianza': ...}` con `n` como `int` y los otros dos como `float`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def resumen_scipy(x):\n"
+                    "    r = stats.describe(x)\n"
+                    "    return {'n': r.nobs, 'media': r.mean, 'varianza': r.variance}\n"
+                ),
+                hints=[
+                    "Sin `nan_policy='omit'`, un solo `NaN` contamina la media.",
+                    "Convierte con `int(...)` y `float(...)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "sin faltantes",
+                        "code": (
+                            "r = resumen_scipy([2,4,4,4,5,5,7,9])\n"
+                            "assert r['n']==8 and abs(r['media']-5)<1e-12 and abs(r['varianza']-32/7)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "con un faltante",
+                        "code": (
+                            "import math\n"
+                            "r = resumen_scipy([1.0, 2.0, float('nan'), 4.0])\n"
+                            "assert r['n']==3 and abs(r['media']-7/3)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "tipos",
+                        "code": (
+                            "r = resumen_scipy([3.0, 5.0, float('nan')])\n"
+                            "assert type(r['n']) is int and type(r['media']) is float"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Conteos de un histograma",
+                section_anchor="Un primer gráfico con matplotlib",
+                description=(
+                    "Cuenta cuántos datos caen en cada intervalo con la misma convención de NumPy."
+                ),
+                instructions=(
+                    "Implementa `conteos(x, bordes)` que devuelva una lista de enteros con cuántos valores de `x` caen en cada intervalo definido por `bordes` (lista creciente): cada intervalo es [bᵢ, bᵢ₊₁), salvo el último, que es [b_{k−1}, b_k]. Hazlo sin `np.histogram`."
+                ),
+                starter_code=(
+                    "def conteos(x, bordes):\n"
+                    "    res = []\n"
+                    "    for i in range(len(bordes) - 1):\n"
+                    "        a, b = bordes[i], bordes[i + 1]\n"
+                    "        res.append(sum(1 for v in x if a < v <= b))\n"
+                    "    return res\n"
+                ),
+                hints=[
+                    "El borde izquierdo entra: `a <= v`.",
+                    "Solo el último intervalo incluye su borde derecho.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con np.histogram",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[2.8,3.2,3.5,3.6,3.9,4.0,4.1,4.5,4.6,5.0]\n"
+                            "assert conteos(x,[2,3,4,5]) == list(np.histogram(x,bins=[2,3,4,5])[0])"
+                        ),
+                    },
+                    {
+                        "name": "valores en los bordes",
+                        "code": ("assert conteos([0,1,2,3],[0,1,2,3]) == [1,1,2]"),
+                    },
+                    {
+                        "name": "otro caso",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[0.5,1.5,1.5,2.0,9.9,10.0]\n"
+                            "b=[0,2,4,10]\n"
+                            "assert conteos(x,b) == list(np.histogram(x,bins=b)[0])"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 2 · Datos, variables y escalas de medición",
+        description="Población y muestra, parámetro y estadístico, escalas de medición de Stevens, variables ordinales en pandas y códigos numéricos que no son cantidades.",
+        content=(
+            "## Por qué importa el tipo de dato\n"
+            "\n"
+            "Antes de calcular cualquier cosa hay que saber **qué mide** cada columna. La\n"
+            "media de los estratos socioeconómicos de una ciudad, o la media de unos códigos\n"
+            "de municipio, se calcula sin error en Python, pero no significa nada. La escala\n"
+            "de medición de una variable decide qué operaciones tienen sentido, y por lo\n"
+            "tanto qué resúmenes y gráficos se pueden usar.\n"
+            "\n"
+            "## Población, muestra, parámetro y estadístico\n"
+            "\n"
+            "- **Población**: el conjunto completo de unidades que interesa estudiar (todos\n"
+            "  los estudiantes matriculados en una universidad este semestre).\n"
+            "- **Muestra**: el subconjunto de la población que se observa.\n"
+            "- **Parámetro**: un número que describe a la población, como la media\n"
+            "  poblacional μ. Es fijo, pero casi siempre desconocido.\n"
+            "- **Estadístico**: un número calculado con la muestra, como la media muestral\n"
+            "  x̄. Cambia de una muestra a otra.\n"
+            "\n"
+            "La estadística descriptiva resume los datos que tienes. Usar un estadístico\n"
+            "para hablar del parámetro es tarea de la inferencia (curso 3). En el ejemplo,\n"
+            'una "población" de 10 000 estaturas simuladas tiene una media μ que se puede\n'
+            "calcular exacta; dos muestras de 50 dan dos medias muestrales distintas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(10)\n"
+            "poblacion = rng.normal(165, 8, size=10_000).round(1)   # estaturas en cm\n"
+            "mu = poblacion.mean()                                    # parametro\n"
+            "m1 = rng.choice(poblacion, size=50, replace=False).mean()\n"
+            "m2 = rng.choice(poblacion, size=50, replace=False).mean()\n"
+            'print(f"mu = {mu:.2f} cm")\n'
+            'print(f"media de la muestra 1 = {m1:.2f} cm")\n'
+            'print(f"media de la muestra 2 = {m2:.2f} cm")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "mu = 164.82 cm\n"
+            "media de la muestra 1 = 163.75 cm\n"
+            "media de la muestra 2 = 165.03 cm\n"
+            "```\n"
+            "\n"
+            "Las dos medias muestrales se parecen a μ pero no coinciden con ella ni entre\n"
+            "sí. Esa variación de muestra a muestra es la razón de ser de la inferencia.\n"
+            "Los números exactos que ves dependen de la semilla y de la versión de NumPy.\n"
+            "\n"
+            "**Práctica 1 · Media de una muestra sin reemplazo.** Toma una muestra aleatoria sin reemplazo de una población y calcula su media.\n"
+            "\n"
+            "## Tipos de variables y escalas de medición\n"
+            "\n"
+            "Una variable es **cualitativa** (categórica) si sus valores son categorías, y\n"
+            "**cuantitativa** si sus valores son números que miden una cantidad. Las\n"
+            "cuantitativas son **discretas** si toman valores aislados que se cuentan\n"
+            "(número de hijos) y **continuas** si pueden tomar cualquier valor de un\n"
+            "intervalo (estatura); en la práctica una continua se registra redondeada.\n"
+            "\n"
+            "La clasificación de Stevens (1946) distingue cuatro escalas, cada una con las\n"
+            "operaciones de la anterior más una nueva:\n"
+            "\n"
+            "| Escala | Ejemplo | Operaciones con sentido |\n"
+            "|---|---|---|\n"
+            "| Nominal | grupo sanguíneo, municipio | igual / distinto |\n"
+            "| Ordinal | estrato, nivel de satisfacción | además, orden (mayor / menor) |\n"
+            "| De intervalo | temperatura en °C, año | además, diferencias |\n"
+            "| De razón | estatura, ingreso, temperatura en K | además, cocientes (tiene un cero absoluto) |\n"
+            "\n"
+            "En una escala de intervalo el cero es arbitrario, así que los cocientes no\n"
+            'significan nada: 20 °C no es "el doble de calor" que 10 °C. En kelvin, que es\n'
+            "de razón, el cociente sí se puede calcular.\n"
+            "\n"
+            "```python\n"
+            "t1_c, t2_c = 10.0, 20.0\n"
+            "print(t2_c / t1_c)                       # cociente en Celsius: no tiene sentido\n"
+            "t1_k, t2_k = t1_c + 273.15, t2_c + 273.15\n"
+            "print(round(t2_k / t1_k, 4))             # cociente en kelvin: si tiene sentido\n"
+            "print(t2_c - t1_c, round(t2_k - t1_k, 2))  # las diferencias coinciden\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "2.0\n"
+            "1.0353\n"
+            "10.0 10.0\n"
+            "```\n"
+            "\n"
+            "La diferencia de 10 grados es la misma en las dos escalas, porque cambiar de\n"
+            "Celsius a kelvin solo suma una constante. El cociente cambia, porque depende de\n"
+            "dónde está el cero.\n"
+            "\n"
+            "**Práctica 2 · Operaciones válidas por escala.** Devuelve qué operaciones tienen sentido en cada escala de medición.\n"
+            "\n"
+            "## Variables ordinales en pandas\n"
+            "\n"
+            "pandas guarda una variable ordinal como `Categorical` con `ordered=True` y una\n"
+            "lista de categorías en su orden. Así funcionan las comparaciones, `min`, `max`\n"
+            "y el ordenamiento, y no se confunde el orden con el orden alfabético.\n"
+            "\n"
+            "Para una ordinal tiene sentido la **mediana** (el valor del medio al ordenar),\n"
+            'pero no la media: promediar los códigos 1, 2, 3 de "bajo, medio, alto" supone\n'
+            'que la distancia entre "bajo" y "medio" es igual a la distancia entre "medio" y\n'
+            '"alto", y la escala no dice eso. Con n par hay dos valores centrales; para una\n'
+            "ordinal no se puede promediar entre ellos, así que aquí se usa la **mediana\n"
+            "inferior**: el elemento en la posición (n − 1)//2 de la lista ordenada,\n"
+            "contando desde 0.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            'orden = ["muy bajo", "bajo", "medio", "alto", "muy alto"]\n'
+            'r = pd.Categorical(["medio", "alto", "bajo", "alto", "muy alto", "medio"],\n'
+            "                   categories=orden, ordered=True)\n"
+            "s = pd.Series(r)\n"
+            'print(s.min(), "|", s.max())\n'
+            'print(sorted(["medio", "alto", "bajo"]))          # orden alfabetico: no sirve\n'
+            "print(list(s.sort_values()))                       # orden de la escala\n"
+            "ordenada = s.sort_values().reset_index(drop=True)\n"
+            'print("mediana inferior:", ordenada[(len(s) - 1) // 2])\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "bajo | muy alto\n"
+            "['alto', 'bajo', 'medio']\n"
+            "['bajo', 'medio', 'medio', 'alto', 'alto', 'muy alto']\n"
+            "mediana inferior: medio\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Mediana de una variable ordinal.** Calcula la mediana inferior de respuestas en una escala ordinal.\n"
+            "\n"
+            "## Números que no son cantidades\n"
+            "\n"
+            "Muchas variables nominales u ordinales vienen escritas con números: el código\n"
+            'DANE de un municipio, un estrato del 1 al 6, "1 = sí, 2 = no". pandas las lee\n'
+            "como `int64` y `describe()` les calcula media y desviación sin protestar. Esos\n"
+            "números son **etiquetas**: lo correcto es convertirlos en categorías y\n"
+            "resumirlos con frecuencias.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            'df = pd.DataFrame({"municipio": [5001, 5001, 23001, 5045, 23001, 5001],\n'
+            '                   "respuesta": [1, 2, 1, 1, 2, 1]})\n'
+            'print(df["municipio"].mean())            # se calcula, pero no significa nada\n'
+            'etiquetas = {1: "si", 2: "no"}\n'
+            'df["respuesta"] = df["respuesta"].map(etiquetas).astype("category")\n'
+            'df["municipio"] = df["municipio"].astype("category")\n'
+            'print(df["respuesta"].value_counts())\n'
+            "print(df.dtypes)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "11008.333333333334\n"
+            "respuesta\n"
+            "si    4\n"
+            "no    2\n"
+            "Name: count, dtype: int64\n"
+            "municipio    category\n"
+            "respuesta    category\n"
+            "dtype: object\n"
+            "```\n"
+            "\n"
+            'La "media de municipio" sale 11 008,33, un código que no corresponde a ningún\n'
+            "municipio. Después de convertir, `value_counts()` da el resumen correcto: la\n"
+            "frecuencia de cada categoría.\n"
+            "\n"
+            "**Práctica 4 · De códigos a categorías.** Convierte una columna codificada con números en categorías y cuenta sus frecuencias.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Promediar una variable nominal codificada con números** (municipios,\n"
+            "  cédulas, códigos de producto). Se resume con frecuencias.\n"
+            "- **Tratar una ordinal como de intervalo.** La media de estratos o de una escala\n"
+            "  de satisfacción supone distancias iguales entre categorías; la escala no lo\n"
+            "  garantiza. Si se usa, hay que decirlo como un supuesto.\n"
+            "- **Calcular cocientes en una escala de intervalo.** 20 °C no es el doble de\n"
+            "  10 °C.\n"
+            '- **Ordenar categorías alfabéticamente.** "alto" queda antes que "bajo"; usa\n'
+            "  `Categorical` con `ordered=True`.\n"
+            "- **Confundir parámetro y estadístico.** x̄ describe tu muestra; μ es de la\n"
+            "  población y casi nunca se conoce.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Población y muestra; parámetro (fijo, desconocido) y estadístico (cambia con\n"
+            "  la muestra).\n"
+            "- Cualitativa (nominal u ordinal) o cuantitativa (discreta o continua).\n"
+            "- Escalas de Stevens: nominal, ordinal, de intervalo y de razón, cada una con\n"
+            "  una operación más: igualdad, orden, diferencia, cociente.\n"
+            "- En pandas, las ordinales van como `Categorical(..., ordered=True)`; su resumen\n"
+            "  central es la mediana, no la media.\n"
+            "- Los números que son etiquetas se convierten en categorías y se resumen con\n"
+            "  frecuencias.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Stevens, S. S. (1946). On the theory of scales of measurement. *Science*,\n"
+            "  103(2684), 677–680.\n"
+            "- Sosa, J. *Probabilidad y Estadística: Introducción*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/999269\n"
+            "- Documentación de pandas: *Categorical data*.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=52,
+        track="track-7",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Descriptiva 1 · Herramientas en Python para la estadística descriptiva"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Media de una muestra sin reemplazo",
+                section_anchor="Población, muestra, parámetro y estadístico",
+                description=(
+                    "Toma una muestra aleatoria sin reemplazo de una población y calcula su media."
+                ),
+                instructions=(
+                    "Implementa `media_muestral(poblacion, n, semilla)` que, con `rng = np.random.default_rng(semilla)`, tome `n` elementos **sin reemplazo** con `rng.choice(..., replace=False)` y devuelva su media como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def media_muestral(poblacion, n, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    muestra = rng.choice(poblacion, size=n)     # revisa el reemplazo\n"
+                    "    return float(np.mean(muestra))\n"
+                ),
+                hints=[
+                    "`replace=False` impide repetir elementos.",
+                    "Si n es el tamaño de la población, la muestra es toda la población.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "con n = N da la media poblacional",
+                        "code": (
+                            "import numpy as np\n"
+                            "p = np.arange(1, 101)\n"
+                            "assert abs(media_muestral(p, 100, 3) - 50.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "reproducible",
+                        "code": (
+                            "import numpy as np\n"
+                            "p = np.arange(1000)\n"
+                            "assert media_muestral(p, 30, 7) == media_muestral(p, 30, 7)"
+                        ),
+                    },
+                    {
+                        "name": "sin reemplazo",
+                        "code": (
+                            "import numpy as np\n"
+                            "p = np.array([0.0]*9 + [100.0])\n"
+                            "assert abs(media_muestral(p, 10, 0) - 10.0) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Operaciones válidas por escala",
+                section_anchor="Tipos de variables y escalas de medición",
+                description=(
+                    "Devuelve qué operaciones tienen sentido en cada escala de medición."
+                ),
+                instructions=(
+                    "Implementa `operaciones(escala)` que reciba `'nominal'`, `'ordinal'`, `'intervalo'` o `'razon'` y devuelva el conjunto (`set`) de operaciones válidas, tomadas de `{'igualdad', 'orden', 'diferencia', 'cociente'}`. Si la escala no es una de las cuatro, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def operaciones(escala):\n"
+                    "    if escala == 'nominal':\n"
+                    "        return {'igualdad'}\n"
+                    "    return {'igualdad', 'orden', 'diferencia', 'cociente'}\n"
+                ),
+                hints=[
+                    "Cada escala tiene las operaciones de la anterior más una.",
+                    "`raise ValueError(...)` para una escala desconocida.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "nominal y ordinal",
+                        "code": (
+                            "assert operaciones('nominal') == {'igualdad'} and operaciones('ordinal') == {'igualdad','orden'}"
+                        ),
+                    },
+                    {
+                        "name": "intervalo sin cociente",
+                        "code": (
+                            "assert operaciones('intervalo') == {'igualdad','orden','diferencia'}"
+                        ),
+                    },
+                    {
+                        "name": "razón completa",
+                        "code": (
+                            "assert operaciones('razon') == {'igualdad','orden','diferencia','cociente'}"
+                        ),
+                    },
+                    {
+                        "name": "escala desconocida",
+                        "code": (
+                            "try:\n"
+                            "    operaciones('colores')\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Mediana de una variable ordinal",
+                section_anchor="Variables ordinales en pandas",
+                description=(
+                    "Calcula la mediana inferior de respuestas en una escala ordinal."
+                ),
+                instructions=(
+                    "Implementa `mediana_ordinal(respuestas, orden)` que devuelva la categoría en la posición `(n - 1) // 2` (contando desde 0) de las respuestas ordenadas **según `orden`** (la lista de categorías de menor a mayor), no alfabéticamente."
+                ),
+                starter_code=(
+                    "def mediana_ordinal(respuestas, orden):\n"
+                    "    r = sorted(respuestas)\n"
+                    "    return r[(len(r) - 1) // 2]\n"
+                ),
+                hints=[
+                    "`sorted(..., key=...)` ordena con la clave que le des.",
+                    "La clave puede ser la posición de cada categoría en `orden`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "o=['muy bajo','bajo','medio','alto','muy alto']\n"
+                            "assert mediana_ordinal(['medio','alto','bajo','alto','muy alto','medio'], o) == 'medio'"
+                        ),
+                    },
+                    {
+                        "name": "no es el orden alfabético",
+                        "code": (
+                            "o=['bajo','medio','alto']\n"
+                            "assert mediana_ordinal(['alto','alto','bajo'], o) == 'alto'"
+                        ),
+                    },
+                    {
+                        "name": "n impar",
+                        "code": (
+                            "o=['E','D','C','B','A']\n"
+                            "assert mediana_ordinal(['A','E','C','B','D'], o) == 'C'"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="De códigos a categorías",
+                section_anchor="Números que no son cantidades",
+                description=(
+                    "Convierte una columna codificada con números en categorías y cuenta sus frecuencias."
+                ),
+                instructions=(
+                    "Implementa `frecuencias_codigos(codigos, etiquetas)` que reciba una lista de códigos y un diccionario `{codigo: etiqueta}`, convierta los códigos a etiquetas y devuelva un diccionario `{etiqueta: frecuencia}` con frecuencias `int`. Un código que no esté en el diccionario debe lanzar `KeyError`."
+                ),
+                starter_code=(
+                    "def frecuencias_codigos(codigos, etiquetas):\n"
+                    "    res = {}\n"
+                    "    for c in codigos:\n"
+                    "        res[c] = res.get(c, 0) + 1      # cuenta codigos, no etiquetas\n"
+                    "    return res\n"
+                ),
+                hints=[
+                    "`etiquetas[c]` lanza `KeyError` si el código no existe.",
+                    "Cuenta por etiqueta.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "assert frecuencias_codigos([1,2,1,1,2,1], {1:'si',2:'no'}) == {'si':4,'no':2}"
+                        ),
+                    },
+                    {
+                        "name": "dos códigos con la misma etiqueta",
+                        "code": (
+                            "assert frecuencias_codigos([1,2,3], {1:'A',2:'A',3:'B'}) == {'A':2,'B':1}"
+                        ),
+                    },
+                    {
+                        "name": "código desconocido",
+                        "code": (
+                            "try:\n"
+                            "    frecuencias_codigos([1,9], {1:'si'})\n"
+                            "    assert False\n"
+                            "except KeyError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 3 · Tablas de frecuencias",
+        description="Frecuencias absolutas, relativas y acumuladas, intervalos de clase con pd.cut, reglas de Sturges y Freedman-Diaconis y tablas de contingencia.",
+        content=(
+            "## Por qué una tabla de frecuencias\n"
+            "\n"
+            "Con cien o mil observaciones nadie lee la lista completa. Una **tabla de\n"
+            "frecuencias** agrupa los datos por valor o por intervalo y dice cuántos hay en\n"
+            "cada grupo. Es el primer resumen de cualquier variable categórica y la base del\n"
+            "histograma para una cuantitativa. Bien hecha, responde de inmediato preguntas\n"
+            'como "¿qué porcentaje de los clientes tiene a lo sumo dos hijos?".\n'
+            "\n"
+            "## Frecuencias absolutas, relativas y acumuladas\n"
+            "\n"
+            "Sean c₁, …, c_k los valores distintos de una variable (o sus categorías), en\n"
+            "orden, y n el número total de datos. Para cada valor cᵢ:\n"
+            "\n"
+            "- **Frecuencia absoluta** nᵢ: cuántos datos valen cᵢ. Se cumple n₁ + … + n_k = n.\n"
+            "- **Frecuencia relativa** fᵢ = nᵢ / n. Se cumple f₁ + … + f_k = 1.\n"
+            "- **Frecuencia absoluta acumulada** Nᵢ = n₁ + … + nᵢ.\n"
+            "- **Frecuencia relativa acumulada** Fᵢ = Nᵢ / n = f₁ + … + fᵢ.\n"
+            "\n"
+            "Las acumuladas solo tienen sentido si los valores tienen **orden** (ordinales\n"
+            'o cuantitativas): "acumular hasta el grupo sanguíneo B" no significa nada.\n'
+            "\n"
+            "En pandas, `value_counts()` ordena por frecuencia; para una tabla con el orden\n"
+            "de los valores usa `value_counts(sort=False)` sobre una categórica ordenada, o\n"
+            "`sort_index()` sobre números. `cumsum()` acumula.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            "hijos = pd.Series([0, 2, 1, 0, 3, 1, 1, 2, 0, 1, 4, 2, 1, 0, 1])\n"
+            "n_i = hijos.value_counts().sort_index()\n"
+            'tabla = pd.DataFrame({"n_i": n_i,\n'
+            '                      "f_i": (n_i / n_i.sum()).round(4),\n'
+            '                      "N_i": n_i.cumsum(),\n'
+            '                      "F_i": (n_i.cumsum() / n_i.sum()).round(4)})\n'
+            'tabla.index.name = "hijos"\n'
+            'print("Tabla de frecuencias del numero de hijos:")\n'
+            "print(tabla)\n"
+            'print("suma de f_i:", round(tabla["f_i"].sum(), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Tabla de frecuencias del numero de hijos:\n"
+            "       n_i     f_i  N_i     F_i\n"
+            "hijos                          \n"
+            "0        4  0.2667    4  0.2667\n"
+            "1        6  0.4000   10  0.6667\n"
+            "2        3  0.2000   13  0.8667\n"
+            "3        1  0.0667   14  0.9333\n"
+            "4        1  0.0667   15  1.0000\n"
+            "suma de f_i: 1.0001\n"
+            "```\n"
+            "\n"
+            "Lectura: en la fila de 2 hijos, F = 0,8667 dice que 13 de los 15 clientes\n"
+            "(el 86,67 %) tienen a lo sumo 2 hijos. La suma de las fᵢ redondeadas a cuatro\n"
+            "decimales da 1,0001 por el redondeo; sin redondear es exactamente 1.\n"
+            "\n"
+            "**Práctica 1 · Tabla de frecuencias completa.** Construye las cuatro columnas de frecuencias de una variable ordenada.\n"
+            "\n"
+            "## Intervalos de clase con pd.cut\n"
+            "\n"
+            "Para una variable continua casi todos los valores son distintos, así que se\n"
+            "agrupan en **intervalos de clase**. `pd.cut(x, bins=bordes)` asigna cada dato a\n"
+            "un intervalo. Hay que mirar dos detalles:\n"
+            "\n"
+            "- Por defecto `pd.cut` usa intervalos **(a, b]**, cerrados a la derecha, al\n"
+            "  revés de `np.histogram`, que usa [a, b). Con `right=False` pasa a [a, b).\n"
+            "- Un dato que cae fuera de todos los intervalos queda como `NaN` **sin ningún\n"
+            "  aviso**. Con `right=False`, el dato igual al último borde queda fuera; con\n"
+            "  `right=True`, el dato igual al primer borde queda fuera, salvo que pongas\n"
+            "  `include_lowest=True`.\n"
+            "\n"
+            "Después de agrupar, `value_counts(sort=False)` da la tabla en el orden de los\n"
+            "intervalos.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            "notas = pd.Series([2.0, 2.8, 3.0, 3.4, 3.9, 4.0, 4.2, 4.6, 5.0])\n"
+            "bordes = [2, 3, 4, 5]\n"
+            "a = pd.cut(notas, bins=bordes)                       # (a, b]\n"
+            "b = pd.cut(notas, bins=bordes, right=False)          # [a, b)\n"
+            "c = pd.cut(notas, bins=bordes, include_lowest=True)  # primer intervalo ampliado\n"
+            "print(a.value_counts(sort=False).to_dict())\n"
+            'print("fuera con (a, b]:", int(a.isna().sum()))\n'
+            "print(b.value_counts(sort=False).to_dict())\n"
+            'print("fuera con [a, b):", int(b.isna().sum()))\n'
+            "print(c.value_counts(sort=False).to_dict())\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "{Interval(2, 3, closed='right'): 2, Interval(3, 4, closed='right'): 3, Interval(4, 5, closed='right'): 3}\n"
+            "fuera con (a, b]: 1\n"
+            "{Interval(2, 3, closed='left'): 2, Interval(3, 4, closed='left'): 3, Interval(4, 5, closed='left'): 3}\n"
+            "fuera con [a, b): 1\n"
+            "{Interval(1.999, 3.0, closed='right'): 3, Interval(3.0, 4.0, closed='right'): 3, Interval(4.0, 5.0, closed='right'): 3}\n"
+            "```\n"
+            "\n"
+            "Con (a, b] la nota 2.0 se pierde; con [a, b) se pierde la nota 5.0. En los dos\n"
+            "casos la tabla suma 8 y no 9, y nada lo advierte. Con `include_lowest=True`,\n"
+            "pandas abre un poco el primer intervalo (lo muestra como (1.999, 3.0]) para que\n"
+            "entre el 2.0, y la tabla suma 9. Revisa siempre que la suma de las frecuencias\n"
+            "sea igual al número de datos.\n"
+            "\n"
+            "**Práctica 2 · Datos que pd.cut deja por fuera.** Cuenta cuántos datos quedan sin intervalo según cómo se cierren los intervalos.\n"
+            "\n"
+            "## El número de clases cambia la imagen\n"
+            "\n"
+            'No hay un número de clases "correcto". Hay reglas prácticas: la de **Sturges**,\n'
+            "k = ⌈1 + log₂ n⌉, pensada para datos con forma parecida a la normal, y la de\n"
+            "**Freedman–Diaconis**, que usa un ancho de clase 2·IQR·n^(−1/3) y resiste mejor\n"
+            "los atípicos. Son convenciones, no teoremas: conviene probar varias y no sacar\n"
+            'conclusiones de una sola tabla. NumPy las implementa con `bins="sturges"` y\n'
+            '`bins="fd"`.\n'
+            "\n"
+            "```python\n"
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(3)\n"
+            "x = rng.exponential(scale=2.0, size=200)\n"
+            'print("Sturges, k =", math.ceil(1 + math.log2(len(x))))\n'
+            'for regla in ["sturges", "fd"]:\n'
+            "    conteos, bordes = np.histogram(x, bins=regla)\n"
+            '    print(regla, "->", len(conteos), "clases; suma =", conteos.sum())\n'
+            "print(np.histogram(x, bins=4)[0])\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Sturges, k = 9\n"
+            "sturges -> 9 clases; suma = 200\n"
+            "fd -> 11 clases; suma = 200\n"
+            "[120  56  16   8]\n"
+            "```\n"
+            "\n"
+            "Con 4 clases, 120 de los 200 datos quedan en la primera y la forma de la cola\n"
+            "larga apenas se ve; con 9 u 11 clases aparece mejor. En todos los casos la suma de\n"
+            "los conteos es 200: ninguna regla pierde datos, porque `np.histogram` cierra el\n"
+            "último intervalo.\n"
+            "\n"
+            "**Práctica 3 · Regla de Sturges.** Calcula el número de clases que sugiere la regla de Sturges.\n"
+            "\n"
+            "## Tablas de contingencia\n"
+            "\n"
+            "Para dos variables categóricas se cruza cada categoría de una con cada\n"
+            "categoría de la otra: una **tabla de contingencia** con nᵢⱼ datos en la fila i y\n"
+            "la columna j. `pd.crosstab(a, b)` la construye; `margins=True` agrega los\n"
+            "totales. Con `normalize` se obtienen proporciones:\n"
+            "\n"
+            '- `normalize="all"`: nᵢⱼ / n, proporción sobre el total.\n'
+            '- `normalize="index"`: nᵢⱼ / nᵢ., el **perfil de cada fila** (cada fila suma 1).\n'
+            '- `normalize="columns"`: nᵢⱼ / n.ⱼ, el perfil de cada columna.\n'
+            "\n"
+            "Para comparar grupos de distinto tamaño se usan los perfiles, no los conteos.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            "df = pd.DataFrame({\n"
+            '    "grupo":   ["A", "A", "A", "A", "B", "B", "B", "B", "B", "B"],\n'
+            '    "aprobo":  ["si", "si", "no", "si", "no", "si", "no", "no", "si", "no"]})\n'
+            'print(pd.crosstab(df["grupo"], df["aprobo"], margins=True))\n'
+            'print(pd.crosstab(df["grupo"], df["aprobo"], normalize="index").round(4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "aprobo  no  si  All\n"
+            "grupo              \n"
+            "A        1   3    4\n"
+            "B        4   2    6\n"
+            "All      5   5   10\n"
+            "aprobo      no      si\n"
+            "grupo                 \n"
+            "A       0.2500  0.7500\n"
+            "B       0.6667  0.3333\n"
+            "```\n"
+            "\n"
+            "En el grupo A aprobaron 3 de 4 (75 %) y en el B, 2 de 6 (33,33 %). Los conteos\n"
+            'de "sí" (3 y 2) no dicen eso, porque los grupos tienen tamaños distintos.\n'
+            "\n"
+            "**Práctica 4 · Perfil por filas.** Calcula la proporción de cada categoría de columna dentro de cada fila.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Acumular frecuencias de una variable nominal.** Sin orden, la acumulada no\n"
+            "  significa nada.\n"
+            "- **Usar `value_counts()` sin fijar el orden.** Ordena por frecuencia y la\n"
+            "  acumulada sale revuelta.\n"
+            "- **No revisar cuántos datos dejó `pd.cut` por fuera.** Los extremos pueden\n"
+            "  quedar como `NaN` sin aviso; la tabla debe sumar n.\n"
+            "- **Confundir (a, b] con [a, b).** `pd.cut` y `np.histogram` cierran distinto\n"
+            "  por defecto.\n"
+            "- **Comparar conteos de grupos de distinto tamaño.** Se comparan perfiles\n"
+            "  (proporciones por fila o por columna).\n"
+            "- **Tomar la regla de Sturges como una ley.** Es una convención; prueba varias\n"
+            "  elecciones de clases.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- nᵢ, fᵢ = nᵢ/n, Nᵢ y Fᵢ; las relativas suman 1 y las acumuladas exigen orden.\n"
+            "- `value_counts().sort_index()` o una categórica ordenada dan la tabla en orden;\n"
+            "  `cumsum()` acumula.\n"
+            "- `pd.cut` agrupa en clases (a, b] por defecto; con `right=False`, [a, b); los\n"
+            "  datos fuera de rango quedan como `NaN`.\n"
+            "- El número de clases cambia la imagen: Sturges y Freedman–Diaconis son\n"
+            "  puntos de partida.\n"
+            '- `pd.crosstab` cruza dos variables; `normalize="index"` da perfiles de fila.\n'
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Tablas de frecuencias*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1000148\n"
+            "- Sturges, H. A. (1926). The choice of a class interval. *Journal of the\n"
+            "  American Statistical Association*, 21(153), 65–66.\n"
+            "- Freedman, D. y Diaconis, P. (1981). On the histogram as a density estimator:\n"
+            "  L2 theory. *Zeitschrift für Wahrscheinlichkeitstheorie und verwandte\n"
+            "  Gebiete*, 57, 453–476.\n"
+            "- Documentación de pandas: `cut`, `crosstab`; de NumPy: `histogram_bin_edges`.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=53,
+        track="track-7",
+        estimated_duration=40,
+        prerequisites_titles=["Descriptiva 2 · Datos, variables y escalas de medición"],
+        exercises=[
+            ExerciseTemplate(
+                title="Tabla de frecuencias completa",
+                section_anchor="Frecuencias absolutas, relativas y acumuladas",
+                description=(
+                    "Construye las cuatro columnas de frecuencias de una variable ordenada."
+                ),
+                instructions=(
+                    "Implementa `tabla_frecuencias(x, orden)` que reciba los datos `x` y la lista `orden` con todos los valores posibles de menor a mayor (algunos pueden no aparecer en `x`) y devuelva un `DataFrame` con índice `orden` y columnas `'n'`, `'f'`, `'N'` y `'F'` (sin redondear). Un valor que no aparece tiene n = 0."
+                ),
+                starter_code=(
+                    "import pandas as pd\n"
+                    "\n"
+                    "def tabla_frecuencias(x, orden):\n"
+                    "    n = pd.Series(x).value_counts()\n"
+                    "    total = n.sum()\n"
+                    "    return pd.DataFrame({'n': n, 'f': n / total, 'N': n.cumsum(), 'F': n.cumsum() / total})\n"
+                ),
+                hints=[
+                    "`value_counts()` ordena por frecuencia: reordena con `reindex(orden)`.",
+                    "`fill_value=0` pone 0 en los valores que no aparecen.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "orden y acumuladas",
+                        "code": (
+                            "t = tabla_frecuencias([0,2,1,0,3,1,1,2,0,1,4,2,1,0,1], [0,1,2,3,4])\n"
+                            "assert list(t['n']) == [4,6,3,1,1] and list(t['N']) == [4,10,13,14,15]"
+                        ),
+                    },
+                    {
+                        "name": "F termina en 1",
+                        "code": (
+                            "t = tabla_frecuencias(['b','a','c','b'], ['a','b','c'])\n"
+                            "assert abs(t['F'].iloc[-1]-1) < 1e-12 and abs(t.loc['b','f']-0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "valor ausente con n = 0",
+                        "code": (
+                            "t = tabla_frecuencias([1,1,3], [1,2,3])\n"
+                            "assert t.loc[2,'n'] == 0 and abs(t.loc[2,'F']-2/3) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Datos que pd.cut deja por fuera",
+                section_anchor="Intervalos de clase con pd.cut",
+                description=(
+                    "Cuenta cuántos datos quedan sin intervalo según cómo se cierren los intervalos."
+                ),
+                instructions=(
+                    "Implementa `fuera_de_clases(x, bordes, derecha)` que agrupe `x` con `pd.cut(x, bins=bordes, right=derecha)` y devuelva cuántos datos quedaron sin intervalo (como `int`)."
+                ),
+                starter_code=(
+                    "import pandas as pd\n"
+                    "\n"
+                    "def fuera_de_clases(x, bordes, derecha):\n"
+                    "    g = pd.cut(pd.Series(x), bins=bordes, right=derecha)\n"
+                    "    return int(g.value_counts().sum())\n"
+                ),
+                hints=[
+                    "Un dato sin intervalo queda como `NaN`.",
+                    "`isna().sum()` los cuenta.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cerrados a la derecha",
+                        "code": (
+                            "assert fuera_de_clases([2.0,2.8,3.0,5.0],[2,3,4,5],True) == 1"
+                        ),
+                    },
+                    {
+                        "name": "cerrados a la izquierda",
+                        "code": (
+                            "assert fuera_de_clases([2.0,2.8,3.0,5.0],[2,3,4,5],False) == 1"
+                        ),
+                    },
+                    {
+                        "name": "fuera del rango",
+                        "code": (
+                            "assert fuera_de_clases([0.5,1.5,9.0],[1,2,3],True) == 2"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Regla de Sturges",
+                section_anchor="El número de clases cambia la imagen",
+                description=(
+                    "Calcula el número de clases que sugiere la regla de Sturges."
+                ),
+                instructions=(
+                    "Implementa `sturges(n)` que devuelva el entero ⌈1 + log₂ n⌉ para `n >= 1`."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def sturges(n):\n"
+                    "    return int(1 + math.log(n))\n"
+                ),
+                hints=[
+                    "El logaritmo es en base 2: `math.log2`.",
+                    "Se redondea hacia arriba: `math.ceil`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {"name": "n = 200", "code": ("assert sturges(200) == 9")},
+                    {"name": "potencia de 2", "code": ("assert sturges(64) == 7")},
+                    {
+                        "name": "coincide con NumPy",
+                        "code": (
+                            "import numpy as np\n"
+                            "for n in (10, 50, 1000):\n"
+                            "    x = np.linspace(0, 1, n)\n"
+                            "    assert sturges(n) == len(np.histogram(x, bins='sturges')[0])"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Perfil por filas",
+                section_anchor="Tablas de contingencia",
+                description=(
+                    "Calcula la proporción de cada categoría de columna dentro de cada fila."
+                ),
+                instructions=(
+                    "Implementa `perfil_filas(df, fila, columna)` que devuelva `pd.crosstab(df[fila], df[columna], normalize='index')`, es decir, la tabla en la que cada fila suma 1."
+                ),
+                starter_code=(
+                    "import pandas as pd\n"
+                    "\n"
+                    "def perfil_filas(df, fila, columna):\n"
+                    "    return pd.crosstab(df[fila], df[columna], normalize='all')\n"
+                ),
+                hints=[
+                    "El perfil de fila divide cada celda entre el total de su fila.",
+                    "En `crosstab` eso es `normalize='index'`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cada fila suma 1",
+                        "code": (
+                            "import pandas as pd\n"
+                            "df = pd.DataFrame({'g':list('AAABBC'),'r':list('xyxyyx')})\n"
+                            "t = perfil_filas(df,'g','r')\n"
+                            "assert all(abs(s-1)<1e-12 for s in t.sum(axis=1))"
+                        ),
+                    },
+                    {
+                        "name": "valores del ejemplo",
+                        "code": (
+                            "import pandas as pd\n"
+                            "df = pd.DataFrame({'grupo':list('AAAABBBBBB'),'aprobo':['si','si','no','si','no','si','no','no','si','no']})\n"
+                            "t = perfil_filas(df,'grupo','aprobo')\n"
+                            "assert abs(t.loc['A','si']-0.75)<1e-12 and abs(t.loc['B','si']-2/6)<1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 4 · Medidas de tendencia central",
+        description="Media, mediana, moda, media recortada y media ponderada: qué mide cada una, sus propiedades y cuándo engaña la media de las medias.",
+        content=(
+            "## Por qué varias medidas de centro\n"
+            "\n"
+            '"El ingreso típico de este barrio" puede ser la media, la mediana o la moda, y\n'
+            "los tres números pueden ser muy distintos. Cada medida responde a una pregunta\n"
+            "distinta y reacciona distinto a los datos extremos. En esta lección defines\n"
+            "cada una, compruebas sus propiedades con código y ves cuándo conviene cuál.\n"
+            "\n"
+            "Notación: x₁, …, xₙ son los datos y x₍₁₎ ≤ x₍₂₎ ≤ … ≤ x₍ₙ₎ los mismos datos\n"
+            "ordenados de menor a mayor.\n"
+            "\n"
+            "## La media aritmética y sus dos propiedades\n"
+            "\n"
+            "La **media** es x̄ = (x₁ + … + xₙ) / n. Tiene dos propiedades que explican su\n"
+            "papel en toda la estadística:\n"
+            "\n"
+            "1. Las desviaciones respecto a la media suman cero: Σ (xᵢ − x̄) = 0. Es decir,\n"
+            "   x̄ es el punto de equilibrio de los datos.\n"
+            "2. x̄ es el valor c que hace mínima la suma de cuadrados Σ (xᵢ − c)². Basta\n"
+            "   derivar: d/dc Σ (xᵢ − c)² = −2 Σ (xᵢ − c), que vale cero solo en c = x̄, y la\n"
+            "   segunda derivada, 2n, es positiva.\n"
+            "\n"
+            "La segunda propiedad es la razón por la que la media aparece en mínimos\n"
+            "cuadrados y en regresión.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([3.0, 7.0, 8.0, 12.0, 20.0])\n"
+            "xbar = x.mean()\n"
+            'print("media:", xbar)\n'
+            'print("suma de desviaciones:", (x - xbar).sum())\n'
+            "cs = np.linspace(0, 20, 2001)                  # candidatos c cada 0,01\n"
+            "ss = [((x - c) ** 2).sum() for c in cs]\n"
+            'print("c que minimiza la suma de cuadrados:", round(cs[int(np.argmin(ss))], 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media: 10.0\n"
+            "suma de desviaciones: 0.0\n"
+            "c que minimiza la suma de cuadrados: 10.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Media desde cero.** Calcula la media sin NumPy y comprueba que las desviaciones suman cero.\n"
+            "\n"
+            "## La mediana y la robustez\n"
+            "\n"
+            "La **mediana** es el valor del medio de los datos ordenados:\n"
+            "\n"
+            "    si n es impar:  Me = x₍₍ₙ₊₁₎/₂₎\n"
+            "    si n es par:    Me = (x₍ₙ/₂₎ + x₍ₙ/₂₊₁₎) / 2\n"
+            "\n"
+            "Deja al menos la mitad de los datos a cada lado y minimiza la suma de\n"
+            "distancias absolutas Σ |xᵢ − c| (con n par, cualquier c entre los dos valores\n"
+            "centrales también la minimiza; la convención toma el punto medio).\n"
+            "\n"
+            "Su ventaja es la **robustez**. El *punto de ruptura* de un estadístico es la\n"
+            "menor fracción de datos que hay que alterar para llevarlo tan lejos como se\n"
+            "quiera. Para la media basta cambiar un dato: su punto de ruptura es 1/n. Para la\n"
+            "mediana hay que alterar cerca de la mitad de los datos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "ingresos = np.array([1.2, 1.5, 1.6, 1.8, 2.0, 2.1, 2.4])    # millones\n"
+            'print("media:", round(ingresos.mean(), 4), "| mediana:", np.median(ingresos))\n'
+            "ingresos[-1] = 250.0                 # entra un ingreso extremo\n"
+            'print("media:", round(ingresos.mean(), 4), "| mediana:", np.median(ingresos))\n'
+            "print(np.median([4, 1, 3, 2]))       # n par: (2 + 3) / 2\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media: 1.8 | mediana: 1.8\n"
+            "media: 37.1714 | mediana: 1.8\n"
+            "2.5\n"
+            "```\n"
+            "\n"
+            "Un solo dato extremo multiplica la media por más de 18 y deja la mediana\n"
+            "igual. Por eso en ingresos, precios de vivienda o tiempos de espera se reporta\n"
+            "la mediana, o las dos.\n"
+            "\n"
+            "**Práctica 2 · Mediana desde cero.** Calcula la mediana con la definición, para n par e impar.\n"
+            "\n"
+            "## La moda\n"
+            "\n"
+            "La **moda** es el valor más frecuente. Es la única medida de centro que sirve\n"
+            "para variables nominales. Puede no ser única: si dos valores empatan en la\n"
+            "frecuencia máxima, los datos son *bimodales* y hay que reportar los dos.\n"
+            "`Series.mode()` de pandas devuelve **todas** las modas, ordenadas.\n"
+            "\n"
+            "Para una variable continua medida con muchos decimales casi todos los valores\n"
+            "aparecen una vez y la moda no informa nada; ahí se habla de la *clase modal* de\n"
+            "un histograma.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            'colores = pd.Series(["rojo", "azul", "rojo", "verde", "azul", "negro"])\n'
+            "print(list(colores.mode()))                 # empate: dos modas\n"
+            "tallas = pd.Series([38, 40, 40, 42, 40, 38, 44])\n"
+            "print(list(tallas.mode()))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "['azul', 'rojo']\n"
+            "[40]\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Todas las modas.** Devuelve todos los valores que alcanzan la frecuencia máxima.\n"
+            "\n"
+            "## La media recortada\n"
+            "\n"
+            "La **media recortada al 100·α %** quita de cada extremo los k = ⌊α·n⌋ datos más\n"
+            "pequeños y más grandes, y promedia los n − 2k que quedan. Es un punto\n"
+            "intermedio: con α = 0 es la media; cuando α se acerca a 0,5 se parece a la\n"
+            "mediana. Su punto de ruptura es aproximadamente α.\n"
+            "\n"
+            "En scipy, `stats.trim_mean(x, alfa)` usa exactamente esa regla: corta\n"
+            "⌊α·n⌋ datos de cada lado.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([12, 14, 15, 15, 16, 17, 18, 19, 21, 95])\n"
+            'print("media:", x.mean())\n'
+            'print("recortada 10 %:", stats.trim_mean(x, 0.1))      # quita 1 de cada lado\n'
+            'print("a mano:", np.sort(x)[1:-1].mean())\n'
+            'print("mediana:", np.median(x))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media: 24.2\n"
+            "recortada 10 %: 16.875\n"
+            "a mano: 16.875\n"
+            "mediana: 16.5\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Media recortada desde cero.** Calcula la media recortada con la misma regla que scipy.\n"
+            "\n"
+            "## La media ponderada y la media de las medias\n"
+            "\n"
+            "Si cada dato xᵢ tiene un peso wᵢ ≥ 0 (con suma positiva), la **media\n"
+            "ponderada** es\n"
+            "\n"
+            "    x̄_w = Σ wᵢ·xᵢ / Σ wᵢ.\n"
+            "\n"
+            "Aparece al calcular una nota final con porcentajes, y también al combinar\n"
+            "grupos: si el grupo j tiene nⱼ datos y media x̄ⱼ, la media de todos los datos es\n"
+            "la media de las x̄ⱼ ponderada por nⱼ. El promedio simple de las medias de grupo\n"
+            "solo coincide con la media global cuando todos los grupos tienen el mismo\n"
+            "tamaño.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "notas = np.array([3.5, 4.2, 2.8])\n"
+            "pesos = np.array([0.3, 0.3, 0.4])\n"
+            'print("nota final:", round(np.average(notas, weights=pesos), 4))\n'
+            "\n"
+            "grupo_a = np.array([4.0, 4.5, 3.5])                   # 3 estudiantes\n"
+            "grupo_b = np.array([2.0, 2.5, 3.0, 2.5, 3.0, 2.0])    # 6 estudiantes\n"
+            "todos = np.concatenate([grupo_a, grupo_b])\n"
+            'print("media global:", round(todos.mean(), 4))\n'
+            'print("promedio de las dos medias:", round((grupo_a.mean() + grupo_b.mean()) / 2, 4))\n'
+            'print("medias ponderadas por tamaño:",\n'
+            "      round(np.average([grupo_a.mean(), grupo_b.mean()], weights=[3, 6]), 4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "nota final: 3.43\n"
+            "media global: 3.0\n"
+            "promedio de las dos medias: 3.25\n"
+            "medias ponderadas por tamaño: 3.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Media ponderada.** Calcula la media ponderada y rechaza pesos inválidos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Reportar solo la media con datos asimétricos o con atípicos.** Un solo dato\n"
+            "  la puede mover tanto como quiera; acompáñala de la mediana.\n"
+            "- **Tomar la moda de `most_common(1)` como única.** Puede haber empate.\n"
+            "- **Promediar medias de grupos de distinto tamaño.** La media global es la\n"
+            "  media de las medias ponderada por los tamaños.\n"
+            "- **Calcular la media de una variable nominal u ordinal codificada con\n"
+            "  números.** Para nominales va la moda; para ordinales, la mediana.\n"
+            '- **Pensar que la media recortada "borra datos malos".** Es un estimador de\n'
+            "  centro con otra robustez; los datos atípicos se investigan aparte (lección 10).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Media: Σ xᵢ / n; las desviaciones suman 0 y minimiza Σ (xᵢ − c)². Punto de\n"
+            "  ruptura 1/n.\n"
+            "- Mediana: el valor central; minimiza Σ |xᵢ − c|; punto de ruptura cercano al 50 %.\n"
+            "- Moda: el valor más frecuente; puede no ser única; sirve para nominales.\n"
+            "- Media recortada: quita ⌊α·n⌋ datos de cada extremo (`stats.trim_mean`).\n"
+            "- Media ponderada: Σ wᵢxᵢ / Σ wᵢ; combina medias de grupos con sus tamaños.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Medidas de tendencia*. Notas de clase en\n"
+            "  R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1005137\n"
+            "- Huber, P. J. y Ronchetti, E. M. (2009). *Robust Statistics* (2.ª ed.). Wiley.\n"
+            "  Capítulo 1 (punto de ruptura).\n"
+            "- Documentación de SciPy: `scipy.stats.trim_mean`; de NumPy: `average`, `median`.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=54,
+        track="track-7",
+        estimated_duration=45,
+        prerequisites_titles=["Descriptiva 3 · Tablas de frecuencias"],
+        exercises=[
+            ExerciseTemplate(
+                title="Media desde cero",
+                section_anchor="La media aritmética y sus dos propiedades",
+                description=(
+                    "Calcula la media sin NumPy y comprueba que las desviaciones suman cero."
+                ),
+                instructions=(
+                    "Implementa `media_y_desvios(x)` que, sin usar NumPy ni `statistics`, devuelva la tupla `(media, suma_desvios)` donde `suma_desvios` es Σ (xᵢ − x̄)."
+                ),
+                starter_code=(
+                    "def media_y_desvios(x):\n"
+                    "    m = sum(x) / (len(x) - 1)\n"
+                    "    return m, sum(v - m for v in x)\n"
+                ),
+                hints=[
+                    "La media divide entre n.",
+                    "Con la media correcta, la suma de desviaciones da cero (salvo redondeo).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo",
+                        "code": (
+                            "m, s = media_y_desvios([3.0,7.0,8.0,12.0,20.0])\n"
+                            "assert abs(m-10.0)<1e-12 and abs(s)<1e-9"
+                        ),
+                    },
+                    {
+                        "name": "decimales",
+                        "code": (
+                            "m, s = media_y_desvios([0.1,0.2,0.3,0.4])\n"
+                            "assert abs(m-0.25)<1e-12 and abs(s)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "un dato",
+                        "code": (
+                            "m, s = media_y_desvios([5])\n" "assert m == 5 and s == 0"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Mediana desde cero",
+                section_anchor="La mediana y la robustez",
+                description=(
+                    "Calcula la mediana con la definición, para n par e impar."
+                ),
+                instructions=(
+                    "Implementa `mediana(x)` sin NumPy ni `statistics`: ordena los datos y aplica la definición para n impar y para n par. Si `x` está vacía, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def mediana(x):\n"
+                    "    s = sorted(x)\n"
+                    "    return s[len(s) // 2]\n"
+                ),
+                hints=[
+                    "Con índices desde 0, el central de n impar es `n // 2`.",
+                    "Con n par, promedia los índices `n//2 - 1` y `n//2`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {"name": "impar", "code": ("assert mediana([5, 1, 9, 3, 7]) == 5")},
+                    {"name": "par", "code": ("assert mediana([4, 1, 3, 2]) == 2.5")},
+                    {
+                        "name": "coincide con NumPy",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[1.2,1.5,1.6,1.8,2.0,2.1,250.0,3.3]\n"
+                            "assert abs(mediana(x)-np.median(x))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "vacía",
+                        "code": (
+                            "try:\n"
+                            "    mediana([])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Todas las modas",
+                section_anchor="La moda",
+                description=(
+                    "Devuelve todos los valores que alcanzan la frecuencia máxima."
+                ),
+                instructions=(
+                    "Implementa `modas(x)` que devuelva la lista ordenada de todos los valores de `x` con frecuencia máxima, sin usar pandas. Puedes usar `collections.Counter`."
+                ),
+                starter_code=(
+                    "from collections import Counter\n"
+                    "\n"
+                    "def modas(x):\n"
+                    "    return [Counter(x).most_common(1)[0][0]]\n"
+                ),
+                hints=[
+                    "`most_common(1)` devuelve solo una moda aunque haya empate.",
+                    "Busca la frecuencia máxima y quédate con todos los que la alcanzan.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "bimodal",
+                        "code": (
+                            "assert modas(['rojo','azul','rojo','verde','azul','negro']) == ['azul','rojo']"
+                        ),
+                    },
+                    {
+                        "name": "unimodal",
+                        "code": ("assert modas([38,40,40,42,40,38,44]) == [40]"),
+                    },
+                    {
+                        "name": "todos distintos",
+                        "code": ("assert modas([3,1,2]) == [1,2,3]"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media recortada desde cero",
+                section_anchor="La media recortada",
+                description=(
+                    "Calcula la media recortada con la misma regla que scipy."
+                ),
+                instructions=(
+                    "Implementa `media_recortada(x, alfa)` que ordene `x`, quite k = ⌊alfa·n⌋ datos de cada extremo y devuelva la media de los restantes. Debe coincidir con `scipy.stats.trim_mean`. No uses scipy."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def media_recortada(x, alfa):\n"
+                    "    s = sorted(x)\n"
+                    "    k = math.ceil(alfa * len(s))\n"
+                    "    resto = s[k:len(s) - k]\n"
+                    "    return sum(resto) / len(resto)\n"
+                ),
+                hints=[
+                    "k es la parte entera de alfa·n: `math.floor`.",
+                    "Con k = 0 no se recorta nada.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo",
+                        "code": (
+                            "x=[12,14,15,15,16,17,18,19,21,95]\n"
+                            "assert abs(media_recortada(x,0.1)-16.875)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con scipy (k no entero)",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[3,1,4,1,5,9,2,6,5,3,5,8,9]\n"
+                            "for a in (0.05,0.1,0.2,0.25):\n"
+                            "    assert abs(media_recortada(x,a)-stats.trim_mean(x,a))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "alfa = 0 es la media",
+                        "code": ("assert abs(media_recortada([1,2,3,10],0)-4.0)<1e-12"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media ponderada",
+                section_anchor="La media ponderada y la media de las medias",
+                description=("Calcula la media ponderada y rechaza pesos inválidos."),
+                instructions=(
+                    "Implementa `media_ponderada(x, w)` que devuelva Σ wᵢxᵢ / Σ wᵢ. Si algún peso es negativo, si la suma de pesos es 0 o si `x` y `w` tienen distinta longitud, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def media_ponderada(x, w):\n"
+                    "    return sum(a * b for a, b in zip(x, w)) / len(x)\n"
+                ),
+                hints=[
+                    "El denominador es la suma de los pesos.",
+                    "Valida antes de dividir.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "nota final",
+                        "code": (
+                            "assert abs(media_ponderada([3.5,4.2,2.8],[0.3,0.3,0.4])-3.43)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "pesos que no suman 1",
+                        "code": (
+                            "assert abs(media_ponderada([4.0,2.5],[3,6])-3.0)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "pesos inválidos",
+                        "code": (
+                            "for x, w in (([1,2],[0,0]), ([1,2],[1,-1]), ([1,2],[1])):\n"
+                            "    try:\n"
+                            "        media_ponderada(x, w)\n"
+                            "        assert False\n"
+                            "    except ValueError:\n"
+                            "        pass"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 5 · Variabilidad y cuantiles",
+        description="Rango, rango intercuartílico, varianza y desviación estándar bien calculadas, coeficiente de variación, definiciones de cuantil, MAD y puntajes z.",
+        content=(
+            "## Por qué medir la dispersión\n"
+            "\n"
+            "Dos cursos con nota media 3,5 pueden ser muy distintos: en uno todos sacan entre\n"
+            "3,3 y 3,7; en el otro la mitad pierde y la otra mitad saca 5. El centro no basta.\n"
+            "Las medidas de **variabilidad** dicen qué tan lejos del centro están los datos,\n"
+            "y los **cuantiles** dicen dónde se ubica cada porción de ellos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "curso_1 = np.array([3.3, 3.4, 3.5, 3.5, 3.6, 3.7])\n"
+            "curso_2 = np.array([1.0, 2.0, 2.5, 4.5, 5.0, 6.0])\n"
+            'for nombre, x in [("curso 1", curso_1), ("curso 2", curso_2)]:\n'
+            '    print(nombre, "media:", round(x.mean(), 4), "| desviacion:", round(x.std(ddof=1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "curso 1 media: 3.5 | desviacion: 0.1414\n"
+            "curso 2 media: 3.5 | desviacion: 1.9494\n"
+            "```\n"
+            "\n"
+            "## Rango y rango intercuartílico\n"
+            "\n"
+            "- **Rango**: R = máx − mín. Depende solo de los dos datos extremos, así que un\n"
+            "  solo atípico lo cambia por completo.\n"
+            "- **Rango intercuartílico**: IQR = Q₃ − Q₁, donde Q₁ y Q₃ son los cuantiles 0,25\n"
+            "  y 0,75. Mide el ancho del 50 % central de los datos y no se altera si cambian\n"
+            "  los valores extremos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([4, 6, 7, 7, 8, 9, 10, 12, 13, 40])\n"
+            'print("rango:", x.max() - x.min())\n'
+            "q1, q3 = np.quantile(x, [0.25, 0.75])\n"
+            'print("Q1 =", q1, "| Q3 =", q3, "| IQR =", q3 - q1)\n'
+            'print("scipy:", stats.iqr(x))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "rango: 36\n"
+            "Q1 = 7.0 | Q3 = 11.5 | IQR = 4.5\n"
+            "scipy: 4.5\n"
+            "```\n"
+            "\n"
+            "## Varianza y desviación estándar, bien calculadas\n"
+            "\n"
+            "La varianza muestral es s² = Σ (xᵢ − x̄)² / (n − 1) y la desviación estándar es\n"
+            "s = √s², que tiene las mismas unidades que los datos. (Repasa en la lección 1\n"
+            "por qué NumPy y pandas usan divisores distintos por defecto.)\n"
+            "\n"
+            'Desarrollando el cuadrado se obtiene la fórmula "abreviada"\n'
+            "Σ (xᵢ − x̄)² = Σ xᵢ² − n·x̄². Es algebraicamente exacta, pero en el computador es\n"
+            "peligrosa: si los datos son grandes y parecidos entre sí, Σ xᵢ² y n·x̄² son dos\n"
+            "números enormes casi iguales, y al restarlos se pierden casi todas las cifras\n"
+            "correctas (*cancelación catastrófica*). La fórmula de dos pasadas, primero la\n"
+            "media y luego las desviaciones, no tiene ese problema. NumPy y pandas restan la\n"
+            "media antes de elevar al cuadrado.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "base = np.array([4.0, 7.0, 13.0, 16.0])           # varianza muestral exacta: 30\n"
+            "x = 1e9 + base\n"
+            "n = len(x)\n"
+            "abreviada = (np.sum(x**2) - n * x.mean()**2) / (n - 1)\n"
+            "dos_pasadas = np.sum((x - x.mean())**2) / (n - 1)\n"
+            'print("formula abreviada:", abreviada)\n'
+            'print("dos pasadas:", dos_pasadas)\n'
+            'print("NumPy:", np.var(x, ddof=1))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "formula abreviada: -170.66666666666666\n"
+            "dos pasadas: 30.0\n"
+            "NumPy: 30.0\n"
+            "```\n"
+            "\n"
+            "Los datos son los mismos 4, 7, 13 y 16 desplazados en mil millones, y la\n"
+            "varianza no cambia al sumar una constante. La fórmula abreviada da una varianza\n"
+            "**negativa**, que es imposible; las otras dos dan 30.\n"
+            "\n"
+            "**Práctica 1 · Varianza muestral en dos pasadas.** Calcula la varianza muestral restando primero la media.\n"
+            "\n"
+            "## El coeficiente de variación\n"
+            "\n"
+            "El **coeficiente de variación** CV = s / x̄ expresa la desviación estándar como\n"
+            "fracción de la media. No tiene unidades, así que sirve para comparar la\n"
+            "dispersión de variables medidas en escalas distintas (pesos en kg y estaturas\n"
+            "en cm).\n"
+            "\n"
+            "Solo tiene sentido para variables de **razón** con media positiva. En una\n"
+            "escala de intervalo el cero es arbitrario y el CV cambia con la unidad: la\n"
+            "misma temperatura tiene un CV en Celsius y otro muy distinto en kelvin.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "peso_kg = np.array([58.0, 64.0, 70.0, 75.0, 83.0])\n"
+            "estatura_cm = np.array([158.0, 165.0, 170.0, 176.0, 183.0])\n"
+            'for nombre, x in [("peso", peso_kg), ("estatura", estatura_cm)]:\n'
+            '    print(nombre, "CV =", round(x.std(ddof=1) / x.mean(), 4))\n'
+            "temp_c = np.array([10.0, 15.0, 20.0, 25.0])\n"
+            "temp_k = temp_c + 273.15\n"
+            'print("CV en Celsius:", round(temp_c.std(ddof=1) / temp_c.mean(), 4))\n'
+            'print("CV en kelvin:", round(temp_k.std(ddof=1) / temp_k.mean(), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "peso CV = 0.1381\n"
+            "estatura CV = 0.0567\n"
+            "CV en Celsius: 0.3689\n"
+            "CV en kelvin: 0.0222\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Coeficiente de variación.** Calcula el CV y rechaza datos con media no positiva.\n"
+            "\n"
+            "## Cuantiles: hay varias definiciones\n"
+            "\n"
+            "El cuantil de orden p (0 ≤ p ≤ 1) es un valor que deja aproximadamente una\n"
+            'fracción p de los datos por debajo. Con datos finitos, "aproximadamente" admite\n'
+            "varias reglas: Hyndman y Fan (1996) describen nueve que usan los programas\n"
+            "estadísticos, y dan resultados distintos con muestras pequeñas.\n"
+            "\n"
+            'La que usan por defecto NumPy (`method="linear"`), pandas y R (*tipo 7*) es:\n'
+            "\n"
+            "    h = (n − 1)·p,   j = ⌊h⌋,   Q(p) = x₍ⱼ₊₁₎ + (h − j)·(x₍ⱼ₊₂₎ − x₍ⱼ₊₁₎)\n"
+            "\n"
+            "con los datos ordenados x₍₁₎ ≤ … ≤ x₍ₙ₎: se ubica la posición h (contando desde\n"
+            "0) y se interpola entre los dos datos vecinos. Cuando compares un resultado con\n"
+            "el de otro programa o de un libro, revisa qué regla usó.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([2, 4, 7, 8, 11, 15])\n"
+            'for metodo in ["linear", "lower", "higher", "nearest", "midpoint", "weibull", "hazen"]:\n'
+            '    print(f"{metodo:9s} Q1 = {np.quantile(x, 0.25, method=metodo):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "linear    Q1 = 4.7500\n"
+            "lower     Q1 = 4.0000\n"
+            "higher    Q1 = 7.0000\n"
+            "nearest   Q1 = 4.0000\n"
+            "midpoint  Q1 = 5.5000\n"
+            "weibull   Q1 = 3.5000\n"
+            "hazen     Q1 = 4.0000\n"
+            "```\n"
+            "\n"
+            "Con seis datos, el primer cuartil va de 3,5 (regla `weibull`) a 7 (regla\n"
+            "`higher`). Con muestras grandes las diferencias se vuelven pequeñas.\n"
+            "\n"
+            "**Práctica 3 · Cuantil tipo 7 desde cero.** Implementa la regla de cuantiles que usa NumPy por defecto.\n"
+            "\n"
+            "## La desviación absoluta mediana (MAD)\n"
+            "\n"
+            "La **MAD** es la mediana de las distancias a la mediana:\n"
+            "\n"
+            "    MAD = mediana( |xᵢ − Me| ).\n"
+            "\n"
+            "Es a la desviación estándar lo que la mediana es a la media: resiste los\n"
+            "atípicos. Para datos que vienen de una normal, MAD·1,4826 estima σ (el factor es\n"
+            "1/Φ⁻¹(0,75), donde Φ⁻¹ es la función de cuantiles de la normal estándar). En\n"
+            "scipy: `stats.median_abs_deviation(x)` da la MAD sin escalar, y con\n"
+            '`scale="normal"` la multiplica por ese factor.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([10.1, 9.8, 10.3, 10.0, 9.9, 10.2, 10.0, 9.7])\n"
+            'print("desviacion:", round(x.std(ddof=1), 4), "| MAD:", round(stats.median_abs_deviation(x), 4))\n'
+            "x[0] = 55.0                                    # un error de digitacion\n"
+            'print("desviacion:", round(x.std(ddof=1), 4), "| MAD:", round(stats.median_abs_deviation(x), 4))\n'
+            'print("factor normal:", round(1 / stats.norm.ppf(0.75), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "desviacion: 0.2 | MAD: 0.15\n"
+            "desviacion: 15.9162 | MAD: 0.2\n"
+            "factor normal: 1.4826\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · MAD desde cero.** Calcula la desviación absoluta mediana sin escalar.\n"
+            "\n"
+            "## Puntajes z\n"
+            "\n"
+            "El **puntaje z** de un dato es zᵢ = (xᵢ − x̄) / s: cuántas desviaciones estándar\n"
+            "está por encima (z > 0) o por debajo (z < 0) de la media. Los puntajes z de unos\n"
+            "datos tienen media 0 y desviación estándar 1, y permiten comparar datos de\n"
+            "variables distintas. En scipy: `stats.zscore(x, ddof=1)` (por defecto usa\n"
+            "`ddof=0`).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([52.0, 61.0, 70.0, 74.0, 93.0])\n"
+            "z = (x - x.mean()) / x.std(ddof=1)\n"
+            "print(z.round(4))\n"
+            'print("media:", round(z.mean(), 10), "| desviacion:", round(z.std(ddof=1), 10))\n'
+            "print(np.allclose(z, stats.zscore(x, ddof=1)))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[-1.168  -0.584   0.      0.2596  1.4924]\n"
+            "media: 0.0 | desviacion: 1.0\n"
+            "True\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Estandarizar.** Convierte datos en puntajes z con la desviación muestral.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar la fórmula abreviada Σx² − n·x̄² con datos grandes.** Pierde precisión\n"
+            "  por cancelación; resta primero la media.\n"
+            "- **Calcular el CV de una variable de intervalo o con media cercana a 0.** Solo\n"
+            "  tiene sentido en escala de razón con media positiva.\n"
+            "- **Comparar cuartiles de dos programas sin revisar la regla.** NumPy, pandas y\n"
+            "  R usan por defecto el tipo 7, pero otros programas y libros usan otras reglas.\n"
+            "- **Reportar solo el rango.** Lo determinan dos datos; el IQR es más estable.\n"
+            "- **Usar `stats.zscore` sin `ddof=1` cuando se quiere la desviación muestral.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Rango = máx − mín; IQR = Q₃ − Q₁ (el 50 % central).\n"
+            "- s² = Σ (xᵢ − x̄)²/(n − 1), calculada en dos pasadas; s en las unidades de los\n"
+            "  datos.\n"
+            "- CV = s/x̄, sin unidades, solo en escala de razón.\n"
+            "- Hay varias reglas de cuantiles; NumPy usa por defecto la tipo 7:\n"
+            "  h = (n − 1)p e interpolación lineal.\n"
+            "- MAD = mediana(|xᵢ − Me|), robusta; MAD·1,4826 estima σ con datos normales.\n"
+            "- z = (x − x̄)/s tiene media 0 y desviación 1.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Medidas de variabilidad*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1006871\n"
+            "- Hyndman, R. J. y Fan, Y. (1996). Sample quantiles in statistical packages.\n"
+            "  *The American Statistician*, 50(4), 361–365.\n"
+            "- Welford, B. P. (1962). Note on a method for calculating corrected sums of\n"
+            "  squares and products. *Technometrics*, 4(3), 419–420.\n"
+            "- Documentación de NumPy: `quantile` (parámetro `method`); de SciPy: `iqr`,\n"
+            "  `median_abs_deviation`, `zscore`.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=55,
+        track="track-7",
+        estimated_duration=45,
+        prerequisites_titles=["Descriptiva 4 · Medidas de tendencia central"],
+        exercises=[
+            ExerciseTemplate(
+                title="Varianza muestral en dos pasadas",
+                section_anchor="Varianza y desviación estándar, bien calculadas",
+                description=("Calcula la varianza muestral restando primero la media."),
+                instructions=(
+                    "Implementa `varianza_muestral(x)` sin NumPy: primero la media, luego Σ (xᵢ − x̄)² / (n − 1). Si hay menos de 2 datos, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def varianza_muestral(x):\n"
+                    "    n = len(x)\n"
+                    "    m = sum(x) / n\n"
+                    "    return (sum(v * v for v in x) - n * m * m) / (n - 1)\n"
+                ),
+                hints=[
+                    "Resta la media antes de elevar al cuadrado.",
+                    "Con un solo dato el divisor n − 1 es 0.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores pequeños",
+                        "code": (
+                            "assert abs(varianza_muestral([4.0,7.0,13.0,16.0])-30.0)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "valores grandes y parecidos",
+                        "code": (
+                            "x=[1e9+v for v in (4.0,7.0,13.0,16.0)]\n"
+                            "assert abs(varianza_muestral(x)-30.0)<1e-6"
+                        ),
+                    },
+                    {
+                        "name": "menos de dos datos",
+                        "code": (
+                            "try:\n"
+                            "    varianza_muestral([3.0])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Coeficiente de variación",
+                section_anchor="El coeficiente de variación",
+                description=("Calcula el CV y rechaza datos con media no positiva."),
+                instructions=(
+                    "Implementa `cv(x)` que devuelva s / x̄ con s la desviación estándar muestral (divisor n − 1). Si la media es menor o igual que 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def cv(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return x.std() / x.mean()\n"
+                ),
+                hints=[
+                    "`std(ddof=1)` para la muestral.",
+                    "Valida la media antes de dividir.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "assert abs(cv([58.0,64.0,70.0,75.0,83.0])-0.1381)<1e-4"
+                        ),
+                    },
+                    {
+                        "name": "no depende de la unidad (razón)",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=np.array([1.0,2.0,4.0])\n"
+                            "assert abs(cv(x)-cv(1000*x))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "media no positiva",
+                        "code": (
+                            "try:\n"
+                            "    cv([-1.0,1.0])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cuantil tipo 7 desde cero",
+                section_anchor="Cuantiles: hay varias definiciones",
+                description=(
+                    "Implementa la regla de cuantiles que usa NumPy por defecto."
+                ),
+                instructions=(
+                    "Implementa `cuantil(x, p)` con la regla tipo 7: ordena los datos, calcula h = (n − 1)·p, j = ⌊h⌋ y devuelve x₍ⱼ₊₁₎ + (h − j)(x₍ⱼ₊₂₎ − x₍ⱼ₊₁₎) (en Python, con índices desde 0: `s[j] + (h - j) * (s[j + 1] - s[j])`, cuidando el caso p = 1). No uses NumPy."
+                ),
+                starter_code=(
+                    "def cuantil(x, p):\n"
+                    "    s = sorted(x)\n"
+                    "    return s[int(p * len(s))]\n"
+                ),
+                hints=[
+                    "La posición es h = (n − 1)·p contando desde 0.",
+                    "Si p = 1, h = n − 1 y no hay vecino a la derecha.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con NumPy",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[2,4,7,8,11,15]\n"
+                            "for p in (0,0.1,0.25,0.5,0.75,0.9,1):\n"
+                            "    assert abs(cuantil(x,p)-np.quantile(x,p))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "datos desordenados",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[9,1,5,3,7,2,8]\n"
+                            "assert abs(cuantil(x,0.3)-np.quantile(x,0.3))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "mediana",
+                        "code": ("assert abs(cuantil([1,2,3,4],0.5)-2.5)<1e-12"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="MAD desde cero",
+                section_anchor="La desviación absoluta mediana (MAD)",
+                description=("Calcula la desviación absoluta mediana sin escalar."),
+                instructions=(
+                    "Implementa `mad(x)` que devuelva la mediana de |xᵢ − Me|, con Me la mediana de `x`. Puedes usar `np.median`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def mad(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(np.mean(np.abs(x - x.mean())))\n"
+                ),
+                hints=[
+                    "Las dos medianas: la de los datos y la de las distancias.",
+                    "No es la media de las distancias a la media.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[10.1,9.8,10.3,10.0,9.9,10.2,10.0,9.7]\n"
+                            "assert abs(mad(x)-stats.median_abs_deviation(x))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "resiste un atípico",
+                        "code": ("assert abs(mad([1,2,3,4,1000])-1.0)<1e-12"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Estandarizar",
+                section_anchor="Puntajes z",
+                description=(
+                    "Convierte datos en puntajes z con la desviación muestral."
+                ),
+                instructions=(
+                    "Implementa `puntajes_z(x)` que devuelva un array de NumPy con (xᵢ − x̄)/s, usando la desviación estándar muestral (divisor n − 1)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def puntajes_z(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return (x - x.mean()) / x.std()\n"
+                ),
+                hints=[
+                    "`x.std()` de NumPy divide entre n.",
+                    "Usa `ddof=1`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media 0 y desviación 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "z = puntajes_z([52.0,61.0,70.0,74.0,93.0])\n"
+                            "assert abs(z.mean())<1e-12 and abs(z.std(ddof=1)-1)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x=[3.0,1.0,4.0,1.0,5.0]\n"
+                            "assert np.allclose(puntajes_z(x), stats.zscore(x, ddof=1))"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 6 · Forma de una distribución: asimetría y curtosis",
+        description="Momentos centrales, asimetría y curtosis, el ajuste por muestra pequeña en scipy y pandas, y por qué la curtosis mide colas y no picos.",
+        content=(
+            "## Por qué mirar la forma\n"
+            "\n"
+            "Centro y dispersión no lo dicen todo. Dos conjuntos con la misma media y la\n"
+            "misma desviación pueden tener formas muy distintas: uno simétrico y otro con una\n"
+            "cola larga a la derecha, como los ingresos o los tiempos de espera. La forma\n"
+            "decide qué resumen conviene (media o mediana), qué gráfico se lee mejor y, en\n"
+            "los cursos siguientes, si un método que supone normalidad es razonable.\n"
+            "\n"
+            "Esta lección mide la forma con dos números basados en **momentos**, explica qué\n"
+            "dicen y qué no, y muestra que scipy y pandas los calculan distinto por defecto.\n"
+            "\n"
+            "## Momentos centrales\n"
+            "\n"
+            "El **momento central muestral de orden k** es\n"
+            "\n"
+            "    m_k = (1/n) · Σ (xᵢ − x̄)^k.\n"
+            "\n"
+            "m₁ = 0 siempre (las desviaciones suman cero) y m₂ es la varianza con divisor n.\n"
+            "Con potencias impares, las desviaciones a la derecha y a la izquierda se\n"
+            "compensan si los datos son simétricos; con potencias pares, todas suman, y las\n"
+            "grandes pesan mucho más. En scipy: `stats.moment(x, moment=k)`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([2.0, 3.0, 3.0, 4.0, 4.0, 4.0, 5.0, 9.0])\n"
+            "for k in [1, 2, 3, 4]:\n"
+            "    print(k, round(float(np.mean((x - x.mean()) ** k)), 4), round(float(stats.moment(x, moment=k)), 4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "1 0.0 0.0\n"
+            "2 3.9375 3.9375\n"
+            "3 11.5312 11.5312\n"
+            "4 67.4883 67.4883\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Momento central de orden k.** Calcula el momento central muestral con divisor n.\n"
+            "\n"
+            "## Asimetría\n"
+            "\n"
+            "El **coeficiente de asimetría** muestral (de Fisher–Pearson) es\n"
+            "\n"
+            "    g₁ = m₃ / m₂^(3/2).\n"
+            "\n"
+            "Dividir entre m₂^(3/2) lo hace adimensional. g₁ = 0 para datos simétricos;\n"
+            "g₁ > 0 indica una cola más larga o más pesada a la derecha; g₁ < 0, a la\n"
+            "izquierda. En scipy: `stats.skew(x)`.\n"
+            "\n"
+            'Una regla que se repite en muchos textos dice "si g₁ > 0, la media es mayor que\n'
+            'la mediana". **No es un teorema**: suele cumplirse con distribuciones\n'
+            "unimodales y colas claras, pero falla con facilidad. El segundo conjunto del\n"
+            "ejemplo tiene asimetría positiva y media menor que la mediana.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "tiempos = np.array([1, 1, 2, 2, 2, 3, 3, 4, 6, 12])        # cola a la derecha\n"
+            'print("g1 =", round(float(stats.skew(tiempos)), 4),\n'
+            '      "| media =", tiempos.mean(), "| mediana =", np.median(tiempos))\n'
+            "raro = np.array([0, 0, 3, 4, 4, 4, 9])\n"
+            'print("g1 =", round(float(stats.skew(raro)), 4),\n'
+            '      "| media =", round(raro.mean(), 4), "| mediana =", np.median(raro))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "g1 = 1.8101 | media = 3.6 | mediana = 2.5\n"
+            "g1 = 0.5905 | media = 3.4286 | mediana = 4.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Coeficiente de asimetría g₁.** Calcula g₁ con momentos centrales y compáralo con scipy.\n"
+            "\n"
+            "## El ajuste por muestra pequeña: scipy y pandas no coinciden\n"
+            "\n"
+            "g₁ tiende a quedarse corto con muestras pequeñas. La versión ajustada, que usan\n"
+            "pandas y muchos programas, es\n"
+            "\n"
+            "    G₁ = g₁ · √(n(n − 1)) / (n − 2),   para n ≥ 3.\n"
+            "\n"
+            "La trampa de siempre: **scipy calcula g₁ por defecto y pandas calcula G₁**. Con\n"
+            "`stats.skew(x, bias=False)` scipy también da G₁. Para muestras grandes la\n"
+            "diferencia desaparece, porque el factor tiende a 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([1, 1, 2, 2, 2, 3, 3, 4, 6, 12])\n"
+            "n = len(x)\n"
+            "g1 = stats.skew(x)\n"
+            'print("scipy (g1):", round(float(g1), 4))\n'
+            'print("pandas (G1):", round(float(pd.Series(x).skew()), 4))\n'
+            'print("scipy bias=False:", round(float(stats.skew(x, bias=False)), 4))\n'
+            'print("G1 a mano:", round(float(g1 * np.sqrt(n * (n - 1)) / (n - 2)), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "scipy (g1): 1.8101\n"
+            "pandas (G1): 2.1465\n"
+            "scipy bias=False: 2.1465\n"
+            "G1 a mano: 2.1465\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · De g₁ a G₁.** Aplica el ajuste por muestra pequeña al coeficiente de asimetría.\n"
+            "\n"
+            "## Curtosis: mide colas, no picos\n"
+            "\n"
+            "La **curtosis** muestral es m₄ / m₂², y el **exceso de curtosis** es\n"
+            "\n"
+            "    g₂ = m₄ / m₂² − 3.\n"
+            "\n"
+            "Se resta 3 porque la curtosis de la normal es 3; así g₂ vale 0 para la normal.\n"
+            "Valores poblacionales de referencia del exceso: uniforme −1,2; Laplace 3;\n"
+            "exponencial 6. En scipy: `stats.kurtosis(x)` da g₂ por defecto (`fisher=True`,\n"
+            "`bias=True`); pandas, `Series.kurt()`, da la versión ajustada por muestra\n"
+            "pequeña.\n"
+            "\n"
+            "Dos ideas equivocadas muy extendidas:\n"
+            "\n"
+            '- "La curtosis mide qué tan puntiaguda es la distribución." Lo que mide es el\n'
+            "  peso de las **colas**: como (xᵢ − x̄)⁴ crece muy rápido, m₄ está dominado por\n"
+            "  los datos lejanos al centro (Westfall, 2014).\n"
+            '- "g₂ = 0 quiere decir que los datos son normales." Solo dice que el cuarto\n'
+            "  momento estandarizado coincide con el de la normal. El ejemplo usa datos que\n"
+            "  solo toman los valores −1, 0 y 1, con proporciones 1/6, 4/6 y 1/6: tienen\n"
+            "  asimetría 0 y exceso de curtosis 0, y no se parecen en nada a una normal.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "tres_valores = np.tile([-1.0, 0.0, 0.0, 0.0, 0.0, 1.0], 50)   # 300 datos\n"
+            'print("g1 =", round(float(stats.skew(tres_valores)), 10),\n'
+            '      "| g2 =", round(float(stats.kurtosis(tres_valores)), 10))\n'
+            'print("valores distintos:", np.unique(tres_valores))\n'
+            'print("exceso poblacional, uniforme:", round(float(stats.uniform.stats(moments="k")), 4))\n'
+            'print("exceso poblacional, exponencial:", round(float(stats.expon.stats(moments="k")), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "g1 = 0.0 | g2 = 0.0\n"
+            "valores distintos: [-1.  0.  1.]\n"
+            "exceso poblacional, uniforme: -1.2\n"
+            "exceso poblacional, exponencial: 6.0\n"
+            "```\n"
+            "\n"
+            "Compruébalo a mano: la media es 0, m₂ = (1 + 1)/6 = 1/3 y m₄ = (1 + 1)/6 = 1/3,\n"
+            "así que m₄/m₂² = (1/3)/(1/9) = 3 y g₂ = 3 − 3 = 0. Si los tres valores tuvieran\n"
+            "la misma proporción, m₂ = m₄ = 2/3 y g₂ = (2/3)/(4/9) − 3 = −1,5.\n"
+            "\n"
+            "**Práctica 4 · Exceso de curtosis g₂.** Calcula el exceso de curtosis con momentos centrales.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Comparar una asimetría de scipy con una de pandas.** scipy usa g₁ y pandas\n"
+            "  G₁ por defecto; con la curtosis pasa lo mismo.\n"
+            '- **Leer la curtosis como "puntiagudez".** Mide el peso de las colas.\n'
+            "- **Concluir normalidad porque g₁ ≈ 0 y g₂ ≈ 0.** Datos con solo tres valores\n"
+            "  cumplen las dos cosas.\n"
+            '- **Aplicar "g₁ > 0 implica media > mediana" como regla.** Tiene\n'
+            "  contraejemplos sencillos.\n"
+            "- **Confiar en g₁ y g₂ con muestras pequeñas.** Dependen de potencias altas de\n"
+            "  las desviaciones y un solo dato los cambia mucho; mira también los gráficos\n"
+            "  (lección 7).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- mₖ = (1/n) Σ (xᵢ − x̄)^k; m₂ es la varianza con divisor n.\n"
+            "- g₁ = m₃/m₂^(3/2): signo de la cola larga. `stats.skew` da g₁; pandas da\n"
+            "  G₁ = g₁·√(n(n − 1))/(n − 2).\n"
+            "- g₂ = m₄/m₂² − 3: peso de las colas respecto a la normal; `stats.kurtosis` da g₂.\n"
+            '- g₁ = 0 y g₂ = 0 no implican normalidad; "g₁ > 0 implica media > mediana" no\n'
+            "  es un teorema.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Joanes, D. N. y Gill, C. A. (1998). Comparing measures of sample skewness and\n"
+            "  kurtosis. *Journal of the Royal Statistical Society, Series D (The\n"
+            "  Statistician)*, 47(1), 183–189.\n"
+            "- Westfall, P. H. (2014). Kurtosis as peakedness, 1905–2014. R.I.P. *The\n"
+            "  American Statistician*, 68(3), 191–195.\n"
+            "- von Hippel, P. T. (2005). Mean, median, and skew: correcting a textbook rule.\n"
+            "  *Journal of Statistics Education*, 13(2).\n"
+            "- Documentación de SciPy: `skew`, `kurtosis`, `moment`.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=56,
+        track="track-7",
+        estimated_duration=40,
+        prerequisites_titles=["Descriptiva 5 · Variabilidad y cuantiles"],
+        exercises=[
+            ExerciseTemplate(
+                title="Momento central de orden k",
+                section_anchor="Momentos centrales",
+                description=("Calcula el momento central muestral con divisor n."),
+                instructions=(
+                    "Implementa `momento_central(x, k)` que devuelva (1/n)·Σ (xᵢ − x̄)^k como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def momento_central(x, k):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(np.mean(x ** k))\n"
+                ),
+                hints=[
+                    "Central quiere decir respecto a la media.",
+                    "El divisor es n: `np.mean`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[2.0,3.0,3.0,4.0,4.0,4.0,5.0,9.0]\n"
+                            "for k in (2,3,4):\n"
+                            "    assert abs(momento_central(x,k)-stats.moment(x,moment=k))<1e-9"
+                        ),
+                    },
+                    {
+                        "name": "orden 1 es cero",
+                        "code": ("assert abs(momento_central([1.5,2.0,7.5],1))<1e-12"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Coeficiente de asimetría g₁",
+                section_anchor="Asimetría",
+                description=(
+                    "Calcula g₁ con momentos centrales y compáralo con scipy."
+                ),
+                instructions=(
+                    "Implementa `asimetria(x)` que devuelva g₁ = m₃ / m₂^(3/2), con mₖ = (1/n)·Σ (xᵢ − x̄)^k. Debe coincidir con `scipy.stats.skew(x)` (que por defecto usa `bias=True`)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def asimetria(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    d = x - x.mean()\n"
+                    "    return float(np.mean(d ** 3) / np.std(x, ddof=1) ** 3)\n"
+                ),
+                hints=[
+                    "m₂ es la varianza con divisor n, no n − 1.",
+                    "Eleva m₂ a la 3/2.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[1,1,2,2,2,3,3,4,6,12]\n"
+                            "assert abs(asimetria(x)-stats.skew(x))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "simétrico",
+                        "code": ("assert abs(asimetria([1,2,3,4,5]))<1e-12"),
+                    },
+                    {
+                        "name": "signo negativo",
+                        "code": ("assert asimetria([1,9,10,10,11]) < 0"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="De g₁ a G₁",
+                section_anchor="El ajuste por muestra pequeña: scipy y pandas no coinciden",
+                description=(
+                    "Aplica el ajuste por muestra pequeña al coeficiente de asimetría."
+                ),
+                instructions=(
+                    "Implementa `asimetria_ajustada(x)` que devuelva G₁ = g₁·√(n(n − 1))/(n − 2), con g₁ = `stats.skew(x)`. Si n < 3, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def asimetria_ajustada(x):\n"
+                    "    n = len(x)\n"
+                    "    return float(stats.skew(x) * n / (n - 1))\n"
+                ),
+                hints=[
+                    "El factor es √(n(n − 1)) / (n − 2).",
+                    "Debe coincidir con `pd.Series(x).skew()`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con pandas",
+                        "code": (
+                            "import pandas as pd\n"
+                            "x=[1,1,2,2,2,3,3,4,6,12]\n"
+                            "assert abs(asimetria_ajustada(x)-pd.Series(x).skew())<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con bias=False",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[3.1,0.2,5.5,2.2,9.9,1.0]\n"
+                            "assert abs(asimetria_ajustada(x)-stats.skew(x,bias=False))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "muy pocos datos",
+                        "code": (
+                            "try:\n"
+                            "    asimetria_ajustada([1,2])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Exceso de curtosis g₂",
+                section_anchor="Curtosis: mide colas, no picos",
+                description=("Calcula el exceso de curtosis con momentos centrales."),
+                instructions=(
+                    "Implementa `exceso_curtosis(x)` que devuelva g₂ = m₄/m₂² − 3, con mₖ = (1/n)·Σ (xᵢ − x̄)^k. Debe coincidir con `scipy.stats.kurtosis(x)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def exceso_curtosis(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    d = x - x.mean()\n"
+                    "    return float(np.mean(d ** 4) / np.mean(d ** 2) ** 2)\n"
+                ),
+                hints=[
+                    "El exceso resta 3, la curtosis de la normal.",
+                    "m₂ va al cuadrado en el denominador.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[1,1,2,2,2,3,3,4,6,12]\n"
+                            "assert abs(exceso_curtosis(x)-stats.kurtosis(x))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "dos valores equiprobables",
+                        "code": ("assert abs(exceso_curtosis([0,1]*50)-(-2.0))<1e-12"),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 7 · Análisis gráfico",
+        description="Histograma de frecuencias y de densidad, diagrama de caja con sus bigotes, función de distribución empírica y gráfico cuantil-cuantil normal.",
+        content=(
+            "## Por qué graficar antes de resumir\n"
+            "\n"
+            "Un resumen numérico comprime los datos y en el camino puede esconder lo más\n"
+            "importante: dos grupos mezclados, un error de digitación, una cola larga. Por\n"
+            "eso el análisis descriptivo empieza mirando los datos. En esta lección ves cuatro\n"
+            "gráficos para una variable cuantitativa (histograma, diagrama de caja, función\n"
+            "de distribución empírica y gráfico cuantil-cuantil) y, para cada uno, los\n"
+            "números exactos que lo construyen, que puedes comprobar con código.\n"
+            "\n"
+            "Para una variable **categórica** el gráfico es el de **barras**: una barra por\n"
+            "categoría, separadas, con la altura igual a la frecuencia (`plt.bar`). El\n"
+            "histograma es para variables cuantitativas: sus barras están pegadas porque los\n"
+            "intervalos son contiguos.\n"
+            "\n"
+            "## Histograma de frecuencias y de densidad\n"
+            "\n"
+            "En un histograma de **frecuencias**, la altura de cada barra es nᵢ. Si las\n"
+            "clases tienen anchos distintos, eso engaña: una clase el doble de ancha tiende a\n"
+            "tener el doble de datos. El histograma de **densidad** usa como altura\n"
+            "\n"
+            "    hᵢ = nᵢ / (n · anchoᵢ),\n"
+            "\n"
+            "de modo que el **área** de cada barra es la frecuencia relativa nᵢ/n y el área\n"
+            "total es 1. Así se puede comparar con una función de densidad (curso 2). En\n"
+            "NumPy y matplotlib se pide con `density=True`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([0.5, 1.2, 1.8, 2.1, 2.4, 2.6, 3.3, 4.8, 7.5, 9.0])\n"
+            "bordes = np.array([0, 2, 3, 5, 10])                 # anchos 2, 1, 2, 5\n"
+            "n_i, _ = np.histogram(x, bins=bordes)\n"
+            "h, _ = np.histogram(x, bins=bordes, density=True)\n"
+            'print("frecuencias:", n_i)\n'
+            'print("alturas de densidad:", h.round(4))\n'
+            'print("area total:", round(float(np.sum(h * np.diff(bordes))), 10))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "frecuencias: [3 3 2 2]\n"
+            "alturas de densidad: [0.15 0.3  0.1  0.04]\n"
+            "area total: 1.0\n"
+            "```\n"
+            "\n"
+            "La última clase tiene 2 datos, igual que la tercera, pero es 2,5 veces más\n"
+            "ancha (5 contra 2), así que su densidad es 2,5 veces menor: 0,04 contra 0,1.\n"
+            "Para dibujarlo:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([0.5, 1.2, 1.8, 2.1, 2.4, 2.6, 3.3, 4.8, 7.5, 9.0])\n"
+            'plt.hist(x, bins=[0, 2, 3, 5, 10], density=True, edgecolor="black")\n'
+            'plt.ylabel("Densidad")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Alturas de un histograma de densidad.** Calcula las alturas de densidad a partir de los conteos y los bordes.\n"
+            "\n"
+            "## El diagrama de caja, bien leído\n"
+            "\n"
+            "El diagrama de caja (Tukey, 1977) se construye así:\n"
+            "\n"
+            "1. La caja va de Q₁ a Q₃ y una línea marca la mediana.\n"
+            "2. Se calculan las **vallas** Q₁ − 1,5·IQR y Q₃ + 1,5·IQR. Las vallas no se\n"
+            "   dibujan.\n"
+            "3. Cada **bigote** llega hasta el dato **más extremo que está dentro de su\n"
+            "   valla**, no hasta la valla misma.\n"
+            "4. Los datos fuera de las vallas se dibujan como puntos sueltos: son los\n"
+            "   candidatos a atípicos que hay que revisar (lección 10).\n"
+            "\n"
+            "matplotlib usa esta regla (`whis=1.5`) con los cuartiles de `np.percentile`.\n"
+            "La función `matplotlib.cbook.boxplot_stats` devuelve los números que dibuja.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from matplotlib import cbook\n"
+            "\n"
+            "x = np.array([4, 6, 7, 7, 8, 9, 10, 12, 13, 40])\n"
+            "q1, q3 = np.percentile(x, [25, 75])\n"
+            "iqr = q3 - q1\n"
+            'print("Q1 =", q1, "| Q3 =", q3, "| vallas:", q1 - 1.5 * iqr, q3 + 1.5 * iqr)\n'
+            "e = cbook.boxplot_stats(x)[0]\n"
+            'print("bigotes:", float(e["whislo"]), float(e["whishi"]), "| atipicos:", [float(v) for v in e["fliers"]])\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Q1 = 7.0 | Q3 = 11.5 | vallas: 0.25 18.25\n"
+            "bigotes: 4.0 13.0 | atipicos: [40.0]\n"
+            "```\n"
+            "\n"
+            "La valla superior es 18,25, pero el bigote llega a 13, que es el mayor dato\n"
+            "que no la supera. El 40 queda como punto suelto. Para dibujarlo:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([4, 6, 7, 7, 8, 9, 10, 12, 13, 40])\n"
+            "plt.boxplot(x, vert=False)\n"
+            'plt.xlabel("Valor")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Extremos de los bigotes.** Calcula hasta dónde llegan los bigotes de un diagrama de caja.\n"
+            "\n"
+            "## La función de distribución empírica\n"
+            "\n"
+            "La **función de distribución empírica** (ECDF) de los datos es\n"
+            "\n"
+            "    Fₙ(t) = (número de datos xᵢ ≤ t) / n.\n"
+            "\n"
+            "Es una escalera que sube 1/n en cada dato (k/n si hay k datos iguales), vale 0\n"
+            "antes del mínimo y 1 desde el máximo. A diferencia del histograma, no depende de\n"
+            'ninguna elección de clases, y responde directo preguntas como "¿qué fracción\n'
+            'de los datos es menor o igual que 5?". En scipy, `stats.ecdf(x)` devuelve un\n'
+            "objeto cuya función `cdf.evaluate(t)` calcula Fₙ(t).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([3, 1, 4, 1, 5, 9, 2, 6])\n"
+            "res = stats.ecdf(x)\n"
+            "for t in [0, 1, 4.5, 9]:\n"
+            '    print(f"F_n({t}) = {float(res.cdf.evaluate(t)):.4f}   a mano: {np.mean(x <= t):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "F_n(0) = 0.0000   a mano: 0.0000\n"
+            "F_n(1) = 0.2500   a mano: 0.2500\n"
+            "F_n(4.5) = 0.6250   a mano: 0.6250\n"
+            "F_n(9) = 1.0000   a mano: 1.0000\n"
+            "```\n"
+            "\n"
+            "F₈(1) = 2/8 porque hay dos datos iguales a 1. Para dibujar la escalera:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([3, 1, 4, 1, 5, 9, 2, 6])\n"
+            "ax = plt.subplot()\n"
+            "stats.ecdf(x).cdf.plot(ax)\n"
+            'ax.set_ylabel("F_n(t)")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Evaluar la ECDF.** Calcula la función de distribución empírica en varios puntos.\n"
+            "\n"
+            "## El gráfico cuantil-cuantil normal\n"
+            "\n"
+            "Un gráfico **Q-Q normal** compara los datos ordenados x₍ᵢ₎ con los cuantiles\n"
+            "que tendría una normal estándar en las mismas posiciones. Si los datos vienen\n"
+            "de una normal N(μ, σ²), los puntos caen cerca de una recta de pendiente ≈ σ e\n"
+            "intercepto ≈ μ. Las formas típicas de alejarse de la recta se leen así: una\n"
+            "curva hacia arriba en el extremo derecho indica cola derecha larga; una forma\n"
+            "de S indica colas más pesadas o más livianas que la normal.\n"
+            "\n"
+            "`stats.probplot(x)` devuelve dos cosas: los pares (cuantil teórico, dato\n"
+            "ordenado) y la recta de mínimos cuadrados con su coeficiente de correlación r.\n"
+            "Un r cercano a 1 es compatible con normalidad, pero con pocos datos casi\n"
+            "cualquier muestra da r alto: el gráfico se interpreta junto con el tamaño de\n"
+            'muestra, y la pregunta formal ("¿estos datos son normales?") es una prueba de\n'
+            "hipótesis (curso 3).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(7)\n"
+            "normal = rng.normal(50, 10, size=200)\n"
+            "expon = rng.exponential(10, size=200)\n"
+            'for nombre, x in [("normal", normal), ("exponencial", expon)]:\n'
+            "    (teo, ordenados), (pendiente, intercepto, r) = stats.probplot(x)\n"
+            '    print(f"{nombre:12s} pendiente = {pendiente:.2f}  intercepto = {intercepto:.2f}  r = {r:.4f}")\n'
+            'print("media y desviacion de la normal:", round(normal.mean(), 2), round(normal.std(ddof=1), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "normal       pendiente = 8.81  intercepto = 48.68  r = 0.9983\n"
+            "exponencial  pendiente = 9.35  intercepto = 10.21  r = 0.8875\n"
+            "media y desviacion de la normal: 48.68 8.74\n"
+            "```\n"
+            "\n"
+            "Con los datos normales la pendiente y el intercepto están cerca de la\n"
+            "desviación y de la media. Para dibujar el gráfico:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.random.default_rng(7).exponential(10, size=200)\n"
+            "stats.probplot(x, plot=plt)\n"
+            'plt.title("Q-Q normal de datos exponenciales")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Correlación del gráfico Q-Q.** Obtén el coeficiente r de la recta del gráfico Q-Q normal.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar un histograma de frecuencias con clases de anchos distintos.** Con\n"
+            "  anchos distintos va la densidad: área, no altura, igual a la proporción.\n"
+            "- **Decir que el bigote llega a Q₃ + 1,5·IQR.** Llega al dato más extremo dentro\n"
+            "  de la valla.\n"
+            '- **Llamar "atípico" a todo punto fuera de los bigotes y borrarlo.** Es un\n'
+            "  candidato a revisar; con muestras grandes de una normal, cerca del 0,7 % de\n"
+            "  los datos queda fuera de las vallas sin ser errores.\n"
+            "- **Graficar una categórica con histograma.** Va un diagrama de barras.\n"
+            "- **Concluir normalidad por un Q-Q con pocos datos.** Con muestras pequeñas casi\n"
+            "  todo parece una recta.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Barras para categóricas; histograma para cuantitativas.\n"
+            "- Histograma de densidad: hᵢ = nᵢ/(n·anchoᵢ), área total 1.\n"
+            "- Caja: Q₁, mediana, Q₃; vallas Q₁ − 1,5·IQR y Q₃ + 1,5·IQR; bigotes hasta el\n"
+            "  dato más extremo dentro de cada valla; puntos fuera, candidatos a atípicos.\n"
+            "- ECDF: Fₙ(t) = #{xᵢ ≤ t}/n, sin elegir clases (`stats.ecdf`).\n"
+            "- Q-Q normal: datos ordenados contra cuantiles normales; recta si los datos son\n"
+            "  normales (`stats.probplot`).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Análisis gráfico*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1009752\n"
+            "- Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.\n"
+            "- McGill, R., Tukey, J. W. y Larsen, W. A. (1978). Variations of box plots. *The\n"
+            "  American Statistician*, 32(1), 12–16.\n"
+            "- Wilk, M. B. y Gnanadesikan, R. (1968). Probability plotting methods for the\n"
+            "  analysis of data. *Biometrika*, 55(1), 1–17.\n"
+            "- Documentación de SciPy: `ecdf`, `probplot`; de matplotlib: `boxplot`, `hist`.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=57,
+        track="track-7",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Descriptiva 6 · Forma de una distribución: asimetría y curtosis"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Alturas de un histograma de densidad",
+                section_anchor="Histograma de frecuencias y de densidad",
+                description=(
+                    "Calcula las alturas de densidad a partir de los conteos y los bordes."
+                ),
+                instructions=(
+                    "Implementa `alturas_densidad(conteos, bordes)` que devuelva un array de NumPy con nᵢ / (n · anchoᵢ), donde n es la suma de los conteos y anchoᵢ = bordes[i+1] − bordes[i]."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def alturas_densidad(conteos, bordes):\n"
+                    "    c = np.asarray(conteos, dtype=float)\n"
+                    "    return c / c.sum()\n"
+                ),
+                hints=[
+                    "`np.diff(bordes)` da los anchos.",
+                    "El área de cada barra debe ser nᵢ/n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con NumPy",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[0.5,1.2,1.8,2.1,2.4,2.6,3.3,4.8,7.5,9.0]\n"
+                            "b=[0,2,3,5,10]\n"
+                            "c,_=np.histogram(x,bins=b)\n"
+                            "assert np.allclose(alturas_densidad(c,b), np.histogram(x,bins=b,density=True)[0])"
+                        ),
+                    },
+                    {
+                        "name": "área total 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "h = alturas_densidad([3,1,6],[0,1,4,5])\n"
+                            "assert abs(float(np.sum(h*np.diff([0,1,4,5])))-1)<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Extremos de los bigotes",
+                section_anchor="El diagrama de caja, bien leído",
+                description=(
+                    "Calcula hasta dónde llegan los bigotes de un diagrama de caja."
+                ),
+                instructions=(
+                    "Implementa `bigotes(x)` que devuelva la tupla `(bajo, alto)`: `bajo` es el menor dato mayor o igual que Q₁ − 1,5·IQR y `alto` es el mayor dato menor o igual que Q₃ + 1,5·IQR, con Q₁ y Q₃ de `np.percentile(x, [25, 75])`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def bigotes(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    q1, q3 = np.percentile(x, [25, 75])\n"
+                    "    iqr = q3 - q1\n"
+                    "    return q1 - 1.5 * iqr, q3 + 1.5 * iqr\n"
+                ),
+                hints=[
+                    "Los bigotes terminan en datos, no en las vallas.",
+                    "Filtra con una máscara: `x[x <= valla]`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "assert bigotes([4,6,7,7,8,9,10,12,13,40]) == (4.0, 13.0)"
+                        ),
+                    },
+                    {
+                        "name": "coincide con matplotlib",
+                        "code": (
+                            "import numpy as np\n"
+                            "from matplotlib import cbook\n"
+                            "rng=np.random.default_rng(1)\n"
+                            "x=np.concatenate([rng.normal(0,1,50),[6.0,-5.0]])\n"
+                            "e=cbook.boxplot_stats(x)[0]\n"
+                            "b=bigotes(x)\n"
+                            "assert abs(b[0]-e['whislo'])<1e-12 and abs(b[1]-e['whishi'])<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Evaluar la ECDF",
+                section_anchor="La función de distribución empírica",
+                description=(
+                    "Calcula la función de distribución empírica en varios puntos."
+                ),
+                instructions=(
+                    "Implementa `ecdf_en(x, ts)` que devuelva una lista con Fₙ(t) para cada t de `ts`, sin usar scipy."
+                ),
+                starter_code=(
+                    "def ecdf_en(x, ts):\n"
+                    "    n = len(x)\n"
+                    "    return [sum(1 for v in x if v < t) / n for t in ts]\n"
+                ),
+                hints=[
+                    "La desigualdad es ≤: un dato igual a t cuenta.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores en los datos",
+                        "code": (
+                            "assert ecdf_en([3,1,4,1,5,9,2,6],[1,9]) == [0.25,1.0]"
+                        ),
+                    },
+                    {
+                        "name": "antes del mínimo",
+                        "code": ("assert ecdf_en([2,3],[1.9]) == [0.0]"),
+                    },
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[2.5,0.3,0.3,7.1,4.4]\n"
+                            "ts=[0,0.3,3,7.1,8]\n"
+                            "r=stats.ecdf(x)\n"
+                            "assert all(abs(a-float(r.cdf.evaluate(t)))<1e-12 for a,t in zip(ecdf_en(x,ts),ts))"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Correlación del gráfico Q-Q",
+                section_anchor="El gráfico cuantil-cuantil normal",
+                description=(
+                    "Obtén el coeficiente r de la recta del gráfico Q-Q normal."
+                ),
+                instructions=(
+                    "Implementa `r_qq(x)` que devuelva, como `float`, el coeficiente de correlación r que entrega `stats.probplot(x)` (el tercer valor de su segunda salida)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def r_qq(x):\n"
+                    "    (teo, ordenados), (pendiente, intercepto, r) = stats.probplot(x)\n"
+                    "    return float(pendiente)\n"
+                ),
+                hints=[
+                    "`probplot` devuelve `((osm, osr), (slope, intercept, r))`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "es la correlación de los pares",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "x=np.random.default_rng(3).gamma(2.0,1.0,60)\n"
+                            "(a,b),_=stats.probplot(x)\n"
+                            "assert abs(r_qq(x)-np.corrcoef(a,b)[0,1])<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "normal más alto que exponencial",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng=np.random.default_rng(11)\n"
+                            "assert r_qq(rng.normal(size=500)) > r_qq(rng.exponential(size=500))"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 8 · Medidas de asociación",
+        description="Covarianza, correlación de Pearson, el cuarteto de Anscombe, correlaciones de Spearman y Kendall, V de Cramér y por qué asociación no es causalidad.",
+        content=(
+            "## Por qué medir la asociación\n"
+            "\n"
+            "Muchas preguntas de datos son sobre dos variables a la vez: ¿estudiar más horas\n"
+            "va con mejores notas?, ¿el tipo de contrato va con la cancelación del servicio?\n"
+            "Una **medida de asociación** resume con un número qué tanto se mueven juntas.\n"
+            "Cada medida capta un tipo de relación y no ve los demás, así que en esta lección\n"
+            "aprendes qué mide cada una, cuándo da cero sin que haya independencia y por qué\n"
+            "hay que graficar siempre.\n"
+            "\n"
+            "## Covarianza\n"
+            "\n"
+            "Para n pares (xᵢ, yᵢ), la **covarianza muestral** es\n"
+            "\n"
+            "    s_xy = Σ (xᵢ − x̄)(yᵢ − ȳ) / (n − 1).\n"
+            "\n"
+            "Es positiva cuando los datos por encima de su media en x tienden a estar por\n"
+            "encima de su media en y, y negativa en el caso contrario. Su problema: depende\n"
+            "de las unidades. La covarianza entre estatura y peso cambia si la estatura pasa\n"
+            "de metros a centímetros, así que su tamaño no se puede interpretar.\n"
+            "`np.cov(x, y)` devuelve la matriz [[s_x², s_xy], [s_xy, s_y²]] con divisor\n"
+            "n − 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "horas = np.array([2.0, 4.0, 5.0, 7.0, 8.0, 10.0])\n"
+            "nota = np.array([2.5, 3.0, 3.4, 3.9, 4.1, 4.8])\n"
+            "print(np.cov(horas, nota).round(4))\n"
+            'print("en minutos:", round(np.cov(60 * horas, nota)[0, 1], 4))   # 60 veces mayor\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[[8.4    2.38  ]\n"
+            " [2.38   0.6777]]\n"
+            "en minutos: 142.8\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Covarianza muestral.** Calcula la covarianza muestral con su definición.\n"
+            "\n"
+            "## El coeficiente de correlación de Pearson\n"
+            "\n"
+            "Dividiendo la covarianza entre las dos desviaciones estándar se obtiene el\n"
+            "**coeficiente de correlación de Pearson**:\n"
+            "\n"
+            "    r = s_xy / (s_x · s_y).\n"
+            "\n"
+            "Propiedades que conviene saber con precisión:\n"
+            "\n"
+            "- −1 ≤ r ≤ 1 (es la desigualdad de Cauchy–Schwarz aplicada a los vectores de\n"
+            "  desviaciones).\n"
+            "- |r| = 1 si y solo si los puntos están **exactamente sobre una recta**\n"
+            '  y = a + b·x con b ≠ 0; el signo de r es el de b. No quiere decir "misma\n'
+            '  proporción".\n'
+            "- No cambia si x o y se transforman con a + b·x, b > 0 (cambio de unidades).\n"
+            "- Mide solo asociación **lineal**. Con y = x² y x simétrica alrededor de 0, la\n"
+            "  relación es perfecta y r = 0.\n"
+            "\n"
+            "En scipy: `stats.pearsonr(x, y)` devuelve r y un valor p (el valor p es tema\n"
+            "del curso 3). En NumPy: `np.corrcoef(x, y)[0, 1]`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "horas = np.array([2.0, 4.0, 5.0, 7.0, 8.0, 10.0])\n"
+            "nota = np.array([2.5, 3.0, 3.4, 3.9, 4.1, 4.8])\n"
+            'print("r =", round(float(stats.pearsonr(horas, nota)[0]), 4))\n'
+            'print("r en minutos =", round(float(stats.pearsonr(60 * horas, nota)[0]), 4))\n'
+            "x = np.linspace(-1, 1, 21)\n"
+            'print("y = x^2 con x en [-1, 1]: r =", round(float(np.corrcoef(x, x**2)[0, 1]), 4))\n'
+            "x2 = np.linspace(0, 1, 21)\n"
+            'print("y = x^2 con x en [0, 1]:  r =", round(float(np.corrcoef(x2, x2**2)[0, 1]), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "r = 0.9975\n"
+            "r en minutos = 0.9975\n"
+            "y = x^2 con x en [-1, 1]: r = 0.0\n"
+            "y = x^2 con x en [0, 1]:  r = 0.9655\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Pearson desde cero.** Calcula el coeficiente de correlación de Pearson sin scipy.\n"
+            "\n"
+            "## El cuarteto de Anscombe: grafica siempre\n"
+            "\n"
+            "Anscombe (1973) construyó cuatro conjuntos de 11 pares con casi las mismas\n"
+            "medias, varianzas y correlación, y gráficos completamente distintos: una nube\n"
+            "lineal con ruido, una curva perfecta, una recta con un atípico y un conjunto\n"
+            'donde todo el "r" lo produce un solo punto. Aquí están el primero y el cuarto.\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x1 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], dtype=float)\n"
+            "y1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\n"
+            "x4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], dtype=float)\n"
+            "y4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n"
+            'for nombre, x, y in [("I", x1, y1), ("IV", x4, y4)]:\n'
+            '    print(nombre, "medias:", round(x.mean(), 2), round(y.mean(), 2),\n'
+            '          "| var:", round(x.var(ddof=1), 2), round(y.var(ddof=1), 2),\n'
+            '          "| r:", round(float(np.corrcoef(x, y)[0, 1]), 3))\n'
+            'print("IV sin el punto x = 19, valores de x:", np.unique(x4[x4 != 19]))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "I medias: 9.0 7.5 | var: 11.0 4.13 | r: 0.816\n"
+            "IV medias: 9.0 7.5 | var: 11.0 4.12 | r: 0.817\n"
+            "IV sin el punto x = 19, valores de x: [8.]\n"
+            "```\n"
+            "\n"
+            "En el conjunto IV, si se quita el único punto con x = 19, todos los x valen 8 y\n"
+            'la correlación ni siquiera se puede calcular: la x es constante. El "r ≈ 0,82"\n'
+            "lo pone un solo dato. Ningún número reemplaza el diagrama de dispersión:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "\n"
+            "x4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], dtype=float)\n"
+            "y4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n"
+            "plt.scatter(x4, y4)\n"
+            'plt.xlabel("x"); plt.ylabel("y")\n'
+            'plt.title("Anscombe IV")\n'
+            "plt.show()\n"
+            "```\n"
+            "\n"
+            "## Correlaciones por rangos: Spearman y Kendall\n"
+            "\n"
+            "Cuando la relación es **monótona** pero no lineal, o hay atípicos, se usan\n"
+            "correlaciones basadas en el orden:\n"
+            "\n"
+            "- **Spearman (ρ)**: es el r de Pearson calculado sobre los **rangos** de x y de\n"
+            "  y (posición de cada dato al ordenar, con rangos promedio cuando hay empates).\n"
+            "  Vale 1 si y crece siempre que x crece, sea lineal o no.\n"
+            "- **Kendall (τ)**: compara todos los pares de observaciones; un par es\n"
+            "  *concordante* si x e y se ordenan igual y *discordante* si no. Sin empates,\n"
+            "  τ = (concordantes − discordantes) / (número de pares). scipy calcula por\n"
+            "  defecto la versión τ_b, que corrige por empates.\n"
+            "\n"
+            "En scipy: `stats.spearmanr`, `stats.kendalltau` y `stats.rankdata` (rangos).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])\n"
+            "y = np.exp(x)                                   # crece siempre, no es lineal\n"
+            'print("Pearson:", round(float(stats.pearsonr(x, y)[0]), 4))\n'
+            'print("Spearman:", round(float(stats.spearmanr(x, y)[0]), 4))\n'
+            'print("Kendall:", round(float(stats.kendalltau(x, y)[0]), 4))\n'
+            'print("rangos con empate:", stats.rankdata([10, 20, 20, 30]))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Pearson: 0.8468\n"
+            "Spearman: 1.0\n"
+            "Kendall: 1.0\n"
+            "rangos con empate: [1.  2.5 2.5 4. ]\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Spearman como Pearson de los rangos.** Calcula la correlación de Spearman con rangos y el coeficiente de Pearson.\n"
+            "\n"
+            "## Asociación entre variables categóricas: V de Cramér\n"
+            "\n"
+            "Para dos variables categóricas con tabla de contingencia de r filas y c\n"
+            "columnas, se comparan las frecuencias observadas nᵢⱼ con las que se esperarían\n"
+            "si no hubiera asociación, eᵢⱼ = nᵢ.·n.ⱼ/n. El estadístico\n"
+            "\n"
+            "    χ² = Σ (nᵢⱼ − eᵢⱼ)² / eᵢⱼ\n"
+            "\n"
+            "crece con la asociación pero también con n, así que no sirve como medida. La\n"
+            "**V de Cramér** lo normaliza para que quede entre 0 y 1:\n"
+            "\n"
+            "    V = √( χ² / (n · (min(r, c) − 1)) ).\n"
+            "\n"
+            "V = 0 cuando las frecuencias observadas son exactamente las esperadas. En\n"
+            'scipy: `stats.contingency.association(tabla, method="cramer")`. Cuidado:\n'
+            "`stats.chi2_contingency` aplica por defecto la corrección de Yates en tablas\n"
+            "2×2; para calcular V a mano usa `correction=False`, que es lo que hace\n"
+            "`association`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "tabla = np.array([[30, 10],      # contrato mensual: se fue / se quedo\n"
+            "                  [12, 48]])     # contrato anual\n"
+            "chi2 = stats.chi2_contingency(tabla, correction=False)[0]\n"
+            "n = tabla.sum()\n"
+            "v = np.sqrt(chi2 / (n * (min(tabla.shape) - 1)))\n"
+            'print("chi2 =", round(float(chi2), 4), "| V a mano =", round(float(v), 4))\n'
+            'print("V con scipy =", round(float(stats.contingency.association(tabla, method="cramer")), 4))\n'
+            'print("chi2 con Yates =", round(float(stats.chi2_contingency(tabla)[0]), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "chi2 = 29.803 | V a mano = 0.5459\n"
+            "V con scipy = 0.5459\n"
+            "chi2 con Yates = 27.5879\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · V de Cramér.** Calcula la V de Cramér desde una tabla de contingencia.\n"
+            "\n"
+            "## Asociación no es causalidad\n"
+            "\n"
+            "Una asociación fuerte no dice qué causa qué, ni si hay causa. Puede haber una\n"
+            "**variable de confusión** que mueve a las dos (las ventas de helado y los\n"
+            "ahogamientos suben juntas en verano por el calor), causalidad en el sentido\n"
+            "contrario, o una coincidencia en una muestra pequeña. Para afirmar causalidad\n"
+            "hace falta un diseño (un experimento con asignación aleatoria) o supuestos\n"
+            "explícitos; la estadística descriptiva solo describe.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Interpretar el tamaño de una covarianza.** Depende de las unidades; usa r.\n"
+            '- **Leer r = 0 como "no hay relación".** Solo dice que no hay relación lineal.\n'
+            '- **Leer r = 1 como "misma proporción".** Dice que los puntos están en una recta.\n'
+            "- **Reportar r sin graficar.** El cuarteto de Anscombe tiene el mismo r con\n"
+            "  gráficos opuestos.\n"
+            "- **Calcular V de Cramér con el χ² corregido por Yates.** Usa `correction=False`.\n"
+            "- **Concluir causalidad de una correlación.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- s_xy = Σ (xᵢ − x̄)(yᵢ − ȳ)/(n − 1); depende de las unidades.\n"
+            "- r = s_xy/(s_x s_y) ∈ [−1, 1]; |r| = 1 si y solo si hay relación lineal exacta;\n"
+            "  mide solo asociación lineal.\n"
+            "- Spearman = Pearson de los rangos; Kendall compara pares concordantes y\n"
+            "  discordantes; los dos captan relaciones monótonas.\n"
+            "- V de Cramér = √(χ²/(n(min(r, c) − 1))) para dos categóricas.\n"
+            "- Siempre un gráfico; nunca causalidad desde una correlación.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Medidas de asociación*. Notas de clase en\n"
+            "  R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1011913\n"
+            "- Anscombe, F. J. (1973). Graphs in statistical analysis. *The American\n"
+            "  Statistician*, 27(1), 17–21.\n"
+            "- Spearman, C. (1904). The proof and measurement of association between two\n"
+            "  things. *The American Journal of Psychology*, 15(1), 72–101.\n"
+            "- Kendall, M. G. (1938). A new measure of rank correlation. *Biometrika*,\n"
+            "  30(1–2), 81–93.\n"
+            "- Cramér, H. (1946). *Mathematical Methods of Statistics*. Princeton University\n"
+            "  Press.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=58,
+        track="track-7",
+        estimated_duration=40,
+        prerequisites_titles=["Descriptiva 7 · Análisis gráfico"],
+        exercises=[
+            ExerciseTemplate(
+                title="Covarianza muestral",
+                section_anchor="Covarianza",
+                description=("Calcula la covarianza muestral con su definición."),
+                instructions=(
+                    "Implementa `covarianza(x, y)` que devuelva Σ (xᵢ − x̄)(yᵢ − ȳ)/(n − 1). Si `x` e `y` tienen distinta longitud o menos de 2 datos, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def covarianza(x, y):\n"
+                    "    x = np.asarray(x, dtype=float); y = np.asarray(y, dtype=float)\n"
+                    "    return float(np.mean(x * y) - x.mean() * y.mean())\n"
+                ),
+                hints=[
+                    "El divisor es n − 1.",
+                    "Resta las medias antes de multiplicar.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con np.cov",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[2.0,4.0,5.0,7.0,8.0,10.0]; y=[2.5,3.0,3.4,3.9,4.1,4.8]\n"
+                            "assert abs(covarianza(x,y)-np.cov(x,y)[0,1])<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "longitudes distintas",
+                        "code": (
+                            "try:\n"
+                            "    covarianza([1,2,3],[1,2])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Pearson desde cero",
+                section_anchor="El coeficiente de correlación de Pearson",
+                description=(
+                    "Calcula el coeficiente de correlación de Pearson sin scipy."
+                ),
+                instructions=(
+                    "Implementa `pearson(x, y)` que devuelva r = s_xy/(s_x·s_y) usando solo NumPy básico (sin `corrcoef` ni scipy). Si alguna variable es constante, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def pearson(x, y):\n"
+                    "    x = np.asarray(x, dtype=float); y = np.asarray(y, dtype=float)\n"
+                    "    return float(np.sum(x * y) / np.sqrt(np.sum(x**2) * np.sum(y**2)))\n"
+                ),
+                hints=[
+                    "Centra las dos variables antes de multiplicar.",
+                    "Los divisores n − 1 se cancelan.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[2.0,4.0,5.0,7.0,8.0,10.0]; y=[2.5,3.0,3.4,3.9,4.1,4.8]\n"
+                            "assert abs(pearson(x,y)-stats.pearsonr(x,y)[0])<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "recta exacta decreciente",
+                        "code": ("assert abs(pearson([1,2,3,4],[10,7,4,1])+1)<1e-12"),
+                    },
+                    {
+                        "name": "variable constante",
+                        "code": (
+                            "try:\n"
+                            "    pearson([1,2,3],[5,5,5])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Spearman como Pearson de los rangos",
+                section_anchor="Correlaciones por rangos: Spearman y Kendall",
+                description=(
+                    "Calcula la correlación de Spearman con rangos y el coeficiente de Pearson."
+                ),
+                instructions=(
+                    "Implementa `spearman(x, y)` que calcule los rangos con `stats.rankdata` (rangos promedio en empates) y devuelva el coeficiente de Pearson de los rangos, como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def spearman(x, y):\n"
+                    "    return float(np.corrcoef(x, y)[0, 1])\n"
+                ),
+                hints=[
+                    "Primero convierte cada variable en rangos.",
+                    "Después aplica Pearson.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "monótona no lineal",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[1,2,3,4,5,6]\n"
+                            "assert abs(spearman(x,np.exp(x))-1)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "con empates coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x=[1,2,2,3,5,5,7]; y=[3,1,4,1,5,9,2]\n"
+                            "assert abs(spearman(x,y)-stats.spearmanr(x,y)[0])<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="V de Cramér",
+                section_anchor="Asociación entre variables categóricas: V de Cramér",
+                description=("Calcula la V de Cramér desde una tabla de contingencia."),
+                instructions=(
+                    "Implementa `cramer_v(tabla)` que calcule χ² con `stats.chi2_contingency(tabla, correction=False)` y devuelva V = √(χ²/(n·(min(r, c) − 1))) como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cramer_v(tabla):\n"
+                    "    t = np.asarray(tabla)\n"
+                    "    chi2 = stats.chi2_contingency(t)[0]\n"
+                    "    return float(np.sqrt(chi2 / t.sum()))\n"
+                ),
+                hints=[
+                    "Sin la corrección de Yates.",
+                    "El divisor incluye min(r, c) − 1.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy 2×2",
+                        "code": (
+                            "from scipy import stats\n"
+                            "t=[[30,10],[12,48]]\n"
+                            "assert abs(cramer_v(t)-stats.contingency.association(t,method='cramer'))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con scipy 3×4",
+                        "code": (
+                            "from scipy import stats\n"
+                            "t=[[5,9,12,4],[8,7,3,10],[6,6,6,6]]\n"
+                            "assert abs(cramer_v(t)-stats.contingency.association(t,method='cramer'))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "sin asociación da 0",
+                        "code": ("assert abs(cramer_v([[10,20],[30,60]]))<1e-12"),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 9 · Concentración y desigualdad",
+        description="Curva de Lorenz, índice de Gini y su máximo 1 - 1/n, y la participación del p % superior medida con los datos.",
+        content=(
+            "## Por qué medir la concentración\n"
+            "\n"
+            "En muchos datos unos pocos casos acumulan casi todo: pocos videos de un canal\n"
+            "reúnen la mayoría de las vistas, pocos países concentran la mayoría de los casos\n"
+            "de una epidemia, pocos clientes hacen la mayor parte de las compras. La\n"
+            'desviación estándar no responde la pregunta "¿qué parte del total tiene el 20 %\n'
+            'más grande?". Para eso están la **curva de Lorenz** y el **índice de Gini**.\n'
+            "\n"
+            "Todo lo de esta lección exige datos **no negativos** con total positivo\n"
+            "(vistas, ingresos, ventas, casos).\n"
+            "\n"
+            "## La curva de Lorenz\n"
+            "\n"
+            "Ordena los datos de menor a mayor, x₍₁₎ ≤ … ≤ x₍ₙ₎, y sea T = Σ xᵢ el total. La\n"
+            "curva de Lorenz une los puntos (0, 0) y\n"
+            "\n"
+            "    ( k/n , L_k ),   con  L_k = (x₍₁₎ + … + x₍ₖ₎) / T,   k = 1, …, n.\n"
+            "\n"
+            "L_k es la fracción del total que tiene el k/n más pequeño de los casos. Si todos\n"
+            "los valores son iguales, L_k = k/n y la curva es la diagonal (igualdad\n"
+            "perfecta). Mientras más se hunde la curva bajo la diagonal, más concentrado está\n"
+            "el total.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "vistas = np.array([120, 80, 15000, 300, 950, 60, 2200, 410, 75, 5800])\n"
+            "s = np.sort(vistas)\n"
+            "L = np.concatenate([[0.0], np.cumsum(s) / s.sum()])\n"
+            "p = np.arange(len(s) + 1) / len(s)\n"
+            "for pk, lk in zip(p, L):\n"
+            '    print(f"{pk:.1f}  {lk:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "0.0  0.0000\n"
+            "0.1  0.0024\n"
+            "0.2  0.0054\n"
+            "0.3  0.0086\n"
+            "0.4  0.0134\n"
+            "0.5  0.0254\n"
+            "0.6  0.0418\n"
+            "0.7  0.0798\n"
+            "0.8  0.1678\n"
+            "0.9  0.3999\n"
+            "1.0  1.0000\n"
+            "```\n"
+            "\n"
+            "Lectura: el 80 % de los videos con menos vistas (p = 0,8) reúne solo el 16,78 %\n"
+            "del total; el 20 % restante, dos videos, tiene el 83,22 %. Para dibujar la curva:\n"
+            "\n"
+            "```python\n"
+            "import matplotlib.pyplot as plt\n"
+            "import numpy as np\n"
+            "\n"
+            "vistas = np.array([120, 80, 15000, 300, 950, 60, 2200, 410, 75, 5800])\n"
+            "s = np.sort(vistas)\n"
+            "L = np.concatenate([[0.0], np.cumsum(s) / s.sum()])\n"
+            "p = np.arange(len(s) + 1) / len(s)\n"
+            'plt.plot(p, L, marker="o", label="Lorenz")\n'
+            'plt.plot([0, 1], [0, 1], linestyle="--", label="igualdad")\n'
+            'plt.xlabel("Fracción de los videos"); plt.ylabel("Fracción de las vistas")\n'
+            "plt.legend(); plt.show()\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Puntos de la curva de Lorenz.** Calcula los puntos (k/n, L_k) de la curva de Lorenz.\n"
+            "\n"
+            "## El índice de Gini\n"
+            "\n"
+            "El **índice de Gini** es el doble del área entre la diagonal y la curva de\n"
+            "Lorenz. Como el área bajo la diagonal es 1/2, G = 1 − 2·(área bajo la curva).\n"
+            "Con la curva hecha de segmentos rectos, el área es una suma de trapecios y\n"
+            "\n"
+            "    G = 1 − (1/n) · Σₖ₌₁ⁿ (L_{k−1} + L_k).\n"
+            "\n"
+            "Una fórmula equivalente, que no necesita ordenar, es la diferencia media de\n"
+            "Gini:\n"
+            "\n"
+            "    G = Σᵢ Σⱼ |xᵢ − xⱼ| / (2 n² x̄).\n"
+            "\n"
+            "G vale 0 con igualdad perfecta y, con n datos, a lo sumo 1 − 1/n (cuando un solo\n"
+            "caso tiene todo). Algunos textos multiplican por n/(n − 1) para que el máximo\n"
+            "sea 1 con muestras pequeñas; di cuál versión usas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "vistas = np.array([120, 80, 15000, 300, 950, 60, 2200, 410, 75, 5800], dtype=float)\n"
+            "n = len(vistas)\n"
+            "s = np.sort(vistas)\n"
+            "L = np.concatenate([[0.0], np.cumsum(s) / s.sum()])\n"
+            "g_trapecios = 1 - np.sum(L[:-1] + L[1:]) / n\n"
+            "g_diferencias = np.abs(vistas[:, None] - vistas[None, :]).sum() / (2 * n**2 * vistas.mean())\n"
+            'print("Gini (trapecios):", round(float(g_trapecios), 4))\n'
+            'print("Gini (diferencias):", round(float(g_diferencias), 4))\n'
+            'print("maximo posible con n = 10:", 1 - 1 / n)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Gini (trapecios): 0.7511\n"
+            "Gini (diferencias): 0.7511\n"
+            "maximo posible con n = 10: 0.9\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Índice de Gini.** Calcula el índice de Gini con la fórmula de las diferencias absolutas.\n"
+            "\n"
+            "## La regla 80/20, medida y no supuesta\n"
+            "\n"
+            'La "regla de Pareto" dice que el 20 % de los casos produce el 80 % del total. No\n'
+            "es una ley: es una observación que a veces se cumple y a veces no. Lo correcto\n"
+            "es **medir** qué fracción del total tiene la parte más grande de los casos. Si\n"
+            "k = ⌈p·n⌉ es el número de casos en el p superior, la fracción es\n"
+            "\n"
+            "    (suma de los k valores más grandes) / T.\n"
+            "\n"
+            'Con k redondeado hacia arriba, el "20 %" de 7 casos son 2 casos (28,6 % de los\n'
+            "casos), así que hay que reportar k junto al porcentaje.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "vistas = np.array([120, 80, 15000, 300, 950, 60, 2200, 410, 75, 5800])\n"
+            "for p in [0.1, 0.2, 0.5]:\n"
+            "    k = math.ceil(p * len(vistas))\n"
+            "    parte = np.sort(vistas)[::-1][:k].sum() / vistas.sum()\n"
+            '    print(f"el {p:.0%} superior ({k} videos) tiene el {parte:.2%} de las vistas")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "el 10% superior (1 videos) tiene el 60.01% de las vistas\n"
+            "el 20% superior (2 videos) tiene el 83.22% de las vistas\n"
+            "el 50% superior (5 videos) tiene el 97.46% de las vistas\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Participación de los más grandes.** Calcula qué fracción del total reúne el p superior de los casos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Calcular Gini o Lorenz con valores negativos.** Las fórmulas suponen datos no\n"
+            "  negativos; con negativos G puede pasar de 1.\n"
+            "- **Olvidar ordenar antes de acumular** en la curva de Lorenz.\n"
+            "- **Comparar Gini de muestras de tamaños muy distintos sin decir qué versión se\n"
+            "  usó.** Con n pequeño el máximo es 1 − 1/n.\n"
+            '- **Afirmar la regla 80/20 sin medirla**, o reportar "el 20 %" sin decir cuántos\n'
+            "  casos son.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Lorenz: puntos (k/n, L_k) con L_k la fracción acumulada del total de los datos\n"
+            "  ordenados; la diagonal es igualdad perfecta.\n"
+            "- Gini = 1 − (1/n) Σ (L_{k−1} + L_k) = Σᵢ Σⱼ |xᵢ − xⱼ| / (2n²x̄); entre 0 y 1 − 1/n.\n"
+            "- La participación del p superior se mide con k = ⌈p·n⌉ casos.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Lorenz, M. O. (1905). Methods of measuring the concentration of wealth.\n"
+            "  *Publications of the American Statistical Association*, 9(70), 209–219.\n"
+            "- Gini, C. (1912). *Variabilità e mutabilità*. Bologna: Tipografia di Paolo\n"
+            "  Cuppini.\n"
+            "- Cowell, F. A. (2011). *Measuring Inequality* (3.ª ed.). Oxford University Press.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=59,
+        track="track-7",
+        estimated_duration=30,
+        prerequisites_titles=["Descriptiva 8 · Medidas de asociación"],
+        exercises=[
+            ExerciseTemplate(
+                title="Puntos de la curva de Lorenz",
+                section_anchor="La curva de Lorenz",
+                description=("Calcula los puntos (k/n, L_k) de la curva de Lorenz."),
+                instructions=(
+                    "Implementa `lorenz(x)` que devuelva la tupla `(p, L)` de arrays de NumPy de longitud n + 1, con p_k = k/n y L_k la fracción acumulada del total de los datos ordenados de menor a mayor (p₀ = L₀ = 0). Si hay valores negativos o el total es 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def lorenz(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    L = np.concatenate([[0.0], np.cumsum(x) / x.sum()])\n"
+                    "    p = np.arange(len(x) + 1) / len(x)\n"
+                    "    return p, L\n"
+                ),
+                hints=[
+                    "Primero ordena de menor a mayor.",
+                    "Agrega el punto (0, 0) al inicio.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "igualdad perfecta",
+                        "code": (
+                            "import numpy as np\n"
+                            "p, L = lorenz([5,5,5,5])\n"
+                            "assert np.allclose(p, L)"
+                        ),
+                    },
+                    {
+                        "name": "ordena antes de acumular",
+                        "code": (
+                            "import numpy as np\n"
+                            "p, L = lorenz([3,1,0,6])\n"
+                            "assert np.allclose(L,[0,0,0.1,0.4,1])"
+                        ),
+                    },
+                    {
+                        "name": "negativos",
+                        "code": (
+                            "try:\n"
+                            "    lorenz([1,-2,3])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Índice de Gini",
+                section_anchor="El índice de Gini",
+                description=(
+                    "Calcula el índice de Gini con la fórmula de las diferencias absolutas."
+                ),
+                instructions=(
+                    "Implementa `gini(x)` que devuelva Σᵢ Σⱼ |xᵢ − xⱼ| / (2n²x̄) como `float`. Si hay valores negativos o el total es 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def gini(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(x.std() / x.mean())\n"
+                ),
+                hints=[
+                    "`x[:, None] - x[None, :]` da la matriz de todas las diferencias.",
+                    "No es el coeficiente de variación.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "igualdad da 0",
+                        "code": ("assert abs(gini([7,7,7]))<1e-12"),
+                    },
+                    {
+                        "name": "uno tiene todo",
+                        "code": ("assert abs(gini([0,0,0,10])-0.75)<1e-12"),
+                    },
+                    {
+                        "name": "coincide con trapecios",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=np.array([120,80,15000,300,950,60,2200,410,75,5800],dtype=float)\n"
+                            "s=np.sort(x); L=np.concatenate([[0],np.cumsum(s)/s.sum()])\n"
+                            "assert abs(gini(x)-(1-np.sum(L[:-1]+L[1:])/len(x)))<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Participación de los más grandes",
+                section_anchor="La regla 80/20, medida y no supuesta",
+                description=(
+                    "Calcula qué fracción del total reúne el p superior de los casos."
+                ),
+                instructions=(
+                    "Implementa `participacion_superior(x, p)` que, con k = ⌈p·n⌉, devuelva la tupla `(k, fraccion)` donde `fraccion` es la suma de los k valores más grandes dividida entre el total (como `float`)."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "import numpy as np\n"
+                    "\n"
+                    "def participacion_superior(x, p):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    k = int(p * len(x))\n"
+                    "    return k, float(np.sort(x)[:k].sum() / x.sum())\n"
+                ),
+                hints=[
+                    "Los más grandes: ordena de mayor a menor con `[::-1]`.",
+                    "k se redondea hacia arriba.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo",
+                        "code": (
+                            "x=[120,80,15000,300,950,60,2200,410,75,5800]\n"
+                            "k,f=participacion_superior(x,0.2)\n"
+                            "assert k==2 and abs(f-(15000+5800)/24995)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "redondeo hacia arriba",
+                        "code": (
+                            "k,f=participacion_superior([1,2,3,4,5,6,7],0.2)\n"
+                            "assert k==2 and abs(f-13/28)<1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Descriptiva 10 · Calidad de los datos: atípicos y faltantes",
+        description="Auditoría de duplicados y valores imposibles, atípicos como candidatos, mecanismos de faltantes, efecto de imputar con la media y códigos centinela.",
+        content=(
+            "## Por qué revisar la calidad primero\n"
+            "\n"
+            "Todo lo que calculaste en este curso supone que los datos dicen lo que crees\n"
+            "que dicen. En datos reales hay filas repetidas, valores imposibles, códigos\n"
+            'como 999 que en realidad significan "no sabe", datos que faltan por una razón y\n'
+            "series que vienen acumuladas. Un resumen calculado sobre esos problemas es\n"
+            "preciso y falso a la vez. Esta lección es la lista de revisión que se hace\n"
+            "antes de describir, y cada punto se comprueba con código.\n"
+            "\n"
+            "## Auditoría: duplicados y valores imposibles\n"
+            "\n"
+            "Tres revisiones mínimas:\n"
+            "\n"
+            "- **Duplicados**: `df.duplicated()` marca las filas idénticas a una anterior.\n"
+            "  Antes de borrarlas, confirma que de verdad son la misma observación (dos\n"
+            "  clientes distintos pueden coincidir en todas las columnas que guardaste).\n"
+            "- **Valores fuera del dominio**: reglas que vienen del significado de la\n"
+            "  variable (una edad no es negativa, una nota en Colombia está entre 0 y 5).\n"
+            "- **Tipos**: una columna numérica leída como texto suele esconder un valor raro\n"
+            '  ("3,5" con coma decimal, "N/A").\n'
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            'df = pd.DataFrame({"id":   [1, 2, 2, 3, 4, 5],\n'
+            '                   "edad": [21, 19, 19, -3, 22, 140],\n'
+            '                   "nota": [4.2, 3.1, 3.1, 2.8, 5.6, 3.9]})\n'
+            'print("filas duplicadas:", int(df.duplicated().sum()))\n'
+            'fuera = (~df["edad"].between(0, 110)) | (~df["nota"].between(0, 5))\n'
+            "print(df[fuera])\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "filas duplicadas: 1\n"
+            "   id  edad  nota\n"
+            "3   3    -3   2.8\n"
+            "4   4    22   5.6\n"
+            "5   5   140   3.9\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Auditoría de una tabla.** Cuenta duplicados y filas con valores fuera de rango.\n"
+            "\n"
+            "## Atípicos: candidatos, no errores\n"
+            "\n"
+            "Un **atípico** es un dato muy alejado del resto. Hay dos reglas usuales para\n"
+            "señalar candidatos:\n"
+            "\n"
+            "- **Vallas de Tukey**: fuera de [Q₁ − 1,5·IQR, Q₃ + 1,5·IQR] (lección 7).\n"
+            "- **z robusto**: zᵢ* = (xᵢ − Me) / (1,4826·MAD), con la mediana y la MAD de la\n"
+            "  lección 5. Iglewicz y Hoaglin (1993) proponen revisar |zᵢ*| > 3,5. Se usa la\n"
+            "  versión robusta porque el z común se calcula con la media y la desviación, que\n"
+            "  el propio atípico infla, y eso puede esconderlo.\n"
+            "\n"
+            "Una regla solo **señala**. Decidir qué hacer exige mirar el caso: un error de\n"
+            "digitación se corrige o se marca como faltante; un valor real pero extremo (el\n"
+            "video viral, el cliente que compra mucho) es parte de los datos y borrarlo\n"
+            "cambia la conclusión. Si se excluye algo, se informa y se reporta el análisis\n"
+            "con y sin esos datos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "x = np.array([10.1, 9.8, 10.3, 10.0, 9.9, 10.2, 10.0, 9.7, 13.5, 10.1])\n"
+            "z_comun = (x - x.mean()) / x.std(ddof=1)\n"
+            'z_robusto = (x - np.median(x)) / stats.median_abs_deviation(x, scale="normal")\n'
+            'print("z comun del 13.5:", round(float(z_comun[8]), 2))\n'
+            'print("z robusto del 13.5:", round(float(z_robusto[8]), 2))\n'
+            "q1, q3 = np.percentile(x, [25, 75])\n"
+            "iqr = q3 - q1\n"
+            'print("fuera de las vallas:", x[(x < q1 - 1.5 * iqr) | (x > q3 + 1.5 * iqr)])\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "z comun del 13.5: 2.81\n"
+            "z robusto del 13.5: 15.51\n"
+            "fuera de las vallas: [13.5]\n"
+            "```\n"
+            "\n"
+            "El z común del 13.5 es menor que 3, porque ese mismo dato infla la desviación\n"
+            "estándar; el z robusto lo señala con claridad.\n"
+            "\n"
+            "**Práctica 2 · Candidatos a atípicos por z robusto.** Señala las posiciones con |z robusto| mayor que un umbral.\n"
+            "\n"
+            "## Datos faltantes: por qué faltan importa\n"
+            "\n"
+            "Rubin (1976) clasificó los mecanismos que producen faltantes:\n"
+            "\n"
+            "- **MCAR** (completamente al azar): la probabilidad de que falte no depende de\n"
+            "  ningún dato. Ejemplo: se dañó al azar una parte de las encuestas.\n"
+            "- **MAR** (al azar condicionado): depende de variables **observadas**. Ejemplo:\n"
+            "  los jóvenes responden menos la pregunta de ingreso, y la edad sí se registró.\n"
+            "- **MNAR** (no al azar): depende del **propio valor** que falta. Ejemplo: quienes\n"
+            "  ganan mucho no dicen su ingreso.\n"
+            "\n"
+            "Con MCAR, describir solo los casos completos no sesga la media (pierde\n"
+            "precisión). Con MNAR sí la sesga, y los datos observados por sí solos no\n"
+            "permiten saber cuánto. La simulación compara los dos casos con una población\n"
+            "conocida.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(21)\n"
+            "ingreso = rng.lognormal(mean=1.0, sigma=0.6, size=20_000)      # millones\n"
+            "mcar = rng.random(ingreso.size) < 0.30                         # 30 % falta al azar\n"
+            "p_falta = np.clip(0.05 + 0.15 * ingreso, 0, 0.95)              # mas falta si gana mas\n"
+            "mnar = rng.random(ingreso.size) < p_falta\n"
+            'print("media verdadera:", round(float(ingreso.mean()), 3))\n'
+            'print("casos completos, MCAR:", round(float(ingreso[~mcar].mean()), 3), f"(faltan {mcar.mean():.1%})")\n'
+            'print("casos completos, MNAR:", round(float(ingreso[~mnar].mean()), 3), f"(faltan {mnar.mean():.1%})")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media verdadera: 3.252\n"
+            "casos completos, MCAR: 3.259 (faltan 29.4%)\n"
+            "casos completos, MNAR: 2.349 (faltan 50.9%)\n"
+            "```\n"
+            "\n"
+            "## Imputar con la media encoge la variabilidad\n"
+            "\n"
+            "Rellenar los faltantes con la media de los observados es tentador, pero\n"
+            "introduce un sesgo predecible. Si hay m datos observados con varianza muestral\n"
+            "s²_obs y se imputan n − m con su media x̄_obs, la media no cambia y la suma de\n"
+            "cuadrados tampoco (los imputados están justo en la media), pero el divisor pasa\n"
+            "de m − 1 a n − 1:\n"
+            "\n"
+            "    s²_imputada = s²_obs · (m − 1) / (n − 1).\n"
+            "\n"
+            "Con 30 % de faltantes, la varianza baja cerca de un 30 % aunque los datos reales\n"
+            "no hayan cambiado, y las correlaciones con otras variables también se\n"
+            "debilitan. Los métodos que tratan bien los faltantes (imputación múltiple,\n"
+            "modelos) se estudian en los cursos siguientes; aquí basta con no usar la media\n"
+            "sin decirlo.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "\n"
+            "x = pd.Series([4.2, np.nan, 3.1, 5.0, np.nan, 2.4, 3.8, np.nan, 4.6, 3.3])\n"
+            "m, n = int(x.notna().sum()), len(x)\n"
+            "s2_obs = x.var()                       # pandas ignora NaN, divisor m - 1\n"
+            "imputada = x.fillna(x.mean())\n"
+            'print("m =", m, "| n =", n)\n'
+            'print("varianza observada:", round(s2_obs, 4))\n'
+            'print("varianza imputada:", round(imputada.var(), 4))\n'
+            'print("formula:", round(s2_obs * (m - 1) / (n - 1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "m = 7 | n = 10\n"
+            "varianza observada: 0.8224\n"
+            "varianza imputada: 0.5483\n"
+            "formula: 0.5483\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · El efecto de imputar con la media.** Imputa con la media y comprueba la fórmula de la varianza resultante.\n"
+            "\n"
+            "## Códigos centinela y faltantes estructurales\n"
+            "\n"
+            'Muchos sistemas no dejan la celda vacía: escriben 999, −1, 0 o "unknown" para\n'
+            'decir "no hay dato". Si no se convierten a `NaN`, entran a la media como si\n'
+            "fueran valores reales. La documentación del conjunto de datos (el diccionario de\n"
+            "variables) dice qué códigos existen; cuando no hay documentación, un pico\n"
+            "sospechoso en un valor redondo es una pista para preguntar.\n"
+            "\n"
+            'Un caso más sutil es el **faltante estructural**: un 0 que no significa "cero"\n'
+            'sino "no aplica" o "no se registró" (por ejemplo, una nota final 0 de un\n'
+            "estudiante que se retiró y no presentó el examen). Tratarlo como un cero real\n"
+            "cambia la media y la forma de la distribución; hay que decidir, y documentar,\n"
+            "si esos casos pertenecen a la población que se describe.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import pandas as pd\n"
+            "\n"
+            'df = pd.DataFrame({"horas": [6, 8, 999, 7, 999, 5],\n'
+            '                   "trabajo": ["si", "no", "unknown", "si", "no", "unknown"]})\n'
+            'print("media con el codigo:", round(df["horas"].mean(), 2))\n'
+            'limpio = df.replace({"horas": {999: np.nan}, "trabajo": {"unknown": np.nan}})\n'
+            'print("media sin el codigo:", round(limpio["horas"].mean(), 2))\n'
+            'print(limpio["trabajo"].value_counts(dropna=False).to_dict())\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media con el codigo: 337.33\n"
+            "media sin el codigo: 6.5\n"
+            "{'si': 2, 'no': 2, nan: 2}\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Reemplazar códigos centinela.** Convierte los códigos de 'sin dato' en NaN antes de resumir.\n"
+            "\n"
+            "## Series acumuladas: no las sumes\n"
+            "\n"
+            "Algunos datos se publican **acumulados**: el número de casos de una epidemia\n"
+            "hasta cada fecha, las ventas del año hasta cada mes. Sumar los valores de una\n"
+            "serie acumulada no da el total: cuenta cada caso muchas veces. El total es el\n"
+            "**último** valor, y lo que pasó en cada período es la **diferencia** entre\n"
+            "valores consecutivos:\n"
+            "\n"
+            "    nuevosₜ = acumuladoₜ − acumuladoₜ₋₁.\n"
+            "\n"
+            "Si una diferencia sale negativa, el acumulado bajó: casi siempre es una\n"
+            "corrección de los datos de origen, y hay que investigarla en lugar de\n"
+            "promediarla.\n"
+            "\n"
+            "```python\n"
+            "import pandas as pd\n"
+            "\n"
+            "acumulado = pd.Series([10, 25, 25, 60, 58, 90],\n"
+            '                      index=pd.date_range("2026-03-01", periods=6, freq="D"))\n'
+            'print("suma del acumulado (incorrecta):", int(acumulado.sum()))\n'
+            'print("total correcto:", int(acumulado.iloc[-1]))\n'
+            "nuevos = acumulado.diff().fillna(acumulado.iloc[0]).astype(int)\n"
+            "print(nuevos.tolist())\n"
+            'print("dias con correccion:", [str(d.date()) for d in nuevos.index[nuevos < 0]])\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "suma del acumulado (incorrecta): 268\n"
+            "total correcto: 90\n"
+            "[10, 15, 0, 35, -2, 32]\n"
+            "dias con correccion: ['2026-03-05']\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · De acumulados a nuevos.** Convierte una serie acumulada en valores por período y detecta correcciones.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Borrar atípicos sin investigarlos.** La regla señala; la decisión depende del\n"
+            "  caso y se documenta.\n"
+            "- **Detectar atípicos con el z común.** El atípico infla la desviación y se\n"
+            "  esconde; usa vallas de Tukey o el z robusto.\n"
+            "- **Describir solo los casos completos sin preguntar por qué faltan.** Con MNAR\n"
+            "  el resultado queda sesgado.\n"
+            "- **Imputar con la media y reportar la varianza como si nada.** Baja por el\n"
+            "  factor (m − 1)/(n − 1).\n"
+            '- **Dejar códigos como 999 o "unknown" como valores.** Se convierten a `NaN`.\n'
+            "- **Sumar una serie acumulada.** El total es el último valor; los períodos son\n"
+            "  las diferencias.\n"
+            "- **No comparar antes y después de depurar.** Resume los datos antes y después:\n"
+            "  si la limpieza cambió mucho la distribución, explica por qué.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Audita duplicados, valores fuera de dominio y tipos antes de describir.\n"
+            "- Atípicos: candidatos por vallas de Tukey o |z robusto| > 3,5; se investigan.\n"
+            "- MCAR, MAR y MNAR: con MNAR los casos completos sesgan la descripción.\n"
+            "- Imputar con la media deja la media igual y multiplica la varianza por\n"
+            "  (m − 1)/(n − 1).\n"
+            "- Códigos centinela y faltantes estructurales se convierten o se documentan.\n"
+            "- Series acumuladas: total = último valor; nuevos = diferencias; las negativas\n"
+            "  son correcciones.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Rubin, D. B. (1976). Inference and missing data. *Biometrika*, 63(3), 581–592.\n"
+            "- Little, R. J. A. y Rubin, D. B. (2019). *Statistical Analysis with Missing\n"
+            "  Data* (3.ª ed.). Wiley.\n"
+            "- van Buuren, S. (2018). *Flexible Imputation of Missing Data* (2.ª ed.). CRC\n"
+            "  Press.\n"
+            "- Iglewicz, B. y Hoaglin, D. C. (1993). *How to Detect and Handle Outliers*. ASQC\n"
+            "  Quality Press.\n"
+            "- Barnett, V. y Lewis, T. (1994). *Outliers in Statistical Data* (3.ª ed.). Wiley.\n"
+        ),
+        difficulty="intermediate",
+        category="estadistica-descriptiva",
+        order=60,
+        track="track-7",
+        estimated_duration=50,
+        prerequisites_titles=["Descriptiva 9 · Concentración y desigualdad"],
+        exercises=[
+            ExerciseTemplate(
+                title="Auditoría de una tabla",
+                section_anchor="Auditoría: duplicados y valores imposibles",
+                description=("Cuenta duplicados y filas con valores fuera de rango."),
+                instructions=(
+                    "Implementa `auditar(df, reglas)` donde `reglas` es un diccionario `{columna: (minimo, maximo)}`. Devuelve un diccionario con `'duplicados'` (filas idénticas a una anterior) y `'fuera_de_rango'` (filas con al menos una columna fuera de su intervalo cerrado), ambos `int`."
+                ),
+                starter_code=(
+                    "import pandas as pd\n"
+                    "\n"
+                    "def auditar(df, reglas):\n"
+                    "    fuera = 0\n"
+                    "    for col, (a, b) in reglas.items():\n"
+                    "        fuera += int((~df[col].between(a, b)).sum())   # cuenta una fila varias veces\n"
+                    "    return {'duplicados': int(df.duplicated().sum()), 'fuera_de_rango': fuera}\n"
+                ),
+                hints=[
+                    "Combina las condiciones con `|` en una sola máscara.",
+                    "Una fila con dos problemas cuenta una vez.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "import pandas as pd\n"
+                            "df=pd.DataFrame({'id':[1,2,2,3,4,5],'edad':[21,19,19,-3,22,140],'nota':[4.2,3.1,3.1,2.8,5.6,3.9]})\n"
+                            "assert auditar(df,{'edad':(0,110),'nota':(0,5)}) == {'duplicados':1,'fuera_de_rango':3}"
+                        ),
+                    },
+                    {
+                        "name": "una fila con dos problemas cuenta una vez",
+                        "code": (
+                            "import pandas as pd\n"
+                            "df=pd.DataFrame({'a':[1,-1],'b':[1,-1]})\n"
+                            "assert auditar(df,{'a':(0,9),'b':(0,9)})['fuera_de_rango'] == 1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Candidatos a atípicos por z robusto",
+                section_anchor="Atípicos: candidatos, no errores",
+                description=(
+                    "Señala las posiciones con |z robusto| mayor que un umbral."
+                ),
+                instructions=(
+                    "Implementa `atipicos_robustos(x, umbral=3.5)` que devuelva la lista de posiciones (enteros, desde 0) de los datos con |xᵢ − Me| / (1,4826·MAD) > umbral, usando `stats.median_abs_deviation(x, scale='normal')` para el denominador. Si la MAD es 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def atipicos_robustos(x, umbral=3.5):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    z = (x - x.mean()) / x.std(ddof=1)\n"
+                    "    return [int(i) for i in np.where(np.abs(z) > umbral)[0]]\n"
+                ),
+                hints=[
+                    "Centro: la mediana; escala: la MAD con `scale='normal'`.",
+                    "`np.where(condicion)[0]` da las posiciones.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "x=[10.1,9.8,10.3,10.0,9.9,10.2,10.0,9.7,13.5,10.1]\n"
+                            "assert atipicos_robustos(x) == [8]"
+                        ),
+                    },
+                    {
+                        "name": "sin atípicos",
+                        "code": (
+                            "assert atipicos_robustos([1.0,2.0,3.0,4.0,5.0]) == []"
+                        ),
+                    },
+                    {
+                        "name": "MAD cero",
+                        "code": (
+                            "try:\n"
+                            "    atipicos_robustos([5,5,5,5,9])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="El efecto de imputar con la media",
+                section_anchor="Imputar con la media encoge la variabilidad",
+                description=(
+                    "Imputa con la media y comprueba la fórmula de la varianza resultante."
+                ),
+                instructions=(
+                    "Implementa `imputar_media(x)` que reciba una lista con números y `None`, reemplace cada `None` por la media de los observados y devuelva la tupla `(datos_imputados, varianza_imputada)`, con `datos_imputados` como lista de `float` y la varianza muestral (divisor n − 1) de los datos imputados."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def imputar_media(x):\n"
+                    "    obs = [v for v in x if v is not None]\n"
+                    "    m = sum(obs) / len(obs)\n"
+                    "    datos = [m if v is None else float(v) for v in x]\n"
+                    "    return datos, float(np.var(obs, ddof=1))\n"
+                ),
+                hints=[
+                    "La varianza pedida es la de los datos ya imputados.",
+                    "Compárala con s²_obs·(m − 1)/(n − 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cumple la fórmula",
+                        "code": (
+                            "import numpy as np\n"
+                            "x=[4.2,None,3.1,5.0,None,2.4,3.8,None,4.6,3.3]\n"
+                            "d, v = imputar_media(x)\n"
+                            "obs=[a for a in x if a is not None]\n"
+                            "assert abs(v-np.var(obs,ddof=1)*(len(obs)-1)/(len(x)-1))<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "la media no cambia",
+                        "code": (
+                            "d, v = imputar_media([1.0,None,3.0])\n"
+                            "assert d == [1.0,2.0,3.0] and abs(v-1.0)<1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Reemplazar códigos centinela",
+                section_anchor="Códigos centinela y faltantes estructurales",
+                description=(
+                    "Convierte los códigos de 'sin dato' en NaN antes de resumir."
+                ),
+                instructions=(
+                    "Implementa `limpiar_centinelas(serie, codigos)` que devuelva una copia de la `Series` con cada valor de la lista `codigos` reemplazado por `np.nan`, sin modificar la serie original."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "import pandas as pd\n"
+                    "\n"
+                    "def limpiar_centinelas(serie, codigos):\n"
+                    "    return serie.replace(codigos[0], np.nan)\n"
+                ),
+                hints=[
+                    "`replace` acepta un diccionario `{viejo: nuevo}`.",
+                    "Reemplaza todos los códigos, no solo el primero.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "varios códigos",
+                        "code": (
+                            "import pandas as pd\n"
+                            "s=pd.Series([6,999,-1,7])\n"
+                            "r=limpiar_centinelas(s,[999,-1])\n"
+                            "assert int(r.isna().sum())==2 and abs(r.mean()-6.5)<1e-12"
+                        ),
+                    },
+                    {
+                        "name": "no modifica el original",
+                        "code": (
+                            "import pandas as pd\n"
+                            "s=pd.Series([1,999])\n"
+                            "limpiar_centinelas(s,[999])\n"
+                            "assert s.tolist()==[1,999]"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="De acumulados a nuevos",
+                section_anchor="Series acumuladas: no las sumes",
+                description=(
+                    "Convierte una serie acumulada en valores por período y detecta correcciones."
+                ),
+                instructions=(
+                    "Implementa `nuevos_y_correcciones(acumulado)` que reciba una lista de acumulados y devuelva la tupla `(nuevos, posiciones)`: `nuevos` es la lista con el primer valor y luego las diferencias consecutivas; `posiciones` es la lista de índices donde la diferencia es negativa."
+                ),
+                starter_code=(
+                    "def nuevos_y_correcciones(acumulado):\n"
+                    "    return list(acumulado), []\n"
+                ),
+                hints=[
+                    "El primer período no tiene anterior: su valor nuevo es el mismo acumulado.",
+                    "La suma de `nuevos` debe dar el último acumulado.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "n,p = nuevos_y_correcciones([10,25,25,60,58,90])\n"
+                            "assert n == [10,15,0,35,-2,32] and p == [4]"
+                        ),
+                    },
+                    {
+                        "name": "la suma de nuevos es el último acumulado",
+                        "code": (
+                            "a=[3,7,12,12,20]\n"
+                            "n,p = nuevos_y_correcciones(a)\n"
+                            "assert sum(n) == a[-1] and p == []"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
 ]
 
 

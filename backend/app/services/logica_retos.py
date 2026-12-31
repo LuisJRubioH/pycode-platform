@@ -3191,7 +3191,12 @@ LOGICA_RETOS: list[dict] = [
 
 
 async def seed_logica_retos(db: AsyncSession) -> int:
-    """Sincroniza los retos de logica (idempotente por slug).
+    """Sincroniza los retos de logica (idempotente por slug)."""
+    return await sincronizar_retos(db, LOGICA_RETOS, LOGICA_SOURCE)
+
+
+async def sincronizar_retos(db: AsyncSession, retos: list[dict], source: str) -> int:
+    """Sincroniza en la base una lista de retos de una misma fuente.
 
     Inserta los que falten, al final del orden, y actualiza el contenido de los
     existentes conservando su id y su `order_index`. Devuelve cuantos inserto.
@@ -3201,9 +3206,9 @@ async def seed_logica_retos(db: AsyncSession) -> int:
 
     inserted = 0
     cambios = False
-    for reto in LOGICA_RETOS:
+    for reto in retos:
         campos = {k: v for k, v in reto.items() if k != "slug"}
-        campos["source"] = LOGICA_SOURCE
+        campos["source"] = source
         campos["hidden_tests"] = list(reto["hidden_tests"])
         existing = await db.execute(
             select(CodingChallenge).where(CodingChallenge.slug == reto["slug"])

@@ -7,7 +7,8 @@ progreso, los certificados y futuras features no dupliquen el diccionario.
 
 # Títulos legibles por Track. Track 0 es el tramo de entrada (no obligatorio:
 # quien ya programa empieza en Track 1) y 1-6 son el pipeline completo
-# ML/DL/AI Engineering (ver `project_norte_ml_ai`).
+# ML/DL/AI Engineering (ver `project_norte_ml_ai`). El 7 abre la ruta de
+# Estadistica.
 TRACK_TITLES: dict[str, str] = {
     "track-0": "Lógica de programación y algoritmos",
     "track-1": "Track 1 · Python",
@@ -16,6 +17,7 @@ TRACK_TITLES: dict[str, str] = {
     "track-4": "Track 4 · Deep Learning",
     "track-5": "Track 5 · AI Engineering",
     "track-6": "Track 6 · MLOps",
+    "track-7": "Estadística 1 · Estadística descriptiva con Python",
 }
 
 

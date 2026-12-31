@@ -15,10 +15,19 @@ de Pandas/sklearn/PyTorch.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.capstone import Capstone
+
+
+def _archivo_de_datos(nombre: str) -> str:
+    """Contenido de un archivo de datos de un proyecto (`app/data/capstones`)."""
+    carpeta = Path(__file__).resolve().parents[1] / "data" / "capstones"
+    return (carpeta / nombre).read_text(encoding="utf-8")
+
 
 CAPSTONES: list[dict] = [
     {
@@ -3419,6 +3428,442 @@ CAPSTONES: list[dict] = [
         "estimated_hours": 8,
         "difficulty": "beginner",
         "order_index": 0,
+    },
+    {
+        "slug": "estadistica-descriptiva-proyecto-rendimiento-portugues",
+        "track": "track-7",
+        "title": "Perfil del rendimiento en Portugués",
+        "short_description": "Audita, resume y compara las notas de 649 estudiantes de secundaria con las herramientas del curso de Estadística descriptiva.",
+        "description": (
+            "# Proyecto del Curso 1 · Perfil del rendimiento en Portugués\n"
+            "\n"
+            "Vas a describir, con las herramientas de todo el curso, las notas de 649\n"
+            "estudiantes de secundaria de dos escuelas de Portugal en la asignatura de\n"
+            "Portugués. Es un análisis descriptivo: no vas a probar hipótesis ni a predecir\n"
+            "(eso llega en los cursos de Inferencia), sino a auditar los datos, resumirlos\n"
+            "con las medidas correctas para cada tipo de variable y decir qué muestran.\n"
+            "\n"
+            "Los datos están en `estudiantes_portugues.csv`; lee `LEEME_datos.md`\n"
+            "para su origen, su licencia y qué significa cada variable. Escribe tu código en\n"
+            "`analisis.py`, completando cada función. Los tests ocultos revisan los\n"
+            "requisitos R1 a R10; el R11 lo revisa una persona.\n"
+            "\n"
+            "## Etapas\n"
+            "\n"
+            "1. **Cargar y auditar (R1, R2, R3).** Lee el archivo, cuenta filas, columnas,\n"
+            "   duplicados y celdas vacías, y revisa que cada variable numérica esté dentro\n"
+            "   de los valores que permite su documentación. Mira además qué valores toma\n"
+            "   `failures` y compáralos con lo que dice la documentación.\n"
+            "2. **Resumir las variables numéricas (R4, R5).** Para `age`, `absences`, `G1`,\n"
+            "   `G2` y `G3`, calcula n, media, mediana, desviación estándar muestral\n"
+            "   (`ddof=1`), cuartiles con interpolación lineal, rango intercuartílico,\n"
+            "   coeficiente de variación y asimetría (la de pandas, `G1` ajustado). Detecta\n"
+            "   los atípicos de `absences` con la regla de Tukey.\n"
+            "3. **Los ceros de la nota final (R6).** Hay estudiantes con `G3 = 0` y notas\n"
+            "   positivas en el primer periodo. Cuántos son, cuántos tienen también `G2 = 0`,\n"
+            "   y cómo cambian la media y la mediana de `G3` si se excluyen. La\n"
+            "   documentación no dice qué significa un 0, así que el análisis muestra el\n"
+            "   efecto de cada decisión en lugar de suponerlo.\n"
+            "4. **Comparar grupos (R7, R8).** Convierte `studytime` en una categoría\n"
+            "   ordenada con sus etiquetas reales (es un código, no horas) y describe `G3`\n"
+            "   por tiempo de estudio y por escuela.\n"
+            "5. **Asociación (R9).** Correlación de Spearman entre `G1`, `G2` y `G3`, y V de\n"
+            "   Cramér entre querer estudiar en la educación superior (`higher`) y aprobar\n"
+            "   (`G3 >= 10`, el umbral que usan Cortez y Silva, 2008).\n"
+            "6. **Gráfico (R10)** y **conclusiones (R11).**\n"
+            "\n"
+            "## Requisitos\n"
+            "\n"
+            "- **R1.** `cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 649 filas y 33 columnas.\n"
+            "- **R2.** `auditar(df)` devuelve un `dict` con `filas`, `columnas`, `duplicados`, `faltantes` (total de celdas vacías) y `fuera_de_dominio`: para cada columna de `DOMINIOS`, cuántos valores son menores que el mínimo o mayores que el máximo. Todos son `int`.\n"
+            "- **R3.** `valores_failures(df)` devuelve la lista ordenada de valores distintos de `failures`, como `int`.\n"
+            "- **R4.** `resumen(df, columnas)` devuelve un `DataFrame` con una fila por columna (en el orden dado) y las columnas `n`, `media`, `mediana`, `desv` (`ddof=1`), `Q1`, `Q3` (interpolación lineal, la de `Series.quantile`), `IQR`, `CV` (`desv / media`) y `asimetria` (`Series.skew`).\n"
+            "- **R5.** `atipicos_tukey(serie, k=1.5)` devuelve la `Series` (con su índice original) de los valores estrictamente fuera de `[Q1 − k·IQR, Q3 + k·IQR]`.\n"
+            '- **R6.** `ceros_g3(df)` devuelve un `dict` con `n_ceros`, `con_G1_cero`, `con_G2_cero` (`int`) y `media_con_ceros`, `media_sin_ceros`, `mediana_con_ceros`, `mediana_sin_ceros` (`float`) de `G3`; "sin ceros" usa solo `G3 > 0`.\n'
+            '- **R7.** `etiquetar_estudio(df)` devuelve una copia de `df` (sin modificar el original) donde `studytime` es una categoría ordenada con las etiquetas `ETIQUETAS_ESTUDIO`, en ese orden: el código 1 es `"menos de 2 h"` y el 4 es `"más de 10 h"`.\n'
+            "- **R8.** `por_grupo(df, grupo, variable='G3')` devuelve un `DataFrame` indexado por los grupos, en su orden, con `n`, `media`, `mediana` y `desv` (`ddof=1`).\n"
+            "- **R9.** `asociaciones(df)` devuelve un `dict` con `spearman` (la matriz de correlación de Spearman de `G1`, `G2`, `G3` como `DataFrame`) y `v_cramer_higher` (`float`), la V de Cramér, sin corrección de Yates, de la tabla de `higher` contra `G3 >= 10`.\n"
+            "- **R10.** `figura_g3(df)` devuelve una `Figure` de matplotlib con dos ejes: el histograma de densidad de `G3` con bins `0, 1, ..., 21` y los diagramas de caja de `G3` por escuela, con sus ejes rotulados.\n"
+            "- **R11.** En `conclusiones.md`, entre 250 y 400 palabras: qué encontraste en la auditoría (incluida la diferencia entre los valores de `failures` y su documentación), qué medida de centro y de dispersión usarías para `absences` y por qué, qué decisión tomarías con los ceros de `G3` y cuánto cambia el resultado, qué muestran las comparaciones por grupo y la asociación, y qué no permite concluir un análisis descriptivo (causalidad, generalización a otras escuelas).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict secondary\n"
+            "  school student performance. *Proceedings of 5th Annual Future Business\n"
+            "  Technology Conference*, 5–12.\n"
+            "- Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.\n"
+            "- Little, R. J. A. y Rubin, D. B. (2019). *Statistical Analysis with Missing\n"
+            "  Data* (3.ª ed.). Wiley.\n"
+        ),
+        "requirements": [
+            {
+                "id": "R1",
+                "text": (
+                    "`cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 649 filas y 33 columnas."
+                ),
+            },
+            {
+                "id": "R2",
+                "text": (
+                    "`auditar(df)` devuelve un `dict` con `filas`, `columnas`, `duplicados`, `faltantes` (total de celdas vacías) y `fuera_de_dominio`: para cada columna de `DOMINIOS`, cuántos valores son menores que el mínimo o mayores que el máximo. Todos son `int`."
+                ),
+            },
+            {
+                "id": "R3",
+                "text": (
+                    "`valores_failures(df)` devuelve la lista ordenada de valores distintos de `failures`, como `int`."
+                ),
+            },
+            {
+                "id": "R4",
+                "text": (
+                    "`resumen(df, columnas)` devuelve un `DataFrame` con una fila por columna (en el orden dado) y las columnas `n`, `media`, `mediana`, `desv` (`ddof=1`), `Q1`, `Q3` (interpolación lineal, la de `Series.quantile`), `IQR`, `CV` (`desv / media`) y `asimetria` (`Series.skew`)."
+                ),
+            },
+            {
+                "id": "R5",
+                "text": (
+                    "`atipicos_tukey(serie, k=1.5)` devuelve la `Series` (con su índice original) de los valores estrictamente fuera de `[Q1 − k·IQR, Q3 + k·IQR]`."
+                ),
+            },
+            {
+                "id": "R6",
+                "text": (
+                    '`ceros_g3(df)` devuelve un `dict` con `n_ceros`, `con_G1_cero`, `con_G2_cero` (`int`) y `media_con_ceros`, `media_sin_ceros`, `mediana_con_ceros`, `mediana_sin_ceros` (`float`) de `G3`; "sin ceros" usa solo `G3 > 0`.'
+                ),
+            },
+            {
+                "id": "R7",
+                "text": (
+                    '`etiquetar_estudio(df)` devuelve una copia de `df` (sin modificar el original) donde `studytime` es una categoría ordenada con las etiquetas `ETIQUETAS_ESTUDIO`, en ese orden: el código 1 es `"menos de 2 h"` y el 4 es `"más de 10 h"`.'
+                ),
+            },
+            {
+                "id": "R8",
+                "text": (
+                    "`por_grupo(df, grupo, variable='G3')` devuelve un `DataFrame` indexado por los grupos, en su orden, con `n`, `media`, `mediana` y `desv` (`ddof=1`)."
+                ),
+            },
+            {
+                "id": "R9",
+                "text": (
+                    "`asociaciones(df)` devuelve un `dict` con `spearman` (la matriz de correlación de Spearman de `G1`, `G2`, `G3` como `DataFrame`) y `v_cramer_higher` (`float`), la V de Cramér, sin corrección de Yates, de la tabla de `higher` contra `G3 >= 10`."
+                ),
+            },
+            {
+                "id": "R10",
+                "text": (
+                    "`figura_g3(df)` devuelve una `Figure` de matplotlib con dos ejes: el histograma de densidad de `G3` con bins `0, 1, ..., 21` y los diagramas de caja de `G3` por escuela, con sus ejes rotulados."
+                ),
+            },
+            {
+                "id": "R11",
+                "text": (
+                    "En `conclusiones.md`, entre 250 y 400 palabras: qué encontraste en la auditoría (incluida la diferencia entre los valores de `failures` y su documentación), qué medida de centro y de dispersión usarías para `absences` y por qué, qué decisión tomarías con los ceros de `G3` y cuánto cambia el resultado, qué muestran las comparaciones por grupo y la asociación, y qué no permite concluir un análisis descriptivo (causalidad, generalización a otras escuelas)."
+                ),
+            },
+        ],
+        "starter_files": [
+            {
+                "path": "analisis.py",
+                "editable": True,
+                "content": (
+                    '"""Proyecto · Perfil del rendimiento en Portugués.\n'
+                    "\n"
+                    "Completa cada función. Los tests importan este módulo, así que no cambies los\n"
+                    "nombres ni los argumentos.\n"
+                    '"""\n'
+                    "import os\n"
+                    "\n"
+                    "import numpy as np\n"
+                    "import pandas as pd\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "# El CSV está junto a este archivo.\n"
+                    'RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "estudiantes_portugues.csv")\n'
+                    "\n"
+                    "# Valores posibles de cada variable según la documentación del conjunto en UCI.\n"
+                    "DOMINIOS = {\n"
+                    '    "age": (15, 22),\n'
+                    '    "Medu": (0, 4), "Fedu": (0, 4),\n'
+                    '    "traveltime": (1, 4), "studytime": (1, 4),\n'
+                    '    "famrel": (1, 5), "freetime": (1, 5), "goout": (1, 5),\n'
+                    '    "Dalc": (1, 5), "Walc": (1, 5), "health": (1, 5),\n'
+                    '    "absences": (0, 93),\n'
+                    '    "G1": (0, 20), "G2": (0, 20), "G3": (0, 20),\n'
+                    "}\n"
+                    "\n"
+                    'ETIQUETAS_ESTUDIO = ["menos de 2 h", "2 a 5 h", "5 a 10 h", "más de 10 h"]\n'
+                    "\n"
+                    "\n"
+                    "def cargar(ruta=RUTA):\n"
+                    '    """R1. Lee el CSV (separador \';\') y devuelve un DataFrame."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def auditar(df):\n"
+                    "    \"\"\"R2. Devuelve un dict con 'filas', 'columnas', 'duplicados',\n"
+                    "    'faltantes' (total de celdas vacías) y 'fuera_de_dominio' (dict\n"
+                    '    columna -> cuántos valores caen fuera del intervalo de DOMINIOS)."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def valores_failures(df):\n"
+                    '    """R3. Lista ordenada de los valores distintos de \'failures\' (int)."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def resumen(df, columnas):\n"
+                    '    """R4. DataFrame con una fila por columna y las columnas\n'
+                    "    'n', 'media', 'mediana', 'desv', 'Q1', 'Q3', 'IQR', 'CV', 'asimetria'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def atipicos_tukey(serie, k=1.5):\n"
+                    '    """R5. Serie con los valores fuera de [Q1 - k*IQR, Q3 + k*IQR]."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def ceros_g3(df):\n"
+                    "    \"\"\"R6. Dict con 'n_ceros', 'con_G1_cero', 'con_G2_cero',\n"
+                    "    'media_con_ceros', 'media_sin_ceros', 'mediana_con_ceros',\n"
+                    '    \'mediana_sin_ceros\' para G3."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def etiquetar_estudio(df):\n"
+                    '    """R7. Copia de df con \'studytime\' como categoría ordenada con\n'
+                    '    ETIQUETAS_ESTUDIO."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    'def por_grupo(df, grupo, variable="G3"):\n'
+                    '    """R8. DataFrame indexado por los grupos con columnas\n'
+                    "    'n', 'media', 'mediana', 'desv'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def asociaciones(df):\n"
+                    '    """R9. Dict con \'spearman\' (matriz 3x3 de G1, G2, G3) y\n'
+                    "    'v_cramer_higher' (V de Cramér entre 'higher' y aprobar, G3 >= 10).\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def figura_g3(df):\n"
+                    '    """R10. Figura de matplotlib con dos ejes: histograma de densidad de G3\n'
+                    '    con bins de ancho 1 desde 0 hasta 21, y diagrama de caja de G3 por escuela."""\n'
+                    "    raise NotImplementedError\n"
+                ),
+            },
+            {
+                "path": "conclusiones.md",
+                "editable": True,
+                "content": ("# Conclusiones\n" "\n"),
+            },
+            {
+                "path": "LEEME_datos.md",
+                "editable": False,
+                "content": (
+                    "# Datos del proyecto\n"
+                    "\n"
+                    "`estudiantes_portugues.csv` es el archivo de la asignatura de Portugués del\n"
+                    "conjunto **Student Performance** del UCI Machine Learning Repository, sin\n"
+                    "cambios: 649 estudiantes de dos escuelas de secundaria de Portugal (GP y MS),\n"
+                    "33 variables, separador `;`.\n"
+                    "\n"
+                    "- Datos: Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine\n"
+                    "  Learning Repository. https://doi.org/10.24432/C5TG7T\n"
+                    "- Artículo: Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict\n"
+                    "  secondary school student performance. En A. Brito y J. Teixeira (Eds.),\n"
+                    "  *Proceedings of 5th Annual Future Business Technology Conference* (pp. 5–12).\n"
+                    "  EUROSIS-ETI.\n"
+                    "- Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0),\n"
+                    "  https://creativecommons.org/licenses/by/4.0/\n"
+                    "\n"
+                    "Variables que usa el proyecto (descripción de la página del conjunto en UCI):\n"
+                    "\n"
+                    "- `school`: escuela (GP o MS). `sex`: F o M. `age`: edad, de 15 a 22.\n"
+                    "- `studytime`: tiempo de estudio semanal (1: menos de 2 h, 2: de 2 a 5 h,\n"
+                    "  3: de 5 a 10 h, 4: más de 10 h).\n"
+                    "- `failures`: número de asignaturas perdidas antes (la documentación dice\n"
+                    '  "n si 1 <= n < 3, si no 4").\n'
+                    "- `higher`: quiere estudiar en la educación superior (yes o no).\n"
+                    "- `absences`: número de faltas a la escuela, de 0 a 93.\n"
+                    "- `G1`, `G2`, `G3`: notas del primer periodo, del segundo y final, de 0 a 20.\n"
+                ),
+            },
+            {
+                "path": "estudiantes_portugues.csv",
+                "editable": False,
+                "content": _archivo_de_datos("estudiantes_portugues.csv"),
+            },
+        ],
+        "hidden_tests": [
+            {
+                "name": "R1 carga el archivo completo",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "assert df.shape == (649, 33), df.shape\n"
+                    "assert list(df.columns[-3:]) == ['G1', 'G2', 'G3']\n"
+                    "assert str(df['G3'].dtype).startswith('int'), 'las notas deben quedar como números'\n"
+                ),
+            },
+            {
+                "name": "R2 auditoría de filas, duplicados y faltantes",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "a = analisis.auditar(df)\n"
+                    "assert a['filas'] == 649 and a['columnas'] == 33\n"
+                    "assert a['duplicados'] == int(df.duplicated().sum()) == 0\n"
+                    "assert a['faltantes'] == 0\n"
+                ),
+            },
+            {
+                "name": "R2 valores fuera de dominio",
+                "code": (
+                    "import analisis, pandas as pd\n"
+                    "df = analisis.cargar()\n"
+                    "a = analisis.auditar(df)\n"
+                    "assert set(a['fuera_de_dominio']) == set(analisis.DOMINIOS)\n"
+                    "assert all(v == 0 for v in a['fuera_de_dominio'].values()), a['fuera_de_dominio']\n"
+                    "# con un dato alterado, la auditoría debe notarlo\n"
+                    "malo = df.copy()\n"
+                    "malo.loc[0, 'G3'] = 25\n"
+                    "malo.loc[1, 'age'] = 14\n"
+                    "b = analisis.auditar(malo)\n"
+                    "assert b['fuera_de_dominio']['G3'] == 1 and b['fuera_de_dominio']['age'] == 1, b['fuera_de_dominio']\n"
+                    "assert df.loc[0, 'G3'] != 25, 'auditar no debe modificar los datos'\n"
+                ),
+            },
+            {
+                "name": "R3 valores de failures",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "v = analisis.valores_failures(df)\n"
+                    "assert v == [0, 1, 2, 3], v\n"
+                    "assert all(type(x) is int for x in v)\n"
+                ),
+            },
+            {
+                "name": "R4 resumen numérico",
+                "code": (
+                    "import math, analisis\n"
+                    "import numpy as np\n"
+                    "df = analisis.cargar()\n"
+                    "cols = ['age', 'absences', 'G1', 'G2', 'G3']\n"
+                    "r = analisis.resumen(df, cols)\n"
+                    "assert list(r.index) == cols\n"
+                    "for c in ['n', 'media', 'mediana', 'desv', 'Q1', 'Q3', 'IQR', 'CV', 'asimetria']:\n"
+                    "    assert c in r.columns, f'falta la columna {c}'\n"
+                    "x = df['absences']\n"
+                    "assert r.loc['absences', 'n'] == 649\n"
+                    "assert math.isclose(r.loc['absences', 'media'], x.mean())\n"
+                    "assert math.isclose(r.loc['absences', 'desv'], np.std(x, ddof=1)), 'usa ddof = 1'\n"
+                    "assert (r.loc['absences', 'Q1'], r.loc['absences', 'Q3']) == (0.0, 6.0)\n"
+                    "assert math.isclose(r.loc['G3', 'IQR'], df['G3'].quantile(0.75) - df['G3'].quantile(0.25))\n"
+                    "assert math.isclose(r.loc['G3', 'CV'], df['G3'].std() / df['G3'].mean())\n"
+                    "assert math.isclose(r.loc['G3', 'asimetria'], df['G3'].skew())\n"
+                    "assert r.loc['absences', 'asimetria'] > 0 and r.loc['G3', 'asimetria'] < 0\n"
+                ),
+            },
+            {
+                "name": "R5 atípicos de absences",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "at = analisis.atipicos_tukey(df['absences'])\n"
+                    "# Q1 = 0, Q3 = 6, IQR = 6: la valla superior es 15\n"
+                    "assert len(at) == int((df['absences'] > 15).sum()), len(at)\n"
+                    "assert at.min() > 15\n"
+                    "assert list(at.index) == list(df.index[df['absences'] > 15]), 'conserva el índice original'\n"
+                    "assert len(analisis.atipicos_tukey(df['absences'], k=3)) == int((df['absences'] > 24).sum())\n"
+                ),
+            },
+            {
+                "name": "R6 los ceros de G3",
+                "code": (
+                    "import math, analisis\n"
+                    "df = analisis.cargar()\n"
+                    "c = analisis.ceros_g3(df)\n"
+                    "assert c['n_ceros'] == 15 and c['con_G1_cero'] == 0 and c['con_G2_cero'] == 7, c\n"
+                    "assert math.isclose(c['media_con_ceros'], df['G3'].mean())\n"
+                    "assert math.isclose(c['media_sin_ceros'], df.loc[df['G3'] > 0, 'G3'].mean())\n"
+                    "assert c['media_sin_ceros'] > c['media_con_ceros']\n"
+                    "assert c['mediana_con_ceros'] == c['mediana_sin_ceros'] == 12.0, 'la mediana no se mueve con 15 ceros de 649'\n"
+                ),
+            },
+            {
+                "name": "R7 tiempo de estudio como categoría ordenada",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "e = analisis.etiquetar_estudio(df)\n"
+                    "assert str(df['studytime'].dtype).startswith('int'), 'no modifiques el DataFrame original'\n"
+                    "s = e['studytime']\n"
+                    "assert s.cat.ordered\n"
+                    "assert list(s.cat.categories) == analisis.ETIQUETAS_ESTUDIO\n"
+                    "assert (s == 'menos de 2 h').sum() == (df['studytime'] == 1).sum()\n"
+                    "assert (s == 'más de 10 h').sum() == (df['studytime'] == 4).sum() == 35\n"
+                    "assert (s > '2 a 5 h').sum() == int((df['studytime'] >= 3).sum())\n"
+                ),
+            },
+            {
+                "name": "R8 G3 por grupo",
+                "code": (
+                    "import math, analisis\n"
+                    "df = analisis.cargar()\n"
+                    "g = analisis.por_grupo(analisis.etiquetar_estudio(df), 'studytime')\n"
+                    "assert list(g.index) == analisis.ETIQUETAS_ESTUDIO\n"
+                    "assert list(g.columns) == ['n', 'media', 'mediana', 'desv']\n"
+                    "assert list(g['n']) == [212, 305, 97, 35]\n"
+                    "assert list(g['mediana']) == [11.0, 12.0, 13.0, 13.0]\n"
+                    "assert math.isclose(g.loc['5 a 10 h', 'media'], df.loc[df['studytime'] == 3, 'G3'].mean())\n"
+                    "e = analisis.por_grupo(df, 'school')\n"
+                    "assert list(e.index) == ['GP', 'MS'] and list(e['n']) == [423, 226]\n"
+                    "assert math.isclose(e.loc['MS', 'desv'], df.loc[df['school'] == 'MS', 'G3'].std())\n"
+                ),
+            },
+            {
+                "name": "R9 asociación",
+                "code": (
+                    "import math, analisis\n"
+                    "import numpy as np, pandas as pd\n"
+                    "from scipy import stats\n"
+                    "df = analisis.cargar()\n"
+                    "a = analisis.asociaciones(df)\n"
+                    "rho = a['spearman']\n"
+                    "assert rho.shape == (3, 3) and list(rho.columns) == ['G1', 'G2', 'G3']\n"
+                    "assert math.isclose(rho.loc['G2', 'G3'], stats.spearmanr(df['G2'], df['G3'])[0], rel_tol=1e-12)\n"
+                    "t = pd.crosstab(df['higher'], df['G3'] >= 10).to_numpy()\n"
+                    "chi2 = stats.chi2_contingency(t, correction=False)[0]\n"
+                    "assert math.isclose(a['v_cramer_higher'], math.sqrt(chi2 / t.sum()), rel_tol=1e-12), 'sin corrección de Yates'\n"
+                ),
+            },
+            {
+                "name": "R10 figura",
+                "code": (
+                    "import analisis\n"
+                    "import matplotlib\n"
+                    "matplotlib.use('Agg')\n"
+                    "from matplotlib.figure import Figure\n"
+                    "df = analisis.cargar()\n"
+                    "fig = analisis.figura_g3(df)\n"
+                    "assert isinstance(fig, Figure)\n"
+                    "assert len(fig.axes) == 2\n"
+                    "ax = fig.axes[0]\n"
+                    "alturas = [p.get_height() for p in ax.patches]\n"
+                    "assert len(alturas) == 21, 'bins 0, 1, ..., 21'\n"
+                    "assert abs(sum(alturas) - 1) < 1e-9, 'histograma de densidad con ancho 1: las alturas suman 1'\n"
+                    "assert all(a.get_xlabel() and a.get_ylabel() for a in fig.axes), 'rotula los ejes'\n"
+                ),
+            },
+        ],
+        "estimated_hours": 6,
+        "difficulty": "intermediate",
+        "order_index": 7,
     },
 ]
 

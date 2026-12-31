@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import * as Comlink from "comlink";
 import { loadPyodide, type PyodideInterface } from "pyodide";
+import { codigoConImports } from "./importsCapstone";
 import type { PyProxy } from "pyodide/ffi";
 import type {
   RunRequest,
@@ -301,13 +302,6 @@ if not getattr(_plt.show, '_pycode_patched', False):
     let timedOut = false;
     let timer: number | undefined;
 
-    const timeoutPromise = new Promise<never>((_, reject) => {
-      timer = self.setTimeout(() => {
-        timedOut = true;
-        reject(new Error(`Timeout (${timeoutMs}ms)`));
-      }, timeoutMs);
-    });
-
     try {
       // Carga numpy/pandas/etc desde el CDN de Pyodide si el codigo los importa.
       await this.py!.loadPackagesFromImports(code);
@@ -317,6 +311,14 @@ if not getattr(_plt.show, '_pycode_patched', False):
       // y no termina, este hilo no vuelve y el limite duro lo aplica el hilo
       // principal (issue #32).
       latido?.();
+      // El limite cuenta desde aqui: descargar las librerias depende de la
+      // conexion, no del codigo del alumno.
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timer = self.setTimeout(() => {
+          timedOut = true;
+          reject(new Error(`Timeout (${timeoutMs}ms)`));
+        }, timeoutMs);
+      });
       await Promise.race([correr(), timeoutPromise]);
       const { stdout, images } = extractImagesFromStdout(this.stdoutFinal());
       return {
@@ -468,11 +470,9 @@ if not getattr(_plt.show, '_pycode_patched', False):
 
     // Pre-carga paquetes (numpy/pandas/etc.) desde los archivos del
     // estudiante + los tests, antes de empezar el loop.
-    const allCode =
-      files.map((f) => f.content).join("\n") +
-      "\n" +
-      tests.map((t) => t.code).join("\n");
-    await this.py!.loadPackagesFromImports(allCode);
+    for (const codigo of codigoConImports(files, tests)) {
+      await this.py!.loadPackagesFromImports(codigo);
+    }
 
     for (const test of tests) {
       const ns = this.py!.toPy({});

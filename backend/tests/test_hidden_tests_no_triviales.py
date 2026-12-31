@@ -43,7 +43,7 @@ def test_ningun_hidden_test_aprueba_con_el_starter():
     triviales = [
         f"[{r['track']}] {r['leccion']} / {r['ejercicio']} / {r['test']}"
         for r in resultados
-        if r["aprueba_con_starter"]
+        if r["trivial"]
     ]
     assert (
         not triviales

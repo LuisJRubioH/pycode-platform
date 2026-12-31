@@ -82,7 +82,7 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
     slug: 'analisis-datos',
     titulo: 'Python para ciencia de datos',
     descripcion:
-      'NumPy, pandas, visualización, EDA y estadística descriptiva para analizar datos con Python.',
+      'NumPy, pandas, matplotlib, análisis exploratorio (EDA) y estadística descriptiva: las herramientas de Python para trabajar con datos antes de los modelos.',
     requiere: 'python',
   },
   {
@@ -96,5 +96,12 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
     titulo: 'Ingeniería de IA',
     descripcion: 'Sistemas con LLM y cómo llevarlos a producción (MLOps).',
     requiere: 'data-science',
+  },
+  {
+    slug: 'estadistica',
+    titulo: 'Estadística con Python',
+    descripcion:
+      'Describir, resumir y graficar datos con Python, y entender qué mide cada número. Empieza con Estadística descriptiva.',
+    requiere: 'python',
   },
 ]

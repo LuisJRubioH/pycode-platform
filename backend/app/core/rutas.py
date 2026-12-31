@@ -71,6 +71,16 @@ RUTAS: tuple[Ruta, ...] = (
         tracks=("track-5", "track-6"),
         requiere="data-science",
     ),
+    Ruta(
+        slug="estadistica",
+        titulo="Estadística con Python",
+        descripcion=(
+            "Describir, resumir y graficar datos con Python, y entender qué mide "
+            "cada número. Empieza con Estadística descriptiva."
+        ),
+        tracks=("track-7",),
+        requiere="python",
+    ),
 )
 
 #: Módulos que pueden aparecer en más de una ruta. Hoy ninguno.
