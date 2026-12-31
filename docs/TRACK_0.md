@@ -4,9 +4,11 @@ Tramo de entrada de PyCode, previo a Track 1 (Python). El alumno aprende a **raz
 algoritmos antes de escribir código**: pseudocódigo, trazas de ejecución, estructuras de
 datos elementales y diagramas de flujo.
 
-> Estado: **CERRADO** (2026-09-14). Las 10 lecciones, sus 60 ejercicios y el capstone están
-> construidos y verificados. Track 0 se recorre de principio a fin y emite certificado. Este documento sigue siendo la
-> fuente de verdad del track; el README enlaza aquí.
+> Estado: **ampliado a 37 lecciones y 252 ejercicios** (2026-12-31). Es la ruta propia
+> «Lógica de programación y algoritmos», independiente de Python. Nació con 10 lecciones y 60
+> ejercicios (2026-09-14), que conservan su id; lo que sigue describe ese diseño inicial. Los
+> diagramas van en bloques ```diagrama y en `spec.diagrama`, y los dibuja `DiagramaFlujo.tsx`.
+> `tests/test_ruta_logica.py` guarda la huella de cada texto y de cada ejercicio.
 
 ## Por qué existe
 
