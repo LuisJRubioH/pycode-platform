@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Code2 } from 'lucide-react'
 import Markdown from '../components/Markdown'
+import type { ContextoRutas } from '../components/rutas/contexto'
+import { cursos } from '../components/rutas/datos'
 import { LessonIndex, LessonSections } from '../components/LessonContent'
 import { partirEnSecciones } from '../components/lessonSecciones'
 import { useIrAlAncla } from '../services/useIrAlAncla'
@@ -48,6 +50,8 @@ const LessonDetail: React.FC = () => {
   const { lessonId } = useParams()
   const [params] = useSearchParams()
   const desde = leerDesde(params)?.ruta ?? null
+  // Lo da el panel de rutas; sin el (pruebas sueltas) no hay miga ni vecinas.
+  const panel = useOutletContext<ContextoRutas | undefined>()
   const [lesson, setLesson] = useState<LessonDetailPayload | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -127,10 +131,24 @@ const LessonDetail: React.FC = () => {
     )
   }
 
+  const ruta = panel?.rutas.find((r) => panel.porRuta[r.slug]?.some((l) => l.id === lesson.id))
+  const enOrden = ruta
+    ? cursos(ruta, panel?.porRuta[ruta.slug] ?? []).flatMap((c) => c.lecciones)
+    : []
+  const n = enOrden.findIndex((l) => l.id === lesson.id)
+  const anterior = n > 0 ? enOrden[n - 1] : undefined
+  const despues = n >= 0 ? enOrden[n + 1] : undefined
+
   return (
     <div className="space-y-8">
+      <nav aria-label="Ubicación" className="text-sm text-texto-suave">
+        <Link to="/lessons" className="hover:text-texto">
+          Rutas
+        </Link>
+        {ruta && <> › {ruta.titulo}</>} › <span className="text-texto">{lesson.title}</span>
+      </nav>
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
+        <div className="min-w-0 sm:flex-1">
           <p className="text-xs uppercase tracking-wide text-texto-suave">{lesson.category}</p>
           <h1 className="text-3xl font-bold text-texto">{lesson.title}</h1>
           <p className="text-texto-suave mt-2">{lesson.description}</p>
@@ -145,25 +163,20 @@ const LessonDetail: React.FC = () => {
         </div>
       </div>
 
-      {!desde && (
-        <Link to="/lessons" className="btn-secondary inline-flex">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Volver al listado
-        </Link>
-      )}
-
       {/* Indice a la izquierda en pantallas anchas; en moviles va arriba,
           plegado. La columna de texto sigue centrada con la medida de `prose`
           (~65ch): antes tenia `max-w-none` y se estiraba a 110-120 caracteres. */}
       {/* Sin `items-start`: la columna del indice tiene que estirarse hasta el
           final de la leccion para que su `sticky` tenga recorrido. */}
-      <div className="grid gap-6 lg:grid-cols-[15rem,minmax(0,1fr)]">
+      <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr),15rem]">
+        <div className="2xl:order-last">
         <LessonIndex
           entradas={[
             ...partes.secciones.map((s) => ({ id: s.id, titulo: s.titulo })),
             ...(lesson.exercises.length > 0 ? [{ id: 'ejercicios', titulo: 'Ejercicios' }] : []),
           ]}
         />
+        </div>
         <div className="space-y-8 min-w-0">
           <div className="card p-6 sm:p-8">
             <LessonSections leccionId={lesson.id} intro={partes.intro} secciones={partes.secciones} />
@@ -221,7 +234,10 @@ const LessonDetail: React.FC = () => {
                           exerciseType={exercise.exercise_type}
                           spec={exercise.spec ?? null}
                           completed={exercise.completed}
-                          onCompleted={() => loadLesson({ silencioso: true })}
+                          onCompleted={() => {
+                            void loadLesson({ silencioso: true })
+                            panel?.refrescar()
+                          }}
                         />
                         <Link
                           to={conDesde(
@@ -267,6 +283,25 @@ const LessonDetail: React.FC = () => {
               </div>
             )}
           </div>
+
+          {(anterior || despues) && (
+            <nav aria-label="Otras lecciones" className="flex justify-between gap-3">
+              {anterior ? (
+                <Link to={`/lessons/${anterior.id}`} title={anterior.title} className="btn-secondary">
+                  <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
+                  Anterior
+                </Link>
+              ) : (
+                <span />
+              )}
+              {despues && (
+                <Link to={`/lessons/${despues.id}`} title={despues.title} className="btn-primary">
+                  Siguiente
+                  <ArrowRight className="h-4 w-4 ml-2" aria-hidden="true" />
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
       </div>
     </div>

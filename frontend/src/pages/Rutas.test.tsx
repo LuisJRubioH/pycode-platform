@@ -134,7 +134,6 @@ describe('Rutas de estudio', () => {
     ['/reset-password', 'Pagina restablecer'],
     ['/verify/abc', 'Pagina verificar'],
     ['/editor', 'Pagina editor'],
-    ['/lessons/3', 'Pagina leccion'],
   ])('%s no redirige ni consulta la ruta', async (path, texto) => {
     mockApi(null)
     abrir(path)
@@ -155,6 +154,13 @@ describe('Rutas de estudio', () => {
     expect(screen.queryByText('¿Qué quieres estudiar?')).not.toBeInTheDocument()
   })
 
+  it('una leccion se abre sin redirigir aunque no haya ruta', async () => {
+    mockApi(null)
+    abrir('/lessons/3')
+    expect(await screen.findByText('Pagina leccion')).toBeInTheDocument()
+    expect(screen.queryByText('¿Qué quieres estudiar?')).not.toBeInTheDocument()
+  })
+
   it('sin sesion no consulta la ruta', async () => {
     useAuthStore.setState({ accessToken: null, isAuthenticated: false })
     mockApi(null)
@@ -168,7 +174,7 @@ describe('Rutas de estudio', () => {
     mockApi('python')
     abrir('/lessons')
 
-    expect(await screen.findByText('Leccion de python')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Leccion de python' })).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: 'Cambiar ruta' }))
     await titulo()
 
@@ -180,7 +186,7 @@ describe('Rutas de estudio', () => {
     await user.click(screen.getByRole('button', { name: 'Elegir Análisis de datos' }))
 
     expect(putMock).toHaveBeenCalledWith('/users/me/route', { route: 'analisis-datos' })
-    expect(await screen.findByText('Leccion de analisis-datos')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Leccion de analisis-datos' })).toBeInTheDocument()
     expect(getMock).toHaveBeenCalledWith('/lessons?route=analisis-datos')
   })
 
@@ -200,7 +206,7 @@ describe('Rutas de estudio', () => {
 
     expect(boton).toBeEnabled()
     await user.click(boton)
-    expect(await screen.findByText('Leccion de analisis-datos')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Leccion de analisis-datos' })).toBeInTheDocument()
   })
 
   it('si fallan las rutas avisa y "Reintentar" las vuelve a pedir', async () => {
