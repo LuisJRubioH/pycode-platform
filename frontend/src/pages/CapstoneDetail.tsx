@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -18,6 +18,12 @@ import toast from 'react-hot-toast'
 import Markdown from '../components/Markdown'
 import { leerDesde } from '../services/volver'
 import { api } from '../services/api'
+import {
+  borrarBorrador,
+  guardarBorrador,
+  leerBorrador,
+  type Archivos,
+} from '../services/borradorProyecto'
 import { getSandbox } from '../sandbox/PyodideSandbox'
 import { isSandboxInterruption } from '../services/codeRunner'
 import type { HiddenTest, TestVerdict } from '../sandbox/types'
@@ -55,6 +61,7 @@ interface SubmissionPayload {
   tests_passed: number
   tests_total: number
   test_results: unknown
+  files?: Archivos
   created_at: string
 }
 
@@ -73,6 +80,12 @@ const TRACK_LABEL: Record<string, string> = {
   'track-6': 'Track 6 · MLOps',
 }
 
+/** Los archivos del proyecto con lo que el alumno ya escribio encima. */
+const conTrabajo = (iniciales: CapstoneFile[], trabajo?: Archivos | null): Archivos =>
+  Object.fromEntries(iniciales.map((f) => [f.path, trabajo?.[f.path] ?? f.content]))
+
+const iguales = (a: Archivos, b: Archivos) => Object.keys(a).every((ruta) => a[ruta] === b[ruta])
+
 const CapstoneDetail: React.FC = () => {
   const { slug } = useParams()
   // Con `desde`, el "Volver" lo pone el Layout hacia el origen real.
@@ -83,12 +96,31 @@ const CapstoneDetail: React.FC = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   // Estado de edicion de archivos: ruta -> contenido editado
-  const [editedFiles, setEditedFiles] = useState<Record<string, string>>({})
+  const [editedFiles, setEditedFiles] = useState<Archivos>({})
+  // Lo ultimo que hay en pantalla, para saber al terminar un envio si se siguio
+  // editando mientras corrian los tests.
+  const enPantalla = useRef<Archivos>({})
+  const [sinGuardar, setSinGuardar] = useState(false)
+  // El borrador que se dejo para abrir el ultimo envio, por si se arrepiente.
+  const [borradorApartado, setBorradorApartado] = useState<Archivos | null>(null)
+  const [avisoEnvio, setAvisoEnvio] = useState(false)
   const [editingFile, setEditingFile] = useState<Record<string, boolean>>({})
   // Estado del envio
   const [submitting, setSubmitting] = useState(false)
   const [submitPhase, setSubmitPhase] = useState<string>('')
   const [lastVerdicts, setLastVerdicts] = useState<TestVerdict[] | null>(null)
+
+  const mostrar = (archivos: Archivos) => {
+    enPantalla.current = archivos
+    setEditedFiles(archivos)
+  }
+
+  // Todo cambio del alumno pasa por aqui: se ve y queda guardado.
+  const cambiar = (archivos: Archivos) => {
+    mostrar(archivos)
+    setBorradorApartado(null)
+    if (slug) setSinGuardar(!guardarBorrador(slug, archivos))
+  }
 
   useEffect(() => {
     if (!slug) return
@@ -112,19 +144,17 @@ const CapstoneDetail: React.FC = () => {
         }
         const detail = (await detailRes.json()) as CapstoneDetailPayload
         setCapstone(detail)
-        // Inicializa el contenido editable con el starter
-        const initial: Record<string, string> = {}
-        detail.starter_files.forEach((f) => {
-          initial[f.path] = f.content
-        })
-        setEditedFiles(initial)
-
-        if (subRes.ok) {
-          const sub = (await subRes.json()) as SubmissionPayload
-          setSubmission(sub)
-        } else {
-          setSubmission(null)
-        }
+        const sub = subRes.ok ? ((await subRes.json()) as SubmissionPayload) : null
+        setSubmission(sub)
+        // 404 = todavia no hay envios. Otro fallo si hay que decirlo: el alumno
+        // creeria que perdio su trabajo.
+        setAvisoEnvio(!subRes.ok && subRes.status !== 404)
+        // Primero el borrador; si no hay, el ultimo envio; si no, los iniciales.
+        const archivos = conTrabajo(detail.starter_files, leerBorrador(slug) ?? sub?.files)
+        enPantalla.current = archivos
+        setEditedFiles(archivos)
+        setBorradorApartado(null)
+        setSinGuardar(false)
       } catch (loadError) {
         console.error('Error loading capstone:', loadError)
         setError('No pudimos cargar el capstone.')
@@ -158,7 +188,9 @@ const CapstoneDetail: React.FC = () => {
 
   const downloadAll = () => {
     if (!capstone) return
-    capstone.starter_files.forEach((f) => downloadFile(f.path, f.content))
+    capstone.starter_files.forEach((f) =>
+      downloadFile(f.path, editedFiles[f.path] ?? f.content),
+    )
   }
 
   const toggleEdit = (path: string) => {
@@ -168,7 +200,7 @@ const CapstoneDetail: React.FC = () => {
   const resetFile = (path: string) => {
     const starter = capstone?.starter_files.find((f) => f.path === path)
     if (!starter) return
-    setEditedFiles((prev) => ({ ...prev, [path]: starter.content }))
+    cambiar({ ...editedFiles, [path]: starter.content })
     toast.success(`Reseteado: ${path}`)
   }
 
@@ -220,7 +252,17 @@ const CapstoneDetail: React.FC = () => {
         return
       }
       const saved = (await postRes.json()) as SubmissionPayload
-      setSubmission(saved)
+      const enviado = conTrabajo(
+        capstone.starter_files,
+        Object.fromEntries(files.map((f) => [f.path, f.content])),
+      )
+      setSubmission({ ...saved, files: enviado })
+      setAvisoEnvio(false)
+      // Ya esta en la cuenta. Si siguio editando, el borrador es lo mas nuevo.
+      if (iguales(enPantalla.current, enviado)) {
+        borrarBorrador(capstone.slug)
+        setSinGuardar(false)
+      }
       if (saved.status === 'passed') {
         toast.success(`Capstone aprobado · ${saved.tests_passed}/${saved.tests_total} tests`)
       } else {
@@ -240,6 +282,14 @@ const CapstoneDetail: React.FC = () => {
       setSubmitting(false)
       setSubmitPhase('')
     }
+  }
+
+  const abrirUltimoEnvio = () => {
+    if (!capstone || !submission?.files) return
+    setBorradorApartado(editedFiles)
+    mostrar(conTrabajo(capstone.starter_files, submission.files))
+    borrarBorrador(capstone.slug)
+    setSinGuardar(false)
   }
 
   const submissionBadge = useMemo(() => {
@@ -289,6 +339,9 @@ const CapstoneDetail: React.FC = () => {
       </div>
     )
   }
+
+  const delEnvio = submission?.files && conTrabajo(capstone.starter_files, submission.files)
+  const distintoDelEnvio = !!delEnvio && !iguales(delEnvio, editedFiles)
 
   return (
     <div className="space-y-8">
@@ -365,6 +418,30 @@ const CapstoneDetail: React.FC = () => {
         <p className="text-sm text-texto-suave">
           Descarga el scaffolding y completa los <code>TODO</code> en tu editor favorito. Cuando termines, podrás enviar el proyecto y la plataforma correrá {capstone.tests_total} tests ocultos sobre tu código.
         </p>
+        {avisoEnvio && (
+          <p role="alert" className="rounded-lg bg-aviso-fondo p-3 text-sm text-aviso">
+            No pudimos cargar tu último envío. Recarga la página antes de seguir.
+          </p>
+        )}
+        {sinGuardar ? (
+          <p role="alert" className="rounded-lg bg-aviso-fondo p-3 text-sm text-aviso">
+            Este navegador no pudo guardar tus cambios. Descarga los archivos para no perderlos.
+          </p>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3 text-sm text-texto-suave">
+            <p>Tus cambios se guardan en este navegador. Al enviar, quedan en tu cuenta.</p>
+            {distintoDelEnvio && (
+              <button onClick={abrirUltimoEnvio} className="btn-secondary text-sm">
+                Abrir mi último envío
+              </button>
+            )}
+            {borradorApartado && (
+              <button onClick={() => cambiar(borradorApartado)} className="btn-secondary text-sm">
+                Volver a mi borrador
+              </button>
+            )}
+          </div>
+        )}
         <div className="space-y-4">
           {capstone.starter_files.map((file) => {
             const editing = !!editingFile[file.path]
@@ -430,10 +507,7 @@ const CapstoneDetail: React.FC = () => {
                   <textarea
                     value={content}
                     onChange={(e) =>
-                      setEditedFiles((prev) => ({
-                        ...prev,
-                        [file.path]: e.target.value,
-                      }))
+                      cambiar({ ...editedFiles, [file.path]: e.target.value })
                     }
                     className="w-full bg-tablero text-texto-tablero text-xs font-mono p-4 min-h-[20rem] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-acento"
                     aria-label={`Editar ${file.path}`}

@@ -2,7 +2,7 @@
  * Identidad de la cuenta detras de un token. Solo sirve para no mezclar
  * sesiones en el cliente: la firma la comprueba el backend.
  */
-function accountOf(token: string): string | null {
+export function accountOf(token: string): string | null {
   try {
     const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
     const sub = JSON.parse(atob(payload)).sub

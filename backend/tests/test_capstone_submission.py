@@ -248,6 +248,8 @@ async def test_post_submission_then_my_submission_returns_it(client, auth_header
     assert r2.status_code == 200
     assert r2.json()["status"] == "passed"
     assert r2.json()["tests_passed"] == 1
+    # Con sus archivos: la pagina retoma el proyecto desde aqui.
+    assert r2.json()["files"] == {"main.py": "ok\n"}
 
 
 @pytest.mark.asyncio

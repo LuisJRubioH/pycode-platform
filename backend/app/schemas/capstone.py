@@ -68,6 +68,8 @@ class CapstoneSubmissionOut(BaseModel):
     tests_passed: int
     tests_total: int
     test_results: Optional[list[dict]] = None
+    # Ruta -> contenido: el alumno retoma el proyecto desde su ultimo envio.
+    files: dict[str, str]
     created_at: datetime
 
 
