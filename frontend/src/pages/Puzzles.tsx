@@ -6,6 +6,7 @@ import { api } from '../services/api'
 import { getWithWake, WAKING_MESSAGE } from '../services/wake'
 import { saveTutorContext } from '../services/tutorContext'
 import EloResultModal, { EloAttemptResult } from '../components/EloResultModal'
+import ListaPistas from '../components/ListaPistas'
 import PuzzleAttemptsList from '../components/PuzzleAttemptsList'
 import VerSolucion from '../components/VerSolucion'
 import { pedirSolucion } from '../services/solucion'
@@ -36,6 +37,7 @@ const Puzzles: React.FC = () => {
   const [selected, setSelected] = useState<Puzzle | null>(null)
   const [answer, setAnswer] = useState('')
   const [result, setResult] = useState<EloAttemptResult | null>(null)
+  const [pistas, setPistas] = useState<Record<number, string[]>>({})
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -283,6 +285,10 @@ const Puzzles: React.FC = () => {
                 className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
               />
 
+              {!selected.solved && !selected.revealed && (
+                <ListaPistas pistas={pistas[selected.id]} />
+              )}
+
               <div className="flex flex-wrap gap-3">
                 <button
                   onClick={submitAttempt}
@@ -326,6 +332,12 @@ const Puzzles: React.FC = () => {
           onNext={goToNext}
           nextLabel="Siguiente puzzle"
           onReveal={revelarDesdeResultado}
+          pistas={selected ? pistas[selected.id]?.length ?? 0 : 0}
+          onPista={() => {
+            if (!selected) return
+            const n = (pistas[selected.id]?.length ?? 0) + 1
+            setPistas({ ...pistas, [selected.id]: result.hints.slice(0, n) })
+          }}
         />
       )}
     </div>

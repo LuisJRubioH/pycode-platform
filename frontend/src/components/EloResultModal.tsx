@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, XCircle, Sparkles, ArrowRight } from 'lucide-react'
+import ListaPistas from './ListaPistas'
 import { colorRango } from './colorRango'
 
 export interface EloAttemptResult {
@@ -33,6 +34,9 @@ interface EloResultModalProps {
   nextLabel?: string
   /** Presente mientras queden intentos. */
   onReveal?: () => void
+  /** Pistas ya pedidas en este puzzle; las guarda la pagina. */
+  pistas: number
+  onPista: () => void
 }
 
 const EloResultModal: React.FC<EloResultModalProps> = ({
@@ -41,8 +45,9 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
   onNext,
   nextLabel = 'Siguiente puzzle',
   onReveal,
+  pistas,
+  onPista,
 }) => {
-  const [pistas, setPistas] = useState(0)
   const abierto = !result.correct && !result.correct_output
   const [displayElo, setDisplayElo] = useState(result.user_elo_before)
 
@@ -176,12 +181,15 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
               >
                 {result.rank_after}
               </span>
-              {result.rank_changed && (
-                <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-exito">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  ¡Nuevo rango!
-                </p>
-              )}
+              {result.rank_changed &&
+                (isPositive ? (
+                  <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-exito">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    ¡Nuevo rango!
+                  </p>
+                ) : (
+                  <p className="mt-2 text-xs text-texto-suave">Bajaste de rango</p>
+                ))}
             </div>
           </div>
 
@@ -221,16 +229,12 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
                   ? 'Te queda 1 intento antes de ver la solución.'
                   : `Te quedan ${result.attempts_left} intentos antes de ver la solución.`}
               </p>
-              {result.hints.slice(0, pistas).map((pista, i) => (
-                <p key={pista} className="rounded-lg bg-aviso-fondo p-3 text-sm text-aviso">
-                  <strong>Pista {i + 1}:</strong> {pista}
-                </p>
-              ))}
+              <ListaPistas pistas={result.hints.slice(0, pistas)} />
               <div className="flex flex-wrap gap-4 text-sm">
                 {pistas < result.hints.length && (
                   <button
                     type="button"
-                    onClick={() => setPistas(pistas + 1)}
+                    onClick={onPista}
                     className="underline text-texto"
                   >
                     {pistas === 0 ? 'Ver una pista' : 'Ver otra pista'}

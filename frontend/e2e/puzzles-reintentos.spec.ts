@@ -62,6 +62,19 @@ test('al fallar no muestra la solucion y ofrece pistas e intentar de nuevo', asy
   await dialogo.getByRole('button', { name: 'Intentar de nuevo' }).click()
   await expect(dialogo).toBeHidden()
   await expect(page.getByRole('textbox')).toHaveValue('[4, 8]')
+
+  // Las pistas pedidas siguen a la vista al corregir y en el siguiente fallo.
+  await expect(page.getByText('Recorre la lista en orden.')).toBeVisible()
+  await page.getByRole('button', { name: 'Evaluar respuesta' }).click()
+  await expect(dialogo).toContainText('Pista 2: Recorre la lista en orden.')
+})
+
+test('bajar de rango no se anuncia como premio', async ({ page }) => {
+  await page.route('**/api/v1/elo/attempt', (r) => r.fulfill({ json: { ...fallo, rank_changed: true } }))
+  await page.getByRole('textbox').fill('[4, 8]')
+  await page.getByRole('button', { name: 'Evaluar respuesta' }).click()
+  await expect(page.getByRole('dialog')).toContainText('Bajaste de rango')
+  await expect(page.getByRole('dialog')).not.toContainText('Nuevo rango')
 })
 
 test('ver solucion pide confirmacion antes de mostrarla', async ({ page }) => {
