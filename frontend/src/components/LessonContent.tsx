@@ -4,7 +4,13 @@ import { AlertTriangle, ListChecks, Play, Target } from 'lucide-react'
 import Markdown from './Markdown'
 import { AccionBloque } from './accionBloque'
 import { conDesde, leerDesde } from '../services/volver'
-import { idEjemplo, lineasPython, urlEditor } from '../services/ejemplos'
+import {
+  ejemplosPython,
+  idEjemplo,
+  lineasPython,
+  urlEditor,
+  type EstadoEjemplo,
+} from '../services/ejemplos'
 import { type Seccion, type TipoSeccion, useSeccionVisible } from './lessonSecciones'
 
 const ESTILO: Record<TipoSeccion, { caja: string; icono: React.ReactNode }> = {
@@ -26,22 +32,26 @@ const ESTILO: Record<TipoSeccion, { caja: string; icono: React.ReactNode }> = {
 /** "Probar en el editor" bajo cada bloque Python; `base` numera a traves de las partes. */
 const ConEjemplos: React.FC<{
   leccionId: number
+  titulo: string
   base: number
   texto: string
   children: React.ReactNode
-}> = ({ leccionId, base, texto, children }) => {
+}> = ({ leccionId, titulo, base, texto, children }) => {
   const lineas = lineasPython(texto)
+  const codigos = ejemplosPython(texto)
   const [params] = useSearchParams()
   const desde = leerDesde(params)?.ruta ?? null
   const accion = (linea: number) => {
     const i = lineas.indexOf(linea)
     if (i < 0) return null
     const n = base + i
+    const estado: EstadoEjemplo = { ejemplo: { codigo: codigos[i], titulo } }
     return {
       id: idEjemplo(n),
       contenido: (
         <Link
           to={conDesde(urlEditor({ tipo: 'leccion', id: leccionId, n }), desde)}
+          state={estado}
           className="btn-secondary mt-2 gap-2"
         >
           <Play className="h-4 w-4" aria-hidden="true" />
@@ -56,11 +66,12 @@ const ConEjemplos: React.FC<{
 /** El contenido de la leccion, una `<section>` con ancla por cada `##`. */
 export const LessonSections: React.FC<{
   leccionId: number
+  titulo: string
   intro: string
   secciones: Seccion[]
   /** Lo que va al final de cada seccion: sus practicas. */
   alFinal?: (id: string) => React.ReactNode
-}> = ({ leccionId, intro, secciones, alFinal }) => {
+}> = ({ leccionId, titulo, intro, secciones, alFinal }) => {
   // Cuantos ejemplos van antes de cada parte.
   const bases: number[] = []
   secciones.reduce((total, s) => {
@@ -73,7 +84,7 @@ export const LessonSections: React.FC<{
     <div className="[container-type:inline-size]">
       <div className="mx-auto max-w-prose space-y-10 [--ancho-lleno:100cqw]">
         {intro && (
-          <ConEjemplos leccionId={leccionId} base={0} texto={intro}>
+          <ConEjemplos leccionId={leccionId} titulo={titulo} base={0} texto={intro}>
             <Markdown>{intro}</Markdown>
           </ConEjemplos>
         )}
@@ -92,7 +103,7 @@ export const LessonSections: React.FC<{
               {ESTILO[s.tipo].icono}
               {s.titulo}
             </h2>
-            <ConEjemplos leccionId={leccionId} base={bases[i]} texto={s.cuerpo}>
+            <ConEjemplos leccionId={leccionId} titulo={titulo} base={bases[i]} texto={s.cuerpo}>
               <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
             </ConEjemplos>
             {alFinal?.(s.id)}
