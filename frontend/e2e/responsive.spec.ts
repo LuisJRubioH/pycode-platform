@@ -43,10 +43,10 @@ const USUARIO = {
 // Titulos largos a proposito: son los que pueden desbordar en movil.
 const RUTA = {
   slug: 'analisis-datos',
-  titulo: 'Análisis de datos',
+  titulo: 'Python para ciencia de datos',
   descripcion: 'NumPy, pandas, visualización, EDA y estadística descriptiva con Python.',
   requiere: 'python',
-  tracks: [{ track: 'track-2', titulo: 'Track 2 · Análisis de datos', opcional: false }],
+  tracks: [{ track: 'track-2', titulo: 'Track 2 · Python para ciencia de datos', opcional: false }],
   lecciones_total: 1,
   lecciones_completadas: 0,
 }
@@ -66,7 +66,7 @@ const LECCION = {
 // Con un capstone de titulo largo: es lo que desbordaba la tarjeta en movil.
 const TRACK = {
   track: 'track-2',
-  title: 'Track 2 · Análisis de datos',
+  title: 'Track 2 · Python para ciencia de datos',
   lessons_total: 11,
   lessons_completed: 1,
   exercises_total: 33,

@@ -36,7 +36,7 @@ const competencia = (category: string) => ({
 
 describe('Titulos de los tracks con tildes', () => {
   it.each([
-    ['track-2', 'Track 2 · Análisis de datos'],
+    ['track-2', 'Track 2 · Python para ciencia de datos'],
     ['track-3', 'Track 3 · ML Clásico'],
   ])('CapstoneDetail muestra %s', async (track, titulo) => {
     getMock.mockImplementation(async (path: string) =>
@@ -65,7 +65,7 @@ describe('Titulos de los tracks con tildes', () => {
       </MemoryRouter>
     )
     expect(
-      await screen.findByRole('heading', { name: 'Track 2 · Análisis de datos' })
+      await screen.findByRole('heading', { name: 'Track 2 · Python para ciencia de datos' })
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Algoritmos y pseudocódigo' })).toBeInTheDocument()
     expect(screen.getByText(/Algoritmos, pseudocódigo y trazas/)).toBeInTheDocument()

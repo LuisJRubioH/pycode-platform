@@ -374,13 +374,13 @@ async def test_exige_autenticacion(client):
 
 
 def test_los_titulos_visibles_llevan_tildes():
-    assert TRACK_TITLES["track-2"] == "Track 2 · Análisis de datos"
+    assert TRACK_TITLES["track-2"] == "Track 2 · Python para ciencia de datos"
     assert TRACK_TITLES["track-3"] == "Track 3 · ML Clásico"
     logica, python, analisis, _, ia = RUTAS
     assert logica.titulo == "Lógica de programación y algoritmos"
     assert "Pseudocódigo" in logica.descripcion
     assert "pseudocódigo" not in python.descripcion
-    assert analisis.titulo == "Análisis de datos"
-    assert "visualización, EDA y estadística" in analisis.descripcion
+    assert analisis.titulo == "Python para ciencia de datos"
+    assert "análisis exploratorio (EDA) y estadística" in analisis.descripcion
     assert ia.titulo == "Ingeniería de IA"
     assert "cómo llevarlos a producción" in ia.descripcion
