@@ -28,7 +28,7 @@ async def test_numpy_lesson_seeded_with_track_2(client, auth_headers):
 
         result = await session.execute(
             select(Lesson).where(
-                Lesson.title == "NumPy esencial: arrays y broadcasting"
+                Lesson.title == "NumPy 1 · El ndarray: crear, inspeccionar e indexar"
             )
         )
         lesson = result.scalar_one_or_none()
@@ -46,7 +46,7 @@ async def test_filter_track_2_returns_only_numpy(client, auth_headers):
     assert r.status_code == 200, r.text
     body = r.json()
     titles = [item["title"] for item in body]
-    assert "NumPy esencial: arrays y broadcasting" in titles
+    assert "NumPy 1 · El ndarray: crear, inspeccionar e indexar" in titles
     assert "Pandas esencial: Series, DataFrame e indexing" in titles
     # Todas las lecciones devueltas deben ser de track-2
     assert all(item["track"] == "track-2" for item in body)
@@ -81,7 +81,7 @@ async def test_numpy_exercise_hidden_tests_not_in_lesson_get(client, auth_header
 
         lesson_row = await session.execute(
             select(Lesson).where(
-                Lesson.title == "NumPy esencial: arrays y broadcasting"
+                Lesson.title == "NumPy 1 · El ndarray: crear, inspeccionar e indexar"
             )
         )
         lesson = lesson_row.scalar_one()
@@ -89,7 +89,7 @@ async def test_numpy_exercise_hidden_tests_not_in_lesson_get(client, auth_header
             select(Exercise).where(Exercise.lesson_id == lesson.id)
         )
         exercises = ex_row.scalars().all()
-        assert len(exercises) == 3, "el piloto define 3 ejercicios"
+        assert len(exercises) == 9
         for ex in exercises:
             assert ex.hidden_tests, f"{ex.title} debe tener hidden_tests definidos"
         lesson_id = lesson.id
@@ -98,7 +98,7 @@ async def test_numpy_exercise_hidden_tests_not_in_lesson_get(client, auth_header
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["track"] == "track-2"
-    assert len(body["exercises"]) == 3
+    assert len(body["exercises"]) == 9
     for ex in body["exercises"]:
         assert (
             "hidden_tests" not in ex

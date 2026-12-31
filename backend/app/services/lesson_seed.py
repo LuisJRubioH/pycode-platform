@@ -21157,88 +21157,520 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     # Track 2 - Data Science Foundations (piloto)
     # -----------------------------------------------------------------------
     LessonTemplate(
-        title="NumPy esencial: arrays y broadcasting",
-        description="Crear arrays, indexar, hacer slicing y aprovechar broadcasting para operar vectorizado.",
+        title="NumPy 1 · El ndarray: crear, inspeccionar e indexar",
+        description="Crear arrays, leer su forma y su tipo, y elegir elementos con índices, rebanadas y máscaras.",
         content=(
-            "## Por qué NumPy importa\n"
-            "Python puro es lento haciendo loops sobre números porque cada\n"
-            "operación pasa por el interprete. NumPy guarda los números en un\n"
-            "buffer contiguo de memoria y opera en bloque con código C/Fortran:\n"
-            "un loop de Python que suma 1 millón de números tarda decenas de\n"
-            "milisegundos; `arr.sum()` tarda menos de uno (en una prueba, 70 ms\n"
-            "frente a 0,8 ms: unas 85 veces). La cifra exacta depende del equipo.\n"
-            "Toda la pila de Data Science y ML (Pandas, scikit-learn, PyTorch)\n"
-            "está construida encima de arrays NumPy o de sus equivalentes.\n\n"
-            "## Crear arrays\n"
+            "## Por qué NumPy\n"
+            "\n"
+            "En análisis de datos casi todo es una tabla de números: notas de un curso,\n"
+            "temperaturas por hora, ventas por día, píxeles de una imagen. Con lo que ya\n"
+            "sabes podrías guardarlos en listas y recorrerlas con `for`, pero hay dos\n"
+            "problemas: las listas no saben hacer aritmética con sus elementos y los\n"
+            "bucles de Python son lentos cuando hay millones de datos.\n"
+            "\n"
+            "**NumPy** resuelve las dos cosas con un solo objeto, el `ndarray`: un bloque\n"
+            "de números del mismo tipo guardados juntos en memoria, sobre el que las\n"
+            "operaciones se aplican a todos los elementos a la vez. pandas, Matplotlib y\n"
+            "scikit-learn están construidos encima de él: lo que aprendas aquí lo vas a\n"
+            "usar en todo el resto del recorrido.\n"
+            "\n"
             "```python\n"
-            "import numpy as np\n\n"
-            "a = np.array([1, 2, 3, 4])        # desde lista\n"
-            "ceros = np.zeros(5)               # [0. 0. 0. 0. 0.]\n"
-            "unos = np.ones((2, 3))            # matriz 2x3 de unos\n"
-            "rango = np.arange(0, 10, 2)       # [0 2 4 6 8]\n"
-            "lin = np.linspace(0, 1, 5)        # 5 numeros equiespaciados\n"
+            "import numpy as np\n"
+            "\n"
+            "precios = [1000, 2500, 4000]\n"
+            "print(precios * 2)            # la lista se REPITE, no se duplica cada precio\n"
+            "a = np.array(precios)\n"
+            "print(a * 2)                  # el array multiplica elemento por elemento\n"
+            "print(a + 500)                # y suma 500 a cada uno\n"
             "```\n"
-            "Cada array tiene **shape** (forma), **dtype** (tipo numérico) y\n"
-            "**ndim** (número de dimensiones). Inspecciónalos con `a.shape`,\n"
-            "`a.dtype`, `a.ndim`.\n\n"
-            "## Indexación y slicing\n"
-            "```python\n"
-            "a = np.array([10, 20, 30, 40, 50])\n"
-            "a[0]       # 10\n"
-            "a[-1]      # 50\n"
-            "a[1:4]     # [20 30 40]  (vista, no copia)\n"
-            "a[a > 20]  # [30 40 50]  (mascara booleana)\n"
-            "a[[0, 2, 4]]  # [10 30 50] (fancy indexing)\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[1000, 2500, 4000, 1000, 2500, 4000]\n"
+            "[2000 5000 8000]\n"
+            "[1500 3000 4500]\n"
             "```\n"
-            "Las **vistas** comparten memoria con el array original: modificar la\n"
-            "vista modifica el original. `a[1:4].copy()` te da una copia\n"
-            "independiente. En matrices la regla es la misma por eje:\n"
-            "`m[1, 2]` es fila 1 columna 2, `m[:, 0]` es la primera columna entera.\n\n"
-            "## Broadcasting\n"
-            "Operaciones entre arrays de shapes distintas funcionan si las\n"
-            "dimensiones son compatibles: NumPy 'estira' la más pequeña\n"
-            "siguiendo la regla **de derecha a izquierda**, las dimensiones\n"
-            "deben ser iguales o una de ellas debe ser 1.\n\n"
+            "\n"
+            'Fíjate en la diferencia: para una lista, `* 2` significa "concaténala\n'
+            'consigo misma"; para un array significa "multiplica cada número por 2".\n'
+            "Esa forma de operar sin escribir el bucle se llama **vectorización**.\n"
+            "\n"
+            "¿Cuánto más rápido es? Depende del equipo, así que mídelo tú. En la prueba\n"
+            "hecha para esta lección (un servidor Linux), sumar un millón de enteros con un\n"
+            "`for` tardó unos 65 milisegundos y `a.sum()` menos de 1 milisegundo: unas 85\n"
+            "veces menos tiempo. En el navegador de la plataforma los dos\n"
+            "tiempos son mayores; ejecuta el bloque y compara tú mismo.\n"
+            "\n"
             "```python\n"
-            "matriz = np.array([[1, 2, 3], [4, 5, 6]])  # shape (2, 3)\n"
-            "matriz + 10                                # suma 10 a todo\n"
-            "matriz + np.array([10, 20, 30])            # suma fila a fila\n"
-            "matriz - matriz.mean(axis=0)               # centra por columna\n"
+            "import time\n"
+            "import numpy as np\n"
+            "\n"
+            "datos = list(range(1_000_000))\n"
+            "inicio = time.perf_counter()\n"
+            "total = 0\n"
+            "for x in datos:                    # un millón de vueltas en Python\n"
+            "    total += x\n"
+            "t_for = time.perf_counter() - inicio\n"
+            "\n"
+            "a = np.arange(1_000_000)\n"
+            "inicio = time.perf_counter()\n"
+            "total_np = a.sum()                 # una sola llamada a código compilado\n"
+            "t_np = time.perf_counter() - inicio\n"
+            "\n"
+            "print(total == total_np)           # True: el mismo resultado\n"
+            'print(f"for: {t_for*1000:.1f} ms | NumPy: {t_np*1000:.2f} ms")\n'
             "```\n"
-            "Esto reemplaza loops anidados y deja el código legible.\n\n"
-            "## Operaciones vectorizadas vs loop Python\n"
-            "Cuando alguien escribe `for i in range(n): a[i] = a[i] * 2` en\n"
-            "NumPy, está tirando a la basura todo lo que NumPy ofrece. La\n"
-            "forma idiomática es `a = a * 2`. Lo mismo con condiciones:\n"
-            "en vez de un `for` con `if`, usa una máscara booleana:\n\n"
+            "\n"
+            "**Práctica 1 · Precios con IVA.** Convierte una lista de precios en un array y aplica el IVA del 19 % sin bucles.\n"
+            "\n"
+            "## El ndarray: shape, ndim, size y dtype\n"
+            "\n"
+            "Un array tiene **ejes** (dimensiones). Un array 1D es una fila de números;\n"
+            "uno 2D es una tabla con filas y columnas. En una tabla de datos la\n"
+            "convención es: **cada fila es una observación** (un estudiante, un día) y\n"
+            "**cada columna es una variable** (una evaluación, una medición).\n"
+            "\n"
+            "Cuatro atributos describen cualquier array:\n"
+            "\n"
+            "- `ndim`: número de ejes.\n"
+            "- `shape`: tupla con el tamaño de cada eje; en 2D es `(filas, columnas)`.\n"
+            "- `size`: total de elementos; es el producto de los números de `shape`.\n"
+            "- `dtype`: el tipo de **todos** los elementos (`int64`, `float64`, ...).\n"
+            "\n"
             "```python\n"
-            "negativos = a < 0\n"
-            "a[negativos] = 0   # ReLU sin loops\n"
-            "```\n\n"
+            "import numpy as np\n"
+            "\n"
+            "# 4 estudiantes (filas) x 3 evaluaciones (columnas), escala de 0 a 5\n"
+            "notas = np.array([[3.5, 4.0, 2.8],\n"
+            "                  [4.6, 3.9, 4.2],\n"
+            "                  [2.0, 3.1, 3.6],\n"
+            "                  [4.9, 4.4, 5.0]])\n"
+            "print(notas.ndim)     # 2 ejes: filas y columnas\n"
+            "print(notas.shape)    # (4, 3)\n"
+            "print(notas.size)     # 12 = 4 * 3\n"
+            "print(notas.dtype)    # float64: todos son reales\n"
+            "print(len(notas))     # 4: len cuenta solo el primer eje (filas)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "2\n"
+            "(4, 3)\n"
+            "12\n"
+            "float64\n"
+            "4\n"
+            "```\n"
+            "\n"
+            "`shape` es lo primero que miras cuando recibes datos: te dice cuántas\n"
+            "observaciones y cuántas variables tienes antes de calcular nada. Un error de\n"
+            "forma (esperabas 3 columnas y hay 4) se detecta ahí, no después.\n"
+            "\n"
+            "**Práctica 2 · Tamaño de una tabla.** Lee shape y size para describir una tabla de datos.\n"
+            "\n"
+            "## Crear arrays sin escribirlos a mano\n"
+            "\n"
+            "Casi nunca escribes un array elemento por elemento. Estas son las funciones\n"
+            "de creación que más vas a usar:\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "print(np.zeros(4))             # cuatro ceros (float por defecto)\n"
+            "print(np.ones((2, 3)))         # tabla 2x3 de unos: la forma va en una tupla\n"
+            "print(np.full(3, 7))           # tres sietes\n"
+            "print(np.arange(0, 10, 3))     # de 0 hasta ANTES de 10, de 3 en 3\n"
+            "print(np.linspace(0, 1, 5))    # 5 puntos de 0 a 1, AMBOS extremos incluidos\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[0. 0. 0. 0.]\n"
+            "[[1. 1. 1.]\n"
+            " [1. 1. 1.]]\n"
+            "[7 7 7]\n"
+            "[0 3 6 9]\n"
+            "[0.   0.25 0.5  0.75 1.  ]\n"
+            "```\n"
+            "\n"
+            "`arange` funciona como `range`: el extremo final se excluye y le das el\n"
+            "**paso**. `linspace` funciona al revés: le das la **cantidad de puntos** y\n"
+            "calcula el paso, que con `n` puntos en `[a, b]` vale `(b - a) / (n - 1)`.\n"
+            "En el ejemplo, `(1 - 0) / (5 - 1) = 0.25`.\n"
+            "\n"
+            "Con pasos decimales usa `linspace`, no `arange`. Los decimales como `0.1` no\n"
+            "se representan exactos en binario, y `arange` puede incluir un punto que\n"
+            "debía quedar por fuera:\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "print(np.arange(1, 1.3, 0.1))   # esperabas 3 puntos (1.3 excluido)...\n"
+            "print(np.linspace(1, 1.2, 3))   # linspace da exactamente los 3 que quieres\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[1.  1.1 1.2 1.3]\n"
+            "[1.  1.1 1.2]\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Una malla de puntos.** Usa linspace para partir un intervalo en puntos equiespaciados y calcula su paso.\n"
+            "\n"
+            "## dtype: un solo tipo por array\n"
+            "\n"
+            "Una lista puede mezclar enteros, textos y decimales. Un array **no**: todos\n"
+            "sus elementos comparten un `dtype`. Si mezclas, NumPy convierte todo al tipo\n"
+            "más general que los pueda representar (a esto se le llama *upcasting*):\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "print(np.array([1, 2, 3]).dtype)       # int64\n"
+            "print(np.array([1, 2.5, 3]).dtype)     # float64: un decimal convierte a todos\n"
+            "print(np.array([1, 'dos']).dtype)      # <U21: todo se vuelve texto\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "int64\n"
+            "float64\n"
+            "<U21\n"
+            "```\n"
+            "\n"
+            "El tamaño del entero por defecto depende del sistema: en un computador de\n"
+            "64 bits sale `int64`, pero en el navegador de la plataforma (Python compilado\n"
+            "a WebAssembly de 32 bits) puede salir `int32`. Lo que no cambia es la regla:\n"
+            "un solo tipo para todo el array.\n"
+            "\n"
+            "El último caso es una trampa frecuente al leer datos: si una columna de\n"
+            "números trae un solo valor de texto (por ejemplo `'N/A'`), la columna entera\n"
+            "deja de ser numérica y ya no puedes sacarle el promedio.\n"
+            "\n"
+            "Para convertir de tipo usa `astype`. Ojo con dos detalles que son\n"
+            "matemáticamente distintos:\n"
+            "\n"
+            "- `astype(int)` **trunca hacia cero**: `-2.7` pasa a `-2`, no a `-3`.\n"
+            "- `np.round` redondea los empates **al par más cercano** (redondeo\n"
+            "  bancario): `0.5 -> 0`, `1.5 -> 2`, `2.5 -> 2`. No es el redondeo escolar.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([-2.7, 2.7, 2.5, 3.5])\n"
+            "print(x.astype(int))          # truncar hacia cero\n"
+            "print(np.round(x))            # empates al par: 2.5 -> 2, 3.5 -> 4\n"
+            "print(np.floor(x + 0.5))      # redondeo escolar (empates hacia arriba)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[-2  2  2  3]\n"
+            "[-3.  3.  2.  4.]\n"
+            "[-3.  3.  3.  4.]\n"
+            "```\n"
+            "\n"
+            "`np.floor(x)` es el mayor entero que no supera a `x`, así que\n"
+            "`np.floor(x + 0.5)` lleva los empates hacia arriba: `2.5 -> 3`. Fíjate en que\n"
+            "los resultados de `np.round` y `np.floor` siguen siendo `float`; si los\n"
+            "necesitas enteros, encadena `.astype(int)`.\n"
+            "\n"
+            "**Práctica 4 · Redondear notas como en el colegio.** Redondea al entero más cercano con los empates hacia arriba y devuelve enteros.\n"
+            "\n"
+            "## Indexar y rebanar en 1D y 2D\n"
+            "\n"
+            "En 1D se indexa igual que una lista: desde 0, con negativos desde el final y\n"
+            "con rebanadas `[inicio:fin:paso]` donde `fin` se excluye. En 2D das **un\n"
+            "índice por eje**, separados por coma: `m[fila, columna]`. Los dos puntos `:`\n"
+            'solos significan "todo ese eje".\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "notas = np.array([[3.5, 4.0, 2.8],\n"
+            "                  [4.6, 3.9, 4.2],\n"
+            "                  [2.0, 3.1, 3.6],\n"
+            "                  [4.9, 4.4, 5.0]])\n"
+            "print(notas[1, 2])      # estudiante 1, evaluacion 2\n"
+            "print(notas[1])         # toda la fila del estudiante 1\n"
+            "print(notas[:, 0])      # toda la columna de la evaluacion 0\n"
+            "print(notas[-1, -1])    # último estudiante, última evaluación\n"
+            "print(notas[1:3, :2])   # estudiantes 1 y 2, evaluaciones 0 y 1\n"
+            "print(notas[::2])       # estudiantes de 2 en 2: filas 0 y 2\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "4.2\n"
+            "[4.6 3.9 4.2]\n"
+            "[3.5 4.6 2.  4.9]\n"
+            "5.0\n"
+            "[[4.6 3.9]\n"
+            " [2.  3.1]]\n"
+            "[[3.5 4.  2.8]\n"
+            " [2.  3.1 3.6]]\n"
+            "```\n"
+            "\n"
+            "Observa la forma de cada resultado: un índice entero **elimina** ese eje\n"
+            "(`notas[:, 0]` es 1D, con 4 elementos), mientras que una rebanada lo\n"
+            "**conserva** (`notas[1:3, :2]` sigue siendo 2D, de forma `(2, 2)`).\n"
+            "`notas[1, 2]` y `notas[1][2]` dan lo mismo, pero el primero es una sola\n"
+            "operación y es la forma correcta en NumPy.\n"
+            "\n"
+            "**Práctica 5 · Las últimas evaluaciones.** Extrae las últimas k columnas de una tabla con una rebanada.\n"
+            "\n"
+            "## Vistas y copias\n"
+            "\n"
+            "Una rebanada de un array **no copia** los datos: es una *vista*, otra forma\n"
+            "de mirar la misma memoria. Si modificas la vista, modificas el original.\n"
+            "Esto ahorra memoria con datos grandes, pero sorprende si no lo esperas.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "ventas = np.array([120, 80, 95, 200, 150])\n"
+            "primeras = ventas[:3]                     # vista: misma memoria\n"
+            "print(np.shares_memory(ventas, primeras)) # True\n"
+            "primeras[0] = 0                           # cambiar la vista...\n"
+            "print(ventas)                             # ...cambia el original\n"
+            "\n"
+            "ventas = np.array([120, 80, 95, 200, 150])\n"
+            "copia = ventas[:3].copy()                 # copia independiente\n"
+            "copia[0] = 0\n"
+            "print(ventas)                             # el original queda intacto\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "True\n"
+            "[  0  80  95 200 150]\n"
+            "[120  80  95 200 150]\n"
+            "```\n"
+            "\n"
+            "Regla práctica: si vas a **modificar** un trozo de un array y necesitas\n"
+            "conservar el original, usa `.copy()`. Con listas de Python pasa lo\n"
+            "contrario: `lista[:3]` sí crea una lista nueva. Por eso la confusión es tan\n"
+            "común al pasar de listas a arrays.\n"
+            "\n"
+            "**Práctica 6 · Un trozo que no daña el original.** Devuelve los primeros k datos como copia independiente.\n"
+            "\n"
+            "## Máscaras booleanas: filtrar con condiciones\n"
+            "\n"
+            "Comparar un array con un valor da otro array, de `True` y `False`, del mismo\n"
+            "tamaño: una **máscara**. Usada como índice, la máscara se queda solo con los\n"
+            'elementos donde vale `True`. Es la forma vectorizada de "recorre y quédate\n'
+            'con los que cumplen".\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "temp = np.array([24.5, 31.2, 28.0, 33.4, 19.8, 30.0])   # grados Celsius\n"
+            "calor = temp > 30\n"
+            "print(calor)                       # la mascara\n"
+            "print(temp[calor])                 # solo los valores que cumplen\n"
+            "print(calor.sum())                 # cuantos cumplen: True cuenta como 1\n"
+            "print(calor.mean())                # que proporcion cumple\n"
+            "print(temp[(temp >= 20) & (temp <= 30)])   # dos condiciones: & y parentesis\n"
+            "print(np.where(temp > 30, 'alerta', 'normal'))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[False  True False  True False False]\n"
+            "[31.2 33.4]\n"
+            "2\n"
+            "0.3333333333333333\n"
+            "[24.5 28.  30. ]\n"
+            "['normal' 'alerta' 'normal' 'alerta' 'normal' 'normal']\n"
+            "```\n"
+            "\n"
+            "Tres reglas para no equivocarte:\n"
+            "\n"
+            "- Para combinar condiciones usa `&` (y), `|` (o) y `~` (no), **no** `and`,\n"
+            "  `or`, `not`, que solo sirven para un único `True`/`False`.\n"
+            "- Cada condición va entre paréntesis: `&` tiene más prioridad que `>`, así\n"
+            "  que `temp >= 20 & temp <= 30` se lee como `temp >= (20 & temp) <= 30` y\n"
+            "  termina en error (`TypeError` con decimales, `ValueError` con enteros).\n"
+            "- Como `True` vale 1 y `False` vale 0, `mascara.sum()` **cuenta** y\n"
+            "  `mascara.mean()` da la **proporción** (un número entre 0 y 1). En el\n"
+            "  ejemplo, 2 de 6 días superan los 30 °C: 2/6 = 0.333...\n"
+            "\n"
+            "**Práctica 7 · Cuántos aprobaron.** Cuenta aprobados y calcula su proporción con una máscara.\n"
+            "\n"
+            "## Fancy indexing y ordenar: elegir posiciones\n"
+            "\n"
+            "También puedes indexar con una **lista de posiciones**: el resultado trae\n"
+            "esos elementos en el orden que pediste. A diferencia de las rebanadas, esto\n"
+            "siempre crea una **copia**.\n"
+            "\n"
+            "Combinado con `np.argsort`, que devuelve las **posiciones** que ordenarían el\n"
+            'array de menor a mayor, sirve para preguntas típicas de datos como "¿cuáles\n'
+            'son los tres días con más ventas?".\n'
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "ventas = np.array([120, 80, 95, 200, 150])\n"
+            "print(ventas[[0, 3, 4]])          # posiciones 0, 3 y 4\n"
+            "orden = np.argsort(ventas)\n"
+            "print(orden)                      # posiciones de menor a mayor venta\n"
+            "print(ventas[orden])              # igual a np.sort(ventas)\n"
+            "print(orden[::-1][:3])            # las 3 posiciones con más ventas\n"
+            "print(ventas[orden[::-1][:3]])    # y sus valores, de mayor a menor\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[120 200 150]\n"
+            "[1 2 0 4 3]\n"
+            "[ 80  95 120 150 200]\n"
+            "[3 4 0]\n"
+            "[200 150 120]\n"
+            "```\n"
+            "\n"
+            "`[::-1]` invierte el orden (paso -1) y `[:3]` se queda con los tres primeros.\n"
+            "Lo importante de `argsort` es que te da **dónde** están los valores, no los\n"
+            "valores: así puedes usar esas posiciones para consultar otro array alineado,\n"
+            "por ejemplo el nombre de cada día.\n"
+            "\n"
+            "**Práctica 8 · Los k días con más ventas.** Usa argsort y fancy indexing para encontrar los k mayores con sus etiquetas.\n"
+            "\n"
             "## Errores comunes\n"
-            "- Confundir `a[i, j]` (NumPy multidim) con `a[i][j]` (Python\n"
-            "  encadenado): el primero es más rápido y aplica slicing real.\n"
-            "- Modificar una **vista** pensando que es copia: si después lees\n"
-            "  el original encontrarás los cambios.\n"
-            "- Olvidar el `axis=` en agregados: `mean()` sin axis colapsa a un\n"
-            "  escalar; con `axis=0` colapsa filas (devuelve una fila), con\n"
-            "  `axis=1` colapsa columnas (devuelve una columna).\n\n"
+            "\n"
+            "- **Confundir `arange` con `linspace`.** `np.arange(0, 1, 0.25)` no incluye el\n"
+            "  1; `np.linspace(0, 1, 5)` sí. Con pasos decimales usa `linspace`, porque\n"
+            "  `arange` puede colar un punto extra por el redondeo binario.\n"
+            "- **Mezclar texto y números.** `np.array([1, 'N/A'])` convierte todo a texto\n"
+            "  y ya no puedes promediar. Limpia o convierte antes de crear el array.\n"
+            "- **Esperar redondeo escolar de `np.round`.** `np.round(2.5)` da `2.0`. Para\n"
+            "  enviar los empates hacia arriba usa `np.floor(x + 0.5)` (valores no\n"
+            "  negativos).\n"
+            "- **Modificar una rebanada creyendo que es copia.** `b = a[:3]; b[0] = 0`\n"
+            "  cambia `a`. Si necesitas el original intacto, `a[:3].copy()`.\n"
+            "- **Usar `and`/`or` con arrays o olvidar los paréntesis.**\n"
+            "  `(t > 20) & (t < 30)`, nunca `t > 20 and t < 30`.\n"
+            "- **Leer `len` como total de datos.** En 2D, `len(m)` es el número de filas;\n"
+            "  el total es `m.size`.\n"
+            "\n"
             "## Resumen\n"
-            "- NumPy = memoria contigua + operaciones en C. Velocidad real.\n"
-            "- Crea con `array`, `zeros`, `ones`, `arange`, `linspace`.\n"
-            "- Indexa con enteros, slices, máscaras booleanas o fancy indexing.\n"
-            "- Vectoriza: si vas a escribir un `for` para mutar un array,\n"
-            "  primero piensa si broadcasting o una máscara lo hacen mejor.\n"
+            "\n"
+            "- El `ndarray` guarda datos de un solo `dtype` y opera elemento por elemento\n"
+            "  sin bucles (vectorización).\n"
+            "- `shape`, `ndim`, `size` y `dtype` describen cualquier array; en una tabla,\n"
+            "  filas = observaciones y columnas = variables.\n"
+            "- Crear: `zeros`, `ones`, `full`, `arange` (paso, fin excluido) y `linspace`\n"
+            "  (cantidad de puntos, extremos incluidos).\n"
+            "- `astype(int)` trunca hacia cero; `np.round` redondea empates al par.\n"
+            "- Indexar en 2D con `m[fila, columna]`; un entero quita el eje, una rebanada\n"
+            "  lo conserva.\n"
+            "- Las rebanadas son vistas; `.copy()` crea una copia independiente.\n"
+            "- Máscaras: `a[a > x]` filtra, `.sum()` cuenta, `.mean()` da proporción; se\n"
+            "  combinan con `&`, `|`, `~` y paréntesis.\n"
+            "- Fancy indexing (`a[[0, 3]]`) y `argsort` eligen posiciones y siempre copian.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Documentación oficial de NumPy: *NumPy: the absolute basics for beginners*\n"
+            "  y, en la guía de usuario, *Indexing on ndarrays* y *Copies and views*.\n"
+            "- McKinney, W. (2022). *Python for Data Analysis* (3.ª ed.). O'Reilly.\n"
+            "  Capítulo 4, NumPy Basics.\n"
+            "- VanderPlas, J. (2016). *Python Data Science Handbook*. O'Reilly.\n"
+            "  Capítulo 2, Introduction to NumPy.\n"
         ),
         difficulty="intermediate",
         category="numpy",
         order=11,
         track="track-2",
-        estimated_duration=45,
+        estimated_duration=60,
         prerequisites_titles=["Comprensiones y Manejo de Errores"],
         exercises=[
             ExerciseTemplate(
+                title="Precios con IVA",
+                section_anchor="Por qué NumPy",
+                description=(
+                    "Convierte una lista de precios en un array y aplica el IVA del 19 % sin bucles."
+                ),
+                instructions=(
+                    "Implementa `con_iva(precios)` que recibe una **lista** de precios (números) y devuelve un `np.ndarray` con cada precio multiplicado por 1.19. No uses `for` ni comprensiones."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def con_iva(precios):\n"
+                    "    # convierte la lista en array y multiplica\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "Primero `np.array(precios)`.",
+                    "Un array por un número multiplica cada elemento: `arr * 1.19`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "devuelve un ndarray",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert isinstance(con_iva([100, 200]), np.ndarray)"
+                        ),
+                    },
+                    {
+                        "name": "aplica 19 % a cada precio",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(con_iva([100, 200, 1000]), [119.0, 238.0, 1190.0])"
+                        ),
+                    },
+                    {
+                        "name": "lista vacía da array vacío",
+                        "code": ("assert con_iva([]).size == 0"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Tamaño de una tabla",
+                section_anchor="El ndarray: shape, ndim, size y dtype",
+                description=("Lee shape y size para describir una tabla de datos."),
+                instructions=(
+                    "Implementa `tamano(tabla)` que recibe un array 2D y devuelve una **tupla** `(observaciones, variables, total)`: número de filas, número de columnas y número total de datos. Usa los atributos del array, no `len` sobre cada fila."
+                ),
+                starter_code=(
+                    "import numpy as np\n" "\n" "def tamano(tabla):\n" "    pass\n"
+                ),
+                hints=[
+                    "`tabla.shape` es una tupla `(filas, columnas)`.",
+                    "`tabla.size` es el total de elementos.",
+                    "Puedes desempaquetar: `f, c = tabla.shape`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "tabla 4x3",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert tamano(np.zeros((4, 3))) == (4, 3, 12)"
+                        ),
+                    },
+                    {
+                        "name": "una sola fila",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert tamano(np.ones((1, 7))) == (1, 7, 7)"
+                        ),
+                    },
+                    {
+                        "name": "devuelve tupla de enteros",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = tamano(np.zeros((2, 5)))\n"
+                            "assert isinstance(r, tuple) and all(int(v) == v for v in r)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
                 title="Pares hasta 20",
+                section_anchor="Crear arrays sin escribirlos a mano",
                 description="Crea un array con los pares del 0 al 20 inclusive.",
                 instructions=(
                     "Define `pares` como un array NumPy de los enteros pares desde 0 "
@@ -21277,54 +21709,759 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 ],
             ),
             ExerciseTemplate(
-                title="Centrar una matriz por columna",
-                description="Resta a cada columna su media para que cada columna quede con media cero.",
+                title="Una malla de puntos",
+                section_anchor="Crear arrays sin escribirlos a mano",
+                description=(
+                    "Usa linspace para partir un intervalo en puntos equiespaciados y calcula su paso."
+                ),
                 instructions=(
-                    "Implementa `centrar(matriz)` que recibe un array 2D y devuelve "
-                    "una matriz del mismo shape donde a cada columna se le resto su "
-                    "media. Usa broadcasting, no loops."
+                    "Implementa `malla(a, b, n)` que devuelve una tupla `(puntos, paso)`: `puntos` es un array con `n` puntos equiespaciados de `a` a `b`, **ambos incluidos**, y `paso` es la distancia entre dos puntos consecutivos, `(b - a) / (n - 1)`. Supón `n >= 2`."
                 ),
                 starter_code=(
-                    "import numpy as np\n\n"
-                    "def centrar(matriz: np.ndarray) -> np.ndarray:\n"
-                    "    # TODO: calcula la media por columna y restala usando broadcasting.\n"
+                    "import numpy as np\n" "\n" "def malla(a, b, n):\n" "    pass\n"
+                ),
+                hints=[
+                    "`np.linspace(a, b, n)` incluye los dos extremos.",
+                    "Con n puntos hay n - 1 espacios entre ellos.",
+                    "Puedes comprobar: `puntos[1] - puntos[0]` debe valer el paso.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "5 puntos en [0, 1]",
+                        "code": (
+                            "import numpy as np\n"
+                            "p, h = malla(0, 1, 5)\n"
+                            "assert np.allclose(p, [0, 0.25, 0.5, 0.75, 1]) and abs(h - 0.25) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "incluye ambos extremos",
+                        "code": (
+                            "p, h = malla(-2, 3, 11)\n"
+                            "assert p[0] == -2 and p[-1] == 3 and len(p) == 11"
+                        ),
+                    },
+                    {
+                        "name": "el paso coincide con la distancia entre puntos",
+                        "code": (
+                            "import numpy as np\n"
+                            "p, h = malla(1, 1.2, 3)\n"
+                            "assert np.allclose(np.diff(p), h)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Redondear notas como en el colegio",
+                section_anchor="dtype: un solo tipo por array",
+                description=(
+                    "Redondea al entero más cercano con los empates hacia arriba y devuelve enteros."
+                ),
+                instructions=(
+                    "Implementa `redondear_notas(notas)` que recibe un array de notas **no negativas** y devuelve un array de **enteros** (`dtype` entero) con cada nota redondeada al entero más cercano, enviando los empates hacia arriba: `2.5 -> 3`, `3.49 -> 3`, `4.5 -> 5`. Ten en cuenta que `np.round` no sirve para los empates."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def redondear_notas(notas):\n"
                     "    pass\n"
                 ),
                 hints=[
-                    "matriz.mean(axis=0) te da un vector con la media de cada columna.",
-                    "Restar ese vector a la matriz aprovecha broadcasting fila por fila.",
+                    "`np.round(2.5)` da `2.0`: redondeo al par.",
+                    "Sumar 0.5 y aplicar `np.floor` lleva los empates hacia arriba.",
+                    "Termina con `.astype(int)` para que el dtype sea entero.",
                 ],
                 difficulty="medium",
                 points=15,
                 hidden_tests=[
                     {
-                        "name": "preserva el shape original",
+                        "name": "empates hacia arriba",
                         "code": (
                             "import numpy as np\n"
-                            "m = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])\n"
-                            "assert centrar(m).shape == (3, 2)"
+                            "assert np.array_equal(redondear_notas(np.array([2.5, 4.5, 0.5])), [3, 5, 1])"
                         ),
                     },
                     {
-                        "name": "deja media cero por columna",
+                        "name": "no empates",
                         "code": (
                             "import numpy as np\n"
-                            "m = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])\n"
-                            "assert np.allclose(centrar(m).mean(axis=0), 0)"
+                            "assert np.array_equal(redondear_notas(np.array([3.49, 3.51, 0.2])), [3, 4, 0])"
                         ),
                     },
                     {
-                        "name": "matriz constante queda en ceros",
+                        "name": "dtype entero",
                         "code": (
                             "import numpy as np\n"
-                            "m = np.full((4, 3), 7.0)\n"
-                            "assert np.allclose(centrar(m), 0)"
+                            "assert np.issubdtype(redondear_notas(np.array([1.2, 2.8])).dtype, np.integer)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Las últimas evaluaciones",
+                section_anchor="Indexar y rebanar en 1D y 2D",
+                description=(
+                    "Extrae las últimas k columnas de una tabla con una rebanada."
+                ),
+                instructions=(
+                    "Implementa `ultimas(tabla, k)` que recibe un array 2D (filas = estudiantes, columnas = evaluaciones) y un entero `k >= 1`, y devuelve un array 2D con **todas las filas** y solo las **últimas `k` columnas**, en su orden original. Usa una rebanada, sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n" "\n" "def ultimas(tabla, k):\n" "    pass\n"
+                ),
+                hints=[
+                    "Todas las filas se escriben `:` en el primer eje.",
+                    "`-k:` en el segundo eje toma desde la k-ésima columna contando desde el final.",
+                    "El resultado debe seguir siendo 2D aunque k sea 1.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "dos últimas columnas",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.arange(12).reshape(3, 4)\n"
+                            "assert np.array_equal(ultimas(m, 2), [[2, 3], [6, 7], [10, 11]])"
+                        ),
+                    },
+                    {
+                        "name": "k = 1 sigue siendo 2D",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.arange(6).reshape(2, 3)\n"
+                            "r = ultimas(m, 1)\n"
+                            "assert r.shape == (2, 1) and np.array_equal(r, [[2], [5]])"
+                        ),
+                    },
+                    {
+                        "name": "k igual al número de columnas",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.arange(6).reshape(2, 3)\n"
+                            "assert np.array_equal(ultimas(m, 3), m)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Un trozo que no daña el original",
+                section_anchor="Vistas y copias",
+                description=("Devuelve los primeros k datos como copia independiente."),
+                instructions=(
+                    "Implementa `primeros(datos, k)` que devuelve un array con los primeros `k` elementos de `datos` (un array 1D). Debe ser una **copia**: si quien llama modifica el resultado, `datos` no puede cambiar."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def primeros(datos, k):\n"
+                    "    return datos[:k]   # ojo: esto es una vista\n"
+                ),
+                hints=[
+                    "`datos[:k]` comparte memoria con `datos`.",
+                    "`np.shares_memory(a, b)` te dice si comparten memoria.",
+                    "Agrega `.copy()` a la rebanada.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores correctos",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.array([5, 6, 7, 8])\n"
+                            "r = primeros(d, 2)\n"
+                            "assert np.array_equal(r, [5, 6])\n"
+                            "assert not np.shares_memory(d, r), 'el resultado debe ser una copia'"
+                        ),
+                    },
+                    {
+                        "name": "modificar el resultado no cambia el original",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.array([5, 6, 7, 8])\n"
+                            "r = primeros(d, 3)\n"
+                            "r[0] = -1\n"
+                            "assert d[0] == 5"
+                        ),
+                    },
+                    {
+                        "name": "no comparte memoria",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.arange(10)\n"
+                            "assert not np.shares_memory(d, primeros(d, 4))"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cuántos aprobaron",
+                section_anchor="Máscaras booleanas: filtrar con condiciones",
+                description=(
+                    "Cuenta aprobados y calcula su proporción con una máscara."
+                ),
+                instructions=(
+                    "En la escala colombiana de 0 a 5 se aprueba con nota **mayor o igual que 3.0**. Implementa `aprobados(notas, minima=3.0)` que recibe un array 1D de notas y devuelve una tupla `(cantidad, proporcion)`: cuántas notas son `>= minima` (entero) y qué fracción del total representan (número entre 0 y 1). Supón que `notas` no está vacío. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def aprobados(notas, minima=3.0):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "`notas >= minima` es la máscara.",
+                    "`.sum()` de la máscara cuenta los True.",
+                    "`.mean()` de la máscara es la proporción.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "caso básico",
+                        "code": (
+                            "import numpy as np\n"
+                            "c, p = aprobados(np.array([2.9, 3.0, 4.5, 1.0]))\n"
+                            "assert c == 2 and abs(p - 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "3.0 exacto aprueba",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert aprobados(np.array([3.0]))[0] == 1"
+                        ),
+                    },
+                    {
+                        "name": "nota mínima distinta",
+                        "code": (
+                            "import numpy as np\n"
+                            "c, p = aprobados(np.array([3.5, 3.9, 4.0, 4.1]), minima=4.0)\n"
+                            "assert c == 2 and abs(p - 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "nadie aprueba",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert aprobados(np.array([1.0, 2.0])) == (0, 0.0)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Los k días con más ventas",
+                section_anchor="Fancy indexing y ordenar: elegir posiciones",
+                description=(
+                    "Usa argsort y fancy indexing para encontrar los k mayores con sus etiquetas."
+                ),
+                instructions=(
+                    "Implementa `top_k(dias, ventas, k)` que recibe dos arrays 1D alineados (`dias[i]` es el nombre del día de `ventas[i]`) y devuelve una tupla `(nombres, valores)` con los `k` días de **mayores ventas**, ordenados de mayor a menor. Supón que no hay ventas repetidas y que `1 <= k <= len(ventas)`. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def top_k(dias, ventas, k):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "`np.argsort(ventas)` da las posiciones de menor a mayor.",
+                    "Invierte con `[::-1]` y toma `[:k]`.",
+                    "Usa esas mismas posiciones en `dias` y en `ventas`.",
+                ],
+                difficulty="hard",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "top 3",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.array(['lun', 'mar', 'mie', 'jue', 'vie'])\n"
+                            "v = np.array([120, 80, 95, 200, 150])\n"
+                            "n, x = top_k(d, v, 3)\n"
+                            "assert list(n) == ['jue', 'vie', 'lun'] and list(x) == [200, 150, 120]"
+                        ),
+                    },
+                    {
+                        "name": "k = 1 es el máximo",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.array(['a', 'b', 'c'])\n"
+                            "v = np.array([3.5, 9.1, 0.2])\n"
+                            "n, x = top_k(d, v, 1)\n"
+                            "assert list(n) == ['b'] and list(x) == [9.1]"
+                        ),
+                    },
+                    {
+                        "name": "k = n ordena todo de mayor a menor",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = np.array(['a', 'b', 'c'])\n"
+                            "v = np.array([2, 3, 1])\n"
+                            "n, x = top_k(d, v, 3)\n"
+                            "assert list(n) == ['b', 'a', 'c'] and list(x) == [3, 2, 1]"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="NumPy 2 · Operar con arrays: vectorización, agregaciones y broadcasting",
+        description="Operar con arrays enteros sin bucles, resumir por filas o columnas y combinar formas distintas.",
+        content=(
+            "## Por qué operar con arrays enteros\n"
+            "\n"
+            "En NumPy 1 aprendiste a crear un array y a elegir sus elementos. Ahora toca\n"
+            "**calcular** con ellos: convertir unidades, resumir una columna, comparar a cada\n"
+            "estudiante con el promedio del curso o poner todas las variables en la misma\n"
+            "escala antes de entrenar un modelo.\n"
+            "\n"
+            "La idea que atraviesa toda la lección es una sola: escribe la operación para el\n"
+            "array completo y deja que NumPy la aplique a cada elemento. Así el código se\n"
+            "parece a la fórmula matemática y no a un bucle.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "celsius = np.array([18.0, 24.5, 31.2, 27.0])\n"
+            "fahrenheit = celsius * 9 / 5 + 32      # la fórmula, tal cual, para los cuatro\n"
+            "print(fahrenheit)\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[64.4  76.1  88.16 80.6 ]\n"
+            "```\n"
+            "\n"
+            "## Operaciones elemento a elemento\n"
+            "\n"
+            "Entre dos arrays **de la misma forma**, `+`, `-`, `*`, `/`, `**` y las\n"
+            "comparaciones operan posición por posición: el elemento `i` del resultado sale\n"
+            "de los elementos `i` de cada array. Con un número (un escalar), el número se\n"
+            "aplica a todos los elementos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "precio = np.array([3000, 4500, 2500])        # precio por unidad\n"
+            "cantidad = np.array([2, 1, 4])               # unidades vendidas\n"
+            "print(precio * cantidad)                     # ingreso por producto\n"
+            "print((precio * cantidad).sum())             # ingreso total\n"
+            "print(precio > 2800)                         # comparación posición por posición\n"
+            "print(cantidad ** 2)                         # potencia de cada elemento\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[ 6000  4500 10000]\n"
+            "20500\n"
+            "[ True  True False]\n"
+            "[ 4  1 16]\n"
+            "```\n"
+            "\n"
+            "Ojo: `*` entre arrays **no** es el producto de matrices del álgebra lineal; es\n"
+            "el producto elemento a elemento (en matemáticas, producto de Hadamard). El\n"
+            "producto matricial se escribe `@` y lo verás en NumPy 3.\n"
+            "\n"
+            "Si las formas no coinciden y no se pueden ajustar (lo verás en *Broadcasting*),\n"
+            "NumPy no adivina: lanza `ValueError`.\n"
+            "\n"
+            "**Práctica 1 · Índice de masa corporal.** Calcula el IMC de varias personas a la vez, elemento a elemento.\n"
+            "\n"
+            "## Funciones universales (ufuncs)\n"
+            "\n"
+            "Una **función universal** (*ufunc*) es una función de NumPy que se aplica\n"
+            "elemento a elemento: `np.sqrt`, `np.exp`, `np.log` (logaritmo natural),\n"
+            "`np.abs`, `np.round`, entre muchas otras. Hay ufuncs de dos argumentos, como\n"
+            "`np.maximum(a, b)`, que en cada posición se queda con el mayor de los dos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([1.0, 4.0, 9.0])\n"
+            "print(np.sqrt(x))                  # raíz cuadrada de cada elemento\n"
+            "print(np.log(np.exp(x)))           # exp y log natural son inversas\n"
+            "print(np.abs(np.array([-3, 2, -1])))\n"
+            "print(np.maximum(np.array([-2, 5, -1, 3]), 0))   # el mayor entre cada valor y 0\n"
+            "print(np.clip(np.array([-1.5, 0.3, 2.7]), 0, 1)) # recorta al intervalo [0, 1]\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[1. 2. 3.]\n"
+            "[1. 4. 9.]\n"
+            "[3 2 1]\n"
+            "[0 5 0 3]\n"
+            "[0.  0.3 1. ]\n"
+            "```\n"
+            "\n"
+            "Fuera del dominio de la función matemática, NumPy no detiene el programa:\n"
+            "devuelve un valor especial y muestra una advertencia. `np.log(0)` da `-inf`\n"
+            "(menos infinito) y `np.log(-1)` o `np.sqrt(-1)` dan `nan` (*not a number*). Por\n"
+            "eso, antes de aplicar un logaritmo a una columna de datos, revisa que no tenga\n"
+            "ceros ni negativos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "with np.errstate(divide='ignore', invalid='ignore'):   # silencia la advertencia\n"
+            "    print(np.log(np.array([1.0, 0.0, -1.0])))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[  0. -inf  nan]\n"
+            "```\n"
+            "\n"
+            "La función `np.maximum(x, 0)` tiene nombre propio en redes neuronales: es la\n"
+            "activación **ReLU**, `ReLU(x) = max(x, 0)`. La vas a usar en el track de\n"
+            "Deep Learning.\n"
+            "\n"
+            "**Práctica 2 · ReLU sin loops.** Aplica una máscara booleana para poner en cero los valores negativos.\n"
+            "\n"
+            "## Agregaciones: resumir con un número\n"
+            "\n"
+            "Una **agregación** reduce muchos valores a uno: `sum`, `mean` (media), `min`,\n"
+            "`max`, `argmin` y `argmax` (la **posición** del mínimo y del máximo), `var`\n"
+            "(varianza) y `std` (desviación estándar).\n"
+            "\n"
+            "Para la varianza hay dos definiciones y conviene saber cuál usa cada\n"
+            "herramienta. Con datos x₁, …, xₙ y media x̄:\n"
+            "\n"
+            "- varianza **poblacional**: σ² = (1/n) · Σ (xᵢ − x̄)²;\n"
+            "- varianza **muestral**: s² = (1/(n − 1)) · Σ (xᵢ − x̄)².\n"
+            "\n"
+            "La muestral divide entre n − 1 porque, cuando los datos son una muestra, así\n"
+            "se obtiene un estimador **insesgado** de la varianza de la población. En NumPy\n"
+            "lo controla el parámetro `ddof` (*delta degrees of freedom*): el divisor es\n"
+            "`n - ddof`. **NumPy usa `ddof=0` por defecto; pandas usa `ddof=1`.**\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "x = np.array([2, 4, 4, 4, 5, 5, 7, 9])\n"
+            "print(x.sum(), x.mean(), x.min(), x.max())\n"
+            "print(x.argmax())              # posición del máximo (el 9 está en la posición 7)\n"
+            "print(x.var())                 # poblacional: divide entre n = 8\n"
+            "print(x.var(ddof=1))           # muestral: divide entre n - 1 = 7\n"
+            "print(x.std(), x.std(ddof=1))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "40 5.0 2 9\n"
+            "7\n"
+            "4.0\n"
+            "4.571428571428571\n"
+            "2.0 2.138089935299395\n"
+            "```\n"
+            "\n"
+            "Comprobación a mano: la media es 40/8 = 5 y la suma de los cuadrados de las\n"
+            "desviaciones es 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32. Entre 8 da 4.0; entre 7\n"
+            "da 32/7 = 4.5714... La desviación estándar es la raíz cuadrada de la varianza:\n"
+            "√4 = 2 y √(32/7) ≈ 2.138.\n"
+            "\n"
+            "Con datos grandes la diferencia es pequeña, pero con pocos datos se nota. Lo\n"
+            "importante es que NumPy y pandas den lo mismo cuando comparas resultados: usa\n"
+            "el mismo `ddof` en los dos.\n"
+            "\n"
+            "**Práctica 3 · Desviación estándar muestral.** Calcula la desviación estándar muestral, la que usa pandas.\n"
+            "\n"
+            "## El parámetro axis: agregar por filas o por columnas\n"
+            "\n"
+            "En una tabla 2D casi nunca quieres un solo número para toda la tabla: quieres\n"
+            "el promedio **de cada columna** (cada variable) o **de cada fila** (cada\n"
+            "observación). Eso lo decide `axis`:\n"
+            "\n"
+            "- `axis=0` recorre las filas hacia abajo y deja **un resultado por columna**;\n"
+            "- `axis=1` recorre las columnas hacia la derecha y deja **un resultado por fila**.\n"
+            "\n"
+            "Una forma de recordarlo: el eje que indicas es el que **desaparece**. Una tabla\n"
+            "de forma `(4, 3)` agregada con `axis=0` da forma `(3,)`; con `axis=1` da `(4,)`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "# 4 estudiantes (filas) x 3 evaluaciones (columnas)\n"
+            "notas = np.array([[3.5, 4.0, 2.8],\n"
+            "                  [4.6, 3.9, 4.2],\n"
+            "                  [2.0, 3.1, 3.6],\n"
+            "                  [4.9, 4.4, 5.0]])\n"
+            "print(notas.mean(axis=0))      # promedio de cada evaluacion\n"
+            "print(notas.mean(axis=1))      # promedio de cada estudiante\n"
+            "print(notas.mean())            # sin axis: un solo número para toda la tabla\n"
+            "print(notas.max(axis=0))       # mejor nota de cada evaluacion\n"
+            "print(notas.argmax(axis=0))    # que estudiante la saco\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[3.75 3.85 3.9 ]\n"
+            "[3.43333333 4.23333333 2.9        4.76666667]\n"
+            "3.8333333333333335\n"
+            "[4.9 4.4 5. ]\n"
+            "[3 3 3]\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Promedios del curso.** Usa axis para promediar por estudiante y por evaluación.\n"
+            "\n"
+            "## Broadcasting: operar arrays de formas distintas\n"
+            "\n"
+            "*Broadcasting* es la regla con la que NumPy opera arrays de formas distintas\n"
+            "sin copiar datos. Se comparan las formas **de derecha a izquierda**, dimensión\n"
+            "por dimensión, y dos dimensiones son compatibles si:\n"
+            "\n"
+            "1. son iguales, o\n"
+            "2. una de las dos es 1.\n"
+            "\n"
+            "Si a un array le faltan dimensiones, se le agregan unos a la izquierda. La\n"
+            'dimensión del resultado es la mayor de las dos; una dimensión 1 se "estira"\n'
+            "repitiendo sus valores. Si en alguna posición no se cumple ninguna de las dos\n"
+            "condiciones, la operación da `ValueError`.\n"
+            "\n"
+            "Ejemplos con una tabla `(4, 3)`:\n"
+            "\n"
+            "- con `(3,)`: se completa a `(1, 3)`; compatible, resultado `(4, 3)`. El vector\n"
+            "  se aplica **a cada fila**.\n"
+            "- con `(4, 1)`: compatible, resultado `(4, 3)`. La columna se aplica **a cada\n"
+            "  columna**.\n"
+            "- con `(4,)`: se completa a `(1, 4)`; 3 y 4 no son iguales ni 1: **error**.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "notas = np.array([[3.5, 4.0, 2.8],\n"
+            "                  [4.6, 3.9, 4.2],\n"
+            "                  [2.0, 3.1, 3.6],\n"
+            "                  [4.9, 4.4, 5.0]])\n"
+            "pesos = np.array([0.3, 0.3, 0.4])        # forma (3,): un peso por evaluacion\n"
+            "ponderadas = notas * pesos               # (4, 3) * (3,) -> (4, 3)\n"
+            "print(ponderadas.sum(axis=1))            # nota definitiva de cada estudiante\n"
+            "media_col = notas.mean(axis=0)           # forma (3,)\n"
+            "print(notas - media_col)                 # cuanto se aleja cada nota de su promedio\n"
+            "try:\n"
+            "    notas + np.array([1, 2, 3, 4])       # (4, 3) con (4,): incompatibles\n"
+            "except ValueError:\n"
+            "    print('ValueError: formas incompatibles')\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[3.37 4.23 2.97 4.79]\n"
+            "[[-0.25  0.15 -1.1 ]\n"
+            " [ 0.85  0.05  0.3 ]\n"
+            " [-1.75 -0.75 -0.3 ]\n"
+            " [ 1.15  0.55  1.1 ]]\n"
+            "ValueError: formas incompatibles\n"
+            "```\n"
+            "\n"
+            "Comprobación de la primera definitiva: 0.3 · 3.5 + 0.3 · 4.0 + 0.4 · 2.8 =\n"
+            "1.05 + 1.20 + 1.12 = 3.37. Restar el promedio de cada columna se llama\n"
+            "**centrar** los datos: después, cada columna tiene media 0.\n"
+            "\n"
+            "**Práctica 5 · Centrar una matriz por columna.** Resta a cada columna su media para que cada columna quede con media cero.\n"
+            "\n"
+            "## Cambiar la forma: reshape, ravel, transpose y newaxis\n"
+            "\n"
+            "A veces los datos llegan con la forma equivocada para la operación que quieres.\n"
+            "Estas herramientas cambian la forma **sin cambiar los datos**:\n"
+            "\n"
+            "- `a.reshape(filas, columnas)`: reorganiza los elementos, leyendo fila por fila.\n"
+            "  El total no puede cambiar; un `-1` le pide a NumPy que calcule esa dimensión.\n"
+            "- `a.ravel()`: aplana a 1D.\n"
+            "- `a.T`: la transpuesta (las filas pasan a ser columnas).\n"
+            "- `a[:, np.newaxis]`: convierte un vector `(n,)` en una columna `(n, 1)`. Es lo\n"
+            "  que necesitas para que el broadcasting actúe **por filas**.\n"
+            "- `keepdims=True` en una agregación conserva el eje agregado con tamaño 1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "a = np.arange(6)\n"
+            "m = a.reshape(2, 3)\n"
+            "print(m)\n"
+            "print(a.reshape(3, -1).shape)    # -1: NumPy calcula que son 2 columnas\n"
+            "print(m.T)\n"
+            "print(m.ravel())\n"
+            "media_fila = m.mean(axis=1)                  # forma (2,)\n"
+            "print(media_fila[:, np.newaxis].shape)       # (2, 1): una columna\n"
+            "print(m - m.mean(axis=1, keepdims=True))     # centra cada FILA\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[[0 1 2]\n"
+            " [3 4 5]]\n"
+            "(3, 2)\n"
+            "[[0 3]\n"
+            " [1 4]\n"
+            " [2 5]]\n"
+            "[0 1 2 3 4 5]\n"
+            "(2, 1)\n"
+            "[[-1.  0.  1.]\n"
+            " [-1.  0.  1.]]\n"
+            "```\n"
+            "\n"
+            "Fíjate en la última línea: `m.mean(axis=1)` tiene forma `(2,)` y, como vimos,\n"
+            "`(2, 3)` con `(2,)` es incompatible. Con `keepdims=True` (o con `np.newaxis`)\n"
+            "la media queda como columna `(2, 1)` y el broadcasting la resta a cada fila.\n"
+            "\n"
+            "**Práctica 6 · Centrar cada estudiante.** Resta a cada fila su propia media usando newaxis o keepdims.\n"
+            "\n"
+            "## Estandarizar: todas las variables en la misma escala\n"
+            "\n"
+            "Muchos modelos (k vecinos, SVM, redes, regresión con regularización) son\n"
+            "sensibles a la escala: una variable en pesos y otra en metros pesan distinto\n"
+            "solo por sus unidades. **Estandarizar** una columna es restarle su media y\n"
+            "dividir entre su desviación estándar:\n"
+            "\n"
+            "zᵢ = (xᵢ − x̄) / σ\n"
+            "\n"
+            "Después, cada columna tiene media 0 y desviación estándar 1, y sus valores se\n"
+            'leen como "cuántas desviaciones estándar está por encima o por debajo de la\n'
+            'media". `StandardScaler` de scikit-learn hace exactamente esto con la desviación\n'
+            "**poblacional** (`ddof=0`).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "# columnas: ingreso mensual (miles de pesos) y edad (anios)\n"
+            "X = np.array([[2500.0, 23.0],\n"
+            "              [4000.0, 35.0],\n"
+            "              [1800.0, 41.0],\n"
+            "              [6200.0, 29.0]])\n"
+            "Z = (X - X.mean(axis=0)) / X.std(axis=0)\n"
+            "print(np.round(Z, 3))\n"
+            "print(np.round(Z.mean(axis=0), 10))   # media 0 en cada columna\n"
+            "print(Z.std(axis=0))                  # desviación 1 en cada columna\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[[-0.667 -1.342]\n"
+            " [ 0.222  0.447]\n"
+            " [-1.083  1.342]\n"
+            " [ 1.527 -0.447]]\n"
+            "[ 0. -0.]\n"
+            "[1. 1.]\n"
+            "```\n"
+            "\n"
+            "El `-0.` que ves es un cero con signo: el resultado es del orden de 10⁻¹⁷ por\n"
+            "redondeo binario, negativo, y al redondear queda `-0.`. Para comparar con cero,\n"
+            "usa `np.allclose(Z.mean(axis=0), 0)` en vez de `==`.\n"
+            "\n"
+            "En un proyecto de ML, la media y la desviación se calculan **solo con los datos\n"
+            "de entrenamiento** y se aplican después a los de prueba; si las calculas con\n"
+            'todo el dataset, el modelo "ve" información del test (fuga de datos).\n'
+            "\n"
+            "**Práctica 7 · Estandarizar columnas.** Pon cada columna en media 0 y desviación 1, como StandardScaler.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar `axis`.** `notas.mean()` da un solo número para toda la tabla. Si\n"
+            "  querías una media por columna, es `axis=0`; por fila, `axis=1`.\n"
+            "- **Mezclar `ddof` entre herramientas.** `np.std(x)` divide entre n y\n"
+            "  `pd.Series(x).std()` entre n − 1. Si comparas resultados, fija el mismo\n"
+            "  `ddof`.\n"
+            "- **Confundir `*` con `@`.** `A * B` multiplica elemento a elemento; el\n"
+            "  producto de matrices es `A @ B`.\n"
+            "- **Restar la media de cada fila sin `keepdims`.** `m - m.mean(axis=1)` da\n"
+            "  `ValueError` o, si la tabla es cuadrada, no avisa y le resta a la columna `j`\n"
+            "  la media de la fila `j`: un resultado equivocado. Usa\n"
+            "  `m.mean(axis=1, keepdims=True)`.\n"
+            "- **Aplicar `np.log` a datos con ceros o negativos.** Da `-inf` o `nan` y el\n"
+            "  error aparece mucho después. Revisa el mínimo de la columna antes.\n"
+            "- **Comparar decimales con `==`.** Por el redondeo binario, `0.1 + 0.2 == 0.3`\n"
+            "  es `False`. Usa `np.isclose` o `np.allclose`.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Entre arrays de la misma forma, `+ - * / **` y las comparaciones operan\n"
+            "  elemento a elemento; con un escalar, se aplica a todos.\n"
+            "- Las ufuncs (`np.sqrt`, `np.exp`, `np.log`, `np.abs`, `np.maximum`,\n"
+            "  `np.clip`) se aplican a cada elemento; fuera de su dominio dan `inf` o `nan`.\n"
+            "- Agregaciones: `sum`, `mean`, `min`, `max`, `argmin`, `argmax`, `var`, `std`.\n"
+            "  El divisor de `var` y `std` es `n − ddof`: NumPy usa 0, pandas usa 1.\n"
+            "- `axis=0` deja un resultado por columna; `axis=1`, uno por fila.\n"
+            "- Broadcasting: se comparan las formas de derecha a izquierda; cada par de\n"
+            "  dimensiones debe ser igual o tener un 1.\n"
+            "- `reshape`, `ravel`, `.T`, `np.newaxis` y `keepdims=True` ajustan la forma.\n"
+            "- Estandarizar: `(X - X.mean(axis=0)) / X.std(axis=0)`, con parámetros\n"
+            "  calculados solo en entrenamiento.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Documentación oficial de NumPy: *Broadcasting* y *Universal functions\n"
+            "  (ufunc)* en la guía de usuario, y la referencia de `numpy.std` (parámetro\n"
+            "  `ddof`).\n"
+            "- McKinney, W. (2022). *Python for Data Analysis* (3.ª ed.). O'Reilly.\n"
+            "  Capítulo 4, NumPy Basics, y apéndice A, Advanced NumPy (broadcasting).\n"
+            "- VanderPlas, J. (2016). *Python Data Science Handbook*. O'Reilly.\n"
+            "  Capítulo 2, secciones de ufuncs, agregaciones y broadcasting.\n"
+        ),
+        difficulty="intermediate",
+        category="numpy",
+        order=12,
+        track="track-2",
+        estimated_duration=60,
+        prerequisites_titles=["NumPy 1 · El ndarray: crear, inspeccionar e indexar"],
+        exercises=[
+            ExerciseTemplate(
+                title="Índice de masa corporal",
+                section_anchor="Operaciones elemento a elemento",
+                description=(
+                    "Calcula el IMC de varias personas a la vez, elemento a elemento."
+                ),
+                instructions=(
+                    "El índice de masa corporal es `IMC = peso / estatura²`, con el peso en kilogramos y la estatura en metros. Implementa `imc(peso, estatura)` que recibe dos arrays 1D de la misma longitud y devuelve un array con el IMC de cada persona, **redondeado a 1 decimal** con `np.round(..., 1)`. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def imc(peso, estatura):\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "`estatura ** 2` eleva al cuadrado cada estatura.",
+                    "Dividir dos arrays de la misma forma divide posición por posición.",
+                    "Redondea al final con `np.round(resultado, 1)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "dos personas",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = imc(np.array([70.0, 90.0]), np.array([1.75, 1.80]))\n"
+                            "assert np.allclose(r, [22.9, 27.8])"
+                        ),
+                    },
+                    {
+                        "name": "devuelve un array del mismo tamaño",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = imc(np.array([50.0, 60.0, 80.0]), np.array([1.6, 1.7, 1.9]))\n"
+                            "assert isinstance(r, np.ndarray) and r.shape == (3,)"
+                        ),
+                    },
+                    {
+                        "name": "redondeo a un decimal",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = imc(np.array([64.0]), np.array([1.6]))\n"
+                            "assert r[0] == 25.0"
                         ),
                     },
                 ],
             ),
             ExerciseTemplate(
                 title="ReLU sin loops",
+                section_anchor="Funciones universales (ufuncs)",
                 description="Aplica una máscara booleana para poner en cero los valores negativos.",
                 instructions=(
                     "Implementa `relu(arr)` que recibe un array NumPy de cualquier "
@@ -21381,6 +22518,1031 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "out = relu(x)\n"
                             "assert isinstance(out, np.ndarray), 'relu tiene que devolver un array'\n"
                             "assert np.array_equal(x, original), 'relu modifico el array de entrada'"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Desviación estándar muestral",
+                section_anchor="Agregaciones: resumir con un número",
+                description=(
+                    "Calcula la desviación estándar muestral, la que usa pandas."
+                ),
+                instructions=(
+                    "Implementa `desviacion_muestral(x)` que recibe un array 1D con al menos dos datos y devuelve su desviación estándar **muestral** (divisor n − 1), como un número `float`. Debe coincidir con lo que devuelve pandas con `Series.std()`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def desviacion_muestral(x):\n"
+                    "    return float(np.std(x))   # ojo: revisa el divisor\n"
+                ),
+                hints=[
+                    "`np.std(x)` divide entre n.",
+                    "El parámetro `ddof` cambia el divisor a n − ddof.",
+                    "Con `ddof=1` el divisor es n − 1.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert abs(desviacion_muestral(np.array([2, 4, 4, 4, 5, 5, 7, 9])) - (32/7) ** 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con la fórmula",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([1.5, 3.0, 2.0, 8.5, 4.0])\n"
+                            "m = x.mean()\n"
+                            "esperado = (((x - m) ** 2).sum() / (len(x) - 1)) ** 0.5\n"
+                            "assert abs(desviacion_muestral(x) - esperado) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "dos datos",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert abs(desviacion_muestral(np.array([0.0, 2.0])) - 2 ** 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "devuelve float",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = desviacion_muestral(np.array([1.0, 2.0, 3.0]))\n"
+                            "assert isinstance(r, float) and abs(r - 1.0) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Promedios del curso",
+                section_anchor="El parámetro axis: agregar por filas o por columnas",
+                description=(
+                    "Usa axis para promediar por estudiante y por evaluación."
+                ),
+                instructions=(
+                    "Implementa `promedios(notas)` que recibe un array 2D (filas = estudiantes, columnas = evaluaciones) y devuelve una tupla `(por_estudiante, por_evaluacion)`: el array con el promedio de cada fila y el array con el promedio de cada columna. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n" "\n" "def promedios(notas):\n" "    pass\n"
+                ),
+                hints=[
+                    "Un resultado por fila: `axis=1`.",
+                    "Un resultado por columna: `axis=0`.",
+                    "El eje que indicas es el que desaparece.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "tabla 2x3",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.array([[1.0, 2.0, 3.0], [3.0, 4.0, 5.0]])\n"
+                            "e, v = promedios(m)\n"
+                            "assert np.allclose(e, [2.0, 4.0]) and np.allclose(v, [2.0, 3.0, 4.0])"
+                        ),
+                    },
+                    {
+                        "name": "formas correctas",
+                        "code": (
+                            "import numpy as np\n"
+                            "e, v = promedios(np.ones((5, 2)))\n"
+                            "assert e.shape == (5,) and v.shape == (2,)"
+                        ),
+                    },
+                    {
+                        "name": "tabla de la lección",
+                        "code": (
+                            "import numpy as np\n"
+                            "n = np.array([[3.5, 4.0, 2.8], [4.6, 3.9, 4.2], [2.0, 3.1, 3.6], [4.9, 4.4, 5.0]])\n"
+                            "e, v = promedios(n)\n"
+                            "assert np.allclose(v, [3.75, 3.85, 3.9]) and abs(e[3] - 14.3 / 3) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Centrar una matriz por columna",
+                section_anchor="Broadcasting: operar arrays de formas distintas",
+                description="Resta a cada columna su media para que cada columna quede con media cero.",
+                instructions=(
+                    "Implementa `centrar(matriz)` que recibe un array 2D y devuelve "
+                    "una matriz del mismo shape donde a cada columna se le resto su "
+                    "media. Usa broadcasting, no loops."
+                ),
+                starter_code=(
+                    "import numpy as np\n\n"
+                    "def centrar(matriz: np.ndarray) -> np.ndarray:\n"
+                    "    # TODO: calcula la media por columna y restala usando broadcasting.\n"
+                    "    pass\n"
+                ),
+                hints=[
+                    "matriz.mean(axis=0) te da un vector con la media de cada columna.",
+                    "Restar ese vector a la matriz aprovecha broadcasting fila por fila.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "preserva el shape original",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])\n"
+                            "assert centrar(m).shape == (3, 2)"
+                        ),
+                    },
+                    {
+                        "name": "deja media cero por columna",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])\n"
+                            "assert np.allclose(centrar(m).mean(axis=0), 0)"
+                        ),
+                    },
+                    {
+                        "name": "matriz constante queda en ceros",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.full((4, 3), 7.0)\n"
+                            "assert np.allclose(centrar(m), 0)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Centrar cada estudiante",
+                section_anchor="Cambiar la forma: reshape, ravel, transpose y newaxis",
+                description=(
+                    "Resta a cada fila su propia media usando newaxis o keepdims."
+                ),
+                instructions=(
+                    "Implementa `centrar_filas(m)` que recibe un array 2D y devuelve un array de la misma forma donde a cada **fila** se le restó su media, de modo que cada fila quede con media 0. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def centrar_filas(m):\n"
+                    "    return m - m.mean(axis=1)   # falla: (filas, columnas) con (filas,)\n"
+                ),
+                hints=[
+                    "`m.mean(axis=1)` tiene forma `(filas,)`.",
+                    "Conviértela en columna con `[:, np.newaxis]` o usa `keepdims=True`.",
+                    "Comprueba: `resultado.mean(axis=1)` debe dar ceros.",
+                ],
+                difficulty="hard",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "cada fila con media cero",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.array([[1.0, 2.0, 6.0], [10.0, 20.0, 30.0], [0.0, 0.0, 3.0]])\n"
+                            "assert np.allclose(centrar_filas(m).mean(axis=1), 0)"
+                        ),
+                    },
+                    {
+                        "name": "valores exactos",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.arange(6.0).reshape(2, 3)\n"
+                            "assert np.allclose(centrar_filas(m), [[-1, 0, 1], [-1, 0, 1]])"
+                        ),
+                    },
+                    {
+                        "name": "tabla no cuadrada de 4 filas",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.arange(8.0).reshape(4, 2)\n"
+                            "r = centrar_filas(m)\n"
+                            "assert r.shape == (4, 2) and np.allclose(r, [[-0.5, 0.5]] * 4)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Estandarizar columnas",
+                section_anchor="Estandarizar: todas las variables en la misma escala",
+                description=(
+                    "Pon cada columna en media 0 y desviación 1, como StandardScaler."
+                ),
+                instructions=(
+                    "Implementa `estandarizar(X)` que recibe un array 2D sin columnas constantes y devuelve el array estandarizado por columna: a cada columna se le resta su media y se divide entre su desviación estándar **poblacional** (`ddof=0`), como `StandardScaler` de scikit-learn. Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estandarizar(X):\n"
+                    "    return X - X.mean(axis=0)   # falta dividir\n"
+                ),
+                hints=[
+                    "Media por columna: `X.mean(axis=0)`.",
+                    "Desviación por columna: `X.std(axis=0)` (ya es ddof=0).",
+                    "Las dos operaciones usan broadcasting con la tabla.",
+                ],
+                difficulty="hard",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "media 0 por columna",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[1.0, 10.0], [2.0, 30.0], [6.0, 20.0]])\n"
+                            "Z = estandarizar(X)\n"
+                            "assert np.allclose(Z.mean(axis=0), 0)\n"
+                            "assert np.allclose(Z.std(axis=0), 1), 'falta dejar la desviación en 1'"
+                        ),
+                    },
+                    {
+                        "name": "desviación poblacional 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[1.0, 10.0], [2.0, 30.0], [6.0, 20.0]])\n"
+                            "assert np.allclose(estandarizar(X).std(axis=0), 1)"
+                        ),
+                    },
+                    {
+                        "name": "valores exactos",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[0.0], [4.0]])\n"
+                            "assert np.allclose(estandarizar(X), [[-1.0], [1.0]])"
+                        ),
+                    },
+                    {
+                        "name": "misma forma",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.arange(12.0).reshape(4, 3) ** 2\n"
+                            "Z = estandarizar(X)\n"
+                            "assert Z.shape == (4, 3)\n"
+                            "assert np.allclose(Z.std(axis=0), 1), 'falta dejar la desviación en 1'"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="NumPy 3 · Aleatoriedad reproducible y álgebra lineal",
+        description="Simular con semilla, dividir datos en entrenamiento y prueba, y usar producto de matrices, sistemas y mínimos cuadrados.",
+        content=(
+            "## Por qué aleatoriedad y álgebra lineal\n"
+            "\n"
+            "Dos herramientas sostienen casi todo el machine learning. La primera es el\n"
+            "**azar controlado**: dividir datos en entrenamiento y prueba, simular para\n"
+            "estimar probabilidades, inicializar los pesos de una red. La segunda es el\n"
+            "**álgebra lineal**: un modelo lineal predice con un producto matriz por vector,\n"
+            "y ajustar una recta a unos datos es resolver un problema de mínimos cuadrados.\n"
+            "\n"
+            "En esta lección usas las dos con NumPy, y cada resultado lo puedes comprobar\n"
+            "a mano o con una fórmula exacta.\n"
+            "\n"
+            "## Un generador aleatorio reproducible\n"
+            "\n"
+            "En NumPy moderno los números aleatorios salen de un **generador**, que se crea\n"
+            "con `np.random.default_rng(semilla)`. La **semilla** es un entero que fija la\n"
+            "secuencia: con la misma semilla obtienes los mismos números, y eso es lo que\n"
+            "permite repetir un experimento y que otra persona obtenga tus resultados.\n"
+            "\n"
+            "- `rng.random(n)`: n números en el intervalo [0, 1).\n"
+            "- `rng.integers(a, b, size=n)`: n enteros de `a` hasta **antes** de `b`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(42)\n"
+            "print(rng.integers(1, 7, size=10))    # diez lanzamientos de un dado\n"
+            "a = np.random.default_rng(7).random(3)\n"
+            "b = np.random.default_rng(7).random(3)\n"
+            "print(np.array_equal(a, b))           # misma semilla, mismos números\n"
+            "c = np.random.default_rng(8).random(3)\n"
+            "print(np.array_equal(a, c))           # otra semilla, otros números\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[1 5 4 3 3 6 1 5 2 1]\n"
+            "True\n"
+            "False\n"
+            "```\n"
+            "\n"
+            "Dos detalles. Primero, `integers(1, 7)` excluye el 7, igual que `range`: los\n"
+            "valores posibles son 1 a 6. Segundo, la política de NumPy solo garantiza la\n"
+            "misma secuencia con la misma semilla, el mismo código, la misma instalación de\n"
+            "NumPy y la misma máquina. En otra versión o en otro equipo (por ejemplo, el\n"
+            "navegador de esta plataforma) los números pueden salir distintos de los que ves\n"
+            "aquí; lo que no cambia es que la misma semilla repite la secuencia en tu equipo.\n"
+            "En un informe, anota la semilla y la versión de NumPy.\n"
+            "\n"
+            "Vas a ver en código antiguo `np.random.seed(42)` y `np.random.rand(...)`. Es la\n"
+            "interfaz anterior; para código nuevo, la documentación de NumPy recomienda\n"
+            "`default_rng`. Los números aleatorios que ves en las salidas de esta lección son\n"
+            "los de la prueba hecha al escribirla; los tuyos pueden diferir.\n"
+            "\n"
+            "**Práctica 1 · Simular un dado.** Simula lanzamientos reproducibles de un dado con un generador con semilla.\n"
+            "\n"
+            "## Distribuciones y ley de los grandes números\n"
+            "\n"
+            "El generador también produce muestras de distribuciones clásicas:\n"
+            "\n"
+            "- `rng.uniform(a, b, size)`: uniforme en [a, b).\n"
+            "- `rng.normal(mu, sigma, size)`: normal con media μ y desviación σ.\n"
+            "- `rng.binomial(n, p, size)`: número de éxitos en n ensayos independientes con\n"
+            "  probabilidad p cada uno. Su media es n·p y su varianza n·p·(1 − p).\n"
+            "\n"
+            "La **ley de los grandes números** dice que el promedio de muchas observaciones\n"
+            "independientes se acerca al valor esperado. Por eso una simulación grande sirve\n"
+            "para estimar una probabilidad: la proporción de veces que ocurre el evento se\n"
+            "acerca a su probabilidad. El error típico de esa estimación es\n"
+            "√(p(1 − p)/N): con 100 veces más simulaciones, el error se divide entre 10.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from math import comb\n"
+            "\n"
+            "rng = np.random.default_rng(0)\n"
+            "alturas = rng.normal(170, 8, size=100_000)       # centimetros\n"
+            "print(round(alturas.mean(), 2), round(alturas.std(), 2))\n"
+            "\n"
+            "# P(al menos 8 aciertos en 10 preguntas, si cada una se acierta con p = 0.6)\n"
+            "x = rng.binomial(10, 0.6, size=200_000)\n"
+            "estimada = (x >= 8).mean()\n"
+            "exacta = sum(comb(10, k) * 0.6**k * 0.4**(10 - k) for k in range(8, 11))\n"
+            "print(round(estimada, 4), round(exacta, 4))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "169.99 8.0\n"
+            "0.1676 0.1673\n"
+            "```\n"
+            "\n"
+            "La media y la desviación de la muestra quedan muy cerca de 170 y 8. La\n"
+            "probabilidad simulada (0.1676) y la exacta (0.1673) difieren en 0.0003, menos\n"
+            "que el error típico √(0.1673 · 0.8327 / 200 000) ≈ 0.0008. La exacta\n"
+            "sale de la fórmula binomial: P(X = k) = C(10, k) · 0.6ᵏ · 0.4¹⁰⁻ᵏ, sumada para\n"
+            "k = 8, 9 y 10.\n"
+            "\n"
+            "**Práctica 2 · Probabilidad por simulación.** Estima con una simulación binomial la probabilidad de obtener al menos k éxitos.\n"
+            "\n"
+            "## Muestrear y barajar: dividir en entrenamiento y prueba\n"
+            "\n"
+            "Para evaluar un modelo con honestidad se separa una parte de los datos que el\n"
+            "modelo no ve al entrenar. La forma básica es **barajar** las posiciones y\n"
+            "cortar:\n"
+            "\n"
+            "- `rng.permutation(n)`: las posiciones `0, …, n − 1` en orden aleatorio.\n"
+            "- `rng.choice(a, size, replace=False)`: elegir `size` elementos sin repetir\n"
+            "  (`replace=True` permite repetir, como en el bootstrap).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(3)\n"
+            "orden = rng.permutation(10)\n"
+            "print(orden)\n"
+            "print(sorted(orden) == list(range(10)))   # es una permutación: están todas\n"
+            "test, train = orden[:3], orden[3:]        # 30 % para prueba\n"
+            "print(len(train), len(test), np.intersect1d(train, test).size)\n"
+            "print(rng.choice(np.array(['a', 'b', 'c']), size=5, replace=True))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[9 6 0 2 1 4 7 5 3 8]\n"
+            "True\n"
+            "7 3 0\n"
+            "['b' 'b' 'b' 'a' 'a']\n"
+            "```\n"
+            "\n"
+            "`np.intersect1d(train, test)` devuelve los elementos comunes: que tenga tamaño\n"
+            "0 confirma que ningún dato está en los dos grupos. scikit-learn hace esto mismo\n"
+            "con `train_test_split`, que vas a usar en el track de ML.\n"
+            "\n"
+            "**Práctica 3 · Dividir en entrenamiento y prueba.** Baraja las posiciones con una semilla y sepáralas en dos grupos sin repetir.\n"
+            "\n"
+            "## Producto punto y producto de matrices\n"
+            "\n"
+            "El **producto punto** de dos vectores de la misma longitud es la suma de los\n"
+            "productos de sus componentes: u · v = u₁v₁ + u₂v₂ + … + uₙvₙ. El **producto de\n"
+            "matrices** `A @ B` está definido cuando el número de columnas de `A` es igual al\n"
+            "número de filas de `B`: una matriz `(m, n)` por una `(n, p)` da `(m, p)`, y cada\n"
+            "elemento del resultado es el producto punto de una fila de `A` con una columna\n"
+            "de `B`.\n"
+            "\n"
+            "Así predice un **modelo lineal**: si cada fila de `X` es una observación y `w`\n"
+            "tiene un peso por variable, `X @ w + b` da una predicción por fila.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "u = np.array([1, 2, 3])\n"
+            "v = np.array([4, 5, 6])\n"
+            "print(u @ v)                    # 1*4 + 2*5 + 3*6\n"
+            "A = np.array([[1, 2], [3, 4], [5, 6]])   # (3, 2)\n"
+            "B = np.array([[1, 0], [2, 1]])           # (2, 2)\n"
+            "print(A @ B)                    # (3, 2) @ (2, 2) -> (3, 2)\n"
+            "print(A * 2)                    # esto NO es producto de matrices\n"
+            "X = np.array([[50.0, 2.0], [80.0, 3.0]]) # area (m2) y habitaciones\n"
+            "w = np.array([1.5, 10.0])                # millones por m2 y por habitacion\n"
+            "print(X @ w + 20.0)                      # precio estimado de cada casa\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "32\n"
+            "[[ 5  2]\n"
+            " [11  4]\n"
+            " [17  6]]\n"
+            "[[ 2  4]\n"
+            " [ 6  8]\n"
+            " [10 12]]\n"
+            "[115. 170.]\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Predicciones de un modelo lineal.** Calcula X @ w + b para obtener una predicción por fila.\n"
+            "\n"
+            "## Resolver sistemas de ecuaciones lineales\n"
+            "\n"
+            "Un sistema de ecuaciones lineales se escribe A x = b, con `A` la matriz de\n"
+            "coeficientes. Si `A` es cuadrada e **invertible** (determinante distinto de 0),\n"
+            "la solución es única y `np.linalg.solve(A, b)` la calcula. Es más precisa y\n"
+            "más rápida que calcular la inversa y multiplicar (`np.linalg.inv(A) @ b`).\n"
+            "Si `A` no es invertible, `solve` lanza `np.linalg.LinAlgError`.\n"
+            "\n"
+            "Ejemplo: en una cafetería, 3 cafés y 2 pandebonos cuestan 11 500 pesos, y 1 café\n"
+            "y 4 pandebonos cuestan 9 500. ¿Cuánto cuesta cada uno?\n"
+            "\n"
+            "3c + 2p = 11 500\n"
+            "1c + 4p = 9 500\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "A = np.array([[3.0, 2.0],\n"
+            "              [1.0, 4.0]])\n"
+            "b = np.array([11500.0, 9500.0])\n"
+            "x = np.linalg.solve(A, b)\n"
+            "print(x)                          # [cafe, pandebono]\n"
+            "print(np.allclose(A @ x, b))      # comprobacion: A x = b\n"
+            "print(round(np.linalg.det(A), 6)) # 3*4 - 2*1 = 10, distinto de 0\n"
+            "try:\n"
+            "    np.linalg.solve(np.array([[1.0, 2.0], [2.0, 4.0]]), np.array([1.0, 2.0]))\n"
+            "except np.linalg.LinAlgError:\n"
+            "    print('matriz singular: no hay solucion unica')\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[2700. 1700.]\n"
+            "True\n"
+            "10.0\n"
+            "matriz singular: no hay solucion unica\n"
+            "```\n"
+            "\n"
+            "Comprobación a mano: de la segunda ecuación, c = 9 500 − 4p; al sustituir en la\n"
+            "primera, 28 500 − 12p + 2p = 11 500, así que p = 1 700 y c = 2 700. En la\n"
+            "matriz singular, la segunda fila es el doble de la primera: las dos ecuaciones\n"
+            "dicen lo mismo y hay infinitas soluciones.\n"
+            "\n"
+            "**Práctica 5 · Precios a partir de dos compras.** Plantea y resuelve un sistema lineal con np.linalg.solve.\n"
+            "\n"
+            "## Normas y distancias\n"
+            "\n"
+            "La **norma euclidiana** de un vector es su longitud: ‖v‖ = √(v₁² + … + vₙ²).\n"
+            "La **distancia** entre dos puntos es la norma de su diferencia, ‖a − b‖. Con\n"
+            "`np.linalg.norm(M, axis=1)` calculas la norma de cada fila a la vez, que es lo\n"
+            "que necesitas para medir la distancia de un punto a muchos (la base del\n"
+            "algoritmo de k vecinos más cercanos).\n"
+            "\n"
+            "La **similitud coseno** compara direcciones: cos θ = (u · v) / (‖u‖ ‖v‖). Vale\n"
+            "1 si los vectores apuntan igual, 0 si son perpendiculares y −1 si son opuestos;\n"
+            "se usa para comparar embeddings en el track de AI Engineering.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "print(np.linalg.norm(np.array([3.0, 4.0])))        # sqrt(9 + 16)\n"
+            "puntos = np.array([[0.0, 0.0], [1.0, 1.0], [4.0, 5.0], [2.0, -1.0]])\n"
+            "q = np.array([1.5, 0.5])\n"
+            "d = np.linalg.norm(puntos - q, axis=1)              # distancia de q a cada punto\n"
+            "print(np.round(d, 4))\n"
+            "print(d.argmin())                                   # el punto más cercano\n"
+            "u, v = np.array([1.0, 0.0]), np.array([1.0, 1.0])\n"
+            "print(round(u @ v / (np.linalg.norm(u) * np.linalg.norm(v)), 4))   # cos 45 grados\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "5.0\n"
+            "[1.5811 0.7071 5.1478 1.5811]\n"
+            "1\n"
+            "0.7071\n"
+            "```\n"
+            "\n"
+            "`argmin` es la versión de `argmax` para el mínimo: devuelve la posición, no el\n"
+            "valor. Comprobación del coseno: cos 45° = √2 / 2 ≈ 0.7071.\n"
+            "\n"
+            "**Práctica 6 · El vecino más cercano.** Encuentra el punto más cercano a una consulta con normas por fila y argmin.\n"
+            "\n"
+            "## Mínimos cuadrados: ajustar una recta\n"
+            "\n"
+            "Si los puntos (xᵢ, yᵢ) no caen exactamente sobre una recta, buscamos la recta\n"
+            "y = a + b x que **minimiza la suma de los cuadrados de los residuos**,\n"
+            "Σ (yᵢ − a − b xᵢ)². Escrito con matrices: con X la matriz cuyas filas son\n"
+            "(1, xᵢ), se busca el vector (a, b) que minimiza ‖y − X (a, b)‖².\n"
+            "\n"
+            "`np.linalg.lstsq(X, y, rcond=None)` resuelve ese problema. Para una sola variable, la\n"
+            "solución tiene fórmula cerrada: b = cov(x, y) / var(x) y a = ȳ − b x̄. Las dos\n"
+            "vías deben dar lo mismo.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "horas = np.array([1.0, 2.0, 3.0, 4.0, 5.0])     # horas de estudio\n"
+            "nota = np.array([2.1, 2.9, 3.2, 4.1, 4.6])      # nota del examen (0 a 5)\n"
+            "X = np.column_stack([np.ones_like(horas), horas])   # columnas: 1 y x\n"
+            "(a, b), *_ = np.linalg.lstsq(X, nota, rcond=None)\n"
+            "print(round(a, 4), round(b, 4))\n"
+            "b_formula = np.cov(horas, nota)[0, 1] / horas.var(ddof=1)\n"
+            "a_formula = nota.mean() - b_formula * horas.mean()\n"
+            "print(round(a_formula, 4), round(b_formula, 4))     # la formula cerrada coincide\n"
+            "print(round(a + b * 6, 2))                           # prediccion para 6 horas\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "1.52 0.62\n"
+            "1.52 0.62\n"
+            "5.24\n"
+            "```\n"
+            "\n"
+            "`np.column_stack` junta vectores como columnas; la columna de unos es la que\n"
+            "permite estimar el intercepto `a`. En la fórmula, `np.cov` usa `ddof=1` por\n"
+            "defecto, así que la varianza también va con `ddof=1`: el cociente no depende de\n"
+            "`ddof` siempre que sea el mismo arriba y abajo.\n"
+            "\n"
+            "Comprobación a mano: x̄ = 3, ȳ = 3.38, Σ(xᵢ − x̄)(yᵢ − ȳ) = 6.2 y\n"
+            "Σ(xᵢ − x̄)² = 10, así que b = 0.62 y a = 3.38 − 0.62 · 3 = 1.52.\n"
+            "\n"
+            "Ojo con la predicción para 6 horas: 5.24 es **imposible** en una escala de 0 a\n"
+            "5. Las 6 horas están fuera del rango observado (1 a 5): es una\n"
+            "**extrapolación**, y la recta no sabe que la nota tiene un máximo.\n"
+            "\n"
+            "**Práctica 7 · Ajustar una recta.** Encuentra el intercepto y la pendiente de mínimos cuadrados con lstsq.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar `integers(1, 6)` para un dado.** El extremo superior se excluye: nunca\n"
+            "  sale el 6. Es `integers(1, 7)`.\n"
+            "- **Crear un generador nuevo dentro de un bucle con la misma semilla.** Cada\n"
+            "  vuelta repite los mismos números. Crea el generador una vez y reutilízalo.\n"
+            "- **Confiar en pocos datos simulados.** Con N = 1 000 el error típico de una\n"
+            "  proporción cercana a 0.5 es de casi 0.016: los decimales después del segundo\n"
+            "  son ruido.\n"
+            "- **Usar `*` en vez de `@`.** `A * B` es elemento a elemento; el producto de\n"
+            "  matrices es `A @ B`, y exige columnas de `A` = filas de `B`.\n"
+            "- **Resolver con la inversa.** `np.linalg.inv(A) @ b` es más lento y menos\n"
+            "  preciso que `np.linalg.solve(A, b)`.\n"
+            "- **Olvidar la columna de unos en mínimos cuadrados.** Sin ella la recta queda\n"
+            "  obligada a pasar por el origen (a = 0).\n"
+            "- **Extrapolar sin decirlo.** Una recta ajustada entre 1 y 5 horas no garantiza\n"
+            "  nada para 20 horas.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- `rng = np.random.default_rng(semilla)` crea un generador reproducible;\n"
+            "  `random`, `integers` (extremo superior excluido), `uniform`, `normal`,\n"
+            "  `binomial`, `permutation` y `choice` muestrean de él.\n"
+            "- Por la ley de los grandes números, una proporción simulada se acerca a la\n"
+            "  probabilidad; su error típico es √(p(1 − p)/N).\n"
+            "- Barajar con `permutation` y cortar separa entrenamiento y prueba sin\n"
+            "  repetir datos.\n"
+            "- `u @ v` es el producto punto; `A @ B`, el de matrices: `(m, n) @ (n, p) → (m, p)`.\n"
+            "  Un modelo lineal predice con `X @ w + b`.\n"
+            "- `np.linalg.solve(A, b)` resuelve A x = b si A es invertible; si no, lanza\n"
+            "  `LinAlgError`.\n"
+            "- `np.linalg.norm` mide longitudes y distancias; con `axis=1`, una por fila.\n"
+            "- `np.linalg.lstsq` ajusta mínimos cuadrados; con una variable coincide con\n"
+            "  b = cov(x, y) / var(x) y a = ȳ − b x̄.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Documentación oficial de NumPy: *Random Generator* (`numpy.random`) y\n"
+            "  *Linear algebra* (`numpy.linalg`), incluidas `solve`, `norm` y `lstsq`.\n"
+            "- Lay, D. C., Lay, S. R. y McDonald, J. J. (2016). *Álgebra lineal y sus\n"
+            "  aplicaciones* (5.ª ed.). Pearson. §2.1 (producto de matrices), §2.2 (inversa)\n"
+            "  y §6.5–6.6 (mínimos cuadrados y modelos lineales).\n"
+            "- Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). *Probabilidad y\n"
+            "  estadística para ingeniería y ciencias* (9.ª ed.). Pearson. §5.2\n"
+            "  (distribución binomial) y cap. 11 (regresión lineal simple).\n"
+            "- McKinney, W. (2022). *Python for Data Analysis* (3.ª ed.). O'Reilly.\n"
+            "  Capítulo 4 (generación de números aleatorios y álgebra lineal).\n"
+        ),
+        difficulty="intermediate",
+        category="numpy",
+        order=13,
+        track="track-2",
+        estimated_duration=60,
+        prerequisites_titles=[
+            "NumPy 2 · Operar con arrays: vectorización, agregaciones y broadcasting"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Simular un dado",
+                section_anchor="Un generador aleatorio reproducible",
+                description=(
+                    "Simula lanzamientos reproducibles de un dado con un generador con semilla."
+                ),
+                instructions=(
+                    "Implementa `lanzar_dado(n, semilla)` que devuelve un array con `n` lanzamientos de un dado de seis caras (enteros del 1 al 6), generados con `np.random.default_rng(semilla)`. Con la misma semilla debe devolver siempre lo mismo."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def lanzar_dado(n, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    return rng.integers(1, 6, size=n)   # revisa el extremo\n"
+                ),
+                hints=[
+                    "`rng.integers(a, b)` excluye `b`.",
+                    "Para incluir el 6, el extremo superior es 7.",
+                    "Crea el generador dentro de la función con la semilla recibida.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores entre 1 y 6",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = lanzar_dado(1000, 1)\n"
+                            "assert np.array_equal(np.unique(r), [1, 2, 3, 4, 5, 6])"
+                        ),
+                    },
+                    {
+                        "name": "aparece el 6",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert (lanzar_dado(1000, 3) == 6).any()"
+                        ),
+                    },
+                    {
+                        "name": "reproducible",
+                        "code": (
+                            "import numpy as np\n"
+                            "a = lanzar_dado(1000, 11)\n"
+                            "assert np.array_equal(a, lanzar_dado(1000, 11))\n"
+                            "assert a.max() == 6, 'en 1000 lanzamientos debe salir algún 6'"
+                        ),
+                    },
+                    {
+                        "name": "media cercana a 3.5",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert abs(lanzar_dado(100_000, 5).mean() - 3.5) < 0.05"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad por simulación",
+                section_anchor="Distribuciones y ley de los grandes números",
+                description=(
+                    "Estima con una simulación binomial la probabilidad de obtener al menos k éxitos."
+                ),
+                instructions=(
+                    "Implementa `prob_al_menos(k, n, p, repeticiones, semilla)` que estima por simulación la probabilidad de obtener **al menos** `k` éxitos en `n` ensayos con probabilidad `p`: genera `repeticiones` valores con `rng.binomial(n, p, size=repeticiones)` usando `np.random.default_rng(semilla)` y devuelve la proporción de valores `>= k` como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_al_menos(k, n, p, repeticiones, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    x = rng.binomial(n, p, size=repeticiones)\n"
+                    "    return float((x > k).mean())   # revisa la condicion\n"
+                ),
+                hints=[
+                    "`x >= k` es la máscara de 'al menos k'.",
+                    "La media de una máscara es una proporción.",
+                    "Convierte a `float` al final.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "cerca de la probabilidad exacta",
+                        "code": (
+                            "from math import comb\n"
+                            "p_ex = sum(comb(10, j) * 0.6**j * 0.4**(10 - j) for j in range(8, 11))\n"
+                            "r = prob_al_menos(8, 10, 0.6, 200_000, 1)\n"
+                            "assert abs(r - p_ex) < 0.005"
+                        ),
+                    },
+                    {
+                        "name": "al menos 0 éxitos es seguro",
+                        "code": ("assert prob_al_menos(0, 5, 0.3, 1000, 2) == 1.0"),
+                    },
+                    {
+                        "name": "más de n éxitos es imposible",
+                        "code": (
+                            "assert prob_al_menos(6, 5, 0.9, 1000, 2) == 0.0\n"
+                            "# Con p = 1 siempre hay 5 éxitos de 5: «al menos 5» es seguro.\n"
+                            "assert prob_al_menos(5, 5, 1.0, 1000, 2) == 1.0"
+                        ),
+                    },
+                    {
+                        "name": "al menos n éxitos con p = 0.5 y n = 3",
+                        "code": (
+                            "r = prob_al_menos(3, 3, 0.5, 200_000, 4)\n"
+                            "assert abs(r - 0.125) < 0.005"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Dividir en entrenamiento y prueba",
+                section_anchor="Muestrear y barajar: dividir en entrenamiento y prueba",
+                description=(
+                    "Baraja las posiciones con una semilla y sepáralas en dos grupos sin repetir."
+                ),
+                instructions=(
+                    "Implementa `dividir(n, frac_prueba, semilla)` que baraja las posiciones `0` a `n − 1` con `np.random.default_rng(semilla).permutation(n)` y devuelve una tupla `(entrenamiento, prueba)`: `prueba` son las primeras `int(n * frac_prueba)` posiciones barajadas y `entrenamiento` el resto."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def dividir(n, frac_prueba, semilla):\n"
+                    "    pos = np.arange(n)          # falta barajar\n"
+                    "    k = int(n * frac_prueba)\n"
+                    "    return pos[k:], pos[:k]\n"
+                ),
+                hints=[
+                    "`rng.permutation(n)` baraja 0..n−1.",
+                    "El tamaño de prueba es `int(n * frac_prueba)`.",
+                    "Con rebanadas: `[:k]` y `[k:]`.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "tamaños",
+                        "code": (
+                            "import numpy as np\n"
+                            "tr, te = dividir(100, 0.2, 0)\n"
+                            "assert len(tr) == 80 and len(te) == 20\n"
+                            "assert not np.array_equal(te, np.arange(20)), 'falta barajar'"
+                        ),
+                    },
+                    {
+                        "name": "sin elementos comunes y sin faltantes",
+                        "code": (
+                            "import numpy as np\n"
+                            "tr, te = dividir(50, 0.3, 1)\n"
+                            "assert np.intersect1d(tr, te).size == 0\n"
+                            "assert np.array_equal(np.sort(np.concatenate([tr, te])), np.arange(50))\n"
+                            "assert not np.array_equal(te, np.arange(15)), 'falta barajar'"
+                        ),
+                    },
+                    {
+                        "name": "está barajado",
+                        "code": (
+                            "import numpy as np\n"
+                            "tr, te = dividir(1000, 0.1, 2)\n"
+                            "assert not np.array_equal(te, np.arange(100))"
+                        ),
+                    },
+                    {
+                        "name": "reproducible",
+                        "code": (
+                            "import numpy as np\n"
+                            "a = dividir(30, 0.5, 9)\n"
+                            "b = dividir(30, 0.5, 9)\n"
+                            "assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])\n"
+                            "assert not np.array_equal(a[1], np.arange(15)), 'falta barajar'"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Predicciones de un modelo lineal",
+                section_anchor="Producto punto y producto de matrices",
+                description=("Calcula X @ w + b para obtener una predicción por fila."),
+                instructions=(
+                    "Implementa `predecir(X, w, b)` que recibe una matriz `X` de forma `(n, d)`, un vector de pesos `w` de forma `(d,)` y un intercepto `b` (número), y devuelve el vector de predicciones de forma `(n,)`: `X @ w + b`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def predecir(X, w, b):\n"
+                    "    return (X * w).sum() + b   # revisa la forma del resultado\n"
+                ),
+                hints=[
+                    "`X @ w` hace un producto punto por fila.",
+                    "La forma del resultado debe ser `(n,)`.",
+                    "El intercepto se suma a cada predicción por broadcasting.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "dos casas",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.array([[50.0, 2.0], [80.0, 3.0]])\n"
+                            "assert np.allclose(predecir(X, np.array([1.5, 10.0]), 20.0), [115.0, 170.0])"
+                        ),
+                    },
+                    {
+                        "name": "forma (n,)",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = predecir(np.ones((5, 3)), np.array([1.0, 2.0, 3.0]), 0.0)\n"
+                            "assert r.shape == (5,) and np.allclose(r, 6.0)"
+                        ),
+                    },
+                    {
+                        "name": "pesos cero dan el intercepto",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = predecir(np.random.default_rng(0).random((4, 2)), np.zeros(2), 7.5)\n"
+                            "assert np.shape(r) == (4,), 'debe haber una predicción por fila'\n"
+                            "assert np.allclose(r, 7.5)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Precios a partir de dos compras",
+                section_anchor="Resolver sistemas de ecuaciones lineales",
+                description=(
+                    "Plantea y resuelve un sistema lineal con np.linalg.solve."
+                ),
+                instructions=(
+                    "Implementa `precios(A, b)` que recibe una matriz cuadrada invertible `A` (cada fila es una compra y cada columna un producto, con las cantidades) y el vector `b` con el total pagado en cada compra, y devuelve el vector con el precio de cada producto. Usa `np.linalg.solve`."
+                ),
+                starter_code=(
+                    "import numpy as np\n" "\n" "def precios(A, b):\n" "    pass\n"
+                ),
+                hints=[
+                    "El sistema es A x = b.",
+                    "`np.linalg.solve(A, b)` devuelve x.",
+                    "Puedes comprobar con `np.allclose(A @ x, b)`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "café y pandebono",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = precios(np.array([[3.0, 2.0], [1.0, 4.0]]), np.array([11500.0, 9500.0]))\n"
+                            "assert np.allclose(x, [2700.0, 1700.0])"
+                        ),
+                    },
+                    {
+                        "name": "tres productos",
+                        "code": (
+                            "import numpy as np\n"
+                            "A = np.array([[1.0, 1.0, 1.0], [2.0, 1.0, 0.0], [0.0, 3.0, 1.0]])\n"
+                            "x_real = np.array([1000.0, 2500.0, 4000.0])\n"
+                            "assert np.allclose(precios(A, A @ x_real), x_real)"
+                        ),
+                    },
+                    {
+                        "name": "cumple A x = b",
+                        "code": (
+                            "import numpy as np\n"
+                            "A = np.array([[4.0, 1.0], [2.0, 3.0]])\n"
+                            "b = np.array([1.0, 2.0])\n"
+                            "assert np.allclose(A @ precios(A, b), b)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="El vecino más cercano",
+                section_anchor="Normas y distancias",
+                description=(
+                    "Encuentra el punto más cercano a una consulta con normas por fila y argmin."
+                ),
+                instructions=(
+                    "Implementa `mas_cercano(puntos, q)` que recibe una matriz `puntos` de forma `(n, d)` y un punto `q` de forma `(d,)`, y devuelve una tupla `(indice, distancia)`: la posición de la fila más cercana a `q` en distancia euclidiana (entero) y esa distancia (`float`). Sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def mas_cercano(puntos, q):\n"
+                    "    d = np.abs(puntos - q).sum(axis=1)   # esta no es la distancia euclidiana\n"
+                    "    i = int(d.argmin())\n"
+                    "    return i, float(d[i])\n"
+                ),
+                hints=[
+                    "`puntos - q` resta q a cada fila (broadcasting).",
+                    "`np.linalg.norm(..., axis=1)` da una distancia por fila.",
+                    "`argmin` da la posición de la menor.",
+                ],
+                difficulty="hard",
+                points=20,
+                hidden_tests=[
+                    {
+                        "name": "ejemplo de la lección",
+                        "code": (
+                            "import numpy as np\n"
+                            "pts = np.array([[0.0, 0.0], [1.0, 1.0], [4.0, 5.0], [2.0, -1.0]])\n"
+                            "i, d = mas_cercano(pts, np.array([1.5, 0.5]))\n"
+                            "assert i == 1 and abs(d - 0.5 ** 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "distancia euclidiana, no manhattan",
+                        "code": (
+                            "import numpy as np\n"
+                            "pts = np.array([[3.0, 0.0], [2.0, 2.0]])\n"
+                            "i, d = mas_cercano(pts, np.array([0.0, 0.0]))\n"
+                            "assert i == 1 and abs(d - 8 ** 0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "punto que coincide",
+                        "code": (
+                            "import numpy as np\n"
+                            "pts = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])\n"
+                            "assert mas_cercano(pts, np.array([4.0, 5.0, 6.0])) == (1, 0.0)\n"
+                            "i, d = mas_cercano(pts, np.array([4.0, 6.0, 7.0]))\n"
+                            "assert i == 1 and abs(d - 2 ** 0.5) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Ajustar una recta",
+                section_anchor="Mínimos cuadrados: ajustar una recta",
+                description=(
+                    "Encuentra el intercepto y la pendiente de mínimos cuadrados con lstsq."
+                ),
+                instructions=(
+                    "Implementa `ajustar_recta(x, y)` que recibe dos arrays 1D de la misma longitud (con al menos dos valores distintos de `x`) y devuelve una tupla `(a, b)` de `float` con el intercepto y la pendiente de la recta de mínimos cuadrados y = a + b x. Usa `np.column_stack` y `np.linalg.lstsq`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def ajustar_recta(x, y):\n"
+                    "    X = x[:, np.newaxis]           # falta la columna de unos\n"
+                    "    (b,), *_ = np.linalg.lstsq(X, y, rcond=None)\n"
+                    "    return 0.0, float(b)\n"
+                ),
+                hints=[
+                    "La matriz de diseño tiene una columna de unos y la columna x.",
+                    "`np.linalg.lstsq(X, y, rcond=None)` devuelve la solución como primer elemento.",
+                    "Comprueba con b = cov(x, y) / var(x).",
+                ],
+                difficulty="hard",
+                points=25,
+                hidden_tests=[
+                    {
+                        "name": "recta exacta",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([0.0, 1.0, 2.0, 3.0])\n"
+                            "a, b = ajustar_recta(x, 2.0 + 3.0 * x)\n"
+                            "assert abs(a - 2.0) < 1e-10 and abs(b - 3.0) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "coincide con la fórmula cerrada",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])\n"
+                            "y = np.array([2.1, 2.9, 3.2, 4.1, 4.6])\n"
+                            "b_f = np.cov(x, y)[0, 1] / x.var(ddof=1)\n"
+                            "a_f = y.mean() - b_f * x.mean()\n"
+                            "a, b = ajustar_recta(x, y)\n"
+                            "assert abs(a - a_f) < 1e-10 and abs(b - b_f) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "pendiente negativa",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.array([0.0, 2.0, 4.0])\n"
+                            "a, b = ajustar_recta(x, np.array([10.0, 7.0, 4.0]))\n"
+                            "assert abs(b + 1.5) < 1e-10 and abs(a - 10.0) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "devuelve floats",
+                        "code": (
+                            "import numpy as np\n"
+                            "r = ajustar_recta(np.array([0.0, 1.0]), np.array([1.0, 2.0]))\n"
+                            "assert all(isinstance(v, float) for v in r)\n"
+                            "assert np.allclose(r, (1.0, 1.0)), 'la recta es y = 1 + x'"
                         ),
                     },
                 ],
@@ -21476,10 +23638,10 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="pandas",
-        order=12,
+        order=14,
         track="track-2",
         estimated_duration=50,
-        prerequisites_titles=["NumPy esencial: arrays y broadcasting"],
+        prerequisites_titles=["NumPy 3 · Aleatoriedad reproducible y álgebra lineal"],
         exercises=[
             ExerciseTemplate(
                 title="Series desde diccionario",
@@ -21726,7 +23888,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="pandas",
-        order=13,
+        order=15,
         track="track-2",
         estimated_duration=50,
         prerequisites_titles=["Pandas esencial: Series, DataFrame e indexing"],
@@ -22009,7 +24171,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="pandas",
-        order=14,
+        order=16,
         track="track-2",
         estimated_duration=55,
         prerequisites_titles=["Pandas: groupby, agregaciones y pivot"],
@@ -22274,7 +24436,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="pandas",
-        order=15,
+        order=17,
         track="track-2",
         estimated_duration=55,
         prerequisites_titles=["Pandas: merge, join y fechas"],
@@ -22573,7 +24735,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="visualizacion",
-        order=16,
+        order=18,
         track="track-2",
         estimated_duration=50,
         prerequisites_titles=["Pandas: limpieza de datos y missing values"],
@@ -22880,7 +25042,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="visualizacion",
-        order=17,
+        order=19,
         track="track-2",
         estimated_duration=45,
         prerequisites_titles=["Visualización 1: matplotlib esencial"],
@@ -23187,7 +25349,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="eda",
-        order=18,
+        order=20,
         track="track-2",
         estimated_duration=55,
         prerequisites_titles=["Visualización 2: subplots, estilos y anotaciones"],
@@ -23497,7 +25659,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="eda",
-        order=19,
+        order=21,
         track="track-2",
         estimated_duration=55,
         prerequisites_titles=["EDA: exploración sistemática de un dataset"],
@@ -23790,7 +25952,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="estadistica",
-        order=20,
+        order=22,
         track="track-2",
         estimated_duration=50,
         prerequisites_titles=["EDA 2: feature engineering básico"],
@@ -24080,7 +26242,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="advanced",
         category="estadistica",
-        order=21,
+        order=23,
         track="track-2",
         estimated_duration=60,
         prerequisites_titles=["Estadística descriptiva: resumir un dataset"],
@@ -24501,7 +26663,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-fundamentos",
-        order=22,
+        order=24,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -25452,7 +27614,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-evaluacion",
-        order=23,
+        order=25,
         track="track-3",
         estimated_duration=50,
         prerequisites_titles=[
@@ -26131,7 +28293,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-features",
-        order=24,
+        order=26,
         track="track-3",
         estimated_duration=50,
         prerequisites_titles=[
@@ -26713,7 +28875,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-regresion",
-        order=25,
+        order=27,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -27318,7 +29480,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-arboles",
-        order=26,
+        order=28,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -27852,7 +30014,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-tuning",
-        order=27,
+        order=29,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -28364,7 +30526,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-clustering",
-        order=28,
+        order=30,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -28882,7 +31044,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-dim-reduction",
-        order=29,
+        order=31,
         track="track-3",
         estimated_duration=55,
         prerequisites_titles=[
@@ -29391,7 +31553,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-svm",
-        order=30,
+        order=32,
         track="track-3",
         estimated_duration=50,
         prerequisites_titles=[
@@ -29871,7 +32033,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-naive-bayes",
-        order=31,
+        order=33,
         track="track-3",
         estimated_duration=45,
         prerequisites_titles=[
@@ -30381,7 +32543,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ml-roc",
-        order=32,
+        order=34,
         track="track-3",
         estimated_duration=50,
         prerequisites_titles=[
@@ -30836,7 +32998,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="dl-fundamentos",
-        order=33,
+        order=35,
         track="track-4",
         estimated_duration=50,
         prerequisites_titles=[
@@ -31258,7 +33420,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="dl-fundamentos",
-        order=34,
+        order=36,
         track="track-4",
         estimated_duration=50,
         prerequisites_titles=[
@@ -31708,7 +33870,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="advanced",
         category="dl-fundamentos",
-        order=35,
+        order=37,
         track="track-4",
         estimated_duration=60,
         prerequisites_titles=[
@@ -32185,7 +34347,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="advanced",
         category="dl-fundamentos",
-        order=36,
+        order=38,
         track="track-4",
         estimated_duration=60,
         prerequisites_titles=[
@@ -32672,7 +34834,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="advanced",
         category="dl-fundamentos",
-        order=37,
+        order=39,
         track="track-4",
         estimated_duration=70,
         prerequisites_titles=[
@@ -33050,7 +35212,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=38,
+        order=40,
         track="track-5",
         estimated_duration=50,
         prerequisites_titles=[],
@@ -33295,7 +35457,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=39,
+        order=41,
         track="track-5",
         estimated_duration=50,
         prerequisites_titles=[
@@ -33553,7 +35715,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=40,
+        order=42,
         track="track-5",
         estimated_duration=55,
         prerequisites_titles=[
@@ -33909,7 +36071,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=41,
+        order=43,
         track="track-5",
         estimated_duration=70,
         prerequisites_titles=["AI 3 · Llamar a un LLM y armar un prompt RAG"],
@@ -34551,7 +36713,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=42,
+        order=44,
         track="track-5",
         estimated_duration=70,
         prerequisites_titles=["AI 4 · RAG de punta a punta"],
@@ -35160,7 +37322,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="ai-fundamentos",
-        order=43,
+        order=45,
         track="track-5",
         estimated_duration=65,
         prerequisites_titles=["AI 5 · Agentes que usan herramientas"],
@@ -35775,7 +37937,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="mlops",
-        order=44,
+        order=46,
         track="track-6",
         estimated_duration=60,
         prerequisites_titles=["AI 6 · Evaluar sistemas con LLM"],
@@ -36379,7 +38541,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="mlops",
-        order=45,
+        order=47,
         track="track-6",
         estimated_duration=65,
         prerequisites_titles=[
@@ -37083,7 +39245,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="mlops",
-        order=46,
+        order=48,
         track="track-6",
         estimated_duration=65,
         prerequisites_titles=[
@@ -37953,7 +40115,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="mlops",
-        order=47,
+        order=49,
         track="track-6",
         estimated_duration=65,
         prerequisites_titles=[
@@ -38731,7 +40893,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ),
         difficulty="intermediate",
         category="mlops",
-        order=48,
+        order=50,
         track="track-6",
         estimated_duration=65,
         prerequisites_titles=[
