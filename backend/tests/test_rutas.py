@@ -224,7 +224,7 @@ async def test_cambiar_de_ruta_no_toca_el_progreso(client, user_a):
     [
         ("logica-algoritmos", 37),
         ("python", 10),
-        ("analisis-datos", 11),
+        ("analisis-datos", 13),
         ("data-science", 16),
         ("ingenieria-ia", 11),
     ],
