@@ -7,6 +7,8 @@ import resaltarCodigo from './resaltado'
 // a un CDN, asi que no hay que tocar la CSP.
 import 'highlight.js/styles/github-dark.css'
 import MarkdownCodeBlock from './MarkdownCodeBlock'
+import DiagramaFlujo from './track0/DiagramaFlujo'
+import { leerDiagrama } from './track0/diagrama'
 
 // Solo imagenes propias, servidas desde public/lecciones/: el contenido no
 // hace que el navegador del alumno pida nada a otro sitio. `..` saldria de la
@@ -36,13 +38,25 @@ function Parrafo({
   return conImagen ? <div {...props} /> : <p {...props} />
 }
 
+// Un bloque ```diagrama lleva los datos de un diagrama de flujo. Si no se
+// pueden leer, se queda como bloque de texto.
+function Bloque(props: React.HTMLAttributes<HTMLPreElement> & { node?: Element }) {
+  const code = props.node?.children[0]
+  if (code?.type === 'element' && String(code.properties.className).includes('language-diagrama')) {
+    const texto = code.children[0]
+    const diagrama = texto?.type === 'text' ? leerDiagrama(texto.value) : null
+    if (diagrama) return <DiagramaFlujo diagrama={diagrama} />
+  }
+  return <MarkdownCodeBlock {...props} />
+}
+
 // Las tablas de markdown no traen scroll propio: al estrechar la columna
 // pueden desbordar la tarjeta y hacer que scrollee la pagina entera. Se
 // envuelven para que scrollee solo la tabla.
 const COMPONENTES = {
   img: Imagen,
   p: Parrafo,
-  pre: MarkdownCodeBlock,
+  pre: Bloque,
   table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="overflow-x-auto">
       <table {...props}>{children}</table>

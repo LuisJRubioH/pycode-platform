@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1100" width="980" height="1100" role="img" aria-labelledby="t-burbuja d-burbuja" font-family="Inter, system-ui, sans-serif">
+<title id="t-burbuja">Diagrama de flujo: ordenamiento por burbuja</title>
+<desc id="d-burbuja">Inicio. Leer v. Proceso: pasada toma 1. Decisión de las pasadas: ¿pasada es menor o igual que Longitud de v menos 1? Si es no: Escribir v y Fin. Si es sí: j toma 0. Decisión de las comparaciones: ¿j es menor o igual que Longitud de v menos 2? Si es no: pasada toma pasada más 1 y el flujo vuelve a la decisión de las pasadas. Si es sí: decisión ¿v en j es mayor que v en j más 1? Si es sí: se intercambian con temporal. Los dos caminos se unen; j toma j más 1 y el flujo vuelve a la decisión de las comparaciones.</desc>
+<defs><marker id="f-burbuja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--texto-suave, #4A564F)"/></marker></defs>
+<polyline points="330.0,62.0 330.0,90.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="330.0,140.0 330.0,175.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="330.0,225.0 330.0,280.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="330.0,380.0 330.0,425.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<text x="342" y="400" font-size="14" font-weight="600" fill="var(--texto, #17211C)">Sí</text>
+<polyline points="495.0,330.0 830.0,330.0 830.0,425.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<text x="515" y="320" font-size="14" font-weight="600" fill="var(--texto, #17211C)">No</text>
+<polyline points="330.0,475.0 330.0,525.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="330.0,625.0 330.0,670.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<text x="342" y="645" font-size="14" font-weight="600" fill="var(--texto, #17211C)">Sí</text>
+<polyline points="475.0,575.0 640.0,575.0 640.0,675.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<text x="500" y="565" font-size="14" font-weight="600" fill="var(--texto, #17211C)">No</text>
+<polyline points="330.0,760.0 330.0,798.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<text x="342" y="780" font-size="14" font-weight="600" fill="var(--texto, #17211C)">Sí</text>
+<polyline points="205.0,715.0 185.0,715.0 185.0,925.0 330.0,925.0 330.0,925.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8"/>
+<text x="200" y="705" font-size="14" font-weight="600" fill="var(--texto, #17211C)">No</text>
+<polyline points="330.0,882.0 330.0,950.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="330.0,1000.0 330.0,1020.0 150.0,1020.0 150.0,507.0 326.0,507.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="640.0,725.0 640.0,1065.0 40.0,1065.0 40.0,262.0 326.0,262.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<polyline points="830.0,475.0 830.0,508.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-burbuja)"/>
+<circle cx="330" cy="262" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<circle cx="330" cy="507" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<circle cx="330" cy="925" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<rect x="270.0" y="18.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="330" y="45" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Inicio</text>
+<polygon points="241.0,90.0 451.0,90.0 419.0,140.0 209.0,140.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="330" y="120" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Leer v</text>
+<rect x="220.0" y="175.0" width="220" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="330" y="205" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">pasada &lt;- 1</text>
+<polygon points="330,280.0 495.0,330 330,380.0 165.0,330" fill="var(--aviso-fondo, #FBEFD2)" stroke="var(--aviso, #8A5A00)" stroke-width="2"/>
+<text x="330" y="335" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">¿pasada &lt;= Longitud(v) - 1?</text>
+<rect x="220.0" y="425.0" width="220" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="330" y="455" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">j &lt;- 0</text>
+<polygon points="330,525.0 475.0,575 330,625.0 185.0,575" fill="var(--aviso-fondo, #FBEFD2)" stroke="var(--aviso, #8A5A00)" stroke-width="2"/>
+<text x="330" y="580" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">¿j &lt;= Longitud(v) - 2?</text>
+<polygon points="330,670.0 455.0,715 330,760.0 205.0,715" fill="var(--aviso-fondo, #FBEFD2)" stroke="var(--aviso, #8A5A00)" stroke-width="2"/>
+<text x="330" y="720" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">¿v[j] &gt; v[j + 1]?</text>
+<rect x="200.0" y="798.0" width="260" height="84" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="330" y="825" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">temporal &lt;- v[j]</text>
+<text x="330" y="845" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">v[j] &lt;- v[j + 1]</text>
+<text x="330" y="865" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">v[j + 1] &lt;- temporal</text>
+<rect x="220.0" y="950.0" width="220" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="330" y="980" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">j &lt;- j + 1</text>
+<rect x="525.0" y="675.0" width="230" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="640" y="705" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">pasada &lt;- pasada + 1</text>
+<polygon points="761.0,425.0 931.0,425.0 899.0,475.0 729.0,475.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="830" y="455" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Escribir v</text>
+<rect x="770.0" y="508.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="830" y="535" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Fin</text>
+</svg>

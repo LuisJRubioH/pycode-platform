@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-labelledby="t-euclides d-euclides" font-family="Inter, system-ui, sans-serif">
+<title id="t-euclides">Diagrama de flujo: algoritmo de Euclides</title>
+<desc id="d-euclides">Inicio. Leer m y n. Decisión: ¿n es mayor que 0? Si es sí: r toma m MOD n, m toma n, n toma r, y el flujo vuelve a la decisión. Si es no: Escribir m. Fin.</desc>
+<defs><marker id="f-euclides" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--texto-suave, #4A564F)"/></marker></defs>
+<polyline points="300.0,62.0 300.0,90.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<polyline points="300.0,140.0 300.0,180.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<polyline points="300.0,270.0 300.0,303.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<text x="310" y="290" font-size="14" font-weight="600" fill="var(--texto, #17211C)">Sí</text>
+<polyline points="400.0,225.0 570.0,225.0 570.0,395.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<text x="420" y="215" font-size="14" font-weight="600" fill="var(--texto, #17211C)">No</text>
+<polyline points="300.0,387.0 300.0,410.0 110.0,410.0 110.0,160.0 296.0,160.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<polyline points="570.0,445.0 570.0,478.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-euclides)"/>
+<circle cx="300" cy="160" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<rect x="240.0" y="18.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="300" y="45" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Inicio</text>
+<polygon points="211.0,90.0 421.0,90.0 389.0,140.0 179.0,140.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="300" y="120" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Leer m, n</text>
+<polygon points="300,180.0 400.0,225 300,270.0 200.0,225" fill="var(--aviso-fondo, #FBEFD2)" stroke="var(--aviso, #8A5A00)" stroke-width="2"/>
+<text x="300" y="230" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">¿n &gt; 0?</text>
+<rect x="190.0" y="303.0" width="220" height="84" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="300" y="330" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">r &lt;- m MOD n</text>
+<text x="300" y="350" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">m &lt;- n</text>
+<text x="300" y="370" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">n &lt;- r</text>
+<polygon points="496.0,395.0 676.0,395.0 644.0,445.0 464.0,445.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="570" y="425" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Escribir m</text>
+<rect x="510.0" y="478.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="570" y="505" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Fin</text>
+</svg>

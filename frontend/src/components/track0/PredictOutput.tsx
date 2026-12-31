@@ -1,4 +1,7 @@
 import React from 'react'
+import DatosIniciales from './DatosIniciales'
+import DiagramaFlujo from './DiagramaFlujo'
+import { esDiagrama } from './diagrama'
 import type { PropsTipo, SpecPredictOutput } from './tipos'
 
 /**
@@ -23,6 +26,8 @@ const PredictOutput: React.FC<PropsTipo<SpecPredictOutput>> = ({
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
+      {esDiagrama(spec.diagrama) && <DiagramaFlujo diagrama={spec.diagrama} />}
+      <DatosIniciales spec={spec} />
       {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
 
       <label className="block mt-3">

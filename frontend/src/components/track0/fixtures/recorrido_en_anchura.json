@@ -1,0 +1,260 @@
+{
+ "id": "recorrido_en_anchura",
+ "ancho": 860,
+ "alto": 1200,
+ "titulo": "Diagrama de flujo: recorrido en anchura con una cola",
+ "descripcion": "Inicio. Leer g y s. Proceso: visitado es un arreglo de Falso, visitado en s toma Verdadero, la cola empieza con s. Decisión: ¿la cola tiene elementos? Si es no: Fin. Si es sí: u toma QuitarPrimero de la cola; Escribir u; j toma 0. Decisión: ¿j es menor que la cantidad de vecinos de u? Si es no: el flujo vuelve a la decisión de la cola. Si es sí: decisión ¿el vecino j de u no está visitado? Si es sí: se marca como visitado y se agrega a la cola. Los dos caminos se unen, j aumenta en 1 y el flujo vuelve a la decisión de los vecinos.",
+ "nodos": {
+  "ini": {
+   "forma": "inicio",
+   "texto": "Inicio",
+   "x": 320,
+   "y": 40
+  },
+  "leer": {
+   "forma": "entrada",
+   "texto": "Leer g, s",
+   "x": 320,
+   "y": 115
+  },
+  "init": {
+   "forma": "proceso",
+   "texto": "visitado <- ArregloDe(Longitud(g), Falso)\nvisitado[s] <- Verdadero\ncola <- [s]",
+   "x": 320,
+   "y": 215,
+   "w": 380,
+   "h": 80
+  },
+  "d1": {
+   "forma": "decision",
+   "texto": "¿Longitud(cola) > 0?",
+   "x": 320,
+   "y": 350,
+   "w": 260,
+   "h": 86
+  },
+  "quitar": {
+   "forma": "proceso",
+   "texto": "u <- QuitarPrimero(cola)",
+   "x": 320,
+   "y": 465,
+   "w": 250
+  },
+  "esc": {
+   "forma": "salida",
+   "texto": "Escribir u",
+   "x": 320,
+   "y": 545,
+   "w": 160
+  },
+  "j0": {
+   "forma": "proceso",
+   "texto": "j <- 0",
+   "x": 320,
+   "y": 620
+  },
+  "d2": {
+   "forma": "decision",
+   "texto": "¿j < Longitud(g[u])?",
+   "x": 320,
+   "y": 735,
+   "w": 260,
+   "h": 86
+  },
+  "d3": {
+   "forma": "decision",
+   "texto": "¿NO visitado[g[u][j]]?",
+   "x": 320,
+   "y": 865,
+   "w": 280,
+   "h": 86
+  },
+  "marcar": {
+   "forma": "proceso",
+   "texto": "visitado[g[u][j]] <- Verdadero\nAgregar(cola, g[u][j])",
+   "x": 320,
+   "y": 985,
+   "w": 300,
+   "h": 64
+  },
+  "inc": {
+   "forma": "proceso",
+   "texto": "j <- j + 1",
+   "x": 320,
+   "y": 1100
+  },
+  "fin": {
+   "forma": "fin",
+   "texto": "Fin",
+   "x": 760,
+   "y": 440
+  }
+ },
+ "aristas": [
+  {
+   "de": "ini",
+   "a": "leer"
+  },
+  {
+   "de": "leer",
+   "a": "init"
+  },
+  {
+   "de": "init",
+   "a": "d1"
+  },
+  {
+   "de": "d1",
+   "a": "quitar",
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    332,
+    418
+   ]
+  },
+  {
+   "de": "d1",
+   "a": "fin",
+   "sale": "der",
+   "puntos": [
+    [
+     760,
+     350
+    ]
+   ],
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    480,
+    340
+   ]
+  },
+  {
+   "de": "quitar",
+   "a": "esc"
+  },
+  {
+   "de": "esc",
+   "a": "j0"
+  },
+  {
+   "de": "j0",
+   "a": "d2"
+  },
+  {
+   "de": "d2",
+   "a": "d3",
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    332,
+    805
+   ]
+  },
+  {
+   "de": "d2",
+   "a": "d1",
+   "sale": "izq",
+   "puntos": [
+    [
+     40,
+     735
+    ],
+    [
+     40,
+     290
+    ]
+   ],
+   "llega": [
+    316,
+    290
+   ],
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    160,
+    725
+   ]
+  },
+  {
+   "de": "d3",
+   "a": "marcar",
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    332,
+    935
+   ]
+  },
+  {
+   "de": "d3",
+   "a": "inc",
+   "sale": "der",
+   "puntos": [
+    [
+     540,
+     865
+    ],
+    [
+     540,
+     1050
+    ],
+    [
+     320,
+     1050
+    ]
+   ],
+   "llega": [
+    320,
+    1050
+   ],
+   "sin_flecha": true,
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    480,
+    855
+   ]
+  },
+  {
+   "de": "marcar",
+   "a": "inc"
+  },
+  {
+   "de": "inc",
+   "a": "d2",
+   "sale": "abajo",
+   "puntos": [
+    [
+     320,
+     1150
+    ],
+    [
+     640,
+     1150
+    ],
+    [
+     640,
+     675
+    ],
+    [
+     320,
+     675
+    ]
+   ],
+   "llega": [
+    324,
+    675
+   ]
+  }
+ ],
+ "uniones": [
+  [
+   320,
+   290
+  ],
+  [
+   320,
+   675
+  ],
+  [
+   320,
+   1050
+  ]
+ ]
+}

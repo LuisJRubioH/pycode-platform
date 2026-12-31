@@ -1,0 +1,196 @@
+{
+ "id": "funcion_mezclar",
+ "ancho": 900,
+ "alto": 720,
+ "titulo": "Diagrama de flujo de la función mezclar",
+ "descripcion": "Terminal de entrada: mezclar a y b. Proceso: r es un arreglo de Longitud de a más Longitud de b ceros; i, j y k toman 0. Decisión: ¿k es menor o igual que Longitud de r menos 1? Si es no: terminal Retornar r. Si es sí: decisión ¿j es mayor o igual que Longitud de b, o i es menor que Longitud de a y a en i es menor o igual que b en j? Si es sí: r en k toma a en i e i aumenta en 1. Si es no: r en k toma b en j y j aumenta en 1. Los dos caminos se unen, k aumenta en 1 y el flujo vuelve a la primera decisión.",
+ "nodos": {
+  "ini": {
+   "forma": "inicio",
+   "texto": "mezclar(a, b)",
+   "x": 360,
+   "y": 40
+  },
+  "prep": {
+   "forma": "proceso",
+   "texto": "r <- ArregloDe(Longitud(a) + Longitud(b), 0)\ni <- 0\nj <- 0\nk <- 0",
+   "x": 360,
+   "y": 140,
+   "w": 380,
+   "h": 96
+  },
+  "d1": {
+   "forma": "decision",
+   "texto": "¿k <= Longitud(r) - 1?",
+   "x": 360,
+   "y": 280,
+   "w": 290,
+   "h": 90
+  },
+  "d2": {
+   "forma": "decision",
+   "texto": "¿j >= Longitud(b) O\n(i < Longitud(a) Y a[i] <= b[j])?",
+   "x": 360,
+   "y": 410,
+   "w": 380,
+   "h": 110
+  },
+  "pa": {
+   "forma": "proceso",
+   "texto": "r[k] <- a[i]\ni <- i + 1",
+   "x": 120,
+   "y": 530,
+   "w": 170
+  },
+  "pb": {
+   "forma": "proceso",
+   "texto": "r[k] <- b[j]\nj <- j + 1",
+   "x": 640,
+   "y": 530,
+   "w": 170
+  },
+  "pk": {
+   "forma": "proceso",
+   "texto": "k <- k + 1",
+   "x": 360,
+   "y": 660,
+   "w": 150
+  },
+  "ret": {
+   "forma": "fin",
+   "texto": "Retornar r",
+   "x": 780,
+   "y": 280
+  }
+ },
+ "aristas": [
+  {
+   "de": "ini",
+   "a": "prep"
+  },
+  {
+   "de": "prep",
+   "a": "d1"
+  },
+  {
+   "de": "d1",
+   "a": "ret",
+   "sale": "der",
+   "entra": "izq",
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    560,
+    270
+   ]
+  },
+  {
+   "de": "d1",
+   "a": "d2",
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    372,
+    345
+   ]
+  },
+  {
+   "de": "d2",
+   "a": "pa",
+   "sale": "izq",
+   "puntos": [
+    [
+     120,
+     410
+    ]
+   ],
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    140,
+    400
+   ]
+  },
+  {
+   "de": "d2",
+   "a": "pb",
+   "sale": "der",
+   "puntos": [
+    [
+     640,
+     410
+    ]
+   ],
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    590,
+    400
+   ]
+  },
+  {
+   "de": "pa",
+   "a": "pk",
+   "sale": "abajo",
+   "puntos": [
+    [
+     120,
+     605
+    ],
+    [
+     360,
+     605
+    ]
+   ],
+   "llega": [
+    360,
+    605
+   ],
+   "sin_flecha": true
+  },
+  {
+   "de": "pb",
+   "a": "pk",
+   "sale": "abajo",
+   "puntos": [
+    [
+     640,
+     605
+    ],
+    [
+     360,
+     605
+    ]
+   ]
+  },
+  {
+   "de": "pk",
+   "a": "d1",
+   "sale": "der",
+   "puntos": [
+    [
+     870,
+     660
+    ],
+    [
+     870,
+     205
+    ],
+    [
+     360,
+     205
+    ]
+   ],
+   "llega": [
+    360,
+    235
+   ]
+  }
+ ],
+ "uniones": [
+  [
+   360,
+   605
+  ],
+  [
+   360,
+   205
+  ]
+ ]
+}
