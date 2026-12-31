@@ -1,6 +1,6 @@
 """
-Retos de estadistica descriptiva (tarea E1): 8 retos del curso 1 de la ruta
-Estadistica con Python.
+Retos de la ruta Estadistica con Python: 8 del curso 1, estadistica descriptiva
+(tarea E1), y 8 del curso 2, probabilidad (tarea E2).
 
 Como los curados, se completan pasando sus tests ocultos en el editor, y la
 `reference_solution` no sale nunca por la API.
@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.services.logica_retos import sincronizar_retos
 
 ESTADISTICA_SOURCE = "pycode-estadistica-descriptiva"
+PROBABILIDAD_SOURCE = "pycode-probabilidad"
 
 # Cada entrada lleva los campos de `coding_challenges` menos `source`.
 ESTADISTICA_RETOS: list[dict] = [
@@ -749,7 +750,565 @@ ESTADISTICA_RETOS: list[dict] = [
     },
 ]
 
+PROBABILIDAD_RETOS: list[dict] = [
+    {
+        "slug": "pycode-probabilidad-cumpleanos",
+        "title": "El problema del cumpleaños, exacto y simulado",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "medium",
+        "topic": "probabilidad",
+        "prompt": (
+            "En un grupo de n personas, ¿cuál es la probabilidad de que al menos dos cumplan\n"
+            "años el mismo día? Supón 365 días equiprobables e independientes entre personas\n"
+            "(sin años bisiestos).\n"
+            "\n"
+            "1. Escribe `prob_cumpleanos(n)` con la fórmula exacta por complemento:\n"
+            "   P(todos distintos) = (365/365)·(364/365)·...·((365 − n + 1)/365), así que\n"
+            "   P(al menos una coincidencia) = 1 − P(todos distintos). Para n > 365 la\n"
+            "   probabilidad es 1; para n ≤ 1, es 0.\n"
+            "2. Escribe `simular_cumpleanos(n, R, semilla)` que simule R grupos de n personas\n"
+            "   con `np.random.default_rng(semilla).integers(0, 365, size=(R, n))` y devuelva\n"
+            "   la tupla `(f, ee)`: la frecuencia de grupos con alguna coincidencia y su\n"
+            "   error estándar √(f(1 − f)/R).\n"
+            "\n"
+            "Con n = 23 la probabilidad ya pasa de 1/2.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def prob_cumpleanos(n):\n"
+            "    # TODO: producto de (365 - i)/365 para i = 0, ..., n - 1\n"
+            "    pass\n"
+            "\n"
+            "def simular_cumpleanos(n, R, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    dias = rng.integers(0, 365, size=(R, n))\n"
+            "    # TODO: ¿cuántas filas tienen algún día repetido?\n"
+            "    pass\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def prob_cumpleanos(n):\n"
+            "    if n <= 1:\n"
+            "        return 0.0\n"
+            "    if n > 365:\n"
+            "        return 1.0\n"
+            "    distintos = 1.0\n"
+            "    for i in range(n):\n"
+            "        distintos *= (365 - i) / 365\n"
+            "    return 1.0 - distintos\n"
+            "\n"
+            "def simular_cumpleanos(n, R, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    dias = np.sort(rng.integers(0, 365, size=(R, n)), axis=1)\n"
+            "    hay = np.any(dias[:, 1:] == dias[:, :-1], axis=1)\n"
+            "    f = hay.mean()\n"
+            "    return float(f), float(np.sqrt(f * (1 - f) / R))\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "valores exactos",
+                "code": (
+                    "import math\n"
+                    "assert abs(prob_cumpleanos(23) - 0.5072972343239854) < 1e-12\n"
+                    "assert prob_cumpleanos(1) == 0 and prob_cumpleanos(366) == 1\n"
+                ),
+            },
+            {
+                "name": "creciente en n",
+                "code": (
+                    "v = [prob_cumpleanos(n) for n in range(1, 80)]\n"
+                    "assert all(a <= b for a, b in zip(v, v[1:]))\n"
+                    "assert prob_cumpleanos(22) < 0.5 < prob_cumpleanos(23)\n"
+                ),
+            },
+            {
+                "name": "la simulación coincide con la fórmula",
+                "code": (
+                    "f, ee = simular_cumpleanos(23, 100_000, 7)\n"
+                    "assert abs(f - prob_cumpleanos(23)) < 4 * ee\n"
+                    "assert abs(ee - (f * (1 - f) / 100_000) ** 0.5) < 1e-12\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-monty-hall",
+        "title": "Monty Hall por simulación",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "medium",
+        "topic": "probabilidad",
+        "prompt": (
+            "Hay tres puertas: detrás de una hay un carro y detrás de las otras, cabras. Eliges\n"
+            "una puerta. El presentador, que sabe dónde está el carro, abre **siempre** otra\n"
+            "puerta que tiene una cabra (si puede elegir entre dos, elige al azar) y te ofrece\n"
+            "cambiar a la puerta que queda cerrada.\n"
+            "\n"
+            "Escribe `simular_monty_hall(R, cambiar, semilla)` que simule R juegos con\n"
+            "`np.random.default_rng(semilla)`, eligiendo al azar la puerta del carro y tu\n"
+            "primera elección, y devuelva la frecuencia de victorias si `cambiar` es True\n"
+            "(siempre cambias) o False (nunca cambias).\n"
+            "\n"
+            "La teoría dice 2/3 si cambias y 1/3 si no. Tu simulación debe modelar al\n"
+            "presentador: no basta con escribir 2/3.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def simular_monty_hall(R, cambiar, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    carro = rng.integers(0, 3, size=R)\n"
+            "    eleccion = rng.integers(0, 3, size=R)\n"
+            "    # TODO: la puerta que abre el presentador y la que queda para cambiar\n"
+            "    return float(np.mean(eleccion == carro))\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def simular_monty_hall(R, cambiar, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    carro = rng.integers(0, 3, size=R)\n"
+            "    eleccion = rng.integers(0, 3, size=R)\n"
+            "    abre = np.empty(R, dtype=int)\n"
+            "    for i in range(R):\n"
+            "        opciones = [d for d in range(3) if d != eleccion[i] and d != carro[i]]\n"
+            "        abre[i] = opciones[rng.integers(0, len(opciones))]\n"
+            "    if cambiar:\n"
+            "        final = 3 - eleccion - abre\n"
+            "    else:\n"
+            "        final = eleccion\n"
+            "    return float(np.mean(final == carro))\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "cambiar gana 2/3",
+                "code": (
+                    "R = 60_000\n"
+                    "f = simular_monty_hall(R, True, 1)\n"
+                    "assert abs(f - 2/3) < 4 * ((2/9) / R) ** 0.5\n"
+                ),
+            },
+            {
+                "name": "no cambiar gana 1/3 y cambiar 2/3",
+                "code": (
+                    "R = 60_000\n"
+                    "f = simular_monty_hall(R, False, 2)\n"
+                    "assert abs(f - 1/3) < 4 * ((2/9) / R) ** 0.5\n"
+                    "g = simular_monty_hall(R, True, 2)\n"
+                    "assert abs(g - 2/3) < 4 * ((2/9) / R) ** 0.5\n"
+                ),
+            },
+            {
+                "name": "las dos estrategias suman 1 con la misma semilla",
+                "code": (
+                    "assert abs(simular_monty_hall(5_000, True, 3) + simular_monty_hall(5_000, False, 3) - 1) < 1e-12\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-prueba-diagnostica",
+        "title": "Prueba diagnóstica y tasa base",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "easy",
+        "topic": "probabilidad",
+        "prompt": (
+            "Una prueba tiene sensibilidad P(+ | enfermo) y especificidad P(− | sano), y la\n"
+            "enfermedad tiene prevalencia P(enfermo).\n"
+            "\n"
+            "Escribe `valores_predictivos(prevalencia, sensibilidad, especificidad)` que\n"
+            "devuelva la tupla `(vpp, vpn)`:\n"
+            "\n"
+            "- valor predictivo positivo: P(enfermo | +);\n"
+            "- valor predictivo negativo: P(sano | −).\n"
+            "\n"
+            "Usa el teorema de Bayes. Si algún argumento no está en [0, 1], lanza\n"
+            "`ValueError`. La función debe funcionar con `Fraction` para dar resultados\n"
+            "exactos.\n"
+            "\n"
+            "Ejemplo: con prevalencia 0,001, sensibilidad 0,999 y especificidad 0,99, el VPP\n"
+            "es exactamente 1/11: de cada 11 positivos, solo 1 está enfermo.\n"
+        ),
+        "starter_code": (
+            "def valores_predictivos(prevalencia, sensibilidad, especificidad):\n"
+            "    # TODO: P(+) por probabilidad total y después Bayes\n"
+            "    return sensibilidad, especificidad\n"
+        ),
+        "reference_solution": (
+            "def valores_predictivos(prevalencia, sensibilidad, especificidad):\n"
+            "    for v in (prevalencia, sensibilidad, especificidad):\n"
+            "        if not 0 <= v <= 1:\n"
+            "            raise ValueError('los tres valores deben estar en [0, 1]')\n"
+            "    p_pos = sensibilidad * prevalencia + (1 - especificidad) * (1 - prevalencia)\n"
+            "    p_neg = 1 - p_pos\n"
+            "    vpp = sensibilidad * prevalencia / p_pos\n"
+            "    vpn = especificidad * (1 - prevalencia) / p_neg\n"
+            "    return vpp, vpn\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "ejemplo exacto",
+                "code": (
+                    "from fractions import Fraction as F\n"
+                    "vpp, vpn = valores_predictivos(F(1, 1000), F(999, 1000), F(99, 100))\n"
+                    "assert vpp == F(1, 11)\n"
+                    "assert vpn == F(99, 100) * F(999, 1000) / (1 - (F(999, 1000) * F(1, 1000) + F(1, 100) * F(999, 1000)))\n"
+                ),
+            },
+            {
+                "name": "prevalencia alta",
+                "code": (
+                    "vpp, vpn = valores_predictivos(0.3, 0.9, 0.8)\n"
+                    "assert abs(vpp - 0.27 / (0.27 + 0.14)) < 1e-12\n"
+                    "assert abs(vpn - 0.56 / (0.56 + 0.03)) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "valida los argumentos",
+                "code": (
+                    "try:\n"
+                    "    valores_predictivos(0.1, 1.2, 0.9)\n"
+                    "except ValueError:\n"
+                    "    pass\n"
+                    "else:\n"
+                    "    raise AssertionError('una sensibilidad de 1,2 no es una probabilidad')\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-pmf-binomial",
+        "title": "Función de masa binomial sin scipy",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "hard",
+        "topic": "probabilidad",
+        "prompt": (
+            "Escribe `pmf_binomial(k, n, p)` que devuelva P(X = k) para X ~ Bin(n, p) sin\n"
+            "usar scipy.\n"
+            "\n"
+            "La fórmula C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ es correcta, pero calculada directamente falla\n"
+            "con n grande: C(2000, 1000) tiene más de 600 cifras y no cabe en un número de\n"
+            "punto flotante (Python lanza `OverflowError` al convertirlo). Calcula en\n"
+            "escala logarítmica con `math.lgamma` (ln Γ(m + 1) = ln m!) y `math.log1p`, y\n"
+            "vuelve con `math.exp` al final.\n"
+            "\n"
+            "Casos borde: si k no es un entero entre 0 y n, la probabilidad es 0. Si p = 0\n"
+            "o p = 1, la masa está toda en k = 0 o k = n.\n"
+        ),
+        "starter_code": (
+            "from math import comb\n"
+            "\n"
+            "def pmf_binomial(k, n, p):\n"
+            "    return comb(n, k) * p ** k * (1 - p) ** (n - k)\n"
+        ),
+        "reference_solution": (
+            "import math\n"
+            "\n"
+            "def pmf_binomial(k, n, p):\n"
+            "    if k != int(k) or k < 0 or k > n:\n"
+            "        return 0.0\n"
+            "    k = int(k)\n"
+            "    if p == 0:\n"
+            "        return 1.0 if k == 0 else 0.0\n"
+            "    if p == 1:\n"
+            "        return 1.0 if k == n else 0.0\n"
+            "    log_c = math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)\n"
+            "    return math.exp(log_c + k * math.log(p) + (n - k) * math.log1p(-p))\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con scipy en casos pequeños",
+                "code": (
+                    "from scipy import stats\n"
+                    "for n, p in [(10, 0.5), (20, 0.3), (7, 0.9)]:\n"
+                    "    for k in range(n + 1):\n"
+                    "        assert abs(pmf_binomial(k, n, p) - stats.binom.pmf(k, n, p)) < 1e-12\n"
+                    "assert pmf_binomial(-1, 10, 0.5) == 0, 'fuera del soporte la probabilidad es 0'\n"
+                ),
+            },
+            {
+                "name": "n grande sin desbordarse",
+                "code": (
+                    "from scipy import stats\n"
+                    "v = pmf_binomial(1000, 2000, 0.5)\n"
+                    "assert abs(v - stats.binom.pmf(1000, 2000, 0.5)) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "casos borde",
+                "code": (
+                    "assert pmf_binomial(-1, 5, 0.3) == 0 and pmf_binomial(6, 5, 0.3) == 0\n"
+                    "assert pmf_binomial(0, 5, 0.0) == 1 and pmf_binomial(5, 5, 1.0) == 1 and pmf_binomial(2, 5, 1.0) == 0\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-exponencial-inversa",
+        "title": "Exponencial por transformada inversa",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "medium",
+        "topic": "probabilidad",
+        "prompt": (
+            "**Método de la transformada inversa**: si U ~ Uniforme(0, 1) y F es una FDA\n"
+            "continua y estrictamente creciente, X = F⁻¹(U) tiene FDA F, porque\n"
+            "P(F⁻¹(U) ≤ x) = P(U ≤ F(x)) = F(x).\n"
+            "\n"
+            "Para Exp(λ), F(x) = 1 − e^(−λx), así que F⁻¹(u) = −ln(1 − u)/λ.\n"
+            "\n"
+            "Escribe `exponencial_inversa(tasa, n, semilla)` que genere n uniformes con\n"
+            "`np.random.default_rng(semilla).random(n)` y devuelva el array de las n\n"
+            "exponenciales obtenidas con F⁻¹. No uses `rng.exponential` ni scipy para\n"
+            "generar.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def exponencial_inversa(tasa, n, semilla):\n"
+            "    u = np.random.default_rng(semilla).random(n)\n"
+            "    return -np.log(1 - u) * tasa\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def exponencial_inversa(tasa, n, semilla):\n"
+            "    u = np.random.default_rng(semilla).random(n)\n"
+            "    return -np.log1p(-u) / tasa\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "media y desviación 1/λ",
+                "code": (
+                    "import numpy as np\n"
+                    "x = exponencial_inversa(0.16, 200_000, 1)\n"
+                    "assert x.shape == (200_000,) and x.min() >= 0\n"
+                    "assert abs(x.mean() - 6.25) < 4 * 6.25 / np.sqrt(x.size)\n"
+                    "assert abs(x.std() - 6.25) < 0.1\n"
+                ),
+            },
+            {
+                "name": "prueba de Kolmogorov-Smirnov",
+                "code": (
+                    "from scipy import stats\n"
+                    "x = exponencial_inversa(2.0, 100_000, 2)\n"
+                    "assert stats.kstest(x, stats.expon(scale=0.5).cdf).statistic < 0.01\n"
+                ),
+            },
+            {
+                "name": "aplica F⁻¹(u) = −ln(1 − u)/λ a las uniformes de la semilla",
+                "code": (
+                    "import numpy as np\n"
+                    "u = np.random.default_rng(5).random(10)\n"
+                    "assert np.allclose(exponencial_inversa(0.5, 10, 5), -np.log(1 - u) / 0.5)\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-box-muller",
+        "title": "Normales con Box–Muller",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "medium",
+        "topic": "probabilidad",
+        "prompt": (
+            "**Transformación de Box–Muller**: si U₁ y U₂ son uniformes en (0, 1)\n"
+            "independientes,\n"
+            "\n"
+            "    Z₁ = √(−2 ln U₁)·cos(2πU₂),   Z₂ = √(−2 ln U₁)·sin(2πU₂)\n"
+            "\n"
+            "son dos normales estándar **independientes**.\n"
+            "\n"
+            "Escribe `box_muller(n, semilla)` que devuelva un array de n normales estándar\n"
+            "generadas así, a partir de uniformes de `np.random.default_rng(semilla).random`.\n"
+            "Genera ⌈n/2⌉ pares y devuelve los primeros n valores (así funciona también con n\n"
+            "impar). Cuidado: `random()` puede devolver 0 y ln 0 = −∞; usa 1 − U, que está en\n"
+            "(0, 1].\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def box_muller(n, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    u1, u2 = rng.random(n), rng.random(n)\n"
+            "    return np.sqrt(-2 * np.log(u1)) * np.cos(2 * np.pi * u2) / 2\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def box_muller(n, semilla):\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    m = (n + 1) // 2\n"
+            "    u1 = 1 - rng.random(m)\n"
+            "    u2 = rng.random(m)\n"
+            "    r = np.sqrt(-2 * np.log(u1))\n"
+            "    z = np.concatenate([r * np.cos(2 * np.pi * u2), r * np.sin(2 * np.pi * u2)])\n"
+            "    return z[:n]\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "largo exacto, también impar, y desviación 1",
+                "code": (
+                    "assert box_muller(10, 1).shape == (10,) and box_muller(7, 1).shape == (7,)\n"
+                    "assert abs(box_muller(200_000, 4).std() - 1) < 0.01\n"
+                ),
+            },
+            {
+                "name": "media 0 y varianza 1",
+                "code": (
+                    "z = box_muller(400_000, 2)\n"
+                    "assert abs(z.mean()) < 0.01 and abs(z.var() - 1) < 0.01\n"
+                ),
+            },
+            {
+                "name": "prueba de Kolmogorov-Smirnov contra la normal",
+                "code": (
+                    "from scipy import stats\n"
+                    "assert stats.kstest(box_muller(100_000, 3), stats.norm.cdf).statistic < 0.01\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-pi-monte-carlo",
+        "title": "π por Monte Carlo, con su error",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "easy",
+        "topic": "probabilidad",
+        "prompt": (
+            "Si (X, Y) es uniforme en el cuadrado [0, 1]², la probabilidad de caer dentro del\n"
+            "cuarto de círculo x² + y² ≤ 1 es su área, π/4. Con n puntos, la proporción p̂\n"
+            "que cae dentro estima π/4 y 4p̂ estima π, con error estándar 4·√(p̂(1 − p̂)/n).\n"
+            "\n"
+            "Escribe `estimar_pi(n, semilla)` que genere los puntos con\n"
+            "`np.random.default_rng(semilla).random((n, 2))` y devuelva la tupla\n"
+            "`(pi_estimado, error_estandar)`.\n"
+            "\n"
+            "Para ganar una cifra decimal hay que multiplicar n por 100: el error baja como\n"
+            "1/√n.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def estimar_pi(n, semilla):\n"
+            "    puntos = np.random.default_rng(semilla).random((n, 2))\n"
+            "    dentro = np.sum(puntos ** 2, axis=1) <= 1\n"
+            "    return float(dentro.mean()), 0.0\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def estimar_pi(n, semilla):\n"
+            "    puntos = np.random.default_rng(semilla).random((n, 2))\n"
+            "    dentro = np.sum(puntos ** 2, axis=1) <= 1\n"
+            "    p = dentro.mean()\n"
+            "    return float(4 * p), float(4 * np.sqrt(p * (1 - p) / n))\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "dentro de 4 errores estándar",
+                "code": (
+                    "import math\n"
+                    "pi_e, ee = estimar_pi(1_000_000, 1)\n"
+                    "assert abs(pi_e - math.pi) < 4 * ee\n"
+                ),
+            },
+            {
+                "name": "fórmula del error",
+                "code": (
+                    "pi_e, ee = estimar_pi(10_000, 2)\n"
+                    "p = pi_e / 4\n"
+                    "assert abs(ee - 4 * (p * (1 - p) / 10_000) ** 0.5) < 1e-12\n"
+                ),
+            },
+            {
+                "name": "el error baja como 1/√n",
+                "code": (
+                    "_, e1 = estimar_pi(10_000, 3)\n"
+                    "_, e2 = estimar_pi(1_000_000, 3)\n"
+                    "assert 8 < e1 / e2 < 12\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-probabilidad-covarianza-cero-dependencia",
+        "title": "Covarianza cero sin independencia",
+        "source_path": "estadistica/curso2_probabilidad/retos_curso2.py",
+        "difficulty": "medium",
+        "topic": "probabilidad",
+        "prompt": (
+            "Sea X ~ N(0, 1) e Y = X² − 1. Entonces E[Y] = 0 y\n"
+            "Cov(X, Y) = E[X³] − E[X]·E[X² − 1] = 0, porque los momentos impares de la normal\n"
+            "estándar son 0. Pero Y es una función de X: muy dependientes.\n"
+            "\n"
+            "Escribe `covarianza_y_dependencia(n, semilla)` que simule n valores de X con\n"
+            "`np.random.default_rng(semilla).standard_normal(n)`, calcule Y y devuelva un\n"
+            "diccionario con:\n"
+            "\n"
+            '- `"cov"`: la covarianza muestral de X e Y (divisor n − 1);\n'
+            '- `"p_y_grande"`: la frecuencia de Y > 3;\n'
+            '- `"p_y_grande_dado_x_chico"`: la frecuencia de Y > 3 entre los casos con\n'
+            "  |X| < 1.\n"
+            "\n"
+            "La segunda es positiva (P(Y > 3) = P(|X| > 2) ≈ 0,0455) y la tercera es 0: saber\n"
+            "X cambia por completo la distribución de Y, aunque la covarianza sea 0.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def covarianza_y_dependencia(n, semilla):\n"
+            "    x = np.random.default_rng(semilla).standard_normal(n)\n"
+            "    y = x ** 2 - 1\n"
+            '    return {"cov": float(np.mean(x * y)), "p_y_grande": 0.0, "p_y_grande_dado_x_chico": 0.0}\n'
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def covarianza_y_dependencia(n, semilla):\n"
+            "    x = np.random.default_rng(semilla).standard_normal(n)\n"
+            "    y = x ** 2 - 1\n"
+            "    return {\n"
+            '        "cov": float(np.cov(x, y, ddof=1)[0, 1]),\n'
+            '        "p_y_grande": float(np.mean(y > 3)),\n'
+            '        "p_y_grande_dado_x_chico": float(np.mean(y[np.abs(x) < 1] > 3)),\n'
+            "    }\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "covarianza cercana a 0 aunque Y > 3 ocurre",
+                "code": (
+                    "import numpy as np\n"
+                    "r = covarianza_y_dependencia(400_000, 1)\n"
+                    'assert abs(r["cov"]) < 4 * np.sqrt(10 / 400_000)\n'
+                    'assert r["p_y_grande"] > 0.04\n'
+                ),
+            },
+            {
+                "name": "covarianza muestral con divisor n − 1",
+                "code": (
+                    "import numpy as np\n"
+                    "r = covarianza_y_dependencia(50, 2)\n"
+                    "x = np.random.default_rng(2).standard_normal(50)\n"
+                    'assert abs(r["cov"] - np.cov(x, x**2 - 1)[0, 1]) < 1e-12\n'
+                ),
+            },
+            {
+                "name": "la dependencia se ve en las condicionales",
+                "code": (
+                    "from scipy import stats\n"
+                    "r = covarianza_y_dependencia(400_000, 3)\n"
+                    "p = 2 * stats.norm.sf(2)\n"
+                    'assert abs(r["p_y_grande"] - p) < 4 * (p * (1 - p) / 400_000) ** 0.5\n'
+                    'assert r["p_y_grande_dado_x_chico"] == 0.0\n'
+                ),
+            },
+        ],
+    },
+]
+
 
 async def seed_estadistica_retos(db: AsyncSession) -> int:
     """Sincroniza los retos de estadistica (idempotente por slug)."""
-    return await sincronizar_retos(db, ESTADISTICA_RETOS, ESTADISTICA_SOURCE)
+    nuevos = await sincronizar_retos(db, ESTADISTICA_RETOS, ESTADISTICA_SOURCE)
+    return nuevos + await sincronizar_retos(db, PROBABILIDAD_RETOS, PROBABILIDAD_SOURCE)

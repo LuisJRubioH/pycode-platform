@@ -3865,6 +3865,374 @@ CAPSTONES: list[dict] = [
         "difficulty": "intermediate",
         "order_index": 7,
     },
+    {
+        "slug": "probabilidad-proyecto-servicio-tecnico",
+        "track": "track-8",
+        "title": "Solicitudes de servicio técnico y tiempos de mantenimiento",
+        "short_description": "Poisson, exponencial y teorema del límite central: probabilidad exacta, simulación con su error y aproximación normal en un servicio técnico.",
+        "description": (
+            "# Proyecto del Curso 2 · Solicitudes de servicio técnico y tiempos de mantenimiento\n"
+            "\n"
+            "Una empresa de servicio técnico recibe en promedio **5 solicitudes por hora**, y\n"
+            "el tiempo que una de sus máquinas funciona antes de necesitar mantenimiento\n"
+            "sigue una distribución **exponencial con tasa 0,16 por mes** (media de 6,25\n"
+            "meses). Vas a estudiar los dos fenómenos con las herramientas del curso:\n"
+            "probabilidad exacta con SymPy, distribuciones de scipy.stats y simulación con\n"
+            "NumPy, comprobando cada resultado simulado con su error estándar.\n"
+            "\n"
+            "Los dos modelos están conectados: si las solicitudes llegan una a una, de forma\n"
+            "independiente y con tasa constante (un **proceso de Poisson**), el número de\n"
+            "llegadas en una hora es Poisson(5) y los tiempos entre llegadas son\n"
+            "exponenciales de media 1/5 de hora. En la etapa 3 vas a construir los conteos a\n"
+            "partir de los tiempos y comprobar esa conexión.\n"
+            "\n"
+            "Escribe tu código en `analisis.py`, completando cada función, y usa siempre\n"
+            "`np.random.default_rng(semilla)`. Los tests ocultos revisan R1 a R11; el R12 lo\n"
+            "revisa una persona. No hay archivo de datos: todo se simula.\n"
+            "\n"
+            "## Etapas\n"
+            "\n"
+            "1. **Probabilidad exacta y una simulación (R1, R2).** P(X = 3) con\n"
+            "   X ~ Poisson(5) en forma exacta, y su frecuencia en una muestra de 1000\n"
+            "   horas, con su error estándar.\n"
+            "2. **Variabilidad entre muestras y tamaño muestral (R3, R4, R5).** 100 muestras\n"
+            "   de 1000 horas: ¿cuánto varía la frecuencia de X = 3 y qué fracción cae en la\n"
+            "   banda de ±1,96 errores estándar? Después, una sola muestra que crece\n"
+            "   (5, 10, 20, ..., 1000 horas): ¿cómo se acerca la frecuencia a la\n"
+            "   probabilidad?\n"
+            "3. **Del tiempo al conteo (R6, R7, R8).** Simula los tiempos entre llegadas,\n"
+            "   cuenta las llegadas en cada hora y comprueba que la media y la varianza de\n"
+            "   esos conteos se parecen a las de una Poisson(5). Comprueba la falta de memoria\n"
+            "   de la exponencial con los tiempos de mantenimiento.\n"
+            "4. **El TLC en el mantenimiento (R9, R10, R11).** Medias de muestras de n\n"
+            "   máquinas para n = 5, 30 y 200: su media, su error estándar y cuánto se\n"
+            "   equivoca la aproximación normal en la cola, comparada con la probabilidad\n"
+            "   exacta de la gamma.\n"
+            "5. **Conclusiones (R12).**\n"
+            "\n"
+            "## Requisitos\n"
+            "\n"
+            "- **R1.** `prob_exacta(k, lam)` devuelve P(X = k) para X ~ Poisson(lam) como expresión exacta de SymPy (con `sympy.stats`), por ejemplo 125·e⁻⁵/6 para k = 3 y lam = 5.\n"
+            "- **R2.** `frecuencia_relativa(muestra, k)` devuelve la tupla `(f, ee)` con la frecuencia relativa del valor k en la muestra y su error estándar √(f(1 − f)/n), como `float`.\n"
+            "- **R3.** `frecuencias_por_muestra(lam, k, n, B, semilla)` simula B muestras de tamaño n de Poisson(lam) con `np.random.default_rng(semilla).poisson(lam, size=(B, n))` y devuelve el array de las B frecuencias relativas del valor k.\n"
+            "- **R4.** `cobertura_banda(frecs, p, n)` devuelve la fracción de las frecuencias que caen en la banda [p − 1,96·ee, p + 1,96·ee], con ee = √(p(1 − p)/n), extremos incluidos.\n"
+            "- **R5.** `frecuencias_anidadas(lam, k, tamanos, semilla)` genera **una sola** muestra de tamaño max(tamanos) con `default_rng(semilla).poisson` y devuelve un array con la frecuencia de k en sus primeros m datos, para cada m de `tamanos` (en su orden).\n"
+            "- **R6.** `tiempos_entre_llegadas(lam, n, semilla)` devuelve n tiempos entre llegadas, en horas, de un proceso de Poisson de tasa lam por hora: exponenciales de media 1/lam generadas con `default_rng(semilla).exponential`.\n"
+            "- **R7.** `conteos_por_hora(tiempos, horas)` convierte tiempos entre llegadas en instantes de llegada (suma acumulada) y devuelve un array de largo `horas` con cuántas llegadas hubo en cada intervalo [h, h + 1), h = 0, ..., horas − 1.\n"
+            "- **R8.** `falta_de_memoria(muestra, s, t)` devuelve la tupla `(P̂(X > s + t | X > s), P̂(X > t))` estimadas como frecuencias en la muestra; la condicional usa solo los datos mayores que s.\n"
+            "- **R9.** `medias_muestrales(tasa, n, R, semilla)` devuelve R medias de muestras de tamaño n de Exp(tasa), generadas con `default_rng(semilla).exponential(scale=1/tasa, size=(R, n))`.\n"
+            "- **R10.** `cola_exacta_y_normal(tasa, n, a)` devuelve la tupla `(exacta, normal)`: P(X̄ > a) exacta (la media de n exponenciales es gamma con forma n y escala 1/(tasa·n)) y la aproximación del TLC, N(1/tasa, (1/tasa)²/n).\n"
+            "- **R11.** `figura_medias(medias, tasa, n)` devuelve una `Figure` de matplotlib con el histograma de densidad de las medias, la curva de densidad normal del TLC y una línea vertical en la media teórica, con los ejes rotulados.\n"
+            "- **R12.** En `conclusiones.md`, entre 250 y 400 palabras: qué tan cerca estuvo la frecuencia simulada de la probabilidad exacta y en cuántos errores estándar; qué fracción de las muestras cayó en la banda y por qué no es exactamente 95 %; qué muestra el diseño anidado al crecer n; si los conteos por hora construidos desde los tiempos se parecen a una Poisson (media y varianza); qué dice la prueba de falta de memoria; y cuánto se equivoca la normal del TLC en la cola con n = 5, 30 y 200, y por qué.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Algunas distribuciones discretas\n"
+            "  especiales*. https://rpubs.com/jstats1702/1032713\n"
+            "- Sosa, J. *Inferencia Estadística: Convergencia de variables aleatorias*.\n"
+            "  https://rpubs.com/jstats1702/1344784\n"
+            "- Ross, S. M. *Introduction to Probability Models*. Academic Press, cap. 5\n"
+            "  (distribución exponencial y proceso de Poisson).\n"
+        ),
+        "requirements": [
+            {
+                "id": "R1",
+                "text": (
+                    "`prob_exacta(k, lam)` devuelve P(X = k) para X ~ Poisson(lam) como expresión exacta de SymPy (con `sympy.stats`), por ejemplo 125·e⁻⁵/6 para k = 3 y lam = 5."
+                ),
+            },
+            {
+                "id": "R2",
+                "text": (
+                    "`frecuencia_relativa(muestra, k)` devuelve la tupla `(f, ee)` con la frecuencia relativa del valor k en la muestra y su error estándar √(f(1 − f)/n), como `float`."
+                ),
+            },
+            {
+                "id": "R3",
+                "text": (
+                    "`frecuencias_por_muestra(lam, k, n, B, semilla)` simula B muestras de tamaño n de Poisson(lam) con `np.random.default_rng(semilla).poisson(lam, size=(B, n))` y devuelve el array de las B frecuencias relativas del valor k."
+                ),
+            },
+            {
+                "id": "R4",
+                "text": (
+                    "`cobertura_banda(frecs, p, n)` devuelve la fracción de las frecuencias que caen en la banda [p − 1,96·ee, p + 1,96·ee], con ee = √(p(1 − p)/n), extremos incluidos."
+                ),
+            },
+            {
+                "id": "R5",
+                "text": (
+                    "`frecuencias_anidadas(lam, k, tamanos, semilla)` genera **una sola** muestra de tamaño max(tamanos) con `default_rng(semilla).poisson` y devuelve un array con la frecuencia de k en sus primeros m datos, para cada m de `tamanos` (en su orden)."
+                ),
+            },
+            {
+                "id": "R6",
+                "text": (
+                    "`tiempos_entre_llegadas(lam, n, semilla)` devuelve n tiempos entre llegadas, en horas, de un proceso de Poisson de tasa lam por hora: exponenciales de media 1/lam generadas con `default_rng(semilla).exponential`."
+                ),
+            },
+            {
+                "id": "R7",
+                "text": (
+                    "`conteos_por_hora(tiempos, horas)` convierte tiempos entre llegadas en instantes de llegada (suma acumulada) y devuelve un array de largo `horas` con cuántas llegadas hubo en cada intervalo [h, h + 1), h = 0, ..., horas − 1."
+                ),
+            },
+            {
+                "id": "R8",
+                "text": (
+                    "`falta_de_memoria(muestra, s, t)` devuelve la tupla `(P̂(X > s + t | X > s), P̂(X > t))` estimadas como frecuencias en la muestra; la condicional usa solo los datos mayores que s."
+                ),
+            },
+            {
+                "id": "R9",
+                "text": (
+                    "`medias_muestrales(tasa, n, R, semilla)` devuelve R medias de muestras de tamaño n de Exp(tasa), generadas con `default_rng(semilla).exponential(scale=1/tasa, size=(R, n))`."
+                ),
+            },
+            {
+                "id": "R10",
+                "text": (
+                    "`cola_exacta_y_normal(tasa, n, a)` devuelve la tupla `(exacta, normal)`: P(X̄ > a) exacta (la media de n exponenciales es gamma con forma n y escala 1/(tasa·n)) y la aproximación del TLC, N(1/tasa, (1/tasa)²/n)."
+                ),
+            },
+            {
+                "id": "R11",
+                "text": (
+                    "`figura_medias(medias, tasa, n)` devuelve una `Figure` de matplotlib con el histograma de densidad de las medias, la curva de densidad normal del TLC y una línea vertical en la media teórica, con los ejes rotulados."
+                ),
+            },
+            {
+                "id": "R12",
+                "text": (
+                    "En `conclusiones.md`, entre 250 y 400 palabras: qué tan cerca estuvo la frecuencia simulada de la probabilidad exacta y en cuántos errores estándar; qué fracción de las muestras cayó en la banda y por qué no es exactamente 95 %; qué muestra el diseño anidado al crecer n; si los conteos por hora construidos desde los tiempos se parecen a una Poisson (media y varianza); qué dice la prueba de falta de memoria; y cuánto se equivoca la normal del TLC en la cola con n = 5, 30 y 200, y por qué."
+                ),
+            },
+        ],
+        "starter_files": [
+            {
+                "path": "analisis.py",
+                "editable": True,
+                "content": (
+                    '"""Proyecto · Solicitudes de servicio técnico y tiempos de mantenimiento.\n'
+                    "\n"
+                    "Completa cada función. Los tests importan este módulo, así que no cambies los\n"
+                    "nombres ni los argumentos. Usa siempre np.random.default_rng(semilla).\n"
+                    '"""\n'
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "\n"
+                    "def prob_exacta(k, lam):\n"
+                    '    """R1. P(X = k) para X ~ Poisson(lam), exacta con SymPy."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def frecuencia_relativa(muestra, k):\n"
+                    '    """R2. (f, ee): frecuencia de k en la muestra y su error estándar."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def frecuencias_por_muestra(lam, k, n, B, semilla):\n"
+                    '    """R3. Array con la frecuencia de k en B muestras Poisson(lam) de tamaño n."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def cobertura_banda(frecs, p, n):\n"
+                    '    """R4. Fracción de frecuencias dentro de p ± 1,96·√(p(1 − p)/n)."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def frecuencias_anidadas(lam, k, tamanos, semilla):\n"
+                    '    """R5. Frecuencia de k en los primeros m datos de UNA muestra, para cada m."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def tiempos_entre_llegadas(lam, n, semilla):\n"
+                    '    """R6. n tiempos entre llegadas (en horas) de un proceso de tasa lam por hora."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def conteos_por_hora(tiempos, horas):\n"
+                    '    """R7. Llegadas en cada hora [0, 1), [1, 2), ..., [horas − 1, horas)."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def falta_de_memoria(muestra, s, t):\n"
+                    '    """R8. (P(X > s + t | X > s), P(X > t)) estimadas con la muestra."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def medias_muestrales(tasa, n, R, semilla):\n"
+                    '    """R9. R medias de muestras Exp(tasa) de tamaño n."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def cola_exacta_y_normal(tasa, n, a):\n"
+                    '    """R10. (exacta, normal): P(media > a) con la gamma y con el TLC."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def figura_medias(medias, tasa, n):\n"
+                    '    """R11. Histograma de densidad de las medias con la densidad normal del TLC."""\n'
+                    "    raise NotImplementedError\n"
+                ),
+            },
+            {
+                "path": "conclusiones.md",
+                "editable": True,
+                "content": ("# Conclusiones\n" "\n"),
+            },
+        ],
+        "hidden_tests": [
+            {
+                "name": "R1 probabilidad exacta de Poisson",
+                "code": (
+                    "import analisis\n"
+                    "from sympy import Rational, exp, simplify\n"
+                    "from scipy import stats\n"
+                    "r = analisis.prob_exacta(3, 5)\n"
+                    "assert simplify(r - Rational(125, 6) * exp(-5)) == 0, r\n"
+                    "assert abs(float(r) - stats.poisson.pmf(3, 5)) < 1e-12\n"
+                    "assert simplify(analisis.prob_exacta(0, 2) - exp(-2)) == 0\n"
+                ),
+            },
+            {
+                "name": "R2 frecuencia relativa con su error",
+                "code": (
+                    "import analisis\n"
+                    "f, ee = analisis.frecuencia_relativa([3, 1, 3, 4, 5, 3, 0, 2], 3)\n"
+                    "assert f == 0.375 and abs(ee - (0.375 * 0.625 / 8) ** 0.5) < 1e-12\n"
+                    "assert type(f) is float and type(ee) is float\n"
+                ),
+            },
+            {
+                "name": "R3 variabilidad entre muestras",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "p = stats.poisson.pmf(3, 5)\n"
+                    "fr = analisis.frecuencias_por_muestra(5, 3, 1000, 400, 1)\n"
+                    "assert fr.shape == (400,)\n"
+                    "assert abs(fr.mean() - p) < 4 * np.sqrt(p * (1 - p) / 1000) / np.sqrt(400)\n"
+                    "assert abs(fr.std(ddof=1) / np.sqrt(p * (1 - p) / 1000) - 1) < 0.15\n"
+                    "x = np.random.default_rng(1).poisson(5, size=(400, 1000))\n"
+                    "assert np.allclose(fr, (x == 3).mean(axis=1)), 'usa default_rng(semilla).poisson(lam, size=(B, n))'\n"
+                ),
+            },
+            {
+                "name": "R4 cobertura de la banda",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "p, n = 0.2, 100\n"
+                    "ee = (p * (1 - p) / n) ** 0.5\n"
+                    "fr = [p, p + 1.96 * ee, p - 2 * ee, p + 0.5 * ee]\n"
+                    "assert abs(analisis.cobertura_banda(fr, p, n) - 0.75) < 1e-12\n"
+                    "assert analisis.cobertura_banda(np.array([0.9, 0.95]), 0.2, 100) == 0.0\n"
+                ),
+            },
+            {
+                "name": "R5 diseño anidado",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "tam = [5, 10, 50, 200, 1000]\n"
+                    "fr = analisis.frecuencias_anidadas(5, 3, tam, 2)\n"
+                    "x = np.random.default_rng(2).poisson(5, size=1000)\n"
+                    "assert np.allclose(fr, [np.mean(x[:m] == 3) for m in tam])\n"
+                    "fr2 = analisis.frecuencias_anidadas(5, 3, [1000, 10], 2)\n"
+                    "assert np.allclose(fr2, [np.mean(x == 3), np.mean(x[:10] == 3)]), 'respeta el orden de tamanos'\n"
+                ),
+            },
+            {
+                "name": "R6 tiempos entre llegadas",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "t = analisis.tiempos_entre_llegadas(5, 200_000, 3)\n"
+                    "assert t.shape == (200_000,) and t.min() >= 0\n"
+                    "assert abs(t.mean() - 0.2) < 4 * 0.2 / np.sqrt(t.size)\n"
+                    "assert stats.kstest(t, stats.expon(scale=0.2).cdf).statistic < 0.01\n"
+                ),
+            },
+            {
+                "name": "R7 conteos por hora",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "c = analisis.conteos_por_hora([0.5, 0.3, 0.4, 1.5, 0.2], 4)\n"
+                    "assert list(c) == [2, 1, 2, 0], list(c)\n"
+                    "t = np.random.default_rng(4).exponential(scale=0.2, size=60_000)\n"
+                    "c = analisis.conteos_por_hora(t, 10_000)\n"
+                    "assert len(c) == 10_000\n"
+                    "assert abs(c.mean() - 5) < 0.1 and 0.9 < c.var(ddof=1) / c.mean() < 1.1\n"
+                ),
+            },
+            {
+                "name": "R8 falta de memoria",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "cond, marg = analisis.falta_de_memoria([1.0, 2.0, 5.0, 8.0, 10.0], 3, 4)\n"
+                    "assert abs(cond - 2 / 3) < 1e-12 and abs(marg - 0.6) < 1e-12\n"
+                    "x = np.random.default_rng(5).exponential(scale=6.25, size=1_000_000)\n"
+                    "cond, marg = analisis.falta_de_memoria(x, 6, 3)\n"
+                    "assert abs(cond - marg) < 0.005 and abs(marg - np.exp(-0.48)) < 0.003\n"
+                ),
+            },
+            {
+                "name": "R9 medias muestrales",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "m = analisis.medias_muestrales(0.16, 30, 20_000, 6)\n"
+                    "assert m.shape == (20_000,)\n"
+                    "assert abs(m.mean() - 6.25) < 4 * m.std(ddof=1) / np.sqrt(m.size)\n"
+                    "assert abs(m.std(ddof=1) - 6.25 / np.sqrt(30)) < 0.03\n"
+                    "x = np.random.default_rng(6).exponential(scale=6.25, size=(20_000, 30))\n"
+                    "assert np.allclose(m, x.mean(axis=1))\n"
+                ),
+            },
+            {
+                "name": "R10 cola exacta y normal",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "ex, no = analisis.cola_exacta_y_normal(0.16, 30, 8.5)\n"
+                    "assert abs(ex - stats.gamma(30, scale=6.25 / 30).sf(8.5)) < 1e-12\n"
+                    "assert abs(no - stats.norm(6.25, 6.25 / np.sqrt(30)).sf(8.5)) < 1e-12\n"
+                    "assert ex > no, 'la cola derecha de la gamma es más pesada que la de la normal'\n"
+                    "e200, n200 = analisis.cola_exacta_y_normal(0.16, 200, 6.25 + 2 * 6.25 / np.sqrt(200))\n"
+                    "assert abs(e200 / n200 - 1) < abs(ex / no - 1)\n"
+                ),
+            },
+            {
+                "name": "R11 figura",
+                "code": (
+                    "import analisis\n"
+                    "import numpy as np\n"
+                    "import matplotlib\n"
+                    "matplotlib.use('Agg')\n"
+                    "from matplotlib.figure import Figure\n"
+                    "m = np.random.default_rng(7).exponential(scale=6.25, size=(5000, 30)).mean(axis=1)\n"
+                    "fig = analisis.figura_medias(m, 0.16, 30)\n"
+                    "assert isinstance(fig, Figure) and len(fig.axes) >= 1\n"
+                    "ax = fig.axes[0]\n"
+                    "alturas = [p.get_height() for p in ax.patches]\n"
+                    "anchos = [p.get_width() for p in ax.patches]\n"
+                    "assert len(alturas) > 5 and abs(sum(h * w for h, w in zip(alturas, anchos)) - 1) < 1e-6, 'histograma de densidad'\n"
+                    "assert len(ax.get_lines()) >= 2, 'falta la curva normal o la línea de la media'\n"
+                    "assert ax.get_xlabel() and ax.get_ylabel()\n"
+                ),
+            },
+        ],
+        "estimated_hours": 6,
+        "difficulty": "intermediate",
+        "order_index": 0,
+    },
 ]
 
 

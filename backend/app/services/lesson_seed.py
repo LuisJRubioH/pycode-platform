@@ -45783,6 +45783,4580 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ),
         ],
     ),
+    LessonTemplate(
+        title="Probabilidad 1 · Herramientas en Python para la probabilidad",
+        description="Probabilidad exacta con sympy.stats, numérica con scipy.stats y simulada con NumPy; el generador default_rng, los métodos de una distribución y scipy.integrate.",
+        content=(
+            "## Tres formas de obtener una probabilidad\n"
+            "\n"
+            "En este curso cada probabilidad se obtiene, cuando se puede, de tres maneras que\n"
+            "deben coincidir:\n"
+            "\n"
+            "- **Exacta**, con `sympy.stats`: trabaja con fracciones y símbolos, sin\n"
+            "  redondeo. Es la respuesta de referencia.\n"
+            "- **Numérica**, con `scipy.stats`: evalúa fórmulas con números de punto\n"
+            "  flotante (unas 16 cifras significativas). Es lo que se usa en la práctica.\n"
+            "- **Por simulación**, con NumPy: se repite el experimento muchas veces y se\n"
+            "  cuenta. La frecuencia relativa se acerca a la probabilidad (ley de los grandes\n"
+            "  números, lección 10), pero nunca es exacta: tiene un **error de Monte Carlo**.\n"
+            "\n"
+            "Si X cuenta las caras en 10 lanzamientos de una moneda equilibrada, X tiene\n"
+            "distribución binomial con n = 10 y p = 1/2, y P(X = 3) = C(10, 3)/2¹⁰ = 120/1024\n"
+            "= 15/128.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from sympy import Eq, Rational\n"
+            "from sympy.stats import Binomial, P\n"
+            "\n"
+            'X = Binomial("X", 10, Rational(1, 2))\n'
+            'print("exacta (sympy):", P(Eq(X, 3)))\n'
+            'print("numerica (scipy):", round(stats.binom.pmf(3, 10, 0.5), 12))\n'
+            "\n"
+            "rng = np.random.default_rng(2026)\n"
+            "caras = rng.binomial(10, 0.5, size=100_000)\n"
+            "f = np.mean(caras == 3)\n"
+            "ee = np.sqrt(f * (1 - f) / caras.size)\n"
+            'print("simulacion:", f, "| error estandar:", round(ee, 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exacta (sympy): 15/128\n"
+            "numerica (scipy): 0.1171875\n"
+            "simulacion: 0.11854 | error estandar: 0.00102\n"
+            "```\n"
+            "\n"
+            "La simulación no da 15/128 = 0,1171875 exactamente, y no debe darlo. Lo que\n"
+            "debe pasar es que la diferencia sea del orden de su **error estándar**,\n"
+            "√(f(1 − f)/n): una frecuencia relativa con n repeticiones tiene ese error típico.\n"
+            "Una diferencia de más de 3 o 4 errores estándar sería una señal de que la\n"
+            "simulación o la fórmula están mal.\n"
+            "\n"
+            "**Práctica 1 · Frecuencia relativa con su error.** Estima una probabilidad por simulación y acompáñala de su error estándar.\n"
+            "\n"
+            "## El generador de números aleatorios de NumPy\n"
+            "\n"
+            "NumPy recomienda crear un **generador** con `np.random.default_rng(semilla)` y\n"
+            "pedirle los números a él (`rng.integers`, `rng.random`, `rng.normal`,\n"
+            "`rng.binomial`, ...). La semilla hace la simulación **reproducible**: con la\n"
+            "misma semilla, la misma versión de NumPy y el mismo equipo se obtiene la misma\n"
+            "secuencia. Las funciones antiguas como `np.random.seed` y `np.random.rand`\n"
+            "usan un estado global compartido por todo el programa y NumPy las mantiene solo\n"
+            "por compatibilidad.\n"
+            "\n"
+            "Cuidado con `rng.integers(a, b)`: el extremo `b` **no** se incluye. Para un dado\n"
+            "se escribe `rng.integers(1, 7)`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(7)\n"
+            "print(rng.integers(1, 7, size=10))\n"
+            "rng = np.random.default_rng(7)\n"
+            "print(rng.integers(1, 7, size=10))\n"
+            "print(np.random.default_rng(8).integers(1, 7, size=10))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[6 4 5 6 4 5 6 2 1 2]\n"
+            "[6 4 5 6 4 5 6 2 1 2]\n"
+            "[5 2 2 6 2 2 4 5 4 6]\n"
+            "```\n"
+            "\n"
+            "Las dos primeras líneas son iguales porque el generador se creó con la misma\n"
+            "semilla; la tercera usa otra semilla. En la plataforma los números pueden salir\n"
+            "distintos de los que ves aquí si la versión de NumPy cambia: por eso los tests\n"
+            "de las prácticas comprueban propiedades (rangos, frecuencias con tolerancia) y\n"
+            "no listas exactas de números aleatorios.\n"
+            "\n"
+            "**Práctica 2 · Lanzar un dado n veces.** Simula lanzamientos de un dado de forma reproducible.\n"
+            "\n"
+            "## Distribuciones de scipy.stats como objetos\n"
+            "\n"
+            "En `scipy.stats` cada distribución es un objeto. Si se le fijan los parámetros\n"
+            'se obtiene una distribución "congelada" con estos métodos:\n'
+            "\n"
+            "- `pmf(k)` (discretas) o `pdf(x)` (continuas): función de masa o de densidad.\n"
+            "- `cdf(x)`: función de distribución, F(x) = P(X ≤ x).\n"
+            "- `sf(x)`: función de supervivencia, 1 − F(x) = P(X > x), más precisa que\n"
+            "  `1 - cdf(x)` en las colas.\n"
+            "- `ppf(q)`: función de cuantiles. En una discreta devuelve el **menor k con\n"
+            "  F(k) ≥ q**.\n"
+            "- `mean()`, `var()`, `std()`, `interval(c)` y `rvs(size, random_state)`.\n"
+            "\n"
+            "En una variable discreta, P(X ≤ b) incluye a b y P(X < b) no. Para\n"
+            "P(a ≤ X ≤ b) con a y b enteros hay que restar F(a − 1), no F(a).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "X = stats.binom(10, 0.5)\n"
+            'print("P(X = 3)  =", round(X.pmf(3), 12))\n'
+            'print("P(X <= 3) =", round(X.cdf(3), 12))\n'
+            'print("P(X > 3)  =", round(X.sf(3), 12))\n'
+            'print("mediana   =", X.ppf(0.5), "| media =", X.mean(), "| varianza =", X.var())\n'
+            'print("P(3 <= X <= 5) =", round(X.cdf(5) - X.cdf(2), 12))\n'
+            'print("mal restado:    ", round(X.cdf(5) - X.cdf(3), 12))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X = 3)  = 0.1171875\n"
+            "P(X <= 3) = 0.171875\n"
+            "P(X > 3)  = 0.828125\n"
+            "mediana   = 5.0 | media = 5.0 | varianza = 2.5\n"
+            "P(3 <= X <= 5) = 0.568359375\n"
+            "mal restado:     0.451171875\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de un intervalo discreto.** Calcula P(a ≤ X ≤ b) para una variable discreta de scipy.\n"
+            "\n"
+            "## Probabilidad exacta con sympy.stats\n"
+            "\n"
+            "`sympy.stats` define variables aleatorias simbólicas (`Binomial`, `Die`,\n"
+            "`Poisson`, `Normal`, `Exponential`, ...) y calcula con ellas en forma exacta:\n"
+            "`P(condición)`, `E(X)`, `variance(X)`, `density(X)`. Los parámetros tienen que\n"
+            "ser exactos: escribe `Rational(1, 2)` y no `0.5`, porque `0.5` es un número de\n"
+            "punto flotante y contagia el resultado.\n"
+            "\n"
+            "```python\n"
+            "from sympy import Eq, Rational\n"
+            "from sympy.stats import Binomial, Die, E, P, variance\n"
+            "\n"
+            'X = Binomial("X", 10, Rational(1, 2))\n'
+            'print("E(X) =", E(X), "| Var(X) =", variance(X))\n'
+            'print("con 0.5:", P(Eq(Binomial("Y", 10, 0.5), 3)))\n'
+            "\n"
+            'D1, D2 = Die("D1", 6), Die("D2", 6)\n'
+            'print("P(D1 + D2 = 7) =", P(Eq(D1 + D2, 7)))\n'
+            'print("E(D1 + D2) =", E(D1 + D2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "E(X) = 5 | Var(X) = 5/2\n"
+            "con 0.5: 0.117187500000000\n"
+            "P(D1 + D2 = 7) = 1/6\n"
+            "E(D1 + D2) = 7\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Suma de dos dados, en forma exacta.** Usa sympy.stats para obtener una probabilidad como fracción exacta.\n"
+            "\n"
+            "## Integrar densidades con scipy.integrate\n"
+            "\n"
+            "Para una variable continua, P(a ≤ X ≤ b) es el área bajo la densidad entre a y\n"
+            "b. `scipy.integrate.quad(f, a, b)` calcula esa integral numéricamente y devuelve\n"
+            "una tupla: el valor y una cota de su error absoluto. Acepta límites infinitos\n"
+            "(`np.inf`). Sirve para comprobar fórmulas: el área bajo una densidad debe ser 1\n"
+            "y la integral entre a y b debe coincidir con F(b) − F(a).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import integrate, stats\n"
+            "\n"
+            "valor, error = integrate.quad(stats.norm.pdf, -1, 1)\n"
+            'print("integral:", round(valor, 10), "| cota del error:", error < 1e-10)\n'
+            'print("con la cdf:", round(stats.norm.cdf(1) - stats.norm.cdf(-1), 10))\n'
+            "total, _ = integrate.quad(stats.norm.pdf, -np.inf, np.inf)\n"
+            'print("area total:", round(total, 10))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "integral: 0.6826894921 | cota del error: True\n"
+            "con la cdf: 0.6826894921\n"
+            "area total: 1.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Probabilidad como área.** Calcula P(a ≤ X ≤ b) integrando una densidad.\n"
+            "\n"
+            "## Un primer gráfico: simulación contra fórmula\n"
+            "\n"
+            "Un gráfico que se usa en todo el curso pone lado a lado la distribución exacta\n"
+            "y las frecuencias de una simulación. Si coinciden a simple vista, falta\n"
+            "comprobarlo con el error estándar; si no coinciden, hay un error en alguna de\n"
+            "las dos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import matplotlib.pyplot as plt\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(2026)\n"
+            "x = rng.binomial(10, 0.5, size=5_000)\n"
+            "k = np.arange(0, 11)\n"
+            "frecuencias = np.array([np.mean(x == v) for v in k])\n"
+            "\n"
+            "fig, ax = plt.subplots(figsize=(7, 4))\n"
+            'ax.bar(k - 0.2, stats.binom.pmf(k, 10, 0.5), width=0.4, label="P(X = k) exacta")\n'
+            'ax.bar(k + 0.2, frecuencias, width=0.4, label="frecuencia simulada")\n'
+            'ax.set_xlabel("k (caras en 10 lanzamientos)")\n'
+            'ax.set_ylabel("probabilidad")\n'
+            "ax.legend()\n"
+            "plt.show()\n"
+            'print("mayor diferencia:", round(np.max(np.abs(frecuencias - stats.binom.pmf(k, 10, 0.5))), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "mayor diferencia: 0.0055\n"
+            "```\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Tomar la frecuencia simulada como exacta.** Toda simulación tiene error\n"
+            "  estándar; repórtalo junto con la estimación.\n"
+            "- **Olvidar que `rng.integers(a, b)` excluye a b.** Un dado es\n"
+            "  `integers(1, 7)`.\n"
+            "- **Restar F(a) en vez de F(a − 1)** al calcular P(a ≤ X ≤ b) para una variable\n"
+            "  discreta.\n"
+            "- **Escribir 0.5 en vez de `Rational(1, 2)` en sympy.** El resultado deja de ser\n"
+            "  exacto.\n"
+            "- **Usar `1 - cdf(x)` en colas muy lejanas.** `sf(x)` evita perder cifras.\n"
+            "- **Usar el estado global de `np.random`.** Crea un generador con\n"
+            "  `default_rng(semilla)` y pásalo a quien lo necesite.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Exacta (sympy.stats), numérica (scipy.stats) y simulada (NumPy): deben\n"
+            "  coincidir, la simulada dentro de su error.\n"
+            "- Error estándar de una frecuencia relativa: √(f(1 − f)/n).\n"
+            "- `default_rng(semilla)` da simulaciones reproducibles.\n"
+            "- Métodos de una distribución de scipy: `pmf`/`pdf`, `cdf`, `sf`, `ppf`,\n"
+            "  `mean`, `var`, `rvs`.\n"
+            "- P(a ≤ X ≤ b) = F(b) − F(a − 1) para enteros; para continuas, la integral de\n"
+            "  la densidad (`integrate.quad`).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Introducción a la probabilidad*. Notas\n"
+            "  de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1014763\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.).\n"
+            "  CRC Press. Versión libre en probabilitybook.net.\n"
+            "- Documentación de NumPy: *Random Generator*; de SciPy: `scipy.stats` y\n"
+            "  `scipy.integrate.quad`; de SymPy: `sympy.stats`.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=61,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Descriptiva 10 · Calidad de los datos: atípicos y faltantes"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Frecuencia relativa con su error",
+                section_anchor="Tres formas de obtener una probabilidad",
+                description=(
+                    "Estima una probabilidad por simulación y acompáñala de su error estándar."
+                ),
+                instructions=(
+                    "Implementa `estimar_probabilidad(exitos)` que reciba un array de booleanos (True si ocurrió el evento en esa repetición) y devuelva la tupla `(f, ee)`: la frecuencia relativa y su error estándar √(f(1 − f)/n), ambos como `float`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estimar_probabilidad(exitos):\n"
+                    "    exitos = np.asarray(exitos)\n"
+                    "    f = exitos.mean()\n"
+                    "    return float(f), 0.0\n"
+                ),
+                hints=[
+                    "La media de un array de booleanos es la proporción de True.",
+                    "El error estándar es √(f(1 − f)/n).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "caso pequeño",
+                        "code": (
+                            "f, ee = estimar_probabilidad([True, False, False, True])\n"
+                            "assert f == 0.5 and abs(ee - 0.25) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "devuelve float",
+                        "code": (
+                            "f, ee = estimar_probabilidad([True]*3 + [False]*7)\n"
+                            "assert type(f) is float and type(ee) is float\n"
+                            "assert abs(ee - (0.3*0.7/10)**0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "simulación cerca de 15/128",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(1)\n"
+                            "x = rng.binomial(10, 0.5, size=200_000) == 3\n"
+                            "f, ee = estimar_probabilidad(x)\n"
+                            "assert abs(f - 15/128) < 4*ee"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Lanzar un dado n veces",
+                section_anchor="El generador de números aleatorios de NumPy",
+                description=("Simula lanzamientos de un dado de forma reproducible."),
+                instructions=(
+                    "Implementa `lanzar_dados(n, semilla)` que cree un generador con `np.random.default_rng(semilla)` y devuelva un array de NumPy con n resultados de un dado equilibrado (enteros de 1 a 6)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def lanzar_dados(n, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    return rng.integers(1, 6, size=n)\n"
+                ),
+                hints=[
+                    "El extremo superior de `integers` no se incluye.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores de 1 a 6 y aparece el 6",
+                        "code": (
+                            "x = lanzar_dados(6000, 3)\n"
+                            "assert len(x) == 6000 and x.min() == 1 and x.max() == 6"
+                        ),
+                    },
+                    {
+                        "name": "reproducible",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.array_equal(lanzar_dados(50, 11), lanzar_dados(50, 11))"
+                        ),
+                    },
+                    {
+                        "name": "cada cara cerca de 1/6",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = lanzar_dados(120_000, 5)\n"
+                            "for cara in range(1, 7):\n"
+                            "    f = np.mean(x == cara)\n"
+                            "    assert abs(f - 1/6) < 4*np.sqrt((1/6)*(5/6)/x.size)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de un intervalo discreto",
+                section_anchor="Distribuciones de scipy.stats como objetos",
+                description=(
+                    "Calcula P(a ≤ X ≤ b) para una variable discreta de scipy."
+                ),
+                instructions=(
+                    "Implementa `prob_intervalo_discreto(dist, a, b)` que reciba una distribución discreta congelada de scipy (por ejemplo `stats.binom(10, 0.5)`) y enteros a ≤ b, y devuelva P(a ≤ X ≤ b) como `float`, incluyendo los dos extremos."
+                ),
+                starter_code=(
+                    "def prob_intervalo_discreto(dist, a, b):\n"
+                    "    return float(dist.cdf(b) - dist.cdf(a))\n"
+                ),
+                hints=[
+                    "F(b) − F(a) deja por fuera el valor a.",
+                    "Resta F(a − 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "binomial",
+                        "code": (
+                            "from scipy import stats\n"
+                            "X = stats.binom(10, 0.5)\n"
+                            "assert abs(prob_intervalo_discreto(X, 3, 5) - sum(X.pmf(k) for k in (3, 4, 5))) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "un solo valor",
+                        "code": (
+                            "from scipy import stats\n"
+                            "X = stats.poisson(4)\n"
+                            "assert abs(prob_intervalo_discreto(X, 2, 2) - X.pmf(2)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "todo el soporte",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(prob_intervalo_discreto(stats.binom(6, 0.3), 0, 6) - 1) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Suma de dos dados, en forma exacta",
+                section_anchor="Probabilidad exacta con sympy.stats",
+                description=(
+                    "Usa sympy.stats para obtener una probabilidad como fracción exacta."
+                ),
+                instructions=(
+                    "Implementa `prob_suma_dados(s)` que devuelva, como número racional de SymPy, la probabilidad de que la suma de dos dados equilibrados sea s. Usa `Die` y `P` de `sympy.stats`."
+                ),
+                starter_code=("def prob_suma_dados(s):\n" "    return 1 / 36\n"),
+                hints=[
+                    "`P(Eq(d1 + d2, s))` da una fracción exacta.",
+                    "Hay 6 formas de sumar 7 entre 36 resultados.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma 7",
+                        "code": (
+                            "from sympy import Rational\n"
+                            "assert prob_suma_dados(7) == Rational(1, 6)"
+                        ),
+                    },
+                    {
+                        "name": "suma 2 y suma 12",
+                        "code": (
+                            "from sympy import Rational\n"
+                            "assert prob_suma_dados(2) == Rational(1, 36) and prob_suma_dados(12) == Rational(1, 36)"
+                        ),
+                    },
+                    {
+                        "name": "es exacta, no float",
+                        "code": (
+                            "from sympy import Rational\n"
+                            "r = prob_suma_dados(5)\n"
+                            "assert isinstance(r, Rational) and r == Rational(1, 9)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad como área",
+                section_anchor="Integrar densidades con scipy.integrate",
+                description=("Calcula P(a ≤ X ≤ b) integrando una densidad."),
+                instructions=(
+                    "Implementa `prob_por_integral(pdf, a, b)` que integre la función `pdf` entre a y b con `scipy.integrate.quad` y devuelva solo el valor de la integral, como `float`."
+                ),
+                starter_code=(
+                    "from scipy import integrate\n"
+                    "\n"
+                    "def prob_por_integral(pdf, a, b):\n"
+                    "    return integrate.quad(pdf, a, b)\n"
+                ),
+                hints=[
+                    "`quad` devuelve (valor, error).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "normal",
+                        "code": (
+                            "from scipy import stats\n"
+                            "v = prob_por_integral(stats.norm.pdf, -1.96, 1.96)\n"
+                            "assert type(v) is float and abs(v - (stats.norm.cdf(1.96) - stats.norm.cdf(-1.96))) < 1e-9"
+                        ),
+                    },
+                    {
+                        "name": "densidad 3x²/8 en [0, 2]",
+                        "code": (
+                            "assert abs(prob_por_integral(lambda x: 3*x**2/8, 0, 1) - 1/8) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "límite infinito",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "assert abs(prob_por_integral(stats.expon(scale=2).pdf, 0, np.inf) - 1) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 2 · Espacio muestral y axiomas de Kolmogorov",
+        description="Espacio muestral y eventos como conjuntos, axiomas de Kolmogorov y sus consecuencias, inclusión-exclusión, conteo con comb y perm, y la frecuencia relativa con su error.",
+        content=(
+            "## Experimento, espacio muestral y eventos\n"
+            "\n"
+            "Un **experimento aleatorio** es un proceso cuyo resultado no se puede predecir\n"
+            "con certeza, aunque se conocen todos los resultados posibles. El conjunto de\n"
+            "esos resultados es el **espacio muestral** Ω, y un **evento** es un subconjunto\n"
+            "de Ω. En Python, un espacio muestral finito se representa bien con un conjunto\n"
+            "(`set`) y los eventos con subconjuntos; las operaciones entre eventos son las de\n"
+            "conjuntos: unión `|`, intersección `&`, complemento `Ω - A`.\n"
+            "\n"
+            "Si Ω es finito y todos sus resultados son igualmente probables, la\n"
+            "**probabilidad clásica** de un evento es P(A) = |A| / |Ω|. Esa hipótesis de\n"
+            "equiprobabilidad hay que justificarla: para dos dados equilibrados los 36 pares\n"
+            "ordenados son equiprobables, pero las 11 sumas posibles no lo son.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "from itertools import product\n"
+            "\n"
+            "omega = set(product(range(1, 7), repeat=2))\n"
+            "suma_7 = {w for w in omega if sum(w) == 7}\n"
+            "dobles = {w for w in omega if w[0] == w[1]}\n"
+            'print("|Omega| =", len(omega), "| |suma 7| =", len(suma_7))\n'
+            'print("P(suma 7) =", Fraction(len(suma_7), len(omega)))\n'
+            'print("P(suma 7 o dobles) =", Fraction(len(suma_7 | dobles), len(omega)))\n'
+            'print("P(suma 7 y dobles) =", Fraction(len(suma_7 & dobles), len(omega)))\n'
+            'print("P(suma 12) =", Fraction(sum(1 for w in omega if sum(w) == 12), len(omega)))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "|Omega| = 36 | |suma 7| = 6\n"
+            "P(suma 7) = 1/6\n"
+            "P(suma 7 o dobles) = 1/3\n"
+            "P(suma 7 y dobles) = 0\n"
+            "P(suma 12) = 1/36\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Probabilidad clásica.** Calcula P(A) = |A|/|Ω| como fracción exacta.\n"
+            "\n"
+            "## Los axiomas de Kolmogorov y lo que se deduce de ellos\n"
+            "\n"
+            "Kolmogorov (1933) definió una **medida de probabilidad** sobre una colección de\n"
+            "eventos de Ω como una función P que cumple tres axiomas:\n"
+            "\n"
+            "1. P(A) ≥ 0 para todo evento A.\n"
+            "2. P(Ω) = 1.\n"
+            "3. Si A₁, A₂, ... son eventos disjuntos dos a dos, P(A₁ ∪ A₂ ∪ ...) =\n"
+            "   P(A₁) + P(A₂) + ... (aditividad numerable).\n"
+            "\n"
+            "Todo lo demás se demuestra a partir de ellos:\n"
+            "\n"
+            "- **P(∅) = 0**: Ω = Ω ∪ ∅ ∪ ∅ ∪ ... con uniones disjuntas; si P(∅) fuera\n"
+            "  positivo, la suma sería infinita.\n"
+            "- **Complemento**: A y Aᶜ son disjuntos y su unión es Ω, así que\n"
+            "  P(Aᶜ) = 1 − P(A).\n"
+            "- **Monotonía**: si A ⊆ B, entonces B = A ∪ (B ∖ A) con unión disjunta y\n"
+            "  P(B) = P(A) + P(B ∖ A) ≥ P(A). En particular, P(A) ≤ 1.\n"
+            "- **Unión de dos eventos**: P(A ∪ B) = P(A) + P(B) − P(A ∩ B), porque\n"
+            "  A ∪ B = A ∪ (B ∖ A) y P(B ∖ A) = P(B) − P(A ∩ B). De ahí sale la\n"
+            "  **desigualdad de Boole**: P(A ∪ B) ≤ P(A) + P(B).\n"
+            "\n"
+            "La probabilidad clásica |A|/|Ω| cumple los tres axiomas, así que estas\n"
+            "propiedades se pueden comprobar con los dados.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "from itertools import product\n"
+            "\n"
+            "omega = set(product(range(1, 7), repeat=2))\n"
+            "Pr = lambda E: Fraction(len(E), len(omega))\n"
+            "A = {w for w in omega if sum(w) >= 9}\n"
+            "B = {w for w in omega if w[0] == 6}\n"
+            'print("P(A) =", Pr(A), "| P(B) =", Pr(B), "| P(A y B) =", Pr(A & B))\n'
+            'print("P(A o B) =", Pr(A | B), "=", Pr(A) + Pr(B) - Pr(A & B))\n'
+            'print("complemento:", Pr(omega - A), "=", 1 - Pr(A))\n'
+            'print("Boole:", Pr(A | B) <= Pr(A) + Pr(B))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(A) = 5/18 | P(B) = 1/6 | P(A y B) = 1/9\n"
+            "P(A o B) = 1/3 = 1/3\n"
+            "complemento: 13/18 = 13/18\n"
+            "Boole: True\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Unión de dos eventos, con validación.** Calcula P(A ∪ B) y rechaza valores que violan los axiomas.\n"
+            "\n"
+            "## Inclusión-exclusión\n"
+            "\n"
+            "Para tres eventos, la fórmula de la unión se extiende así:\n"
+            "\n"
+            "    P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)\n"
+            "\n"
+            "y en general, para n eventos, se suman las probabilidades de las intersecciones\n"
+            "de un evento, se restan las de dos, se suman las de tres, y así sucesivamente\n"
+            "(**principio de inclusión-exclusión**).\n"
+            "\n"
+            "Ejemplo: de los números del 1 al 100, ¿cuántos son divisibles por 2, por 3 o\n"
+            "por 5? Hay 50 múltiplos de 2, 33 de 3 y 20 de 5; 16 de 6, 10 de 10 y 6 de 15;\n"
+            "y 3 de 30. Entonces 50 + 33 + 20 − 16 − 10 − 6 + 3 = 74.\n"
+            "\n"
+            "```python\n"
+            "from itertools import combinations\n"
+            "\n"
+            "U = set(range(1, 101))\n"
+            "conjuntos = [{n for n in U if n % d == 0} for d in (2, 3, 5)]\n"
+            "total = 0\n"
+            "for r in range(1, 4):\n"
+            "    for grupo in combinations(conjuntos, r):\n"
+            "        total += (-1) ** (r + 1) * len(set.intersection(*grupo))\n"
+            'print("inclusion-exclusion:", total)\n'
+            'print("contando la union:", len(set.union(*conjuntos)))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "inclusion-exclusion: 74\n"
+            "contando la union: 74\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Inclusión-exclusión para n conjuntos.** Cuenta los elementos de una unión sin construirla.\n"
+            "\n"
+            "## Contar sin listar: permutaciones y combinaciones\n"
+            "\n"
+            "Cuando Ω es grande no se puede listar, pero se puede contar:\n"
+            "\n"
+            "- Ordenar k objetos elegidos de n distintos: n!/(n − k)! formas\n"
+            "  (`math.perm(n, k)`).\n"
+            "- Elegir k de n sin importar el orden: C(n, k) = n!/(k!(n − k)!)\n"
+            "  (`math.comb(n, k)`).\n"
+            "\n"
+            "Ejemplo: en una mano de 5 cartas de una baraja de 52, todas las C(52, 5) manos\n"
+            "son equiprobables. La probabilidad de tener exactamente 2 ases es\n"
+            "C(4, 2)·C(48, 3)/C(52, 5): se eligen 2 de los 4 ases y 3 de las 48 cartas que\n"
+            "no son ases.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "from math import comb, perm\n"
+            "\n"
+            'print("manos posibles:", comb(52, 5))\n'
+            "p2 = Fraction(comb(4, 2) * comb(48, 3), comb(52, 5))\n"
+            'print("P(2 ases) =", p2, "=", round(float(p2), 6))\n'
+            'print("podios con 8 corredores:", perm(8, 3))\n'
+            'print("suma de P(k ases), k = 0..4:",\n'
+            "      sum(Fraction(comb(4, k) * comb(48, 5 - k), comb(52, 5)) for k in range(5)))\n"
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "manos posibles: 2598960\n"
+            "P(2 ases) = 2162/54145 = 0.03993\n"
+            "podios con 8 corredores: 336\n"
+            "suma de P(k ases), k = 0..4: 1\n"
+            "```\n"
+            "\n"
+            'La última línea comprueba el segundo axioma: los eventos "exactamente k ases"\n'
+            "para k = 0, ..., 4 son disjuntos y su unión es Ω, así que sus probabilidades\n"
+            "suman 1.\n"
+            "\n"
+            "**Práctica 4 · Exactamente k ases.** Calcula una probabilidad contando combinaciones.\n"
+            "\n"
+            "## La frecuencia relativa y su error\n"
+            "\n"
+            "Los axiomas no dicen cómo asignar las probabilidades; dicen qué reglas deben\n"
+            "cumplir. La interpretación frecuentista las conecta con la experiencia: si el\n"
+            "experimento se repite n veces en las mismas condiciones, la frecuencia relativa\n"
+            "fₙ(A) se acerca a P(A). La lección 10 lo demuestra (ley de los grandes números)\n"
+            "y precisa en qué sentido. Por ahora basta saber cuánto se aleja típicamente: el\n"
+            "error estándar de fₙ(A) es √(P(A)(1 − P(A))/n), que se reduce a la mitad cuando\n"
+            "n se multiplica por 4.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(12)\n"
+            "p = 1 / 6\n"
+            'print("n          f_n(suma 7)  |f_n - p|   error estandar")\n'
+            "for n in [100, 10_000, 1_000_000]:\n"
+            "    dados = rng.integers(1, 7, size=(n, 2))\n"
+            "    f = np.mean(dados.sum(axis=1) == 7)\n"
+            "    ee = np.sqrt(p * (1 - p) / n)\n"
+            '    print(f"{n:<9}  {f:.6f}     {abs(f - p):.6f}    {ee:.6f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n          f_n(suma 7)  |f_n - p|   error estandar\n"
+            "100        0.160000     0.006667    0.037268\n"
+            "10000      0.168500     0.001833    0.003727\n"
+            "1000000    0.167107     0.000440    0.000373\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Simular la suma 7.** Estima P(suma = 7) con dos dados simulados.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Suponer equiprobabilidad sin justificarla.** Las sumas de dos dados no son\n"
+            "  equiprobables; los pares ordenados sí.\n"
+            "- **Sumar P(A) + P(B) sin restar la intersección** cuando A y B no son\n"
+            "  disjuntos. La suma puede pasar de 1.\n"
+            "- **Confundir eventos disjuntos con independientes.** Se ve en la lección 3.\n"
+            "- **Contar con orden cuando el problema no lo tiene** (o al revés): numerador y\n"
+            "  denominador deben contarse del mismo modo.\n"
+            "- **Esperar que la frecuencia simulada sea exacta.** Su error típico es\n"
+            "  √(p(1 − p)/n).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Ω es el conjunto de resultados; un evento es un subconjunto de Ω.\n"
+            "- Axiomas: P(A) ≥ 0, P(Ω) = 1 y aditividad para eventos disjuntos.\n"
+            "- Consecuencias: P(∅) = 0, P(Aᶜ) = 1 − P(A), monotonía,\n"
+            "  P(A ∪ B) = P(A) + P(B) − P(A ∩ B) e inclusión-exclusión.\n"
+            "- Probabilidad clásica |A|/|Ω| solo con resultados equiprobables.\n"
+            "- `math.comb` y `math.perm` cuentan sin listar.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Propiedades de una medida de\n"
+            "  probabilidad*. Notas de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1014765\n"
+            "- Kolmogorov, A. N. (1933). *Grundbegriffe der Wahrscheinlichkeitsrechnung*.\n"
+            "  Springer. Traducción: *Foundations of the Theory of Probability* (1956),\n"
+            "  Chelsea.\n"
+            "- Ross, S. M. *A First Course in Probability*. Pearson, caps. 1 y 2.\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 1.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=62,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Probabilidad 1 · Herramientas en Python para la probabilidad"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Probabilidad clásica",
+                section_anchor="Experimento, espacio muestral y eventos",
+                description=("Calcula P(A) = |A|/|Ω| como fracción exacta."),
+                instructions=(
+                    "Implementa `prob_clasica(omega, condicion)` que reciba un espacio muestral finito equiprobable (un conjunto) y una función `condicion(w)` que devuelve True si el resultado w pertenece al evento. Devuelve P(A) como `Fraction`."
+                ),
+                starter_code=(
+                    "def prob_clasica(omega, condicion):\n"
+                    "    casos = sum(1 for w in omega if condicion(w))\n"
+                    "    return casos / len(omega)\n"
+                ),
+                hints=[
+                    "`Fraction(a, b)` da la fracción exacta a/b.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma 7 con dos dados",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "from itertools import product\n"
+                            "omega = set(product(range(1, 7), repeat=2))\n"
+                            "assert prob_clasica(omega, lambda w: sum(w) == 7) == Fraction(1, 6)"
+                        ),
+                    },
+                    {
+                        "name": "es Fraction",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "r = prob_clasica({1, 2, 3}, lambda w: w > 1)\n"
+                            "assert isinstance(r, Fraction) and r == Fraction(2, 3)"
+                        ),
+                    },
+                    {
+                        "name": "evento imposible",
+                        "code": (
+                            "assert prob_clasica({'c', 's'}, lambda w: w == 'x') == 0"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Unión de dos eventos, con validación",
+                section_anchor="Los axiomas de Kolmogorov y lo que se deduce de ellos",
+                description=(
+                    "Calcula P(A ∪ B) y rechaza valores que violan los axiomas."
+                ),
+                instructions=(
+                    "Implementa `prob_union(pa, pb, pab)` que devuelva P(A ∪ B) = pa + pb − pab. Antes, comprueba que los números pueden venir de una medida de probabilidad: todos en [0, 1], pab ≤ min(pa, pb) y pa + pb − pab ≤ 1. Si alguna condición falla, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def prob_union(pa, pb, pab):\n" "    return pa + pb - pab\n"
+                ),
+                hints=[
+                    "A ∩ B ⊆ A, así que P(A ∩ B) ≤ P(A) por monotonía.",
+                    "P(A ∪ B) ≤ P(Ω) = 1.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": ("assert abs(prob_union(0.5, 0.4, 0.2) - 0.7) < 1e-12"),
+                    },
+                    {
+                        "name": "intersección demasiado grande",
+                        "code": (
+                            "try:\n"
+                            "    prob_union(0.3, 0.4, 0.35)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                    {
+                        "name": "unión mayor que 1",
+                        "code": (
+                            "try:\n"
+                            "    prob_union(0.8, 0.7, 0.4)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                    {
+                        "name": "valores fuera de [0, 1]",
+                        "code": (
+                            "try:\n"
+                            "    prob_union(1.2, 0.1, 0.0)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Inclusión-exclusión para n conjuntos",
+                section_anchor="Inclusión-exclusión",
+                description=("Cuenta los elementos de una unión sin construirla."),
+                instructions=(
+                    "Implementa `inclusion_exclusion(conjuntos)` que reciba una lista de conjuntos y devuelva el tamaño de su unión calculado con el principio de inclusión-exclusión (sumando y restando tamaños de intersecciones). Puedes usar `itertools.combinations`."
+                ),
+                starter_code=(
+                    "def inclusion_exclusion(conjuntos):\n"
+                    "    return sum(len(c) for c in conjuntos)\n"
+                ),
+                hints=[
+                    "El signo de las intersecciones de r conjuntos es (−1)^(r+1).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "divisibles por 2, 3 o 5",
+                        "code": (
+                            "U = range(1, 101)\n"
+                            "c = [{n for n in U if n % d == 0} for d in (2, 3, 5)]\n"
+                            "assert inclusion_exclusion(c) == 74"
+                        ),
+                    },
+                    {
+                        "name": "cuatro conjuntos al azar",
+                        "code": (
+                            "import random\n"
+                            "random.seed(4)\n"
+                            "c = [set(random.sample(range(40), 15)) for _ in range(4)]\n"
+                            "assert inclusion_exclusion(c) == len(set().union(*c))"
+                        ),
+                    },
+                    {
+                        "name": "conjuntos disjuntos",
+                        "code": (
+                            "assert inclusion_exclusion([{1, 2}, {3}, {4, 5, 6}]) == 6"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Exactamente k ases",
+                section_anchor="Contar sin listar: permutaciones y combinaciones",
+                description=("Calcula una probabilidad contando combinaciones."),
+                instructions=(
+                    "Implementa `prob_k_ases(k)` que devuelva, como `Fraction`, la probabilidad de que una mano de 5 cartas tomada al azar de una baraja de 52 (con 4 ases) tenga exactamente k ases. Si k no está entre 0 y 4, la probabilidad es 0."
+                ),
+                starter_code=(
+                    "from fractions import Fraction\n"
+                    "from math import comb\n"
+                    "\n"
+                    "def prob_k_ases(k):\n"
+                    "    return Fraction(comb(4, k), comb(52, 5))\n"
+                ),
+                hints=[
+                    "Elige los ases y, aparte, las cartas que no son ases.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "dos ases",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "assert prob_k_ases(2) == Fraction(2162, 54145)"
+                        ),
+                    },
+                    {
+                        "name": "suman 1",
+                        "code": ("assert sum(prob_k_ases(k) for k in range(5)) == 1"),
+                    },
+                    {
+                        "name": "fuera de rango",
+                        "code": ("assert prob_k_ases(5) == 0 and prob_k_ases(-1) == 0"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Simular la suma 7",
+                section_anchor="La frecuencia relativa y su error",
+                description=("Estima P(suma = 7) con dos dados simulados."),
+                instructions=(
+                    "Implementa `frecuencia_suma_7(n, semilla)` que lance dos dados n veces con `np.random.default_rng(semilla)` y devuelva, como `float`, la frecuencia relativa de que la suma sea 7."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def frecuencia_suma_7(n, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    dados = rng.integers(1, 7, size=(n, 2))\n"
+                    "    return float(np.sum(dados.sum(axis=1) == 7))\n"
+                ),
+                hints=[
+                    "La frecuencia relativa divide entre n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "dentro de 4 errores estándar",
+                        "code": (
+                            "n = 300_000\n"
+                            "f = frecuencia_suma_7(n, 9)\n"
+                            "assert abs(f - 1/6) < 4 * ((1/6)*(5/6)/n) ** 0.5"
+                        ),
+                    },
+                    {
+                        "name": "reproducible y en [0, 1]",
+                        "code": (
+                            "a = frecuencia_suma_7(500, 2)\n"
+                            "assert a == frecuencia_suma_7(500, 2) and 0 <= a <= 1"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 3 · Probabilidad condicional, independencia y Bayes",
+        description="Probabilidad condicional, regla del producto, probabilidad total, teorema de Bayes y la falacia de la tasa base, independencia y condicionales simuladas.",
+        content=(
+            "## Probabilidad condicional\n"
+            "\n"
+            "Si se sabe que ocurrió B, con P(B) > 0, la probabilidad de A pasa a ser\n"
+            "\n"
+            "    P(A | B) = P(A ∩ B) / P(B).\n"
+            "\n"
+            "Es como si Ω se redujera a B: de los resultados de B se cuentan los que también\n"
+            "están en A. Si P(B) = 0 la expresión no está definida. Para cada B fijo,\n"
+            "P(· | B) cumple los tres axiomas, así que todas las propiedades de la lección 2\n"
+            "valen también para probabilidades condicionales.\n"
+            "\n"
+            "Ejemplo con dos dados: P(suma ≥ 10) = 6/36 = 1/6, pero si el primer dado salió\n"
+            "6, la suma es al menos 10 cuando el segundo es 4, 5 o 6, y\n"
+            "P(suma ≥ 10 | primero = 6) = 3/6 = 1/2.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "from itertools import product\n"
+            "\n"
+            "omega = set(product(range(1, 7), repeat=2))\n"
+            "Pr = lambda E: Fraction(len(E), len(omega))\n"
+            "A = {w for w in omega if sum(w) >= 10}\n"
+            "B = {w for w in omega if w[0] == 6}\n"
+            'print("P(A) =", Pr(A))\n'
+            'print("P(A | B) =", Pr(A & B) / Pr(B))\n'
+            'print("P(B | A) =", Pr(A & B) / Pr(A))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(A) = 1/6\n"
+            "P(A | B) = 1/2\n"
+            "P(B | A) = 1/2\n"
+            "```\n"
+            "\n"
+            "P(A | B) y P(B | A) son distintas en general: aquí 1/2 y 1/2 coinciden solo\n"
+            "porque P(A) = P(B). Confundirlas es la **falacia del fiscal**: no es lo mismo\n"
+            "la probabilidad de la evidencia si el acusado es inocente que la probabilidad de\n"
+            "que sea inocente dada la evidencia.\n"
+            "\n"
+            "**Práctica 1 · Probabilidad condicional en un espacio finito.** Calcula P(A | B) contando y rechaza condicionar en un evento de probabilidad 0.\n"
+            "\n"
+            "## Regla del producto y probabilidad total\n"
+            "\n"
+            "Despejando la definición: P(A ∩ B) = P(B)·P(A | B) (**regla del producto**).\n"
+            "Si B₁, ..., Bₖ forman una **partición** de Ω (son disjuntos, su unión es Ω y\n"
+            "cada uno tiene probabilidad positiva), cualquier evento A se descompone en los\n"
+            "pedazos A ∩ Bᵢ y\n"
+            "\n"
+            "    P(A) = P(A | B₁)P(B₁) + ... + P(A | Bₖ)P(Bₖ)     (probabilidad total).\n"
+            "\n"
+            "Ejemplo: una fábrica tiene tres máquinas que producen el 50 %, 30 % y 20 % de\n"
+            "las piezas, con tasas de defectos de 1 %, 2 % y 5 %. La probabilidad de que una\n"
+            "pieza al azar sea defectuosa es 0,5·0,01 + 0,3·0,02 + 0,2·0,05 = 0,021.\n"
+            "\n"
+            "```python\n"
+            "from sympy import Rational\n"
+            "\n"
+            "previas = [Rational(1, 2), Rational(3, 10), Rational(1, 5)]\n"
+            "defecto = [Rational(1, 100), Rational(2, 100), Rational(5, 100)]\n"
+            "total = sum(p * d for p, d in zip(previas, defecto))\n"
+            'print("P(defectuosa) =", total, "=", float(total))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(defectuosa) = 21/1000 = 0.021\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Probabilidad total.** Combina probabilidades condicionales con una partición.\n"
+            "\n"
+            "## Teorema de Bayes y la falacia de la tasa base\n"
+            "\n"
+            "Combinando la definición con la probabilidad total se obtiene el **teorema de\n"
+            "Bayes**: si B₁, ..., Bₖ es una partición y P(A) > 0,\n"
+            "\n"
+            "    P(Bⱼ | A) = P(A | Bⱼ)P(Bⱼ) / Σᵢ P(A | Bᵢ)P(Bᵢ).\n"
+            "\n"
+            "Pasa de P(evidencia | causa), que suele conocerse, a P(causa | evidencia), que\n"
+            "es lo que interesa.\n"
+            "\n"
+            "Ejemplo clásico: una prueba tiene **sensibilidad** 99 % (P(+ | enfermo)) y\n"
+            "**especificidad** 95 % (P(− | sano)), y la enfermedad afecta al 1 % de la\n"
+            "población. Si alguien da positivo, la probabilidad de que esté enfermo **no** es\n"
+            "99 %. Ignorar el 1 % de prevalencia es la **falacia de la tasa base**.\n"
+            "\n"
+            "```python\n"
+            "from sympy import Rational\n"
+            "\n"
+            "prev = Rational(1, 100)\n"
+            "sens = Rational(99, 100)\n"
+            "espec = Rational(95, 100)\n"
+            "p_pos = sens * prev + (1 - espec) * (1 - prev)\n"
+            'print("P(+) =", p_pos)\n'
+            'print("P(enfermo | +) =", sens * prev / p_pos)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(+) = 297/5000\n"
+            "P(enfermo | +) = 1/6\n"
+            "```\n"
+            "\n"
+            "Solo 1 de cada 6 positivos está enfermo. La razón: de cada 10 000 personas, 100\n"
+            "están enfermas y 99 dan positivo; de las 9 900 sanas, el 5 % (495) también da\n"
+            "positivo. Los positivos falsos superan cinco a uno a los verdaderos.\n"
+            "\n"
+            "**Práctica 3 · Probabilidades posteriores.** Aplica el teorema de Bayes a una partición.\n"
+            "\n"
+            "## Independencia\n"
+            "\n"
+            "A y B son **independientes** si P(A ∩ B) = P(A)P(B). Cuando P(B) > 0 equivale a\n"
+            "P(A | B) = P(A): saber que ocurrió B no cambia la probabilidad de A.\n"
+            "\n"
+            "- **Independiente no es lo mismo que disjunto.** Si A y B son disjuntos y ambos\n"
+            "  tienen probabilidad positiva, P(A ∩ B) = 0 ≠ P(A)P(B): son dependientes,\n"
+            "  porque saber que ocurrió uno asegura que el otro no.\n"
+            "- Para tres o más eventos, **independencia mutua** exige la regla del producto\n"
+            "  para todas las subfamilias; que se cumpla para cada par no basta.\n"
+            "\n"
+            'Contraejemplo con dos monedas: A = "la primera es cara", B = "la segunda es\n'
+            'cara", C = "las dos coinciden". Cada par es independiente, pero\n'
+            "P(A ∩ B ∩ C) = 1/4 ≠ 1/8 = P(A)P(B)P(C).\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "from itertools import product\n"
+            "\n"
+            'omega = set(product("cs", repeat=2))\n'
+            "Pr = lambda E: Fraction(len(E), len(omega))\n"
+            'A = {w for w in omega if w[0] == "c"}\n'
+            'B = {w for w in omega if w[1] == "c"}\n'
+            "C = {w for w in omega if w[0] == w[1]}\n"
+            'for nombre, (X, Y) in {"A,B": (A, B), "A,C": (A, C), "B,C": (B, C)}.items():\n'
+            "    print(nombre, Pr(X & Y) == Pr(X) * Pr(Y))\n"
+            'print("A,B,C:", Pr(A & B & C), "vs", Pr(A) * Pr(B) * Pr(C))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "A,B True\n"
+            "A,C True\n"
+            "B,C True\n"
+            "A,B,C: 1/4 vs 1/8\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · ¿Son independientes?.** Decide si dos eventos de un espacio finito son independientes.\n"
+            "\n"
+            "## Estimar una probabilidad condicional por simulación\n"
+            "\n"
+            "Para estimar P(A | B) por simulación se cuentan las repeticiones en que ocurrió\n"
+            "B y, entre ellas, las que también tienen A. El error estándar se calcula con el\n"
+            "número de repeticiones **de B**, n_B, no con el total: √(f(1 − f)/n_B). Si B es\n"
+            "raro, la estimación es mucho menos precisa de lo que haría pensar el número\n"
+            "total de repeticiones.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(3)\n"
+            "n = 200_000\n"
+            "enfermo = rng.random(n) < 0.01\n"
+            "positivo = np.where(enfermo, rng.random(n) < 0.99, rng.random(n) < 0.05)\n"
+            "n_b = positivo.sum()\n"
+            "f = enfermo[positivo].mean()\n"
+            'print("positivos:", n_b, "| P(enfermo | +) estimada:", round(f, 4),\n'
+            '      "| error estandar:", round(np.sqrt(f * (1 - f) / n_b), 4))\n'
+            'print("valor exacto: 1/6 =", round(1 / 6, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "positivos: 11525 | P(enfermo | +) estimada: 0.1683 | error estandar: 0.0035\n"
+            "valor exacto: 1/6 = 0.1667\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Condicional simulada con su error.** Estima P(A | B) desde dos arrays de booleanos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Confundir P(A | B) con P(B | A)** (falacia del fiscal).\n"
+            "- **Ignorar la tasa base**: una prueba muy sensible puede dar mayoría de falsos\n"
+            "  positivos si la condición es rara.\n"
+            "- **Creer que disjuntos significa independientes.** Con probabilidades\n"
+            "  positivas, disjuntos implica dependientes.\n"
+            "- **Comprobar independencia solo por pares** cuando se necesita independencia\n"
+            "  mutua.\n"
+            "- **Calcular el error de una condicional simulada con el total de\n"
+            "  repeticiones** en lugar de las del evento condicionante.\n"
+            "- **Condicionar en un evento de probabilidad 0** con la fórmula elemental.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- P(A | B) = P(A ∩ B)/P(B), con P(B) > 0.\n"
+            "- Producto: P(A ∩ B) = P(B)P(A | B). Probabilidad total: P(A) = Σ P(A | Bᵢ)P(Bᵢ).\n"
+            "- Bayes: P(Bⱼ | A) = P(A | Bⱼ)P(Bⱼ)/Σ P(A | Bᵢ)P(Bᵢ).\n"
+            "- Independencia: P(A ∩ B) = P(A)P(B); independencia mutua exige todas las\n"
+            "  subfamilias.\n"
+            "- En simulación, el error de una condicional usa n_B.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Propiedades de una medida de\n"
+            "  probabilidad*. Notas de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1014765\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 2.\n"
+            "- Bar-Hillel, M. (1980). The base-rate fallacy in probability judgments. *Acta\n"
+            "  Psychologica*, 44(3), 211–233.\n"
+            "- Ross, S. M. *A First Course in Probability*. Pearson, cap. 3.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=63,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Probabilidad 2 · Espacio muestral y axiomas de Kolmogorov"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Probabilidad condicional en un espacio finito",
+                section_anchor="Probabilidad condicional",
+                description=(
+                    "Calcula P(A | B) contando y rechaza condicionar en un evento de probabilidad 0."
+                ),
+                instructions=(
+                    "Implementa `prob_condicional(omega, en_a, en_b)` para un espacio muestral finito equiprobable `omega` (un conjunto) y dos funciones que dicen si un resultado está en A o en B. Devuelve P(A | B) como `Fraction`. Si ningún resultado está en B, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "from fractions import Fraction\n"
+                    "\n"
+                    "def prob_condicional(omega, en_a, en_b):\n"
+                    "    a_y_b = sum(1 for w in omega if en_a(w) and en_b(w))\n"
+                    "    return Fraction(a_y_b, len(omega))\n"
+                ),
+                hints=[
+                    "Cuenta dentro de B: |A ∩ B| / |B|.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "dados",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "from itertools import product\n"
+                            "omega = set(product(range(1, 7), repeat=2))\n"
+                            "assert prob_condicional(omega, lambda w: sum(w) >= 10, lambda w: w[0] == 6) == Fraction(1, 2)"
+                        ),
+                    },
+                    {
+                        "name": "no es simétrica",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "omega = set(range(1, 11))\n"
+                            "assert prob_condicional(omega, lambda w: w <= 2, lambda w: w % 2 == 0) == Fraction(1, 5)\n"
+                            "assert prob_condicional(omega, lambda w: w % 2 == 0, lambda w: w <= 2) == Fraction(1, 2)"
+                        ),
+                    },
+                    {
+                        "name": "P(B) = 0",
+                        "code": (
+                            "try:\n"
+                            "    prob_condicional({1, 2, 3}, lambda w: True, lambda w: w > 5)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad total",
+                section_anchor="Regla del producto y probabilidad total",
+                description=("Combina probabilidades condicionales con una partición."),
+                instructions=(
+                    "Implementa `prob_total(previas, condicionales)` donde `previas[i]` = P(Bᵢ) y `condicionales[i]` = P(A | Bᵢ). Devuelve P(A). Si las previas no suman 1 (tolerancia 1e-9) o alguna es negativa, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def prob_total(previas, condicionales):\n"
+                    "    return sum(condicionales) / len(condicionales)\n"
+                ),
+                hints=[
+                    "No es el promedio simple de las condicionales: cada una pesa P(Bᵢ).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "fábrica",
+                        "code": (
+                            "assert abs(prob_total([0.5, 0.3, 0.2], [0.01, 0.02, 0.05]) - 0.021) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "pesos distintos",
+                        "code": (
+                            "assert abs(prob_total([0.9, 0.1], [0.0, 1.0]) - 0.1) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "no es partición",
+                        "code": (
+                            "try:\n"
+                            "    prob_total([0.5, 0.4], [0.1, 0.2])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidades posteriores",
+                section_anchor="Teorema de Bayes y la falacia de la tasa base",
+                description=("Aplica el teorema de Bayes a una partición."),
+                instructions=(
+                    "Implementa `posteriores(previas, verosimilitudes)` donde `previas[i]` = P(Bᵢ) y `verosimilitudes[i]` = P(A | Bᵢ). Devuelve la lista de P(Bᵢ | A). Si P(A) = 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def posteriores(previas, verosimilitudes):\n"
+                    "    return [p * v for p, v in zip(previas, verosimilitudes)]\n"
+                ),
+                hints=[
+                    "Divide cada P(A | Bᵢ)P(Bᵢ) entre su suma, que es P(A).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "prueba diagnóstica",
+                        "code": (
+                            "post = posteriores([0.01, 0.99], [0.99, 0.05])\n"
+                            "assert abs(post[0] - 1/6) < 1e-12 and abs(sum(post) - 1) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "fábrica: qué máquina",
+                        "code": (
+                            "post = posteriores([0.5, 0.3, 0.2], [0.01, 0.02, 0.05])\n"
+                            "assert abs(post[2] - 0.01/0.021) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "exactas con Fraction",
+                        "code": (
+                            "from fractions import Fraction as F\n"
+                            "assert posteriores([F(1, 2), F(1, 2)], [F(1, 3), F(2, 3)]) == [F(1, 3), F(2, 3)]"
+                        ),
+                    },
+                    {
+                        "name": "evidencia imposible",
+                        "code": (
+                            "try:\n"
+                            "    posteriores([0.5, 0.5], [0, 0])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="¿Son independientes?",
+                section_anchor="Independencia",
+                description=(
+                    "Decide si dos eventos de un espacio finito son independientes."
+                ),
+                instructions=(
+                    "Implementa `son_independientes(omega, en_a, en_b)` para un espacio finito equiprobable. Devuelve True si P(A ∩ B) = P(A)·P(B) exactamente (usa `Fraction` para no comparar números de punto flotante)."
+                ),
+                starter_code=(
+                    "def son_independientes(omega, en_a, en_b):\n"
+                    "    return not any(en_a(w) and en_b(w) for w in omega)\n"
+                ),
+                hints=[
+                    "Disjuntos no significa independientes: el código inicial confunde las dos ideas.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "dados independientes",
+                        "code": (
+                            "from itertools import product\n"
+                            "omega = set(product(range(1, 7), repeat=2))\n"
+                            "assert son_independientes(omega, lambda w: w[0] % 2 == 0, lambda w: w[1] > 4)"
+                        ),
+                    },
+                    {
+                        "name": "disjuntos con probabilidad positiva: dependientes",
+                        "code": (
+                            "omega = set(range(1, 7))\n"
+                            "assert not son_independientes(omega, lambda w: w <= 2, lambda w: w >= 5)"
+                        ),
+                    },
+                    {
+                        "name": "suma 7 y primer dado",
+                        "code": (
+                            "from itertools import product\n"
+                            "omega = set(product(range(1, 7), repeat=2))\n"
+                            "assert son_independientes(omega, lambda w: sum(w) == 7, lambda w: w[0] == 3)\n"
+                            "assert not son_independientes(omega, lambda w: sum(w) == 8, lambda w: w[0] == 1)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Condicional simulada con su error",
+                section_anchor="Estimar una probabilidad condicional por simulación",
+                description=("Estima P(A | B) desde dos arrays de booleanos."),
+                instructions=(
+                    "Implementa `estimar_condicional(a, b)` que reciba dos arrays de booleanos del mismo largo (si ocurrió A y si ocurrió B en cada repetición) y devuelva `(f, ee, n_b)`: la frecuencia de A entre las repeticiones con B, su error estándar √(f(1 − f)/n_b) y n_b (como `int`). Si B no ocurrió nunca, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estimar_condicional(a, b):\n"
+                    "    a, b = np.asarray(a), np.asarray(b)\n"
+                    "    f = np.mean(a & b)\n"
+                    "    return float(f), float(np.sqrt(f * (1 - f) / a.size)), int(a.size)\n"
+                ),
+                hints=[
+                    "`a[b]` se queda con las repeticiones en que ocurrió B.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "caso pequeño",
+                        "code": (
+                            "f, ee, nb = estimar_condicional([True, False, True, False], [True, True, False, False])\n"
+                            "assert f == 0.5 and nb == 2 and abs(ee - 0.5/2**0.5) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "prueba diagnóstica simulada",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(10)\n"
+                            "n = 400_000\n"
+                            "e = rng.random(n) < 0.01\n"
+                            "pos = np.where(e, rng.random(n) < 0.99, rng.random(n) < 0.05)\n"
+                            "f, ee, nb = estimar_condicional(e, pos)\n"
+                            "assert abs(f - 1/6) < 4*ee and nb == int(pos.sum())"
+                        ),
+                    },
+                    {
+                        "name": "B nunca ocurre",
+                        "code": (
+                            "try:\n"
+                            "    estimar_condicional([True, False], [False, False])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 4 · Variables aleatorias discretas",
+        description="Variable aleatoria discreta, función de masa y de distribución, rv_discrete, esperanza y varianza, E[g(X)] frente a g(E[X]) y una variable sin esperanza.",
+        content=(
+            "## Variable aleatoria y función de masa\n"
+            "\n"
+            "Una **variable aleatoria** es una función X: Ω → ℝ que asigna un número a cada\n"
+            "resultado del experimento. Es **discreta** si toma un número finito o numerable\n"
+            "de valores x₁, x₂, .... Su **función de masa de probabilidad** (fmp) es\n"
+            "\n"
+            "    p(x) = P(X = x) = P({ω ∈ Ω : X(ω) = x}),\n"
+            "\n"
+            "y cumple p(x) ≥ 0 y Σ p(xᵢ) = 1 sobre todos sus valores.\n"
+            "\n"
+            "Ejemplo: si se lanzan dos dados, X = suma es una variable aleatoria con valores\n"
+            "2, ..., 12. Su fmp se obtiene contando cuántos de los 36 pares dan cada suma.\n"
+            "\n"
+            "```python\n"
+            "from collections import Counter\n"
+            "from fractions import Fraction\n"
+            "from itertools import product\n"
+            "\n"
+            "conteo = Counter(a + b for a, b in product(range(1, 7), repeat=2))\n"
+            "fmp = {x: Fraction(c, 36) for x, c in sorted(conteo.items())}\n"
+            "for x, p in fmp.items():\n"
+            "    print(x, p)\n"
+            'print("suma de la fmp:", sum(fmp.values()))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "2 1/36\n"
+            "3 1/18\n"
+            "4 1/12\n"
+            "5 1/9\n"
+            "6 5/36\n"
+            "7 1/6\n"
+            "8 5/36\n"
+            "9 1/9\n"
+            "10 1/12\n"
+            "11 1/18\n"
+            "12 1/36\n"
+            "suma de la fmp: 1\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Función de masa del máximo de dos dados.** Construye una fmp contando resultados.\n"
+            "\n"
+            "## Función de distribución acumulada\n"
+            "\n"
+            "La **función de distribución** (FDA) de cualquier variable aleatoria es\n"
+            "F(x) = P(X ≤ x), definida para todo x real. Para una discreta,\n"
+            "F(x) = Σ p(xᵢ) sobre los xᵢ ≤ x: es una escalera que sube p(xᵢ) en cada valor\n"
+            "xᵢ y es constante entre ellos. Toda FDA es no decreciente, tiende a 0 en −∞ y a\n"
+            "1 en +∞, y es **continua por la derecha**: en x = xᵢ ya incluye el salto.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "\n"
+            "valores = [0, 1, 2, 3]\n"
+            "probs = [Fraction(1, 8), Fraction(3, 8), Fraction(3, 8), Fraction(1, 8)]\n"
+            "F = lambda x: sum(p for v, p in zip(valores, probs) if v <= x)\n"
+            "for x in [-1, 0, 0.5, 1, 1.99, 2, 3, 10]:\n"
+            '    print(f"F({x}) = {F(x)}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "F(-1) = 0\n"
+            "F(0) = 1/8\n"
+            "F(0.5) = 1/8\n"
+            "F(1) = 1/2\n"
+            "F(1.99) = 1/2\n"
+            "F(2) = 7/8\n"
+            "F(3) = 1\n"
+            "F(10) = 1\n"
+            "```\n"
+            "\n"
+            "F(1,99) = 1/2 y F(2) = 7/8: en x = 2 la función ya subió el salto\n"
+            "p(2) = 3/8. Así se lee también la definición de mediana en una discreta: el\n"
+            "menor valor m con F(m) ≥ 1/2, que aquí es 1.\n"
+            "\n"
+            "**Práctica 2 · FDA desde una fmp.** Evalúa la función de distribución de una variable discreta.\n"
+            "\n"
+            "## Distribuciones discretas propias en scipy\n"
+            "\n"
+            "`stats.rv_discrete(values=(valores, probs))` crea una distribución discreta con\n"
+            "los mismos métodos que las de la librería (`pmf`, `cdf`, `ppf`, `mean`, `var`,\n"
+            "`rvs`). Exige valores enteros y probabilidades que sumen 1.\n"
+            "\n"
+            "Ejemplo: el número de pedidos que recibe una tienda en una hora toma los\n"
+            "valores 0, 1, 2, 3 y 4 con probabilidades 0,1; 0,3; 0,3; 0,2 y 0,1.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "X = stats.rv_discrete(values=([0, 1, 2, 3, 4], [0.1, 0.3, 0.3, 0.2, 0.1]))\n"
+            'print("P(X = 2) =", X.pmf(2), "| P(X <= 2) =", X.cdf(2))\n'
+            'print("media =", round(X.mean(), 10), "| varianza =", round(X.var(), 10))\n'
+            'print("mediana =", X.ppf(0.5))\n'
+            "rng = np.random.default_rng(5)\n"
+            'print("media de 100000 simulaciones:", round(X.rvs(size=100_000, random_state=rng).mean(), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X = 2) = 0.3 | P(X <= 2) = 0.7\n"
+            "media = 1.9 | varianza = 1.29\n"
+            "mediana = 2.0\n"
+            "media de 100000 simulaciones: 1.903\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Distribución empírica de unos datos.** Convierte datos observados en una distribución discreta de scipy.\n"
+            "\n"
+            "## Esperanza y varianza\n"
+            "\n"
+            "La **esperanza** (valor esperado, media) de una discreta es\n"
+            "\n"
+            "    E[X] = Σ xᵢ p(xᵢ),\n"
+            "\n"
+            "siempre que la serie converja absolutamente (Σ |xᵢ| p(xᵢ) < ∞); si no, se dice\n"
+            "que X no tiene esperanza. Es el centro de masa de la fmp, no necesariamente un\n"
+            "valor que X pueda tomar: el lanzamiento de un dado tiene esperanza 3,5.\n"
+            "\n"
+            "La **varianza** es Var(X) = E[(X − μ)²] con μ = E[X], y se calcula también como\n"
+            "E[X²] − μ². La desviación estándar es √Var(X).\n"
+            "\n"
+            "```python\n"
+            "from sympy.stats import Die, E, variance, std\n"
+            "\n"
+            'D = Die("D", 6)\n'
+            'print("E(D) =", E(D), "| E(D^2) =", E(D**2))\n'
+            'print("Var(D) =", variance(D), "=", E(D**2) - E(D)**2)\n'
+            'print("desviacion =", std(D))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "E(D) = 7/2 | E(D^2) = 91/6\n"
+            "Var(D) = 35/12 = 35/12\n"
+            "desviacion = sqrt(105)/6\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Esperanza y varianza desde la fmp.** Calcula E[X] y Var(X) con las definiciones.\n"
+            "\n"
+            "## E[g(X)] no es g(E[X])\n"
+            "\n"
+            "Para una función g, E[g(X)] = Σ g(xᵢ) p(xᵢ) (no hace falta hallar la fmp de\n"
+            "g(X)). En general **E[g(X)] ≠ g(E[X])**: para el dado, E[D²] = 91/6 ≈ 15,17\n"
+            "pero (E[D])² = 49/4 = 12,25. Si g es convexa, la **desigualdad de Jensen** dice\n"
+            "E[g(X)] ≥ g(E[X]); su diferencia para g(x) = x² es justamente Var(X) ≥ 0.\n"
+            "\n"
+            "La igualdad sí vale para funciones lineales: E[aX + b] = aE[X] + b y\n"
+            "Var(aX + b) = a²Var(X). Sumar una constante mueve el centro sin cambiar la\n"
+            "dispersión.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "\n"
+            "valores = range(1, 7)\n"
+            "probs = [Fraction(1, 6)] * 6\n"
+            "E = lambda g: sum(g(x) * p for x, p in zip(valores, probs))\n"
+            "mu = E(lambda x: x)\n"
+            'print("E[D^2] =", E(lambda x: x**2), "| (E[D])^2 =", mu**2)\n'
+            'print("E[1/D] =", E(lambda x: Fraction(1, x)), "| 1/E[D] =", 1 / mu)\n'
+            'print("E[3D + 2] =", E(lambda x: 3 * x + 2), "=", 3 * mu + 2)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "E[D^2] = 91/6 | (E[D])^2 = 49/4\n"
+            "E[1/D] = 49/120 | 1/E[D] = 2/7\n"
+            "E[3D + 2] = 25/2 = 25/2\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Esperanza de una función.** Calcula E[g(X)] sin construir la distribución de g(X).\n"
+            "\n"
+            "## Una variable sin esperanza\n"
+            "\n"
+            "Que la fmp sume 1 no garantiza que exista la esperanza. Sea X con valores\n"
+            "k = 1, 2, 3, ... y p(k) = 6/(π²k²); es una fmp porque Σ 1/k² = π²/6. Pero\n"
+            "Σ k·p(k) = (6/π²)·Σ 1/k diverge, porque la serie armónica diverge: X no tiene\n"
+            "esperanza. Sus sumas parciales crecen como el logaritmo de la cantidad de\n"
+            "términos, sin estabilizarse.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "for N in [10, 1_000, 100_000]:\n"
+            "    k = np.arange(1, N + 1, dtype=float)\n"
+            "    p = 6 / (np.pi**2 * k**2)\n"
+            '    print(f"N = {N:>6}: suma de p = {p.sum():.6f} | suma de k*p = {np.sum(k * p):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "N =     10: suma de p = 0.942146 | suma de k*p = 1.7806\n"
+            "N =   1000: suma de p = 0.999392 | suma de k*p = 4.5506\n"
+            "N = 100000: suma de p = 0.999994 | suma de k*p = 7.3499\n"
+            "```\n"
+            "\n"
+            "La suma de las probabilidades se acerca a 1 y la de k·p(k) sigue creciendo,\n"
+            "alrededor de 2,8 cada vez que N se multiplica por 100, que es lo que predice 6/π² · ln 100 ≈ 2,8. Una\n"
+            "simulación de esta variable daría promedios que no se estabilizan por más datos\n"
+            "que se tomen: la lección 10 vuelve sobre esto con la distribución de Cauchy.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Promediar los valores sin pesarlos por su probabilidad.**\n"
+            "- **Creer que E[X] es un valor que X puede tomar.**\n"
+            "- **Usar g(E[X]) en lugar de E[g(X)]** para funciones no lineales.\n"
+            "- **Olvidar que Var(aX + b) = a²Var(X)**: la constante b no cambia la varianza y\n"
+            "  el factor a entra al cuadrado.\n"
+            "- **Suponer que toda variable tiene esperanza.** Hay que comprobar la\n"
+            "  convergencia absoluta.\n"
+            "- **Usar < en lugar de ≤ en la FDA**: F(x) incluye P(X = x).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- fmp: p(x) = P(X = x) ≥ 0 con Σ p(x) = 1. FDA: F(x) = P(X ≤ x), escalonada y\n"
+            "  continua por la derecha.\n"
+            "- E[X] = Σ x p(x) si converge absolutamente; Var(X) = E[X²] − (E[X])².\n"
+            "- E[g(X)] = Σ g(x) p(x); E[aX + b] = aE[X] + b; Var(aX + b) = a²Var(X).\n"
+            "- Jensen: E[g(X)] ≥ g(E[X]) para g convexa.\n"
+            "- `stats.rv_discrete` y `sympy.stats` (`E`, `variance`) para calcular.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Variables aleatorias discretas* y\n"
+            "  *Medidas características de variables aleatorias*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1020691 y\n"
+            "  https://rpubs.com/jstats1702/1030709\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  caps. 3 y 4.\n"
+            "- Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). *Probabilidad y\n"
+            "  estadística para ingeniería y ciencias* (9.ª ed.). Pearson, caps. 3 y 4.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=64,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Probabilidad 3 · Probabilidad condicional, independencia y Bayes"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Función de masa del máximo de dos dados",
+                section_anchor="Variable aleatoria y función de masa",
+                description=("Construye una fmp contando resultados."),
+                instructions=(
+                    "Implementa `fmp_maximo()` que devuelva un diccionario {valor: Fraction} con la fmp de M = máximo de dos dados equilibrados (valores de 1 a 6)."
+                ),
+                starter_code=(
+                    "from fractions import Fraction\n"
+                    "\n"
+                    "def fmp_maximo():\n"
+                    "    return {m: Fraction(1, 6) for m in range(1, 7)}\n"
+                ),
+                hints=[
+                    "Recorre los 36 pares y cuenta el máximo de cada uno.",
+                    "P(M = m) = (2m − 1)/36.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "from fractions import Fraction\n"
+                            "f = fmp_maximo()\n"
+                            "assert all(f[m] == Fraction(2*m - 1, 36) for m in range(1, 7))"
+                        ),
+                    },
+                    {
+                        "name": "suma 1",
+                        "code": ("assert sum(fmp_maximo().values()) == 1"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="FDA desde una fmp",
+                section_anchor="Función de distribución acumulada",
+                description=(
+                    "Evalúa la función de distribución de una variable discreta."
+                ),
+                instructions=(
+                    "Implementa `fda(valores, probs, x)` que devuelva F(x) = P(X ≤ x) para la variable que toma `valores[i]` con probabilidad `probs[i]`. Debe incluir los valores iguales a x."
+                ),
+                starter_code=(
+                    "def fda(valores, probs, x):\n"
+                    "    return sum(p for v, p in zip(valores, probs) if v < x)\n"
+                ),
+                hints=[
+                    "La FDA es continua por la derecha: usa ≤.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "en un salto",
+                        "code": (
+                            "from fractions import Fraction as F\n"
+                            "v = [0, 1, 2, 3]\n"
+                            "p = [F(1, 8), F(3, 8), F(3, 8), F(1, 8)]\n"
+                            "assert fda(v, p, 2) == F(7, 8) and fda(v, p, 1.5) == F(1, 2)"
+                        ),
+                    },
+                    {
+                        "name": "extremos",
+                        "code": (
+                            "assert fda([1, 2], [0.5, 0.5], 0) == 0 and fda([1, 2], [0.5, 0.5], 2) == 1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Distribución empírica de unos datos",
+                section_anchor="Distribuciones discretas propias en scipy",
+                description=(
+                    "Convierte datos observados en una distribución discreta de scipy."
+                ),
+                instructions=(
+                    "Implementa `distribucion_empirica(datos)` que reciba una lista de enteros observados y devuelva `stats.rv_discrete(values=(valores, probs))` con los valores distintos (ordenados) y su frecuencia relativa como probabilidad."
+                ),
+                starter_code=(
+                    "from collections import Counter\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def distribucion_empirica(datos):\n"
+                    "    conteo = Counter(datos)\n"
+                    "    valores = sorted(conteo)\n"
+                    "    return stats.rv_discrete(values=(valores, [conteo[v] for v in valores]))\n"
+                ),
+                hints=[
+                    "Las probabilidades son conteos divididos entre n; rv_discrete rechaza pesos que no suman 1.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media igual a la media de los datos",
+                        "code": (
+                            "datos = [0, 1, 1, 2, 2, 2, 3, 4, 1, 2]\n"
+                            "X = distribucion_empirica(datos)\n"
+                            "assert abs(X.mean() - sum(datos)/len(datos)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "probabilidades",
+                        "code": (
+                            "X = distribucion_empirica([5, 5, 7, 9])\n"
+                            "assert abs(X.pmf(5) - 0.5) < 1e-12 and abs(X.cdf(7) - 0.75) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Esperanza y varianza desde la fmp",
+                section_anchor="Esperanza y varianza",
+                description=("Calcula E[X] y Var(X) con las definiciones."),
+                instructions=(
+                    "Implementa `esperanza_varianza(valores, probs)` que devuelva la tupla `(E[X], Var(X))` usando Σ x p(x) y Σ (x − μ)² p(x). Funciona con `Fraction` o con números de punto flotante."
+                ),
+                starter_code=(
+                    "def esperanza_varianza(valores, probs):\n"
+                    "    mu = sum(valores) / len(valores)\n"
+                    "    return mu, sum((x - mu) ** 2 for x in valores) / len(valores)\n"
+                ),
+                hints=[
+                    "Cada valor pesa su probabilidad; no es el promedio simple de los valores.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "dado exacto",
+                        "code": (
+                            "from fractions import Fraction as F\n"
+                            "mu, v = esperanza_varianza(range(1, 7), [F(1, 6)]*6)\n"
+                            "assert mu == F(7, 2) and v == F(35, 12)"
+                        ),
+                    },
+                    {
+                        "name": "pesos desiguales",
+                        "code": (
+                            "mu, v = esperanza_varianza([0, 1, 2, 3, 4], [0.1, 0.3, 0.3, 0.2, 0.1])\n"
+                            "assert abs(mu - 1.9) < 1e-12 and abs(v - 1.29) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Esperanza de una función",
+                section_anchor="E[g(X)] no es g(E[X])",
+                description=("Calcula E[g(X)] sin construir la distribución de g(X)."),
+                instructions=(
+                    "Implementa `esperanza_de_g(valores, probs, g)` que devuelva Σ g(x) p(x)."
+                ),
+                starter_code=(
+                    "def esperanza_de_g(valores, probs, g):\n"
+                    "    mu = sum(x * p for x, p in zip(valores, probs))\n"
+                    "    return g(mu)\n"
+                ),
+                hints=[
+                    "Aplica g a cada valor antes de promediar.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cuadrado del dado",
+                        "code": (
+                            "from fractions import Fraction as F\n"
+                            "assert esperanza_de_g(range(1, 7), [F(1, 6)]*6, lambda x: x*x) == F(91, 6)"
+                        ),
+                    },
+                    {
+                        "name": "lineal",
+                        "code": (
+                            "v, p = [0, 1, 2], [0.2, 0.5, 0.3]\n"
+                            "mu = esperanza_de_g(v, p, lambda x: x)\n"
+                            "assert abs(esperanza_de_g(v, p, lambda x: 5*x - 1) - (5*mu - 1)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 5 · Variables aleatorias continuas",
+        description="Densidad, función de distribución y cuantiles, esperanza y varianza por integración, loc y scale en scipy.stats, y la Cauchy, que no tiene media.",
+        content=(
+            "## La densidad no es una probabilidad\n"
+            "\n"
+            "Una variable aleatoria X es **continua** si existe una función f ≥ 0, su\n"
+            "**densidad**, tal que para todo a ≤ b\n"
+            "\n"
+            "    P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx,   con   ∫ f(x) dx = 1 sobre toda la recta.\n"
+            "\n"
+            "Consecuencias que conviene tener presentes:\n"
+            "\n"
+            "- P(X = x) = 0 para todo x (una integral sobre un punto vale 0). Por eso da lo\n"
+            "  mismo escribir ≤ o < en una continua.\n"
+            "- f(x) **no** es una probabilidad: puede ser mayor que 1. La uniforme en\n"
+            "  [0; 0,5] tiene densidad 2 en todo el intervalo.\n"
+            "- f(x)·Δx aproxima P(x ≤ X ≤ x + Δx) cuando Δx es pequeño: la densidad es\n"
+            "  probabilidad por unidad de longitud.\n"
+            "\n"
+            "```python\n"
+            "from scipy import integrate, stats\n"
+            "\n"
+            "U = stats.uniform(loc=0, scale=0.5)\n"
+            'print("densidad en 0.25:", U.pdf(0.25))\n'
+            'print("area total:", integrate.quad(U.pdf, 0, 0.5)[0])\n'
+            'print("P(X = 0.25) como integral:", integrate.quad(U.pdf, 0.25, 0.25)[0])\n'
+            'print("P(0.2 <= X <= 0.3):", round(U.cdf(0.3) - U.cdf(0.2), 10))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "densidad en 0.25: 2.0\n"
+            "area total: 1.0\n"
+            "P(X = 0.25) como integral: 0.0\n"
+            "P(0.2 <= X <= 0.3): 0.2\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Constante de normalización.** Encuentra c para que c·g(x) sea una densidad.\n"
+            "\n"
+            "## Función de distribución y cuantiles\n"
+            "\n"
+            "La FDA de una continua es F(x) = ∫ f(t) dt desde −∞ hasta x. Es continua, y\n"
+            "donde f es continua se cumple F'(x) = f(x) (teorema fundamental del cálculo).\n"
+            "El **cuantil** de orden p es el valor xₚ con F(xₚ) = p; en scipy es `ppf(p)`.\n"
+            "\n"
+            "Ejemplo: f(x) = 3x²/8 en [0, 2] (y 0 fuera). Integrando,\n"
+            "F(x) = x³/8 para 0 ≤ x ≤ 2. La mediana resuelve x³/8 = 1/2, es decir,\n"
+            "x = ∛4 ≈ 1,5874. Con SymPy se obtiene en forma exacta.\n"
+            "\n"
+            "```python\n"
+            "from sympy import Rational, integrate, solve, symbols\n"
+            "\n"
+            'x, t = symbols("x t", positive=True)\n'
+            "f = Rational(3, 8) * t**2\n"
+            "F = integrate(f, (t, 0, x))\n"
+            'print("F(x) =", F)\n'
+            "mediana = solve(F - Rational(1, 2), x)\n"
+            'print("mediana:", mediana, "=", [round(float(m), 4) for m in mediana])\n'
+            'print("F(1) =", F.subs(x, 1))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "F(x) = x**3/8\n"
+            "mediana: [2**(2/3)] = [1.5874]\n"
+            "F(1) = 1/8\n"
+            "```\n"
+            "\n"
+            "SymPy escribe ∛4 como `2**(2/3)`, que es el mismo número: 4^(1/3) = 2^(2/3).\n"
+            "\n"
+            "**Práctica 2 · Mediana de una continua.** Halla numéricamente el valor con F(m) = 1/2.\n"
+            "\n"
+            "## Esperanza y varianza por integración\n"
+            "\n"
+            "Para una continua, las sumas se vuelven integrales:\n"
+            "\n"
+            "    E[X] = ∫ x f(x) dx,   E[g(X)] = ∫ g(x) f(x) dx,   Var(X) = E[X²] − (E[X])²,\n"
+            "\n"
+            "siempre que ∫ |x| f(x) dx sea finita. Con f(x) = 3x²/8 en [0, 2]:\n"
+            "E[X] = (3/8)·∫₀² x³ dx = (3/8)·4 = 3/2, E[X²] = (3/8)·∫₀² x⁴ dx = (3/8)·(32/5)\n"
+            "= 12/5 y Var(X) = 12/5 − 9/4 = 3/20.\n"
+            "\n"
+            "```python\n"
+            "from scipy import integrate\n"
+            "from sympy import Rational, integrate as sp_integrate, symbols\n"
+            "\n"
+            'x = symbols("x")\n'
+            "f = Rational(3, 8) * x**2\n"
+            "E1 = sp_integrate(x * f, (x, 0, 2))\n"
+            "E2 = sp_integrate(x**2 * f, (x, 0, 2))\n"
+            'print("exacto: E =", E1, "| E[X^2] =", E2, "| Var =", E2 - E1**2)\n'
+            "\n"
+            "fn = lambda t: 3 * t**2 / 8\n"
+            "m1 = integrate.quad(lambda t: t * fn(t), 0, 2)[0]\n"
+            "m2 = integrate.quad(lambda t: t**2 * fn(t), 0, 2)[0]\n"
+            'print("numerico: E =", round(m1, 10), "| Var =", round(m2 - m1**2, 10))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exacto: E = 3/2 | E[X^2] = 12/5 | Var = 3/20\n"
+            "numerico: E = 1.5 | Var = 0.15\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Momentos de una densidad.** Calcula E[X] y Var(X) integrando numéricamente.\n"
+            "\n"
+            "## loc y scale en scipy.stats\n"
+            "\n"
+            "Todas las distribuciones continuas de scipy tienen dos parámetros comunes,\n"
+            "`loc` y `scale`: si Z tiene la forma estándar, X = loc + scale·Z. Entonces\n"
+            "f_X(x) = f_Z((x − loc)/scale)/scale. Lo que significan depende de la familia y\n"
+            "es la fuente de errores más común con scipy:\n"
+            "\n"
+            "- `stats.uniform(loc=a, scale=b - a)` es la uniforme en [a, b]: `scale` es el\n"
+            "  **ancho**, no el extremo derecho.\n"
+            "- `stats.norm(loc=μ, scale=σ)`: `scale` es la desviación estándar, no la\n"
+            "  varianza.\n"
+            "- `stats.expon(scale=1/λ)`: `scale` es la media, el inverso de la tasa\n"
+            "  (lección 7).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "bien = stats.uniform(loc=2, scale=3)       # uniforme en [2, 5]\n"
+            "mal = stats.uniform(loc=2, scale=5)        # en realidad es [2, 7]\n"
+            'print("bien: soporte", bien.support(), "| media", bien.mean())\n'
+            'print("mal:  soporte", mal.support(), "| media", mal.mean())\n'
+            'print("N(0, var=4) mal escrita, sd =", stats.norm(0, 4).std(), "| bien:", stats.norm(0, 2).std())\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "bien: soporte (2.0, 5.0) | media 3.5\n"
+            "mal:  soporte (2.0, 7.0) | media 4.5\n"
+            "N(0, var=4) mal escrita, sd = 4.0 | bien: 2.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Uniforme en [a, b].** Construye la uniforme de scipy con los parámetros correctos.\n"
+            "\n"
+            "## Una densidad sin esperanza: Cauchy\n"
+            "\n"
+            "La densidad de Cauchy estándar es f(x) = 1/(π(1 + x²)). Integra 1 y es\n"
+            "simétrica alrededor de 0, pero **no tiene esperanza**: ∫₀ᴹ x f(x) dx =\n"
+            "ln(1 + M²)/(2π) crece sin límite cuando M → ∞, así que ∫ |x| f(x) dx es\n"
+            'infinita. Su mediana es 0, pero decir que "su media es 0 por simetría" es\n'
+            "falso. scipy lo reconoce y devuelve `nan` para la media.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import integrate, stats\n"
+            "\n"
+            'print("media de Cauchy en scipy:", stats.cauchy.mean(), "| mediana:", stats.cauchy.median())\n'
+            "for M in [10, 1_000, 100_000]:\n"
+            "    v = integrate.quad(lambda x: x * stats.cauchy.pdf(x), 0, M, limit=200)[0]\n"
+            '    print(f"M = {M:>6}: integral de 0 a M = {v:.4f} | ln(1 + M^2)/(2 pi) = {np.log1p(M**2) / (2 * np.pi):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media de Cauchy en scipy: nan | mediana: 0.0\n"
+            "M =     10: integral de 0 a M = 0.7345 | ln(1 + M^2)/(2 pi) = 0.7345\n"
+            "M =   1000: integral de 0 a M = 2.1988 | ln(1 + M^2)/(2 pi) = 2.1988\n"
+            "M = 100000: integral de 0 a M = 3.6647 | ln(1 + M^2)/(2 pi) = 3.6647\n"
+            "```\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer f(x) como P(X = x).** En una continua P(X = x) = 0 y f puede ser mayor\n"
+            "  que 1.\n"
+            "- **Confundir `scale` con el extremo derecho** de la uniforme, o con la\n"
+            "  varianza de la normal.\n"
+            "- **Calcular E[X] sin comprobar que ∫ |x| f(x) dx es finita.** La Cauchy no\n"
+            "  tiene media aunque sea simétrica.\n"
+            "- **Olvidar que la densidad es 0 fuera de su soporte** al integrar en toda la\n"
+            "  recta.\n"
+            "- **Despejar un cuantil a mano cuando F no tiene inversa explícita.** Usa\n"
+            "  `ppf` o un buscador de raíces como `brentq`.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- P(a ≤ X ≤ b) = ∫ₐᵇ f; f ≥ 0, ∫ f = 1, P(X = x) = 0.\n"
+            "- F(x) = ∫ f hasta x; F' = f; cuantil xₚ con F(xₚ) = p (`ppf`).\n"
+            "- E[X] = ∫ x f, E[g(X)] = ∫ g f, Var(X) = E[X²] − (E[X])², si las integrales\n"
+            "  convergen absolutamente.\n"
+            "- En scipy, X = loc + scale·Z; revisa qué significa `scale` en cada familia.\n"
+            "- Cauchy: simétrica, mediana 0, sin esperanza.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Variables aleatorias continuas* y\n"
+            "  *Medidas características de variables aleatorias*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1020692 y\n"
+            "  https://rpubs.com/jstats1702/1030709\n"
+            "- Stewart, J. (2012). *Cálculo de una variable. Trascendentes tempranas*\n"
+            "  (7.ª ed.). Cengage, §8.5 (probabilidad y funciones de densidad).\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 5.\n"
+            "- Documentación de SciPy: `rv_continuous` (parámetros `loc` y `scale`).\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=65,
+        track="track-8",
+        estimated_duration=40,
+        prerequisites_titles=["Probabilidad 4 · Variables aleatorias discretas"],
+        exercises=[
+            ExerciseTemplate(
+                title="Constante de normalización",
+                section_anchor="La densidad no es una probabilidad",
+                description=("Encuentra c para que c·g(x) sea una densidad."),
+                instructions=(
+                    "Implementa `constante_normalizadora(g, a, b)` que devuelva el número c tal que c·g(x) integra 1 en [a, b] (supón g ≥ 0 en ese intervalo). Usa `scipy.integrate.quad`. Si la integral de g es 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "from scipy import integrate\n"
+                    "\n"
+                    "def constante_normalizadora(g, a, b):\n"
+                    "    return integrate.quad(g, a, b)[0]\n"
+                ),
+                hints=[
+                    "Si ∫g = A, entonces c = 1/A.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "x² en [0, 2]",
+                        "code": (
+                            "assert abs(constante_normalizadora(lambda x: x**2, 0, 2) - 3/8) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "exponencial",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert abs(constante_normalizadora(lambda x: np.exp(-2*x), 0, np.inf) - 2) < 1e-9"
+                        ),
+                    },
+                    {
+                        "name": "integral nula",
+                        "code": (
+                            "try:\n"
+                            "    constante_normalizadora(lambda x: 0.0, 0, 1)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Mediana de una continua",
+                section_anchor="Función de distribución y cuantiles",
+                description=("Halla numéricamente el valor con F(m) = 1/2."),
+                instructions=(
+                    "Implementa `mediana_continua(F, a, b)` que devuelva el m de [a, b] con F(m) = 0,5, usando `scipy.optimize.brentq` sobre F(x) − 0,5. Supón que F es continua y creciente en [a, b] con F(a) < 0,5 < F(b)."
+                ),
+                starter_code=(
+                    "def mediana_continua(F, a, b):\n" "    return (a + b) / 2\n"
+                ),
+                hints=[
+                    "`brentq(g, a, b)` encuentra una raíz de g entre a y b si g cambia de signo.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "x³/8",
+                        "code": (
+                            "assert abs(mediana_continua(lambda x: x**3/8, 0, 2) - 4**(1/3)) < 1e-9"
+                        ),
+                    },
+                    {
+                        "name": "exponencial",
+                        "code": (
+                            "import math\n"
+                            "from scipy import stats\n"
+                            "m = mediana_continua(stats.expon(scale=3).cdf, 0, 100)\n"
+                            "assert abs(m - 3*math.log(2)) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Momentos de una densidad",
+                section_anchor="Esperanza y varianza por integración",
+                description=("Calcula E[X] y Var(X) integrando numéricamente."),
+                instructions=(
+                    "Implementa `momentos(f, a, b)` que devuelva `(E[X], Var(X))` para una variable con densidad f en [a, b] (0 fuera), integrando con `scipy.integrate.quad`."
+                ),
+                starter_code=(
+                    "def momentos(f, a, b):\n"
+                    "    m = (a + b) / 2\n"
+                    "    return m, (b - a) ** 2 / 12\n"
+                ),
+                hints=[
+                    "E[X] = ∫ x f(x) dx y Var(X) = ∫ x² f(x) dx − E[X]².",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "3x²/8",
+                        "code": (
+                            "m, v = momentos(lambda x: 3*x**2/8, 0, 2)\n"
+                            "assert abs(m - 1.5) < 1e-10 and abs(v - 0.15) < 1e-10"
+                        ),
+                    },
+                    {
+                        "name": "triangular",
+                        "code": (
+                            "m, v = momentos(lambda x: 2*x, 0, 1)\n"
+                            "assert abs(m - 2/3) < 1e-10 and abs(v - 1/18) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Uniforme en [a, b]",
+                section_anchor="loc y scale en scipy.stats",
+                description=(
+                    "Construye la uniforme de scipy con los parámetros correctos."
+                ),
+                instructions=(
+                    "Implementa `uniforme(a, b)` que devuelva la distribución uniforme continua en [a, b] de `scipy.stats`. Si a ≥ b, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def uniforme(a, b):\n"
+                    "    return stats.uniform(loc=a, scale=b)\n"
+                ),
+                hints=[
+                    "`scale` es el ancho del intervalo.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media y varianza",
+                        "code": (
+                            "U = uniforme(2, 5)\n"
+                            "assert abs(U.mean() - 3.5) < 1e-12 and abs(U.var() - 9/12) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "soporte",
+                        "code": (
+                            "assert tuple(float(v) for v in uniforme(-1, 1).support()) == (-1.0, 1.0)"
+                        ),
+                    },
+                    {
+                        "name": "a >= b",
+                        "code": (
+                            "try:\n"
+                            "    uniforme(3, 3)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 6 · Distribuciones discretas especiales",
+        description="Bernoulli y binomial, las dos convenciones de la geométrica, Poisson como límite de la binomial e hipergeométrica con la corrección por población finita.",
+        content=(
+            "## Bernoulli y binomial\n"
+            "\n"
+            "Un **ensayo de Bernoulli** tiene dos resultados, éxito (1) con probabilidad p y\n"
+            "fracaso (0) con probabilidad 1 − p: E = p, Var = p(1 − p).\n"
+            "\n"
+            "Si se hacen n ensayos **independientes** con la **misma** p y X cuenta los\n"
+            "éxitos, X tiene distribución **binomial**, X ~ Bin(n, p):\n"
+            "\n"
+            "    P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ,   k = 0, 1, ..., n,\n"
+            "\n"
+            "con E[X] = np y Var(X) = np(1 − p) (X es suma de n Bernoulli independientes).\n"
+            "Las tres condiciones (n fijo, independencia, p constante) son las que hay que\n"
+            "revisar antes de usarla. En scipy: `stats.binom(n, p)`.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "from sympy import Eq, Rational\n"
+            "from sympy.stats import Binomial, E, P, variance\n"
+            "\n"
+            "n, p = 20, 0.3\n"
+            "X = stats.binom(n, p)\n"
+            'print("P(X = 6) =", round(X.pmf(6), 6), "| P(X >= 10) =", round(X.sf(9), 6))\n'
+            'print("media =", round(X.mean(), 10), "| varianza =", round(X.var(), 10))\n'
+            'Y = Binomial("Y", 20, Rational(3, 10))\n'
+            'print("exacto: E =", E(Y), "| Var =", variance(Y), "| P(Y >= 10) =", round(float(P(Y >= 10)), 6))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X = 6) = 0.191639 | P(X >= 10) = 0.047962\n"
+            "media = 6.0 | varianza = 4.2\n"
+            "exacto: E = 6 | Var = 21/5 | P(Y >= 10) = 0.047962\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Al menos k éxitos.** Calcula P(X ≥ k) para una binomial con la función de supervivencia.\n"
+            "\n"
+            "## Geométrica: dos convenciones\n"
+            "\n"
+            "Con ensayos de Bernoulli independientes de probabilidad p, el número de\n"
+            "**ensayos hasta el primer éxito**, X, toma valores 1, 2, 3, ... con\n"
+            "P(X = k) = (1 − p)ᵏ⁻¹ p, E[X] = 1/p y Var(X) = (1 − p)/p².\n"
+            "\n"
+            "Muchos libros (y R, en `dgeom`) cuentan en cambio los **fracasos antes del\n"
+            "primer éxito**, Y = X − 1, con valores 0, 1, 2, ... y E[Y] = (1 − p)/p. La\n"
+            "varianza es la misma. `stats.geom` de scipy usa la primera convención; para la\n"
+            "segunda se escribe `stats.geom(p, loc=-1)`. Antes de usar una fórmula o un\n"
+            "resultado de otro programa, revisa cuál convención usa.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "p = 0.2\n"
+            "X = stats.geom(p)            # ensayos hasta el primer exito: 1, 2, ...\n"
+            "Y = stats.geom(p, loc=-1)    # fracasos antes del primer exito: 0, 1, ...\n"
+            'print("X: P(X = 1) =", X.pmf(1), "| media =", X.mean(), "| var =", round(X.var(), 10))\n'
+            'print("Y: P(Y = 0) =", Y.pmf(0), "| media =", Y.mean(), "| var =", round(Y.var(), 10))\n'
+            'print("P(X > 5) =", round(X.sf(5), 6), "=", round(0.8**5, 6))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "X: P(X = 1) = 0.2 | media = 5.0 | var = 20.0\n"
+            "Y: P(Y = 0) = 0.2 | media = 4.0 | var = 20.0\n"
+            "P(X > 5) = 0.32768 = 0.32768\n"
+            "```\n"
+            "\n"
+            "P(X > k) = (1 − p)ᵏ: los primeros k ensayos fallan. De ahí sale la **falta de\n"
+            "memoria** de la geométrica, P(X > j + k | X > j) = P(X > k), que tiene su\n"
+            "versión continua en la exponencial (lección 7).\n"
+            "\n"
+            "**Práctica 2 · Media de la geométrica según la convención.** Devuelve la media correcta para cada forma de contar.\n"
+            "\n"
+            "## Poisson\n"
+            "\n"
+            "X tiene distribución de **Poisson** con parámetro λ > 0 si\n"
+            "\n"
+            "    P(X = k) = e^(−λ) λᵏ / k!,   k = 0, 1, 2, ...,\n"
+            "\n"
+            "con E[X] = Var(X) = λ. Modela conteos de eventos en un intervalo (llamadas por\n"
+            "hora, defectos por metro) cuando los eventos ocurren de uno en uno, de forma\n"
+            "independiente y con tasa constante. Si una empresa recibe en promedio 5\n"
+            "solicitudes por hora, P(X = 3) = e⁻⁵·5³/3! = 125e⁻⁵/6 ≈ 0,1404.\n"
+            "\n"
+            "La Poisson es también el límite de la binomial: si n → ∞ y p → 0 con np = λ\n"
+            "fijo, Bin(n, p) se acerca a Poisson(λ). La aproximación mejora al crecer n.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "from sympy import E as e, Rational, factorial\n"
+            "\n"
+            'print("P(X = 3) exacta:", Rational(125, 6) * e**-5, "=", round(stats.poisson.pmf(3, 5), 6))\n'
+            "k = np.arange(0, 40)\n"
+            "for n in [10, 100, 1000, 10000]:\n"
+            "    dif = np.max(np.abs(stats.binom.pmf(k, n, 5 / n) - stats.poisson.pmf(k, 5)))\n"
+            '    print(f"n = {n:>5}: mayor diferencia entre Bin(n, 5/n) y Poisson(5) = {dif:.6f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X = 3) exacta: 125*exp(-5)/6 = 0.140374\n"
+            "n =    10: mayor diferencia entre Bin(n, 5/n) y Poisson(5) = 0.070626\n"
+            "n =   100: mayor diferencia entre Bin(n, 5/n) y Poisson(5) = 0.004550\n"
+            "n =  1000: mayor diferencia entre Bin(n, 5/n) y Poisson(5) = 0.000440\n"
+            "n = 10000: mayor diferencia entre Bin(n, 5/n) y Poisson(5) = 0.000044\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Calidad de la aproximación de Poisson.** Mide la distancia entre Bin(n, λ/n) y Poisson(λ).\n"
+            "\n"
+            "## Hipergeométrica: muestreo sin reemplazo\n"
+            "\n"
+            'Si de una población de N objetos, K de ellos "éxitos", se extraen n **sin\n'
+            "reemplazo**, el número de éxitos X es **hipergeométrico**:\n"
+            "\n"
+            "    P(X = k) = C(K, k)·C(N − K, n − k)/C(N, n),\n"
+            "\n"
+            "con E[X] = nK/N y Var(X) = n(K/N)(1 − K/N)·(N − n)/(N − 1). El factor\n"
+            "(N − n)/(N − 1) es la **corrección por población finita**: sin reemplazo hay\n"
+            "menos variabilidad que con reemplazo.\n"
+            "\n"
+            "Trampa de scipy: `stats.hypergeom(M, n, N)` usa **M** para el tamaño de la\n"
+            "población, **n** para el número de éxitos y **N** para el tamaño de la\n"
+            "muestra: casi al revés de la notación de muchos libros.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "# 52 cartas, 4 ases, mano de 5: P(2 ases)\n"
+            "X = stats.hypergeom(M=52, n=4, N=5)\n"
+            'print("P(2 ases) =", round(X.pmf(2), 6))\n'
+            'print("media =", round(X.mean(), 6), "=", round(5 * 4 / 52, 6))\n'
+            'print("poblacion y muestra cruzadas:", stats.hypergeom(5, 4, 52).pmf(2))\n'
+            'print("exitos y muestra intercambiados:", round(stats.hypergeom(52, 5, 4).pmf(2), 6))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(2 ases) = 0.03993\n"
+            "media = 0.384615 = 0.384615\n"
+            "poblacion y muestra cruzadas: nan\n"
+            "exitos y muestra intercambiados: 0.03993\n"
+            "```\n"
+            "\n"
+            "El resultado 0,03993 coincide con el conteo C(4, 2)C(48, 3)/C(52, 5) de la\n"
+            "lección 2. Si se cruzan la población y la muestra, scipy devuelve `nan`, porque\n"
+            "no se pueden sacar 52 objetos de 5. Intercambiar los éxitos y el tamaño de la\n"
+            "muestra, en cambio, da la misma distribución completa, por una simetría de la\n"
+            "fórmula: C(K, k)C(N − K, n − k)/C(N, n) = C(n, k)C(N − n, K − k)/C(N, K). El\n"
+            "error que de verdad cambia los resultados es cruzar el tamaño de la población\n"
+            "con alguno de los otros dos parámetros.\n"
+            "\n"
+            "**Práctica 4 · Hipergeométrica con los parámetros en su lugar.** Traduce la notación del libro a la de scipy.\n"
+            "\n"
+            "## Con reemplazo o sin reemplazo\n"
+            "\n"
+            "Si la muestra es una fracción pequeña de la población, sacar sin reemplazo casi\n"
+            "no se distingue de sacar con reemplazo, y la hipergeométrica se aproxima por\n"
+            "Bin(n, K/N). La media es la misma, nK/N; lo que cambia es la varianza, por el\n"
+            "factor (N − n)/(N − 1), que es cercano a 1 cuando n/N es pequeño.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "n, prop = 10, 0.3\n"
+            "k = np.arange(0, n + 1)\n"
+            "for N in [20, 100, 1000, 100_000]:\n"
+            "    K = int(prop * N)\n"
+            "    H = stats.hypergeom(M=N, n=K, N=n)\n"
+            "    dif = np.max(np.abs(H.pmf(k) - stats.binom.pmf(k, n, prop)))\n"
+            '    print(f"N = {N:>6}: factor (N-n)/(N-1) = {(N - n) / (N - 1):.4f} | mayor diferencia = {dif:.5f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "N =     20: factor (N-n)/(N-1) = 0.5263 | mayor diferencia = 0.10469\n"
+            "N =    100: factor (N-n)/(N-1) = 0.9091 | mayor diferencia = 0.01434\n"
+            "N =   1000: factor (N-n)/(N-1) = 0.9910 | mayor diferencia = 0.00134\n"
+            "N = 100000: factor (N-n)/(N-1) = 0.9999 | mayor diferencia = 0.00001\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Varianza con corrección por población finita.** Calcula la varianza de la hipergeométrica con su fórmula.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar la binomial con ensayos dependientes o p variable.** Revisa n fijo,\n"
+            "  independencia y p constante.\n"
+            "- **Mezclar las dos convenciones de la geométrica.** `stats.geom` cuenta\n"
+            "  ensayos; R cuenta fracasos.\n"
+            '- **Usar `sf(k)` para P(X ≥ k).** `sf(k)` es P(X > k); para "al menos k" va\n'
+            "  `sf(k - 1)`.\n"
+            "- **Cruzar los parámetros de `stats.hypergeom`** (M población, n éxitos,\n"
+            "  N muestra).\n"
+            "- **Aplicar la Poisson cuando la media y la varianza de los datos son muy\n"
+            "  distintas.** En la Poisson son iguales.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Bin(n, p): C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ; media np, varianza np(1 − p).\n"
+            "- Geométrica (ensayos): (1 − p)ᵏ⁻¹p, media 1/p; (fracasos): media (1 − p)/p.\n"
+            "- Poisson(λ): e^(−λ)λᵏ/k!, media = varianza = λ; límite de Bin(n, λ/n).\n"
+            "- Hipergeométrica: sin reemplazo; media nK/N y varianza con el factor\n"
+            "  (N − n)/(N − 1).\n"
+            "- scipy: `binom`, `geom`, `poisson`, `hypergeom(M, n, N)`.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Algunas distribuciones discretas\n"
+            "  especiales*. Notas de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1032713\n"
+            "- Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). *Probabilidad y\n"
+            "  estadística para ingeniería y ciencias* (9.ª ed.). Pearson, cap. 5.\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 4.\n"
+            "- Documentación de SciPy: `binom`, `geom`, `poisson`, `hypergeom`.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=66,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=["Probabilidad 5 · Variables aleatorias continuas"],
+        exercises=[
+            ExerciseTemplate(
+                title="Al menos k éxitos",
+                section_anchor="Bernoulli y binomial",
+                description=(
+                    "Calcula P(X ≥ k) para una binomial con la función de supervivencia."
+                ),
+                instructions=(
+                    "Implementa `prob_al_menos(n, p, k)` que devuelva P(X ≥ k) para X ~ Bin(n, p) usando `stats.binom(n, p).sf`. Recuerda que `sf(x)` es P(X > x)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_al_menos(n, p, k):\n"
+                    "    return float(stats.binom(n, p).sf(k))\n"
+                ),
+                hints=[
+                    "P(X ≥ k) = P(X > k − 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(prob_al_menos(20, 0.3, 10) - sum(stats.binom.pmf(j, 20, 0.3) for j in range(10, 21))) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "k = 0",
+                        "code": ("assert abs(prob_al_menos(5, 0.4, 0) - 1) < 1e-12"),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media de la geométrica según la convención",
+                section_anchor="Geométrica: dos convenciones",
+                description=("Devuelve la media correcta para cada forma de contar."),
+                instructions=(
+                    "Implementa `media_geometrica(p, convencion)` donde `convencion` es `'ensayos'` (cuenta hasta el primer éxito, incluido) o `'fracasos'` (cuenta los fracasos antes del primer éxito). Devuelve la media. Para otra convención, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def media_geometrica(p, convencion):\n" "    return 1 / p\n"
+                ),
+                hints=[
+                    "Fracasos = ensayos − 1.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "ensayos",
+                        "code": (
+                            "assert abs(media_geometrica(0.25, 'ensayos') - 4) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "fracasos coincide con scipy loc=-1",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(media_geometrica(0.25, 'fracasos') - stats.geom(0.25, loc=-1).mean()) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "convención inválida",
+                        "code": (
+                            "try:\n"
+                            "    media_geometrica(0.5, 'otra')\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Calidad de la aproximación de Poisson",
+                section_anchor="Poisson",
+                description=("Mide la distancia entre Bin(n, λ/n) y Poisson(λ)."),
+                instructions=(
+                    "Implementa `error_aprox_poisson(n, lam)` que devuelva max |P(Bin = k) − P(Poisson = k)| para k = 0, 1, ..., n, con la binomial Bin(n, lam/n). Usa `stats.binom.pmf` y `stats.poisson.pmf`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def error_aprox_poisson(n, lam):\n"
+                    "    return abs(stats.binom.pmf(0, n, lam / n) - stats.poisson.pmf(0, lam))\n"
+                ),
+                hints=[
+                    "Compara las dos fmp en todos los k de 0 a n y toma el máximo.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "disminuye con n",
+                        "code": (
+                            "assert error_aprox_poisson(1000, 5) < error_aprox_poisson(100, 5) < error_aprox_poisson(20, 5)"
+                        ),
+                    },
+                    {
+                        "name": "valor con n = 100",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "k = np.arange(0, 101)\n"
+                            "esperado = np.max(np.abs(stats.binom.pmf(k, 100, 0.05) - stats.poisson.pmf(k, 5)))\n"
+                            "assert abs(error_aprox_poisson(100, 5) - esperado) < 1e-15"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Hipergeométrica con los parámetros en su lugar",
+                section_anchor="Hipergeométrica: muestreo sin reemplazo",
+                description=("Traduce la notación del libro a la de scipy."),
+                instructions=(
+                    "Implementa `prob_hipergeometrica(poblacion, exitos, muestra, k)` que devuelva P(X = k) cuando se extraen `muestra` objetos sin reemplazo de una población de tamaño `poblacion` con `exitos` éxitos. Usa `stats.hypergeom` con sus parámetros en el orden correcto."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_hipergeometrica(poblacion, exitos, muestra, k):\n"
+                    "    return float(stats.hypergeom(muestra, exitos, poblacion).pmf(k))\n"
+                ),
+                hints=[
+                    "En scipy: M = población, n = éxitos, N = tamaño de la muestra.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "ases",
+                        "code": (
+                            "from math import comb\n"
+                            "assert abs(prob_hipergeometrica(52, 4, 5, 2) - comb(4, 2)*comb(48, 3)/comb(52, 5)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "lote con defectuosos",
+                        "code": (
+                            "from math import comb\n"
+                            "assert abs(prob_hipergeometrica(20, 6, 4, 1) - comb(6, 1)*comb(14, 3)/comb(20, 4)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Varianza con corrección por población finita",
+                section_anchor="Con reemplazo o sin reemplazo",
+                description=(
+                    "Calcula la varianza de la hipergeométrica con su fórmula."
+                ),
+                instructions=(
+                    "Implementa `var_hipergeometrica(N, K, n)` que devuelva n(K/N)(1 − K/N)(N − n)/(N − 1) para una muestra de n sin reemplazo de una población de N con K éxitos (N > 1)."
+                ),
+                starter_code=(
+                    "def var_hipergeometrica(N, K, n):\n"
+                    "    p = K / N\n"
+                    "    return n * p * (1 - p)\n"
+                ),
+                hints=[
+                    "Es la varianza binomial multiplicada por (N − n)/(N − 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(var_hipergeometrica(52, 4, 5) - stats.hypergeom(M=52, n=4, N=5).var()) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "censo completo: varianza 0",
+                        "code": ("assert abs(var_hipergeometrica(30, 12, 30)) < 1e-12"),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 7 · La normal y otras distribuciones continuas",
+        description="Normal y estandarización, cuantiles, exponencial y falta de memoria (scale = 1/λ), gamma como suma de exponenciales y beta.",
+        content=(
+            "## La distribución normal\n"
+            "\n"
+            "X ~ N(μ, σ²) tiene densidad\n"
+            "\n"
+            "    f(x) = exp(−(x − μ)²/(2σ²)) / (σ√(2π)),\n"
+            "\n"
+            "simétrica alrededor de μ, con E[X] = μ y Var(X) = σ². Si X ~ N(μ, σ²), la\n"
+            "variable **estandarizada** Z = (X − μ)/σ tiene distribución N(0, 1), así que\n"
+            "toda probabilidad normal se reduce a la estándar: P(X ≤ x) = Φ((x − μ)/σ),\n"
+            "donde Φ es la FDA de N(0, 1).\n"
+            "\n"
+            "En scipy: `stats.norm(loc=μ, scale=σ)`. El segundo parámetro es la\n"
+            "**desviación estándar**, no la varianza (la notación N(μ, σ²) de los libros\n"
+            "escribe la varianza).\n"
+            "\n"
+            "Ejemplo: si las puntuaciones de una prueba siguen N(100, 15²), la proporción\n"
+            "por encima de 130 es P(Z > 2) = 1 − Φ(2).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "X = stats.norm(loc=100, scale=15)\n"
+            'print("P(X > 130) =", round(X.sf(130), 6), "=", round(stats.norm.sf(2), 6))\n'
+            "for k in (1, 2, 3):\n"
+            '    print(f"P(|Z| < {k}) =", round(stats.norm.cdf(k) - stats.norm.cdf(-k), 6))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(X > 130) = 0.02275 = 0.02275\n"
+            "P(|Z| < 1) = 0.682689\n"
+            "P(|Z| < 2) = 0.9545\n"
+            "P(|Z| < 3) = 0.9973\n"
+            "```\n"
+            "\n"
+            'La "regla 68-95-99,7" es un redondeo de las tres últimas líneas y solo vale\n'
+            "para la normal: para otras distribuciones, la desigualdad de Chebyshev\n"
+            "(lección 10) garantiza solo que P(|X − μ| < kσ) ≥ 1 − 1/k².\n"
+            "\n"
+            "**Práctica 1 · Probabilidad normal entre dos valores.** Calcula P(a < X < b) para una normal.\n"
+            "\n"
+            "## Cuantiles de la normal\n"
+            "\n"
+            "El cuantil de orden p de N(μ, σ²) es xₚ = μ + σ·zₚ, con zₚ = Φ⁻¹(p) el cuantil\n"
+            "de la estándar (`stats.norm.ppf(p)`). El valor 1,96 que aparece en tantos\n"
+            "intervalos de confianza es z₀,₉₇₅ redondeado: deja 2,5 % en cada cola.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            'print("z_0.975 =", round(stats.norm.ppf(0.975), 6))\n'
+            'print("z_0.95  =", round(stats.norm.ppf(0.95), 6))\n'
+            "X = stats.norm(loc=100, scale=15)\n"
+            'print("percentil 90 de N(100, 15^2):", round(X.ppf(0.90), 4), "=", round(100 + 15 * stats.norm.ppf(0.90), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "z_0.975 = 1.959964\n"
+            "z_0.95  = 1.644854\n"
+            "percentil 90 de N(100, 15^2): 119.2233 = 119.2233\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Percentil de una normal.** Calcula el valor que deja una proporción p por debajo.\n"
+            "\n"
+            "## Exponencial y falta de memoria\n"
+            "\n"
+            "X ~ Exp(λ), con tasa λ > 0, tiene densidad f(x) = λe^(−λx) para x ≥ 0,\n"
+            "FDA F(x) = 1 − e^(−λx), E[X] = 1/λ y Var(X) = 1/λ². Modela tiempos de espera\n"
+            "hasta un evento que ocurre a tasa constante. La desviación estándar es igual a\n"
+            "la media.\n"
+            "\n"
+            "En scipy: `stats.expon(scale=1/λ)`. El parámetro es la **media**, no la tasa.\n"
+            "`stats.expon(0.16)` no es Exp(0,16): el primer argumento es `loc`, así que es\n"
+            "una exponencial de escala 1 desplazada 0,16 hacia la derecha, con media 1,16.\n"
+            "\n"
+            "Es la única distribución continua con **falta de memoria**:\n"
+            "P(X > s + t | X > s) = e^(−λ(s+t))/e^(−λs) = e^(−λt) = P(X > t). Si una máquina\n"
+            "sin desgaste lleva s meses funcionando, el tiempo que le falta tiene la misma\n"
+            "distribución que el de una nueva.\n"
+            "\n"
+            "Ejemplo: el tiempo hasta el mantenimiento de una máquina es Exp(λ = 0,16 por\n"
+            "mes). Su media es 1/0,16 = 6,25 meses y P(X ≤ 6,25) = 1 − e⁻¹ ≈ 0,6321: más\n"
+            "de la mitad de las máquinas fallan antes de la media.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "lam = 0.16\n"
+            "X = stats.expon(scale=1 / lam)\n"
+            'print("media =", round(X.mean(), 10), "| desviacion =", round(X.std(), 10))\n'
+            'print("P(X <= media) =", round(X.cdf(6.25), 4))\n'
+            'print("mal escrita: stats.expon(0.16).mean() =", stats.expon(0.16).mean())\n'
+            "s, t = 4.0, 3.0\n"
+            'print("P(X > s+t | X > s) =", round(X.sf(s + t) / X.sf(s), 6), "| P(X > t) =", round(X.sf(t), 6))\n'
+            "\n"
+            "rng = np.random.default_rng(16)\n"
+            "x = rng.exponential(scale=1 / lam, size=1_000_000)\n"
+            "vivos = x[x > s]\n"
+            'print("simulado:", round(np.mean(vivos > s + t), 4), "con", vivos.size, "maquinas vivas en s")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media = 6.25 | desviacion = 6.25\n"
+            "P(X <= media) = 0.6321\n"
+            "mal escrita: stats.expon(0.16).mean() = 1.16\n"
+            "P(X > s+t | X > s) = 0.618783 | P(X > t) = 0.618783\n"
+            "simulado: 0.6184 con 528062 maquinas vivas en s\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de seguir funcionando.** Usa la exponencial de scipy con el parámetro correcto.\n"
+            "\n"
+            "## Gamma: suma de exponenciales\n"
+            "\n"
+            "La distribución **gamma** con forma a > 0 y escala θ > 0 tiene densidad\n"
+            "f(x) = x^(a−1) e^(−x/θ)/(Γ(a)θᵃ) para x > 0, media aθ y varianza aθ². Si\n"
+            "X₁, ..., Xₖ son independientes con distribución Exp(λ), su suma tiene\n"
+            "distribución gamma con forma k y escala 1/λ: el tiempo hasta el k-ésimo evento.\n"
+            "En scipy: `stats.gamma(a, scale=θ)`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "lam, k = 0.5, 3\n"
+            "rng = np.random.default_rng(21)\n"
+            "suma = rng.exponential(scale=1 / lam, size=(200_000, k)).sum(axis=1)\n"
+            "G = stats.gamma(k, scale=1 / lam)\n"
+            'print("media: simulada", round(suma.mean(), 3), "| teorica", G.mean())\n'
+            'print("varianza: simulada", round(suma.var(ddof=1), 3), "| teorica", G.var())\n'
+            'print("P(suma <= 4): simulada", round(np.mean(suma <= 4), 4), "| teorica", round(G.cdf(4), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media: simulada 6.019 | teorica 6.0\n"
+            "varianza: simulada 12.084 | teorica 12.0\n"
+            "P(suma <= 4): simulada 0.3217 | teorica 0.3233\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Parámetros de una gamma desde media y varianza.** Despeja la forma y la escala a partir de los dos primeros momentos.\n"
+            "\n"
+            "## Beta: probabilidades y proporciones\n"
+            "\n"
+            "La distribución **beta** con parámetros a, b > 0 vive en [0, 1], con densidad\n"
+            "proporcional a x^(a−1)(1 − x)^(b−1), media a/(a + b) y varianza\n"
+            "ab/((a + b)²(a + b + 1)). Beta(1, 1) es la uniforme en [0, 1]. Sirve para\n"
+            "modelar proporciones y es la base del modelo beta-binomial del curso de\n"
+            "estadística bayesiana. En scipy: `stats.beta(a, b)`.\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "for a, b in [(1, 1), (2, 5), (5, 2), (20, 20)]:\n"
+            "    B = stats.beta(a, b)\n"
+            '    print(f"Beta({a}, {b}): media = {B.mean():.4f} | desviacion = {B.std():.4f} | P(X < 0.5) = {B.cdf(0.5):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Beta(1, 1): media = 0.5000 | desviacion = 0.2887 | P(X < 0.5) = 0.5000\n"
+            "Beta(2, 5): media = 0.2857 | desviacion = 0.1597 | P(X < 0.5) = 0.8906\n"
+            "Beta(5, 2): media = 0.7143 | desviacion = 0.1597 | P(X < 0.5) = 0.1094\n"
+            "Beta(20, 20): media = 0.5000 | desviacion = 0.0781 | P(X < 0.5) = 0.5000\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Media y varianza de una beta.** Implementa las fórmulas de la beta y compáralas con scipy.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Pasar σ² como `scale` en `stats.norm`.** El parámetro es σ.\n"
+            "- **Pasar la tasa como `scale` en `stats.expon`.** El parámetro es 1/λ, la\n"
+            "  media; el primer argumento posicional es `loc`, un desplazamiento.\n"
+            "- **Aplicar la regla 68-95-99,7 a datos que no son normales.**\n"
+            "- **Confundir forma y escala en la gamma**, o escala con tasa (algunos libros\n"
+            "  usan la tasa 1/θ).\n"
+            "- **Creer que la falta de memoria vale para cualquier tiempo de vida.** Solo la\n"
+            "  exponencial (y la geométrica en discreto) la tienen; un componente con\n"
+            "  desgaste no la cumple.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- N(μ, σ²): Z = (X − μ)/σ ~ N(0, 1); `stats.norm(loc=μ, scale=σ)`.\n"
+            "- Cuantil: xₚ = μ + σ·zₚ; z₀,₉₇₅ ≈ 1,96.\n"
+            "- Exp(λ): media 1/λ, varianza 1/λ², falta de memoria; `stats.expon(scale=1/λ)`.\n"
+            "- Suma de k exponenciales independientes de tasa λ: gamma(k, escala 1/λ).\n"
+            "- Beta(a, b) en [0, 1], media a/(a + b); Beta(1, 1) es la uniforme.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Probabilidad y Estadística: Distribución Normal*. Notas de clase en\n"
+            "  R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1032716\n"
+            "- Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). *Probabilidad y\n"
+            "  estadística para ingeniería y ciencias* (9.ª ed.). Pearson, cap. 6.\n"
+            "- Johnson, N. L., Kotz, S. y Balakrishnan, N. (1994). *Continuous Univariate\n"
+            "  Distributions*, vol. 1 (2.ª ed.). Wiley.\n"
+            "- Documentación de SciPy: `norm`, `expon`, `gamma`, `beta`.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=67,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=["Probabilidad 6 · Distribuciones discretas especiales"],
+        exercises=[
+            ExerciseTemplate(
+                title="Probabilidad normal entre dos valores",
+                section_anchor="La distribución normal",
+                description=("Calcula P(a < X < b) para una normal."),
+                instructions=(
+                    "Implementa `prob_normal_entre(a, b, mu, sigma)` que devuelva P(a < X < b) para X ~ N(μ, σ²), donde `sigma` es la desviación estándar. Usa `stats.norm`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_normal_entre(a, b, mu, sigma):\n"
+                    "    X = stats.norm(mu, sigma ** 2)\n"
+                    "    return float(X.cdf(b) - X.cdf(a))\n"
+                ),
+                hints=[
+                    "`scale` es σ, no σ².",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "un sigma",
+                        "code": (
+                            "assert abs(prob_normal_entre(85, 115, 100, 15) - 0.6826894921370859) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "sigma distinto de 1",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(prob_normal_entre(0, 4, 2, 2) - (stats.norm.cdf(1) - stats.norm.cdf(-1))) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Percentil de una normal",
+                section_anchor="Cuantiles de la normal",
+                description=("Calcula el valor que deja una proporción p por debajo."),
+                instructions=(
+                    "Implementa `percentil_normal(p, mu, sigma)` que devuelva el cuantil de orden p de N(μ, σ²) como `float`. Si p no está en (0, 1), lanza `ValueError`."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def percentil_normal(p, mu, sigma):\n"
+                    "    return float(mu + stats.norm.ppf(p))\n"
+                ),
+                hints=[
+                    "xₚ = μ + σ·zₚ.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "percentil 90",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(percentil_normal(0.9, 100, 15) - (100 + 15*stats.norm.ppf(0.9))) < 1e-9"
+                        ),
+                    },
+                    {
+                        "name": "mediana",
+                        "code": (
+                            "assert abs(percentil_normal(0.5, -3, 7) + 3) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "p inválido",
+                        "code": (
+                            "try:\n"
+                            "    percentil_normal(1, 0, 1)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de seguir funcionando",
+                section_anchor="Exponencial y falta de memoria",
+                description=("Usa la exponencial de scipy con el parámetro correcto."),
+                instructions=(
+                    "Implementa `prob_sobrevivir(t, tasa)` que devuelva P(X > t) para X ~ Exp(tasa), usando `stats.expon` con el parámetro `scale` correcto."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_sobrevivir(t, tasa):\n"
+                    "    return float(stats.expon(scale=tasa).sf(t))\n"
+                ),
+                hints=[
+                    "`scale` es la media, 1/tasa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "fórmula",
+                        "code": (
+                            "import math\n"
+                            "assert abs(prob_sobrevivir(3, 0.16) - math.exp(-0.48)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "falta de memoria",
+                        "code": (
+                            "assert abs(prob_sobrevivir(7, 0.5) / prob_sobrevivir(4, 0.5) - prob_sobrevivir(3, 0.5)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Parámetros de una gamma desde media y varianza",
+                section_anchor="Gamma: suma de exponenciales",
+                description=(
+                    "Despeja la forma y la escala a partir de los dos primeros momentos."
+                ),
+                instructions=(
+                    "Implementa `parametros_gamma(media, varianza)` que devuelva la tupla `(a, escala)` de la gamma con esa media y esa varianza (a = media²/varianza, escala = varianza/media). Si alguna es no positiva, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def parametros_gamma(media, varianza):\n"
+                    "    return media / varianza, varianza / media\n"
+                ),
+                hints=[
+                    "De aθ = m y aθ² = v sale θ = v/m y a = m²/v.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "reconstruye la gamma",
+                        "code": (
+                            "from scipy import stats\n"
+                            "a, th = parametros_gamma(6.0, 12.0)\n"
+                            "G = stats.gamma(a, scale=th)\n"
+                            "assert abs(G.mean() - 6) < 1e-12 and abs(G.var() - 12) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "exponencial como caso a = 1",
+                        "code": (
+                            "a, th = parametros_gamma(2.0, 4.0)\n"
+                            "assert abs(a - 1) < 1e-12 and abs(th - 2) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "valores inválidos",
+                        "code": (
+                            "try:\n"
+                            "    parametros_gamma(1.0, 0.0)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media y varianza de una beta",
+                section_anchor="Beta: probabilidades y proporciones",
+                description=(
+                    "Implementa las fórmulas de la beta y compáralas con scipy."
+                ),
+                instructions=(
+                    "Implementa `media_varianza_beta(a, b)` que devuelva `(a/(a + b), ab/((a + b)²(a + b + 1)))`."
+                ),
+                starter_code=(
+                    "def media_varianza_beta(a, b):\n"
+                    "    m = a / (a + b)\n"
+                    "    return m, m * (1 - m)\n"
+                ),
+                hints=[
+                    "La varianza es m(1 − m)/(a + b + 1).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "for a, b in [(2, 5), (0.5, 0.5), (30, 3)]:\n"
+                            "    m, v = media_varianza_beta(a, b)\n"
+                            "    assert abs(m - stats.beta(a, b).mean()) < 1e-12 and abs(v - stats.beta(a, b).var()) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "uniforme",
+                        "code": (
+                            "m, v = media_varianza_beta(1, 1)\n"
+                            "assert abs(m - 0.5) < 1e-12 and abs(v - 1/12) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 8 · Vectores aleatorios",
+        description="Conjunta, marginales y condicionales, esperanza condicional, covarianza cero sin independencia, varianza de una suma y normal multivariada.",
+        content=(
+            "## Distribución conjunta y marginales\n"
+            "\n"
+            "Dos variables aleatorias X e Y definidas sobre el mismo experimento forman un\n"
+            "**vector aleatorio** (X, Y). Si son discretas, su **fmp conjunta** es\n"
+            "p(x, y) = P(X = x, Y = y), y de ella salen las **marginales** sumando la otra\n"
+            "variable: p_X(x) = Σ_y p(x, y) y p_Y(y) = Σ_x p(x, y). En una tabla con las x\n"
+            "en las filas y las y en las columnas, las marginales son las sumas de filas y\n"
+            "de columnas.\n"
+            "\n"
+            "Ejemplo: se lanzan dos dados; X es el primero e Y el máximo de los dos.\n"
+            "Si y > x, el segundo dado tiene que ser y: p(x, y) = 1/36. Si y = x, el segundo\n"
+            "dado es cualquiera de 1 a x: p(x, x) = x/36. Si y < x, es imposible.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from fractions import Fraction\n"
+            "\n"
+            "tabla = np.array([[Fraction(x, 36) if y == x else Fraction(1, 36) if y > x else Fraction(0)\n"
+            "                   for y in range(1, 7)] for x in range(1, 7)], dtype=object)\n"
+            'print("marginal de X:", [str(v) for v in tabla.sum(axis=1)])\n'
+            'print("marginal de Y:", [str(v) for v in tabla.sum(axis=0)])\n'
+            'print("suma total:", tabla.sum())\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "marginal de X: ['1/6', '1/6', '1/6', '1/6', '1/6', '1/6']\n"
+            "marginal de Y: ['1/36', '1/12', '5/36', '7/36', '1/4', '11/36']\n"
+            "suma total: 1\n"
+            "```\n"
+            "\n"
+            "La marginal de X es la de un dado (1/6 cada valor) y la de Y es (2y − 1)/36,\n"
+            "la del máximo, como en la lección 4. La conjunta determina las marginales,\n"
+            "pero las marginales **no** determinan la conjunta: otra tabla con las mismas\n"
+            "sumas puede describir una relación muy distinta entre X e Y.\n"
+            "\n"
+            "**Práctica 1 · Marginales de una tabla conjunta.** Obtén las dos marginales sumando filas y columnas.\n"
+            "\n"
+            "## Distribución condicional y esperanza condicional\n"
+            "\n"
+            "Si p_X(x) > 0, la **fmp condicional** de Y dado X = x es\n"
+            "p(y | x) = p(x, y)/p_X(x): la fila x de la tabla dividida entre su suma. Su\n"
+            "media es la **esperanza condicional** E[Y | X = x] = Σ_y y·p(y | x).\n"
+            "\n"
+            "X e Y son **independientes** si p(x, y) = p_X(x)p_Y(y) para todo par (x, y);\n"
+            "equivale a que la condicional de Y no dependa de x.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from fractions import Fraction\n"
+            "\n"
+            "tabla = np.array([[Fraction(x, 36) if y == x else Fraction(1, 36) if y > x else Fraction(0)\n"
+            "                   for y in range(1, 7)] for x in range(1, 7)], dtype=object)\n"
+            "ys = np.arange(1, 7)\n"
+            "for x in (1, 3, 6):\n"
+            "    fila = tabla[x - 1]\n"
+            "    cond = fila / fila.sum()\n"
+            '    print(f"E[Y | X = {x}] =", sum(ys * cond))\n'
+            "px, py = tabla.sum(axis=1), tabla.sum(axis=0)\n"
+            'print("independientes:", all(tabla[i, j] == px[i] * py[j] for i in range(6) for j in range(6)))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "E[Y | X = 1] = 7/2\n"
+            "E[Y | X = 3] = 4\n"
+            "E[Y | X = 6] = 6\n"
+            "independientes: False\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Esperanza condicional desde la tabla.** Calcula E[Y | X = xᵢ] para una fila de la tabla conjunta.\n"
+            "\n"
+            "## Covarianza y correlación: cero no implica independencia\n"
+            "\n"
+            "La **covarianza** es Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E[XY] − E[X]E[Y], y la\n"
+            "**correlación** ρ = Cov(X, Y)/(σ_X σ_Y), que está entre −1 y 1 y mide\n"
+            "asociación **lineal**.\n"
+            "\n"
+            "Si X e Y son independientes, E[XY] = E[X]E[Y] y la covarianza es 0. El\n"
+            "recíproco es **falso**. Contraejemplo: X uniforme en {−1, 0, 1} e Y = X².\n"
+            "E[X] = 0 y E[XY] = E[X³] = 0, así que Cov(X, Y) = 0; pero Y está determinada por\n"
+            "X: P(Y = 0 | X = 0) = 1 ≠ P(Y = 0) = 1/3.\n"
+            "\n"
+            "```python\n"
+            "from fractions import Fraction\n"
+            "\n"
+            "valores = [-1, 0, 1]\n"
+            "p = Fraction(1, 3)\n"
+            "EX = sum(x * p for x in valores)\n"
+            "EY = sum(x**2 * p for x in valores)\n"
+            "EXY = sum(x * x**2 * p for x in valores)\n"
+            'print("Cov(X, X^2) =", EXY - EX * EY)\n'
+            'print("P(Y = 0) =", sum(p for x in valores if x**2 == 0), "| P(Y = 0 | X = 0) = 1")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Cov(X, X^2) = 0\n"
+            "P(Y = 0) = 1/3 | P(Y = 0 | X = 0) = 1\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Covarianza desde la conjunta.** Calcula Cov(X, Y) = E[XY] − E[X]E[Y] con una tabla.\n"
+            "\n"
+            "## Varianza de una suma\n"
+            "\n"
+            "Para cualquier par de variables con varianza finita:\n"
+            "\n"
+            "    Var(X + Y) = Var(X) + Var(Y) + 2·Cov(X, Y).\n"
+            "\n"
+            "Solo si la covarianza es 0 (por ejemplo, con independencia) las varianzas se\n"
+            "suman. Con covarianza negativa, la suma varía menos que cada sumando por\n"
+            "separado: es la idea de diversificar un portafolio.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(8)\n"
+            "cov = [[4.0, -3.0], [-3.0, 9.0]]\n"
+            "xy = rng.multivariate_normal([0, 0], cov, size=500_000)\n"
+            "s = xy[:, 0] + xy[:, 1]\n"
+            'print("Var(X+Y) simulada:", round(s.var(ddof=1), 3))\n'
+            'print("formula: 4 + 9 + 2(-3) =", 4 + 9 + 2 * (-3))\n'
+            'print("si se olvida la covarianza:", 4 + 9)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Var(X+Y) simulada: 7.007\n"
+            "formula: 4 + 9 + 2(-3) = 7\n"
+            "si se olvida la covarianza: 13\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Varianza de una combinación lineal.** Calcula Var(aX + bY) con la covarianza.\n"
+            "\n"
+            "## La normal multivariada\n"
+            "\n"
+            "Un vector X = (X₁, ..., X_d) tiene distribución **normal multivariada**\n"
+            "N(μ, Σ) si toda combinación lineal aᵀX es normal. μ es el vector de medias y Σ\n"
+            "la **matriz de covarianzas**, simétrica y semidefinida positiva, con las\n"
+            "varianzas en la diagonal. Cada marginal es normal. En scipy:\n"
+            "`stats.multivariate_normal(mean=μ, cov=Σ)`; en NumPy:\n"
+            "`rng.multivariate_normal(μ, Σ, size)`.\n"
+            "\n"
+            "Para un vector **conjuntamente** normal, covarianza 0 sí implica\n"
+            "independencia. Pero dos variables normales cada una por separado pueden no ser\n"
+            "conjuntamente normales. Contraejemplo: X ~ N(0, 1) y S = ±1 con probabilidad\n"
+            "1/2, independiente de X; Y = S·X también es N(0, 1) y Cov(X, Y) = E[S]E[X²] = 0,\n"
+            "pero |Y| = |X| siempre: no son independientes.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(10)\n"
+            "n = 200_000\n"
+            "x = rng.standard_normal(n)\n"
+            "s = rng.choice([-1, 1], size=n)\n"
+            "y = s * x\n"
+            'print("correlacion(X, Y):", round(np.corrcoef(x, y)[0, 1], 3))\n'
+            'print("P(|Y| > 2) =", round(np.mean(np.abs(y) > 2), 4))\n'
+            'print("P(|Y| > 2 | |X| > 2) =", np.mean(np.abs(y[np.abs(x) > 2]) > 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "correlacion(X, Y): 0.003\n"
+            "P(|Y| > 2) = 0.0462\n"
+            "P(|Y| > 2 | |X| > 2) = 1.0\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Muestra de una normal bivariada.** Construye la matriz de covarianzas a partir de σ₁, σ₂ y ρ.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Concluir independencia porque la covarianza o la correlación es 0.** Solo\n"
+            "  vale para vectores conjuntamente normales.\n"
+            "- **Sumar varianzas de variables correlacionadas** sin el término 2Cov(X, Y).\n"
+            "- **Poner desviaciones estándar en la diagonal de Σ.** Van las varianzas.\n"
+            "- **Reconstruir la conjunta a partir de las marginales.** Las marginales no la\n"
+            "  determinan.\n"
+            "- **Creer que dos variables normales son conjuntamente normales.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Conjunta p(x, y); marginales por suma; condicional p(y | x) = p(x, y)/p_X(x).\n"
+            "- Independencia: p(x, y) = p_X(x)p_Y(y) para todo par.\n"
+            "- Cov(X, Y) = E[XY] − E[X]E[Y]; independencia ⇒ covarianza 0, no al revés.\n"
+            "- Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X, Y).\n"
+            "- Normal multivariada N(μ, Σ): marginales normales; en ella, covarianza 0 ⇔\n"
+            "  independencia.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Modelo Normal Multivariado*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1291101\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 7.\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, cap. 4.\n"
+            "- Documentación de SciPy: `multivariate_normal`; de NumPy:\n"
+            "  `Generator.multivariate_normal`.\n"
+        ),
+        difficulty="intermediate",
+        category="probabilidad",
+        order=68,
+        track="track-8",
+        estimated_duration=45,
+        prerequisites_titles=[
+            "Probabilidad 7 · La normal y otras distribuciones continuas"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Marginales de una tabla conjunta",
+                section_anchor="Distribución conjunta y marginales",
+                description=("Obtén las dos marginales sumando filas y columnas."),
+                instructions=(
+                    "Implementa `marginales(tabla)` que reciba la fmp conjunta como array de NumPy (filas = valores de X, columnas = valores de Y) y devuelva la tupla `(p_x, p_y)` con las dos marginales como arrays."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def marginales(tabla):\n"
+                    "    t = np.asarray(tabla)\n"
+                    "    return t.sum(axis=0), t.sum(axis=1)\n"
+                ),
+                hints=[
+                    "`axis=1` suma a lo largo de cada fila.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "tabla 2x3",
+                        "code": (
+                            "import numpy as np\n"
+                            "t = np.array([[0.1, 0.2, 0.1], [0.3, 0.1, 0.2]])\n"
+                            "px, py = marginales(t)\n"
+                            "assert np.allclose(px, [0.4, 0.6]) and np.allclose(py, [0.4, 0.3, 0.3])"
+                        ),
+                    },
+                    {
+                        "name": "suman 1",
+                        "code": (
+                            "import numpy as np\n"
+                            "t = np.full((4, 5), 1/20)\n"
+                            "px, py = marginales(t)\n"
+                            "assert abs(px.sum() - 1) < 1e-12 and len(px) == 4 and len(py) == 5"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Esperanza condicional desde la tabla",
+                section_anchor="Distribución condicional y esperanza condicional",
+                description=(
+                    "Calcula E[Y | X = xᵢ] para una fila de la tabla conjunta."
+                ),
+                instructions=(
+                    "Implementa `esperanza_condicional(tabla, ys, i)` que devuelva E[Y | X = xᵢ], donde `tabla` es la fmp conjunta (filas = X), `ys` son los valores de Y (columnas) e `i` es el índice de la fila. Si la fila suma 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def esperanza_condicional(tabla, ys, i):\n"
+                    "    t = np.asarray(tabla, dtype=float)\n"
+                    "    return float(np.sum(np.asarray(ys) * t[i]))\n"
+                ),
+                hints=[
+                    "Divide la fila entre su suma antes de promediar.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "tabla simple",
+                        "code": (
+                            "t = [[0.1, 0.3], [0.2, 0.4]]\n"
+                            "assert abs(esperanza_condicional(t, [0, 1], 0) - 0.75) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "máximo de dos dados",
+                        "code": (
+                            "import numpy as np\n"
+                            "t = np.array([[x/36 if y == x else 1/36 if y > x else 0 for y in range(1, 7)] for x in range(1, 7)])\n"
+                            "assert abs(esperanza_condicional(t, range(1, 7), 2) - 4) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "fila con probabilidad 0",
+                        "code": (
+                            "try:\n"
+                            "    esperanza_condicional([[0, 0], [0.5, 0.5]], [0, 1], 0)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Covarianza desde la conjunta",
+                section_anchor="Covarianza y correlación: cero no implica independencia",
+                description=("Calcula Cov(X, Y) = E[XY] − E[X]E[Y] con una tabla."),
+                instructions=(
+                    "Implementa `covarianza(tabla, xs, ys)` que devuelva Cov(X, Y) para la fmp conjunta `tabla` (filas = `xs`, columnas = `ys`)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def covarianza(tabla, xs, ys):\n"
+                    "    t = np.asarray(tabla, dtype=float)\n"
+                    "    xs, ys = np.asarray(xs, dtype=float), np.asarray(ys, dtype=float)\n"
+                    "    return float(np.sum(np.outer(xs, ys) * t))\n"
+                ),
+                hints=[
+                    "E[XY] = Σ x y p(x, y); E[X] y E[Y] salen de las marginales.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "X y X² con covarianza 0",
+                        "code": (
+                            "t = [[1/3, 0], [0, 1/3], [1/3, 0]]\n"
+                            "assert abs(covarianza(t, [-1, 0, 1], [1, 0])) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "independientes",
+                        "code": (
+                            "import numpy as np\n"
+                            "t = np.outer([0.2, 0.8], [0.5, 0.3, 0.2])\n"
+                            "assert abs(covarianza(t, [0, 1], [1, 2, 5])) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "positiva",
+                        "code": (
+                            "t = [[0.4, 0.1], [0.1, 0.4]]\n"
+                            "assert abs(covarianza(t, [0, 1], [0, 1]) - 0.15) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Varianza de una combinación lineal",
+                section_anchor="Varianza de una suma",
+                description=("Calcula Var(aX + bY) con la covarianza."),
+                instructions=(
+                    "Implementa `var_combinacion(a, b, var_x, var_y, cov_xy)` que devuelva Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X, Y)."
+                ),
+                starter_code=(
+                    "def var_combinacion(a, b, var_x, var_y, cov_xy):\n"
+                    "    return a * var_x + b * var_y\n"
+                ),
+                hints=[
+                    "Los coeficientes entran al cuadrado; la covarianza, con 2ab.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma",
+                        "code": (
+                            "assert abs(var_combinacion(1, 1, 4, 9, -3) - 7) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "diferencia",
+                        "code": (
+                            "assert abs(var_combinacion(1, -1, 4, 9, -3) - 19) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "contra simulación",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(1)\n"
+                            "xy = rng.multivariate_normal([0, 0], [[1, 0.5], [0.5, 2]], size=400_000)\n"
+                            "v = np.var(2*xy[:, 0] - 3*xy[:, 1], ddof=1)\n"
+                            "assert abs(v - var_combinacion(2, -3, 1, 2, 0.5)) < 0.1"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Muestra de una normal bivariada",
+                section_anchor="La normal multivariada",
+                description=(
+                    "Construye la matriz de covarianzas a partir de σ₁, σ₂ y ρ."
+                ),
+                instructions=(
+                    "Implementa `normal_bivariada(mu1, mu2, s1, s2, rho, n, semilla)` que devuelva un array de forma (n, 2) simulado con `np.random.default_rng(semilla).multivariate_normal` de una normal bivariada con medias mu1, mu2, desviaciones s1, s2 y correlación rho. La covarianza es rho·s1·s2."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def normal_bivariada(mu1, mu2, s1, s2, rho, n, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    cov = [[s1, rho], [rho, s2]]\n"
+                    "    return rng.multivariate_normal([mu1, mu2], cov, size=n)\n"
+                ),
+                hints=[
+                    "La diagonal lleva varianzas: s1² y s2².",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "forma y medias",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = normal_bivariada(1, -2, 2, 3, 0.5, 100_000, 4)\n"
+                            "assert m.shape == (100_000, 2) and abs(m[:, 0].mean() - 1) < 0.05 and abs(m[:, 1].mean() + 2) < 0.06"
+                        ),
+                    },
+                    {
+                        "name": "desviaciones y correlación",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = normal_bivariada(0, 0, 2, 3, -0.7, 200_000, 5)\n"
+                            "assert abs(m[:, 0].std() - 2) < 0.03 and abs(m[:, 1].std() - 3) < 0.04\n"
+                            "assert abs(np.corrcoef(m.T)[0, 1] + 0.7) < 0.01"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 9 · Distribución muestral de la media y error estándar",
+        description="Distribución muestral de la media, E[X̄] = μ y Var(X̄) = σ²/n con sus supuestos, error estándar, datos correlacionados y población finita.",
+        content=(
+            "## La media muestral es una variable aleatoria\n"
+            "\n"
+            "Si X₁, ..., Xₙ son variables aleatorias, la **media muestral**\n"
+            "X̄ = (X₁ + ... + Xₙ)/n también lo es: cada muestra da un valor distinto. Su\n"
+            "distribución se llama **distribución muestral** de X̄. Dos resultados la\n"
+            "describen, y conviene ver qué supone cada uno:\n"
+            "\n"
+            "- **E[X̄] = μ** si cada Xᵢ tiene media μ. Solo usa la linealidad de la\n"
+            "  esperanza; no exige independencia.\n"
+            "- **Var(X̄) = σ²/n** si además las Xᵢ tienen varianza σ² y son **no\n"
+            "  correlacionadas** (por ejemplo, independientes):\n"
+            "  Var(X̄) = (1/n²)·Σ Var(Xᵢ) = σ²/n.\n"
+            "\n"
+            "Ejemplo: el tiempo hasta el mantenimiento de una máquina es Exp(λ = 0,16 por\n"
+            "mes), con μ = σ = 6,25 meses. Con muestras de n = 30 máquinas independientes,\n"
+            "X̄ tiene media 6,25 y desviación estándar 6,25/√30 ≈ 1,1411.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(30)\n"
+            "n, R = 30, 20_000\n"
+            "muestras = rng.exponential(scale=6.25, size=(R, n))\n"
+            "medias = muestras.mean(axis=1)\n"
+            'print("media de las medias:", round(medias.mean(), 4), "| teorica: 6.25")\n'
+            'print("desviacion de las medias:", round(medias.std(ddof=1), 4), "| teorica:", round(6.25 / np.sqrt(n), 4))\n'
+            'print("error de Monte Carlo de la primera linea:", round(medias.std(ddof=1) / np.sqrt(R), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media de las medias: 6.26 | teorica: 6.25\n"
+            "desviacion de las medias: 1.133 | teorica: 1.1411\n"
+            "error de Monte Carlo de la primera linea: 0.008\n"
+            "```\n"
+            "\n"
+            "La simulación misma es un experimento: la media de 20 000 medias tiene su\n"
+            "propio error estándar, la desviación de las medias dividida entre √20 000. Por\n"
+            "eso se juzga la diferencia con 6,25 en esas unidades.\n"
+            "\n"
+            "**Práctica 1 · Simular la distribución muestral de la media.** Genera R medias de muestras de tamaño n.\n"
+            "\n"
+            "## Desviación estándar y error estándar\n"
+            "\n"
+            "Son dos cosas distintas que a menudo se confunden:\n"
+            "\n"
+            "- La **desviación estándar** s mide cuánto varían **los datos** alrededor de su\n"
+            "  media. No se reduce al tomar más datos: estima σ.\n"
+            "- El **error estándar** de la media, s/√n, estima cuánto variaría **la media**\n"
+            "  de una muestra a otra. Se reduce a la mitad cuando n se multiplica por 4.\n"
+            "\n"
+            'Un gráfico de barras con "± error estándar" muestra la precisión de la media,\n'
+            "no la dispersión de los individuos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(31)\n"
+            'print("n        desviacion s   error estandar s/sqrt(n)")\n'
+            "for n in [25, 100, 400, 1600]:\n"
+            "    x = rng.normal(loc=170, scale=8, size=n)\n"
+            "    s = x.std(ddof=1)\n"
+            '    print(f"{n:<8} {s:8.3f}       {s / np.sqrt(n):8.3f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n        desviacion s   error estandar s/sqrt(n)\n"
+            "25          6.843          1.369\n"
+            "100         7.027          0.703\n"
+            "400         8.310          0.416\n"
+            "1600        8.161          0.204\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Error estándar de la media.** Calcula s/√n con la desviación muestral.\n"
+            "\n"
+            "## Cuando los datos están correlacionados\n"
+            "\n"
+            "La fórmula σ²/n se apoya en que las observaciones no estén correlacionadas. Si\n"
+            "todas tienen la misma correlación ρ entre sí (por ejemplo, estudiantes del\n"
+            "mismo salón, mediciones del mismo día), entonces\n"
+            "\n"
+            "    Var(X̄) = (σ²/n)·(1 + (n − 1)ρ).\n"
+            "\n"
+            "Con ρ = 0,1 y n = 50 la varianza real es 5,9 veces la que da la fórmula usual,\n"
+            "y con n creciente **no** tiende a 0 sino a ρσ². Datos correlacionados contienen\n"
+            "menos información de la que sugiere su número.\n"
+            "\n"
+            "Un modelo que produce esa correlación: Xᵢ = W + Eᵢ, con W común a todas las\n"
+            "observaciones y Eᵢ independientes; ρ = Var(W)/(Var(W) + Var(E)).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(32)\n"
+            "n, R, rho, sigma2 = 50, 40_000, 0.1, 1.0\n"
+            "W = rng.normal(0, np.sqrt(rho * sigma2), size=(R, 1))\n"
+            "E = rng.normal(0, np.sqrt((1 - rho) * sigma2), size=(R, n))\n"
+            "medias = (W + E).mean(axis=1)\n"
+            'print("Var(media) simulada:", round(medias.var(ddof=1), 4))\n'
+            'print("formula con correlacion:", round(sigma2 / n * (1 + (n - 1) * rho), 4))\n'
+            'print("formula sin correlacion:", sigma2 / n)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Var(media) simulada: 0.1179\n"
+            "formula con correlacion: 0.118\n"
+            "formula sin correlacion: 0.02\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Varianza de la media con correlación constante.** Calcula Var(X̄) cuando las observaciones están correlacionadas.\n"
+            "\n"
+            "## Muestreo sin reemplazo de una población finita\n"
+            "\n"
+            "Si se toma una muestra de n elementos **sin reemplazo** de una población finita\n"
+            "de N elementos con varianza σ² (definida con divisor N), las observaciones\n"
+            "quedan ligeramente correlacionadas en forma negativa y\n"
+            "\n"
+            "    Var(X̄) = (σ²/n)·(N − n)/(N − 1).\n"
+            "\n"
+            "Es la misma corrección por población finita de la hipergeométrica (lección 6).\n"
+            "Si n = N (un censo) la varianza es 0: la media muestral es la poblacional.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(33)\n"
+            "poblacion = rng.integers(0, 100, size=200).astype(float)\n"
+            "N, n, R = poblacion.size, 50, 40_000\n"
+            "sigma2 = poblacion.var()                       # divisor N\n"
+            "medias = np.array([rng.choice(poblacion, size=n, replace=False).mean() for _ in range(R)])\n"
+            'print("Var(media) simulada:", round(medias.var(ddof=1), 3))\n'
+            'print("con correccion:", round(sigma2 / n * (N - n) / (N - 1), 3))\n'
+            'print("sin correccion:", round(sigma2 / n, 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "Var(media) simulada: 11.037\n"
+            "con correccion: 11.144\n"
+            "sin correccion: 14.785\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Error estándar con corrección por población finita.** Ajusta σ/√n cuando se muestrea sin reemplazo.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Reportar s cuando se quiere la precisión de la media, o s/√n cuando se\n"
+            "  quiere la dispersión de los datos.**\n"
+            "- **Usar σ²/n con datos correlacionados** (agrupados, en el tiempo): subestima\n"
+            "  la incertidumbre.\n"
+            "- **Creer que E[X̄] = μ necesita independencia.** Solo necesita que cada Xᵢ\n"
+            "  tenga media μ; la independencia entra en la varianza.\n"
+            "- **Olvidar el error de Monte Carlo de la propia simulación** al comparar con el\n"
+            "  valor teórico.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- X̄ es una variable aleatoria; su distribución es la distribución muestral.\n"
+            "- E[X̄] = μ siempre; Var(X̄) = σ²/n si las observaciones no están\n"
+            "  correlacionadas.\n"
+            "- Error estándar estimado: s/√n. La desviación s describe los datos.\n"
+            "- Con correlación constante ρ: Var(X̄) = (σ²/n)(1 + (n − 1)ρ).\n"
+            "- Sin reemplazo de una población finita: factor (N − n)/(N − 1).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Algunas distribuciones muestrales*. Notas de\n"
+            "  clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1344781\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §5.2.\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole, cap. 7.\n"
+            "- Cochran, W. G. (1977). *Sampling Techniques* (3.ª ed.). Wiley, cap. 2\n"
+            "  (corrección por población finita).\n"
+        ),
+        difficulty="advanced",
+        category="probabilidad",
+        order=69,
+        track="track-8",
+        estimated_duration=35,
+        prerequisites_titles=["Probabilidad 8 · Vectores aleatorios"],
+        exercises=[
+            ExerciseTemplate(
+                title="Simular la distribución muestral de la media",
+                section_anchor="La media muestral es una variable aleatoria",
+                description=("Genera R medias de muestras de tamaño n."),
+                instructions=(
+                    "Implementa `simular_medias(dist, n, R, semilla)` que reciba una distribución congelada de scipy, genere R muestras de tamaño n con `dist.rvs(size=(R, n), random_state=np.random.default_rng(semilla))` y devuelva el array con las R medias muestrales."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def simular_medias(dist, n, R, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    x = dist.rvs(size=(R, n), random_state=rng)\n"
+                    "    return x.mean(axis=0)\n"
+                ),
+                hints=[
+                    "Cada fila es una muestra: promedia a lo largo de las columnas.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "forma",
+                        "code": (
+                            "from scipy import stats\n"
+                            "m = simular_medias(stats.norm(5, 2), 10, 1000, 1)\n"
+                            "assert m.shape == (1000,)"
+                        ),
+                    },
+                    {
+                        "name": "media y error estándar",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "m = simular_medias(stats.expon(scale=6.25), 30, 20_000, 2)\n"
+                            "assert abs(m.mean() - 6.25) < 4 * m.std(ddof=1) / np.sqrt(m.size)\n"
+                            "assert abs(m.std(ddof=1) - 6.25 / np.sqrt(30)) < 0.03"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Error estándar de la media",
+                section_anchor="Desviación estándar y error estándar",
+                description=("Calcula s/√n con la desviación muestral."),
+                instructions=(
+                    "Implementa `error_estandar(x)` que devuelva s/√n, con s la desviación estándar muestral (divisor n − 1). Si hay menos de 2 datos, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def error_estandar(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(x.std(ddof=1))\n"
+                ),
+                hints=[
+                    "Divide la desviación entre √n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy.stats.sem",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [4.1, 5.0, 3.8, 6.2, 5.5, 4.9]\n"
+                            "assert abs(error_estandar(x) - stats.sem(x)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "un dato",
+                        "code": (
+                            "try:\n"
+                            "    error_estandar([3.0])\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Varianza de la media con correlación constante",
+                section_anchor="Cuando los datos están correlacionados",
+                description=(
+                    "Calcula Var(X̄) cuando las observaciones están correlacionadas."
+                ),
+                instructions=(
+                    "Implementa `var_media_correlacionada(sigma2, n, rho)` que devuelva (σ²/n)(1 + (n − 1)ρ)."
+                ),
+                starter_code=(
+                    "def var_media_correlacionada(sigma2, n, rho):\n"
+                    "    return sigma2 / n\n"
+                ),
+                hints=[
+                    "Con ρ = 0 se recupera σ²/n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "sin correlación",
+                        "code": (
+                            "assert abs(var_media_correlacionada(4, 16, 0) - 0.25) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "con correlación",
+                        "code": (
+                            "assert abs(var_media_correlacionada(1, 50, 0.1) - 0.118) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "no tiende a 0",
+                        "code": (
+                            "assert abs(var_media_correlacionada(2, 10**9, 0.25) - 0.5) < 1e-6"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Error estándar con corrección por población finita",
+                section_anchor="Muestreo sin reemplazo de una población finita",
+                description=("Ajusta σ/√n cuando se muestrea sin reemplazo."),
+                instructions=(
+                    "Implementa `ee_poblacion_finita(sigma, n, N)` que devuelva (σ/√n)·√((N − n)/(N − 1)). Si n > N, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def ee_poblacion_finita(sigma, n, N):\n"
+                    "    return sigma / math.sqrt(n)\n"
+                ),
+                hints=[
+                    "El factor va dentro de la raíz.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "import math\n"
+                            "assert abs(ee_poblacion_finita(10, 50, 200) - 10/math.sqrt(50)*math.sqrt(150/199)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "censo",
+                        "code": ("assert ee_poblacion_finita(7, 30, 30) == 0"),
+                    },
+                    {
+                        "name": "n > N",
+                        "code": (
+                            "try:\n"
+                            "    ee_poblacion_finita(1, 40, 30)\n"
+                            "    assert False\n"
+                            "except ValueError:\n"
+                            "    pass"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 10 · Ley de los grandes números y teorema del límite central",
+        description="Desigualdad de Chebyshev, ley débil de los grandes números, la media de Cauchy que no converge, teorema del límite central y por qué n ≥ 30 no es un teorema.",
+        content=(
+            "## Desigualdad de Chebyshev y ley débil de los grandes números\n"
+            "\n"
+            "**Desigualdad de Chebyshev**: si X tiene media μ y varianza σ² finita, para\n"
+            "todo ε > 0,\n"
+            "\n"
+            "    P(|X − μ| ≥ ε) ≤ σ²/ε².\n"
+            "\n"
+            "Aplicada a X̄ₙ, la media de n variables independientes con media μ y varianza\n"
+            "σ², que tiene varianza σ²/n:\n"
+            "\n"
+            "    P(|X̄ₙ − μ| ≥ ε) ≤ σ²/(nε²) → 0  cuando n → ∞.\n"
+            "\n"
+            "Esa es la **ley débil de los grandes números** (con varianza finita): X̄ₙ\n"
+            "converge en probabilidad a μ. La versión de Khinchin solo exige que exista la\n"
+            "media. La ley **no** dice que X̄ₙ sea igual a μ para algún n, ni que las\n"
+            'desviaciones "se compensen": dice que la probabilidad de alejarse más de ε se\n'
+            "vuelve tan pequeña como se quiera.\n"
+            "\n"
+            "La cota de Chebyshev es válida para cualquier distribución, y por eso suele\n"
+            "ser muy holgada.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "p, eps = 0.5, 0.05\n"
+            'print("n      P(|media - p| >= 0.05) exacta   cota de Chebyshev")\n'
+            "for n in [50, 200, 800, 3200]:\n"
+            "    B = stats.binom(n, p)\n"
+            "    k = np.arange(n + 1)\n"
+            "    exacta = B.pmf(k)[np.abs(k / n - p) >= eps - 1e-12].sum()\n"
+            "    cota = min(1.0, p * (1 - p) / (n * eps**2))\n"
+            '    print(f"{n:<6} {exacta:.2e}                        {cota:.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n      P(|media - p| >= 0.05) exacta   cota de Chebyshev\n"
+            "50     4.80e-01                        1.0000\n"
+            "200    1.79e-01                        0.5000\n"
+            "800    5.19e-03                        0.1250\n"
+            "3200   1.66e-08                        0.0312\n"
+            "```\n"
+            "\n"
+            "La probabilidad exacta (con la binomial, porque n·X̄ₙ ~ Bin(n, p)) baja mucho\n"
+            "más rápido que la cota, pero la cota también tiende a 0, y eso basta para\n"
+            "demostrar la ley.\n"
+            "\n"
+            "**Práctica 1 · Cota de Chebyshev para la media.** Calcula σ²/(nε²), sin pasar de 1.\n"
+            "\n"
+            "## La trayectoria de la media, y una que no converge\n"
+            "\n"
+            "Al lanzar una moneda una y otra vez, la media acumulada X̄₁, X̄₂, ... se\n"
+            "estabiliza alrededor de 1/2. Con datos de Cauchy pasa algo distinto: la\n"
+            "distribución de Cauchy no tiene esperanza (lección 5) y la ley de los grandes\n"
+            "números no se aplica. Más aún, la media de n datos de Cauchy estándar\n"
+            "independientes tiene otra vez distribución de Cauchy estándar: promediar no\n"
+            "reduce la dispersión en absoluto.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(10)\n"
+            "N = 1_000_000\n"
+            "normal = rng.standard_normal(N)\n"
+            "cauchy = rng.standard_cauchy(N)\n"
+            "cum_normal = np.cumsum(normal) / np.arange(1, N + 1)\n"
+            "cum_cauchy = np.cumsum(cauchy) / np.arange(1, N + 1)\n"
+            'print("n          media normal   media Cauchy")\n'
+            "for n in [100, 10_000, 100_000, 1_000_000]:\n"
+            '    print(f"{n:<10} {cum_normal[n - 1]:+.4f}        {cum_cauchy[n - 1]:+.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n          media normal   media Cauchy\n"
+            "100        -0.1943        -0.4627\n"
+            "10000      -0.0224        -5.9273\n"
+            "100000     -0.0006        +51.3362\n"
+            "1000000    -0.0014        +5.7649\n"
+            "```\n"
+            "\n"
+            "La columna normal se acerca a 0; la de Cauchy da saltos cada vez que aparece un\n"
+            'valor enorme, por más datos que se agreguen. Una simulación que "no se\n'
+            'estabiliza" puede estar diciendo que la media que se quiere estimar no existe.\n'
+            "\n"
+            "**Práctica 2 · Media acumulada.** Calcula la trayectoria X̄₁, X̄₂, ..., X̄ₙ de unos datos.\n"
+            "\n"
+            "## El teorema del límite central\n"
+            "\n"
+            "**Teorema del límite central** (TLC, versión de Lindeberg y Lévy): si\n"
+            "X₁, X₂, ... son independientes, con la misma distribución, media μ y varianza\n"
+            "σ² finita y positiva, entonces para todo z\n"
+            "\n"
+            "    P( √n (X̄ₙ − μ)/σ ≤ z ) → Φ(z)  cuando n → ∞.\n"
+            "\n"
+            "Es decir, la media estandarizada **converge en distribución** a N(0, 1),\n"
+            "cualquiera que sea la distribución de los datos (con varianza finita). Lo que\n"
+            "se vuelve normal es la distribución de X̄ₙ, no la de los datos.\n"
+            "\n"
+            "Con las máquinas de la lección 9 (Exp con media 6,25) se puede ver la\n"
+            "convergencia: la suma de n exponenciales es una gamma, así que la probabilidad\n"
+            "de que X̄ₙ quede más de dos errores estándar por encima de μ,\n"
+            "P(X̄ₙ > μ + 2σ/√n), se calcula en forma exacta. El TLC dice que tiende a\n"
+            "1 − Φ(2) ≈ 0,0228.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "mu = sigma = 6.25\n"
+            'print("n      P(media > mu + 2 sigma/sqrt(n)) exacta   normal: 1 - Phi(2)   asimetria de la media")\n'
+            "for n in [5, 30, 200, 1000]:\n"
+            "    a = mu + 2 * sigma / np.sqrt(n)\n"
+            "    exacta = stats.gamma(n, scale=mu / n).sf(a)\n"
+            "    aprox = stats.norm.sf((a - mu) / (sigma / np.sqrt(n)))\n"
+            '    print(f"{n:<6} {exacta:.4f}                                  {aprox:.4f}               {2 / np.sqrt(n):.3f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n      P(media > mu + 2 sigma/sqrt(n)) exacta   normal: 1 - Phi(2)   asimetria de la media\n"
+            "5      0.0410                                  0.0228               0.894\n"
+            "30     0.0316                                  0.0228               0.365\n"
+            "200    0.0264                                  0.0228               0.141\n"
+            "1000   0.0244                                  0.0228               0.063\n"
+            "```\n"
+            "\n"
+            "La media de n exponenciales es gamma con forma n y escala μ/n, cuya asimetría\n"
+            "es 2/√n. Con n = 30 la asimetría todavía es 0,37 y la probabilidad exacta de\n"
+            "la cola es casi 40 % mayor que la que da la normal; con n = 1000 la diferencia\n"
+            "baja a menos de 8 %. Las colas son lo último en acercarse a la normal.\n"
+            "\n"
+            "**Práctica 3 · Aproximación normal para la media.** Usa el TLC para aproximar P(X̄ₙ ≤ a).\n"
+            "\n"
+            '## "n ≥ 30" no es un teorema\n'
+            "\n"
+            "El TLC es un resultado sobre el límite; no dice a partir de qué n la\n"
+            "aproximación es buena. Eso depende de la distribución, sobre todo de su\n"
+            "asimetría. La **desigualdad de Berry–Esseen** da una cota: si además\n"
+            "ρ = E|X − μ|³ es finito, la diferencia entre la FDA de la media estandarizada y\n"
+            "Φ es a lo más C·ρ/(σ³√n), con una constante C que Shevtsova (2011) acotó por\n"
+            "0,4748.\n"
+            "\n"
+            'Ejemplo: un evento raro, con p = 0,01, contado en n = 30 ensayos. La "regla\n'
+            'n ≥ 30" diría que la normal sirve. Pero la binomial Bin(30; 0,01) está pegada a\n'
+            "0 y es muy asimétrica.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "for n, p in [(30, 0.01), (30, 0.5), (3000, 0.01)]:\n"
+            "    k = np.arange(n + 1)\n"
+            "    exacta = stats.binom.cdf(k, n, p)\n"
+            "    aprox = stats.norm.cdf((k + 0.5 - n * p) / np.sqrt(n * p * (1 - p)))\n"
+            '    print(f"n = {n:>4}, p = {p}: mayor error de la normal = {np.max(np.abs(exacta - aprox)):.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n =   30, p = 0.01: mayor error de la normal = 0.0965\n"
+            "n =   30, p = 0.5: mayor error de la normal = 0.0009\n"
+            "n = 3000, p = 0.01: mayor error de la normal = 0.0119\n"
+            "```\n"
+            "\n"
+            "Con n = 30 y p = 0,5 la normal (con corrección por continuidad, k + 0,5) se\n"
+            "equivoca en menos de 0,001; con p = 0,01 se equivoca en casi 0,1, y aun con\n"
+            "n = 3000 el error es de 0,012. Para un evento raro hace falta un n mucho mayor\n"
+            "que 30.\n"
+            "\n"
+            "**Práctica 4 · Error de la aproximación normal a la binomial.** Mide cuánto se equivoca la normal con corrección por continuidad.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            '- **Creer que la ley de los grandes números "compensa"**: después de muchas\n'
+            "  caras no es más probable que salga sello.\n"
+            "- **Decir que el TLC vuelve normales los datos.** Lo que se aproxima a la\n"
+            "  normal es la distribución de la media (o de la suma).\n"
+            '- **Usar "n ≥ 30" como garantía.** Con distribuciones muy asimétricas o eventos\n'
+            "  raros hace falta mucho más.\n"
+            "- **Aplicar la ley o el TLC sin media o sin varianza finitas.** La media de\n"
+            "  datos de Cauchy no converge.\n"
+            "- **Olvidar la independencia.** Con datos correlacionados cambia la varianza de\n"
+            "  la media (lección 9).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Chebyshev: P(|X − μ| ≥ ε) ≤ σ²/ε², para cualquier distribución con varianza\n"
+            "  finita.\n"
+            "- Ley débil: X̄ₙ → μ en probabilidad (con datos independientes de media\n"
+            "  finita).\n"
+            "- TLC: √n(X̄ₙ − μ)/σ → N(0, 1) en distribución, si σ² es finita.\n"
+            "- La calidad de la aproximación depende de la asimetría; Berry–Esseen da una\n"
+            "  cota con error del orden de 1/√n.\n"
+            "- Cauchy: sin media; su media muestral no converge.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Convergencia de variables aleatorias*. Notas\n"
+            "  de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1344784\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §5.5.\n"
+            "- Blitzstein, J. K. y Hwang, J. (2019). *Introduction to Probability* (2.ª ed.),\n"
+            "  cap. 10.\n"
+            "- Shevtsova, I. (2011). On the absolute constants in the Berry–Esseen type\n"
+            "  inequalities for identically distributed summands. arXiv:1111.6554.\n"
+        ),
+        difficulty="advanced",
+        category="probabilidad",
+        order=70,
+        track="track-8",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Probabilidad 9 · Distribución muestral de la media y error estándar"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Cota de Chebyshev para la media",
+                section_anchor="Desigualdad de Chebyshev y ley débil de los grandes números",
+                description=("Calcula σ²/(nε²), sin pasar de 1."),
+                instructions=(
+                    "Implementa `cota_chebyshev(sigma2, n, eps)` que devuelva min(1, σ²/(nε²)). Si eps ≤ 0, lanza `ValueError`."
+                ),
+                starter_code=(
+                    "def cota_chebyshev(sigma2, n, eps):\n"
+                    "    return sigma2 / (n * eps)\n"
+                ),
+                hints=[
+                    "ε va al cuadrado; una probabilidad nunca pasa de 1.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "assert abs(cota_chebyshev(0.25, 800, 0.05) - 0.125) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "tope 1",
+                        "code": ("assert cota_chebyshev(4, 1, 0.1) == 1.0"),
+                    },
+                    {
+                        "name": "cota válida para la binomial",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "n, p, e = 300, 0.3, 0.04\n"
+                            "k = np.arange(n + 1)\n"
+                            "exacta = stats.binom.pmf(k, n, p)[np.abs(k/n - p) >= e].sum()\n"
+                            "assert exacta <= cota_chebyshev(p*(1-p), n, e)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media acumulada",
+                section_anchor="La trayectoria de la media, y una que no converge",
+                description=(
+                    "Calcula la trayectoria X̄₁, X̄₂, ..., X̄ₙ de unos datos."
+                ),
+                instructions=(
+                    "Implementa `media_acumulada(x)` que devuelva un array de NumPy cuyo elemento k (desde 0) sea la media de los primeros k + 1 datos. Usa `np.cumsum`, sin bucles."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def media_acumulada(x):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return np.cumsum(x) / x.size\n"
+                ),
+                hints=[
+                    "Divide la suma acumulada entre 1, 2, ..., n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "assert np.allclose(media_acumulada([2, 4, 6, 8]), [2, 3, 4, 5])"
+                        ),
+                    },
+                    {
+                        "name": "el último es la media",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.random.default_rng(1).random(1000)\n"
+                            "m = media_acumulada(x)\n"
+                            "assert m.shape == (1000,) and abs(m[-1] - x.mean()) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Aproximación normal para la media",
+                section_anchor="El teorema del límite central",
+                description=("Usa el TLC para aproximar P(X̄ₙ ≤ a)."),
+                instructions=(
+                    "Implementa `prob_tlc(mu, sigma, n, a)` que devuelva Φ((a − μ)/(σ/√n)), la aproximación del TLC para P(X̄ₙ ≤ a)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def prob_tlc(mu, sigma, n, a):\n"
+                    "    return float(stats.norm.cdf((a - mu) / sigma))\n"
+                ),
+                hints=[
+                    "El error estándar de la media es σ/√n.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor",
+                        "code": (
+                            "from scipy import stats\n"
+                            "assert abs(prob_tlc(6.25, 6.25, 200, 7.0) - stats.norm.cdf(0.75/(6.25/200**0.5))) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "se acerca a la gamma exacta con n grande",
+                        "code": (
+                            "from scipy import stats\n"
+                            "exacta = stats.gamma(2000, scale=6.25/2000).cdf(6.5)\n"
+                            "assert abs(prob_tlc(6.25, 6.25, 2000, 6.5) - exacta) < 0.005"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Error de la aproximación normal a la binomial",
+                section_anchor='"n ≥ 30" no es un teorema',
+                description=(
+                    "Mide cuánto se equivoca la normal con corrección por continuidad."
+                ),
+                instructions=(
+                    "Implementa `error_aprox_normal(n, p)` que devuelva max |P(X ≤ k) − Φ((k + 0,5 − np)/√(np(1 − p)))| sobre k = 0, ..., n para X ~ Bin(n, p)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def error_aprox_normal(n, p):\n"
+                    "    k = np.arange(n + 1)\n"
+                    "    aprox = stats.norm.cdf((k - n * p) / np.sqrt(n * p * (1 - p)))\n"
+                    "    return float(np.max(np.abs(stats.binom.cdf(k, n, p) - aprox)))\n"
+                ),
+                hints=[
+                    "La corrección por continuidad suma 0,5 a k.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "p simétrico pequeño error",
+                        "code": ("assert error_aprox_normal(30, 0.5) < 0.01"),
+                    },
+                    {
+                        "name": "p raro gran error",
+                        "code": ("assert error_aprox_normal(30, 0.01) > 0.09"),
+                    },
+                    {
+                        "name": "valor exacto",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "k = np.arange(41)\n"
+                            "e = np.max(np.abs(stats.binom.cdf(k, 40, 0.2) - stats.norm.cdf((k + 0.5 - 8)/np.sqrt(6.4))))\n"
+                            "assert abs(error_aprox_normal(40, 0.2) - e) < 1e-15"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Probabilidad 11 · Las distribuciones χ², t y F",
+        description="Ji cuadrado, teorema de Fisher para datos normales, t de Student, F de Snedecor y las relaciones entre ellas.",
+        content=(
+            "## Ji cuadrado: suma de normales al cuadrado\n"
+            "\n"
+            "Si Z₁, ..., Z_k son independientes con distribución N(0, 1), la variable\n"
+            "V = Z₁² + ... + Z_k² tiene distribución **ji cuadrado con k grados de\n"
+            "libertad**, χ²_k. Toma valores positivos, tiene media k y varianza 2k, y es un\n"
+            "caso de la gamma (forma k/2, escala 2). En scipy: `stats.chi2(k)`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(11)\n"
+            "k, R = 5, 200_000\n"
+            "v = (rng.standard_normal((R, k)) ** 2).sum(axis=1)\n"
+            'print("media: simulada", round(v.mean(), 3), "| teorica", stats.chi2(k).mean())\n'
+            'print("varianza: simulada", round(v.var(ddof=1), 3), "| teorica", stats.chi2(k).var())\n'
+            'print("P(V > 11.07): simulada", round(np.mean(v > 11.07), 4), "| teorica", round(stats.chi2(k).sf(11.07), 4))\n'
+            'print("igual a gamma(k/2, escala 2):", np.isclose(stats.chi2(k).cdf(4), stats.gamma(k / 2, scale=2).cdf(4)))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media: simulada 4.995 | teorica 5.0\n"
+            "varianza: simulada 10.044 | teorica 10.0\n"
+            "P(V > 11.07): simulada 0.0498 | teorica 0.05\n"
+            "igual a gamma(k/2, escala 2): True\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Simular una ji cuadrado.** Construye χ²_k desde normales estándar.\n"
+            "\n"
+            "## El teorema de Fisher: X̄ y S² con datos normales\n"
+            "\n"
+            "Si X₁, ..., Xₙ son independientes con distribución N(μ, σ²), con media muestral\n"
+            "X̄ y varianza muestral S² (divisor n − 1), entonces:\n"
+            "\n"
+            "1. X̄ ~ N(μ, σ²/n);\n"
+            "2. X̄ y S² son **independientes**;\n"
+            "3. (n − 1)S²/σ² ~ χ²ₙ₋₁.\n"
+            "\n"
+            "Se pierde un grado de libertad porque las n desviaciones Xᵢ − X̄ suman 0. Las\n"
+            "tres conclusiones dependen de que los datos sean **normales**: con datos\n"
+            "exponenciales, por ejemplo, X̄ y S² están fuertemente correlacionadas (muestras\n"
+            "con media grande tienden a tener varianza grande).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(12)\n"
+            "n, R = 10, 100_000\n"
+            'for nombre, x in [("normal", rng.normal(5, 2, size=(R, n))),\n'
+            '                  ("exponencial", rng.exponential(2, size=(R, n)))]:\n'
+            "    medias, varianzas = x.mean(axis=1), x.var(axis=1, ddof=1)\n"
+            '    print(nombre, "| correlacion entre media y S^2:", round(np.corrcoef(medias, varianzas)[0, 1], 3))\n'
+            "x = rng.normal(5, 2, size=(R, n))\n"
+            "q = (n - 1) * x.var(axis=1, ddof=1) / 4\n"
+            'print("P((n-1)S^2/sigma^2 <= cuantil 0.9 de chi2_9):", round(np.mean(q <= stats.chi2(n - 1).ppf(0.9)), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "normal | correlacion entre media y S^2: 0.003\n"
+            "exponencial | correlacion entre media y S^2: 0.695\n"
+            "P((n-1)S^2/sigma^2 <= cuantil 0.9 de chi2_9): 0.9008\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · El estadístico (n − 1)S²/σ².** Calcula el estadístico que sigue una χ²ₙ₋₁ con datos normales.\n"
+            "\n"
+            "## La t de Student\n"
+            "\n"
+            "Si Z ~ N(0, 1) y V ~ χ²_k son independientes, T = Z/√(V/k) tiene distribución\n"
+            "**t de Student con k grados de libertad**. Es simétrica alrededor de 0, con\n"
+            "colas más pesadas que la normal; tiene media 0 si k > 1 y varianza k/(k − 2) si\n"
+            "k > 2. Con t₁ se obtiene la Cauchy.\n"
+            "\n"
+            "Por el teorema de Fisher, con datos normales\n"
+            "\n"
+            "    T = (X̄ − μ)/(S/√n) ~ tₙ₋₁,\n"
+            "\n"
+            "porque es Z = (X̄ − μ)/(σ/√n) dividida entre √(S²/σ²), y S² es independiente de\n"
+            "X̄. Así se pueden hacer intervalos y pruebas para μ sin conocer σ (Curso 3).\n"
+            'Gosset publicó este resultado en 1908 con el seudónimo "Student".\n'
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            'print("gl      t_0.975     z_0.975 =", round(stats.norm.ppf(0.975), 4))\n'
+            "for k in [2, 5, 10, 30, 100, 1000]:\n"
+            '    print(f"{k:<7} {stats.t(k).ppf(0.975):.4f}")\n'
+            'print("P(T > 3) con 5 gl:", round(stats.t(5).sf(3), 5), "| P(Z > 3):", round(stats.norm.sf(3), 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "gl      t_0.975     z_0.975 = 1.96\n"
+            "2       4.3027\n"
+            "5       2.5706\n"
+            "10      2.2281\n"
+            "30      2.0423\n"
+            "100     1.9840\n"
+            "1000    1.9623\n"
+            "P(T > 3) con 5 gl: 0.01505 | P(Z > 3): 0.00135\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · El estadístico t.** Calcula (x̄ − μ₀)/(s/√n) para unos datos.\n"
+            "\n"
+            "## La F de Snedecor\n"
+            "\n"
+            "Si U ~ χ²_{k₁} y V ~ χ²_{k₂} son independientes, F = (U/k₁)/(V/k₂) tiene\n"
+            "distribución **F con k₁ y k₂ grados de libertad**. Aparece al comparar dos\n"
+            "varianzas: con dos muestras normales independientes de tamaños n₁ y n₂ y la\n"
+            "misma varianza, S₁²/S₂² ~ F_{n₁−1, n₂−1}. También es la base del análisis de\n"
+            "varianza.\n"
+            "\n"
+            "Como 1/F tiene distribución F con los grados de libertad intercambiados, los\n"
+            "cuantiles cumplen F_{α}(k₁, k₂) = 1/F_{1−α}(k₂, k₁), donde F_{α} es el cuantil\n"
+            "de orden α. Las tablas impresas solo traían la cola superior por esta razón.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "k1, k2 = 4, 9\n"
+            'print("cuantil 0.05 de F(4, 9):", round(stats.f(k1, k2).ppf(0.05), 6))\n'
+            'print("1 / cuantil 0.95 de F(9, 4):", round(1 / stats.f(k2, k1).ppf(0.95), 6))\n'
+            "rng = np.random.default_rng(13)\n"
+            "s1 = rng.normal(0, 3, size=(100_000, k1 + 1)).var(axis=1, ddof=1)\n"
+            "s2 = rng.normal(7, 3, size=(100_000, k2 + 1)).var(axis=1, ddof=1)\n"
+            'print("P(S1^2/S2^2 > cuantil 0.95): simulada", round(np.mean(s1 / s2 > stats.f(k1, k2).ppf(0.95)), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "cuantil 0.05 de F(4, 9): 0.166701\n"
+            "1 / cuantil 0.95 de F(9, 4): 0.166701\n"
+            "P(S1^2/S2^2 > cuantil 0.95): simulada 0.0508\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Cuantil inferior de la F con la cola superior.** Usa la relación entre cuantiles de F para obtener la cola inferior.\n"
+            "\n"
+            "## Cómo se relacionan\n"
+            "\n"
+            "Tres relaciones que conviene reconocer:\n"
+            "\n"
+            "- Si T ~ t_k, entonces T² ~ F_{1,k} (Z² es χ²₁).\n"
+            "- t_k → N(0, 1) cuando k → ∞, porque V/k → 1 por la ley de los grandes números.\n"
+            "- Si V ~ χ²_k, (V − k)/√(2k) → N(0, 1) cuando k → ∞ (TLC: V es suma de k\n"
+            "  variables independientes Zᵢ²).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "k = 12\n"
+            'print("P(T^2 <= 3) =", round(stats.t(k).cdf(3**0.5) - stats.t(k).cdf(-(3**0.5)), 8),\n'
+            '      "| P(F(1,12) <= 3) =", round(stats.f(1, k).cdf(3), 8))\n'
+            "for k in [10, 100, 10_000]:\n"
+            "    z = stats.chi2(k).ppf(0.95)\n"
+            '    print(f"k = {k:>5}: cuantil 0.95 de chi2 estandarizado = {(z - k) / (2 * k) ** 0.5:.4f}")\n'
+            'print("z_0.95 =", round(stats.norm.ppf(0.95), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(T^2 <= 3) = 0.8911357 | P(F(1,12) <= 3) = 0.8911357\n"
+            "k =    10: cuantil 0.95 de chi2 estandarizado = 1.8575\n"
+            "k =   100: cuantil 0.95 de chi2 estandarizado = 1.7212\n"
+            "k = 10000: cuantil 0.95 de chi2 estandarizado = 1.6529\n"
+            "z_0.95 = 1.6449\n"
+            "```\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Aplicar (n − 1)S²/σ² ~ χ²ₙ₋₁ o la independencia de X̄ y S² a datos no\n"
+            "  normales.** El teorema de Fisher exige normalidad.\n"
+            "- **Usar n en lugar de n − 1 grados de libertad.**\n"
+            "- **Usar 1,96 con muestras pequeñas** cuando σ es desconocida: el cuantil\n"
+            "  correcto es el de tₙ₋₁, mayor.\n"
+            "- **Intercambiar el orden de los grados de libertad de F.** F(k₁, k₂) y\n"
+            "  F(k₂, k₁) son distintas.\n"
+            "- **Pensar que la t tiene varianza 1.** Es k/(k − 2) para k > 2.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- χ²_k = Σ Zᵢ²: media k, varianza 2k.\n"
+            "- Fisher (datos normales): X̄ ~ N(μ, σ²/n), X̄ y S² independientes,\n"
+            "  (n − 1)S²/σ² ~ χ²ₙ₋₁.\n"
+            "- t_k = Z/√(V/k); con datos normales (X̄ − μ)/(S/√n) ~ tₙ₋₁.\n"
+            "- F = (U/k₁)/(V/k₂); F_α(k₁, k₂) = 1/F_{1−α}(k₂, k₁).\n"
+            "- t_k² ~ F_{1,k}; t_k → N(0, 1).\n"
+            "- scipy: `chi2`, `t`, `f`.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Inferencia Estadística: Algunas distribuciones muestrales*. Notas de\n"
+            "  clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1344781\n"
+            "- Casella, G. y Berger, R. L. (2002). *Statistical Inference* (2.ª ed.).\n"
+            "  Duxbury, §5.3.\n"
+            "- Student (1908). The probable error of a mean. *Biometrika*, 6(1), 1–25.\n"
+            "- Wackerly, D., Mendenhall, W. y Scheaffer, R. (2008). *Mathematical Statistics\n"
+            "  with Applications* (7.ª ed.). Thomson Brooks/Cole, cap. 7.\n"
+        ),
+        difficulty="advanced",
+        category="probabilidad",
+        order=71,
+        track="track-8",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Probabilidad 10 · Ley de los grandes números y teorema del límite central"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Simular una ji cuadrado",
+                section_anchor="Ji cuadrado: suma de normales al cuadrado",
+                description=("Construye χ²_k desde normales estándar."),
+                instructions=(
+                    "Implementa `simular_chi2(k, R, semilla)` que devuelva un array con R valores de Z₁² + ... + Z_k², con las Z normales estándar independientes generadas por `np.random.default_rng(semilla).standard_normal`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def simular_chi2(k, R, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    z = rng.standard_normal((R, k))\n"
+                    "    return z.sum(axis=1) ** 2\n"
+                ),
+                hints=[
+                    "Primero el cuadrado de cada Z, después la suma.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media k y varianza 2k",
+                        "code": (
+                            "v = simular_chi2(4, 200_000, 3)\n"
+                            "assert v.shape == (200_000,)\n"
+                            "assert abs(v.mean() - 4) < 0.05 and abs(v.var() - 8) < 0.2"
+                        ),
+                    },
+                    {
+                        "name": "cuantil 0,95",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "v = simular_chi2(3, 200_000, 4)\n"
+                            "assert abs(np.mean(v <= stats.chi2(3).ppf(0.95)) - 0.95) < 0.003"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="El estadístico (n − 1)S²/σ²",
+                section_anchor="El teorema de Fisher: X̄ y S² con datos normales",
+                description=(
+                    "Calcula el estadístico que sigue una χ²ₙ₋₁ con datos normales."
+                ),
+                instructions=(
+                    "Implementa `estadistico_chi2(x, sigma2)` que devuelva (n − 1)S²/σ², con S² la varianza muestral (divisor n − 1) de los datos `x`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estadistico_chi2(x, sigma2):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float(x.size * x.var() / sigma2) / x.size\n"
+                ),
+                hints=[
+                    "(n − 1)S² es la suma de cuadrados Σ (xᵢ − x̄)².",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma de cuadrados",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = [4.0, 7.0, 13.0, 16.0]\n"
+                            "assert abs(estadistico_chi2(x, 10) - 9.0) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "distribución con datos normales",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "rng = np.random.default_rng(7)\n"
+                            "q = np.array([estadistico_chi2(rng.normal(0, 3, 8), 9) for _ in range(20_000)])\n"
+                            "assert abs(np.mean(q <= stats.chi2(7).ppf(0.5)) - 0.5) < 0.015"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="El estadístico t",
+                section_anchor="La t de Student",
+                description=("Calcula (x̄ − μ₀)/(s/√n) para unos datos."),
+                instructions=(
+                    "Implementa `estadistico_t(x, mu0)` que devuelva (x̄ − μ₀)/(s/√n), con s la desviación estándar muestral (divisor n − 1)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def estadistico_t(x, mu0):\n"
+                    "    x = np.asarray(x, dtype=float)\n"
+                    "    return float((x.mean() - mu0) / (x.std() / np.sqrt(x.size)))\n"
+                ),
+                hints=[
+                    "`std()` de NumPy usa divisor n: pon `ddof=1`.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "coincide con scipy",
+                        "code": (
+                            "from scipy import stats\n"
+                            "x = [5.1, 4.8, 5.6, 5.3, 4.9, 5.4, 5.0]\n"
+                            "assert abs(estadistico_t(x, 5) - stats.ttest_1samp(x, 5).statistic) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "distribución t con datos normales",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "rng = np.random.default_rng(3)\n"
+                            "t = np.array([estadistico_t(rng.normal(10, 4, 6), 10) for _ in range(20_000)])\n"
+                            "assert abs(np.mean(np.abs(t) > stats.t(5).ppf(0.975)) - 0.05) < 0.006"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cuantil inferior de la F con la cola superior",
+                section_anchor="La F de Snedecor",
+                description=(
+                    "Usa la relación entre cuantiles de F para obtener la cola inferior."
+                ),
+                instructions=(
+                    "Implementa `cuantil_f_inferior(alfa, k1, k2)` que devuelva el cuantil de orden alfa de F(k1, k2) usando solo `stats.f(...).ppf(1 - alfa)` con los grados de libertad intercambiados: 1/F_{1−α}(k₂, k₁)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cuantil_f_inferior(alfa, k1, k2):\n"
+                    "    return float(1 / stats.f(k1, k2).ppf(1 - alfa))\n"
+                ),
+                hints=[
+                    "Intercambia k₁ y k₂.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con ppf directo",
+                        "code": (
+                            "from scipy import stats\n"
+                            "for a, k1, k2 in [(0.05, 4, 9), (0.025, 10, 3), (0.1, 7, 7)]:\n"
+                            "    assert abs(cuantil_f_inferior(a, k1, k2) - stats.f(k1, k2).ppf(a)) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
 ]
 
 

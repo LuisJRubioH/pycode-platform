@@ -79,6 +79,7 @@ const TRACK_LABEL: Record<string, string> = {
   'track-5': 'Track 5 · AI Engineering',
   'track-6': 'Track 6 · MLOps',
   'track-7': 'Estadística 1 · Estadística descriptiva con Python',
+  'track-8': 'Estadística 2 · Probabilidad con Python',
 }
 
 /** Los archivos del proyecto con lo que el alumno ya escribio encima. */
