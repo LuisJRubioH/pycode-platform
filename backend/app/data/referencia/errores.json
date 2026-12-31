@@ -1,0 +1,582 @@
+{
+ "tema": {
+  "slug": "errores",
+  "titulo": "Errores y excepciones",
+  "resumen": "Cuando algo sale mal, Python lanza una **excepción**: un aviso que dice qué pasó y en qué línea. Si nadie la atiende, el programa se detiene. Aquí está cómo leerla, cómo atenderla y cómo lanzar las tuyas."
+ },
+ "grupos": [
+  {
+   "titulo": "Atender un error",
+   "entradas": [
+    "leer-error",
+    "try",
+    "varios-except",
+    "else-finally",
+    "with",
+    "ejercicio-atender"
+   ]
+  },
+  {
+   "titulo": "Lanzar un error",
+   "entradas": [
+    "raise",
+    "raise-from",
+    "excepcion-propia",
+    "assert",
+    "ejercicio-lanzar"
+   ]
+  },
+  {
+   "titulo": "Los errores que más verás",
+   "entradas": [
+    "tipos",
+    "index-key",
+    "type-value",
+    "name-attribute",
+    "sintaxis",
+    "recursion-error"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "leer-error",
+   "tipo": "concepto",
+   "titulo": "Leer un mensaje de error",
+   "resumen": "Empieza por la **última línea**: dice el tipo de error y la causa. Más arriba están los archivos y las líneas por las que pasó; la más cercana al final suele ser donde falló.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Las partes del aviso",
+     "codigo": "import traceback\n\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n\ntry:\n    average([])\nexcept ZeroDivisionError as error:\n    print(type(error).__name__)\n    print(error)\n    print('fallo en', traceback.extract_tb(error.__traceback__)[-1].name)\n",
+     "salida": "ZeroDivisionError\ndivision by zero\nfallo en average\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "try",
+    "tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "try",
+   "tipo": "concepto",
+   "titulo": "try y except",
+   "resumen": "Se pone en `try` lo que puede fallar y en `except` qué hacer si falla. En cuanto ocurre el error, lo que quedaba del `try` no se ejecuta.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Un dato que no es número",
+     "codigo": "def to_int(text, default=0):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n\nprint(to_int('42'), to_int('hola'), to_int('', -1))\n",
+     "salida": "42 0 -1\n"
+    }
+   ],
+   "notas": [
+    "Atiende el error concreto que esperas. Un `except:` sin tipo también oculta los fallos que no esperabas."
+   ],
+   "ver_tambien": [
+    "varios-except",
+    "else-finally"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-dificil-1",
+     "titulo": "Cuenta Bancaria OOP (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-medio-1",
+     "titulo": "Refactor con Pruebas (medium)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-try-except-default",
+     "titulo": "try/except con default"
+    }
+   ]
+  },
+  {
+   "slug": "varios-except",
+   "tipo": "concepto",
+   "titulo": "Varios tipos de error",
+   "resumen": "Puede haber varios `except`; se usa el primero que encaja. Una tupla atiende varios tipos igual. Con `as` guardas el error para ver su mensaje.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Cada error, su respuesta",
+     "codigo": "def divide(data, key, divisor):\n    try:\n        return data[key] / divisor\n    except KeyError as error:\n        return f'falta la clave {error}'\n    except (ZeroDivisionError, TypeError) as error:\n        return type(error).__name__\n\nd = {'a': 10, 'b': 'x'}\nprint(divide(d, 'a', 4), divide(d, 'a', 0), divide(d, 'b', 2))\nprint(divide(d, 'z', 1))\n",
+     "salida": "2.5 ZeroDivisionError TypeError\nfalta la clave 'z'\n"
+    }
+   ],
+   "notas": [
+    "Pon los tipos más específicos primero: `except Exception` antes de los demás se los llevaría todos."
+   ],
+   "ver_tambien": [
+    "try",
+    "tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "else-finally",
+   "tipo": "concepto",
+   "titulo": "else y finally",
+   "resumen": "`else` se ejecuta solo si **no** hubo error. `finally` se ejecuta **siempre**, haya error o no: es el sitio para cerrar o limpiar.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "El orden en los dos casos",
+     "codigo": "def attempt(text):\n    try:\n        n = int(text)\n    except ValueError:\n        print('  no es numero')\n    else:\n        print('  doble:', n * 2)\n    finally:\n        print('  fin')\n\nfor t in ['7', 'x']:\n    print(t)\n    attempt(t)\n",
+     "salida": "7\n  doble: 14\n  fin\nx\n  no es numero\n  fin\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "try",
+    "with"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "with",
+   "tipo": "concepto",
+   "titulo": "with: abrir y cerrar sin olvidos",
+   "resumen": "Al salir del bloque `with`, el recurso se cierra solo, aunque haya ocurrido un error dentro. Es la forma recomendada de abrir archivos.",
+   "firma": "with recurso as nombre:",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Escribir y leer un archivo",
+     "codigo": "import os, tempfile\n\nruta = os.path.join(tempfile.mkdtemp(), 'notas.txt')\nwith open(ruta, 'w', encoding='utf-8') as archivo:\n    archivo.write('Ana 5\\nLuis 4\\n')\nwith open(ruta, encoding='utf-8') as archivo:\n    for linea in archivo:\n        print(linea.strip())\nprint(archivo.closed)\n",
+     "salida": "Ana 5\nLuis 4\nTrue\n"
+    }
+   ],
+   "notas": [
+    "`'w'` borra lo que hubiera en el archivo; `'a'` agrega al final. Escribe siempre `encoding='utf-8'` para que las tildes se lean bien."
+   ],
+   "ver_tambien": [
+    "else-finally"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-context-manager-class",
+     "titulo": "Context manager con __enter__/__exit__"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-atender",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: sumar lo que se pueda",
+   "resumen": "Llega una lista de textos, algunos con números y otros no. Escribe `sum_valid(texts)` que devuelva la suma de los que son números y cuántos se descartaron.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def sum_valid(texts):\n    total = 0\n    descartados = 0\n    for texto in texts:\n        try:\n            total += float(texto)\n        except ValueError:\n            descartados += 1\n    return total, descartados\n\nprint(sum_valid(['3', 'x', '4.5', '', '10']))\n",
+     "salida": "(17.5, 2)\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "try"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "raise",
+   "tipo": "concepto",
+   "titulo": "raise",
+   "resumen": "Lanza un error a propósito cuando los datos no sirven. Es mejor detenerse con un mensaje claro que seguir y devolver algo equivocado. Muchos retos piden lanzar `ValueError` con datos inválidos.",
+   "firma": "raise TipoDeError('mensaje')",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Rechazar un dato inválido",
+     "codigo": "def set_age(age):\n    if age < 0:\n        raise ValueError(f'la edad no puede ser {age}')\n    return age\n\nprint(set_age(20))\ntry:\n    set_age(-3)\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "20\nValueError: la edad no puede ser -3\n"
+    }
+   ],
+   "notas": [
+    "`ValueError`: el tipo es correcto pero el valor no sirve. `TypeError`: el tipo no es el esperado."
+   ],
+   "ver_tambien": [
+    "excepcion-propia",
+    "raise-from"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-rotacion-dificil-1",
+     "titulo": "Rotación de Arreglo (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-medio-1",
+     "titulo": "Factorial y Memoización (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-medio-1",
+     "titulo": "Fibonacci Eficiente (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-facil-1",
+     "titulo": "Cuenta Bancaria OOP (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-medio-1",
+     "titulo": "Cuenta Bancaria OOP (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-dificil-1",
+     "titulo": "Cuenta Bancaria OOP (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-medio-1",
+     "titulo": "Refactor con Pruebas (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-facil-1",
+     "titulo": "Métricas de Clasificación (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-dificil-1",
+     "titulo": "Métricas de Clasificación (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-1-cli-ventas",
+     "titulo": "CLI de gestión de ventas"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-2-eda-cafecito",
+     "titulo": "EDA del cafecito: ventas, sucursales y productos"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-3-diagnostico-ml",
+     "titulo": "Diagnóstico asistido: clasificador de tumores end-to-end"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-4-mlp-desde-cero",
+     "titulo": "Red neuronal desde cero: tu propia mini-librería de deep learning"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "raise-from",
+   "tipo": "concepto",
+   "titulo": "Relanzar y encadenar: raise, raise … from",
+   "resumen": "Dentro de un `except`, un `raise` solo vuelve a lanzar el mismo error. `raise Otro(...) from error` lanza uno más claro y conserva la causa original.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Conservar la causa",
+     "codigo": "def load_port(config):\n    try:\n        return int(config['port'])\n    except KeyError as error:\n        raise ValueError('falta port en la configuracion') from error\n\ntry:\n    load_port({})\nexcept ValueError as error:\n    print(error)\n    print('causa:', type(error.__cause__).__name__)\n",
+     "salida": "falta port en la configuracion\ncausa: KeyError\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "raise"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "excepcion-propia",
+   "tipo": "concepto",
+   "titulo": "Crear tu propia excepción",
+   "resumen": "Una clase que hereda de `Exception`. Permite que quien usa tu código atienda ese problema y no otro.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Saldo insuficiente",
+     "codigo": "class InsufficientFunds(Exception):\n    pass\n\ndef withdraw(balance, amount):\n    if amount > balance:\n        raise InsufficientFunds(f'faltan {amount - balance}')\n    return balance - amount\n\ntry:\n    withdraw(100, 130)\nexcept InsufficientFunds as error:\n    print('No se pudo:', error)\n",
+     "salida": "No se pudo: faltan 30\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "raise"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "assert",
+   "tipo": "concepto",
+   "titulo": "assert",
+   "resumen": "Comprueba algo que **debería** ser cierto siempre; si no lo es, lanza `AssertionError`. Se usa en pruebas y para detectar errores propios, no para revisar datos de otras personas.",
+   "firma": "assert condicion[, mensaje]",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Pruebas rápidas",
+     "codigo": "def double(n):\n    return n * 2\n\nassert double(4) == 8\nassert double(0) == 0, 'el doble de 0 es 0'\nprint('todo bien')\ntry:\n    assert double(3) == 7, 'esperaba 7'\nexcept AssertionError as error:\n    print('AssertionError:', error)\n",
+     "salida": "todo bien\nAssertionError: esperaba 7\n"
+    }
+   ],
+   "notas": [
+    "Python puede ejecutarse con los `assert` apagados (`python -O`). Para validar datos usa `if` y `raise`."
+   ],
+   "ver_tambien": [
+    "raise"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-facil-1",
+     "titulo": "Refactor con Pruebas (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-medio-1",
+     "titulo": "Refactor con Pruebas (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-lanzar",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: validar una nota",
+   "resumen": "Escribe `check_grade(grade)`: lanza `TypeError` si no recibe un `int` o `float`, `ValueError` si está fuera de 0 a 5, y si todo está bien devuelve la nota.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def check_grade(grade):\n    if isinstance(grade, bool) or not isinstance(grade, (int, float)):\n        raise TypeError('la nota debe ser un numero')\n    if not 0 <= grade <= 5:\n        raise ValueError('la nota va de 0 a 5')\n    return grade\n\nfor valor in [4.5, 7, '4']:\n    try:\n        print(check_grade(valor))\n    except (TypeError, ValueError) as error:\n        print(type(error).__name__, '-', error)\n",
+     "salida": "4.5\nValueError - la nota va de 0 a 5\nTypeError - la nota debe ser un numero\n"
+    }
+   ],
+   "notas": [
+    "`True` es un `int` para Python; por eso se descarta aparte."
+   ],
+   "ver_tambien": [
+    "raise"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "tipos",
+   "tipo": "concepto",
+   "titulo": "Qué significa cada uno",
+   "resumen": "El nombre del error ya dice qué revisar. Este programa provoca los más comunes uno por uno.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Provocarlos a propósito",
+     "codigo": "casos = {\n    'texto que no es numero': lambda: int('tres'),\n    'sumar texto y numero': lambda: 'a' + 1,\n    'indice fuera de la lista': lambda: [1, 2][5],\n    'clave que no existe': lambda: {'a': 1}['b'],\n    'metodo que no existe': lambda: 'hola'.push('x'),\n    'nombre sin definir': lambda: contador,\n    'dividir entre cero': lambda: 1 / 0,\n    'archivo que no existe': lambda: open('no_existe.txt'),\n}\nfor motivo, accion in casos.items():\n    try:\n        accion()\n    except Exception as error:\n        print(f'{type(error).__name__}: {motivo}')\n",
+     "salida": "ValueError: texto que no es numero\nTypeError: sumar texto y numero\nIndexError: indice fuera de la lista\nKeyError: clave que no existe\nAttributeError: metodo que no existe\nNameError: nombre sin definir\nZeroDivisionError: dividir entre cero\nFileNotFoundError: archivo que no existe\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "index-key",
+    "type-value",
+    "name-attribute",
+    "sintaxis"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "index-key",
+   "tipo": "error",
+   "titulo": "IndexError y KeyError",
+   "resumen": "Pediste una posición o una clave que no existe. En una lista de `n` elementos la última posición es `n - 1`. En un diccionario usa `in` o `.get()` antes de leer.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Comprobar antes",
+     "codigo": "v = [10, 20, 30]\ntry:\n    print(v[3])\nexcept IndexError as error:\n    print('IndexError:', error)\nprint(v[len(v) - 1])\nstock = {'pan': 3}\ntry:\n    stock['leche']\nexcept KeyError as error:\n    print('KeyError:', error)\nprint(stock.get('leche', 0))\n",
+     "salida": "IndexError: list index out of range\n30\nKeyError: 'leche'\n0\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "type-value",
+   "tipo": "error",
+   "titulo": "TypeError y ValueError",
+   "resumen": "`TypeError`: la operación no existe para ese tipo, o faltan o sobran argumentos. `ValueError`: el tipo está bien, pero ese valor no sirve.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "La diferencia",
+     "codigo": "for accion in (lambda: len(5), lambda: int('cinco')):\n    try:\n        accion()\n    except (TypeError, ValueError) as error:\n        print(f'{type(error).__name__}: {error}')\n",
+     "salida": "TypeError: object of type 'int' has no len()\nValueError: invalid literal for int() with base 10: 'cinco'\n"
+    },
+    {
+     "titulo": "Usar el resultado de algo que devuelve None",
+     "codigo": "v = [3, 1, 2].sort()\ntry:\n    print(v[0])\nexcept TypeError as error:\n    print('TypeError:', error)\nprint(sorted([3, 1, 2])[0])\n",
+     "salida": "TypeError: 'NoneType' object is not subscriptable\n1\n"
+    }
+   ],
+   "notas": [
+    "Cuando el mensaje dice `'NoneType'`, alguna función devolvió `None`: suele faltar un `return` o sobrar una asignación como `v = v.sort()`."
+   ],
+   "ver_tambien": [
+    "tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "name-attribute",
+   "tipo": "error",
+   "titulo": "NameError y AttributeError",
+   "resumen": "`NameError`: usas un nombre que no existe todavía; revisa la ortografía, las mayúsculas y si faltan las comillas. `AttributeError`: ese objeto no tiene ese método; revisa de qué tipo es.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Nombres mal escritos",
+     "codigo": "total = 5\ntry:\n    print(Total)\nexcept NameError:\n    print('Total y total son nombres distintos')\ntry:\n    (1, 2).append(3)\nexcept AttributeError as error:\n    print('AttributeError:', error)\n",
+     "salida": "Total y total son nombres distintos\nAttributeError: 'tuple' object has no attribute 'append'\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "tipos"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "sintaxis",
+   "tipo": "error",
+   "titulo": "SyntaxError e IndentationError",
+   "resumen": "Python no pudo ni leer el programa, así que no se ejecuta **nada**. Busca los dos puntos que faltan, paréntesis o comillas sin cerrar y sangrías desparejas; a veces el fallo está en la línea anterior a la señalada.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Detectarlos sin detenerse",
+     "codigo": "import ast\n\nfor codigo in ['if x > 1\\n    print(x)', 'for i in v:\\nprint(i)', 'x = 1']:\n    try:\n        ast.parse(codigo)\n    except SyntaxError as error:\n        print(type(error).__name__, 'en la linea', error.lineno)\n    else:\n        print('se puede leer')\n",
+     "salida": "SyntaxError en la linea 1\nIndentationError en la linea 2\nse puede leer\n"
+    }
+   ],
+   "notas": [
+    "`IndentationError` es un tipo de `SyntaxError`: un `except SyntaxError` atiende los dos."
+   ],
+   "ver_tambien": [
+    "leer-error"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "recursion-error",
+   "tipo": "error",
+   "titulo": "RecursionError",
+   "resumen": "Una función se llamó a sí misma demasiadas veces. Casi siempre falta el caso base o el problema no se hace más pequeño.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Sin caso base",
+     "codigo": "def countdown(n):\n    return countdown(n - 1)\n\ntry:\n    countdown(5)\nexcept RecursionError:\n    print('nunca se detiene')\n",
+     "salida": "nunca se detiene\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "tipos"
+   ],
+   "usado_en": []
+  }
+ ]
+}

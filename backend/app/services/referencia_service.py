@@ -12,7 +12,20 @@ from pathlib import Path
 CARPETA = Path(__file__).resolve().parents[1] / "data" / "referencia"
 # Lista fija, que tambien da el orden del panel: en la carpeta puede haber otros
 # JSON que no son temas.
-TEMAS = ("cadenas", "listas", "tuplas", "conjuntos", "diccionarios")
+TEMAS = (
+    "tipos-y-operadores",
+    "cadenas",
+    "listas",
+    "tuplas",
+    "conjuntos",
+    "diccionarios",
+    "funciones-integradas",
+    "control-y-funciones",
+    "iteradores",
+    "errores",
+    "clases",
+    "biblioteca-estandar",
+)
 
 
 class ReferenciaInvalida(ValueError):

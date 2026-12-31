@@ -1,0 +1,1158 @@
+{
+ "tema": {
+  "slug": "funciones-integradas",
+  "titulo": "Funciones integradas",
+  "resumen": "Funciones que Python trae listas, sin `import`. Con unas pocas (`len`, `range`, `enumerate`, `zip`, `sorted`, `sum`, `max`) se resuelve buena parte de los retos."
+ },
+ "grupos": [
+  {
+   "titulo": "Entrada y salida",
+   "entradas": [
+    "print",
+    "input"
+   ]
+  },
+  {
+   "titulo": "Recorrer",
+   "entradas": [
+    "len",
+    "range",
+    "enumerate",
+    "zip",
+    "reversed",
+    "map",
+    "filter",
+    "ejercicio-recorrer"
+   ]
+  },
+  {
+   "titulo": "Ordenar y resumir",
+   "entradas": [
+    "sorted",
+    "min-max",
+    "sum",
+    "any",
+    "all",
+    "ejercicio-resumir"
+   ]
+  },
+  {
+   "titulo": "Números",
+   "entradas": [
+    "abs",
+    "round",
+    "divmod",
+    "pow"
+   ]
+  },
+  {
+   "titulo": "Caracteres y otros",
+   "entradas": [
+    "ord",
+    "chr",
+    "bin-hex",
+    "hasattr",
+    "ejercicio-caracteres",
+    "errores"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "print",
+   "tipo": "funcion",
+   "titulo": "print()",
+   "resumen": "Muestra valores en pantalla, separados por un espacio, y al final salta de línea. `sep` cambia el separador y `end` lo que va al final.",
+   "firma": "print(*valores, sep=' ', end='\\n')",
+   "parametros": [],
+   "devuelve": "`None`: solo muestra. Para usar un resultado después, la función debe hacer `return`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "sep y end",
+     "codigo": "print('a', 'b', 3)\nprint(2026, 12, 31, sep='-')\nprint('cargando', end='... ')\nprint('listo')\nprint(*[1, 2, 3], sep=', ')\n",
+     "salida": "a b 3\n2026-12-31\ncargando... listo\n1, 2, 3\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "input"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "input",
+   "tipo": "funcion",
+   "titulo": "input()",
+   "resumen": "Espera a que la persona escriba una línea y la devuelve **siempre como texto**. Para calcular con ella hay que convertirla con `int()` o `float()`.",
+   "firma": "input([mensaje])",
+   "parametros": [],
+   "devuelve": "Un `str`, sin el salto de línea.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Convertir lo que se escribe",
+     "codigo": "import io, sys\nsys.stdin = io.StringIO('18\\n')  # simula que alguien escribe 18\n\ntexto = input()\nprint(repr(texto), type(texto).__name__)\nedad = int(texto)\nprint(edad + 1)\n",
+     "salida": "'18' str\n19\n"
+    }
+   ],
+   "notas": [
+    "Las dos primeras líneas solo simulan a la persona para que el ejemplo se ejecute solo. En tu programa no hacen falta."
+   ],
+   "ver_tambien": [
+    "print"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "len",
+   "tipo": "funcion",
+   "titulo": "len()",
+   "resumen": "Cuántos elementos tiene una cadena, lista, tupla, conjunto o diccionario.",
+   "firma": "len(coleccion)",
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "desde": "",
+   "costo": "O(1): el tamaño ya está guardado.",
+   "ejemplos": [
+    {
+     "titulo": "Contar elementos",
+     "codigo": "print(len('hola'), len([5, 8]), len({'a': 1}), len(''))\nv = [10, 20, 30]\nprint(v[len(v) - 1], v[-1])\n",
+     "salida": "4 2 1 0\n30 30\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "range"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "range",
+   "tipo": "funcion",
+   "titulo": "range()",
+   "resumen": "Números enteros en orden, desde `inicio` hasta **antes** de `fin`, de `paso` en `paso`. Se usa en `for` para repetir algo o recorrer índices.",
+   "firma": "range(fin)  ·  range(inicio, fin[, paso])",
+   "parametros": [],
+   "devuelve": "Un objeto `range`, que genera los números a medida que se piden.",
+   "desde": "",
+   "costo": "O(1) de memoria, aunque tenga un millón de números.",
+   "ejemplos": [
+    {
+     "titulo": "Inicio, fin y paso",
+     "codigo": "print(list(range(5)))\nprint(list(range(2, 6)))\nprint(list(range(10, 0, -3)))\nfor i in range(3):\n    print('vuelta', i)\n",
+     "salida": "[0, 1, 2, 3, 4]\n[2, 3, 4, 5]\n[10, 7, 4, 1]\nvuelta 0\nvuelta 1\nvuelta 2\n"
+    }
+   ],
+   "notas": [
+    "El `fin` nunca se incluye. Para ir de 1 a 10: `range(1, 11)`."
+   ],
+   "ver_tambien": [
+    "enumerate",
+    "len"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-facil-1",
+     "titulo": "Two Sum (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-medio-1",
+     "titulo": "Factorial y Memoización (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-dificil-1",
+     "titulo": "Factorial y Memoización (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-facil-1",
+     "titulo": "Fibonacci Eficiente (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-facil-1",
+     "titulo": "Ventana Deslizante (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-medio-1",
+     "titulo": "Ventana Deslizante (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-regresion-lineal-medio-1",
+     "titulo": "Regresión Lineal con NumPy (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-medio-1",
+     "titulo": "Detección de Anomalías (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-dificil-1",
+     "titulo": "Detección de Anomalías (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-fizzbuzz-lista",
+     "titulo": "FizzBuzz como lista"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-media-movil",
+     "titulo": "Media móvil"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-generator-sum",
+     "titulo": "Generator expression con sum"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-nested-list-comprehension",
+     "titulo": "Nested list comprehension (matriz)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-climbing-stairs-dp",
+     "titulo": "Climbing Stairs (DP iterativa)"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-product-except-self",
+     "titulo": "Product of Array Except Self (sin división)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "for-loop",
+     "titulo": "For Loop"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-sliding-window-max-sum",
+     "titulo": "Sliding Window Max Sum k=3"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "enumerate",
+   "tipo": "funcion",
+   "titulo": "enumerate()",
+   "resumen": "Recorre una colección dando la posición y el elemento a la vez. Evita escribir `for i in range(len(v))`.",
+   "firma": "enumerate(iterable, start=0)",
+   "parametros": [],
+   "devuelve": "Un iterador de pares `(posición, elemento)`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Posición y elemento",
+     "codigo": "frutas = ['pera', 'uva', 'mango']\nfor i, fruta in enumerate(frutas):\n    print(i, fruta)\nfor numero, fruta in enumerate(frutas, start=1):\n    print(f'{numero}. {fruta}')\n",
+     "salida": "0 pera\n1 uva\n2 mango\n1. pera\n2. uva\n3. mango\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "range",
+    "zip"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-medio-1",
+     "titulo": "Two Sum (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-dificil-1",
+     "titulo": "Two Sum (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-dificil-1",
+     "titulo": "Ventana Deslizante (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-dificil-1",
+     "titulo": "Paréntesis Balanceados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-one-hot-encoding",
+     "titulo": "One-hot encoding"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-enumerate-zip",
+     "titulo": "enumerate sobre zip"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-enumerate-with-start",
+     "titulo": "enumerate con start=1"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-two-sum-hashmap",
+     "titulo": "Two Sum con hashmap"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-two-sum-candidate",
+     "titulo": "Two Sum Candidate"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "zip",
+   "tipo": "funcion",
+   "titulo": "zip()",
+   "resumen": "Empareja varias colecciones por posición. Se detiene al acabarse la más corta. Con `*` hace lo contrario: separa los pares.",
+   "firma": "zip(*iterables, strict=False)",
+   "parametros": [],
+   "devuelve": "Un iterador de tuplas.",
+   "desde": "`strict` existe desde Python 3.10.",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Emparejar y separar",
+     "codigo": "nombres = ['Ana', 'Luis', 'Eva']\nnotas = [4.5, 3.8, 5.0]\nfor nombre, nota in zip(nombres, notas):\n    print(nombre, nota)\nprint(dict(zip(nombres, notas)))\nfilas = [(1, 2), (3, 4), (5, 6)]\nprint(list(zip(*filas)))\n",
+     "salida": "Ana 4.5\nLuis 3.8\nEva 5.0\n{'Ana': 4.5, 'Luis': 3.8, 'Eva': 5.0}\n[(1, 3, 5), (2, 4, 6)]\n"
+    },
+    {
+     "titulo": "Largos distintos",
+     "codigo": "print(list(zip([1, 2, 3], 'ab')))\ntry:\n    list(zip([1, 2, 3], 'ab', strict=True))\nexcept ValueError:\n    print('con strict=True, avisa')\n",
+     "salida": "[(1, 'a'), (2, 'b')]\ncon strict=True, avisa\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "enumerate"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-facil-1",
+     "titulo": "Métricas de Clasificación (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-medio-1",
+     "titulo": "Métricas de Clasificación (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-dificil-1",
+     "titulo": "Métricas de Clasificación (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-matriz-confusion",
+     "titulo": "Matriz de confusión binaria"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-enumerate-zip",
+     "titulo": "enumerate sobre zip"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-dict-comprehension",
+     "titulo": "Dict comprehension desde dos listas"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-zip-star-transpose",
+     "titulo": "Transponer con zip(*)"
+    }
+   ]
+  },
+  {
+   "slug": "reversed",
+   "tipo": "funcion",
+   "titulo": "reversed()",
+   "resumen": "Recorre una secuencia de atrás hacia adelante sin cambiarla ni copiarla.",
+   "firma": "reversed(secuencia)",
+   "parametros": [],
+   "devuelve": "Un iterador. Conviértelo con `list()` si necesitas la lista.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Cuenta atrás",
+     "codigo": "for n in reversed([1, 2, 3]):\n    print(n)\nprint(''.join(reversed('hola')))\n",
+     "salida": "3\n2\n1\naloh\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "sorted",
+    "range"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-dificil-1",
+     "titulo": "Ordenamiento Personalizado (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "map",
+   "tipo": "funcion",
+   "titulo": "map()",
+   "resumen": "Aplica una función a cada elemento. Con una expresión corta suele leerse mejor una comprensión de lista.",
+   "firma": "map(funcion, iterable)",
+   "parametros": [],
+   "devuelve": "Un iterador con los resultados.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Convertir una línea de números",
+     "codigo": "linea = '4 8 15'\nprint(list(map(int, linea.split())))\nprint([int(x) for x in linea.split()])\n",
+     "salida": "[4, 8, 15]\n[4, 8, 15]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "filter"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "filter",
+   "tipo": "funcion",
+   "titulo": "filter()",
+   "resumen": "Deja pasar solo los elementos para los que la función da verdadero.",
+   "firma": "filter(funcion, iterable)",
+   "parametros": [],
+   "devuelve": "Un iterador con los elementos aceptados.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Filtrar",
+     "codigo": "def is_even(n):\n    return n % 2 == 0\n\nprint(list(filter(is_even, range(7))))\nprint([n for n in range(7) if n % 2 == 0])\n",
+     "salida": "[0, 2, 4, 6]\n[0, 2, 4, 6]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "map",
+    "any"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-recorrer",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: respuestas que coinciden",
+   "resumen": "Recibes dos listas del mismo largo: las respuestas correctas y las de un estudiante. Escribe `wrong_questions(correct, given)` que devuelva los números de las preguntas falladas, contando desde 1.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def wrong_questions(correct, given):\n    falladas = []\n    for numero, (bien, dada) in enumerate(zip(correct, given), start=1):\n        if bien != dada:\n            falladas.append(numero)\n    return falladas\n\nprint(wrong_questions(['a', 'c', 'b', 'd'], ['a', 'b', 'b', 'a']))\n",
+     "salida": "[2, 4]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "enumerate",
+    "zip"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "sorted",
+   "tipo": "funcion",
+   "titulo": "sorted()",
+   "resumen": "Devuelve una **lista nueva** ordenada, sin tocar la original. Con `key` se indica por qué ordenar y con `reverse=True` va de mayor a menor.",
+   "firma": "sorted(iterable, key=None, reverse=False)",
+   "parametros": [
+    {
+     "nombre": "key",
+     "explicacion": "Función que recibe un elemento y devuelve el valor por el que se ordena."
+    },
+    {
+     "nombre": "reverse",
+     "explicacion": "`True` para ordenar de mayor a menor."
+    }
+   ],
+   "devuelve": "Una lista nueva.",
+   "desde": "",
+   "costo": "O(n log n)",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar por un criterio",
+     "codigo": "palabras = ['pera', 'uva', 'kiwi']\nprint(sorted(palabras))\nprint(sorted(palabras, key=len))\nprint(sorted([3, 1, 2], reverse=True), sorted('cab'))\n",
+     "salida": "['kiwi', 'pera', 'uva']\n['uva', 'pera', 'kiwi']\n[3, 2, 1] ['a', 'b', 'c']\n"
+    },
+    {
+     "titulo": "Por dos criterios",
+     "codigo": "notas = [('Eva', 4), ('Ana', 5), ('Luis', 4)]\nprint(sorted(notas, key=lambda par: (-par[1], par[0])))\n",
+     "salida": "[('Ana', 5), ('Eva', 4), ('Luis', 4)]\n"
+    }
+   ],
+   "notas": [
+    "Si dos elementos empatan, conservan el orden que traían.",
+    "El signo menos en `-par[1]` ordena ese número de mayor a menor."
+   ],
+   "ver_tambien": [
+    "min-max",
+    "reversed"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-facil-1",
+     "titulo": "Anagramas Normalizados (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-dificil-1",
+     "titulo": "Two Sum (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-facil-1",
+     "titulo": "Ordenamiento Personalizado (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-medio-1",
+     "titulo": "Ordenamiento Personalizado (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-one-hot-encoding",
+     "titulo": "One-hot encoding"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-set-operations",
+     "titulo": "Operaciones de conjuntos"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-sorted-key-lambda",
+     "titulo": "sorted con key=lambda"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    }
+   ]
+  },
+  {
+   "slug": "min-max",
+   "tipo": "funcion",
+   "titulo": "min() y max()",
+   "resumen": "El menor y el mayor de una colección o de varios valores sueltos. `key` cambia el criterio y `default` evita el error si la colección está vacía.",
+   "firma": "max(iterable, key=None, default=...)  ·  max(a, b, ...)",
+   "parametros": [],
+   "devuelve": "El elemento, no el valor de `key`.",
+   "desde": "",
+   "costo": "O(n)",
+   "ejemplos": [
+    {
+     "titulo": "Con key y default",
+     "codigo": "print(min(4, 2, 9), max([4, 2, 9]))\nprint(max(['uva', 'mango', 'kiwi'], key=len))\nventas = {'lun': 30, 'mar': 80, 'mie': 45}\nprint(max(ventas, key=ventas.get))\nprint(max([], default=0))\n",
+     "salida": "2 9\nmango\nmar\n0\n"
+    }
+   ],
+   "notas": [
+    "Si hay empate devuelve el primero que encuentra."
+   ],
+   "ver_tambien": [
+    "sorted",
+    "sum"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-dificil-1",
+     "titulo": "Factorial y Memoización (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-facil-1",
+     "titulo": "Ventana Deslizante (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-normalizacion-minmax",
+     "titulo": "Normalización min-max"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-max-key-len",
+     "titulo": "max con key=len"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-kadane-max-subarray",
+     "titulo": "Kadane: máxima suma de subarreglo"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-merge-intervals-count",
+     "titulo": "Merge Intervals Count"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-sliding-window-max-sum",
+     "titulo": "Sliding Window Max Sum k=3"
+    }
+   ]
+  },
+  {
+   "slug": "sum",
+   "tipo": "funcion",
+   "titulo": "sum()",
+   "resumen": "Suma los números de una colección. Con una expresión adentro, suma o cuenta lo que cumple una condición.",
+   "firma": "sum(iterable, start=0)",
+   "parametros": [],
+   "devuelve": "La suma; `start` si la colección está vacía.",
+   "desde": "",
+   "costo": "O(n)",
+   "ejemplos": [
+    {
+     "titulo": "Sumar y contar",
+     "codigo": "precios = [1200, 800, 500]\nprint(sum(precios), sum(precios) / len(precios))\nprint(sum(p for p in precios if p > 600))\nprint(sum(1 for p in precios if p > 600))\nprint(sum([], 10))\n",
+     "salida": "2500 833.3333333333334\n2000\n2\n10\n"
+    }
+   ],
+   "notas": [
+    "Para unir textos no sirve: usa `''.join(lista)`."
+   ],
+   "ver_tambien": [
+    "min-max",
+    "any"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-facil-1",
+     "titulo": "Ventana Deslizante (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-medio-1",
+     "titulo": "Ventana Deslizante (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-facil-1",
+     "titulo": "Métricas de Clasificación (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-medio-1",
+     "titulo": "Métricas de Clasificación (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-media-movil",
+     "titulo": "Media móvil"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-generator-sum",
+     "titulo": "Generator expression con sum"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-args-kwargs",
+     "titulo": "*args y **kwargs"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-sliding-window-max-sum",
+     "titulo": "Sliding Window Max Sum k=3"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "any",
+   "tipo": "funcion",
+   "titulo": "any()",
+   "resumen": "`True` si **al menos uno** es verdadero. Se detiene en el primero que encuentra.",
+   "firma": "any(iterable)",
+   "parametros": [],
+   "devuelve": "`True` o `False`. De una colección vacía, `False`.",
+   "desde": "",
+   "costo": "O(n) en el peor caso.",
+   "ejemplos": [
+    {
+     "titulo": "¿Hay algún dígito?",
+     "codigo": "clave = 'gato7'\nprint(any(c.isdigit() for c in clave))\nprint(any([]))\n",
+     "salida": "True\nFalse\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "all"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-validador-password",
+     "titulo": "Validador de contraseña"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-any-all-generators",
+     "titulo": "any y all con generadores"
+    }
+   ]
+  },
+  {
+   "slug": "all",
+   "tipo": "funcion",
+   "titulo": "all()",
+   "resumen": "`True` si **todos** son verdaderos. Se detiene en el primero que falla.",
+   "firma": "all(iterable)",
+   "parametros": [],
+   "devuelve": "`True` o `False`. De una colección vacía, `True`: ningún elemento falla.",
+   "desde": "",
+   "costo": "O(n) en el peor caso.",
+   "ejemplos": [
+    {
+     "titulo": "¿Está ordenada?",
+     "codigo": "v = [1, 3, 3, 8]\nprint(all(a <= b for a, b in zip(v, v[1:])))\nprint(all(n > 2 for n in v))\nprint(all([]))\n",
+     "salida": "True\nFalse\nTrue\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "any",
+    "zip"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-any-all-generators",
+     "titulo": "any y all con generadores"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-resumir",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: el mejor promedio",
+   "resumen": "Con un diccionario `{nombre: [notas]}`, escribe `best_student(grades)` que devuelva el nombre con mayor promedio. Si hay empate, gana el primero en orden alfabético.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def best_student(grades):\n    def average(name):\n        return sum(grades[name]) / len(grades[name])\n\n    return max(sorted(grades), key=average)\n\nprint(best_student({'Luis': [4, 5], 'Eva': [3, 5], 'Ana': [5, 4]}))\n",
+     "salida": "Ana\n"
+    }
+   ],
+   "notas": [
+    "Se ordena antes para que, con el mismo promedio, `max` encuentre primero a Ana."
+   ],
+   "ver_tambien": [
+    "min-max",
+    "sorted"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "abs",
+   "tipo": "funcion",
+   "titulo": "abs()",
+   "resumen": "El valor sin signo. Sirve para medir la distancia entre dos números.",
+   "firma": "abs(x)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Distancia",
+     "codigo": "print(abs(-7), abs(3 - 10))\ntemperaturas = [18, 25, 21]\nprint(min(temperaturas, key=lambda t: abs(t - 22)))\n",
+     "salida": "7 7\n21\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "round"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-anomalias-medio-1",
+     "titulo": "Detección de Anomalías (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "round",
+   "tipo": "funcion",
+   "titulo": "round()",
+   "resumen": "Redondea a los decimales pedidos; sin ellos, al entero más cercano.",
+   "firma": "round(x[, decimales])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Redondear",
+     "codigo": "print(round(2.71828, 3), round(9.7))\nprint(round(1234, -2))\n",
+     "salida": "2.718 10\n1200\n"
+    }
+   ],
+   "notas": [
+    "Si está justo en la mitad, va al par más cercano: `round(2.5)` es 2."
+   ],
+   "ver_tambien": [
+    "abs",
+    "divmod"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-facil-1",
+     "titulo": "Train/Test Split (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-medio-1",
+     "titulo": "Train/Test Split (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "divmod",
+   "tipo": "funcion",
+   "titulo": "divmod()",
+   "resumen": "La división entera y el resto en un solo paso.",
+   "firma": "divmod(a, b)",
+   "parametros": [],
+   "devuelve": "La tupla `(a // b, a % b)`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Segundos a minutos",
+     "codigo": "minutos, segundos = divmod(200, 60)\nprint(minutos, segundos)\nprint(f'{minutos}:{segundos:02d}')\n",
+     "salida": "3 20\n3:20\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "round",
+    "pow"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-divmod-builtin",
+     "titulo": "divmod retorna (cociente, residuo)"
+    }
+   ]
+  },
+  {
+   "slug": "pow",
+   "tipo": "funcion",
+   "titulo": "pow()",
+   "resumen": "Potencia. Con un tercer número devuelve el resto de la división, y lo hace rápido aunque la potencia sea enorme.",
+   "firma": "pow(base, exponente[, modulo])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Potencia y resto",
+     "codigo": "print(pow(2, 10))\nprint(pow(7, 1000, 13))\n",
+     "salida": "1024\n9\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "divmod"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ord",
+   "tipo": "funcion",
+   "titulo": "ord()",
+   "resumen": "El número que identifica a un carácter. Las letras seguidas tienen números seguidos.",
+   "firma": "ord(caracter)",
+   "parametros": [],
+   "devuelve": "Un `int`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Posición en el abecedario",
+     "codigo": "print(ord('a'), ord('b'), ord('A'))\nprint(ord('d') - ord('a') + 1)\n",
+     "salida": "97 98 65\n4\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "chr"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "chr",
+   "tipo": "funcion",
+   "titulo": "chr()",
+   "resumen": "Lo contrario de `ord`: el carácter que corresponde a un número.",
+   "firma": "chr(numero)",
+   "parametros": [],
+   "devuelve": "Un `str` de un carácter.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Correr una letra",
+     "codigo": "print(chr(97), chr(65))\ndef shift_letter(letter, steps):\n    return chr((ord(letter) - ord('a') + steps) % 26 + ord('a'))\n\nprint(shift_letter('a', 3), shift_letter('y', 3))\n",
+     "salida": "a A\nd b\n"
+    }
+   ],
+   "notas": [
+    "El `% 26` hace que después de la z se vuelva a la a."
+   ],
+   "ver_tambien": [
+    "ord"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "bin-hex",
+   "tipo": "funcion",
+   "titulo": "bin() y hex()",
+   "resumen": "Escriben un entero en binario o en hexadecimal, como texto. `int(texto, base)` hace el camino contrario.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "Un `str` que empieza por `0b` o `0x`.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Ida y vuelta",
+     "codigo": "print(bin(10), hex(255))\nprint(f'{10:b}', f'{10:08b}')\nprint(int('1010', 2), int('ff', 16))\nprint(bin(13).count('1'))\n",
+     "salida": "0b1010 0xff\n1010 00001010\n10 255\n3\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "ord"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "hasattr",
+   "tipo": "funcion",
+   "titulo": "hasattr() y getattr()",
+   "resumen": "`hasattr` dice si un objeto tiene un atributo o método con ese nombre. `getattr` lo devuelve, o el valor por defecto si no existe.",
+   "firma": "hasattr(objeto, nombre)  ·  getattr(objeto, nombre[, defecto])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Preguntar antes de usar",
+     "codigo": "print(hasattr([], 'append'), hasattr((), 'append'))\nprint(getattr('hola', 'upper')())\nprint(getattr(5, 'color', 'sin color'))\n",
+     "salida": "True False\nHOLA\nsin color\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "map"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-caracteres",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: cifrado César",
+   "resumen": "Escribe `encrypt(text, steps)`: cada letra minúscula avanza `steps` puestos en el abecedario (después de la z vuelve la a) y lo demás queda igual.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def encrypt(text, steps):\n    salida = ''\n    for c in text:\n        if 'a' <= c <= 'z':\n            c = chr((ord(c) - ord('a') + steps) % 26 + ord('a'))\n        salida += c\n    return salida\n\nprint(encrypt('hola, zoe', 3))\nprint(encrypt(encrypt('hola, zoe', 3), -3))\n",
+     "salida": "krod, crh\nhola, zoe\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "ord",
+    "chr"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes con funciones integradas",
+   "resumen": "Usar un nombre integrado como variable, esperar que `sorted` cambie la lista y recorrer dos veces un `map` o un `zip`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "No tapes los nombres integrados",
+     "codigo": "sum = 10\ntry:\n    sum([1, 2])\nexcept TypeError as error:\n    print('TypeError:', error)\ndel sum\nprint(sum([1, 2]))\n",
+     "salida": "TypeError: 'int' object is not callable\n3\n"
+    },
+    {
+     "titulo": "Un iterador se gasta",
+     "codigo": "pares = zip([1, 2], 'ab')\nprint(list(pares))\nprint(list(pares))\n",
+     "salida": "[(1, 'a'), (2, 'b')]\n[]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "zip",
+    "sorted"
+   ],
+   "usado_en": []
+  }
+ ]
+}

@@ -1,0 +1,1054 @@
+{
+ "tema": {
+  "slug": "control-y-funciones",
+  "titulo": "Control de flujo y funciones",
+  "resumen": "Cómo decide un programa qué hacer (`if`, `match`), cómo repite (`for`, `while`) y cómo se empaqueta un trabajo con nombre para usarlo muchas veces (`def`). Python agrupa las instrucciones por su **sangría**: lo que está más adentro pertenece a la línea de arriba que termina en `:`."
+ },
+ "grupos": [
+  {
+   "titulo": "Decidir",
+   "entradas": [
+    "if",
+    "condicional",
+    "match"
+   ]
+  },
+  {
+   "titulo": "Repetir",
+   "entradas": [
+    "for",
+    "while",
+    "break-continue",
+    "for-else",
+    "walrus",
+    "pass",
+    "ejercicio-bucles"
+   ]
+  },
+  {
+   "titulo": "Escribir funciones",
+   "entradas": [
+    "def",
+    "varios-valores",
+    "parametros-defecto",
+    "args-kwargs",
+    "solo-nombre",
+    "alcance",
+    "docstring",
+    "ejercicio-funciones"
+   ]
+  },
+  {
+   "titulo": "Funciones como valores",
+   "entradas": [
+    "lambda",
+    "orden-superior",
+    "closure",
+    "decoradores"
+   ]
+  },
+  {
+   "titulo": "Recursión y asincronía",
+   "entradas": [
+    "recursion",
+    "async",
+    "ejercicio-recursion",
+    "errores"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "if",
+   "tipo": "concepto",
+   "titulo": "if, elif, else",
+   "resumen": "Ejecuta un bloque solo si se cumple una condición. Python prueba las condiciones de arriba hacia abajo y entra en la **primera** que se cumple; `else` recoge todo lo demás.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "De la más exigente a la menos",
+     "codigo": "def describe_grade(grade):\n    if grade >= 4.5:\n        return 'excelente'\n    elif grade >= 3:\n        return 'aprobado'\n    else:\n        return 'reprobado'\n\nfor nota in [4.8, 3.2, 1.5]:\n    print(nota, describe_grade(nota))\n",
+     "salida": "4.8 excelente\n3.2 aprobado\n1.5 reprobado\n"
+    }
+   ],
+   "notas": [
+    "Si `grade >= 3` fuera primero, el 4.8 saldría como «aprobado»."
+   ],
+   "ver_tambien": [
+    "condicional",
+    "match"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "condicional",
+   "tipo": "concepto",
+   "titulo": "Expresión condicional: a if c else b",
+   "resumen": "Un `if` en una sola línea que **da un valor**. Útil para elegir entre dos opciones cortas.",
+   "firma": "valor_si if condicion else valor_no",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Elegir un valor",
+     "codigo": "edad = 20\nprint('mayor' if edad >= 18 else 'menor')\nfor n in [1, 3]:\n    print(n, 'punto' if n == 1 else 'puntos')\n",
+     "salida": "mayor\n1 punto\n3 puntos\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "if"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-rotacion-facil-1",
+     "titulo": "Rotación de Arreglo (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-facil-1",
+     "titulo": "Factorial y Memoización (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-medio-1",
+     "titulo": "Fibonacci Eficiente (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-dificil-1",
+     "titulo": "Fibonacci Eficiente (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-dificil-1",
+     "titulo": "Ventana Deslizante (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-stack-parentesis-dificil-1",
+     "titulo": "Paréntesis Balanceados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-medio-1",
+     "titulo": "Métricas de Clasificación (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-dificil-1",
+     "titulo": "Métricas de Clasificación (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-ternary-expression",
+     "titulo": "Operador ternario"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-recursion-factorial",
+     "titulo": "Recursión: factorial"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "match",
+   "tipo": "concepto",
+   "titulo": "match y case",
+   "resumen": "Compara un valor con varios patrones y ejecuta el primero que encaja. Va más allá de comparar: también separa las partes de una lista o tupla. `case _` recoge lo que no encajó.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "Python 3.10.",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Interpretar órdenes",
+     "codigo": "def run(command):\n    match command.split():\n        case ['salir' | 'fin']:\n            return 'adios'\n        case ['mover', x, y]:\n            return f'voy a {x}, {y}'\n        case _:\n            return 'no entiendo'\n\nprint(run('mover 3 4'))\nprint(run('fin'), '/', run('saltar'))\n",
+     "salida": "voy a 3, 4\nadios / no entiendo\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "if"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "for",
+   "tipo": "concepto",
+   "titulo": "for",
+   "resumen": "Toma los elementos de una colección uno por uno y ejecuta el bloque con cada uno. Es el bucle habitual cuando ya existe algo que recorrer.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Recorrer lista, texto y diccionario",
+     "codigo": "total = 0\nfor n in [4, 8, 15]:\n    total += n\nprint(total)\nfor letra in 'sol':\n    print(letra)\nfor clave, valor in {'a': 1, 'b': 2}.items():\n    print(clave, valor)\n",
+     "salida": "27\ns\no\nl\na 1\nb 2\n"
+    },
+    {
+     "titulo": "Un bucle dentro de otro",
+     "codigo": "for fila in range(1, 4):\n    for columna in range(1, 4):\n        print(fila * columna, end=' ')\n    print()\n",
+     "salida": "1 2 3 \n2 4 6 \n3 6 9 \n"
+    }
+   ],
+   "notas": [
+    "No agregues ni quites elementos de la misma lista que estás recorriendo: se salta alguno. Recorre una copia o crea otra lista."
+   ],
+   "ver_tambien": [
+    "while",
+    "break-continue"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-facil-1",
+     "titulo": "Two Sum (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-two-sum-dificil-1",
+     "titulo": "Two Sum (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-dificil-1",
+     "titulo": "Métricas de Clasificación (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "while",
+   "tipo": "concepto",
+   "titulo": "while",
+   "resumen": "Repite el bloque **mientras** la condición sea verdadera. Se usa cuando no sabes de antemano cuántas vueltas harán falta. Algo dentro del bloque debe acercarse al final, o el bucle no termina.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Cuántas veces se puede dividir",
+     "codigo": "n = 40\nveces = 0\nwhile n % 2 == 0:\n    n = n // 2\n    veces += 1\nprint(veces, n)\n",
+     "salida": "3 5\n"
+    },
+    {
+     "titulo": "Dos punteros",
+     "codigo": "def is_palindrome(text):\n    i, j = 0, len(text) - 1\n    while i < j:\n        if text[i] != text[j]:\n            return False\n        i += 1\n        j -= 1\n    return True\n\nprint(is_palindrome('reconocer'), is_palindrome('casa'))\n",
+     "salida": "True False\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "for",
+    "break-continue"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-medio-1",
+     "titulo": "Palíndromo Robusto (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-dificil-1",
+     "titulo": "Palíndromo Robusto (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-arrays-rotacion-medio-1",
+     "titulo": "Rotación de Arreglo (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-facil-1",
+     "titulo": "Búsqueda Binaria (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-medio-1",
+     "titulo": "Búsqueda Binaria (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-search-binary-dificil-1",
+     "titulo": "Búsqueda Binaria (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-dificil-1",
+     "titulo": "Ventana Deslizante (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-dificil-1",
+     "titulo": "Simulador de Cola (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-walrus-while",
+     "titulo": "Operador morsa en while"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-reverse-linked-iterative",
+     "titulo": "Suma de dígitos iterativa"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-binary-search",
+     "titulo": "Búsqueda binaria"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-reverse-two-pointers",
+     "titulo": "Invertir string in-place con dos punteros"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-merge-two-sorted",
+     "titulo": "Merge de dos listas ordenadas"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-gcd-euclid",
+     "titulo": "MCD con el algoritmo de Euclides"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "interview-binary-search-mid-value",
+     "titulo": "Binary Search Mid Value"
+    }
+   ]
+  },
+  {
+   "slug": "break-continue",
+   "tipo": "concepto",
+   "titulo": "break y continue",
+   "resumen": "`break` sale del bucle por completo. `continue` abandona solo esta vuelta y pasa a la siguiente. Los dos afectan al bucle más cercano.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Saltar y parar",
+     "codigo": "for n in [3, -1, 7, 0, 9]:\n    if n < 0:\n        continue\n    if n == 0:\n        break\n    print(n)\n",
+     "salida": "3\n7\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "for",
+    "for-else"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "for-else",
+   "tipo": "concepto",
+   "titulo": "else después de un bucle",
+   "resumen": "El `else` de un `for` o `while` se ejecuta si el bucle terminó **sin** `break`. Sirve para decir «lo busqué todo y no estaba».",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "¿Es primo?",
+     "codigo": "for n in [7, 9]:\n    for d in range(2, n):\n        if n % d == 0:\n            print(n, 'se divide entre', d)\n            break\n    else:\n        print(n, 'es primo')\n",
+     "salida": "7 es primo\n9 se divide entre 3\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "break-continue"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "walrus",
+   "tipo": "concepto",
+   "titulo": "Asignar dentro de una expresión: :=",
+   "resumen": "`nombre := valor` guarda el valor y además lo usa ahí mismo. Evita calcular dos veces lo mismo en una condición.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "Python 3.8.",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Guardar y preguntar a la vez",
+     "codigo": "texto = 'programar'\nif (largo := len(texto)) > 5:\n    print('sobran', largo - 5)\n",
+     "salida": "sobran 4\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "while"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "pass",
+   "tipo": "concepto",
+   "titulo": "pass: un bloque vacío",
+   "resumen": "No hace nada. Se escribe donde Python exige un bloque y todavía no tienes qué poner.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Función por escribir",
+     "codigo": "def send_email():\n    pass\n\nprint(send_email())\n",
+     "salida": "None\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-bucles",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: la secuencia de Collatz",
+   "resumen": "Parte de un entero positivo. Si es par, divídelo entre 2; si es impar, multiplícalo por 3 y suma 1. Repite hasta llegar a 1. Escribe `collatz(n)` que devuelva la lista de números por los que pasa.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def collatz(n):\n    pasos = [n]\n    while n != 1:\n        n = n // 2 if n % 2 == 0 else 3 * n + 1\n        pasos.append(n)\n    return pasos\n\nprint(collatz(6))\n",
+     "salida": "[6, 3, 10, 5, 16, 8, 4, 2, 1]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "while",
+    "condicional"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "def",
+   "tipo": "concepto",
+   "titulo": "def y return",
+   "resumen": "`def` da nombre a un trabajo; los **parámetros** son los datos que recibe. `return` entrega el resultado y termina la función en ese punto. Sin `return`, la función devuelve `None`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Recibir, calcular y devolver",
+     "codigo": "def rectangle_area(width, height):\n    return width * height\n\narea = rectangle_area(3, 4)\nprint(area + 1)\n",
+     "salida": "13\n"
+    },
+    {
+     "titulo": "return no es print",
+     "codigo": "def show_double(n):\n    print(n * 2)\n\ndef get_double(n):\n    return n * 2\n\na = show_double(5)\nb = get_double(5)\nprint(a, b)\n",
+     "salida": "10\nNone 10\n"
+    }
+   ],
+   "notas": [
+    "En los retos se pide **devolver** el resultado con `return`. Si solo lo muestras con `print`, la función devuelve `None`."
+   ],
+   "ver_tambien": [
+    "parametros-defecto",
+    "varios-valores",
+    "docstring"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "varios-valores",
+   "tipo": "concepto",
+   "titulo": "Devolver varios valores",
+   "resumen": "Separados por comas, viajan en una tupla que se puede desempaquetar al recibirla.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Mínimo y máximo",
+     "codigo": "def get_range(numbers):\n    return min(numbers), max(numbers)\n\nmenor, mayor = get_range([4, 9, 1])\nprint(menor, mayor)\nprint(get_range([5, 5]))\n",
+     "salida": "1 9\n(5, 5)\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "parametros-defecto",
+   "tipo": "concepto",
+   "titulo": "Parámetros con valor por defecto",
+   "resumen": "Si no se pasa ese dato, se usa el que está en la definición. Al llamar puedes escribir el nombre del parámetro, y así no depende del orden.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Valores por defecto y nombres",
+     "codigo": "def greet(name, greeting='Hola', end='!'):\n    return greeting + ', ' + name + end\n\nprint(greet('Ana'))\nprint(greet('Luis', 'Buenas'))\nprint(greet('Eva', end='.'))\n",
+     "salida": "Hola, Ana!\nBuenas, Luis!\nHola, Eva.\n"
+    },
+    {
+     "titulo": "La trampa de la lista por defecto",
+     "codigo": "def add_bad(x, items=[]):\n    items.append(x)\n    return items\n\ndef add_good(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nprint(add_bad(1), add_bad(2))\nprint(add_good(1), add_good(2))\n",
+     "salida": "[1, 2] [1, 2]\n[1] [2]\n"
+    }
+   ],
+   "notas": [
+    "El valor por defecto se crea **una sola vez**, al definir la función. Por eso la lista de `add_bad` se comparte entre llamadas."
+   ],
+   "ver_tambien": [
+    "def",
+    "args-kwargs"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-facil-1",
+     "titulo": "Cuenta Bancaria OOP (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-medio-1",
+     "titulo": "Cuenta Bancaria OOP (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-oop-bank-account-dificil-1",
+     "titulo": "Cuenta Bancaria OOP (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "default-arguments",
+     "titulo": "Default Arguments"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-1-cli-ventas",
+     "titulo": "CLI de gestión de ventas"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-3-diagnostico-ml",
+     "titulo": "Diagnóstico asistido: clasificador de tumores end-to-end"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-4-mlp-desde-cero",
+     "titulo": "Red neuronal desde cero: tu propia mini-librería de deep learning"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "args-kwargs",
+   "tipo": "concepto",
+   "titulo": "Cantidad libre de argumentos: *args y **kwargs",
+   "resumen": "`*args` reúne en una tupla los argumentos sueltos que lleguen. `**kwargs` reúne en un diccionario los que lleguen con nombre. Al **llamar**, los asteriscos hacen lo contrario: reparten una lista o un diccionario.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Reunir y repartir",
+     "codigo": "def describe(*args, **kwargs):\n    print(args, kwargs)\n\ndescribe(1, 2, color='rojo')\ndatos = [3, 4]\nopciones = {'color': 'azul'}\ndescribe(*datos, **opciones)\nprint(max(*datos))\n",
+     "salida": "(1, 2) {'color': 'rojo'}\n(3, 4) {'color': 'azul'}\n4\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "parametros-defecto",
+    "solo-nombre"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-args-kwargs",
+     "titulo": "*args y **kwargs"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-context-manager-class",
+     "titulo": "Context manager con __enter__/__exit__"
+    }
+   ]
+  },
+  {
+   "slug": "solo-nombre",
+   "tipo": "concepto",
+   "titulo": "Obligar a escribir el nombre",
+   "resumen": "Lo que va después de un `*` suelto solo se puede pasar por nombre. Hace más claras las llamadas con opciones.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Un * en los parámetros",
+     "codigo": "def make_password(word, *, upper=False):\n    return word.upper() if upper else word\n\nprint(make_password('gato', upper=True))\ntry:\n    make_password('gato', True)\nexcept TypeError:\n    print('hay que escribir upper=True')\n",
+     "salida": "GATO\nhay que escribir upper=True\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "args-kwargs"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "alcance",
+   "tipo": "concepto",
+   "titulo": "Variables locales y globales",
+   "resumen": "Una variable creada dentro de una función solo existe ahí. Desde dentro se pueden **leer** las de fuera, pero asignar crea una local. Lo más claro es recibir por parámetro y devolver con `return`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "La de dentro no cambia la de fuera",
+     "codigo": "total = 10\n\ndef compute():\n    total = 5\n    return total\n\nprint(compute(), total)\n",
+     "salida": "5 10\n"
+    },
+    {
+     "titulo": "Leer y luego asignar falla",
+     "codigo": "contador = 0\n\ndef increase():\n    contador += 1\n\ntry:\n    increase()\nexcept UnboundLocalError:\n    print('contador es local y aun no tiene valor')\n",
+     "salida": "contador es local y aun no tiene valor\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def",
+    "closure"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "docstring",
+   "tipo": "concepto",
+   "titulo": "Documentar: docstring y anotaciones",
+   "resumen": "El texto entre comillas triples bajo el `def` explica qué hace la función. Las anotaciones (`text: str`, `-> int`) dicen qué tipos se esperan; Python no las comprueba, pero ayudan a quien lee y al editor.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Función documentada",
+     "codigo": "def count_vowels(text: str) -> int:\n    \"\"\"Cuenta las vocales sin tilde de un texto.\"\"\"\n    return sum(1 for c in text.lower() if c in 'aeiou')\n\nprint(count_vowels('Programar'))\nprint(count_vowels.__doc__)\n",
+     "salida": "3\nCuenta las vocales sin tilde de un texto.\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-funciones",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: precio con descuento",
+   "resumen": "Escribe `final_price(price, discount=0, *, tax=19)`: aplica primero el porcentaje de descuento, luego suma el impuesto y redondea a 2 decimales. Pruébala con 1000, con 10 % de descuento y con `tax=0`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def final_price(price, discount=0, *, tax=19):\n    con_descuento = price * (100 - discount) / 100\n    return round(con_descuento * (100 + tax) / 100, 2)\n\nprint(final_price(1000))\nprint(final_price(1000, 10))\nprint(final_price(1000, 10, tax=0))\n",
+     "salida": "1190.0\n1071.0\n900.0\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "parametros-defecto",
+    "solo-nombre"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "lambda",
+   "tipo": "concepto",
+   "titulo": "lambda: función de una línea",
+   "resumen": "Una función sin nombre con una sola expresión, que es lo que devuelve. Se usa sobre todo como `key` de `sorted`, `min` o `max`. Si necesita más de una línea, escribe un `def`.",
+   "firma": "lambda parametros: expresion",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar por el segundo dato",
+     "codigo": "productos = [('pan', 3000), ('sal', 1200), ('cafe', 9000)]\nprint(sorted(productos, key=lambda p: p[1]))\nprint(max(productos, key=lambda p: p[1])[0])\n",
+     "salida": "[('sal', 1200), ('pan', 3000), ('cafe', 9000)]\ncafe\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def",
+    "orden-superior"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-facil-1",
+     "titulo": "Ordenamiento Personalizado (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-medio-1",
+     "titulo": "Ordenamiento Personalizado (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sorting-custom-dificil-1",
+     "titulo": "Ordenamiento Personalizado (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-medio-1",
+     "titulo": "KNN desde Cero (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-sorted-key-lambda",
+     "titulo": "sorted con key=lambda"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-pandas-apply-row-derived",
+     "titulo": "apply sobre columna"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-single-number-xor",
+     "titulo": "El número único con XOR"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "lambda-function",
+     "titulo": "Lambda Function"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "orden-superior",
+   "tipo": "concepto",
+   "titulo": "Pasar una función a otra",
+   "resumen": "Una función es un valor: se puede guardar en una variable o diccionario y pasar como argumento. Se escribe **sin paréntesis**, porque con ellos la estarías llamando.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Elegir la operación",
+     "codigo": "def add(a, b):\n    return a + b\n\ndef multiply(a, b):\n    return a * b\n\noperaciones = {'+': add, '*': multiply}\nprint(operaciones['+'](3, 4), operaciones['*'](3, 4))\n\ndef apply_twice(func, x):\n    return func(func(x))\n\nprint(apply_twice(str.upper, 'eco'), apply_twice(lambda n: n * 3, 2))\n",
+     "salida": "7 12\nECO 18\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "lambda",
+    "closure"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "closure",
+   "tipo": "concepto",
+   "titulo": "Funciones que recuerdan (closures)",
+   "resumen": "Una función definida dentro de otra puede usar las variables de la de afuera, incluso después de que esa terminó. `nonlocal` permite además cambiarlas.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Fabricar funciones",
+     "codigo": "def make_multiplier(factor):\n    def multiply(n):\n        return n * factor\n    return multiply\n\ntriple = make_multiplier(3)\nprint(triple(5), triple(10))\n",
+     "salida": "15 30\n"
+    },
+    {
+     "titulo": "Un contador con nonlocal",
+     "codigo": "def make_counter():\n    cuenta = 0\n    def next_number():\n        nonlocal cuenta\n        cuenta += 1\n        return cuenta\n    return next_number\n\nsiguiente = make_counter()\nprint(siguiente(), siguiente(), siguiente())\n",
+     "salida": "1 2 3\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "alcance",
+    "decoradores"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "decoradores",
+   "tipo": "concepto",
+   "titulo": "Decoradores: @nombre",
+   "resumen": "Un decorador recibe una función y devuelve otra que la envuelve, para agregar algo antes o después sin tocar su código. `@log` sobre un `def` equivale a `add = log(add)`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Avisar cada llamada",
+     "codigo": "from functools import wraps\n\ndef log(func):\n    @wraps(func)\n    def wrapper(*args):\n        resultado = func(*args)\n        print(f'{func.__name__}{args} -> {resultado}')\n        return resultado\n    return wrapper\n\n@log\ndef add(a, b):\n    return a + b\n\nadd(2, 3)\nprint(add.__name__)\n",
+     "salida": "add(2, 3) -> 5\nadd\n"
+    }
+   ],
+   "notas": [
+    "`@wraps(func)` conserva el nombre y la documentación de la función original."
+   ],
+   "ver_tambien": [
+    "closure",
+    "args-kwargs"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-medio-1",
+     "titulo": "Fibonacci Eficiente (medium)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-property-decorator",
+     "titulo": "@property como atributo computado"
+    }
+   ]
+  },
+  {
+   "slug": "recursion",
+   "tipo": "concepto",
+   "titulo": "Recursión",
+   "resumen": "Una función que se llama a sí misma con un problema más pequeño. Necesita un **caso base** que responda sin volver a llamarse; sin él, Python se detiene con `RecursionError`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Factorial y lista anidada",
+     "codigo": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\ndef deep_sum(items):\n    total = 0\n    for x in items:\n        total += deep_sum(x) if isinstance(x, list) else x\n    return total\n\nprint(factorial(5))\nprint(deep_sum([1, [2, [3, 4]], 5]))\n",
+     "salida": "120\n15\n"
+    }
+   ],
+   "notas": [
+    "Python permite unas 1000 llamadas anidadas. Para recorridos muy largos, usa un bucle."
+   ],
+   "ver_tambien": [
+    "def"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-factorial-facil-1",
+     "titulo": "Factorial y Memoización (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-medio-1",
+     "titulo": "Fibonacci Eficiente (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-dificil-1",
+     "titulo": "Fibonacci Eficiente (hard)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-recursion-factorial",
+     "titulo": "Recursión: factorial"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-fibonacci-memo",
+     "titulo": "Fibonacci con memoización"
+    }
+   ]
+  },
+  {
+   "slug": "async",
+   "tipo": "concepto",
+   "titulo": "async y await",
+   "resumen": "Una función `async def` puede hacer una pausa con `await` mientras espera (una respuesta de red, por ejemplo) y dejar que otras avancen. `asyncio.gather` lanza varias a la vez y devuelve los resultados en el orden en que las pediste.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Dos esperas a la vez",
+     "codigo": "import asyncio\n\nasync def fetch(name, seconds):\n    await asyncio.sleep(seconds)\n    print('llega', name)\n    return name.upper()\n\nasync def main():\n    return await asyncio.gather(fetch('lento', 0.05), fetch('rapido', 0.01))\n\nprint(await main())\n",
+     "salida": "llega rapido\nllega lento\n['LENTO', 'RAPIDO']\n"
+    }
+   ],
+   "notas": [
+    "Llamar a una función `async` sin `await` no la ejecuta: solo la deja preparada, a la espera de un `await`.",
+    "`await main()` fuera de una función sirve en el editor de PyCode. En un archivo `.py` de tu computador escribe `asyncio.run(main())`."
+   ],
+   "ver_tambien": [
+    "def"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-recursion",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: potencia rápida",
+   "resumen": "Escribe `power(base, exp)` con recursión, para `exp` entero de 0 en adelante. Aprovecha que `b**8` es `(b**4)**2`: si el exponente es par, calcula la mitad una sola vez.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(log n) multiplicaciones, en vez de n.",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def power(base, exp):\n    if exp == 0:\n        return 1\n    mitad = power(base, exp // 2)\n    if exp % 2 == 0:\n        return mitad * mitad\n    return mitad * mitad * base\n\nprint(power(2, 10), power(3, 5), power(7, 0))\n",
+     "salida": "1024 243 1\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "recursion"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes con funciones y bucles",
+   "resumen": "Olvidar el `return`, poner el `return` dentro del bucle antes de tiempo y no avanzar la variable del `while`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "El return dentro del bucle corta todo",
+     "codigo": "def sum_bad(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n        return total\n\ndef sum_good(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total\n\nprint(sum_bad([1, 2, 3]), sum_good([1, 2, 3]))\n",
+     "salida": "1 6\n"
+    },
+    {
+     "titulo": "Quitar elementos mientras se recorre",
+     "codigo": "v = [2, 4, 5, 6]\nfor n in v:\n    if n % 2 == 0:\n        v.remove(n)\nprint(v)\nprint([n for n in [2, 4, 5, 6] if n % 2 != 0])\n",
+     "salida": "[4, 5]\n[5]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "def",
+    "for"
+   ],
+   "usado_en": []
+  }
+ ]
+}

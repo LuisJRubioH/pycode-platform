@@ -38,6 +38,7 @@ export const TIPOS: Record<string, string> = {
   relacionado: 'Relacionado',
   patron: 'Patrón',
   error: 'Errores',
+  ejercicio: 'Ejercicio',
 }
 
 export const rutaEntrada = (tema: string, slug: string) => `/referencia/${tema}/${slug}`

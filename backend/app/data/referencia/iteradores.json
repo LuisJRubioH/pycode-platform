@@ -1,0 +1,476 @@
+{
+ "tema": {
+  "slug": "iteradores",
+  "titulo": "Iteradores y generadores",
+  "resumen": "Un **iterable** es algo que se puede recorrer con `for` (una lista, un texto, un archivo). Un **iterador** es quien hace el recorrido: entrega un elemento cada vez y recuerda por dónde va. Los **generadores** son la forma más corta de crear uno, y permiten trabajar con datos muy grandes sin guardarlos todos en memoria."
+ },
+ "grupos": [
+  {
+   "titulo": "Cómo funciona un recorrido",
+   "entradas": [
+    "iterable-iterador",
+    "iter",
+    "next",
+    "for-por-dentro",
+    "clase-iterable"
+   ]
+  },
+  {
+   "titulo": "Generadores",
+   "entradas": [
+    "yield",
+    "yield-from",
+    "expresion-generadora",
+    "infinito",
+    "tuberia",
+    "ejercicio-generadores",
+    "ejercicio-iterador"
+   ]
+  },
+  {
+   "titulo": "Errores comunes",
+   "entradas": [
+    "agotado",
+    "no-es-lista"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "iterable-iterador",
+   "tipo": "concepto",
+   "titulo": "Iterable e iterador",
+   "resumen": "La lista es como un libro; el iterador, como el separador de páginas. De un mismo libro puedes tener varios separadores, cada uno en su sitio. Un iterador solo avanza: cuando llega al final, se acabó.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Dos recorridos independientes",
+     "codigo": "libro = ['pag1', 'pag2', 'pag3']\na = iter(libro)\nb = iter(libro)\nprint(next(a), next(a))\nprint(next(b))\n",
+     "salida": "pag1 pag2\npag1\n"
+    },
+    {
+     "titulo": "Se gasta al recorrerlo",
+     "codigo": "numeros = iter([1, 2, 3])\nprint(list(numeros))\nprint(list(numeros))\n",
+     "salida": "[1, 2, 3]\n[]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "iter",
+    "next",
+    "agotado"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "iter",
+   "tipo": "funcion",
+   "titulo": "iter()",
+   "resumen": "Pide a un iterable un iterador nuevo, situado antes del primer elemento.",
+   "firma": "iter(iterable)",
+   "parametros": [],
+   "devuelve": "Un iterador.",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Obtener el iterador",
+     "codigo": "vocales = iter('aei')\nprint(next(vocales), next(vocales))\nprint(iter(vocales) is vocales)\ntry:\n    iter(5)\nexcept TypeError as error:\n    print('TypeError:', error)\n",
+     "salida": "a e\nTrue\nTypeError: 'int' object is not iterable\n"
+    }
+   ],
+   "notas": [
+    "El iterador de un iterador es él mismo."
+   ],
+   "ver_tambien": [
+    "next",
+    "iterable-iterador"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "next",
+   "tipo": "funcion",
+   "titulo": "next()",
+   "resumen": "Entrega el siguiente elemento. Si ya no hay, lanza `StopIteration`, o devuelve el valor por defecto si se lo das.",
+   "firma": "next(iterador[, defecto])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Con y sin valor por defecto",
+     "codigo": "turnos = iter(['Ana', 'Luis'])\nprint(next(turnos))\nprint(next(turnos))\nprint(next(turnos, 'no hay mas'))\ntry:\n    next(turnos)\nexcept StopIteration:\n    print('StopIteration')\n",
+     "salida": "Ana\nLuis\nno hay mas\nStopIteration\n"
+    },
+    {
+     "titulo": "El primero que cumple",
+     "codigo": "edades = [12, 15, 21, 30]\nprint(next((e for e in edades if e >= 18), None))\nprint(next((e for e in edades if e >= 60), None))\n",
+     "salida": "21\nNone\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "iter",
+    "expresion-generadora"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "for-por-dentro",
+   "tipo": "concepto",
+   "titulo": "Qué hace un for por dentro",
+   "resumen": "Un `for` pide un iterador con `iter()`, llama a `next()` en cada vuelta y se detiene al recibir `StopIteration`. Estos dos programas hacen lo mismo.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "for y su equivalente",
+     "codigo": "colores = ['rojo', 'azul']\nfor color in colores:\n    print(color)\n\nrecorrido = iter(colores)\nwhile True:\n    try:\n        color = next(recorrido)\n    except StopIteration:\n        break\n    print(color)\n",
+     "salida": "rojo\nazul\nrojo\nazul\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "iter",
+    "next"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "clase-iterable",
+   "tipo": "concepto",
+   "titulo": "Tu propia clase iterable",
+   "resumen": "Para que tus objetos funcionen en un `for`, define `__iter__`, que devuelve el iterador. El iterador es quien tiene `__next__`. Escribir `__iter__` con `yield` ahorra la segunda parte.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Con __iter__ y __next__",
+     "codigo": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nprint(list(Countdown(3)))\n",
+     "salida": "[3, 2, 1]\n"
+    },
+    {
+     "titulo": "Más corto, con yield",
+     "codigo": "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n\n    def __iter__(self):\n        for song in self.songs:\n            yield song.title()\n\nlista = Playlist(['luna', 'mar azul'])\nprint(list(lista), list(lista))\n",
+     "salida": "['Luna', 'Mar Azul'] ['Luna', 'Mar Azul']\n"
+    }
+   ],
+   "notas": [
+    "`Countdown` se gasta en un recorrido. `Playlist` se puede recorrer las veces que quieras, porque cada `for` crea un generador nuevo."
+   ],
+   "ver_tambien": [
+    "yield",
+    "agotado"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "yield",
+   "tipo": "concepto",
+   "titulo": "yield: funciones generadoras",
+   "resumen": "Una función con `yield` devuelve un generador. Cada `next()` la hace avanzar hasta el siguiente `yield`, entrega ese valor y la deja **en pausa** con sus variables intactas.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Avanza solo cuando se le pide",
+     "codigo": "def count_to(limit):\n    print('empieza')\n    n = 1\n    while n <= limit:\n        yield n\n        n += 1\n    print('termina')\n\ng = count_to(2)\nprint('creado')\nprint(next(g))\nprint(next(g))\nprint(next(g, 'fin'))\n",
+     "salida": "creado\nempieza\n1\n2\ntermina\nfin\n"
+    }
+   ],
+   "notas": [
+    "Al crear el generador todavía no se ejecuta nada: «empieza» sale después de «creado»."
+   ],
+   "ver_tambien": [
+    "yield-from",
+    "infinito",
+    "expresion-generadora"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "yield-from",
+   "tipo": "concepto",
+   "titulo": "yield from",
+   "resumen": "Entrega uno por uno los elementos de otro iterable. Muy útil en funciones recursivas.",
+   "firma": "yield from iterable",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Aplanar listas anidadas",
+     "codigo": "def flatten(items):\n    for x in items:\n        if isinstance(x, list):\n            yield from flatten(x)\n        else:\n            yield x\n\nprint(list(flatten([1, [2, [3, 4]], 5])))\n",
+     "salida": "[1, 2, 3, 4, 5]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "yield"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "expresion-generadora",
+   "tipo": "concepto",
+   "titulo": "Expresión generadora",
+   "resumen": "Se escribe como una comprensión de lista pero con paréntesis, y calcula los valores uno a uno sin guardar la lista. Dentro de una función como `sum` o `any` sobran los paréntesis dobles.",
+   "firma": "(expresion for x in iterable if condicion)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Sumar sin crear la lista",
+     "codigo": "print(sum(n * n for n in range(1, 4)))\ncuadrados = (n * n for n in range(1, 4))\nprint(next(cuadrados), list(cuadrados))\n",
+     "salida": "14\n1 [4, 9]\n"
+    },
+    {
+     "titulo": "Ocupa muy poca memoria",
+     "codigo": "import sys\nlista = [n for n in range(100_000)]\ngenerador = (n for n in range(100_000))\nprint(sys.getsizeof(lista) > 100_000, sys.getsizeof(generador) < 1000)\n",
+     "salida": "True True\n"
+    }
+   ],
+   "notas": [
+    "Si vas a recorrer los datos varias veces o necesitas `len()` o índices, crea una lista."
+   ],
+   "ver_tambien": [
+    "yield",
+    "next"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-medio-1",
+     "titulo": "Anagramas Normalizados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-window-max-sum-facil-1",
+     "titulo": "Ventana Deslizante (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-testing-pytest-dificil-1",
+     "titulo": "Refactor con Pruebas (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-facil-1",
+     "titulo": "Métricas de Clasificación (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-metricas-medio-1",
+     "titulo": "Métricas de Clasificación (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-knn-dificil-1",
+     "titulo": "KNN desde Cero (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-retos-curados-validador-password",
+     "titulo": "Validador de contraseña"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-generator-sum",
+     "titulo": "Generator expression con sum"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-any-all-generators",
+     "titulo": "any y all con generadores"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "infinito",
+   "tipo": "concepto",
+   "titulo": "Generadores sin final",
+   "resumen": "Como los valores se calculan al pedirlos, un generador puede no terminar nunca. Quien lo usa decide cuántos toma, con `break` o con `itertools.islice`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Fibonacci",
+     "codigo": "from itertools import islice\n\ndef fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\nprint(list(islice(fibonacci(), 8)))\nfor n in fibonacci():\n    if n > 50:\n        print('el primero mayor que 50 es', n)\n        break\n",
+     "salida": "[0, 1, 1, 2, 3, 5, 8, 13]\nel primero mayor que 50 es 55\n"
+    }
+   ],
+   "notas": [
+    "No hagas `list(fibonacci())`: no terminaría."
+   ],
+   "ver_tambien": [
+    "yield"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "tuberia",
+   "tipo": "patron",
+   "titulo": "Encadenar generadores",
+   "resumen": "Cada paso recibe un iterable y entrega otro. Los datos pasan de uno en uno por toda la cadena, así que sirve igual para diez líneas que para un archivo enorme.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Limpiar y filtrar líneas",
+     "codigo": "def clean(lines):\n    for linea in lines:\n        yield linea.strip().lower()\n\ndef only_errors(lines):\n    for linea in lines:\n        if linea.startswith('error'):\n            yield linea\n\nregistro = ['  OK inicio', 'ERROR disco ', ' ok fin', 'Error red']\nfor linea in only_errors(clean(registro)):\n    print(linea)\n",
+     "salida": "error disco\nerror red\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "yield",
+    "expresion-generadora"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-generadores",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: de a pedazos",
+   "resumen": "Escribe un generador `chunks(items, size)` que entregue la lista en trozos de `size` elementos; el último puede ser más corto. Con `[1, 2, 3, 4, 5]` y 2 debe entregar `[1, 2]`, `[3, 4]` y `[5]`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def chunks(items, size):\n    for i in range(0, len(items), size):\n        yield items[i:i + size]\n\nfor trozo in chunks([1, 2, 3, 4, 5], 2):\n    print(trozo)\n",
+     "salida": "[1, 2]\n[3, 4]\n[5]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "yield"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-iterador",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: lo que sobra al mezclar",
+   "resumen": "Dos textos ordenados son iguales salvo que el segundo tiene una letra de más. Escribe `extra_letter(short, long)` que la encuentre recorriendo ambos con iteradores, sin índices.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "def extra_letter(short, long):\n    cortas = iter(short)\n    for letra in long:\n        if letra != next(cortas, None):\n            return letra\n\nprint(extra_letter('abde', 'abcde'), extra_letter('ab', 'abz'))\n",
+     "salida": "c z\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "iter",
+    "next"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "agotado",
+   "tipo": "error",
+   "titulo": "El iterador ya se gastó",
+   "resumen": "Un generador, un `zip`, un `map` o un archivo abierto se recorren **una sola vez**. La segunda vez parecen vacíos, sin ningún aviso. Si los necesitas más veces, guárdalos en una lista.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "La segunda suma da cero",
+     "codigo": "notas = (n for n in [3, 4, 5])\nprint(sum(notas), sum(notas))\nguardadas = list(n for n in [3, 4, 5])\nprint(sum(guardadas) / len(guardadas))\n",
+     "salida": "12 0\n4.0\n"
+    },
+    {
+     "titulo": "Preguntar con in también gasta",
+     "codigo": "g = (n for n in [1, 2, 3, 4])\nprint(2 in g)\nprint(list(g))\n",
+     "salida": "True\n[3, 4]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "iterable-iterador",
+    "expresion-generadora"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "no-es-lista",
+   "tipo": "error",
+   "titulo": "Un generador no es una lista",
+   "resumen": "No tiene índices ni `len()`. Usa `next()` para el primero, `islice` para unos cuantos o `list()` para todos.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Lo que falla",
+     "codigo": "g = (n for n in range(5))\nfor accion in (lambda: g[0], lambda: len(g)):\n    try:\n        accion()\n    except TypeError as error:\n        print('TypeError:', error)\nprint(next(g))\n",
+     "salida": "TypeError: 'generator' object is not subscriptable\nTypeError: object of type 'generator' has no len()\n0\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "agotado",
+    "next"
+   ],
+   "usado_en": []
+  }
+ ]
+}

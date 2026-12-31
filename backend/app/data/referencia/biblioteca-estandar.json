@@ -1,0 +1,1078 @@
+{
+ "tema": {
+  "slug": "biblioteca-estandar",
+  "titulo": "Biblioteca estándar",
+  "resumen": "Módulos que vienen con Python y se usan con `import`, sin instalar nada. Aquí están los que aparecen en los retos, los proyectos y las entrevistas: contar, ordenar por prioridad, combinar, buscar en textos, manejar fechas y leer datos."
+ },
+ "grupos": [
+  {
+   "titulo": "Importar",
+   "entradas": [
+    "import"
+   ]
+  },
+  {
+   "titulo": "collections: contar y agrupar",
+   "entradas": [
+    "counter",
+    "defaultdict",
+    "deque"
+   ]
+  },
+  {
+   "titulo": "Ordenar y buscar rápido",
+   "entradas": [
+    "heapq",
+    "bisect"
+   ]
+  },
+  {
+   "titulo": "itertools y functools",
+   "entradas": [
+    "combinatoria",
+    "chain-accumulate",
+    "groupby",
+    "lru-cache",
+    "reduce",
+    "ejercicio-colecciones"
+   ]
+  },
+  {
+   "titulo": "Textos",
+   "entradas": [
+    "re-buscar",
+    "re-cambiar",
+    "unicodedata",
+    "ejercicio-textos"
+   ]
+  },
+  {
+   "titulo": "Fechas",
+   "entradas": [
+    "datetime",
+    "timedelta",
+    "strftime",
+    "ejercicio-fechas"
+   ]
+  },
+  {
+   "titulo": "Números y azar",
+   "entradas": [
+    "math",
+    "statistics",
+    "random"
+   ]
+  },
+  {
+   "titulo": "Datos y archivos",
+   "entradas": [
+    "json",
+    "pathlib",
+    "csv",
+    "hashlib",
+    "pickle",
+    "sys",
+    "ejercicio-datos"
+   ]
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "import",
+   "tipo": "concepto",
+   "titulo": "import, from e import … as",
+   "resumen": "`import math` trae el módulo entero y se usa con su nombre delante. `from math import sqrt` trae solo eso. `as` le pone un nombre corto.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Tres maneras",
+     "codigo": "import math\nfrom math import sqrt\nimport statistics as st\n\nprint(math.pi > 3.14, sqrt(16), st.mean([1, 2, 3]))\n",
+     "salida": "True 4.0 2\n"
+    }
+   ],
+   "notas": [
+    "No llames a tu archivo igual que un módulo (`random.py`, `json.py`): Python importaría el tuyo.",
+    "Evita `from modulo import *`: no se sabe de dónde sale cada nombre."
+   ],
+   "ver_tambien": [
+    "math"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "counter",
+   "tipo": "funcion",
+   "titulo": "Counter",
+   "resumen": "Un diccionario que cuenta. Le das una colección y devuelve cuántas veces aparece cada elemento; lo que no está vale 0.",
+   "firma": "Counter(iterable)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(n)",
+   "ejemplos": [
+    {
+     "titulo": "Contar y ver los más frecuentes",
+     "codigo": "from collections import Counter\n\nletras = Counter('banana')\nprint(letras)\nprint(letras['a'], letras['z'])\nprint(letras.most_common(2))\nprint(Counter('roma') == Counter('amor'))\n",
+     "salida": "Counter({'a': 3, 'n': 2, 'b': 1})\n3 0\n[('a', 3), ('n', 2)]\nTrue\n"
+    },
+    {
+     "titulo": "Sumar y restar conteos",
+     "codigo": "from collections import Counter\n\nstock = Counter(pan=5, leche=2)\npedido = Counter(pan=1, leche=3)\nprint(stock - pedido)\nprint(pedido - stock)\n",
+     "salida": "Counter({'pan': 4})\nCounter({'leche': 1})\n"
+    }
+   ],
+   "notas": [
+    "La resta con `-` deja solo lo que queda por encima de cero."
+   ],
+   "ver_tambien": [
+    "defaultdict"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-medio-1",
+     "titulo": "Anagramas Normalizados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-sets-diferencia-dificil-1",
+     "titulo": "Diferencias de Inventario (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-files-logs-medio-1",
+     "titulo": "Procesador de Logs (medium)"
+    },
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-counter-most-common",
+     "titulo": "Counter.most_common"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-anagrams-counter",
+     "titulo": "Detectar anagramas con Counter"
+    },
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-first-non-repeating-char",
+     "titulo": "Primer carácter no repetido"
+    }
+   ]
+  },
+  {
+   "slug": "defaultdict",
+   "tipo": "funcion",
+   "titulo": "defaultdict",
+   "resumen": "Un diccionario que crea el valor inicial la primera vez que se usa una clave. Con `list` agrupa y con `int` cuenta.",
+   "firma": "defaultdict(fabrica)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Agrupar por inicial",
+     "codigo": "from collections import defaultdict\n\ngrupos = defaultdict(list)\nfor nombre in ['Ana', 'Luis', 'Alba', 'Lina']:\n    grupos[nombre[0]].append(nombre)\nprint(dict(grupos))\n",
+     "salida": "{'A': ['Ana', 'Alba'], 'L': ['Luis', 'Lina']}\n"
+    }
+   ],
+   "notas": [
+    "Leer una clave que no existe **la crea**. Para preguntar sin crearla, usa `in` o `.get()`."
+   ],
+   "ver_tambien": [
+    "counter"
+   ],
+   "usado_en": [
+    {
+     "tipo": "puzzle",
+     "slug": "pycode-curated-open-python-defaultdict-list",
+     "titulo": "defaultdict para agrupar"
+    }
+   ]
+  },
+  {
+   "slug": "deque",
+   "tipo": "funcion",
+   "titulo": "deque",
+   "resumen": "Una fila de dos puntas: agrega y quita por ambos lados al instante. Es lo adecuado para colas y recorridos por niveles, porque `lista.pop(0)` tiene que mover todos los elementos.",
+   "firma": "deque(iterable, maxlen=None)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(1) para agregar o quitar en cualquiera de las dos puntas.",
+   "ejemplos": [
+    {
+     "titulo": "Cola y últimos n",
+     "codigo": "from collections import deque\n\nfila = deque(['Ana', 'Luis'])\nfila.append('Eva')\nprint(fila.popleft(), list(fila))\nfila.appendleft('Zoe')\nfila.rotate(1)\nprint(list(fila))\nultimos = deque(maxlen=3)\nfor n in range(6):\n    ultimos.append(n)\nprint(list(ultimos))\n",
+     "salida": "Ana ['Luis', 'Eva']\n['Eva', 'Zoe', 'Luis']\n[3, 4, 5]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "heapq"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-facil-1",
+     "titulo": "Simulador de Cola (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-dificil-1",
+     "titulo": "Simulador de Cola (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "heapq",
+   "tipo": "funcion",
+   "titulo": "heapq: el menor siempre a mano",
+   "resumen": "Mantiene una lista organizada como montículo: el menor está siempre en la posición 0. Sirve para atender por prioridad o quedarse con los `k` mejores.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(log n) por cada `heappush` o `heappop`; O(n) para `heapify`.",
+   "ejemplos": [
+    {
+     "titulo": "Cola de prioridad",
+     "codigo": "import heapq\n\ntareas = []\nheapq.heappush(tareas, (3, 'barrer'))\nheapq.heappush(tareas, (1, 'comer'))\nheapq.heappush(tareas, (2, 'leer'))\nwhile tareas:\n    prioridad, nombre = heapq.heappop(tareas)\n    print(prioridad, nombre)\n",
+     "salida": "1 comer\n2 leer\n3 barrer\n"
+    },
+    {
+     "titulo": "Los k mayores o menores",
+     "codigo": "import heapq\n\nv = [7, 2, 9, 4, 1]\nprint(heapq.nlargest(2, v), heapq.nsmallest(2, v))\nheapq.heapify(v)\nprint(v[0])\n",
+     "salida": "[9, 7] [1, 2]\n1\n"
+    }
+   ],
+   "notas": [
+    "Solo da el menor. Para el mayor, guarda los números con signo menos."
+   ],
+   "ver_tambien": [
+    "bisect",
+    "deque"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-queue-scheduler-medio-1",
+     "titulo": "Simulador de Cola (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "bisect",
+   "tipo": "funcion",
+   "titulo": "bisect: buscar en una lista ordenada",
+   "resumen": "Encuentra con búsqueda binaria en qué posición iría un valor para que la lista siga ordenada. `insort` lo inserta ahí.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "O(log n) para buscar; O(n) para `insort`, porque mueve los elementos.",
+   "ejemplos": [
+    {
+     "titulo": "Posición y rango",
+     "codigo": "from bisect import bisect_left, bisect_right, insort\n\nv = [10, 20, 20, 30]\nprint(bisect_left(v, 20), bisect_right(v, 20))\nprint('hay', bisect_right(v, 20) - bisect_left(v, 20), 'veces 20')\ninsort(v, 25)\nprint(v)\n",
+     "salida": "1 3\nhay 2 veces 20\n[10, 20, 20, 25, 30]\n"
+    }
+   ],
+   "notas": [
+    "La lista **debe** estar ordenada; si no, el resultado no significa nada y no hay aviso."
+   ],
+   "ver_tambien": [
+    "heapq"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "combinatoria",
+   "tipo": "funcion",
+   "titulo": "combinations, permutations y product",
+   "resumen": "`combinations` elige sin importar el orden; `permutations`, cuando el orden importa; `product` combina cada elemento de un grupo con cada uno de otro, como bucles anidados.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Tres formas de combinar",
+     "codigo": "from itertools import combinations, permutations, product\n\nprint(list(combinations('abc', 2)))\nprint(len(list(permutations('abc'))))\nprint(list(product([1, 2], 'xy')))\nprint([p for p in combinations([1, 4, 6, 9], 2) if sum(p) == 10])\n",
+     "salida": "[('a', 'b'), ('a', 'c'), ('b', 'c')]\n6\n[(1, 'x'), (1, 'y'), (2, 'x'), (2, 'y')]\n[(1, 9), (4, 6)]\n"
+    }
+   ],
+   "notas": [
+    "Crecen muy rápido: 10 elementos tienen más de 3 millones de permutaciones."
+   ],
+   "ver_tambien": [
+    "chain-accumulate"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "chain-accumulate",
+   "tipo": "funcion",
+   "titulo": "chain, accumulate y pairwise",
+   "resumen": "`chain` une varios iterables en uno. `accumulate` da las sumas parciales. `pairwise` da cada elemento con el siguiente.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "`pairwise` existe desde Python 3.10.",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Unir, acumular y comparar vecinos",
+     "codigo": "from itertools import accumulate, chain, pairwise\n\nprint(list(chain([1, 2], (3,), 'ab')))\nprint(list(accumulate([5, 1, 4])))\nprint(list(accumulate([3, 1, 4, 2], max)))\nprint([b - a for a, b in pairwise([10, 13, 11])])\n",
+     "salida": "[1, 2, 3, 'a', 'b']\n[5, 6, 10]\n[3, 3, 4, 4]\n[3, -2]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "groupby",
+    "combinatoria"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "groupby",
+   "tipo": "funcion",
+   "titulo": "groupby",
+   "resumen": "Agrupa elementos **seguidos** que tienen la misma clave. Si los iguales no están juntos, ordena antes por esa misma clave.",
+   "firma": "groupby(iterable, key=None)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Rachas de letras",
+     "codigo": "from itertools import groupby\n\nprint([(letra, len(list(grupo))) for letra, grupo in groupby('aaabba')])\npalabras = sorted(['sol', 'mar', 'luna', 'pan'], key=len)\nfor largo, grupo in groupby(palabras, key=len):\n    print(largo, list(grupo))\n",
+     "salida": "[('a', 3), ('b', 2), ('a', 1)]\n3 ['sol', 'mar', 'pan']\n4 ['luna']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "chain-accumulate"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "lru-cache",
+   "tipo": "funcion",
+   "titulo": "lru_cache: recordar resultados",
+   "resumen": "Guarda lo que devolvió la función con cada argumento y, si se repite, responde sin volver a calcular. Convierte recursiones lentas en rápidas con una sola línea.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "Sin memoria, Fibonacci crece de forma exponencial; con ella, O(n).",
+   "ejemplos": [
+    {
+     "titulo": "Fibonacci con memoria",
+     "codigo": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(80))\nprint(fib.cache_info().misses)\n",
+     "salida": "23416728348467685\n81\n"
+    }
+   ],
+   "notas": [
+    "Los argumentos deben poder ser clave de diccionario: una tupla sí, una lista no."
+   ],
+   "ver_tambien": [
+    "reduce"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-recursion-fibonacci-medio-1",
+     "titulo": "Fibonacci Eficiente (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "reduce",
+   "tipo": "funcion",
+   "titulo": "reduce y partial",
+   "resumen": "`reduce` combina todos los elementos de dos en dos hasta dejar uno. `partial` crea una función con algunos argumentos ya puestos.",
+   "firma": "reduce(funcion, iterable[, inicial])",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Combinar y fijar argumentos",
+     "codigo": "from functools import partial, reduce\n\nprint(reduce(lambda a, b: a * b, [2, 3, 4], 1))\nfrom_binary = partial(int, base=2)\nprint(from_binary('101'), from_binary('1111'))\n",
+     "salida": "24\n5 15\n"
+    }
+   ],
+   "notas": [
+    "Para sumar usa `sum`, y para multiplicar `math.prod`: se leen mejor."
+   ],
+   "ver_tambien": [
+    "lru-cache",
+    "math"
+   ],
+   "usado_en": [
+    {
+     "tipo": "entrevista",
+     "slug": "pycode-curated-open-interview-single-number-xor",
+     "titulo": "El número único con XOR"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-colecciones",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: palabras más usadas",
+   "resumen": "Escribe `top_words(text, k)` que devuelva las `k` palabras más repetidas, sin distinguir mayúsculas. Si empatan, en orden alfabético.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "from collections import Counter\n\ndef top_words(text, k):\n    conteo = Counter(text.lower().split())\n    orden = sorted(conteo, key=lambda p: (-conteo[p], p))\n    return orden[:k]\n\nprint(top_words('El sol y la luna y el mar y la sal', 3))\n",
+     "salida": "['y', 'el', 'la']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "counter"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "re-buscar",
+   "tipo": "funcion",
+   "titulo": "re: buscar con patrones",
+   "resumen": "Una **expresión regular** describe la forma de un texto. `\\d` es un dígito, `\\w` una letra, dígito o guion bajo, `\\s` un espacio, `+` significa uno o más y `*` cero o más. Escribe el patrón con `r'...'`.",
+   "firma": "",
+   "parametros": [
+    {
+     "nombre": "re.search",
+     "explicacion": "La primera coincidencia en cualquier parte, o `None`."
+    },
+    {
+     "nombre": "re.findall",
+     "explicacion": "Una lista con todas."
+    },
+    {
+     "nombre": "re.fullmatch",
+     "explicacion": "Coincide solo si **todo** el texto cumple el patrón."
+    }
+   ],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "search, findall y fullmatch",
+     "codigo": "import re\n\ntexto = 'Pedido 45 del 2026-12-31 por 3 cajas'\nprint(re.findall(r'\\d+', texto))\nfecha = re.search(r'(\\d{4})-(\\d{2})-(\\d{2})', texto)\nprint(fecha.group(), fecha.group(1), fecha.groups())\nprint(bool(re.fullmatch(r'[A-Z]{3}\\d{3}', 'ABC123')))\nprint(re.search(r'xyz', texto))\n",
+     "salida": "['45', '2026', '12', '31', '3']\n2026-12-31 2026 ('2026', '12', '31')\nTrue\nNone\n"
+    }
+   ],
+   "notas": [
+    "`search` devuelve `None` si no encuentra nada: compruébalo antes de usar `.group()`."
+   ],
+   "ver_tambien": [
+    "re-cambiar"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-medio-1",
+     "titulo": "Frecuencia de Tokens (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-dicts-frecuencia-dificil-1",
+     "titulo": "Frecuencia de Tokens (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-facil-1",
+     "titulo": "Validación con Regex (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-medio-1",
+     "titulo": "Validación con Regex (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-regex-validacion-dificil-1",
+     "titulo": "Validación con Regex (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    }
+   ]
+  },
+  {
+   "slug": "re-cambiar",
+   "tipo": "funcion",
+   "titulo": "re: reemplazar y partir",
+   "resumen": "`re.sub` cambia todo lo que coincide; `re.split` parte el texto donde coincide. `re.compile` guarda el patrón para usarlo muchas veces.",
+   "firma": "re.sub(patron, reemplazo, texto)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "sub, split y compile",
+     "codigo": "import re\n\nprint(re.sub(r'\\s+', ' ', 'hola    que   tal'))\nprint(re.sub(r'\\d', '#', 'clave 1234'))\nprint(re.split(r'[,;]\\s*', 'pan, sal;cafe'))\ncorreo = re.compile(r'[\\w.]+@\\w+\\.\\w+')\nprint(correo.findall('ana@mail.com, sin correo, luis.r@uni.co'))\n",
+     "salida": "hola que tal\nclave ####\n['pan', 'sal', 'cafe']\n['ana@mail.com', 'luis.r@uni.co']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "re-buscar"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "unicodedata",
+   "tipo": "patron",
+   "titulo": "Quitar tildes con unicodedata",
+   "resumen": "`normalize('NFD', texto)` separa cada letra de su tilde; después se descartan las marcas sueltas. Sirve para comparar textos sin importar las tildes.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Normalizar antes de comparar",
+     "codigo": "import unicodedata\n\ndef strip_accents(text):\n    separado = unicodedata.normalize('NFD', text)\n    return ''.join(c for c in separado if unicodedata.category(c) != 'Mn')\n\nprint(strip_accents('Canción de Ángela'))\nprint(strip_accents('Sofía').lower() == 'sofia')\n",
+     "salida": "Cancion de Angela\nTrue\n"
+    }
+   ],
+   "notas": [
+    "También convierte la ñ en n."
+   ],
+   "ver_tambien": [
+    "re-cambiar"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-medio-1",
+     "titulo": "Anagramas Normalizados (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-anagrama-dificil-1",
+     "titulo": "Anagramas Normalizados (hard)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-strings-palindromo-dificil-1",
+     "titulo": "Palíndromo Robusto (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    }
+   ]
+  },
+  {
+   "slug": "ejercicio-textos",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: enlaces legibles",
+   "resumen": "Escribe `slugify(title)`: minúsculas, sin tildes, y cada grupo de caracteres que no sean letras ni números cambiado por un guion, sin guiones en las puntas. `'¡Hola, Mundo Fácil!'` debe dar `hola-mundo-facil`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "import re\nimport unicodedata\n\ndef slugify(title):\n    texto = unicodedata.normalize('NFD', title.lower())\n    texto = ''.join(c for c in texto if unicodedata.category(c) != 'Mn')\n    return re.sub(r'[^a-z0-9]+', '-', texto).strip('-')\n\nprint(slugify('¡Hola, Mundo Fácil!'))\n",
+     "salida": "hola-mundo-facil\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "re-cambiar",
+    "unicodedata"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "datetime",
+   "tipo": "funcion",
+   "titulo": "date y datetime",
+   "resumen": "`date` guarda día, mes y año; `datetime` añade la hora. Se pueden comparar con `<` y restar entre sí.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Crear, leer y comparar",
+     "codigo": "from datetime import date, datetime\n\nd = date(2026, 12, 31)\nprint(d, d.year, d.weekday())\nprint(date.fromisoformat('2026-01-15') < d)\nh = datetime(2026, 12, 31, 18, 5)\nprint(h.isoformat(), h.date() == d)\n",
+     "salida": "2026-12-31 2026 3\nTrue\n2026-12-31T18:05:00 True\n"
+    }
+   ],
+   "notas": [
+    "`weekday()` cuenta desde 0, que es lunes.",
+    "La fecha de hoy se obtiene con `date.today()`."
+   ],
+   "ver_tambien": [
+    "timedelta",
+    "strftime"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-facil-1",
+     "titulo": "Reportes por Fecha (easy)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-dificil-1",
+     "titulo": "Reportes por Fecha (hard)"
+    }
+   ]
+  },
+  {
+   "slug": "timedelta",
+   "tipo": "funcion",
+   "titulo": "timedelta: sumar y restar tiempo",
+   "resumen": "Representa una duración. Al restar dos fechas obtienes una, y al sumarla a una fecha obtienes otra fecha, con los meses y años bisiestos bien contados.",
+   "firma": "timedelta(days=0, hours=0, minutes=0, seconds=0)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Días entre fechas",
+     "codigo": "from datetime import date, datetime, timedelta\n\nprint(date(2024, 2, 28) + timedelta(days=2))\nprint((date(2026, 12, 31) - date(2026, 12, 1)).days)\nespera = datetime(2026, 1, 1, 10, 30) - datetime(2026, 1, 1, 9, 0)\nprint(espera, espera.total_seconds() / 60)\n",
+     "salida": "2024-03-01\n30\n1:30:00 90.0\n"
+    }
+   ],
+   "notas": [
+    "`.seconds` no incluye los días. Para la duración completa usa `.total_seconds()`."
+   ],
+   "ver_tambien": [
+    "datetime"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-datetime-reportes-medio-1",
+     "titulo": "Reportes por Fecha (medium)"
+    }
+   ]
+  },
+  {
+   "slug": "strftime",
+   "tipo": "funcion",
+   "titulo": "strftime y strptime: fecha y texto",
+   "resumen": "`strftime` convierte una fecha en texto con el formato que pidas. `strptime` hace lo contrario: lee un texto con ese formato.",
+   "firma": "",
+   "parametros": [
+    {
+     "nombre": "%d %m %Y",
+     "explicacion": "Día, mes y año con cuatro cifras."
+    },
+    {
+     "nombre": "%H %M %S",
+     "explicacion": "Hora (0 a 23), minutos y segundos."
+    }
+   ],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Ida y vuelta",
+     "codigo": "from datetime import datetime\n\nfecha = datetime.strptime('31/12/2026 18:05', '%d/%m/%Y %H:%M')\nprint(fecha)\nprint(fecha.strftime('%Y-%m-%d'), fecha.strftime('%H:%M'))\ntry:\n    datetime.strptime('31/02/2026', '%d/%m/%Y')\nexcept ValueError:\n    print('ese dia no existe')\n",
+     "salida": "2026-12-31 18:05:00\n2026-12-31 18:05\nese dia no existe\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "datetime"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-fechas",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: días hábiles",
+   "resumen": "Escribe `count_weekdays(start, end)` que cuente cuántos días de lunes a viernes hay entre dos fechas en formato `'2026-12-01'`, incluyendo ambas.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "from datetime import date, timedelta\n\ndef count_weekdays(start, end):\n    dia, ultimo = date.fromisoformat(start), date.fromisoformat(end)\n    habiles = 0\n    while dia <= ultimo:\n        if dia.weekday() < 5:\n            habiles += 1\n        dia += timedelta(days=1)\n    return habiles\n\nprint(count_weekdays('2026-12-01', '2026-12-31'))\n",
+     "salida": "23\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "datetime",
+    "timedelta"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "math",
+   "tipo": "funcion",
+   "titulo": "math",
+   "resumen": "Funciones matemáticas: raíz, potencias, máximo común divisor, producto, factorial, logaritmos y constantes como `pi`.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Las más usadas",
+     "codigo": "import math\n\nprint(math.sqrt(25), math.isqrt(30))\nprint(math.gcd(12, 18), math.lcm(4, 6))\nprint(math.prod([2, 3, 4]), math.factorial(5), math.comb(5, 2))\nprint(round(math.pi, 4), math.log2(8), math.inf > 10)\n",
+     "salida": "5.0 5\n6 12\n24 120 10\n3.1416 3.0 True\n"
+    }
+   ],
+   "notas": [
+    "`math.isqrt` da la raíz entera exacta: úsala para saber si un número es cuadrado perfecto."
+   ],
+   "ver_tambien": [
+    "statistics",
+    "random"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "statistics",
+   "tipo": "funcion",
+   "titulo": "statistics",
+   "resumen": "Media, mediana, moda y desviación estándar sin instalar nada.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Resumir datos",
+     "codigo": "import statistics as st\n\nv = [2, 4, 4, 5, 10]\nprint(st.mean(v), st.median(v), st.mode(v))\nprint(round(st.stdev(v), 3), round(st.pstdev(v), 3))\n",
+     "salida": "5 4 4\n3.0 2.683\n"
+    }
+   ],
+   "notas": [
+    "`stdev` es para una muestra (divide entre n - 1); `pstdev`, para la población completa (divide entre n)."
+   ],
+   "ver_tambien": [
+    "math"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "random",
+   "tipo": "funcion",
+   "titulo": "random",
+   "resumen": "Números y elecciones al azar. Con una **semilla** el azar se repite igual cada vez, y así otra persona puede obtener tu mismo resultado.",
+   "firma": "",
+   "parametros": [
+    {
+     "nombre": "randint(a, b)",
+     "explicacion": "Un entero entre `a` y `b`, **incluidos los dos**."
+    },
+    {
+     "nombre": "choice(v)",
+     "explicacion": "Un elemento."
+    },
+    {
+     "nombre": "sample(v, k)",
+     "explicacion": "`k` elementos sin repetir."
+    },
+    {
+     "nombre": "shuffle(v)",
+     "explicacion": "Desordena la misma lista y devuelve `None`."
+    }
+   ],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Azar que se puede repetir",
+     "codigo": "import random\n\na = random.Random(42)\nb = random.Random(42)\nprint([a.randint(1, 6) for _ in range(5)] == [b.randint(1, 6) for _ in range(5)])\nbaraja = list(range(10))\na.shuffle(baraja)\nprint(sorted(baraja) == list(range(10)))\nprint(a.choice(['si', 'no']) in ['si', 'no'], len(a.sample(range(100), 3)))\n",
+     "salida": "True\nTrue\nTrue 3\n"
+    }
+   ],
+   "notas": [
+    "Para contraseñas o códigos secretos usa el módulo `secrets`: `random` se puede predecir."
+   ],
+   "ver_tambien": [
+    "math"
+   ],
+   "usado_en": [
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-medio-1",
+     "titulo": "Train/Test Split (medium)"
+    },
+    {
+     "tipo": "reto",
+     "slug": "pycode-curated-open-ml-train-test-split-dificil-1",
+     "titulo": "Train/Test Split (hard)"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "json",
+   "tipo": "funcion",
+   "titulo": "json",
+   "resumen": "El formato más común para intercambiar datos. `dumps` convierte un objeto de Python en texto y `loads` hace lo contrario.",
+   "firma": "json.dumps(objeto)  ·  json.loads(texto)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "De Python a texto y de vuelta",
+     "codigo": "import json\n\ndatos = {'nombre': 'Sofía', 'notas': [5, 4.5], 'activa': True, 'tutor': None}\ntexto = json.dumps(datos, ensure_ascii=False)\nprint(texto)\nprint(json.loads(texto) == datos)\nprint(json.dumps({'b': 1, 'a': 2}, sort_keys=True))\ntry:\n    json.loads(\"{'a': 1}\")\nexcept json.JSONDecodeError:\n    print('JSON exige comillas dobles')\n",
+     "salida": "{\"nombre\": \"Sofía\", \"notas\": [5, 4.5], \"activa\": true, \"tutor\": null}\nTrue\n{\"a\": 2, \"b\": 1}\nJSON exige comillas dobles\n"
+    }
+   ],
+   "notas": [
+    "`dump` y `load`, sin la s, trabajan directamente con un archivo abierto.",
+    "Las claves siempre quedan como texto y las tuplas vuelven como listas."
+   ],
+   "ver_tambien": [
+    "pathlib"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-1-cli-ventas",
+     "titulo": "CLI de gestión de ventas"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-5-nebula-rag",
+     "titulo": "Nebula RAG: el asistente completo"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "pathlib",
+   "tipo": "funcion",
+   "titulo": "pathlib.Path: rutas y archivos",
+   "resumen": "Une carpetas con `/`, funciona igual en Windows, Mac y Linux, y lee o escribe archivos pequeños en una línea.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Escribir, leer y buscar",
+     "codigo": "from pathlib import Path\nimport tempfile\n\ncarpeta = Path(tempfile.mkdtemp()) / 'datos'\ncarpeta.mkdir()\nruta = carpeta / 'ventas.csv'\nruta.write_text('dia,total\\nlun,30\\n', encoding='utf-8')\nprint(ruta.name, ruta.stem, ruta.suffix, ruta.exists())\nprint(ruta.read_text(encoding='utf-8').splitlines())\nprint([p.name for p in carpeta.glob('*.csv')])\n",
+     "salida": "ventas.csv ventas .csv True\n['dia,total', 'lun,30']\n['ventas.csv']\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "csv",
+    "json"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-1-cli-ventas",
+     "titulo": "CLI de gestión de ventas"
+    },
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "csv",
+   "tipo": "funcion",
+   "titulo": "csv",
+   "resumen": "Lee y escribe tablas separadas por comas, respetando los textos que llevan comas dentro. `DictReader` entrega cada fila como diccionario.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Leer una tabla",
+     "codigo": "import csv\nimport io\n\narchivo = io.StringIO('producto,precio\\n\"pan, integral\",4500\\nsal,1200\\n')\nfilas = list(csv.DictReader(archivo))\nprint(filas[0]['producto'])\nprint(sum(int(f['precio']) for f in filas))\n",
+     "salida": "pan, integral\n5700\n"
+    }
+   ],
+   "notas": [
+    "Todo llega como texto: convierte los números. Al abrir un archivo real, usa `open(ruta, newline='', encoding='utf-8')`."
+   ],
+   "ver_tambien": [
+    "pathlib",
+    "json"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "hashlib",
+   "tipo": "funcion",
+   "titulo": "hashlib: huella de un dato",
+   "resumen": "Calcula una huella de tamaño fijo. El mismo dato da siempre la misma huella y el menor cambio la vuelve distinta: sirve para comprobar que un archivo no cambió.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "La misma entrada, la misma huella",
+     "codigo": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode('utf-8')).hexdigest()\n\nprint(fingerprint('hola')[:12], len(fingerprint('hola')))\nprint(fingerprint('hola') == fingerprint('hola'), fingerprint('hola') == fingerprint('Hola'))\n",
+     "salida": "b221d9dbb083 64\nTrue False\n"
+    }
+   ],
+   "notas": [
+    "No guardes contraseñas con `sha256` a secas: para eso existen funciones lentas como `hashlib.scrypt`."
+   ],
+   "ver_tambien": [
+    "pickle"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "pickle",
+   "tipo": "funcion",
+   "titulo": "pickle: guardar objetos de Python",
+   "resumen": "Convierte casi cualquier objeto en bytes y lo recupera igual. Se usa para guardar modelos ya entrenados.",
+   "firma": "pickle.dumps(objeto)  ·  pickle.loads(bytes)",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Guardar y recuperar",
+     "codigo": "import pickle\n\nmodelo = {'pesos': (0.5, 1.2), 'clases': {'si', 'no'}}\ndatos = pickle.dumps(modelo)\nprint(type(datos).__name__, pickle.loads(datos) == modelo)\n",
+     "salida": "bytes True\n"
+    }
+   ],
+   "notas": [
+    "**Nunca** abras un pickle que no sea tuyo: al cargarlo puede ejecutar cualquier código. Para intercambiar datos usa `json`."
+   ],
+   "ver_tambien": [
+    "json",
+    "hashlib"
+   ],
+   "usado_en": [
+    {
+     "tipo": "proyecto",
+     "slug": "track-6-pipeline-produccion",
+     "titulo": "Pipeline de producción: del experimento al despliegue"
+    }
+   ]
+  },
+  {
+   "slug": "sys",
+   "tipo": "funcion",
+   "titulo": "sys",
+   "resumen": "Información sobre el propio Python: su versión, los argumentos con los que se ejecutó y la memoria que ocupa un objeto.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Consultar el entorno",
+     "codigo": "import sys\n\nprint(sys.version_info >= (3, 10))\nprint(type(sys.argv).__name__)\nprint(sys.getsizeof([1] * 1000) > sys.getsizeof((1,)))\n",
+     "salida": "True\nlist\nTrue\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "import"
+   ],
+   "usado_en": []
+  },
+  {
+   "slug": "ejercicio-datos",
+   "tipo": "ejercicio",
+   "titulo": "Ejercicio: de CSV a JSON",
+   "resumen": "Escribe `csv_to_json(text)`: recibe una tabla con columnas `nombre` y `nota` y devuelve un texto JSON con una lista de objetos, con la nota convertida a número.",
+   "firma": "",
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "ejemplos": [
+    {
+     "titulo": "Una solución",
+     "codigo": "import csv\nimport io\nimport json\n\ndef csv_to_json(text):\n    filas = csv.DictReader(io.StringIO(text))\n    datos = [{'nombre': f['nombre'], 'nota': float(f['nota'])} for f in filas]\n    return json.dumps(datos, ensure_ascii=False)\n\nprint(csv_to_json('nombre,nota\\nAndrés,4.5\\nEva,5\\n'))\n",
+     "salida": "[{\"nombre\": \"Andrés\", \"nota\": 4.5}, {\"nombre\": \"Eva\", \"nota\": 5.0}]\n"
+    }
+   ],
+   "notas": [],
+   "ver_tambien": [
+    "csv",
+    "json"
+   ],
+   "usado_en": []
+  }
+ ]
+}
