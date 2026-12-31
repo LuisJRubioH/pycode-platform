@@ -46,9 +46,9 @@ interface ChallengeDetail {
 }
 
 const difficultyLabel: Record<string, string> = {
-  easy: 'Facil',
+  easy: 'Fácil',
   medium: 'Medio',
-  hard: 'Dificil',
+  hard: 'Difícil',
 }
 
 const difficultyStyle: Record<string, string> = {
@@ -155,9 +155,9 @@ const Challenges: React.FC = () => {
 
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-texto">Retos de programacion</h1>
+          <h1 className="text-3xl font-bold text-texto">Retos de programación</h1>
           <p className="text-texto-suave mt-2">
-            Retos importados y recomendados segun tu avance. Tu nivel actual apunta a retos{' '}
+            Retos importados y recomendados según tu avance. Tu nivel actual apunta a retos{' '}
             <span className="font-semibold">{difficultyLabel[recommendedDifficulty] || recommendedDifficulty}</span>.
           </p>
         </div>
@@ -187,7 +187,7 @@ const Challenges: React.FC = () => {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           aria-label="Buscar retos por título o tema"
-          placeholder="Buscar por titulo o tema..."
+          placeholder="Buscar por título o tema..."
           className="bg-superficie text-texto w-full p-3 border border-borde-control rounded-lg focus:outline-none focus:ring-2 focus:ring-foco focus:border-transparent"
         />
       </div>
@@ -318,7 +318,7 @@ const Challenges: React.FC = () => {
               <div className="bg-fondo border border-linea rounded-xl p-4">
                 <p className="text-sm font-medium text-texto flex items-center gap-2">
                   <TestTube2 className="h-4 w-4 text-enlace" />
-                  Como se resuelve
+                  Cómo se resuelve
                 </p>
                 <p className="text-sm text-texto-suave mt-1">
                   En el editor, con <strong>Ejecutar tests</strong>. Cuando pasan todos, el reto queda

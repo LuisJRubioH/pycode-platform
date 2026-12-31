@@ -105,7 +105,7 @@ test('cada categoria tiene su color, en frio y al volver al editor', async ({ pa
 test('el tema elegido se aplica y sobrevive a la recarga', async ({ page }) => {
   await page.goto('/editor')
   await escribirModelo(page, CODIGO)
-  await page.getByTitle('Configuracion').click()
+  await page.getByTitle('Configuración').click()
   await page.getByLabel('Tema').selectOption({ label: 'Dracula' })
   await esperarColores(page, DRACULA)
 

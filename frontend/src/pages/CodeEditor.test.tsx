@@ -274,7 +274,7 @@ describe('CodeEditor — salida separada de stdout y stderr', () => {
     })
 
     renderEditor('/editor')
-    await user.click(screen.getByRole('button', { name: /Ejecutar el codigo y ver la salida/ }))
+    await user.click(screen.getByRole('button', { name: /Ejecutar el código y ver la salida/ }))
 
     await screen.findByText('desde la salida')
     expect(runPythonCodeMock).toHaveBeenCalled()
@@ -322,7 +322,7 @@ describe('CodeEditor — salida separada de stdout y stderr', () => {
 
     expect(screen.queryByText('total: 42')).not.toBeInTheDocument()
     expect(screen.queryByText('FutureWarning: algo va a cambiar')).not.toBeInTheDocument()
-    expect(screen.getByText(/La salida aparecera aqui/)).toBeInTheDocument()
+    expect(screen.getByText(/La salida aparecerá aquí/)).toBeInTheDocument()
     expect(screen.getByTestId('monaco')).toHaveValue(codigo)
     expect(limpiar).toBeDisabled()
   })
@@ -370,7 +370,7 @@ describe('CodeEditor — modo reto', () => {
 
     await screen.findByText('Contar vocales')
     expect(screen.getByText(/Reto · strings\s*· Nivel 1 de 3/)).toBeInTheDocument()
-    expect(screen.getByText('Facil')).toBeInTheDocument()
+    expect(screen.getByText('Fácil')).toBeInTheDocument()
     await waitFor(() =>
       expect(screen.getByTestId('monaco')).toHaveValue('def contar_vocales(texto):\n    ...\n')
     )
@@ -638,8 +638,8 @@ describe('CodeEditor — salida en vivo (issue #32)', () => {
     // El alumno pulsa Detener justo tras una tanda que aun no se habia
     // pintado: se muestra igual, y lo anterior sigue a la vista.
     act(() => emitir(['ultima']))
-    act(() => cortar(new Error('Ejecucion detenida.')))
-    await screen.findByText(/Ejecucion detenida\./)
+    act(() => cortar(new Error('Ejecución detenida.')))
+    await screen.findByText(/Ejecución detenida\./)
     expect(screen.getByText(/(retirando\.\.\.\s+){2}retirando\.\.\.\s+ultima/)).toBeInTheDocument()
 
     // Una tanda rezagada que llega tras el corte no se pega a la salida.
@@ -666,7 +666,7 @@ describe('CodeEditor — tema del editor', () => {
   it('el selector ofrece los cinco temas y recuerda el elegido', async () => {
     const user = userEvent.setup()
     const primera = renderEditor('/editor')
-    await user.click(screen.getByTitle('Configuracion'))
+    await user.click(screen.getByTitle('Configuración'))
 
     const selector = screen.getByLabelText('Tema')
     expect(

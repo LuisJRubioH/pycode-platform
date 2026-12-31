@@ -47,7 +47,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "detecta anagramas sin importar mayusculas",
+                "detecta anagramas sin importar mayúsculas",
                 """
                 assert son_anagramas('Roma', 'amor') is True
                 assert son_anagramas('Listen', 'Silent') is True
@@ -124,7 +124,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "agrupa en orden de aparicion",
+                "agrupa en orden de aparición",
                 """
                 obtenido = agrupar_anagramas(['Roma', 'amor', 'sol', 'mora', '¡los!'])
                 assert obtenido == [['Roma', 'amor', 'mora'], ['sol', '¡los!']], f'devolvio {obtenido}'
@@ -153,7 +153,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "reconoce palindromos con mayusculas",
+                "reconoce palindromos con mayúsculas",
                 """
                 assert es_palindromo('Ana') is True
                 assert es_palindromo('Reconocer') is True
@@ -198,7 +198,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "un texto sin letras cuenta como palindromo",
+                "un texto sin letras cuenta como palíndromo",
                 """
                 assert es_palindromo_frase('¡!') is True
             """,
@@ -265,7 +265,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
                 "no usa dos veces el mismo elemento",
                 """
                 assert two_sum([3, 3], 6) == (0, 1), 'dos posiciones distintas'
-                assert two_sum([4, 1, 4], 8) == (0, 2), 'el 4 de la posicion 0 no puede sumarse consigo mismo'
+                assert two_sum([4, 1, 4], 8) == (0, 2), 'el 4 de la posición 0 no puede sumarse consigo mismo'
             """,
             ),
         ],
@@ -296,13 +296,13 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "con varias parejas, la del j mas pequeno",
+                "con varias parejas, la del j más pequeño",
                 """
                 assert two_sum_rapido([1, 3, 2, 2], 4) == (0, 1)
             """,
             ),
             _t(
-                "es lineal: resuelve 200.000 numeros al instante",
+                "es lineal: resuelve 200.000 números al instante",
                 """
                 import time
                 nums = list(range(200_000))
@@ -333,13 +333,13 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sin parejas devuelve lista vacia",
+                "sin parejas devuelve lista vacía",
                 """
                 assert two_sum_todos([1, 2, 3], 100) == []
             """,
             ),
             _t(
-                "no empareja un indice consigo mismo",
+                "no empareja un índice consigo mismo",
                 """
                 assert two_sum_todos([2, 2, 2], 4) == [(0, 1), (0, 2), (1, 2)]
             """,
@@ -447,7 +447,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "indices invalidos lanzan ValueError sin tocar nada",
+                "índices inválidos lanzan ValueError sin tocar nada",
                 """
                 nums = [1, 2, 3]
                 for inicio, fin in ((2, 1), (-1, 1), (0, 3)):
@@ -479,7 +479,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "distingue mayusculas y aguanta texto vacio",
+                "distingue mayúsculas y aguanta texto vacío",
                 """
                 assert contar_tokens('Hola hola') == {'Hola': 1, 'hola': 1}
                 assert contar_tokens('') == {}
@@ -500,7 +500,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "minusculas y sin signos",
+                "minúsculas y sin signos",
                 """
                 obtenido = contar_tokens_limpios('Hola, hola. ¿Qué tal?')
                 assert obtenido == {'hola': 2, 'qué': 1, 'tal': 1}, f'devolvio {obtenido}'
@@ -526,7 +526,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "desempata alfabeticamente",
+                "desempata alfabéticamente",
                 """
                 assert top_k_tokens('b a c b a d', 2) == [('a', 2), ('b', 2)]
             """,
@@ -559,7 +559,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sin faltantes, conjunto vacio",
+                "sin faltantes, conjunto vacío",
                 """
                 assert faltantes({'a'}, {'a', 'b'}) == set()
             """,
@@ -579,7 +579,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sin cambios, dos conjuntos vacios",
+                "sin cambios, dos conjuntos vacíos",
                 """
                 assert delta_inventario({'x'}, {'x'}) == {'agregados': set(), 'removidos': set()}
             """,
@@ -713,14 +713,14 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "encuentra el indice",
+                "encuentra el índice",
                 """
                 assert binary_search([1, 3, 5, 7, 9], 7) == 3
                 assert binary_search([1, 3, 5, 7, 9], 1) == 0
             """,
             ),
             _t(
-                "devuelve -1 si no esta",
+                "devuelve -1 si no está",
                 """
                 assert binary_search([1, 3, 5], 4) == -1
                 assert binary_search([], 4) == -1
@@ -751,7 +751,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "-1 si no esta",
+                "-1 si no está",
                 """
                 assert primera_ocurrencia([1, 3], 2) == -1
             """,
@@ -782,14 +782,14 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "primera y ultima posicion",
+                "primera y última posición",
                 """
                 assert rango_ocurrencias([5, 7, 7, 8, 8, 10], 8) == [3, 4]
                 assert rango_ocurrencias([5, 7, 7, 8, 8, 10], 10) == [5, 5]
             """,
             ),
             _t(
-                "[-1, -1] si no esta",
+                "[-1, -1] si no está",
                 """
                 assert rango_ocurrencias([5, 7], 6) == [-1, -1]
                 assert rango_ocurrencias([], 6) == [-1, -1]
@@ -838,7 +838,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "aguanta n grande sin recursion",
+                "aguanta n grande sin recursión",
                 """
                 import math
                 assert factorial_iterativo(3000) == math.factorial(3000)
@@ -875,7 +875,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "lista vacia",
+                "lista vacía",
                 """
                 assert factoriales([]) == []
             """,
@@ -928,7 +928,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "rapido gracias a la memoria",
+                "rápido gracias a la memoria",
                 """
                 assert fib_memo(80) == 23416728348467685
             """,
@@ -977,7 +977,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
                 assert time.perf_counter() - t0 < 2, 'demasiado lento: usa fast doubling'
                 # Sin str(): Python no convierte a texto enteros de mas de 4300 digitos.
                 assert valor % 10**20 == 49895374653428746875, 'valor incorrecto'
-                assert 10**20898 <= valor < 10**20899, 'valor incorrecto: deberia tener 20899 digitos'
+                assert 10**20898 <= valor < 10**20899, 'valor incorrecto: debería tener 20899 digitos'
             """,
             ),
         ],
@@ -1017,7 +1017,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "suma e indices",
+                "suma e índices",
                 """
                 assert mejor_ventana([2, 1, 5, 1, 3, 2], 3) == (9, 2, 4)
             """,
@@ -1056,14 +1056,14 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "el tramo mas corto",
+                "el tramo más corto",
                 """
                 assert ventana_minima([2, 3, 1, 2, 4, 3], 7) == 2
                 assert ventana_minima([1, 4, 4], 4) == 1
             """,
             ),
             _t(
-                "0 si ningun tramo llega",
+                "0 si ningún tramo llega",
                 """
                 assert ventana_minima([1, 1, 1], 10) == 0
             """,
@@ -1093,10 +1093,10 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "rechaza aperturas sin cerrar y cierres de mas",
+                "rechaza aperturas sin cerrar y cierres de más",
                 """
                 assert balanceado('(()') is False
-                assert balanceado(')(') is False, 'mismo numero pero en mal orden'
+                assert balanceado(')(') is False, 'mismo número pero en mal orden'
             """,
             ),
         ],
@@ -1193,7 +1193,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sacar de una cola vacia no hace nada",
+                "sacar de una cola vacía no hace nada",
                 """
                 assert simular_cola([('sale',), ('entra', 'A'), ('sale',), ('sale',)]) == ['A']
             """,
@@ -1219,14 +1219,14 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "prioridad mas baja primero y FIFO en empate",
+                "prioridad más baja primero y FIFO en empate",
                 """
                 ops = [('entra', 'A', 2), ('entra', 'B', 1), ('entra', 'C', 2), ('sale',), ('sale',), ('sale',)]
                 assert simular_cola_prioridad(ops) == ['B', 'A', 'C']
             """,
             ),
             _t(
-                "sacar de vacia no hace nada",
+                "sacar de vacía no hace nada",
                 """
                 assert simular_cola_prioridad([('sale',)]) == []
             """,
@@ -1286,10 +1286,10 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "rechaza los invalidos",
+                "rechaza los inválidos",
                 """
                 for malo in ('ana@mail', 'ana lopez@mail.com', 'ana@@mail.com', '@mail.com', 'ana@mail.c'):
-                    assert es_correo(malo) is False, f'{malo!r} no es un correo valido'
+                    assert es_correo(malo) is False, f'{malo!r} no es un correo válido'
             """,
             ),
         ],
@@ -1304,13 +1304,13 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "extrae los validos en orden",
+                "extrae los válidos en orden",
                 """
                 assert extraer_hashtags('Aprendo #Python y #ML_101, no #123') == ['Python', 'ML_101']
             """,
             ),
             _t(
-                "sin hashtags, lista vacia",
+                "sin hashtags, lista vacía",
                 """
                 assert extraer_hashtags('nada que ver # aqui') == []
             """,
@@ -1332,7 +1332,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "descompone el codigo",
+                "descompone el código",
                 """
                 assert parsear_codigo('PRD-2026-06-14-0042') == {'categoria': 'PRD', 'fecha': '2026-06-14', 'numero': 42}
             """,
@@ -1342,7 +1342,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
                 """
                 assert parsear_codigo('ABC-2025-01-31-9999') == {'categoria': 'ABC', 'fecha': '2025-01-31', 'numero': 9999}
                 for malo in ('prd-2026-06-14-0042', 'PRD-2026-6-14-0042', 'PRD-2026-06-14-42', 'PRD-2026-06-14-0042x'):
-                    assert parsear_codigo(malo) is None, f'{malo!r} no deberia encajar'
+                    assert parsear_codigo(malo) is None, f'{malo!r} no debería encajar'
             """,
             ),
         ],
@@ -1370,7 +1370,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sin lineas, diccionario vacio",
+                "sin líneas, diccionario vacío",
                 """
                 assert contar_niveles([]) == {}
             """,
@@ -1472,7 +1472,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "agrupa por dia",
+                "agrupa por día",
                 """
                 fechas = ['2026-06-14T10:30:00', '2026-06-14T23:59:59', '2026-06-15T00:00:00']
                 assert eventos_por_dia(fechas) == {'2026-06-14': 2, '2026-06-15': 1}
@@ -1539,7 +1539,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "semana con dos digitos y cambio de anio ISO",
+                "semana con dos digitos y cambio de año ISO",
                 """
                 assert eventos_por_semana_iso(['2027-01-01T12:00:00+00:00']) == {'2026-W53': 1}
                 assert eventos_por_semana_iso(['2026-01-05T12:00:00+00:00']) == {'2026-W02': 1}
@@ -1573,7 +1573,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "no deja retirar mas de lo que hay",
+                "no deja retirar más de lo que hay",
                 """
                 c = Cuenta(50)
                 try:
@@ -1582,7 +1582,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
                     pass
                 else:
                     raise AssertionError('retirar mas del saldo deberia lanzar ValueError')
-                assert c.saldo == 50, 'el saldo cambio aunque la operacion fallo'
+                assert c.saldo == 50, 'el saldo cambió aunque la operación falló'
             """,
             ),
         ],
@@ -1626,7 +1626,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "excepcion propia y sin anotar lo que falla",
+                "excepción propia y sin anotar lo que falla",
                 """
                 assert issubclass(SaldoInsuficiente, Exception)
                 c = CuentaConHistorial(10)
@@ -1808,7 +1808,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "tu test detecta que falta la validacion",
+                "tu test detecta que falta la validación",
                 """
                 test_casos_borde()  # con la funcion correcta tiene que pasar
                 def calcular_descuento(total, porcentaje):
@@ -1874,7 +1874,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "las tres funciones extraidas existen y funcionan",
+                "las tres funciones extraídas existen y funcionan",
                 """
                 assert subtotal([{'precio': 2, 'cantidad': 3}, {'precio': 1, 'cantidad': 1}]) == 7
                 assert aplicar_cupon(100, 'DESC10') == 90 and aplicar_cupon(100, None) == 100
@@ -1956,7 +1956,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
                 })
                 obtenido = ticket_promedio_por_ciudad(df)
                 assert isinstance(obtenido, pd.Series)
-                assert abs(obtenido['Lima'] - 30) < 1e-9, f'Lima deberia ser 30 (tickets de 40 y 20), dio {obtenido["Lima"]}'
+                assert abs(obtenido['Lima'] - 30) < 1e-9, f'Lima debería ser 30 (tickets de 40 y 20), dio {obtenido["Lima"]}'
                 assert abs(obtenido['Cusco'] - 25) < 1e-9
             """,
             ),
@@ -2014,7 +2014,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "media y desviacion poblacional",
+                "media y desviación poblacional",
                 """
                 import numpy as np
                 media, desv = media_y_desviacion(np.array([2, 4, 4, 4, 5, 5, 7, 9]))
@@ -2046,7 +2046,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "columna constante queda en 0 sin avisos de division",
+                "columna constante queda en 0 sin avisos de división",
                 """
                 import numpy as np, warnings
                 with warnings.catch_warnings():
@@ -2104,13 +2104,13 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "los ultimos van a test, en orden",
+                "los últimos van a test, en orden",
                 """
                 assert dividir([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.2) == ([1, 2, 3, 4, 5, 6, 7, 8], [9, 10])
             """,
             ),
             _t(
-                "redondea el tamano de test",
+                "redondea el tamaño de test",
                 """
                 train, test = dividir(list('abcdefg'), 0.3)
                 assert (len(train), len(test)) == (5, 2), f'tamanos {len(train)}, {len(test)}'
@@ -2118,7 +2118,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "proporcion 0 deja test vacio",
+                "proporción 0 deja test vacío",
                 """
                 assert dividir([1, 2, 3], 0.0) == ([1, 2, 3], [])
             """,
@@ -2138,7 +2138,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "baraja y respeta los tamanos",
+                "baraja y respeta los tamaños",
                 """
                 datos = list(range(20))
                 train, test = dividir_aleatorio(datos, 0.25, semilla=0)
@@ -2197,7 +2197,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "mantiene la proporcion de cada clase",
+                "mantiene la proporción de cada clase",
                 """
                 etiquetas = [0] * 8 + [1] * 2
                 train, test = dividir_estratificado(etiquetas, 0.5, 0)
@@ -2235,14 +2235,14 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "fraccion de aciertos",
+                "fracción de aciertos",
                 """
                 assert accuracy([1, 0, 1, 1], [1, 0, 0, 1]) == 0.75
                 assert accuracy(['gato', 'perro'], ['gato', 'perro']) == 1.0
             """,
             ),
             _t(
-                "largos distintos o vacias lanzan ValueError",
+                "largos distintos o vacías lanzan ValueError",
                 """
                 for a, b in (([1, 0], [1]), ([], [])):
                     try:
@@ -2394,7 +2394,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "sin epocas no aprende nada",
+                "sin épocas no aprende nada",
                 """
                 import numpy as np
                 x = np.array([1.0, 2.0])
@@ -2402,7 +2402,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "una sola epoca da el primer paso exacto",
+                "una sola época da el primer paso exacto",
                 """
                 import numpy as np
                 x = np.array([1.0, 2.0, 3.0])
@@ -2430,7 +2430,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "con alpha 0 es la regresion lineal",
+                "con alpha 0 es la regresión lineal",
                 """
                 import numpy as np
                 rng = np.random.default_rng(1)
@@ -2444,7 +2444,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "mas alpha, coeficientes mas pequenos",
+                "más alpha, coeficientes más pequenos",
                 """
                 import numpy as np
                 rng = np.random.default_rng(2)
@@ -2479,7 +2479,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "distancia euclidea a cada fila",
+                "distancia euclídea a cada fila",
                 """
                 import numpy as np
                 obtenido = distancias(np.array([0, 0]), np.array([[3, 4], [0, 1]]))
@@ -2488,7 +2488,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "funciona en mas dimensiones",
+                "funciona en más dimensiones",
                 """
                 import numpy as np
                 obtenido = distancias(np.array([1, 1, 1]), np.array([[1, 1, 1], [2, 3, 3]]))
@@ -2517,7 +2517,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
         """),
         [
             _t(
-                "gana la mayoria",
+                "gana la mayoría",
                 """
                 import numpy as np
                 X = np.array([[0, 0], [0, 1], [1, 0], [5, 5], [5, 6]])
@@ -2527,7 +2527,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "con k grande manda la mayoria global",
+                "con k grande manda la mayoría global",
                 """
                 import numpy as np
                 X = np.array([[0, 0], [10, 10], [11, 11], [12, 12]])
@@ -2536,12 +2536,12 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "empate: gana la clase del vecino mas cercano",
+                "empate: gana la clase del vecino más cercano",
                 """
                 import numpy as np
                 X = np.array([[1, 0], [2, 0], [3, 0], [4, 0]])
                 y = np.array([1, 0, 0, 1])
-                assert knn_predecir(X, y, np.array([0, 0]), 4) == 1, 'el vecino mas cercano es de la clase 1'
+                assert knn_predecir(X, y, np.array([0, 0]), 4) == 1, 'el vecino más cercano es de la clase 1'
                 assert knn_predecir(X, y, np.array([2.1, 0]), 2) == 0
             """,
             ),
@@ -2613,7 +2613,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "n_folds invalido lanza ValueError",
+                "n_folds inválido lanza ValueError",
                 """
                 import numpy as np
                 X = np.zeros((4, 1))
@@ -2658,7 +2658,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "serie constante: sin anomalias",
+                "serie constante: sin anomalías",
                 """
                 assert anomalias_zscore([7, 7, 7], 1.0) == []
             """,
@@ -2737,7 +2737,7 @@ VALIDACION_GENERADOS: dict[tuple[str, str], ValidacionReto] = {
             """,
             ),
             _t(
-                "detecta tambien por abajo",
+                "detecta también por abajo",
                 """
                 assert anomalias_iqr_ventana([50, 52, 51, 49, 50, 0, 51], 5) == [5]
             """,
@@ -2761,7 +2761,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
             """
             obtenido = fizzbuzz(15)
             assert obtenido[14] == 'FizzBuzz' and obtenido[9] == 'Buzz' and obtenido[5] == 'Fizz'
-            assert obtenido[0] == '1', 'los numeros van como str'
+            assert obtenido[0] == '1', 'los números van como str'
             assert len(fizzbuzz(0)) == 0
         """,
         ),
@@ -2777,19 +2777,19 @@ TESTS_CURADOS: dict[str, list[dict]] = {
             "rechaza si falta cualquier requisito",
             """
             for mala in ('abc', 'abcdefg1', 'ABCDEFG1', 'Abcdefgh', 'Ab1'):
-                assert es_segura(mala) is False, f'{mala!r} no deberia ser segura'
+                assert es_segura(mala) is False, f'{mala!r} no debería ser segura'
         """,
         ),
     ],
     "conteo-palabras": [
         _t(
-            "minusculas y por espacios",
+            "minúsculas y por espacios",
             """
             assert contar_palabras('hola Hola mundo') == {'hola': 2, 'mundo': 1}
         """,
         ),
         _t(
-            "varios espacios y texto vacio",
+            "varios espacios y texto vacío",
             """
             assert contar_palabras('a   b a') == {'a': 2, 'b': 1}
             assert contar_palabras('') == {}
@@ -2805,7 +2805,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
         """,
         ),
         _t(
-            "k invalido devuelve lista vacia",
+            "k inválido devuelve lista vacía",
             """
             assert media_movil([1, 2], 0) == []
             assert media_movil([1, 2], 3) == []
@@ -2814,7 +2814,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
     ],
     "total-por-categoria": [
         _t(
-            "suma por categoria",
+            "suma por categoría",
             """
             obtenido = total_por_categoria([
                 {'categoria': 'a', 'monto': 10},
@@ -2825,7 +2825,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
         """,
         ),
         _t(
-            "sin transacciones, diccionario vacio",
+            "sin transacciones, diccionario vacío",
             """
             assert total_por_categoria([]) == {}
         """,
@@ -2845,7 +2845,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
         """,
         ),
         _t(
-            "sin outliers, lista vacia",
+            "sin outliers, lista vacía",
             """
             assert list(outliers([1, 2, 3, 4, 5])) == []
         """,
@@ -2867,14 +2867,14 @@ TESTS_CURADOS: dict[str, list[dict]] = {
     ],
     "one-hot-encoding": [
         _t(
-            "columnas en orden alfabetico",
+            "columnas en orden alfabético",
             """
             assert one_hot(['rojo', 'verde', 'rojo']) == [[1, 0], [0, 1], [1, 0]]
             assert one_hot(['b', 'a', 'c']) == [[0, 1, 0], [1, 0, 0], [0, 0, 1]]
         """,
         ),
         _t(
-            "una sola categoria",
+            "una sola categoría",
             """
             assert one_hot(['x', 'x']) == [[1], [1]]
         """,
@@ -2904,7 +2904,7 @@ TESTS_CURADOS: dict[str, list[dict]] = {
         """,
         ),
         _t(
-            "minusculas y suma 1",
+            "minúsculas y suma 1",
             """
             obtenido = tf('Hola hola mundo')
             assert set(obtenido) == {'hola', 'mundo'}

@@ -116,7 +116,7 @@ const ELODashboard: React.FC = () => {
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-texto-suave">Precision</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Precisión</p>
               <p className="text-3xl font-bold text-texto">{profile.accuracy}%</p>
             </div>
             <Target className="h-8 w-8 text-exito" />
@@ -140,7 +140,7 @@ const ELODashboard: React.FC = () => {
         <div className="card p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wide text-texto-suave">Pico historico</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Pico histórico</p>
               <p className="text-3xl font-bold text-texto">{profile.elo_peak}</p>
             </div>
             <BrainCircuit className="h-8 w-8 text-enlace" />
@@ -154,7 +154,7 @@ const ELODashboard: React.FC = () => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-lg font-semibold text-texto">Curva de progreso ELO</h3>
-              <p className="text-sm text-texto-suave">Tus ultimos intentos y como movieron tu rating</p>
+              <p className="text-sm text-texto-suave">Tus últimos intentos y cómo movieron tu rating</p>
             </div>
           </div>
 
@@ -194,7 +194,7 @@ const ELODashboard: React.FC = () => {
               </div>
             </div>
           ) : (
-            <p className="text-sm text-texto-suave mt-4">Aun no hay puzzles recomendados disponibles.</p>
+            <p className="text-sm text-texto-suave mt-4">Aún no hay puzzles recomendados disponibles.</p>
           )}
         </div>
       </div>

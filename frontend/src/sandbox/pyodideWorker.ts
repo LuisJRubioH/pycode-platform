@@ -72,7 +72,7 @@ if 'pycode' not in sys.modules:
         """Carga un dataset curado como pandas.DataFrame.
 
         Hace fetch a /api/v1/datasets/{slug}/csv (endpoint publico de PyCode).
-        Usa await porque el browser no expone HTTP sincronico.
+        Usa await porque el browser no expone HTTP sincrónico.
         """
         from pyodide.http import pyfetch
         import io
@@ -85,12 +85,12 @@ if 'pycode' not in sys.modules:
         text = await response.string()
         return pd.read_csv(io.StringIO(text))
 
-    async def llm_complete(prompt, system='Eres un asistente conciso y util.',
+    async def llm_complete(prompt, system='Eres un asistente conciso y útil.',
                            max_tokens=256, temperature=0.4):
-        """Llama a un LLM real via el proxy del backend (Track 5).
+        """Llama a un LLM real vía el proxy del backend (Track 5).
 
-        Hace POST a /api/v1/ai/complete con el token de sesion. Devuelve el
-        texto de la respuesta del modelo. Requiere sesion iniciada; esta
+        Hace POST a /api/v1/ai/complete con el token de sesión. Devuelve el
+        texto de la respuesta del modelo. Requiere sesión iniciada; esta
         rate-limited y con tope de tokens en el backend.
         """
         from pyodide.http import pyfetch
@@ -108,9 +108,9 @@ if 'pycode' not in sys.modules:
             '/api/v1/ai/complete', method='POST', headers=headers, body=body
         )
         if response.status in (401, 403):
-            raise PermissionError('Necesitas iniciar sesion para usar el LLM.')
+            raise PermissionError('Necesitas iniciar sesión para usar el LLM.')
         if response.status != 200:
-            raise RuntimeError(f'El proxy LLM devolvio status {response.status}')
+            raise RuntimeError(f'El proxy LLM devolvió status {response.status}')
         data = await response.json()
         return data['completion']
 
@@ -151,7 +151,7 @@ if 'pycode' not in sys.modules:
   private stdoutFinal(): string {
     const texto = this.stdoutBuf.join("\n");
     if (this.stdoutOmitidas === 0) return texto;
-    return `[... ${this.stdoutOmitidas} lineas anteriores omitidas ...]\n${texto}`;
+    return `[... ${this.stdoutOmitidas} líneas anteriores omitidas ...]\n${texto}`;
   }
 
   /**

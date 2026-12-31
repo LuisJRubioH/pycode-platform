@@ -24,23 +24,23 @@ CAPSTONES: list[dict] = [
     {
         "slug": "track-1-cli-ventas",
         "track": "track-1",
-        "title": "CLI de gestion de ventas",
+        "title": "CLI de gestión de ventas",
         "short_description": (
-            "Construye una aplicacion de linea de comandos para registrar "
+            "Construye una aplicación de línea de comandos para registrar "
             "ventas, calcular totales y generar reportes. Combina argparse, "
             "persistencia JSON y funciones puras."
         ),
         "description": (
             "## Contexto\n\n"
-            "Una panaderia local lleva las ventas en una hoja de calculo y "
-            "necesita una herramienta mas simple. Vas a construir una CLI en "
+            "Una panadería local lleva las ventas en una hoja de cálculo y "
+            "necesita una herramienta más simple. Vas a construir una CLI en "
             "Python que registre ventas, las persista en un archivo JSON y "
-            "genere reportes basicos.\n\n"
-            "## Que aprendes con este capstone\n\n"
-            "- Disenar un proyecto multimodulo (separar logica de IO).\n"
+            "genere reportes básicos.\n\n"
+            "## Qué aprendes con este capstone\n\n"
+            "- Diseñar un proyecto multimódulo (separar lógica de IO).\n"
             "- Persistir datos en JSON con `json.load` / `json.dump`.\n"
             "- Validar entradas y lanzar excepciones con mensaje claro.\n"
-            "- Escribir funciones puras (sin efectos) faciles de testear.\n\n"
+            "- Escribir funciones puras (sin efectos) fáciles de testear.\n\n"
             "## Estructura sugerida\n\n"
             "```\n"
             "ventas_cli/\n"
@@ -48,12 +48,12 @@ CAPSTONES: list[dict] = [
             "  reports.py     # Funciones puras: totales y rankings\n"
             "  cli.py         # Entry point con argparse\n"
             "```\n\n"
-            "## Como se evalua\n\n"
+            "## Cómo se evalúa\n\n"
             "Cuando pulses **Enviar capstone**, la plataforma corre un set "
-            "de tests ocultos sobre tu codigo (mismo patron que los tests "
-            "ocultos de los ejercicios). No veras los tests, pero veras "
-            "cuantos pasaron y el mensaje de error de los que fallaron.\n\n"
-            "Necesitas pasar al menos 7 de 8 tests para que el capstone "
+            "de tests ocultos sobre tu código (mismo patrón que los tests "
+            "ocultos de los ejercicios). No verás los tests, pero verás "
+            "cuántos pasaron y el mensaje de error de los que fallaron.\n\n"
+            "Necesitas pasar los 8 tests para que el capstone "
             "cuente como completado y desbloquee el certificado del Track 1."
         ),
         "requirements": [
@@ -76,7 +76,7 @@ CAPSTONES: list[dict] = [
                 "id": "R3",
                 "text": (
                     "`SalesStore.list_ventas()` retorna la lista de ventas en "
-                    "orden de insercion. Cada venta es un dict con claves "
+                    "orden de inserción. Cada venta es un dict con claves "
                     "`producto`, `cantidad` y `precio_unitario`."
                 ),
             },
@@ -84,8 +84,8 @@ CAPSTONES: list[dict] = [
                 "id": "R4",
                 "text": (
                     "`SalesStore.remove_producto(producto)` elimina todas las "
-                    "ventas de ese producto. Retorna el numero de ventas "
-                    "eliminadas (0 si no habia ninguna)."
+                    "ventas de ese producto. Retorna el número de ventas "
+                    "eliminadas (0 si no había ninguna)."
                 ),
             },
             {
@@ -93,7 +93,7 @@ CAPSTONES: list[dict] = [
                 "text": (
                     "`reports.total_ventas(ventas)` retorna la suma total de "
                     "`cantidad * precio_unitario` sobre la lista. Funciona con "
-                    "lista vacia (retorna 0)."
+                    "lista vacía (retorna 0)."
                 ),
             },
             {
@@ -108,13 +108,13 @@ CAPSTONES: list[dict] = [
                 "text": (
                     "`reports.top_n_productos(ventas, n)` retorna una lista de "
                     "tuplas `(producto, total)` ordenadas por total descendente, "
-                    "con un maximo de `n` elementos."
+                    "con un máximo de `n` elementos."
                 ),
             },
             {
                 "id": "R8",
                 "text": (
-                    "Todos los reportes deben funcionar con lista vacia sin "
+                    "Todos los reportes deben funcionar con lista vacía sin "
                     "lanzar excepciones (`total_ventas([]) == 0`, "
                     "`ventas_por_producto([]) == {}`, etc.)."
                 ),
@@ -141,7 +141,7 @@ CAPSTONES: list[dict] = [
                     "    def add_venta(self, producto: str, cantidad, precio_unitario) -> None:\n"
                     "        # TODO: validar cantidad > 0 y precio_unitario > 0\n"
                     "        # TODO: si no, lanzar ValueError con mensaje claro\n"
-                    "        # TODO: anadir un dict {producto, cantidad, precio_unitario} a self._ventas\n"
+                    "        # TODO: añadir un dict {producto, cantidad, precio_unitario} a self._ventas\n"
                     "        raise NotImplementedError\n"
                     "\n"
                     "    def list_ventas(self) -> list[dict]:\n"
@@ -150,7 +150,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "    def remove_producto(self, producto: str) -> int:\n"
                     "        # TODO: eliminar todas las ventas cuyo producto coincida\n"
-                    "        # TODO: retornar el numero de ventas eliminadas\n"
+                    "        # TODO: retornar el número de ventas eliminadas\n"
                     "        raise NotImplementedError\n"
                     "\n"
                     "    def save(self) -> None:\n"
@@ -182,7 +182,7 @@ CAPSTONES: list[dict] = [
                     "def total_ventas(ventas: list[dict]) -> float:\n"
                     '    """Suma total de cantidad * precio_unitario sobre todas las ventas."""\n'
                     "    # TODO: recorrer ventas y sumar cantidad * precio_unitario\n"
-                    "    # TODO: si la lista esta vacia, retornar 0\n"
+                    "    # TODO: si la lista está vacía, retornar 0\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
@@ -306,7 +306,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "total_ventas con lista vacia retorna 0",
+                "name": "total_ventas con lista vacía retorna 0",
                 "code": (
                     "from reports import total_ventas\n" "assert total_ventas([]) == 0"
                 ),
@@ -349,24 +349,24 @@ CAPSTONES: list[dict] = [
         "track": "track-2",
         "title": "EDA del cafecito: ventas, sucursales y productos",
         "short_description": (
-            "Analiza el dataset ventas-pyme con pandas. Construye un modulo "
+            "Analiza el dataset ventas-pyme con pandas. Construye un módulo "
             "de funciones puras que calcule KPIs, ranking de sucursales, "
-            "serie temporal de unidades y correlacion. Cierra el Track 2 "
+            "serie temporal de unidades y correlación. Cierra el Track 2 "
             "de Data Science."
         ),
         "description": (
             "## Contexto\n\n"
-            "La cafeteria del Track 1 (la que registraba ventas con la CLI) "
-            "ya tiene 60 dias de datos consolidados en un CSV. La duena te "
-            "pide un analisis exploratorio: que sucursal vende mas, cual es "
+            "La cafetería del Track 1 (la que registraba ventas con la CLI) "
+            "ya tiene 60 días de datos consolidados en un CSV. La dueña te "
+            "pide un análisis exploratorio: qué sucursal vende más, cuál es "
             "el producto estrella, si hay tendencia diaria y si las unidades "
             "vendidas explican el ingreso.\n\n"
-            "## Que aprendes con este capstone\n\n"
+            "## Qué aprendes con este capstone\n\n"
             "- Cargar y parsear un CSV real con `pd.read_csv` + `parse_dates`.\n"
             "- Componer `groupby + sum + sort_values + idxmax` como bloques.\n"
             "- Trabajar con `DatetimeIndex` para series temporales.\n"
-            "- Calcular correlacion de Pearson con `.corr()`.\n"
-            "- Mantener funciones **puras** (sin efectos, sin prints) faciles "
+            "- Calcular correlación de Pearson con `.corr()`.\n"
+            "- Mantener funciones **puras** (sin efectos, sin prints) fáciles "
             "de testear.\n\n"
             "## Estructura sugerida\n\n"
             "```\n"
@@ -374,19 +374,19 @@ CAPSTONES: list[dict] = [
             "  analisis.py    # Funciones puras: parsear, KPIs, agrupaciones\n"
             "  notebook.py    # Script de exploracion (opcional, no testeado)\n"
             "```\n\n"
-            "El dataset esta disponible via la helper de la plataforma:\n\n"
+            "El dataset está disponible vía la helper de la plataforma:\n\n"
             "```python\n"
             "import pycode\n"
             "csv_text = await pycode.fetch_dataset_csv('ventas-pyme')\n"
             "df = parsear_ventas(csv_text)\n"
             "```\n\n"
-            "Pero **los tests** te van a pasar su propio CSV pequeno (6 filas) "
+            "Pero **los tests** te van a pasar su propio CSV pequeño (6 filas) "
             "para que las funciones sean reproducibles; no asumas el dataset "
-            "real en tu logica.\n\n"
-            "## Como se evalua\n\n"
+            "real en tu lógica.\n\n"
+            "## Cómo se evalúa\n\n"
             "Cuando pulses **Enviar capstone**, la plataforma corre 8 tests "
-            "ocultos que invocan cada funcion con datos sinteticos y comparan "
-            "el resultado contra valores fijos. Necesitas pasar al menos 7 de "
+            "ocultos que invocan cada función con datos sintéticos y comparan "
+            "el resultado contra valores fijos. Necesitas pasar los "
             "8 para que el capstone cuente como completado y desbloquee el "
             "certificado del Track 2."
         ),
@@ -395,7 +395,7 @@ CAPSTONES: list[dict] = [
                 "id": "R1",
                 "text": (
                     "`parsear_ventas(csv_text: str) -> pd.DataFrame` lee el CSV "
-                    "(via `pd.read_csv` + `StringIO`) y devuelve un DataFrame "
+                    "(vía `pd.read_csv` + `StringIO`) y devuelve un DataFrame "
                     "con columnas `fecha, sucursal, producto, categoria, "
                     "unidades, precio_unit, ingreso`. La columna `fecha` debe "
                     "quedar como `datetime64` (usa `parse_dates`)."
@@ -405,8 +405,8 @@ CAPSTONES: list[dict] = [
                 "id": "R2",
                 "text": (
                     "`ingreso_total(df) -> float` retorna la suma de la columna "
-                    "`ingreso`. Para un DataFrame vacio retorna `0.0` (no "
-                    "lanza excepcion)."
+                    "`ingreso`. Para un DataFrame vacío retorna `0.0` (no "
+                    "lanza excepción)."
                 ),
             },
             {
@@ -414,7 +414,7 @@ CAPSTONES: list[dict] = [
                 "text": (
                     "`ranking_sucursales(df) -> pd.DataFrame` agrupa por "
                     "`sucursal`, suma `ingreso` y devuelve un DataFrame con "
-                    "indice `sucursal` y columna `ingreso`, ordenado "
+                    "índice `sucursal` y columna `ingreso`, ordenado "
                     "descendente."
                 ),
             },
@@ -422,7 +422,7 @@ CAPSTONES: list[dict] = [
                 "id": "R4",
                 "text": (
                     "`top_producto(df) -> str` agrupa por `producto`, suma "
-                    "`ingreso` y devuelve el nombre del producto que mas "
+                    "`ingreso` y devuelve el nombre del producto que más "
                     "ingreso genero (idxmax)."
                 ),
             },
@@ -445,7 +445,7 @@ CAPSTONES: list[dict] = [
                 "id": "R7",
                 "text": (
                     "`dia_pico_unidades(df) -> pd.Timestamp` retorna la fecha "
-                    "(Timestamp) con mas unidades vendidas (idxmax sobre "
+                    "(Timestamp) con más unidades vendidas (idxmax sobre "
                     "`unidades_por_dia`)."
                 ),
             },
@@ -453,7 +453,7 @@ CAPSTONES: list[dict] = [
                 "id": "R8",
                 "text": (
                     "`correlacion_unidades_ingreso(df) -> float` calcula la "
-                    "correlacion de Pearson entre `unidades` e `ingreso`. "
+                    "correlación de Pearson entre `unidades` e `ingreso`. "
                     "Devuelve un float en el rango [-1, 1]."
                 ),
             },
@@ -582,7 +582,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "ingreso_total suma columna ingreso (y 0 si esta vacio)",
+                "name": "ingreso_total suma columna ingreso (y 0 si está vacío)",
                 "code": (
                     "from analisis import parsear_ventas, ingreso_total\n"
                     "import math\n"
@@ -737,33 +737,33 @@ CAPSTONES: list[dict] = [
         "title": "Diagnóstico asistido: clasificador de tumores end-to-end",
         "short_description": (
             "Construye un pipeline de ML completo sobre el dataset breast "
-            "cancer: split estratificado, escalado, LogisticRegression, "
-            "metricas honestas, cross-validation, tuning de regularizacion, "
-            "umbral de decision e interpretabilidad. Cierra el Track 3 de "
+            "cáncer: split estratificado, escalado, LogisticRegression, "
+            "métricas honestas, cross-validation, tuning de regularización, "
+            "umbral de decisión e interpretabilidad. Cierra el Track 3 de "
             "ML Clásico."
         ),
         "description": (
             "## Contexto\n\n"
-            "Un hospital tiene mediciones de nucleos celulares (radio, "
-            "textura, perimetro, area, ...) extraidas de imagenes de "
+            "Un hospital tiene mediciones de núcleos celulares (radio, "
+            "textura, perímetro, área, ...) extraídas de imágenes de "
             "biopsias, y una etiqueta: tumor **maligno** (0) o **benigno** "
-            "(1). Te piden un clasificador que ayude al equipo medico, pero "
-            "**hecho bien**: sin data leakage, evaluado con metricas que "
-            "importan en salud (no solo accuracy), con la regularizacion "
-            "ajustada y con el umbral de decision bajo control.\n\n"
-            "Usaras el dataset `breast_cancer` que trae sklearn "
+            "(1). Te piden un clasificador que ayude al equipo médico, pero "
+            "**hecho bien**: sin data leakage, evaluado con métricas que "
+            "importan en salud (no solo accuracy), con la regularización "
+            "ajustada y con el umbral de decisión bajo control.\n\n"
+            "Usarás el dataset `breast_cancer` que trae sklearn "
             "(`load_breast_cancer`, 569 muestras x 30 features). Es el "
             "mismo que corre dentro de Pyodide, sin descargas externas.\n\n"
-            "## Que integra este capstone\n\n"
-            "Una funcion por cada idea del Track 3:\n\n"
+            "## Qué integra este capstone\n\n"
+            "Una función por cada idea del Track 3:\n\n"
             "- **ML 1** — split estratificado train/test.\n"
             "- **ML 3** — `StandardScaler` + `Pipeline` (escalado sin "
             "leakage).\n"
-            "- **ML 2** — precision, recall, f1 y matriz de confusion.\n"
-            "- **ML 6** — cross-validation y comparacion de "
-            "hiperparametros (`C`).\n"
-            "- **ML 8 / regresion logistica** — probabilidades, umbral de "
-            "decision e interpretacion de coeficientes.\n\n"
+            "- **ML 2** — precisión, recall, f1 y matriz de confusión.\n"
+            "- **ML 6** — cross-validation y comparación de "
+            "hiperparámetros (`C`).\n"
+            "- **ML 8 / regresión logística** — probabilidades, umbral de "
+            "decisión e interpretación de coeficientes.\n\n"
             "## Estructura\n\n"
             "```\n"
             "diagnostico/\n"
@@ -773,17 +773,17 @@ CAPSTONES: list[dict] = [
             "## Reglas de oro (te las repetimos porque cuentan)\n\n"
             "- **Nunca** ajustes el `StandardScaler` con el test: va dentro "
             "del `Pipeline` para que `fit` toque solo train.\n"
-            "- En salud, **recall** (no perder un maligno) suele pesar mas "
-            "que accuracy. Reporta las cuatro metricas.\n"
-            "- El umbral 0.5 no es sagrado: bajarlo captura mas positivos "
-            "(mas recall, menos precision).\n\n"
-            "## Como se evalua\n\n"
+            "- En salud, **recall** (no perder un maligno) suele pesar más "
+            "que accuracy. Reporta las cuatro métricas.\n"
+            "- El umbral 0.5 no es sagrado: bajarlo captura más positivos "
+            "(más recall, menos precisión).\n\n"
+            "## Cómo se evalúa\n\n"
             "Al pulsar **Enviar capstone**, la plataforma corre 8 tests "
-            "ocultos que invocan cada funcion con el dataset real y "
+            "ocultos que invocan cada función con el dataset real y "
             "comparan contra rangos esperados (no floats exactos, para no "
-            "romperse entre versiones de sklearn). No veras los tests, pero "
-            "si cuantos pasaron y el error de los que fallen. Necesitas al "
-            "menos **7 de 8** para completar el capstone y desbloquear el "
+            "romperse entre versiones de sklearn). No verás los tests, pero "
+            "sí cuántos pasaron y el error de los que fallen. Necesitas "
+            "pasar **los 8** para completar el capstone y desbloquear el "
             "certificado del Track 3."
         ),
         "requirements": [
@@ -802,7 +802,7 @@ CAPSTONES: list[dict] = [
                     "`construir_pipeline(C=1.0) -> Pipeline` devuelve un "
                     "`Pipeline` con `StandardScaler` seguido de "
                     "`LogisticRegression(C=C, max_iter=5000, "
-                    "random_state=42)` como ultimo paso."
+                    "random_state=42)` como último paso."
                 ),
             },
             {
@@ -818,7 +818,7 @@ CAPSTONES: list[dict] = [
                 "id": "R4",
                 "text": (
                     "`matriz_confusion(pipe, X_test, y_test) -> np.ndarray` "
-                    "devuelve la matriz de confusion 2x2 "
+                    "devuelve la matriz de confusión 2x2 "
                     "(`confusion_matrix`) del pipeline ya entrenado sobre "
                     "el test."
                 ),
@@ -853,8 +853,8 @@ CAPSTONES: list[dict] = [
                     "`ranking_coeficientes(pipe, nombres) -> list` devuelve "
                     "una lista de tuplas `(nombre, magnitud)` con el valor "
                     "absoluto del coeficiente de cada feature, ordenada de "
-                    "mayor a menor magnitud. El ultimo paso del pipeline es "
-                    "la regresion logistica."
+                    "mayor a menor magnitud. El último paso del pipeline es "
+                    "la regresión logística."
                 ),
             },
         ],
@@ -1058,7 +1058,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "predecir_con_umbral: monotono, 0->todo, 1->nada",
+                "name": "predecir_con_umbral: monótono, 0->todo, 1->nada",
                 "code": (
                     "import numpy as np\n"
                     "from sklearn.datasets import load_breast_cancer\n"
@@ -1101,10 +1101,10 @@ CAPSTONES: list[dict] = [
     {
         "slug": "track-4-mlp-desde-cero",
         "track": "track-4",
-        "title": "Red neuronal desde cero: tu propia mini-libreria de deep learning",
+        "title": "Red neuronal desde cero: tu propia mini-librería de deep learning",
         "short_description": (
             "Construye una red neuronal completa con numpy puro: "
-            "inicializacion, forward, perdida, backprop encadenado, "
+            "inicialización, forward, pérdida, backprop encadenado, "
             "descenso de gradiente y un bucle de entrenamiento que "
             "resuelve un problema no lineal. Cierra el Track 4 de Deep "
             "Learning."
@@ -1112,16 +1112,16 @@ CAPSTONES: list[dict] = [
         "description": (
             "## Contexto\n\n"
             "A lo largo del Track 4 construiste cada pieza de una red "
-            "neuronal (neurona, perdida, backprop, training loop, MLP). "
-            "Ahora las juntas en una **mini-libreria** coherente: un "
-            "modulo `red.py` con funciones puras que, combinadas, "
-            "entrenan un perceptron multicapa de 2 capas para clasificar "
+            "neuronal (neurona, pérdida, backprop, training loop, MLP). "
+            "Ahora las juntas en una **mini-librería** coherente: un "
+            "módulo `red.py` con funciones puras que, combinadas, "
+            "entrenan un perceptrón multicapa de 2 capas para clasificar "
             "datos **no linealmente separables** — todo con numpy, sin "
             "PyTorch ni sklearn.\n\n"
-            "## Que integra este capstone\n\n"
+            "## Qué integra este capstone\n\n"
             "- **DL 1** — forward de una capa (`X @ W + b`) y "
             "activaciones (relu, sigmoid).\n"
-            "- **DL 2** — perdida BCE con clip.\n"
+            "- **DL 2** — pérdida BCE con clip.\n"
             "- **DL 3** — backprop encadenado por 2 capas (verificado con "
             "gradient checking).\n"
             "- **DL 4** — descenso de gradiente y bucle de "
@@ -1133,21 +1133,21 @@ CAPSTONES: list[dict] = [
             "X --[W1,b1]--> relu --[W2,b2]--> sigmoid --> p (probabilidad)\n"
             "```\n\n"
             "Los pesos viven en un dict `params = {'W1','b1','W2','b2'}`. "
-            "El `forward` devuelve tambien un `cache` con los valores "
+            "El `forward` devuelve también un `cache` con los valores "
             "intermedios que el `backward` necesita.\n\n"
             "## Estructura\n\n"
             "```\n"
             "mlp/\n"
-            "  red.py       # La mini-libreria: las 8 funciones que se evaluan\n"
+            "  red.py       # La mini-librería: las 8 funciones que se evalúan\n"
             "  demo.py      # Script libre para experimentar (no se evalua)\n"
             "```\n\n"
-            "## Como se evalua\n\n"
+            "## Cómo se evalúa\n\n"
             "Al pulsar **Enviar capstone**, la plataforma corre 8 tests "
-            "ocultos: verifican cada funcion por separado, hacen "
+            "ocultos: verifican cada función por separado, hacen "
             "**gradient checking** de tu backprop contra el gradiente "
-            "numerico, y al final entrenan tu red sobre un dataset no "
-            "lineal comprobando que alcanza **mas del 95% de "
-            "accuracy**. Necesitas pasar al menos **7 de 8** para "
+            "numérico, y al final entrenan tu red sobre un dataset no "
+            "lineal comprobando que alcanza **más del 95% de "
+            "accuracy**. Necesitas pasar **los 8** para "
             "completar el capstone y desbloquear el certificado del "
             "Track 4."
         ),
@@ -1188,7 +1188,7 @@ CAPSTONES: list[dict] = [
                     "`{'dW1','db1','dW2','db2'}` con el backprop "
                     "encadenado: `dz2=(p-y)/N`, `dW2=h.T@dz2`, "
                     "`dh=dz2@W2.T`, `dz1=dh*(z1>0)`, `dW1=X.T@dz1`. Debe "
-                    "coincidir con el gradiente numerico."
+                    "coincidir con el gradiente numérico."
                 ),
             },
             {
@@ -1204,9 +1204,9 @@ CAPSTONES: list[dict] = [
                 "text": (
                     "`entrenar(X, y, d_hidden=8, lr=0.5, epocas=3000, "
                     "seed=0) -> (params, historial)` inicializa los "
-                    "pesos y en cada epoca hace forward, guarda la BCE, "
+                    "pesos y en cada época hace forward, guarda la BCE, "
                     "backward y actualiza. Devuelve los pesos finales y "
-                    "la lista de perdidas."
+                    "la lista de pérdidas."
                 ),
             },
             {
@@ -1220,7 +1220,7 @@ CAPSTONES: list[dict] = [
             {
                 "id": "R8",
                 "text": (
-                    "`accuracy(y, pred) -> float` devuelve la fraccion de "
+                    "`accuracy(y, pred) -> float` devuelve la fracción de "
                     "aciertos entre etiquetas verdaderas y predichas."
                 ),
             },
@@ -1432,7 +1432,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "accuracy: fraccion correcta",
+                "name": "accuracy: fracción correcta",
                 "code": (
                     "from red import accuracy\n"
                     "assert accuracy([1, 0, 1, 0], [[1], [0], [0], [0]]) == 0.75\n"
@@ -1466,21 +1466,21 @@ CAPSTONES: list[dict] = [
         "track": "track-5",
         "title": "Nebula RAG: el asistente completo",
         "short_description": (
-            "Construye el asistente de atencion al cliente de Nebula en cinco modulos: recuperacion con umbral y citas, un agente que consulta pedidos, un router que decide entre los dos y una evaluacion automatica. Se corrige con un LLM falso; el LLM real queda como paso opcional."
+            "Construye el asistente de atención al cliente de Nebula en cinco módulos: recuperación con umbral y citas, un agente que consulta pedidos, un router que decide entre los dos y una evaluación automática. Se corrige con un LLM falso; el LLM real queda como paso opcional."
         ),
         "description": (
             "## Contexto\n"
             "\n"
-            'Nebula, la tienda online de las lecciones AI 4-6, quiere poner su asistente delante de clientes reales. Tiene dos tipos de preguntas: las que se responden con sus **documentos** ("¿cuanto tarda el envio?") y las que necesitan **datos vivos** ("¿donde esta mi pedido 1001?"). Y antes de publicarlo quiere una **evaluacion** que diga, con numeros, si funciona.\n'
+            'Nebula, la tienda online de las lecciones AI 4-6, quiere poner su asistente delante de clientes reales. Tiene dos tipos de preguntas: las que se responden con sus **documentos** ("¿cuánto tarda el envío?") y las que necesitan **datos vivos** ("¿dónde está mi pedido 1001?"). Y antes de publicarlo quiere una **evaluación** que diga, con números, si funciona.\n'
             "\n"
-            "Vas a construir el sistema entero, separado en modulos como se haria en un proyecto real.\n"
+            "Vas a construir el sistema entero, separado en módulos como se haría en un proyecto real.\n"
             "\n"
-            "## Que integra este capstone\n"
+            "## Qué integra este capstone\n"
             "\n"
             "- **AI 1-2**: embeddings de bolsa de palabras y similitud coseno para recuperar.\n"
-            '- **AI 3-4**: prompt con fuentes numeradas, umbral de relevancia ("no lo se" sin llamar al LLM) y citas verificables.\n'
+            '- **AI 3-4**: prompt con fuentes numeradas, umbral de relevancia ("no lo sé" sin llamar al LLM) y citas verificables.\n'
             "- **AI 5**: un agente con una herramienta, que valida los argumentos, captura los errores y no entra en bucle.\n"
-            "- **AI 6**: una evaluacion con metricas automaticas (cobertura de datos clave, recall de fuentes) y un LLM juez cuyo veredicto se valida.\n"
+            "- **AI 6**: una evaluación con métricas automáticas (cobertura de datos clave, recall de fuentes) y un LLM juez cuyo veredicto se valida.\n"
             "\n"
             "## Arquitectura\n"
             "\n"
@@ -1493,7 +1493,7 @@ CAPSTONES: list[dict] = [
             "evaluacion.evaluar(casos, sistema_fn, juez_fn) ──> tasa de aprobados + casos sin veredicto\n"
             "```\n"
             "\n"
-            "Ninguna funcion llama al LLM por su cuenta: **todas reciben `llm_fn`**, una funcion `async` que toma un prompt y devuelve texto. Esa inyeccion es lo que permite corregir el proyecto con un LLM falso (determinista y gratis) y usar el real sin cambiar una linea.\n"
+            "Ninguna función llama al LLM por su cuenta: **todas reciben `llm_fn`**, una función `async` que toma un prompt y devuelve texto. Esa inyección es lo que permite corregir el proyecto con un LLM falso (determinista y gratis) y usar el real sin cambiar una línea.\n"
             "\n"
             "## Estructura\n"
             "\n"
@@ -1511,30 +1511,30 @@ CAPSTONES: list[dict] = [
             "\n"
             "Las funciones que ya vienen escritas (`describir_herramientas`, `construir_prompt`, `prompt_juez`) no hace falta tocarlas.\n"
             "\n"
-            "## Como se evalua\n"
+            "## Cómo se evalúa\n"
             "\n"
-            'Al pulsar "Enviar capstone" corren **10 tests ocultos**, uno por requisito, en tu navegador. Cada test importa tus modulos desde cero y usa **sus propios datos** y un **LLM falso** que devuelve respuestas guionizadas y anota los prompts que recibe: asi comprueba, por ejemplo, que no se llama al LLM cuando nada supera el umbral, o que el agente le pasa la observacion del paso anterior. Para aprobar hay que pasar **los 10**.\n'
+            'Al pulsar "Enviar capstone" corren **10 tests ocultos**, uno por requisito, en tu navegador. Cada test importa tus módulos desde cero y usa **sus propios datos** y un **LLM falso** que devuelve respuestas guionizadas y anota los prompts que recibe: así comprueba, por ejemplo, que no se llama al LLM cuando nada supera el umbral, o que el agente le pasa la observación del paso anterior. Para aprobar hay que pasar **los 10**.\n'
             "\n"
             "Los tests son `async`: tus funciones `responder`, `ejecutar_agente`, `atender` y `evaluar` deben ser `async def` y hacer `await` de `llm_fn`, `sistema_fn` y `juez_fn`.\n"
             "\n"
             "## Paso opcional: el LLM real\n"
             "\n"
-            "No cuenta para aprobar. En el editor de PyCode existe `pycode.llm_complete(prompt)`, que llama al modelo real a traves del backend. `demo.py` muestra como envolverlo en un `llm_fn` y lanzar la evaluacion con los casos de `datos.py`. Como el editor trabaja con un solo archivo, pega alli tus cinco modulos seguidos del contenido de `demo.py` (quitando los `from ... import` entre modulos), o ejecutalo en local con tu propio `llm_fn`. Con un modelo real las respuestas cambian de una ejecucion a otra: por eso la nota se pone con el LLM falso y el real sirve para ver la tasa de aprobados de verdad.\n"
+            "No cuenta para aprobar. En el editor de PyCode existe `pycode.llm_complete(prompt)`, que llama al modelo real a través del backend. `demo.py` muestra cómo envolverlo en un `llm_fn` y lanzar la evaluación con los casos de `datos.py`. Como el editor trabaja con un solo archivo, pega allí tus cinco módulos seguidos del contenido de `demo.py` (quitando los `from ... import` entre módulos), o ejecútalo en local con tu propio `llm_fn`. Con un modelo real las respuestas cambian de una ejecución a otra: por eso la nota se pone con el LLM falso y el real sirve para ver la tasa de aprobados de verdad.\n"
             "\n"
-            'Fijate tambien en las fuentes que recupera: con bolsa de palabras, las palabras vacias pesan tanto como las importantes, y "¿tienen tienda fisica en Madrid?" puede recuperar un documento solo porque comparte "en". Filtrarlas, o cambiar a embeddings de verdad, es la primera mejora que la evaluacion te dejaria medir.\n'
+            'Fíjate también en las fuentes que recupera: con bolsa de palabras, las palabras vacías pesan tanto como las importantes, y "¿tienen tienda física en Madrid?" puede recuperar un documento solo porque comparte "en". Filtrarlas, o cambiar a embeddings de verdad, es la primera mejora que la evaluación te dejaría medir.\n'
         ),
         "requirements": [
             {
                 "id": "R1",
-                "text": "`recuperacion.py`: `tokenizar(texto)` pasa a minusculas, quita las tildes (`unicodedata.normalize('NFD', ...)` + `encode('ascii', 'ignore')`) y devuelve `re.findall(r'\\w+', ...)`. `embed_bow(texto, vocab)` devuelve un vector numpy con cuantas veces aparece cada palabra del vocabulario (las que no estan no cuentan). `construir_indice(textos)` devuelve `{'textos', 'vocab', 'matriz'}`: el vocabulario ordenado sin repetidos y una matriz `(N, V)` con un embedding por fila.",
+                "text": "`recuperacion.py`: `tokenizar(texto)` pasa a minúsculas, quita las tildes (`unicodedata.normalize('NFD', ...)` + `encode('ascii', 'ignore')`) y devuelve `re.findall(r'\\w+', ...)`. `embed_bow(texto, vocab)` devuelve un vector numpy con cuántas veces aparece cada palabra del vocabulario (las que no están no cuentan). `construir_indice(textos)` devuelve `{'textos', 'vocab', 'matriz'}`: el vocabulario ordenado sin repetidos y una matriz `(N, V)` con un embedding por fila.",
             },
             {
                 "id": "R2",
-                "text": "`recuperar(pregunta, indice, k=3, umbral=0.2)` devuelve una lista de tuplas `(indice_del_texto, similitud)` con la similitud coseno entre la pregunta y cada fila: solo las que llegan al umbral (`>=`), de mayor a menor (en empate, el indice menor primero), como mucho `k`. Un vector de ceros tiene similitud 0, sin dividir entre cero. Los indices son `int` y las similitudes `float`.",
+                "text": "`recuperar(pregunta, indice, k=3, umbral=0.2)` devuelve una lista de tuplas `(indice_del_texto, similitud)` con la similitud coseno entre la pregunta y cada fila: solo las que llegan al umbral (`>=`), de mayor a menor (en empate, el índice menor primero), como mucho `k`. Un vector de ceros tiene similitud 0, sin dividir entre cero. Los índices son `int` y las similitudes `float`.",
             },
             {
                 "id": "R3",
-                "text": "`asistente.py`: `prompt_con_fuentes(pregunta, fragmentos)` incluye la pregunta y cada fragmento en su propia linea como `[1] texto`, `[2] texto`... en orden, e instruye al modelo a citar con esos numeros. `extraer_citas(respuesta, n_fuentes)` devuelve los numeros citados entre corchetes (`[2]`, `[1, 3]`) en orden de aparicion, sin repetidos y descartando los que no estan entre 1 y `n_fuentes`.",
+                "text": "`asistente.py`: `prompt_con_fuentes(pregunta, fragmentos)` incluye la pregunta y cada fragmento en su propia línea como `[1] texto`, `[2] texto`... en orden, e instruye al modelo a citar con esos números. `extraer_citas(respuesta, n_fuentes)` devuelve los números citados entre corchetes (`[2]`, `[1, 3]`) en orden de aparición, sin repetidos y descartando los que no están entre 1 y `n_fuentes`.",
             },
             {
                 "id": "R4",
@@ -1542,27 +1542,27 @@ CAPSTONES: list[dict] = [
             },
             {
                 "id": "R5",
-                "text": "`herramientas.py`: `crear_herramientas(pedidos)` devuelve `{'consultar_pedido': {'descripcion', 'parametros', 'funcion'}}` con `parametros == ['numero']`. La funcion busca `str(numero)` en el diccionario **recibido** y devuelve `'Pedido 1001: en camino, entrega estimada 2026-09-20'`; si el pedido no existe lanza `KeyError`.",
+                "text": "`herramientas.py`: `crear_herramientas(pedidos)` devuelve `{'consultar_pedido': {'descripcion', 'parametros', 'funcion'}}` con `parametros == ['numero']`. La función busca `str(numero)` en el diccionario **recibido** y devuelve `'Pedido 1001: en camino, entrega estimada 2026-09-20'`; si el pedido no existe lanza `KeyError`.",
             },
             {
                 "id": "R6",
-                "text": "`parsear_accion(texto)` acepta JSON suelto o dentro de una cerca de codigo y devuelve `{'tipo': 'herramienta', 'nombre', 'argumentos'}`, `{'tipo': 'respuesta', 'texto'}` o `{'tipo': 'error', 'detalle'}`. `ejecutar_herramienta(accion, herramientas)` nunca lanza: devuelve `'Resultado: <valor>'`, o `'Error: la herramienta X no existe'`, `'Error: falta el argumento a'` / `'Error: argumento no permitido: c'` (unidos con `'; '`, faltan primero, cada grupo en orden alfabetico), o `'Error: <Excepcion>: <mensaje>'` si la funcion falla.",
+                "text": "`parsear_accion(texto)` acepta JSON suelto o dentro de una cerca de código y devuelve `{'tipo': 'herramienta', 'nombre', 'argumentos'}`, `{'tipo': 'respuesta', 'texto'}` o `{'tipo': 'error', 'detalle'}`. `ejecutar_herramienta(accion, herramientas)` nunca lanza: devuelve `'Resultado: <valor>'`, o `'Error: la herramienta X no existe'`, `'Error: falta el argumento a'` / `'Error: argumento no permitido: c'` (unidos con `'; '`, faltan primero, cada grupo en orden alfabético), o `'Error: <Excepcion>: <mensaje>'` si la función falla.",
             },
             {
                 "id": "R7",
-                "text": "`async ejecutar_agente(pregunta, herramientas, llm_fn, max_pasos=4)` repite: prompt con `construir_prompt`, llamada al LLM, `parsear_accion`. Si es una respuesta, termina con `{'respuesta': texto, 'pasos': pasos, 'motivo': 'respuesta'}`. Si no, anade `{'llm': texto, 'observacion': ...}` a `pasos` (el resultado de la herramienta, o un texto que empieza por `'Error'` si el formato era invalido) y sigue. Tras `max_pasos` llamadas devuelve `{'respuesta': None, 'pasos': pasos, 'motivo': 'max_pasos'}`.",
+                "text": "`async ejecutar_agente(pregunta, herramientas, llm_fn, max_pasos=4)` repite: prompt con `construir_prompt`, llamada al LLM, `parsear_accion`. Si es una respuesta, termina con `{'respuesta': texto, 'pasos': pasos, 'motivo': 'respuesta'}`. Si no, añade `{'llm': texto, 'observacion': ...}` a `pasos` (el resultado de la herramienta, o un texto que empieza por `'Error'` si el formato era inválido) y sigue. Tras `max_pasos` llamadas devuelve `{'respuesta': None, 'pasos': pasos, 'motivo': 'max_pasos'}`.",
             },
             {
                 "id": "R8",
-                "text": "`nebula.py`: `async atender(pregunta, indice, herramientas, llm_fn)` es el router. Si la pregunta contiene un numero de 4 o mas cifras, usa el agente y devuelve `{'modo': 'agente', 'respuesta': ..., 'fuentes': []}` (con `SIN_RESPUESTA` si el agente agoto los pasos). Si no, usa `responder` y devuelve `{'modo': 'rag', 'respuesta': ..., 'fuentes': ...}`.",
+                "text": "`nebula.py`: `async atender(pregunta, indice, herramientas, llm_fn)` es el router. Si la pregunta contiene un número de 4 o más cifras, usa el agente y devuelve `{'modo': 'agente', 'respuesta': ..., 'fuentes': []}` (con `SIN_RESPUESTA` si el agente agoto los pasos). Si no, usa `responder` y devuelve `{'modo': 'rag', 'respuesta': ..., 'fuentes': ...}`.",
             },
             {
                 "id": "R9",
-                "text": "`evaluacion.py`: `contiene_datos(respuesta, datos_clave)` devuelve la fraccion de datos clave que aparecen en la respuesta, comparando ambos normalizados (minusculas, sin tildes, signos como espacios, espacios colapsados); sin datos clave vale `1.0`. `puntuar_fuentes(citadas, esperadas)` devuelve `{'precision', 'recall'}` como conjuntos: precision `0.0` sin citadas y recall `1.0` sin esperadas.",
+                "text": "`evaluacion.py`: `contiene_datos(respuesta, datos_clave)` devuelve la fracción de datos clave que aparecen en la respuesta, comparando ambos normalizados (minúsculas, sin tildes, signos como espacios, espacios colapsados); sin datos clave vale `1.0`. `puntuar_fuentes(citadas, esperadas)` devuelve `{'precision', 'recall'}` como conjuntos: precisión `0.0` sin citadas y recall `1.0` sin esperadas.",
             },
             {
                 "id": "R10",
-                "text": "`parsear_veredicto(texto)` lee `{\"puntuacion\": 1-5, \"motivo\": ...}` (suelto o en cerca de codigo) y devuelve `{'puntuacion', 'motivo'}` o `None` si no es un entero (ni `bool`) entre 1 y 5. `async evaluar(casos, sistema_fn, juez_fn, nota_minima=4)` ejecuta cada caso y devuelve `{'casos': [{'id', 'aprobado', 'cobertura', 'recall', 'puntuacion'}], 'tasa_aprobados', 'sin_veredicto'}`. Un caso aprueba con cobertura 1.0, recall 1.0 y nota del juez `>= nota_minima`; sin veredicto no aprueba y su id va a `sin_veredicto`.",
+                "text": "`parsear_veredicto(texto)` lee `{\"puntuacion\": 1-5, \"motivo\": ...}` (suelto o en cerca de código) y devuelve `{'puntuacion', 'motivo'}` o `None` si no es un entero (ni `bool`) entre 1 y 5. `async evaluar(casos, sistema_fn, juez_fn, nota_minima=4)` ejecuta cada caso y devuelve `{'casos': [{'id', 'aprobado', 'cobertura', 'recall', 'puntuacion'}], 'tasa_aprobados', 'sin_veredicto'}`. Un caso aprueba con cobertura 1.0, recall 1.0 y nota del juez `>= nota_minima`; sin veredicto no aprueba y su id va a `sin_veredicto`.",
             },
         ],
         "starter_files": [
@@ -1580,7 +1580,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def tokenizar(texto):\n"
                     "    \"\"\"'¿Cuanto tarda el ENVIO?' -> ['cuanto', 'tarda', 'el', 'envio'].\"\"\"\n"
-                    "    # TODO: minusculas, quitar tildes (NFD + encode('ascii', 'ignore')) y re.findall(r'\\w+', ...)\n"
+                    "    # TODO: minúsculas, quitar tildes (NFD + encode('ascii', 'ignore')) y re.findall(r'\\w+', ...)\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
@@ -1599,7 +1599,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def recuperar(pregunta, indice, k=3, umbral=0.2):\n"
                     '    """[(i, similitud), ...] con similitud >= umbral, de mayor a menor, como mucho k."""\n'
-                    "    # TODO: embedding de la pregunta con el vocabulario del indice\n"
+                    "    # TODO: embedding de la pregunta con el vocabulario del índice\n"
                     "    # TODO: similitud coseno contra cada fila (0 si alguna norma es 0)\n"
                     "    # TODO: ordenar de forma estable (np.argsort(-sims, kind='stable')), filtrar y cortar en k\n"
                     "    raise NotImplementedError\n"
@@ -1628,15 +1628,15 @@ CAPSTONES: list[dict] = [
                     "def extraer_citas(respuesta, n_fuentes):\n"
                     '    """\'Tarda 3 dias [2]. Gratis [1, 2] y [7].\' con n_fuentes=2 -> [2, 1]."""\n'
                     "    # TODO: re.findall(r'\\[([\\d,\\s]+)\\]', respuesta) da el interior de cada corchete\n"
-                    "    # TODO: sin repetidos, en orden de aparicion, solo 1..n_fuentes\n"
+                    "    # TODO: sin repetidos, en orden de aparición, solo 1..n_fuentes\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
                     "async def responder(pregunta, indice, llm_fn, k=3, umbral=0.2):\n"
                     '    """{\'respuesta\': texto, \'fuentes\': [textos citados]}; NO_SE sin llamar al LLM."""\n'
-                    "    # TODO: recuperar(pregunta, indice, k, umbral); si esta vacio -> NO_SE y fuentes []\n"
+                    "    # TODO: recuperar(pregunta, indice, k, umbral); si está vacío -> NO_SE y fuentes []\n"
                     "    # TODO: fragmentos = textos recuperados; texto = await llm_fn(prompt_con_fuentes(...))\n"
-                    "    # TODO: fuentes = fragmentos citados segun extraer_citas\n"
+                    "    # TODO: fuentes = fragmentos citados según extraer_citas\n"
                     "    raise NotImplementedError\n"
                 ),
             },
@@ -1648,7 +1648,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "import json\n"
                     "\n"
-                    "CERCA = '`' * 3  # tres acentos graves: la cerca de un bloque de codigo\n"
+                    "CERCA = '`' * 3  # tres acentos graves: la cerca de un bloque de código\n"
                     "\n"
                     "\n"
                     "def describir_herramientas(herramientas):\n"
@@ -1683,13 +1683,13 @@ CAPSTONES: list[dict] = [
                     '        # TODO: return f"Pedido {numero}: {estado}, entrega estimada {entrega}"\n'
                     "        raise NotImplementedError\n"
                     "\n"
-                    "    # TODO: devuelve la ficha con descripcion, parametros y funcion\n"
+                    "    # TODO: devuelve la ficha con descripción, parametros y funcion\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
                     "def parsear_accion(texto):\n"
                     "    \"\"\"Texto del LLM -> {'tipo': 'herramienta'|'respuesta'|'error', ...}.\"\"\"\n"
-                    "    # TODO: si hay CERCA, quedate con lo de dentro (y quita el 'json' inicial)\n"
+                    "    # TODO: si hay CERCA, quédate con lo de dentro (y quita el 'json' inicial)\n"
                     "    # TODO: json.loads con try/except json.JSONDecodeError -> tipo 'error'\n"
                     "    # TODO: 'herramienta' en el dict -> tipo 'herramienta'; 'respuesta' -> tipo 'respuesta'\n"
                     "    raise NotImplementedError\n"
@@ -1699,7 +1699,7 @@ CAPSTONES: list[dict] = [
                     '    """Nunca lanza: \'Resultado: ...\' o \'Error: ...\'."""\n'
                     "    # TODO: herramienta desconocida -> 'Error: la herramienta X no existe'\n"
                     "    # TODO: faltan / sobran argumentos -> 'Error: falta el argumento a; argumento no permitido: c'\n"
-                    "    # TODO: llama a la funcion con **argumentos dentro de try/except Exception\n"
+                    "    # TODO: llama a la función con **argumentos dentro de try/except Exception\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
@@ -1730,7 +1730,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "async def atender(pregunta, indice, herramientas, llm_fn):\n"
                     "    \"\"\"{'modo': 'agente'|'rag', 'respuesta': ..., 'fuentes': [...]}.\"\"\"\n"
-                    "    # TODO: re.search(r'\\d{4,}', pregunta) -> hay numero de pedido -> agente\n"
+                    "    # TODO: re.search(r'\\d{4,}', pregunta) -> hay número de pedido -> agente\n"
                     "    # TODO: agente: respuesta None (agoto los pasos) -> SIN_RESPUESTA; fuentes []\n"
                     "    # TODO: si no: resultado = await responder(pregunta, indice, llm_fn)\n"
                     "    raise NotImplementedError\n"
@@ -1761,7 +1761,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def normalizar(texto):\n"
                     '    """\'¡Llega en 3 DIAS!\' -> \'llega en 3 dias\'."""\n'
-                    "    # TODO: minusculas, sin tildes, signos -> espacios (re.sub(r'[^\\w\\s]', ' ', ...)), espacios colapsados\n"
+                    "    # TODO: minúsculas, sin tildes, signos -> espacios (re.sub(r'[^\\w\\s]', ' ', ...)), espacios colapsados\n"
                     "    raise NotImplementedError\n"
                     "\n"
                     "\n"
@@ -1919,7 +1919,7 @@ CAPSTONES: list[dict] = [
                     "assert [i for i, _ in recuperar('envio gratis en dias', indice, k=3, umbral=0.5)] == [1]\n"
                     "assert recuperar('horario de la tienda', indice) == []\n"
                     "empate = construir_indice(['tarjeta roja', 'tarjeta azul'])\n"
-                    "assert [i for i, _ in recuperar('tarjeta', empate)] == [0, 1], 'en empate va primero el indice menor'"
+                    "assert [i for i, _ in recuperar('tarjeta', empate)] == [0, 1], 'en empate va primero el índice menor'"
                 ),
             },
             {
@@ -2013,7 +2013,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "R7 · ejecutar_agente: observaciones y limite de pasos",
+                "name": "R7 · ejecutar_agente: observaciones y límite de pasos",
                 "code": (
                     "from herramientas import ejecutar_agente, crear_herramientas\n"
                     "h = crear_herramientas({'1001': {'estado': 'en camino', 'entrega': '2026-09-20'}})\n"
@@ -2032,7 +2032,7 @@ CAPSTONES: list[dict] = [
                     "assert len(r['pasos']) == 2, r['pasos']\n"
                     "assert r['pasos'][0]['observacion'] == 'Resultado: Pedido 1001: en camino, entrega estimada 2026-09-20', r['pasos'][0]\n"
                     "assert r['pasos'][1]['observacion'].startswith('Error'), r['pasos'][1]\n"
-                    "assert 'Resultado: Pedido 1001' in prompts[1], 'el LLM debe ver la observacion del paso anterior'\n"
+                    "assert 'Resultado: Pedido 1001' in prompts[1], 'el LLM debe ver la observación del paso anterior'\n"
                     "assert len(prompts) == 3\n"
                     "llamadas = []\n"
                     "async def llm_terco(prompt):\n"
@@ -2135,24 +2135,24 @@ CAPSTONES: list[dict] = [
     {
         "slug": "track-6-pipeline-produccion",
         "track": "track-6",
-        "title": "Pipeline de produccion: del experimento al despliegue",
+        "title": "Pipeline de producción: del experimento al despliegue",
         "short_description": (
-            "Monta el pipeline completo de Nebula en cinco modulos: experimentos reproducibles, registro de modelos con checksum, un servicio con contrato de entrada, monitoreo de drift sobre su log y un despliegue con puerta de calidad, rollout y rollback."
+            "Monta el pipeline completo de Nebula en cinco módulos: experimentos reproducibles, registro de modelos con checksum, un servicio con contrato de entrada, monitoreo de drift sobre su log y un despliegue con puerta de calidad, rollout y rollback."
         ),
         "description": (
             "## Contexto\n"
             "\n"
-            "El modelo de devoluciones de Nebula ya existe: predice si un pedido acabara devuelto. Lo que no existe es **todo lo que hay alrededor**, que es lo que separa un cuaderno de un sistema en produccion. Hoy nadie sabe con que datos se entreno el que esta sirviendo, el artefacto es un `.pkl` sin firma, el servicio revienta con una peticion rara, nadie mira si los datos han cambiado y desplegar consiste en que alguien copie un archivo un viernes.\n"
+            "El modelo de devoluciones de Nebula ya existe: predice si un pedido acabará devuelto. Lo que no existe es **todo lo que hay alrededor**, que es lo que separa un cuaderno de un sistema en producción. Hoy nadie sabe con qué datos se entrenó el que está sirviendo, el artefacto es un `.pkl` sin firma, el servicio revienta con una petición rara, nadie mira si los datos han cambiado y desplegar consiste en que alguien copie un archivo un viernes.\n"
             "\n"
-            "Vas a construir ese alrededor entero, separado en modulos como se haria en un proyecto real.\n"
+            "Vas a construir ese alrededor entero, separado en módulos como se haría en un proyecto real.\n"
             "\n"
-            "## Que integra este capstone\n"
+            "## Qué integra este capstone\n"
             "\n"
-            "- **MLOps 1**: semillas, division reproducible, huellas SHA-256 y manifiesto del experimento.\n"
-            "- **MLOps 2**: runs con metricas, eleccion del mejor, artefacto con checksum y registro de versiones con etapas.\n"
-            "- **MLOps 3**: contrato de entrada, validacion que acumula errores, vector de caracteristicas y respuestas 200/422/500/503.\n"
+            "- **MLOps 1**: semillas, división reproducible, huellas SHA-256 y manifiesto del experimento.\n"
+            "- **MLOps 2**: runs con métricas, elección del mejor, artefacto con checksum y registro de versiones con etapas.\n"
+            "- **MLOps 3**: contrato de entrada, validación que acumula errores, vector de características y respuestas 200/422/500/503.\n"
             "- **MLOps 4**: histogramas con bordes fijos, PSI y alertas de drift sobre el log del servicio.\n"
-            "- **MLOps 5**: puerta de calidad, champion contra challenger, reparto de trafico y los cuatro finales de un despliegue.\n"
+            "- **MLOps 5**: puerta de calidad, champion contra challenger, reparto de tráfico y los cuatro finales de un despliegue.\n"
             "\n"
             "## Arquitectura\n"
             "\n"
@@ -2168,7 +2168,7 @@ CAPSTONES: list[dict] = [
             "                                                                                      pausado\n"
             "```\n"
             "\n"
-            "Cada pieza recibe lo que necesita como argumento: el modelo entra en el servicio como `modelo_fn`, y el despliegue mide cada paso del rollout con un `medir_fn`. Esa inyeccion es lo que permite corregir el proyecto entero con datos de juguete, deterministas y sin entrenar nada de verdad.\n"
+            "Cada pieza recibe lo que necesita como argumento: el modelo entra en el servicio como `modelo_fn`, y el despliegue mide cada paso del rollout con un `medir_fn`. Esa inyección es lo que permite corregir el proyecto entero con datos de juguete, deterministas y sin entrenar nada de verdad.\n"
             "\n"
             "## Estructura\n"
             "\n"
@@ -2186,58 +2186,58 @@ CAPSTONES: list[dict] = [
             "demo.py               el pipeline de punta a punta (no se evalua)\n"
             "```\n"
             "\n"
-            "Las funciones que ya vienen escritas (`coaccionar`, `severidad`, `tasa_error`, `revisar_requisitos`) no hace falta tocarlas: son las de las lecciones, puestas ahi para que te centres en el resto.\n"
+            "Las funciones que ya vienen escritas (`coaccionar`, `severidad`, `tasa_error`, `revisar_requisitos`) no hace falta tocarlas: son las de las lecciones, puestas ahí para que te centres en el resto.\n"
             "\n"
-            "## Como se evalua\n"
+            "## Cómo se evalúa\n"
             "\n"
-            'Al pulsar "Enviar capstone" corren **10 tests ocultos**, uno por requisito, en tu navegador. Cada test importa tus modulos desde cero y usa **sus propios datos**, nunca los de `datos.py`: un manifiesto se comprueba con otras filas, el servicio con otro esquema y el despliegue con un `medir_fn` de juguete. Para aprobar hay que pasar **los 10**.\n'
+            'Al pulsar "Enviar capstone" corren **10 tests ocultos**, uno por requisito, en tu navegador. Cada test importa tus módulos desde cero y usa **sus propios datos**, nunca los de `datos.py`: un manifiesto se comprueba con otras filas, el servicio con otro esquema y el despliegue con un `medir_fn` de juguete. Para aprobar hay que pasar **los 10**.\n'
             "\n"
-            "Ninguna funcion entrena un modelo de verdad ni llama a la red: donde hace falta un modelo se inyecta una funcion, igual que en las lecciones.\n"
+            "Ninguna función entrena un modelo de verdad ni llama a la red: donde hace falta un modelo se inyecta una función, igual que en las lecciones.\n"
             "\n"
             "## Paso opcional: el pipeline entero\n"
             "\n"
-            "No cuenta para aprobar. `demo.py` encadena las cinco piezas con los datos de `datos.py`: divide, entrena un modelo de umbral, registra el run, guarda el artefacto con su checksum, atiende un puñado de peticiones, monitorea el log resultante y decide si el candidato se despliega. Como el editor de PyCode trabaja con un solo archivo, pega alli tus cinco modulos seguidos del contenido de `demo.py` (quitando los `from ... import` entre modulos). Es la forma de ver que las piezas encajan de verdad y no solo pasan los tests por separado.\n"
+            "No cuenta para aprobar. `demo.py` encadena las cinco piezas con los datos de `datos.py`: divide, entrena un modelo de umbral, registra el run, guarda el artefacto con su checksum, atiende un puñado de peticiones, monitorea el log resultante y decide si el candidato se despliega. Como el editor de PyCode trabaja con un solo archivo, pega allí tus cinco módulos seguidos del contenido de `demo.py` (quitando los `from ... import` entre módulos). Es la forma de ver que las piezas encajan de verdad y no solo pasan los tests por separado.\n"
         ),
         "requirements": [
             {
                 "id": "R1",
-                "text": "`reproducibilidad.py`: `huella(texto, n=12)` devuelve los primeros `n` caracteres del SHA-256 del texto en UTF-8. `huella_config(config)` aplica `huella` a `json.dumps(config, sort_keys=True, separators=(',', ':'))`, de modo que el orden de las claves no cambie el resultado. `huella_datos(filas)` es la huella de la concatenacion de las huellas de cada fila (`json.dumps(fila, sort_keys=True)`), asi que el orden de las filas **si** cuenta. `dividir(filas, fraccion_test, semilla)` copia la lista, la baraja con `random.Random(semilla)`, parte por `round(len(filas) * fraccion_test)` y devuelve `(train, test)` con el test **primero** en la lista barajada.",
+                "text": "`reproducibilidad.py`: `huella(texto, n=12)` devuelve los primeros `n` caracteres del SHA-256 del texto en UTF-8. `huella_config(config)` aplica `huella` a `json.dumps(config, sort_keys=True, separators=(',', ':'))`, de modo que el orden de las claves no cambie el resultado. `huella_datos(filas)` es la huella de la concatenación de las huellas de cada fila (`json.dumps(fila, sort_keys=True)`), así que el orden de las filas **si** cuenta. `dividir(filas, fraccion_test, semilla)` copia la lista, la baraja con `random.Random(semilla)`, parte por `round(len(filas) * fraccion_test)` y devuelve `(train, test)` con el test **primero** en la lista barajada.",
             },
             {
                 "id": "R2",
-                "text": "`manifiesto(filas, config, semilla, entorno, metricas)` devuelve `{'datos': {'huella', 'filas'}, 'config': {'huella', 'valores'}, 'semilla', 'entorno', 'metricas', 'id'}`. `entorno` se copia (quien llame despues no puede cambiarlo). El `'id'` es la `huella_config` de un diccionario con **solo** `datos`, `config`, `semilla` y `entorno`: dos ejecuciones con la misma receta comparten id aunque las metricas cambien.",
+                "text": "`manifiesto(filas, config, semilla, entorno, metricas)` devuelve `{'datos': {'huella', 'filas'}, 'config': {'huella', 'valores'}, 'semilla', 'entorno', 'metricas', 'id'}`. `entorno` se copia (quien llame después no puede cambiarlo). El `'id'` es la `huella_config` de un diccionario con **solo** `datos`, `config`, `semilla` y `entorno`: dos ejecuciones con la misma receta comparten id aunque las métricas cambien.",
             },
             {
                 "id": "R3",
-                "text": "`registro.py`: `nuevo_run(run_id, params)` devuelve `{'id', 'params': <copia>, 'metricas': {}, 'historial': {}, 'estado': 'en_curso'}`. `registrar_metrica(run, nombre, valor, paso)` anade `[paso, valor]` (una **lista**) al historial y guarda el ultimo valor en `metricas`. `mejor_run(runs, metrica, mayor_es_mejor=True)` devuelve el mejor run entre los que tienen `estado == 'terminado'` **y** esa metrica; en empate gana el primero, y sin candidatos devuelve `None`.",
+                "text": "`registro.py`: `nuevo_run(run_id, params)` devuelve `{'id', 'params': <copia>, 'metricas': {}, 'historial': {}, 'estado': 'en_curso'}`. `registrar_metrica(run, nombre, valor, paso)` añade `[paso, valor]` (una **lista**) al historial y guarda el último valor en `metricas`. `mejor_run(runs, metrica, mayor_es_mejor=True)` devuelve el mejor run entre los que tienen `estado == 'terminado'` **y** esa métrica; en empate gana el primero, y sin candidatos devuelve `None`.",
             },
             {
                 "id": "R4",
-                "text": "`guardar_modelo(modelo, ruta)` escribe `pickle.dumps(modelo)` y devuelve su SHA-256 completo. `cargar_modelo(ruta, checksum)` compara el checksum del archivo **antes** de `pickle.loads` y lanza `ValueError` si no coincide. `registrar_version(registro, nombre, run_id, checksum)` anade `{'version': <len+1>, 'run_id', 'checksum', 'etapa': 'ninguna'}` y la devuelve. `promover(registro, nombre, version, etapa)` pone esa etapa y, si es `'production'`, archiva la que estuviera en produccion.",
+                "text": "`guardar_modelo(modelo, ruta)` escribe `pickle.dumps(modelo)` y devuelve su SHA-256 completo. `cargar_modelo(ruta, checksum)` compara el checksum del archivo **antes** de `pickle.loads` y lanza `ValueError` si no coincide. `registrar_version(registro, nombre, run_id, checksum)` añade `{'version': <len+1>, 'run_id', 'checksum', 'etapa': 'ninguna'}` y la devuelve. `promover(registro, nombre, version, etapa)` pone esa etapa y, si es `'production'`, archiva la que estuviera en producción.",
             },
             {
                 "id": "R5",
-                "text": "`servicio.py`: `validar(peticion, esquema)` devuelve `(datos, errores)` recorriendo el esquema en su orden: ausente con `'por_defecto'` se rellena, ausente sin el da `f'{nombre}: requerido'`; el valor se convierte con `coaccionar` (ya escrita) y si falla da `f\"{nombre}: se esperaba {tipo}\"`; despues, **solo el primer limite que falle** entre `'min'`, `'max'` y `'opciones'`. Al final, los campos que no estan en el esquema dan `f'{nombre}: campo desconocido'` en orden alfabetico. `vector(datos, orden, mapas)` recorre `orden` y devuelve `float`s, mapeando las categorias y lanzando `ValueError` si un nombre falta (`f'{nombre}: ausente'`) o la categoria no esta en el mapa (`f'{nombre}: categoria desconocida'`).",
+                "text": "`servicio.py`: `validar(peticion, esquema)` devuelve `(datos, errores)` recorriendo el esquema en su orden: ausente con `'por_defecto'` se rellena, ausente sin el da `f'{nombre}: requerido'`; el valor se convierte con `coaccionar` (ya escrita) y si falla da `f\"{nombre}: se esperaba {tipo}\"`; después, **solo el primer límite que falle** entre `'min'`, `'max'` y `'opciones'`. Al final, los campos que no están en el esquema dan `f'{nombre}: campo desconocido'` en orden alfabético. `vector(datos, orden, mapas)` recorre `orden` y devuelve `float`s, mapeando las categorías y lanzando `ValueError` si un nombre falta (`f'{nombre}: ausente'`) o la categoría no está en el mapa (`f'{nombre}: categoria desconocida'`).",
             },
             {
                 "id": "R6",
-                "text": "`servir(peticion, servicio, peticion_id)` devuelve siempre `{'codigo', 'peticion_id', 'version', 'cuerpo'}`: **503** con `{'error': 'modelo no cargado'}` y `version` `None` si `servicio['modelo_fn']` es `None`; **422** con `{'errores': [...]}` si la validacion o el vector fallan; **500** con `{'error': 'error interno'}` si `modelo_fn` lanza (el mensaje real no sale en la respuesta); **200** con `{'prediccion': valor}`. Salvo el 503, anade al log `{'id', 'codigo'}` mas `'errores'` (422), `'detalle'` con `str(e)` (500) o `'entrada'` y `'prediccion'` (200).",
+                "text": "`servir(peticion, servicio, peticion_id)` devuelve siempre `{'codigo', 'peticion_id', 'version', 'cuerpo'}`: **503** con `{'error': 'modelo no cargado'}` y `version` `None` si `servicio['modelo_fn']` es `None`; **422** con `{'errores': [...]}` si la validación o el vector fallan; **500** con `{'error': 'error interno'}` si `modelo_fn` lanza (el mensaje real no sale en la respuesta); **200** con `{'prediccion': valor}`. Salvo el 503, añade al log `{'id', 'codigo'}` más `'errores'` (422), `'detalle'` con `str(e)` (500) o `'entrada'` y `'prediccion'` (200).",
             },
             {
                 "id": "R7",
-                "text": "`monitoreo.py`: `histograma(valores, bordes)` cuenta por tramos con los bordes dados, metiendo lo que se sale por los extremos en el primer o ultimo tramo (asi `sum(conteos) == len(valores)`), y lanza `ValueError` con menos de dos bordes. `psi(referencia, actual)` devuelve el PSI de dos listas de conteos: proporciones con suelo `1e-6` y suma de `(pa - pe) * ln(pa / pe)`; `ValueError` si las longitudes no coinciden o alguna suma 0.",
+                "text": "`monitoreo.py`: `histograma(valores, bordes)` cuenta por tramos con los bordes dados, metiendo lo que se sale por los extremos en el primer o último tramo (así `sum(conteos) == len(valores)`), y lanza `ValueError` con menos de dos bordes. `psi(referencia, actual)` devuelve el PSI de dos listas de conteos: proporciones con suelo `1e-6` y suma de `(pa - pe) * ln(pa / pe)`; `ValueError` si las longitudes no coinciden o alguna suma 0.",
             },
             {
                 "id": "R8",
-                "text": "`monitorear(log, referencia, config)` devuelve `{'resumen': {'peticiones', 'por_codigo', 'tasa_error'}, 'alertas': [...]}`. Si la tasa de error (codigos `>= 400`, redondeada a 4 decimales) supera `config['tasa_error_maxima']`, anade `{'tipo': 'errores', 'valor', 'severidad': 'critico'}`. Con menos de `config['minimo']` peticiones de codigo 200 anade `{'tipo': 'muestra', 'valor', 'severidad': 'aviso'}` y **no** revisa drift. Si hay muestra, revisa cada columna de `config['orden']` que este en `referencia['columnas']` y despues la prediccion, anadiendo `{'tipo': 'drift', 'columna', 'psi', 'severidad'}` cuando `severidad` (ya escrita) del PSI no es `None`; el `psi` va redondeado a 4 decimales. Las criticas van delante, sin alterar el orden dentro de cada severidad.",
+                "text": "`monitorear(log, referencia, config)` devuelve `{'resumen': {'peticiones', 'por_codigo', 'tasa_error'}, 'alertas': [...]}`. Si la tasa de error (códigos `>= 400`, redondeada a 4 decimales) supera `config['tasa_error_maxima']`, añade `{'tipo': 'errores', 'valor', 'severidad': 'critico'}`. Con menos de `config['minimo']` peticiones de código 200 añade `{'tipo': 'muestra', 'valor', 'severidad': 'aviso'}` y **no** revisa drift. Si hay muestra, revisa cada columna de `config['orden']` que esté en `referencia['columnas']` y después la predicción, añadiendo `{'tipo': 'drift', 'columna', 'psi', 'severidad'}` cuando `severidad` (ya escrita) del PSI no es `None`; el `psi` va redondeado a 4 decimales. Las criticas van delante, sin alterar el orden dentro de cada severidad.",
             },
             {
                 "id": "R9",
-                "text": "`despliegue.py`: `puerta_de_calidad(candidato, requisitos, minimo_casos)` devuelve `{'pasa', 'motivos'}` juntando los motivos de `revisar_requisitos` (ya escrita) y, al final, `f\"casos: {casos} < {minimo}\"` si el candidato se midio con pocos casos. `comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True)` devuelve `{'delta': <redondeado a 4>, 'gana': delta >= margen}` y lanza `ValueError` si la metrica falta en alguno. `asignar_variante(peticion_id, porcentaje)` reparte con `int(sha256(id), 16) % 100 < porcentaje`, y lanza `ValueError` fuera de 0..100.",
+                "text": "`despliegue.py`: `puerta_de_calidad(candidato, requisitos, minimo_casos)` devuelve `{'pasa', 'motivos'}` juntando los motivos de `revisar_requisitos` (ya escrita) y, al final, `f\"casos: {casos} < {minimo}\"` si el candidato se midió con pocos casos. `comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True)` devuelve `{'delta': <redondeado a 4>, 'gana': delta >= margen}` y lanza `ValueError` si la métrica falta en alguno. `asignar_variante(peticion_id, porcentaje)` reparte con `int(sha256(id), 16) % 100 < porcentaje`, y lanza `ValueError` fuera de 0..100.",
             },
             {
                 "id": "R10",
-                "text": "`evaluar_rollout(log_champion, log_challenger, minimo, tolerancia)` devuelve `'sin datos'` si alguno de los dos logs no llega al minimo, `'rollback'` si la tasa de error del challenger supera la del champion mas la tolerancia, y `'seguir'` si no. `desplegar(candidato, campeon, config, medir_fn)` devuelve `{'estado', 'motivos', 'historial'}`: `'rechazado'` con los motivos de la puerta (historial vacio); `'rechazado'` con `[f\"no mejora al campeon: delta {delta}\"]` si hay campeon y no gana; y si no, recorre `config['pasos']` llamando a `medir_fn(porcentaje)` (devuelve `{'champion', 'challenger'}`), anotando `{'porcentaje', 'decision'}` y parando en `'rollback'` (estado `'rollback'`) o `'sin datos'` (estado `'pausado'`). Si todos siguen, `'promovido'`.",
+                "text": "`evaluar_rollout(log_champion, log_challenger, minimo, tolerancia)` devuelve `'sin datos'` si alguno de los dos logs no llega al mínimo, `'rollback'` si la tasa de error del challenger supera la del champion más la tolerancia, y `'seguir'` si no. `desplegar(candidato, campeon, config, medir_fn)` devuelve `{'estado', 'motivos', 'historial'}`: `'rechazado'` con los motivos de la puerta (historial vacío); `'rechazado'` con `[f\"no mejora al campeon: delta {delta}\"]` si hay campeón y no gana; y si no, recorre `config['pasos']` llamando a `medir_fn(porcentaje)` (devuelve `{'champion', 'challenger'}`), anotando `{'porcentaje', 'decision'}` y parando en `'rollback'` (estado `'rollback'`) o `'sin datos'` (estado `'pausado'`). Si todos siguen, `'promovido'`.",
             },
         ],
         "starter_files": [
@@ -2257,12 +2257,12 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def huella_config(config):\n"
-                    "    # TODO: huella del json canonico (sort_keys y separators)\n"
+                    "    # TODO: huella del json canónico (sort_keys y separators)\n"
                     "    pass\n"
                     "\n"
                     "\n"
                     "def huella_datos(filas):\n"
-                    "    # TODO: huella de la concatenacion de las huellas de cada fila\n"
+                    "    # TODO: huella de la concatenación de las huellas de cada fila\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -2273,7 +2273,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def manifiesto(filas, config, semilla, entorno, metricas):\n"
                     "    # TODO: datos, config, semilla, entorno (copiado), metricas\n"
-                    "    # TODO: id = huella_config de la receta, sin las metricas\n"
+                    "    # TODO: id = huella_config de la receta, sin las métricas\n"
                     "    pass\n"
                 ),
             },
@@ -2288,17 +2288,17 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def nuevo_run(run_id, params):\n"
-                    "    # TODO: id, params copiados, metricas, historial y estado 'en_curso'\n"
+                    "    # TODO: id, params copiados, métricas, historial y estado 'en_curso'\n"
                     "    pass\n"
                     "\n"
                     "\n"
                     "def registrar_metrica(run, nombre, valor, paso):\n"
-                    "    # TODO: [paso, valor] al historial y el ultimo valor en metricas\n"
+                    "    # TODO: [paso, valor] al historial y el último valor en métricas\n"
                     "    pass\n"
                     "\n"
                     "\n"
                     "def mejor_run(runs, metrica, mayor_es_mejor=True):\n"
-                    "    # TODO: solo los terminados que midieron la metrica; empate, el primero\n"
+                    "    # TODO: solo los terminados que midieron la métrica; empate, el primero\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -2352,19 +2352,19 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def validar(peticion, esquema):\n"
-                    "    # TODO: recorrer el esquema; ausentes, coaccion y limites\n"
+                    "    # TODO: recorrer el esquema; ausentes, coacción y límites\n"
                     "    # TODO: campos desconocidos al final, ordenados\n"
                     "    pass\n"
                     "\n"
                     "\n"
                     "def vector(datos, orden, mapas):\n"
-                    "    # TODO: recorrer orden (no el diccionario), mapear categorias y float\n"
+                    "    # TODO: recorrer orden (no el diccionario), mapear categorías y float\n"
                     "    pass\n"
                     "\n"
                     "\n"
                     "def servir(peticion, servicio, peticion_id):\n"
-                    "    # TODO: 503 sin modelo, 422 con errores, 500 generico, 200 con prediccion\n"
-                    "    # TODO: y cada peticion atendida al log\n"
+                    "    # TODO: 503 sin modelo, 422 con errores, 500 genérico, 200 con predicción\n"
+                    "    # TODO: y cada petición atendida al log\n"
                     "    pass\n"
                 ),
             },
@@ -2393,7 +2393,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def histograma(valores, bordes):\n"
                     "    # TODO: ValueError con menos de dos bordes\n"
-                    "    # TODO: un conteo por tramo; los extremos al primero y al ultimo\n"
+                    "    # TODO: un conteo por tramo; los extremos al primero y al último\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -2405,8 +2405,8 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def monitorear(log, referencia, config):\n"
                     "    # TODO: resumen del servicio y alerta de tasa de error\n"
-                    "    # TODO: los 200; si no llegan al minimo, alerta de muestra y parar\n"
-                    "    # TODO: columnas del orden, prediccion, y lo critico delante\n"
+                    "    # TODO: los 200; si no llegan al mínimo, alerta de muestra y parar\n"
+                    "    # TODO: columnas del orden, predicción, y lo critico delante\n"
                     "    pass\n"
                 ),
             },
@@ -2438,7 +2438,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def comparar_modelos(campeon, retador, metrica, margen, mayor_es_mejor=True):\n"
-                    "    # TODO: ValueError si la metrica no esta en los dos\n"
+                    "    # TODO: ValueError si la métrica no está en los dos\n"
                     "    # TODO: delta (invertido si menor es mejor) y el veredicto con el margen\n"
                     "    pass\n"
                     "\n"
@@ -2454,7 +2454,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "\n"
                     "def desplegar(candidato, campeon, config, medir_fn):\n"
-                    "    # TODO: puerta -> rechazado; comparacion -> rechazado\n"
+                    "    # TODO: puerta -> rechazado; comparación -> rechazado\n"
                     "    # TODO: recorrer los pasos con medir_fn y anotar el historial\n"
                     "    # TODO: rollback / pausado / promovido\n"
                     "    pass\n"
@@ -2481,7 +2481,7 @@ CAPSTONES: list[dict] = [
                     "ENTORNO = {'python': '3.11', 'numpy': '2.0.2'}\n"
                     "SEMILLA = 7\n"
                     "\n"
-                    "# El contrato de entrada del servicio y el vector con el que se entreno.\n"
+                    "# El contrato de entrada del servicio y el vector con el que se entrenó.\n"
                     "ESQUEMA = {\n"
                     "    'importe': {'tipo': 'numero', 'min': 0, 'max': 10000},\n"
                     "    'pais': {'tipo': 'texto', 'opciones': ['ES', 'PT', 'FR']},\n"
@@ -2490,7 +2490,7 @@ CAPSTONES: list[dict] = [
                     "ORDEN = ['importe', 'pais', 'urgente']\n"
                     "MAPAS = {'pais': {'ES': 0, 'PT': 1, 'FR': 2}}\n"
                     "\n"
-                    "# Histogramas del entrenamiento: los bordes se fijan aqui y no se recalculan.\n"
+                    "# Histogramas del entrenamiento: los bordes se fijan aquí y no se recalculan.\n"
                     "REFERENCIA = {\n"
                     "    'columnas': {\n"
                     "        'importe': {'bordes': [0, 100, 200, 300], 'conteos': [58, 71, 71]},\n"
@@ -2595,7 +2595,7 @@ CAPSTONES: list[dict] = [
         ],
         "hidden_tests": [
             {
-                "name": "R1 · huellas y division reproducible",
+                "name": "R1 · huellas y división reproducible",
                 "code": (
                     "from reproducibilidad import huella, huella_config, huella_datos, dividir\n"
                     "h = huella('hola')\n"
@@ -2611,8 +2611,8 @@ CAPSTONES: list[dict] = [
                     "todos = [{'i': i} for i in range(12)]\n"
                     "train, test = dividir(todos, 0.25, 5)\n"
                     "assert len(test) == 3 and len(train) == 9\n"
-                    "assert (train, test) == dividir(todos, 0.25, 5), 'misma semilla, misma division'\n"
-                    "assert dividir(todos, 0.25, 6) != (train, test), 'otra semilla, otra division'\n"
+                    "assert (train, test) == dividir(todos, 0.25, 5), 'misma semilla, misma división'\n"
+                    "assert dividir(todos, 0.25, 6) != (train, test), 'otra semilla, otra división'\n"
                     "assert sorted(x['i'] for x in train + test) == list(range(12)), 'no se pierde ni se repite nada'\n"
                     "assert todos == [{'i': i} for i in range(12)], 'no se toca la lista original'\n"
                 ),
@@ -2631,7 +2631,7 @@ CAPSTONES: list[dict] = [
                     "entorno['python'] = '3.12'\n"
                     "assert m['entorno'] == {'python': '3.11'}, 'el entorno se copia'\n"
                     "otro = manifiesto(filas, config, 7, {'python': '3.11'}, {'auc': 0.1})\n"
-                    "assert otro['id'] == m['id'], 'las metricas no forman parte del id'\n"
+                    "assert otro['id'] == m['id'], 'las métricas no forman parte del id'\n"
                     "assert manifiesto(filas, config, 8, {'python': '3.11'}, {})['id'] != m['id'], 'la semilla si'\n"
                     "assert manifiesto(filas[::-1], config, 7, {'python': '3.11'}, {})['id'] != m['id'], 'los datos si'\n"
                     "esperado = huella_config({k: m[k] for k in ('datos', 'config', 'semilla', 'entorno')})\n"
@@ -2639,7 +2639,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "R3 · runs, metricas y el mejor",
+                "name": "R3 · runs, métricas y el mejor",
                 "code": (
                     "from registro import nuevo_run, registrar_metrica, mejor_run\n"
                     "import json\n"
@@ -2699,7 +2699,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "R5 · validar y vector de caracteristicas",
+                "name": "R5 · validar y vector de características",
                 "code": (
                     "from servicio import validar, vector\n"
                     "esquema = {\n"
@@ -2730,7 +2730,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "R6 · servir con sus cuatro codigos",
+                "name": "R6 · servir con sus cuatro códigos",
                 "code": (
                     "from servicio import servir\n"
                     "esquema = {'importe': {'tipo': 'numero', 'min': 0}, 'canal': {'tipo': 'texto', 'opciones': ['web']}}\n"
@@ -2778,7 +2778,7 @@ CAPSTONES: list[dict] = [
                     "        pass\n"
                     "ref = [10, 40, 30, 20]\n"
                     "assert psi(ref, ref) == 0.0\n"
-                    "assert abs(psi(ref, [20, 80, 60, 40])) < 1e-9, 'la misma forma con mas datos no es drift'\n"
+                    "assert abs(psi(ref, [20, 80, 60, 40])) < 1e-9, 'la misma forma con más datos no es drift'\n"
                     "assert round(psi(ref, [12, 38, 32, 18]), 4) == 0.0081\n"
                     "assert round(psi(ref, [25, 35, 25, 15]), 4) == 0.1676\n"
                     "assert round(psi(ref, [40, 30, 20, 10]), 4) == 0.5545\n"
@@ -2831,7 +2831,7 @@ CAPSTONES: list[dict] = [
                 ),
             },
             {
-                "name": "R9 · puerta, comparacion y reparto",
+                "name": "R9 · puerta, comparación y reparto",
                 "code": (
                     "from despliegue import puerta_de_calidad, comparar_modelos, asignar_variante\n"
                     "requisitos = {'auc': {'minimo': 0.85}, 'latencia_ms': {'maximo': 200}}\n"
@@ -2856,7 +2856,7 @@ CAPSTONES: list[dict] = [
                     "assert all(asignar_variante(i, 100) == 'challenger' for i in ids)\n"
                     "diez = {i for i in ids if asignar_variante(i, 10) == 'challenger'}\n"
                     "cincuenta = {i for i in ids if asignar_variante(i, 50) == 'challenger'}\n"
-                    "assert diez <= cincuenta and len(diez) < len(cincuenta), 'estable y monotono'\n"
+                    "assert diez <= cincuenta and len(diez) < len(cincuenta), 'estable y monótono'\n"
                     "assert abs(len(diez) / len(ids) * 100 - 10) < 3, len(diez)\n"
                     "for p in (-1, 101):\n"
                     "    try:\n"
@@ -2875,7 +2875,7 @@ CAPSTONES: list[dict] = [
                     "assert evaluar_rollout(sano, roto, 50, 0.02) == 'rollback'\n"
                     "assert evaluar_rollout(sano, sano, 50, 0.02) == 'seguir'\n"
                     "assert evaluar_rollout(sano, roto, 500, 0.02) == 'sin datos'\n"
-                    "assert evaluar_rollout(sano, roto, 50, 0.2) == 'seguir', 'con mas tolerancia aguanta'\n"
+                    "assert evaluar_rollout(sano, roto, 50, 0.2) == 'seguir', 'con más tolerancia aguanta'\n"
                     "config = {'requisitos': {'auc': {'minimo': 0.85}}, 'minimo_casos': 100, 'metrica': 'auc',\n"
                     "          'margen': 0.02, 'pasos': [1, 10, 50], 'minimo_peticiones': 50, 'tolerancia': 0.02}\n"
                     "candidato = {'metricas': {'auc': 0.90}, 'casos': 400}\n"
@@ -2913,51 +2913,51 @@ CAPSTONES: list[dict] = [
     {
         "slug": "track-0-del-pseudocodigo-al-python",
         "track": "track-0",
-        "title": "Del pseudocodigo al Python",
+        "title": "Del pseudocódigo al Python",
         "short_description": (
-            "El puente entre la ruta de Logica y la ruta Python: implementa en Python los algoritmos que ya trazaste a mano. Traes los algoritmos aprendidos; lo unico nuevo es la sintaxis, y viene en una tabla de traduccion."
+            "El puente entre la ruta de Lógica y la ruta Python: implementa en Python los algoritmos que ya trazaste a mano. Traes los algoritmos aprendidos; lo único nuevo es la sintaxis, y viene en una tabla de traducción."
         ),
         "description": (
             (
                 "## Contexto\n"
                 "\n"
-                "Llevas toda la ruta de Logica razonando algoritmos sin escribir una linea de codigo: trazas, condicionales, bucles, funciones, arreglos, ordenamientos, pilas, programacion dinamica y cuanto cuesta cada cosa. Este capstone cierra la ruta traduciendo una parte de todo eso a Python.\n"
+                "Llevas toda la ruta de Lógica razonando algoritmos sin escribir una línea de código: trazas, condicionales, bucles, funciones, arreglos, ordenamientos, pilas, programación dinámica y cuánto cuesta cada cosa. Este capstone cierra la ruta traduciendo una parte de todo eso a Python.\n"
                 "\n"
-                "Y ese es justo el reparto: **los algoritmos ya los sabes**. Lo unico que no has visto todavia es la sintaxis, asi que la tienes entera en la tabla de aqui abajo. No hay ningun algoritmo nuevo: los diez que se piden salen de las lecciones Arreglos y recorridos, Algoritmos clasicos, Cuanto cuesta un algoritmo, Pilas y colas y Programacion dinamica.\n"
+                "Y ese es justo el reparto: **los algoritmos ya los sabes**. Lo único que no has visto todavía es la sintaxis, así que la tienes entera en la tabla de aquí abajo. No hay ningún algoritmo nuevo: los diez que se piden salen de las lecciones Arreglos y recorridos, Algoritmos clásicos, Cuánto cuesta un algoritmo, Pilas y colas y Programación dinámica.\n"
                 "\n"
-                "## De pseudocodigo a Python\n"
+                "## De pseudocódigo a Python\n"
                 "\n"
-                "| Pseudocodigo | Python | Nota |\n"
+                "| Pseudocódigo | Python | Nota |\n"
                 "|---|---|---|\n"
                 "| `x <- 5` | `x = 5` | la flecha es un `=` |\n"
                 "| `x = 5` (comparar) | `x == 5` | comparar son **dos** iguales |\n"
                 "| `x <> 5` | `x != 5` | distinto |\n"
                 "| `Escribir x` | `print(x)` | |\n"
-                "| `Si c Entonces ... FinSi` | `if c:` + sangria | los `Fin...` desaparecen: manda la sangria |\n"
+                "| `Si c Entonces ... FinSi` | `if c:` + sangría | los `Fin...` desaparecen: manda la sangría |\n"
                 "| `SiNo` | `else:` | |\n"
                 "| `Y` / `O` / `NO` | `and` / `or` / `not` | |\n"
-                "| `Verdadero` / `Falso` | `True` / `False` | con mayuscula |\n"
+                "| `Verdadero` / `Falso` | `True` / `False` | con mayúscula |\n"
                 "| `Mientras c Hacer ... FinMientras` | `while c:` | |\n"
                 "| `Para i <- 0 Hasta n - 1 Hacer` | `for i in range(n):` | `range(n)` da 0, 1, ..., n-1 |\n"
                 "| `Para i <- a Hasta b Hacer` | `for i in range(a, b + 1):` | ojo: el `b` hay que incluirlo a mano |\n"
                 "| `Funcion f(x) ... Retornar v ... FinFuncion` | `def f(x):` + `return v` | |\n"
                 "| `v <- [7, 4, 9]` | `v = [7, 4, 9]` | en Python se llama lista |\n"
-                "| `v[0]`, `v[i]` | igual | tambien se cuenta desde 0 |\n"
+                "| `v[0]`, `v[i]` | igual | también se cuenta desde 0 |\n"
                 "| `Longitud(v)` | `len(v)` | |\n"
                 "| `n MOD 2` | `n % 2` | |\n"
-                "| `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una linea |\n"
+                "| `temporal <- a; a <- b; b <- temporal` | igual, o `a, b = b, a` | Python sabe hacerlo en una línea |\n"
                 "| `Agregar(v, x)` | `v.append(x)` | agrega al final |\n"
-                "| `QuitarUltimo(v)` | `v.pop()` | quita y devuelve el ultimo |\n"
-                "| `ArregloDe(n, x)` | `[x] * n` | n copias de un numero |\n"
+                "| `QuitarUltimo(v)` | `v.pop()` | quita y devuelve el último |\n"
+                "| `ArregloDe(n, x)` | `[x] * n` | n copias de un número |\n"
                 "\n"
-                "Dos reglas que en pseudocodigo no existian y en Python mandan:\n"
+                "Dos reglas que en pseudocódigo no existían y en Python mandan:\n"
                 "\n"
-                "1. **La sangria es obligatoria** y sustituye a los `FinSi` / `FinMientras` / `FinPara`. Lo que esta dentro de un `if` o de un `for` va cuatro espacios a la derecha, y lo que vuelve al margen ya esta fuera.\n"
-                "2. **Los dos puntos** cierran la linea que abre un bloque: `if`, `else`, `while`, `for` y `def`.\n"
+                "1. **La sangría es obligatoria** y sustituye a los `FinSi` / `FinMientras` / `FinPara`. Lo que está dentro de un `if` o de un `for` va cuatro espacios a la derecha, y lo que vuelve al margen ya está fuera.\n"
+                "2. **Los dos puntos** cierran la línea que abre un bloque: `if`, `else`, `while`, `for` y `def`.\n"
                 "\n"
-                "## Que hay que hacer\n"
+                "## Qué hay que hacer\n"
                 "\n"
-                "En `algoritmos.py` tienes las diez funciones con su nombre, sus parametros y un comentario con el pseudocodigo que ya trazaste. Solo hay que escribir el cuerpo.\n"
+                "En `algoritmos.py` tienes las diez funciones con su nombre, sus parámetros y un comentario con el pseudocódigo que ya trazaste. Solo hay que escribir el cuerpo.\n"
                 "\n"
                 "```\n"
                 "algoritmos.py    las diez funciones (R1-R10)\n"
@@ -2965,21 +2965,21 @@ CAPSTONES: list[dict] = [
                 "demo.py          un paso opcional para probarlas a mano\n"
                 "```\n"
                 "\n"
-                "Ningun ejercicio pide nada que no hayas trazado ya:\n"
+                "Ningún ejercicio pide nada que no hayas trazado ya:\n"
                 "\n"
                 "- `sumar` y `media` salen de **Arreglos y recorridos**.\n"
-                "- `contar_si` e `intercambiar`, de **Algoritmos clasicos**.\n"
+                "- `contar_si` e `intercambiar`, de **Algoritmos clásicos**.\n"
                 "- `maximo` y `buscar`, de **Arreglos y recorridos**.\n"
-                "- `ordenar_burbuja` y `ordenar_seleccion`, de **Algoritmos clasicos**.\n"
-                "- `comparaciones_burbuja`, de **Cuanto cuesta un algoritmo**.\n"
+                "- `ordenar_burbuja` y `ordenar_seleccion`, de **Algoritmos clásicos**.\n"
+                "- `comparaciones_burbuja`, de **Cuánto cuesta un algoritmo**.\n"
                 "- `balanceados`, de **Pilas y colas**.\n"
-                "- `cambio_minimo`, de **Programacion dinamica**.\n"
+                "- `cambio_minimo`, de **Programación dinámica**.\n"
                 "\n"
-                "## Como se evalua\n"
+                "## Cómo se evalúa\n"
                 "\n"
-                'Al pulsar "Enviar capstone" corren **10 tests ocultos** en tu navegador, uno por requisito. Cada uno usa **sus propios datos**, no los de `datos.py`, asi que las funciones tienen que valer para cualquier lista, no solo para el ejemplo. Para aprobar hay que pasar los diez.\n'
+                'Al pulsar "Enviar capstone" corren **10 tests ocultos** en tu navegador, uno por requisito. Cada uno usa **sus propios datos**, no los de `datos.py`, así que las funciones tienen que valer para cualquier lista, no solo para el ejemplo. Para aprobar hay que pasar los diez.\n'
                 "\n"
-                "Los casos raros cuentan: una lista vacia, un valor que no esta, una lista que ya venia ordenada. Son los que se olvidan, y en las lecciones los trazaste a proposito.\n"
+                "Los casos raros cuentan: una lista vacía, un valor que no está, una lista que ya venía ordenada. Son los que se olvidan, y en las lecciones los trazaste a propósito.\n"
                 "\n"
                 "## Un aviso sobre las listas\n"
                 "\n"
@@ -2989,49 +2989,49 @@ CAPSTONES: list[dict] = [
                 "copia = list(valores)\n"
                 "```\n"
                 "\n"
-                "Es el mismo aviso de la leccion Variables, tipos y expresiones —copiar no es enlazar—, que en Python tiene esta forma concreta.\n"
+                "Es el mismo aviso de la lección Variables, tipos y expresiones —copiar no es enlazar—, que en Python tiene esta forma concreta.\n"
             )
         ),
         "requirements": [
             {
                 "id": "R1",
-                "text": "`sumar(valores)` devuelve la suma de todos los numeros de la lista, y `0` si la lista esta vacia. `media(valores)` devuelve la media, y `None` si la lista esta vacia (no se puede dividir entre cero). Son el recorrido con acumulador de la leccion Arreglos y recorridos.",
+                "text": "`sumar(valores)` devuelve la suma de todos los números de la lista, y `0` si la lista está vacía. `media(valores)` devuelve la media, y `None` si la lista está vacía (no se puede dividir entre cero). Son el recorrido con acumulador de la lección Arreglos y recorridos.",
             },
             {
                 "id": "R2",
-                "text": "`contar_si(valores, minimo)` devuelve cuantos elementos son **mayores o iguales** que `minimo`. Recorre la lista entera, como el contador con condicion de la leccion Algoritmos clasicos; con la lista vacia devuelve `0`.",
+                "text": "`contar_si(valores, minimo)` devuelve cuántos elementos son **mayores o iguales** que `minimo`. Recorre la lista entera, como el contador con condición de la lección Algoritmos clásicos; con la lista vacía devuelve `0`.",
             },
             {
                 "id": "R3",
-                "text": "`maximo(valores)` devuelve el mayor elemento de la lista, o `None` si esta vacia. Empieza con `valores[0]` como candidato, no con `0`: con numeros negativos, el `0` no esta en la lista.",
+                "text": "`maximo(valores)` devuelve el mayor elemento de la lista, o `None` si está vacía. Empieza con `valores[0]` como candidato, no con `0`: con números negativos, el `0` no está en la lista.",
             },
             {
                 "id": "R4",
-                "text": "`buscar(valores, buscado)` devuelve la **posicion** de la primera aparicion de `buscado`, o `-1` si no esta. Si aparece varias veces, gana la primera.",
+                "text": "`buscar(valores, buscado)` devuelve la **posición** de la primera aparición de `buscado`, o `-1` si no está. Si aparece varias veces, gana la primera.",
             },
             {
                 "id": "R5",
-                "text": "`intercambiar(valores, i, j)` intercambia los elementos de las posiciones `i` y `j` **en la propia lista** (la modifica) y no devuelve nada. Es el intercambio con variable temporal de la leccion Algoritmos clasicos.",
+                "text": "`intercambiar(valores, i, j)` intercambia los elementos de las posiciones `i` y `j` **en la propia lista** (la modifica) y no devuelve nada. Es el intercambio con variable temporal de la lección Algoritmos clásicos.",
             },
             {
                 "id": "R6",
-                "text": "`ordenar_burbuja(valores)` devuelve una lista **nueva** ordenada de menor a mayor, sin modificar la original: compara vecinos e intercambia, `n - 1` pasadas. Con una lista vacia o de un elemento devuelve una copia.",
+                "text": "`ordenar_burbuja(valores)` devuelve una lista **nueva** ordenada de menor a mayor, sin modificar la original: compara vecinos e intercambia, `n - 1` pasadas. Con una lista vacía o de un elemento devuelve una copia.",
             },
             {
                 "id": "R7",
-                "text": "`ordenar_seleccion(valores)` hace lo mismo que `ordenar_burbuja` pero con el otro algoritmo: buscar el minimo de lo que queda e intercambiarlo con la primera posicion sin ordenar. Tambien devuelve una lista nueva.",
+                "text": "`ordenar_seleccion(valores)` hace lo mismo que `ordenar_burbuja` pero con el otro algoritmo: buscar el mínimo de lo que queda e intercambiarlo con la primera posición sin ordenar. También devuelve una lista nueva.",
             },
             {
                 "id": "R8",
-                "text": "`comparaciones_burbuja(n)` devuelve cuantas comparaciones hace la burbuja de la leccion Algoritmos clasicos con `n` elementos: `n - 1` pasadas por `n - 1` comparaciones cada una. Con `n` igual a 0 o 1 devuelve `0`.",
+                "text": "`comparaciones_burbuja(n)` devuelve cuántas comparaciones hace la burbuja de la lección Algoritmos clásicos con `n` elementos: `n - 1` pasadas por `n - 1` comparaciones cada una. Con `n` igual a 0 o 1 devuelve `0`.",
             },
             {
                 "id": "R9",
-                "text": "`balanceados(texto)` devuelve `True` si los parentesis `()`, corchetes `[]` y llaves `{}` del texto estan bien cerrados, y `False` si no. Los demas caracteres se ignoran. Es la pila de la leccion Pilas y colas: se apila cada apertura y, en cada cierre, se desapila y se compara; al final la pila debe quedar vacia. El texto vacio esta balanceado.",
+                "text": "`balanceados(texto)` devuelve `True` si los paréntesis `()`, corchetes `[]` y llaves `{}` del texto están bien cerrados, y `False` si no. Los demás caracteres se ignoran. Es la pila de la lección Pilas y colas: se apila cada apertura y, en cada cierre, se desapila y se compara; al final la pila debe quedar vacía. El texto vacío está balanceado.",
             },
             {
                 "id": "R10",
-                "text": "`cambio_minimo(monedas, monto)` devuelve el menor numero de monedas para pagar exactamente `monto` (se puede usar cada moneda las veces que haga falta), o `-1` si no se puede. Es la tabla de la leccion Programacion dinamica: `menos[m] = 1 + minimo de menos[m - c]`. Pagar `0` cuesta `0` monedas. Ojo: tomar siempre la moneda mas grande no sirve (con 1, 3 y 4, para 6, da 3 monedas y lo minimo son 2).",
+                "text": "`cambio_minimo(monedas, monto)` devuelve el menor número de monedas para pagar exactamente `monto` (se puede usar cada moneda las veces que haga falta), o `-1` si no se puede. Es la tabla de la lección Programación dinámica: `menos[m] = 1 + minimo de menos[m - c]`. Pagar `0` cuesta `0` monedas. Ojo: tomar siempre la moneda más grande no sirve (con 1, 3 y 4, para 6, da 3 monedas y lo mínimo son 2).",
             },
         ],
         "starter_files": [
@@ -3058,7 +3058,7 @@ CAPSTONES: list[dict] = [
                     "\n"
                     "def media(valores):\n"
                     '    """R1. Media de los elementos; None si la lista esta vacia."""\n'
-                    "    # TODO: cuidado con la lista vacia: no se divide entre cero\n"
+                    "    # TODO: cuidado con la lista vacía: no se divide entre cero\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -3108,7 +3108,7 @@ CAPSTONES: list[dict] = [
                     "        FinMientras\n"
                     "        Retornar posicion\n"
                     '    """\n'
-                    "    # TODO: decide que devolver cuando no esta ANTES de buscar\n"
+                    "    # TODO: decide qué devolver cuando no está ANTES de buscar\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -3120,7 +3120,7 @@ CAPSTONES: list[dict] = [
                     "        valores[i] <- valores[j]\n"
                     "        valores[j] <- temporal\n"
                     '    """\n'
-                    "    # TODO: hace falta la tercera caja (o el intercambio en una linea de Python)\n"
+                    "    # TODO: hace falta la tercera caja (o el intercambio en una línea de Python)\n"
                     "    pass\n"
                     "\n"
                     "\n"
@@ -3250,7 +3250,7 @@ CAPSTONES: list[dict] = [
                     "print('seleccion', ordenar_seleccion(DESORDENADA))\n"
                     "print('ya ordenada', ordenar_burbuja(YA_ORDENADA))\n"
                     "\n"
-                    "# Lo que cuesta, de la leccion Cuanto cuesta un algoritmo.\n"
+                    "# Lo que cuesta, de la lección Cuánto cuesta un algoritmo.\n"
                     "for n in (4, 10, 100):\n"
                     "    print(f'con {n} elementos, la burbuja hace {comparaciones_burbuja(n)} comparaciones')\n"
                     "\n"
@@ -3267,11 +3267,11 @@ CAPSTONES: list[dict] = [
                     "from algoritmos import sumar, media\n"
                     "assert sumar([1, 2, 3]) == 6\n"
                     "assert sumar([10]) == 10\n"
-                    "assert sumar([]) == 0, 'la lista vacia suma 0'\n"
+                    "assert sumar([]) == 0, 'la lista vacía suma 0'\n"
                     "assert sumar([-4, -9, -2]) == -15\n"
                     "assert media([2, 4, 6]) == 4\n"
                     "assert media([5]) == 5\n"
-                    "assert media([]) is None, 'la lista vacia no tiene media'\n"
+                    "assert media([]) is None, 'la lista vacía no tiene media'\n"
                     "v = [1, 2, 3]\n"
                     "sumar(v)\n"
                     "assert v == [1, 2, 3], 'sumar no cambia la lista'\n"
@@ -3283,7 +3283,7 @@ CAPSTONES: list[dict] = [
                     "from algoritmos import contar_si\n"
                     "assert contar_si([7, 4, 9, 6, 3], 5) == 3\n"
                     "assert contar_si([7, 4, 9, 6, 3], 10) == 0\n"
-                    "assert contar_si([7, 4, 9, 6, 3], 3) == 5, 'mayores O IGUALES que el minimo'\n"
+                    "assert contar_si([7, 4, 9, 6, 3], 3) == 5, 'mayores O IGUALES que el mínimo'\n"
                     "assert contar_si([], 5) == 0\n"
                     "assert contar_si([5, 5, 5], 5) == 3, 'cuenta todos, no para en el primero'\n"
                     "assert contar_si([-1, 0, 1], 0) == 2\n"
@@ -3294,8 +3294,8 @@ CAPSTONES: list[dict] = [
                 "code": (
                     "from algoritmos import maximo\n"
                     "assert maximo([7, 4, 9, 6]) == 9\n"
-                    "assert maximo([9, 4, 7]) == 9, 'tambien si el mayor es el primero'\n"
-                    "assert maximo([4, 7, 9]) == 9, 'y si es el ultimo'\n"
+                    "assert maximo([9, 4, 7]) == 9, 'también si el mayor es el primero'\n"
+                    "assert maximo([4, 7, 9]) == 9, 'y si es el último'\n"
                     "assert maximo([5]) == 5\n"
                     "assert maximo([]) is None\n"
                     "assert maximo([-4, -9, -2]) == -2, 'con negativos no vale empezar en 0'\n"
@@ -3309,9 +3309,9 @@ CAPSTONES: list[dict] = [
                     "assert buscar([7, 4, 9, 6], 7) == 0\n"
                     "assert buscar([7, 4, 9, 6], 9) == 2\n"
                     "assert buscar([7, 4, 9, 6], 6) == 3\n"
-                    "assert buscar([7, 4, 9, 6], 5) == -1, 'el caso que no esta tambien cuenta'\n"
+                    "assert buscar([7, 4, 9, 6], 5) == -1, 'el caso que no está también cuenta'\n"
                     "assert buscar([], 5) == -1\n"
-                    "assert buscar([7, 4, 9, 4], 4) == 1, 'gana la primera aparicion'\n"
+                    "assert buscar([7, 4, 9, 4], 4) == 1, 'gana la primera aparición'\n"
                     "v = [7, 4]\n"
                     "buscar(v, 4)\n"
                     "assert v == [7, 4], 'buscar no cambia la lista'\n"
@@ -3328,7 +3328,7 @@ CAPSTONES: list[dict] = [
                     "assert v == [20, 30, 10], v\n"
                     "w = [1, 2, 3]\n"
                     "intercambiar(w, 1, 1)\n"
-                    "assert w == [1, 2, 3], 'intercambiar una posicion consigo misma no la rompe'\n"
+                    "assert w == [1, 2, 3], 'intercambiar una posición consigo misma no la rompe'\n"
                     "x = ['a', 'b']\n"
                     "intercambiar(x, 0, 1)\n"
                     "assert x == ['b', 'a'], 'vale para cualquier tipo de dato'\n"
@@ -3340,7 +3340,7 @@ CAPSTONES: list[dict] = [
                     "from algoritmos import ordenar_burbuja\n"
                     "assert ordenar_burbuja([5, 3, 8, 1]) == [1, 3, 5, 8]\n"
                     "assert ordenar_burbuja([1, 3, 5, 8]) == [1, 3, 5, 8], 'una ya ordenada sigue igual'\n"
-                    "assert ordenar_burbuja([8, 5, 3, 1]) == [1, 3, 5, 8], 'y una del reves tambien'\n"
+                    "assert ordenar_burbuja([8, 5, 3, 1]) == [1, 3, 5, 8], 'y una del revés también'\n"
                     "assert ordenar_burbuja([]) == []\n"
                     "assert ordenar_burbuja([7]) == [7]\n"
                     "assert ordenar_burbuja([2, 2, 1]) == [1, 2, 2]\n"
@@ -3386,14 +3386,14 @@ CAPSTONES: list[dict] = [
                 "name": "R9 · balanceados",
                 "code": (
                     "from algoritmos import balanceados\n"
-                    "assert balanceados('') is True, 'el texto vacio esta balanceado'\n"
+                    "assert balanceados('') is True, 'el texto vacío está balanceado'\n"
                     "assert balanceados('()') is True\n"
                     "assert balanceados('{[()()]}') is True\n"
-                    "assert balanceados('([)]') is False, 'cada cierre debe coincidir con el ultimo que se abrio'\n"
-                    "assert balanceados('(()') is False, 'sobra un parentesis sin cerrar'\n"
-                    "assert balanceados('())') is False, 'un cierre con la pila vacia'\n"
+                    "assert balanceados('([)]') is False, 'cada cierre debe coincidir con el último que se abrió'\n"
+                    "assert balanceados('(()') is False, 'sobra un paréntesis sin cerrar'\n"
+                    "assert balanceados('())') is False, 'un cierre con la pila vacía'\n"
                     "assert balanceados(')(') is False\n"
-                    "assert balanceados('f(x[1]) + {y}') is True, 'los demas caracteres se ignoran'\n"
+                    "assert balanceados('f(x[1]) + {y}') is True, 'los demás caracteres se ignoran'\n"
                     "assert balanceados('[') is False\n"
                     "assert balanceados('}') is False\n"
                 ),
@@ -3402,7 +3402,7 @@ CAPSTONES: list[dict] = [
                 "name": "R10 · cambio_minimo",
                 "code": (
                     "from algoritmos import cambio_minimo\n"
-                    "assert cambio_minimo([1, 3, 4], 6) == 2, 'con 3 + 3; el voraz daria 3'\n"
+                    "assert cambio_minimo([1, 3, 4], 6) == 2, 'con 3 + 3; el voraz daría 3'\n"
                     "assert cambio_minimo([1, 3, 4], 0) == 0, 'pagar 0 no necesita monedas'\n"
                     "assert cambio_minimo([1, 5, 6], 10) == 2\n"
                     "assert cambio_minimo([2], 3) == -1, 'con monedas de 2 no se paga 3'\n"

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Code2 } from 'lucide-react'
 import Markdown from '../components/Markdown'
+import TextoConCodigo from '../components/TextoConCodigo'
 import { esDiagrama, textoDeDiagrama } from '../components/track0/diagrama'
 import type { ContextoRutas } from '../components/rutas/contexto'
 import { cursos } from '../components/rutas/datos'
@@ -71,14 +72,14 @@ const LessonDetail: React.FC = () => {
       try {
         const res = await api.get(`/lessons/${lessonId}`)
         if (!res.ok) {
-          setError('No pudimos cargar esta leccion.')
+          setError('No pudimos cargar esta lección.')
           setLesson(null)
           return
         }
         setLesson(await res.json())
       } catch (loadError) {
         console.error('Error loading lesson detail:', loadError)
-        setError('No pudimos cargar esta leccion.')
+        setError('No pudimos cargar esta lección.')
       } finally {
         if (!silencioso) setLoading(false)
       }
@@ -107,7 +108,7 @@ const LessonDetail: React.FC = () => {
             (esDiagrama(exercise.spec?.diagrama)
               ? textoDeDiagrama(exercise.spec.diagrama)
               : exercise.description)
-          : exercise.starter_code || '# Escribe tu solucion aqui\n',
+          : exercise.starter_code || '# Escribe tu solución aquí\n',
       expected_output: '',
       current_lesson: `lesson-${lesson.id}`,
       level: lesson.difficulty,
@@ -118,14 +119,14 @@ const LessonDetail: React.FC = () => {
   }
 
   if (loading) {
-    return <div className="card p-6 text-sm text-texto-suave">Cargando leccion...</div>
+    return <div className="card p-6 text-sm text-texto-suave">Cargando lección...</div>
   }
 
   if (error || !lesson) {
     return (
       <div className="space-y-4">
         <div className="rounded-xl border border-error bg-error-fondo p-4 text-sm text-error">
-          {error || 'Leccion no disponible.'}
+          {error || 'Lección no disponible.'}
         </div>
         <Link to="/lessons" className="btn-secondary inline-flex">
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -187,10 +188,10 @@ const LessonDetail: React.FC = () => {
           </div>
 
           <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
-            <h2 className="text-xl font-semibold text-texto">Ejercicios de esta leccion</h2>
+            <h2 className="text-xl font-semibold text-texto">Ejercicios de esta lección</h2>
 
             {lesson.exercises.length === 0 ? (
-              <p className="text-sm text-texto-suave">No hay ejercicios asociados todavia.</p>
+              <p className="text-sm text-texto-suave">No hay ejercicios asociados todavía.</p>
             ) : (
               <div className="space-y-4">
                 {lesson.exercises.map((exercise) => (
@@ -225,7 +226,7 @@ const LessonDetail: React.FC = () => {
 
                     {exercise.hints?.length > 0 && (
                       <div className="mt-3 text-xs text-texto-suave break-words">
-                        Pistas: {exercise.hints.join(' · ')}
+                        Pistas: <TextoConCodigo>{exercise.hints.join(' · ')}</TextoConCodigo>
                       </div>
                     )}
 

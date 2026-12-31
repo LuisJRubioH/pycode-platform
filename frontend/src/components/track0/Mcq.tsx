@@ -1,5 +1,6 @@
 import React from 'react'
 import type { PropsTipo, SpecMcq } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 /**
  * Opción múltiple conceptual. Los distractores son errores reales, así que al
@@ -15,7 +16,7 @@ const Mcq: React.FC<PropsTipo<SpecMcq>> = ({ spec, valor, onChange, deshabilitad
           <code>{spec.pseudocodigo}</code>
         </pre>
       )}
-      {spec.pregunta && <p className="text-sm text-texto mt-2">{spec.pregunta}</p>}
+      {spec.pregunta && <p className="text-sm text-texto mt-2"><TextoConCodigo>{spec.pregunta}</TextoConCodigo></p>}
 
       <div className="mt-2 space-y-2">
         {(spec.opciones || []).map((opcion, i) => (
@@ -32,7 +33,9 @@ const Mcq: React.FC<PropsTipo<SpecMcq>> = ({ spec, valor, onChange, deshabilitad
               disabled={deshabilitado}
               onChange={() => onChange({ opcion: i })}
             />
-            <span className="text-texto">{opcion}</span>
+            <span className="min-w-0 text-texto">
+              <TextoConCodigo>{opcion}</TextoConCodigo>
+            </span>
           </label>
         ))}
       </div>

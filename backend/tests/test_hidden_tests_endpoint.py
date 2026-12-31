@@ -123,7 +123,7 @@ async def test_todos_los_ejercicios_del_seed_son_aprobables():
     """Ningún ExerciseTemplate puede quedarse sin forma de aprobarse.
 
     Un ejercicio que no se puede aprobar deja su lección clavada para siempre
-    por debajo del 100%. Pasó con "Refactor a modulo" y "Prueba de
+    por debajo del 100%. Pasó con "Refactor a módulo" y "Prueba de
     calculadora", y dejó Track 1 entero sin poder completarse.
 
     Hay dos formas válidas de aprobar, y cada tipo tiene la suya:

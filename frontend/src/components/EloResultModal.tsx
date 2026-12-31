@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, XCircle, Sparkles, ArrowRight } from 'lucide-react'
 import ListaPistas from './ListaPistas'
 import { colorRango } from './colorRango'
+import TextoConCodigo from './TextoConCodigo'
 
 export interface EloAttemptResult {
   correct: boolean
@@ -250,7 +251,9 @@ const EloResultModal: React.FC<EloResultModalProps> = ({
           )}
 
           {result.explanation && (
-            <p className="text-sm text-texto-suave leading-relaxed">{result.explanation}</p>
+            <p className="text-sm text-texto-suave leading-relaxed">
+              <TextoConCodigo>{result.explanation}</TextoConCodigo>
+            </p>
           )}
 
           <div className="text-center text-[11px] text-texto-suave">

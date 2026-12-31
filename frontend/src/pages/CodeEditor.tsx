@@ -64,7 +64,7 @@ const SIN_COLORES_POR_NIVEL = { 'bracketPairColorization.enabled': false }
 const CLAVE_CONTEXTO_PLEGADO = 'pycode:editor:contexto-plegado'
 
 const PLACEHOLDER_PROBLEM =
-  'Describe aqui que deberia hacer tu codigo. Mientras mas claro sea el objetivo, mejor sera la evaluacion del tutor.'
+  'Describe aquí qué debería hacer tu código. Mientras más claro sea el objetivo, mejor será la evaluación del tutor.'
 
 // Detecta si el codigo importa un paquete que Pyodide carga lazy desde el
 // CDN (numpy, pandas, scipy, scikit-learn, matplotlib). El primer test que
@@ -116,9 +116,9 @@ interface LessonContext {
 }
 
 const DIFICULTAD_RETO: Record<string, string> = {
-  easy: 'Facil',
+  easy: 'Fácil',
   medium: 'Medio',
-  hard: 'Dificil',
+  hard: 'Difícil',
 }
 
 interface ChallengeContext {
@@ -142,7 +142,7 @@ interface LessonSummary {
   order: number
 }
 
-const EMPTY_SOLUTION = '# Escribe tu solucion aqui\n'
+const EMPTY_SOLUTION = '# Escribe tu solución aquí\n'
 
 // Tope de caracteres del panel de salida. Un `print` dentro de un bucle
 // infinito genera texto sin fin y el navegador no lo aguanta: se conserva el
@@ -420,7 +420,7 @@ const CodeEditor: React.FC = () => {
         console.error('No se pudo cargar la leccion:', err)
         if (!cancelled) {
           setLesson(null)
-          setLessonError('No pudimos cargar la leccion de este ejercicio.')
+          setLessonError('No pudimos cargar la lección de este ejercicio.')
         }
       })
     return () => {
@@ -704,12 +704,12 @@ const CodeEditor: React.FC = () => {
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(code)
-        alert('Codigo copiado al portapapeles')
+        alert('Código copiado al portapapeles')
       } else {
-        alert('Tu navegador no soporta esta accion')
+        alert('Tu navegador no soporta esta acción')
       }
     } catch (error) {
-      alert('Error al copiar el codigo')
+      alert('Error al copiar el código')
       console.error(error)
     }
   }
@@ -927,7 +927,7 @@ const CodeEditor: React.FC = () => {
     >
       <div className="bg-superficie border-b border-linea px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
-          <h1 className="text-lg font-semibold text-texto">Editor de Codigo</h1>
+          <h1 className="text-lg font-semibold text-texto">Editor de Código</h1>
           <div
             className={`w-2 h-2 rounded-full ${
               sandboxStatus === 'ready' || sandboxStatus === 'running'
@@ -971,14 +971,14 @@ const CodeEditor: React.FC = () => {
             <button
               onClick={abortExecution}
               className="btn-secondary text-error"
-              title="Detener la ejecucion y reiniciar el sandbox"
+              title="Detener la ejecución y reiniciar el sandbox"
             >
               <Square className="h-4 w-4 mr-2" />
               Detener
             </button>
           )}
 
-          <button onClick={resetCode} className="btn-secondary" title="Reiniciar codigo">
+          <button onClick={resetCode} className="btn-secondary" title="Reiniciar código">
             <RotateCcw className="h-4 w-4" />
           </button>
 
@@ -986,7 +986,7 @@ const CodeEditor: React.FC = () => {
             <Save className="h-4 w-4" />
           </button>
 
-          <button onClick={shareCode} className="btn-secondary" title="Copiar codigo al portapapeles">
+          <button onClick={shareCode} className="btn-secondary" title="Copiar código al portapapeles">
             <Share2 className="h-4 w-4" />
           </button>
 
@@ -1051,7 +1051,7 @@ const CodeEditor: React.FC = () => {
             <button
               onClick={() => setShowSettings(!showSettings)}
               className={`btn-secondary ${showSettings ? 'ring-2 ring-foco' : ''}`}
-              title="Configuracion"
+              title="Configuración"
             >
               <Settings className="h-4 w-4" />
             </button>
@@ -1443,7 +1443,7 @@ const CodeEditor: React.FC = () => {
                 <button
                   onClick={abortExecution}
                   className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-error px-3 py-1 text-xs font-bold text-superficie hover:underline"
-                  title="Detener la ejecucion y reiniciar el sandbox"
+                  title="Detener la ejecución y reiniciar el sandbox"
                 >
                   <Square className="h-3.5 w-3.5" />
                   Detener
@@ -1452,7 +1452,7 @@ const CodeEditor: React.FC = () => {
                 <button
                   onClick={runCode}
                   disabled={isRunning}
-                  aria-label="Ejecutar el codigo y ver la salida"
+                  aria-label="Ejecutar el código y ver la salida"
                   className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-principal px-3 py-1 text-xs font-semibold text-sobre-principal shadow hover:bg-principal-hover disabled:opacity-50"
                   title={`Ejecutar (${ATAJO_EJECUTAR})`}
                 >
@@ -1469,7 +1469,7 @@ const CodeEditor: React.FC = () => {
                   ? 'bg-acento text-tablero hover:underline'
                   : 'text-texto-suave cursor-not-allowed'
               }`}
-              title="Borrar la salida del panel (el codigo no se toca)"
+              title="Borrar la salida del panel (el código no se toca)"
             >
               <Eraser className="h-3.5 w-3.5" />
               Limpiar salida
@@ -1514,8 +1514,8 @@ const CodeEditor: React.FC = () => {
             ) : testsResult ? null : (
               <p className="text-texto-suave text-sm">
                 {isRunning
-                  ? 'Ejecutando... lo que imprima tu codigo aparecera aqui en cuanto lo imprima.'
-                  : `La salida aparecera aqui despues de ejecutar el codigo (boton Ejecutar o ${ATAJO_EJECUTAR}). Para una calificacion socratica, pulsa Evaluar mi codigo.`}
+                  ? 'Ejecutando... lo que imprima tu código aparecerá aquí en cuanto lo imprima.'
+                  : `La salida aparecerá aquí después de ejecutar el código (botón Ejecutar o ${ATAJO_EJECUTAR}). Para una calificación socrática, pulsa Evaluar mi código.`}
               </p>
             )}
           </div>

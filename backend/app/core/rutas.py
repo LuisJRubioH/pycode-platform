@@ -102,9 +102,9 @@ def validar_rutas(
     for track in TRACK_TITLES:
         veces = apariciones.get(track, 0)
         if veces == 0:
-            raise ValueError(f"el {track} no esta en ninguna ruta")
+            raise ValueError(f"el {track} no está en ninguna ruta")
         if veces > 1 and track not in compartidos:
-            raise ValueError(f"el {track} esta en mas de una ruta")
+            raise ValueError(f"el {track} está en más de una ruta")
 
     for ruta in rutas:
         vistas: set[str] = set()

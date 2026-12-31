@@ -65,8 +65,8 @@ class EvaluationService:
             "level": "beginner",
         }
         message = (
-            "Evalúa este intento siguiendo el formato CALIFICACION / PUNTOS "
-            "FUERTES / AREAS DE MEJORA / RECOMENDACIONES."
+            "Evalúa este intento siguiendo el formato CALIFICACIÓN / PUNTOS "
+            "FUERTES / ÁREAS DE MEJORA / RECOMENDACIONES."
         )
         raw = await self.tutor.get_response(message, context)
         return EvaluationVerdict(

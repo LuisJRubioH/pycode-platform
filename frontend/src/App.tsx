@@ -49,16 +49,16 @@ class LimiteDePagina extends Component<{ children: ReactNode }, { error: boolean
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('No se pudo mostrar la pagina:', error, info.componentStack)
+    console.error('No se pudo mostrar la página:', error, info.componentStack)
   }
 
   render() {
     if (!this.state.error) return this.props.children
     return (
       <div role="alert" className="card p-6 space-y-3">
-        <p className="font-semibold text-texto">No se pudo cargar esta pagina.</p>
+        <p className="font-semibold text-texto">No se pudo cargar esta página.</p>
         <p className="text-sm text-texto-suave">
-          Puede que se haya publicado una version nueva de PyCode o que falle la conexion.
+          Puede que se haya publicado una versión nueva de PyCode o que falle la conexión.
         </p>
         <button onClick={() => window.location.reload()} className="btn-primary">
           Recargar

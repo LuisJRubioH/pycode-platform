@@ -36,7 +36,7 @@ describe('App — paginas en chunks', () => {
       </MemoryRouter>
     )
 
-    expect(await screen.findByText('No se pudo cargar esta pagina.')).toBeInTheDocument()
+    expect(await screen.findByText('No se pudo cargar esta página.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Recargar' })).toBeInTheDocument()
     // La navegacion sigue en pantalla...
     expect(screen.getByRole('link', { name: 'Retos' })).toBeInTheDocument()
@@ -44,6 +44,6 @@ describe('App — paginas en chunks', () => {
     // ...y otra pagina carga sin arrastrar el error de la anterior.
     await user.click(screen.getByRole('link', { name: 'Retos' }))
     expect(await screen.findByText('Pagina de retos')).toBeInTheDocument()
-    expect(screen.queryByText('No se pudo cargar esta pagina.')).not.toBeInTheDocument()
+    expect(screen.queryByText('No se pudo cargar esta página.')).not.toBeInTheDocument()
   })
 })

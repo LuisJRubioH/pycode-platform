@@ -82,7 +82,7 @@ def _extract_prompt_and_solution(source_code: str) -> tuple[str, str]:
 
     prompt = "\n\n".join(part for part in prompt_parts if part).strip()
     if not prompt:
-        prompt = "Resuelve este reto de programacion en Python."
+        prompt = "Resuelve este reto de programación en Python."
 
     return prompt, source_code.strip()
 
@@ -108,7 +108,7 @@ def _infer_topic(path: Path) -> str:
 
 
 def _recommended_starter_code(title: str) -> str:
-    return f"# Reto: {title}\n# Escribe tu solucion aqui\n"
+    return f"# Reto: {title}\n# Escribe tu solución aquí\n"
 
 
 async def import_external_challenges(db: AsyncSession) -> int:

@@ -245,7 +245,7 @@ async def health_check_llm(ping: bool = False):
                 "status": "unhealthy",
                 "api_key_configured": True,
                 "reason": (
-                    "el modelo respondio vacio: el tutor caeria a su texto de "
+                    "el modelo respondió vacío: el tutor caería a su texto de "
                     "reserva igual que si fallara"
                 ),
                 **base,

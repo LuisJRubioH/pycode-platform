@@ -7,6 +7,7 @@ import Mcq from './Mcq'
 import PredictOutput from './PredictOutput'
 import TraceTable from './TraceTable'
 import type { Detalle, PropsTipo, Respuesta } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 /**
  * Contenedor de los ejercicios que no se ejecutan (Track 0).
@@ -58,7 +59,7 @@ const ExerciseRunner: React.FC<Props> = ({
   if (!Componente || !spec) {
     return (
       <p className="mt-3 text-sm text-texto-suave">
-        Este tipo de ejercicio ({exerciseType}) todavia no esta disponible en tu version.
+        Este tipo de ejercicio ({exerciseType}) todavía no está disponible en tu versión.
       </p>
     )
   }
@@ -108,11 +109,13 @@ const ExerciseRunner: React.FC<Props> = ({
             }`}
           >
             {ultimoOk ? (
-              <CheckCircle2 className="h-4 w-4" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
             ) : (
-              <XCircle className="h-4 w-4" />
+              <XCircle className="h-4 w-4 shrink-0" />
             )}
-            {feedback}
+            <span className="min-w-0">
+              <TextoConCodigo>{feedback}</TextoConCodigo>
+            </span>
           </span>
         )}
       </div>

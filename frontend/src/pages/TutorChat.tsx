@@ -158,7 +158,7 @@ const TutorChat: React.FC = () => {
               <h1 className="text-lg font-semibold text-texto">Tutor IA</h1>
               <div className="flex items-center gap-2">
                 <div className={`w-2 h-2 rounded-full ${wsConnected ? 'bg-exito' : 'bg-error'}`} />
-                <span role="status" className="text-xs text-texto-suave">{wsConnected ? 'En linea' : 'Desconectado'}</span>
+                <span role="status" className="text-xs text-texto-suave">{wsConnected ? 'En línea' : 'Desconectado'}</span>
               </div>
             </div>
           </div>

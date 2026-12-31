@@ -61,7 +61,7 @@ describe('LessonSections e indice', () => {
       { wrapper: MemoryRouter }
     )
     // El indice de escritorio (el desplegable movil repite los mismos enlaces).
-    const nav = screen.getByRole('navigation', { name: 'Indice de la leccion' })
+    const nav = screen.getByRole('navigation', { name: 'Índice de la lección' })
     const hrefs = Array.from(nav.querySelectorAll('a')).map((a) => a.getAttribute('href'))
     expect(new Set(hrefs)).toEqual(new Set(secciones.map((s) => `#${s.id}`)))
     for (const href of hrefs) {

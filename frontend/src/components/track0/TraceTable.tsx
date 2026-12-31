@@ -2,6 +2,7 @@ import React from 'react'
 import DatosIniciales from './DatosIniciales'
 import Flowchart from './Flowchart'
 import type { PropsTipo, SpecTraceTable } from './tipos'
+import TextoConCodigo from '../TextoConCodigo'
 
 /**
  * Tabla de traza: el tipo central de Track 0.
@@ -50,7 +51,7 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
         <Flowchart nodos={spec.nodos} descripcion="Diagrama que hay que trazar" />
       )}
       <DatosIniciales spec={spec} />
-      {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
+      {spec.ayuda && <p className="text-xs text-texto-suave mt-2"><TextoConCodigo>{spec.ayuda}</TextoConCodigo></p>}
 
       <div className="mt-3 overflow-x-auto">
         <table className="text-sm border-collapse min-w-full">

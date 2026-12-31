@@ -62,7 +62,7 @@ test('desde un ejemplo de la Referencia se vuelve a ese ejemplo', async ({ page 
 
 test('desde un ejemplo de una leccion se vuelve a ese ejemplo', async ({ page }) => {
   const lecciones = await api<{ id: number; title: string }[]>(page, '/lessons')
-  const leccion = lecciones.find((l) => l.title === 'Funciones y Parametros')!
+  const leccion = lecciones.find((l) => l.title === 'Funciones y Parámetros')!
   await page.goto(`/lessons/${leccion.id}`)
   await expect(page.getByRole('link', { name: 'Probar en el editor' }).first()).toBeVisible()
   const total = await page.getByRole('link', { name: 'Probar en el editor' }).count()
@@ -72,7 +72,7 @@ test('desde un ejemplo de una leccion se vuelve a ese ejemplo', async ({ page })
 
 test('desde un ejercicio se vuelve a ese ejercicio', async ({ page }) => {
   const lecciones = await api<{ id: number; title: string }[]>(page, '/lessons')
-  const leccion = lecciones.find((l) => l.title === 'Funciones y Parametros')!
+  const leccion = lecciones.find((l) => l.title === 'Funciones y Parámetros')!
   await page.goto(`/lessons/${leccion.id}`)
   const tarjeta = page.locator('[id^="ejercicio-"]').last()
   const id = await tarjeta.getAttribute('id')

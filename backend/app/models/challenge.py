@@ -22,7 +22,7 @@ class CodingChallenge(Base):
     difficulty = Column(String(20), nullable=False, index=True)
     topic = Column(String(120), nullable=False, default="logic")
     prompt = Column(Text, nullable=False)
-    starter_code = Column(Text, nullable=False, default="# Escribe tu solucion aqui\n")
+    starter_code = Column(Text, nullable=False, default="# Escribe tu solución aquí\n")
     reference_solution = Column(Text, nullable=True)
     # [{name, code}] que el editor corre en Pyodide; completar el reto exige
     # pasarlos todos (ver POST /challenges/{id}/complete).

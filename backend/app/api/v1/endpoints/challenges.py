@@ -213,7 +213,7 @@ async def mark_challenge_completed(
     if total_reto == 0:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Este reto todavia no tiene tests: no se puede completar.",
+            detail="Este reto todavía no tiene tests: no se puede completar.",
         )
     if resultado.total_tests != total_reto or resultado.passed_tests != total_reto:
         raise HTTPException(

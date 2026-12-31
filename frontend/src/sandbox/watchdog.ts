@@ -18,9 +18,9 @@ export class SandboxTimeoutError extends Error {
 
   constructor(limitMs: number) {
     super(
-      `Tu codigo lleva mas de ${Math.round(limitMs / 1000)} s sin terminar y se ha ` +
-        `detenido. La causa mas comun es un bucle que nunca acaba: revisa que la ` +
-        `condicion del while llegue a ser falsa. El sandbox se ha reiniciado, ` +
+      `Tu código lleva más de ${Math.round(limitMs / 1000)} s sin terminar y se ha ` +
+        `detenido. La causa más común es un bucle que nunca acaba: revisa que la ` +
+        `condición del while llegue a ser falsa. El sandbox se ha reiniciado, ` +
         `puedes volver a ejecutar.`,
     );
     this.name = "SandboxTimeoutError";
@@ -31,7 +31,7 @@ export class SandboxTimeoutError extends Error {
 export class SandboxAbortedError extends Error {
   constructor() {
     super(
-      "Ejecucion detenida. El sandbox se ha reiniciado y puedes volver a ejecutar.",
+      "Ejecución detenida. El sandbox se ha reiniciado y puedes volver a ejecutar.",
     );
     this.name = "SandboxAbortedError";
   }

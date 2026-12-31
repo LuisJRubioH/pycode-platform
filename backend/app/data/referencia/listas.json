@@ -271,7 +271,7 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-recursion-factorial-dificil-1",
-     "titulo": "Factorial y Memoizacion (hard)"
+     "titulo": "Factorial y Memoización (hard)"
     },
     {
      "tipo": "reto",
@@ -281,7 +281,7 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-metricas-dificil-1",
-     "titulo": "Metricas de Clasificacion (hard)"
+     "titulo": "Métricas de Clasificación (hard)"
     },
     {
      "tipo": "reto",
@@ -291,7 +291,7 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-anomalias-facil-1",
-     "titulo": "Deteccion de Anomalias (easy)"
+     "titulo": "Detección de Anomalías (easy)"
     },
     {
      "tipo": "reto",
@@ -331,7 +331,7 @@
     {
      "tipo": "proyecto",
      "slug": "track-6-pipeline-produccion",
-     "titulo": "Pipeline de produccion: del experimento al despliegue"
+     "titulo": "Pipeline de producción: del experimento al despliegue"
     }
    ]
   },
@@ -477,17 +477,17 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-recursion-factorial-dificil-1",
-     "titulo": "Factorial y Memoizacion (hard)"
+     "titulo": "Factorial y Memoización (hard)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-stack-parentesis-medio-1",
-     "titulo": "Parentesis Balanceados (medium)"
+     "titulo": "Paréntesis Balanceados (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-stack-parentesis-dificil-1",
-     "titulo": "Parentesis Balanceados (hard)"
+     "titulo": "Paréntesis Balanceados (hard)"
     },
     {
      "tipo": "reto",
@@ -527,12 +527,12 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-anomalias-medio-1",
-     "titulo": "Deteccion de Anomalias (medium)"
+     "titulo": "Detección de Anomalías (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-ml-anomalias-dificil-1",
-     "titulo": "Deteccion de Anomalias (hard)"
+     "titulo": "Detección de Anomalías (hard)"
     },
     {
      "tipo": "reto",
@@ -577,7 +577,7 @@
     {
      "tipo": "proyecto",
      "slug": "track-6-pipeline-produccion",
-     "titulo": "Pipeline de produccion: del experimento al despliegue"
+     "titulo": "Pipeline de producción: del experimento al despliegue"
     }
    ]
   },

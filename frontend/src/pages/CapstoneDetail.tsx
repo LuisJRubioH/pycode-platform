@@ -234,7 +234,7 @@ const CapstoneDetail: React.FC = () => {
         toast.error(err.message, { duration: 8000 })
       } else {
         console.error('Error enviando capstone:', err)
-        toast.error('Error durante la evaluacion. Revisa la consola.')
+        toast.error('Error durante la evaluación. Revisa la consola.')
       }
     } finally {
       setSubmitting(false)
@@ -363,7 +363,7 @@ const CapstoneDetail: React.FC = () => {
           )}
         </div>
         <p className="text-sm text-texto-suave">
-          Descarga el scaffolding y completa los <code>TODO</code> en tu editor favorito. Cuando termines, podras enviar el proyecto y la plataforma correra {capstone.tests_total} tests ocultos sobre tu codigo.
+          Descarga el scaffolding y completa los <code>TODO</code> en tu editor favorito. Cuando termines, podrás enviar el proyecto y la plataforma correrá {capstone.tests_total} tests ocultos sobre tu código.
         </p>
         <div className="space-y-4">
           {capstone.starter_files.map((file) => {
@@ -456,9 +456,9 @@ const CapstoneDetail: React.FC = () => {
           Enviar capstone
         </h2>
         <p className="text-sm text-aviso">
-          Editas los archivos arriba (boton "Editar" en cada uno) y al pulsar
+          Editas los archivos arriba (botón "Editar" en cada uno) y al pulsar
           "Enviar capstone" la plataforma corre los {capstone.tests_total} tests
-          ocultos directamente en tu navegador via Pyodide. El resultado se
+          ocultos directamente en tu navegador vía Pyodide. El resultado se
           guarda en tu progreso.
         </p>
         <button

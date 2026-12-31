@@ -452,17 +452,17 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-facil-1",
-     "titulo": "Palindromo Robusto (easy)"
+     "titulo": "Palíndromo Robusto (easy)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-medio-1",
-     "titulo": "Palindromo Robusto (medium)"
+     "titulo": "Palíndromo Robusto (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-dificil-1",
-     "titulo": "Palindromo Robusto (hard)"
+     "titulo": "Palíndromo Robusto (hard)"
     },
     {
      "tipo": "reto",
@@ -492,7 +492,7 @@
     {
      "tipo": "proyecto",
      "slug": "track-6-pipeline-produccion",
-     "titulo": "Pipeline de produccion: del experimento al despliegue"
+     "titulo": "Pipeline de producción: del experimento al despliegue"
     }
    ]
   },
@@ -788,12 +788,12 @@
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-medio-1",
-     "titulo": "Palindromo Robusto (medium)"
+     "titulo": "Palíndromo Robusto (medium)"
     },
     {
      "tipo": "reto",
      "slug": "pycode-curated-open-strings-palindromo-dificil-1",
-     "titulo": "Palindromo Robusto (hard)"
+     "titulo": "Palíndromo Robusto (hard)"
     },
     {
      "tipo": "entrevista",
@@ -1473,7 +1473,7 @@
     {
      "tipo": "proyecto",
      "slug": "track-6-pipeline-produccion",
-     "titulo": "Pipeline de produccion: del experimento al despliegue"
+     "titulo": "Pipeline de producción: del experimento al despliegue"
     }
    ]
   },

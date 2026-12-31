@@ -151,8 +151,8 @@ def _build_templates() -> list[DatasetTemplate]:
             slug="iris",
             name="Iris (Fisher 1936)",
             description=(
-                "Dataset clasico de flores Iris. 30 filas (10 por especie: setosa, versicolor, virginica). "
-                "4 features numericas (sepal y petal length/width) + 1 target categorico. "
+                "Dataset clásico de flores Iris. 30 filas (10 por especie: setosa, versicolor, virginica). "
+                "4 features numéricas (sepal y petal length/width) + 1 target categórico. "
                 "Ideal para introducir Pandas: tipos, describe(), groupby por species, scatter plots."
             ),
             source_url="https://archive.ics.uci.edu/ml/datasets/iris",
@@ -161,11 +161,11 @@ def _build_templates() -> list[DatasetTemplate]:
         ),
         DatasetTemplate(
             slug="ventas-pyme",
-            name="Ventas de cafeteria PyME",
+            name="Ventas de cafetería PyME",
             description=(
-                "Dataset sintetico (seed fijo, reproducible). 60 dias de ventas de una cafeteria "
-                "con 3 sucursales y 5 productos. Columnas: fecha, sucursal, producto, categoria, "
-                "unidades, precio_unit, ingreso. Practica de groupby por sucursal/producto, "
+                "Dataset sintético (seed fijo, reproducible). 60 días de ventas de una cafetería "
+                "con 3 sucursales y 5 productos. Columnas: fecha, sucursal, producto, categoría, "
+                "unidades, precio_unit, ingreso. Práctica de groupby por sucursal/producto, "
                 "agregaciones, parseo de fechas con pd.to_datetime."
             ),
             source_url=None,
@@ -174,11 +174,11 @@ def _build_templates() -> list[DatasetTemplate]:
         ),
         DatasetTemplate(
             slug="encuestas",
-            name="Encuestas de satisfaccion (con missing)",
+            name="Encuestas de satisfacción (con missing)",
             description=(
-                "Dataset sintetico (seed fijo). 80 respuestas con valores faltantes intencionales en "
-                "edad (10%) y plan (5%). Columnas: respuesta_id, edad, pais, plan, satisfaccion, churn. "
-                "Practica de fillna, dropna, value_counts, crosstab y correlacion satisfaccion-churn."
+                "Dataset sintético (seed fijo). 80 respuestas con valores faltantes intencionales en "
+                "edad (10%) y plan (5%). Columnas: respuesta_id, edad, país, plan, satisfacción, churn. "
+                "Práctica de fillna, dropna, value_counts, crosstab y correlación satisfacción-churn."
             ),
             source_url=None,
             license="cc0-sintetico",
