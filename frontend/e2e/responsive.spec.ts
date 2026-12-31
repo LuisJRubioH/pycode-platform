@@ -25,6 +25,7 @@ const RUTAS = [
   '/dashboard',
   '/elige-ruta',
   '/referencia/diccionarios/setdefault',
+  '/referencia/diccionarios/ejercicio-agrupar',
   '/cuadernos/prueba',
   '/register',
   '/forgot-password',
@@ -101,15 +102,24 @@ const ENTRADA = {
   ver_tambien: [],
   usado_en: [{ tipo: 'proyecto', slug: 'p', titulo: TRACK.capstone_title }],
 }
+const EJERCICIO = {
+  ...ENTRADA,
+  slug: 'ejercicio-agrupar',
+  titulo: 'Ejercicio: agrupar',
+  tipo: 'ejercicio',
+  ejemplos: [],
+  ejercicio: { inicial: ENTRADA.ejemplos[0].codigo, tests: 'assert True' },
+}
 const TEMA = {
   tema: { slug: 'diccionarios', titulo: 'Diccionarios (dict)', resumen: 'Pares clave valor.' },
-  entradas: [ENTRADA],
+  entradas: [ENTRADA, EJERCICIO],
 }
 const INDICE = [
   {
     tema: 'diccionarios',
     titulo: 'Diccionarios (dict)',
-    grupos: [{ titulo: 'Métodos', entradas: [ENTRADA] }],
+    bloque: 'Python para ciencia de datos',
+    grupos: [{ titulo: 'Métodos', entradas: [ENTRADA, EJERCICIO] }],
   },
 ]
 
@@ -196,7 +206,8 @@ for (const ruta of RUTAS) {
       }
 
       if (ruta.startsWith('/referencia')) {
-        await expect(page.getByRole('heading', { name: ENTRADA.titulo })).toBeVisible()
+        const { titulo } = ruta.endsWith(EJERCICIO.slug) ? EJERCICIO : ENTRADA
+        await expect(page.getByRole('heading', { level: 1, name: titulo })).toBeVisible()
       }
 
       const medida = await desbordes(page)

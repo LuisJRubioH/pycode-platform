@@ -9,6 +9,7 @@ export interface EntradaIndice {
 export interface TemaIndice {
   tema: string
   titulo: string
+  bloque: string
   grupos: { titulo: string; entradas: EntradaIndice[] }[]
 }
 
@@ -23,6 +24,8 @@ export interface Entrada extends EntradaIndice {
   notas: string[]
   ver_tambien: string[]
   usado_en: { tipo: string; slug: string; titulo: string }[]
+  /** Ejercicio que se comprueba en la misma pagina. */
+  ejercicio?: { inicial: string; tests: string }
 }
 
 export interface Tema {

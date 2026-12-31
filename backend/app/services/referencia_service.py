@@ -6,6 +6,8 @@ arranque en vez de llegar al alumno.
 """
 
 import json
+import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,15 +27,26 @@ TEMAS = (
     "errores",
     "clases",
     "biblioteca-estandar",
+    "numpy",
 )
+PYTHON = "Python"
+CIENCIA_DE_DATOS = "Python para ciencia de datos"
+TEMAS_DE_CIENCIA_DE_DATOS = frozenset({"numpy"})
+
+CAMPOS_EJERCICIO = {"titulo", "enunciado", "inicial", "solucion", "tests"}
 
 
 class ReferenciaInvalida(ValueError):
     """Un archivo de la referencia esta mal armado."""
 
 
+def bloque_de(tema: str) -> str:
+    """Bloque del panel en el que va un tema."""
+    return CIENCIA_DE_DATOS if tema in TEMAS_DE_CIENCIA_DE_DATOS else PYTHON
+
+
 def validar_tema(nombre: str, datos: dict) -> None:
-    """Comprueba slugs, `ver_tambien` y grupos de un tema."""
+    """Comprueba slugs, `ver_tambien`, grupos y ejercicios de un tema."""
 
     def exigir(condicion: bool, problema: str) -> None:
         if not condicion:
@@ -59,13 +72,85 @@ def validar_tema(nombre: str, datos: dict) -> None:
         "cada entrada debe estar en exactamente un grupo",
     )
 
+    paquetes = datos.get("paquetes", [])
+    exigir(
+        isinstance(paquetes, list) and all(isinstance(p, str) for p in paquetes),
+        "paquetes debe ser una lista de nombres",
+    )
+    for grupo in datos["grupos"]:
+        ejercicio = grupo.get("ejercicio")
+        if ejercicio is None:
+            continue
+        exigir(
+            isinstance(ejercicio, dict)
+            and set(ejercicio) == CAMPOS_EJERCICIO
+            and all(isinstance(v, str) and v.strip() for v in ejercicio.values()),
+            f"el ejercicio de '{grupo['titulo']}' necesita {sorted(CAMPOS_EJERCICIO)}",
+        )
+
+
+def _slug_ejercicio(titulo: str) -> str:
+    plano = unicodedata.normalize("NFD", titulo).encode("ascii", "ignore").decode()
+    return "ejercicio-" + re.sub(r"[^a-z0-9]+", "-", plano.lower()).strip("-")
+
+
+def preparar_tema(datos: dict) -> tuple[dict, dict[str, str]]:
+    """El tema como lo ve el alumno y, aparte, la solucion de cada ejercicio.
+
+    El ejercicio de un grupo pasa a ser su ultima entrada: asi tiene pagina,
+    enlace, buscador y Anterior/Siguiente como cualquier otra.
+    """
+    entradas, grupos, soluciones = list(datos["entradas"]), [], {}
+    for grupo in datos["grupos"]:
+        slugs, ejercicio = list(grupo["entradas"]), grupo.get("ejercicio")
+        if ejercicio:
+            titulo = ejercicio["titulo"]
+            slug = _slug_ejercicio(titulo)
+            slugs.append(slug)
+            soluciones[slug] = ejercicio["solucion"]
+            entradas.append(
+                {
+                    "slug": slug,
+                    "tipo": "ejercicio",
+                    "titulo": f"Ejercicio: {titulo[0].lower()}{titulo[1:]}",
+                    "resumen": ejercicio["enunciado"],
+                    "ejercicio": {
+                        "inicial": ejercicio["inicial"],
+                        "tests": ejercicio["tests"],
+                    },
+                    "firma": "",
+                    "parametros": [],
+                    "devuelve": "",
+                    "desde": "",
+                    "costo": "",
+                    "ejemplos": [],
+                    "notas": [],
+                    "ver_tambien": [],
+                    "usado_en": [],
+                }
+            )
+        grupos.append({"titulo": grupo["titulo"], "entradas": slugs})
+    visible = {k: v for k, v in datos.items() if k != "cobertura"}
+    return visible | {"entradas": entradas, "grupos": grupos}, soluciones
+
 
 @lru_cache
-def obtener_referencia() -> dict[str, dict]:
-    """Temas validados, por slug. Se leen del disco solo la primera vez."""
-    referencia = {}
+def _cargar() -> tuple[dict[str, dict], dict[str, dict[str, str]]]:
+    referencia, soluciones = {}, {}
     for nombre in TEMAS:
         datos = json.loads((CARPETA / f"{nombre}.json").read_text(encoding="utf-8"))
         validar_tema(nombre, datos)
-        referencia[nombre] = datos
-    return referencia
+        referencia[nombre], soluciones[nombre] = preparar_tema(datos)
+        # Otra vez, ya con los ejercicios: su slug no puede repetir uno que exista.
+        validar_tema(nombre, referencia[nombre])
+    return referencia, soluciones
+
+
+def obtener_referencia() -> dict[str, dict]:
+    """Temas validados, por slug. Se leen del disco solo la primera vez."""
+    return _cargar()[0]
+
+
+def obtener_solucion(tema: str, entrada: str) -> str | None:
+    """Solucion de un ejercicio, o `None` si no existe."""
+    return _cargar()[1].get(tema, {}).get(entrada)
