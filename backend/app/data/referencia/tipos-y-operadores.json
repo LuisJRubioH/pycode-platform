@@ -13,6 +13,15 @@
     "bool",
     "none",
     "type-isinstance"
+   ],
+   "ejercicio": [
+    {
+     "titulo": "Sumar lo que sea número",
+     "enunciado": "Escribe `suma_numeros(datos)` que sume solo los elementos que sean `int` o `float` (pero **no** `bool`) e ignore el resto.",
+     "inicial": "def suma_numeros(datos):\n    return sum(datos)\n",
+     "solucion": "def suma_numeros(datos):\n    return sum(x for x in datos if isinstance(x, (int, float)) and not isinstance(x, bool))\n",
+     "tests": "assert suma_numeros([1, '2', 3.5, None, True]) == 4.5\nassert suma_numeros([]) == 0\n"
+    }
    ]
   },
   {

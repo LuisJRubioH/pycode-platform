@@ -23,6 +23,7 @@ TEMAS = (
     "diccionarios",
     "funciones-integradas",
     "control-y-funciones",
+    "pythonica",
     "iteradores",
     "errores",
     "clases",
@@ -38,6 +39,14 @@ CAMPOS_EJERCICIO = {"titulo", "enunciado", "inicial", "solucion", "tests"}
 
 class ReferenciaInvalida(ValueError):
     """Un archivo de la referencia esta mal armado."""
+
+
+def _ejercicios(grupo: dict) -> list:
+    """Los ejercicios de un grupo: puede traer uno, una lista o ninguno."""
+    ejercicio = grupo.get("ejercicio")
+    if ejercicio is None:
+        return []
+    return ejercicio if isinstance(ejercicio, list) else [ejercicio]
 
 
 def bloque_de(tema: str) -> str:
@@ -78,15 +87,14 @@ def validar_tema(nombre: str, datos: dict) -> None:
         "paquetes debe ser una lista de nombres",
     )
     for grupo in datos["grupos"]:
-        ejercicio = grupo.get("ejercicio")
-        if ejercicio is None:
-            continue
-        exigir(
-            isinstance(ejercicio, dict)
-            and set(ejercicio) == CAMPOS_EJERCICIO
-            and all(isinstance(v, str) and v.strip() for v in ejercicio.values()),
-            f"el ejercicio de '{grupo['titulo']}' necesita {sorted(CAMPOS_EJERCICIO)}",
-        )
+        for ejercicio in _ejercicios(grupo):
+            exigir(
+                isinstance(ejercicio, dict)
+                and set(ejercicio) == CAMPOS_EJERCICIO
+                and all(isinstance(v, str) and v.strip() for v in ejercicio.values()),
+                f"un ejercicio de '{grupo['titulo']}' necesita "
+                f"{sorted(CAMPOS_EJERCICIO)}",
+            )
 
 
 def _slug_ejercicio(titulo: str) -> str:
@@ -97,13 +105,13 @@ def _slug_ejercicio(titulo: str) -> str:
 def preparar_tema(datos: dict) -> tuple[dict, dict[str, str]]:
     """El tema como lo ve el alumno y, aparte, la solucion de cada ejercicio.
 
-    El ejercicio de un grupo pasa a ser su ultima entrada: asi tiene pagina,
+    Los ejercicios de un grupo pasan a ser sus ultimas entradas: asi tienen pagina,
     enlace, buscador y Anterior/Siguiente como cualquier otra.
     """
     entradas, grupos, soluciones = list(datos["entradas"]), [], {}
     for grupo in datos["grupos"]:
-        slugs, ejercicio = list(grupo["entradas"]), grupo.get("ejercicio")
-        if ejercicio:
+        slugs = list(grupo["entradas"])
+        for ejercicio in _ejercicios(grupo):
             titulo = ejercicio["titulo"]
             slug = _slug_ejercicio(titulo)
             slugs.append(slug)

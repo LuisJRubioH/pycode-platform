@@ -126,6 +126,19 @@ EJERCICIO = {
 }
 
 
+def test_un_grupo_puede_traer_varios_ejercicios():
+    datos = copy.deepcopy(REFERENCIA["tuplas"])
+    datos["grupos"][0]["ejercicio"] = [EJERCICIO, EJERCICIO | {"titulo": "Otro"}]
+    validar_tema("tuplas", datos)
+
+    visible, _ = preparar_tema(datos)
+
+    assert visible["grupos"][0]["entradas"][-2:] == [
+        "ejercicio-area-del-circulo",
+        "ejercicio-otro",
+    ]
+
+
 def test_el_ejercicio_es_la_ultima_entrada_de_su_grupo():
     datos = copy.deepcopy(REFERENCIA["tuplas"])
     datos["grupos"][0]["ejercicio"] = EJERCICIO
@@ -146,6 +159,7 @@ def test_el_ejercicio_es_la_ultima_entrada_de_su_grupo():
         {k: v for k, v in EJERCICIO.items() if k != "tests"},
         EJERCICIO | {"solucion": None},
         EJERCICIO | {"inicial": ""},
+        [EJERCICIO, EJERCICIO | {"tests": ""}],
         "texto",
     ],
 )
