@@ -10,6 +10,7 @@ regenera las huellas desde `backend/`:
 
 import hashlib
 import json
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -19,7 +20,8 @@ from app.services.lesson_seed import LESSON_TEMPLATES
 HUELLAS = Path(__file__).parent / "data" / "ruta_logica_huellas.json"
 PAQUETE = Path(__file__).parents[2] / "docs/staging/refuerzo/fundamentos/ampliado"
 CAMPOS = ("description", "instructions", "exercise_type", "spec", "answer_key")
-# Lo único que se aparta del paquete: menciones con la numeración vieja.
+# Se aparta del paquete en la ortografía (ver `_sin_tildes`) y en las menciones
+# con la numeración vieja.
 CORRECCIONES = {
     "de la leccion 9": "de «Algoritmos clásicos»",
     "de la lección 8": "de «Arreglos y recorridos»",
@@ -33,6 +35,19 @@ def _corregido(valor):
     for viejo, nuevo in CORRECCIONES.items():
         valor = valor.replace(viejo, nuevo)
     return valor
+
+
+def _sin_tildes(valor):
+    """El paquete es anterior a la corrección ortográfica: aquí no cuentan las
+    tildes ni los signos de apertura. El texto exacto lo fijan las huellas."""
+    if isinstance(valor, dict):
+        return {_sin_tildes(k): _sin_tildes(v) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [_sin_tildes(v) for v in valor]
+    if not isinstance(valor, str):
+        return valor
+    letras = unicodedata.normalize("NFD", valor)
+    return "".join(c for c in letras if not unicodedata.combining(c) and c not in "¿¡")
 
 
 def _huella(valor) -> str:
@@ -82,12 +97,14 @@ def test_coincide_campo_por_campo_con_el_paquete():
             (base / f"{datos['carpeta']}_ejercicios.json").read_text("utf-8")
         )["ejercicios"]
         assert t.title == datos["titulo_final_propuesto"]
-        assert t.content == _corregido(texto), t.title
-        assert [e.title for e in t.exercises] == [e["title"] for e in ejercicios]
+        assert _sin_tildes(t.content) == _sin_tildes(_corregido(texto)), t.title
+        assert _sin_tildes([e.title for e in t.exercises]) == _sin_tildes(
+            [e["title"] for e in ejercicios]
+        )
         for e, dado in zip(t.exercises, ejercicios, strict=True):
             for campo in CAMPOS:
-                assert getattr(e, campo) == _corregido(
-                    dado[campo]
+                assert _sin_tildes(getattr(e, campo)) == _sin_tildes(
+                    _corregido(dado[campo])
                 ), f"{t.title}/{e.title}: {campo}"
 
 
