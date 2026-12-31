@@ -1,9 +1,11 @@
 /// <reference lib="webworker" />
 import * as Comlink from "comlink";
 import { loadPyodide, type PyodideInterface } from "pyodide";
+import type { PyProxy } from "pyodide/ffi";
 import type {
   RunRequest,
   RunResult,
+  CellResult,
   KernelInfo,
   RunTestsRequest,
   RunTestsResult,
@@ -29,6 +31,43 @@ const MAX_LINEAS_EN_VIVO = 200;
 /** Lineas de stdout que se guardan; de ahi para arriba se olvidan las antiguas. */
 const MAX_LINEAS_STDOUT = 10_000;
 
+/**
+ * Ejecuta una celda como Jupyter: muestra las graficas que queden abiertas y
+ * devuelve el valor de la ultima linea. Se compila con una ruta de `/_pyodide/`
+ * para que `limpiarTraceback` quite estos frames del error del alumno.
+ */
+const EJECUTOR_DE_CELDAS = `
+import json as _json, sys as _sys
+from pyodide.code import eval_code_async as _eval_celda
+
+_MAX_VALOR = 20_000
+
+def _pycode_valor(valor):
+    # Lo que devuelve plt.plot(...) no dice nada: la grafica ya esta en pantalla.
+    uno = valor[0] if isinstance(valor, (list, tuple)) and valor else valor
+    if valor is None or type(uno).__module__.startswith('matplotlib'):
+        return {}
+    texto = repr(valor)
+    if len(texto) > _MAX_VALOR:
+        texto = texto[:_MAX_VALOR] + '... (recortado)'
+    if type(valor).__module__.startswith('pandas') and hasattr(valor, '_repr_html_'):
+        return {'texto': texto, 'html': valor._repr_html_()}
+    return {'texto': texto}
+
+async def _pycode_celda(codigo, espacio):
+    try:
+        valor = await _eval_celda(codigo, espacio, filename='<celda>')
+        return _json.dumps(_pycode_valor(valor))
+    finally:
+        plt = _sys.modules.get('matplotlib.pyplot')
+        if plt:
+            for numero in plt.get_fignums():
+                plt.figure(numero)
+                plt.show()
+            plt.close('all')
+        _sys.stdout.flush()
+`;
+
 class Kernel {
   private py: PyodideInterface | null = null;
   private stdoutBuf: string[] = [];
@@ -38,6 +77,8 @@ class Kernel {
   private pendientes: string[] = [];
   private inicioVentana = 0;
   private enviosEnVentana = 0;
+  /** Variables que comparten las celdas de un cuaderno. */
+  private celdas: PyProxy | null = null;
 
   async init(): Promise<KernelInfo> {
     if (this.py) return { ready: true, pyodideVersion: this.py.version };
@@ -205,6 +246,48 @@ if not getattr(_plt.show, '_pycode_patched', False):
     latido?: () => void,
     salida?: (lineas: string[]) => void,
   ): Promise<RunResult> {
+    return this.ejecutar(() => this.py!.runPythonAsync(code), code, timeoutMs, latido, salida);
+  }
+
+  async runCell(
+    { code, timeoutMs = 30_000 }: RunRequest,
+    latido?: () => void,
+  ): Promise<CellResult> {
+    if (!this.py) await this.init();
+    if (!this.celdas) {
+      this.celdas = this.py!.toPy({ __name__: "__main__" }) as PyProxy;
+      await this.py!.runPythonAsync(EJECUTOR_DE_CELDAS, { filename: "/_pyodide/celdas.py" });
+    }
+    const correr = this.py!.globals.get("_pycode_celda");
+    let valor: { texto?: string; html?: string } = {};
+    try {
+      const resultado = await this.ejecutar(
+        async () => {
+          const json = (await correr(code, this.celdas)) as string;
+          valor = JSON.parse(json);
+        },
+        code,
+        timeoutMs,
+        latido,
+      );
+      return { ...resultado, valor: valor.texto, valorHtml: valor.html };
+    } finally {
+      correr.destroy();
+    }
+  }
+
+  async reiniciarCeldas(): Promise<void> {
+    this.celdas?.destroy();
+    this.celdas = null;
+  }
+
+  private async ejecutar(
+    correr: () => Promise<unknown>,
+    code: string,
+    timeoutMs: number,
+    latido?: () => void,
+    salida?: (lineas: string[]) => void,
+  ): Promise<RunResult> {
     if (!this.py) await this.init();
     this.stdoutBuf = [];
     this.stderrBuf = [];
@@ -234,7 +317,7 @@ if not getattr(_plt.show, '_pycode_patched', False):
       // y no termina, este hilo no vuelve y el limite duro lo aplica el hilo
       // principal (issue #32).
       latido?.();
-      await Promise.race([this.py!.runPythonAsync(code), timeoutPromise]);
+      await Promise.race([correr(), timeoutPromise]);
       const { stdout, images } = extractImagesFromStdout(this.stdoutFinal());
       return {
         ok: true,

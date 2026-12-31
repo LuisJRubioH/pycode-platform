@@ -3,6 +3,7 @@ export { SandboxAbortedError, SandboxTimeoutError } from "./watchdog";
 export type {
   RunRequest,
   RunResult,
+  CellResult,
   RunStatus,
   KernelInfo,
   HiddenTest,

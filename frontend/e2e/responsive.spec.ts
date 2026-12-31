@@ -25,6 +25,7 @@ const RUTAS = [
   '/dashboard',
   '/elige-ruta',
   '/referencia/diccionarios/setdefault',
+  '/cuadernos/prueba',
   '/register',
   '/forgot-password',
   '/reset-password?token=prueba',
@@ -112,6 +113,19 @@ const INDICE = [
   },
 ]
 
+// Una formula, un codigo y una celda editable mas anchos que un celular.
+const LARGA = 'resultado = una_funcion_con_nombre_largo(primer_argumento, segundo_argumento, tercero)'
+const CUADERNO = {
+  slug: 'prueba',
+  titulo: 'Optimizadores: cómo aprende más rápido una red',
+  resumen: 'Resumen de prueba.',
+  celdas: [
+    { id: 'a', tipo: 'texto', modo: 'fija', fuente: '$$\nm = a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q + r + s + t\n$$' },
+    { id: 'b', tipo: 'codigo', modo: 'fija', fuente: LARGA },
+    { id: 'c', tipo: 'codigo', modo: 'completar', fuente: LARGA },
+  ],
+}
+
 async function prepararPagina(page: Page) {
   await page.route('**/api/v1/**', (route) => {
     const url = route.request().url()
@@ -120,6 +134,7 @@ async function prepararPagina(page: Page) {
     else if (url.includes('/users/me')) body = USUARIO
     else if (url.includes('/referencia/diccionarios')) body = TEMA
     else if (url.includes('/referencia')) body = INDICE
+    else if (url.includes('/cuadernos/')) body = CUADERNO
     else if (url.includes('/routes')) body = { rutas: [RUTA], sugerida: RUTA.slug }
     else if (url.includes('/lessons?route='))
       body = { route: RUTA.slug, lessons: [LECCION], antes_de_empezar: [LECCION] }

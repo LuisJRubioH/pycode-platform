@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { Element } from 'hast'
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { type Options } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import resaltarCodigo from './resaltado'
 // Tema del resaltado. Se empaqueta con el bundle: no sale ninguna peticion
@@ -88,6 +88,9 @@ interface MarkdownProps {
   children: string
   /** Clases del contenedor. Por defecto, la tipografia de las lecciones. */
   className?: string
+  /** Plugins extra; los de formulas solo los cargan las paginas que las usan. */
+  remark?: Options['remarkPlugins']
+  rehype?: Options['rehypePlugins']
 }
 
 /**
@@ -105,11 +108,18 @@ interface MarkdownProps {
 const CODIGO_INLINE =
   'prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-superficie-2 prose-code:px-1 prose-code:py-0.5 prose-code:font-medium prose-code:break-words'
 
-const Markdown: React.FC<MarkdownProps> = ({ children, className = 'prose prose-slate' }) => (
+const SIN_EXTRAS: never[] = []
+
+const Markdown: React.FC<MarkdownProps> = ({
+  children,
+  className = 'prose prose-slate',
+  remark,
+  rehype,
+}) => (
   <div className={`${className} ${CODIGO_INLINE}`}>
     <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      rehypePlugins={[resaltarCodigo]}
+      remarkPlugins={[remarkGfm, ...(remark ?? SIN_EXTRAS)]}
+      rehypePlugins={[...(rehype ?? SIN_EXTRAS), resaltarCodigo]}
       components={COMPONENTES}
     >
       {children}

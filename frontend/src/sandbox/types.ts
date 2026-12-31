@@ -15,6 +15,13 @@ export interface RunResult {
   images: string[];
 }
 
+/** Una celda de cuaderno: ademas de lo impreso, el valor de su ultima linea. */
+export interface CellResult extends RunResult {
+  valor?: string;
+  /** Tabla de pandas. Es HTML que produce el codigo: hay que sanearlo. */
+  valorHtml?: string;
+}
+
 export interface RunRequest {
   code: string;
   timeoutMs?: number;

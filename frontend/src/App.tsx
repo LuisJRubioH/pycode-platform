@@ -29,6 +29,7 @@ const Puzzles = lazy(() => import('./pages/Puzzles'))
 const InterviewProblems = lazy(() => import('./pages/InterviewProblems'))
 const EligeRuta = lazy(() => import('./pages/EligeRuta'))
 const Referencia = lazy(() => import('./pages/Referencia'))
+const Cuaderno = lazy(() => import('./pages/Cuaderno'))
 
 function CargandoPagina() {
   return (
@@ -140,6 +141,7 @@ function App() {
             <Route path=":lessonId" element={pagina(LessonDetail)} />
           </Route>
           <Route path="referencia/:tema?/:entrada?" element={pagina(Referencia)} />
+          <Route path="cuadernos/:slug" element={pagina(Cuaderno)} />
           <Route path="competencias" element={pagina(Competencies)} />
           <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
           <Route path="verify/:code" element={pagina(CertificateVerify)} />

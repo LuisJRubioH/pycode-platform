@@ -2,6 +2,7 @@ import * as Comlink from "comlink";
 import type {
   RunRequest,
   RunResult,
+  CellResult,
   KernelInfo,
   RunStatus,
   RunTestsRequest,
@@ -42,6 +43,8 @@ export class PyodideSandbox {
       latido?: () => void,
       salida?: (lineas: string[]) => void,
     ): Promise<RunResult>;
+    runCell(req: RunRequest, latido?: () => void): Promise<CellResult>;
+    reiniciarCeldas(): Promise<void>;
     runTests(req: RunTestsRequest, latido?: () => void): Promise<RunTestsResult>;
     runCapstoneTests(
       req: RunCapstoneTestsRequest,
@@ -89,7 +92,17 @@ export class PyodideSandbox {
       { type: "module", name: "pyodide-kernel" },
     );
     this.kernel = Comlink.wrap(this.worker);
-    await this.kernel.init();
+    // Si se detiene durante la carga, el worker ya no va a contestar.
+    let rechazar!: (e: Error) => void;
+    const cortada = new Promise<never>((_, reject) => {
+      rechazar = reject;
+    });
+    this.enVuelo.add(rechazar);
+    try {
+      await Promise.race([this.kernel.init(), cortada]);
+    } finally {
+      this.enVuelo.delete(rechazar);
+    }
     if (this.authToken) await this.kernel.setAuthToken(this.authToken);
     this.setStatus("ready");
   }
@@ -166,6 +179,28 @@ export class PyodideSandbox {
       this.setStatus(estadoTrasCorte(e));
       throw e;
     }
+  }
+
+  /** Ejecuta una celda. Las variables quedan para las celdas siguientes. */
+  async runCell(code: string, timeoutMs = 30_000): Promise<CellResult> {
+    await this.init();
+    this.setStatus("running");
+    try {
+      const result = await this.vigilada(
+        (latido) => this.kernel!.runCell({ code, timeoutMs }, Comlink.proxy(latido)),
+        timeoutMs,
+      );
+      this.setStatus(result.ok ? "ready" : "error");
+      return result;
+    } catch (e) {
+      this.setStatus(estadoTrasCorte(e));
+      throw e;
+    }
+  }
+
+  /** Olvida las variables de las celdas, sin volver a descargar Pyodide. */
+  async reiniciarCeldas(): Promise<void> {
+    await this.kernel?.reiniciarCeldas();
   }
 
   async runTests(
