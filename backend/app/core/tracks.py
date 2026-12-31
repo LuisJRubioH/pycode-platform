@@ -9,7 +9,7 @@ progreso, los certificados y futuras features no dupliquen el diccionario.
 # quien ya programa empieza en Track 1) y 1-6 son el pipeline completo
 # ML/DL/AI Engineering (ver `project_norte_ml_ai`).
 TRACK_TITLES: dict[str, str] = {
-    "track-0": "Track 0 · Fundamentos",
+    "track-0": "Lógica de programación y algoritmos",
     "track-1": "Track 1 · Python",
     "track-2": "Track 2 · Análisis de datos",
     "track-3": "Track 3 · ML Clásico",

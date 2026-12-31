@@ -66,9 +66,16 @@ export interface FilaRuta {
 // GET /routes exige usuario. Con sesion se usa la respuesta del servidor.
 export const RUTAS_PUBLICAS: FilaRuta[] = [
   {
+    slug: 'logica-algoritmos',
+    titulo: 'Lógica de programación y algoritmos',
+    descripcion:
+      'Pseudocódigo, diagramas de flujo, estructuras de datos y algoritmos clásicos, sin lenguaje de programación.',
+    requiere: null,
+  },
+  {
     slug: 'python',
     titulo: 'Python',
-    descripcion: 'Para quien empieza a programar: algoritmos, pseudocódigo y Python.',
+    descripcion: 'Para quien empieza a programar: el lenguaje Python desde cero.',
     requiere: null,
   },
   {

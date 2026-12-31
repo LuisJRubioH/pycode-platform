@@ -156,7 +156,9 @@ export default function PanelRutas({
                   {!porRuta[r.slug] && (
                     <li className="px-2 py-1.5 text-texto-suave">Cargando...</li>
                   )}
-                  {cursos(r, porRuta[r.slug] ?? []).map((c) => {
+                  {cursos(r, porRuta[r.slug] ?? []).map((c, _, lista) => {
+                    // Con un solo curso, sobra un nivel: van las lecciones.
+                    if (lista.length === 1) return c.lecciones.map((l) => enlace(l))
                     const clave = `${r.slug}/${c.clave}`
                     const hechas = c.lecciones.filter((l) => l.status === 'completed').length
                     return (

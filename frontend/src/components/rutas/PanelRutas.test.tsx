@@ -73,7 +73,8 @@ describe('PanelRutas', () => {
     const onAbrirRuta = abrir()
     await userEvent.click(screen.getByRole('button', { name: /Lógica de programación/ }))
     expect(onAbrirRuta).toHaveBeenCalledWith('logica')
-    await userEvent.click(screen.getByRole('button', { name: /Algoritmos/ }))
+    // Con un solo curso no hay nivel intermedio.
+    expect(screen.queryByRole('button', { name: /Algoritmos/ })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Búsqueda binaria/ })).toBeInTheDocument()
   })
 

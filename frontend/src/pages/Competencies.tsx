@@ -85,7 +85,7 @@ const CATEGORY_TO_TRACK: Record<string, string> = {
 
 const TRACK_INFO: Record<string, { title: string; subtitle: string }> = {
   'track-0': {
-    title: 'Track 0 · Fundamentos',
+    title: 'Lógica de programación y algoritmos',
     subtitle: 'Algoritmos, pseudocódigo y trazas. La entrada para quien no ha programado nunca.',
   },
   'track-1': {
