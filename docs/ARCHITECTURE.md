@@ -326,7 +326,7 @@ Middleware montado en `main.py`:
 
 ## 10. Roadmap técnico
 
-**Cerrado**: Fase 0, Fase 1 y los siete tracks: Track 0 (Fundamentos), 1 (Python), 2 (Análisis de datos), 3 (ML Clásico), 4 (Deep Learning en numpy), 5 (AI Engineering) y 6 (MLOps). El pipeline Fundamentos → MLOps está completo de punta a punta.
+**Cerrado**: Fase 0, Fase 1 y los siete tracks: Track 0 (Fundamentos), 1 (Python), 2 (Python para ciencia de datos), 3 (ML Clásico), 4 (Deep Learning en numpy), 5 (AI Engineering) y 6 (MLOps). El pipeline Fundamentos → MLOps está completo de punta a punta.
 
 Decisiones arquitectónicas resueltas en Tracks 0 y 4-6:
 - **Track 0**: los ejercicios que no son código se corrigen en el **backend**, no en el cliente, porque validar en el cliente obligaría a enviarle la solución.

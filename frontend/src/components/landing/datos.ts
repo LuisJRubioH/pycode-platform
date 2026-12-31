@@ -23,7 +23,7 @@ print(f"Mejor nota: {mejor} con {notas[mejor]}")`,
   {
     id: 'datos',
     nombre: 'Datos y gráficas',
-    ruta: 'Análisis de datos',
+    ruta: 'Python para ciencia de datos',
     grafica: true,
     codigo: `import pandas as pd
 
@@ -80,7 +80,7 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
   },
   {
     slug: 'analisis-datos',
-    titulo: 'Análisis de datos',
+    titulo: 'Python para ciencia de datos',
     descripcion:
       'NumPy, pandas, visualización, EDA y estadística descriptiva para analizar datos con Python.',
     requiere: 'python',

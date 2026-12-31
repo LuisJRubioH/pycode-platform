@@ -48,10 +48,11 @@ RUTAS: tuple[Ruta, ...] = (
     ),
     Ruta(
         slug="analisis-datos",
-        titulo="Análisis de datos",
+        titulo="Python para ciencia de datos",
         descripcion=(
-            "NumPy, pandas, visualización, EDA y estadística descriptiva "
-            "para analizar datos con Python."
+            "NumPy, pandas, matplotlib, análisis exploratorio (EDA) y estadística "
+            "descriptiva: las herramientas de Python para trabajar con datos antes "
+            "de los modelos."
         ),
         tracks=("track-2",),
         requiere="python",

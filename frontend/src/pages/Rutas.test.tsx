@@ -78,7 +78,7 @@ function mockApi(inicial: string | null) {
     if (url === '/users/me/route') return respuesta({ route: activa })
     if (url === '/routes') {
       return respuesta({
-        rutas: [ruta('python', 'Python', null), ruta('analisis-datos', 'Análisis de datos', 'python')],
+        rutas: [ruta('python', 'Python', null), ruta('analisis-datos', 'Python para ciencia de datos', 'python')],
         sugerida: 'analisis-datos',
       })
     }
@@ -178,12 +178,12 @@ describe('Rutas de estudio', () => {
     await user.click(screen.getByRole('link', { name: 'Cambiar ruta' }))
     await titulo()
 
-    const tarjeta = await screen.findByRole('article', { name: 'Análisis de datos' })
+    const tarjeta = await screen.findByRole('article', { name: 'Python para ciencia de datos' })
     expect(tarjeta).toHaveTextContent('11 lecciones')
     expect(tarjeta).toHaveTextContent('Requiere: Python')
     expect(tarjeta).toHaveTextContent('Sugerida para ti')
 
-    await user.click(screen.getByRole('button', { name: 'Elegir Análisis de datos' }))
+    await user.click(screen.getByRole('button', { name: 'Elegir Python para ciencia de datos' }))
 
     expect(putMock).toHaveBeenCalledWith('/users/me/route', { route: 'analisis-datos' })
     expect(await screen.findByRole('heading', { name: 'Leccion de analisis-datos' })).toBeInTheDocument()
@@ -196,7 +196,7 @@ describe('Rutas de estudio', () => {
     putMock.mockResolvedValueOnce(respuesta({ detail: 'x' }, false))
     abrir('/elige-ruta')
 
-    const boton = await screen.findByRole('button', { name: 'Elegir Análisis de datos' })
+    const boton = await screen.findByRole('button', { name: 'Elegir Python para ciencia de datos' })
     await user.click(boton)
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos guardar tu ruta')
