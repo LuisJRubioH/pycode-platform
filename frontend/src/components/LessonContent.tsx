@@ -128,13 +128,13 @@ export const LessonIndex: React.FC<{ entradas: EntradaIndice[] }> = ({ entradas 
 
   return (
     <nav aria-label="Indice de la leccion">
-      <details className="card p-4 lg:hidden">
+      <details className="card p-4 2xl:hidden">
         <summary className="cursor-pointer text-sm font-semibold text-texto">
           En esta leccion ({entradas.length} secciones)
         </summary>
         <div className="mt-3">{lista}</div>
       </details>
-      <div className="hidden lg:block sticky top-6">
+      <div className="hidden 2xl:block sticky top-6">
         <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-texto-suave">
           En esta leccion
         </p>

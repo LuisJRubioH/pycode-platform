@@ -17,6 +17,7 @@ const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const CodeEditor = lazy(() => import('./pages/CodeEditor'))
+const RutasLayout = lazy(() => import('./pages/RutasLayout'))
 const Lessons = lazy(() => import('./pages/Lessons'))
 const LessonDetail = lazy(() => import('./pages/LessonDetail'))
 const Competencies = lazy(() => import('./pages/Competencies'))
@@ -71,10 +72,10 @@ class LimiteDePagina extends Component<{ children: ReactNode }, { error: boolean
 // con el su estado de error: sin la clave, tras un fallo todas las paginas
 // seguian mostrando el aviso. Se usa el pathname y no la URL entera para que el
 // editor, que cambia de ejercicio con ?lesson=, no se remonte.
-function LimiteConRuta({ children }: { children: ReactNode }) {
+function LimiteConRuta({ children, fija }: { children: ReactNode; fija?: string }) {
   const { pathname } = useLocation()
   // La Referencia tampoco se remonta al cambiar de entrada: su panel se cerraria.
-  const clave = pathname.startsWith('/referencia') ? '/referencia' : pathname
+  const clave = fija ?? (pathname.startsWith('/referencia') ? '/referencia' : pathname)
   return <LimiteDePagina key={clave}>{children}</LimiteDePagina>
 }
 
@@ -124,8 +125,20 @@ function App() {
           <Route path="dashboard" element={paginaConRuta('dashboard', Dashboard)} />
           <Route path="elige-ruta" element={pagina(EligeRuta)} />
           <Route path="editor" element={pagina(CodeEditor)} />
-          <Route path="lessons" element={paginaConRuta('lessons', Lessons)} />
-          <Route path="lessons/:lessonId" element={pagina(LessonDetail)} />
+          {/* El panel de rutas se mantiene al pasar de una leccion a otra. */}
+          <Route
+            path="lessons"
+            element={
+              <LimiteConRuta fija="/lessons">
+                <Suspense fallback={<CargandoPagina />}>
+                  <RutasLayout />
+                </Suspense>
+              </LimiteConRuta>
+            }
+          >
+            <Route index element={paginaConRuta('lessons', Lessons)} />
+            <Route path=":lessonId" element={pagina(LessonDetail)} />
+          </Route>
           <Route path="referencia/:tema?/:entrada?" element={pagina(Referencia)} />
           <Route path="competencias" element={pagina(Competencies)} />
           <Route path="capstones/:slug" element={pagina(CapstoneDetail)} />
