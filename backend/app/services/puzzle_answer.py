@@ -65,6 +65,23 @@ def respuesta_correcta(respuesta: str, esperada: str) -> bool:
     return len(dadas) == len(buenas) and all(map(_linea_coincide, dadas, buenas))
 
 
+def _fallo_en_dict(dado: dict, bueno: dict) -> str:
+    """Nombra la clave que falla, sin mostrar ningun valor."""
+    dadas = {repr(_forma(k)): (k, v) for k, v in dado.items()}
+    buenas = {repr(_forma(k)): (k, v) for k, v in bueno.items()}
+    # Primero la que sobra: la escribio el alumno y no revela nada.
+    for marca, (clave, _) in dadas.items():
+        if marca not in buenas:
+            return f"Sobra la clave {clave!r}."
+    for marca, (clave, _) in buenas.items():
+        if marca not in dadas:
+            return f"Falta la clave {clave!r}."
+    for marca, (clave, valor) in buenas.items():
+        if _forma(dadas[marca][1]) != _forma(valor):
+            return f"El valor de {clave!r} no coincide."
+    return "El orden de las claves no coincide."
+
+
 def describir_fallo(respuesta: str, esperada: str) -> str:
     """Dice dónde está la diferencia sin mostrar el valor esperado."""
     dadas, buenas = _lineas(respuesta), _lineas(esperada)
@@ -85,10 +102,10 @@ def describir_fallo(respuesta: str, esperada: str) -> str:
     dada, buena = par
     if type(dada) is not type(buena):
         return "El tipo de dato de tu salida no coincide."
-    if isinstance(buena, (list, tuple, dict)):
-        items_dados = list(dada.items()) if isinstance(dada, dict) else list(dada)
-        items_buenos = list(buena.items()) if isinstance(buena, dict) else list(buena)
-        for n, (a, b) in enumerate(zip(items_dados, items_buenos), start=1):
+    if isinstance(buena, dict):
+        return _fallo_en_dict(dada, buena)
+    if isinstance(buena, (list, tuple)):
+        for n, (a, b) in enumerate(zip(dada, buena), start=1):
             if _forma(a) != _forma(b):
                 return f"El elemento {n} no coincide."
         return "El número de elementos no coincide."

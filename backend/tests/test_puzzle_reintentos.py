@@ -46,6 +46,20 @@ def test_distintas(respuesta, esperada):
     assert not respuesta_correcta(respuesta, esperada)
 
 
+@pytest.mark.parametrize(
+    "respuesta, mensaje",
+    [
+        ("{'a': 7, 'b': 2}", "El valor de 'a' no coincide."),
+        ("{'a': 1}", "Falta la clave 'b'."),
+        ("{'a': 1, 'b': 2, 'z': 0}", "Sobra la clave 'z'."),
+        ("{'a': 1, 'B': 2}", "Sobra la clave 'B'."),
+        ("{'b': 2, 'a': 1}", "El orden de las claves no coincide."),
+    ],
+)
+def test_describir_fallo_en_diccionarios_nombra_la_clave(respuesta, mensaje):
+    assert describir_fallo(respuesta, "{'a': 1, 'b': 2}") == mensaje
+
+
 def test_describir_fallo_no_muestra_la_respuesta():
     assert describir_fallo("3\n2", "3\n1") == "La línea 2 de tu salida no coincide."
     assert describir_fallo("[1, 7]", "[1, 9]") == "El elemento 2 no coincide."
