@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Code2 } from 'lucide-react'
 import Markdown from '../components/Markdown'
+import { esDiagrama, textoDeDiagrama } from '../components/track0/diagrama'
 import type { ContextoRutas } from '../components/rutas/contexto'
 import { cursos } from '../components/rutas/datos'
 import { LessonIndex, LessonSections } from '../components/LessonContent'
@@ -102,7 +103,10 @@ const LessonDetail: React.FC = () => {
       // pseudocodigo del enunciado, y eso es lo que el tutor debe leer.
       student_code:
         exercise.exercise_type && exercise.exercise_type !== 'code'
-          ? (exercise.spec?.pseudocodigo as string) || exercise.description
+          ? (exercise.spec?.pseudocodigo as string) ||
+            (esDiagrama(exercise.spec?.diagrama)
+              ? textoDeDiagrama(exercise.spec.diagrama)
+              : exercise.description)
           : exercise.starter_code || '# Escribe tu solucion aqui\n',
       expected_output: '',
       current_lesson: `lesson-${lesson.id}`,

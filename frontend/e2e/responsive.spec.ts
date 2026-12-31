@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test, expect, type Page } from '@playwright/test'
 
 /**
@@ -246,5 +247,33 @@ for (const ancho of [1280, 1024, 900, 390]) {
       medida.scrollWidth,
       `tras encoger desborda ${medida.scrollWidth - medida.clientWidth}px: ${medida.culpables.join(' | ')}`
     ).toBeLessThanOrEqual(medida.clientWidth + 1)
+  })
+}
+
+// El diagrama mas ancho de lo que cabe se desplaza en su recuadro: ni ensancha
+// la pagina ni se encoge hasta que la letra no se lea.
+const DIAGRAMA = readFileSync('src/components/track0/fixtures/recorrido_en_anchura.json', 'utf-8')
+for (const ancho of [360, 768, 1366, 1920]) {
+  test(`leccion con diagrama no desborda a ${ancho}px`, async ({ page }) => {
+    await prepararPagina(page)
+    await page.route('**/api/v1/lessons/7', (route) =>
+      route.fulfill({
+        json: {
+          ...LECCION,
+          id: 7,
+          content: `## Un diagrama\n\n\`\`\`diagrama\n${DIAGRAMA}\`\`\`\n`,
+          exercises: [],
+        },
+      })
+    )
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.goto('/lessons/7', { waitUntil: 'networkidle' })
+    const { ancho: natural, titulo } = JSON.parse(DIAGRAMA)
+    const svg = page.getByRole('img', { name: titulo })
+    await expect(svg).toBeVisible()
+    const escala = (await svg.boundingBox())!.width / natural
+    expect(escala).toBeGreaterThan(0.84)
+    const { scrollWidth, clientWidth } = await desbordes(page)
+    expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
   })
 }

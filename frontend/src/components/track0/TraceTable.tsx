@@ -1,4 +1,5 @@
 import React from 'react'
+import DatosIniciales from './DatosIniciales'
 import Flowchart from './Flowchart'
 import type { PropsTipo, SpecTraceTable } from './tipos'
 
@@ -48,6 +49,7 @@ const TraceTable: React.FC<PropsTipo<SpecTraceTable>> = ({
         /* Traza de un diagrama (leccion 6): se dibuja encima de la tabla. */
         <Flowchart nodos={spec.nodos} descripcion="Diagrama que hay que trazar" />
       )}
+      <DatosIniciales spec={spec} />
       {spec.ayuda && <p className="text-xs text-texto-suave mt-2">{spec.ayuda}</p>}
 
       <div className="mt-3 overflow-x-auto">

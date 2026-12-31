@@ -1,0 +1,117 @@
+{
+ "id": "euclides",
+ "ancho": 720,
+ "alto": 540,
+ "titulo": "Diagrama de flujo: algoritmo de Euclides",
+ "descripcion": "Inicio. Leer m y n. Decisión: ¿n es mayor que 0? Si es sí: r toma m MOD n, m toma n, n toma r, y el flujo vuelve a la decisión. Si es no: Escribir m. Fin.",
+ "nodos": {
+  "ini": {
+   "forma": "inicio",
+   "texto": "Inicio",
+   "x": 300,
+   "y": 40
+  },
+  "leer": {
+   "forma": "entrada",
+   "texto": "Leer m, n",
+   "x": 300,
+   "y": 115
+  },
+  "dec": {
+   "forma": "decision",
+   "texto": "¿n > 0?",
+   "x": 300,
+   "y": 225,
+   "w": 200,
+   "h": 90
+  },
+  "proc": {
+   "forma": "proceso",
+   "texto": "r <- m MOD n\nm <- n\nn <- r",
+   "x": 300,
+   "y": 345,
+   "w": 220
+  },
+  "esc": {
+   "forma": "salida",
+   "texto": "Escribir m",
+   "x": 570,
+   "y": 420,
+   "w": 180
+  },
+  "fin": {
+   "forma": "fin",
+   "texto": "Fin",
+   "x": 570,
+   "y": 500
+  }
+ },
+ "aristas": [
+  {
+   "de": "ini",
+   "a": "leer"
+  },
+  {
+   "de": "leer",
+   "a": "dec"
+  },
+  {
+   "de": "dec",
+   "a": "proc",
+   "etiqueta": "Sí",
+   "pos_etiqueta": [
+    310,
+    290
+   ]
+  },
+  {
+   "de": "dec",
+   "a": "esc",
+   "sale": "der",
+   "puntos": [
+    [
+     570,
+     225
+    ]
+   ],
+   "etiqueta": "No",
+   "pos_etiqueta": [
+    420,
+    215
+   ]
+  },
+  {
+   "de": "proc",
+   "a": "dec",
+   "sale": "abajo",
+   "puntos": [
+    [
+     300,
+     410
+    ],
+    [
+     110,
+     410
+    ],
+    [
+     110,
+     160
+    ]
+   ],
+   "llega": [
+    296,
+    160
+   ]
+  },
+  {
+   "de": "esc",
+   "a": "fin"
+  }
+ ],
+ "uniones": [
+  [
+   300,
+   160
+  ]
+ ]
+}

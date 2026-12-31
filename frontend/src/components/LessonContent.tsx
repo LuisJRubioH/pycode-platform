@@ -67,32 +67,35 @@ export const LessonSections: React.FC<{
   }, lineasPython(intro).length)
 
   return (
-    <div className="mx-auto max-w-prose space-y-10">
-      {intro && (
-        <ConEjemplos leccionId={leccionId} base={0} texto={intro}>
-          <Markdown>{intro}</Markdown>
-        </ConEjemplos>
-      )}
-      {secciones.map((s, i) => (
-        <section
-          key={s.id}
-          id={s.id}
-          data-tipo={s.tipo}
-          aria-labelledby={`${s.id}-titulo`}
-          className={`scroll-mt-6 ${ESTILO[s.tipo].caja}`}
-        >
-          <h2
-            id={`${s.id}-titulo`}
-            className="mt-5 mb-3 flex items-center gap-2 text-2xl font-bold text-texto"
-          >
-            {ESTILO[s.tipo].icono}
-            {s.titulo}
-          </h2>
-          <ConEjemplos leccionId={leccionId} base={bases[i]} texto={s.cuerpo}>
-            <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
+    // Los diagramas pueden pasar del ancho del texto hasta el de la tarjeta.
+    <div className="[container-type:inline-size]">
+      <div className="mx-auto max-w-prose space-y-10 [--ancho-lleno:100cqw]">
+        {intro && (
+          <ConEjemplos leccionId={leccionId} base={0} texto={intro}>
+            <Markdown>{intro}</Markdown>
           </ConEjemplos>
-        </section>
-      ))}
+        )}
+        {secciones.map((s, i) => (
+          <section
+            key={s.id}
+            id={s.id}
+            data-tipo={s.tipo}
+            aria-labelledby={`${s.id}-titulo`}
+            className={`scroll-mt-6 ${ESTILO[s.tipo].caja}`}
+          >
+            <h2
+              id={`${s.id}-titulo`}
+              className="mt-5 mb-3 flex items-center gap-2 text-2xl font-bold text-texto"
+            >
+              {ESTILO[s.tipo].icono}
+              {s.titulo}
+            </h2>
+            <ConEjemplos leccionId={leccionId} base={bases[i]} texto={s.cuerpo}>
+              <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
+            </ConEjemplos>
+          </section>
+        ))}
+      </div>
     </div>
   )
 }

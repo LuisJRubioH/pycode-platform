@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 640" width="850" height="640" role="img" aria-labelledby="t-segun_medalla d-segun_medalla" font-family="Inter, system-ui, sans-serif">
+<title id="t-segun_medalla">Diagrama de flujo: Según el puesto, la medalla</title>
+<desc id="d-segun_medalla">Inicio. Leer puesto. Rombo de selección múltiple con el valor de puesto y cuatro salidas rotuladas: 1, medalla toma oro; 2, medalla toma plata; 3, medalla toma bronce; De otro modo, medalla toma ninguna. Los cuatro caminos se unen. Escribir medalla. Fin.</desc>
+<defs><marker id="f-segun_medalla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--texto-suave, #4A564F)"/></marker></defs>
+<polyline points="410.0,62.0 410.0,90.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<polyline points="410.0,140.0 410.0,173.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<polyline points="410.0,257.0 410.0,290.0 110.0,290.0 110.0,385.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<text x="118" y="322" font-size="14" font-weight="600" fill="var(--texto, #17211C)">1</text>
+<polyline points="410.0,257.0 410.0,290.0 310.0,290.0 310.0,385.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<text x="318" y="322" font-size="14" font-weight="600" fill="var(--texto, #17211C)">2</text>
+<polyline points="410.0,257.0 410.0,290.0 510.0,290.0 510.0,385.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<text x="518" y="322" font-size="14" font-weight="600" fill="var(--texto, #17211C)">3</text>
+<polyline points="410.0,257.0 410.0,290.0 710.0,290.0 710.0,385.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<text x="718" y="322" font-size="14" font-weight="600" fill="var(--texto, #17211C)">De otro modo</text>
+<polyline points="110.0,435.0 110.0,460.0 410.0,460.0 410.0,460.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8"/>
+<polyline points="310.0,435.0 310.0,460.0 310.0,460.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8"/>
+<polyline points="510.0,435.0 510.0,460.0 510.0,460.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8"/>
+<polyline points="710.0,435.0 710.0,460.0 410.0,460.0 410.0,505.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<polyline points="410.0,555.0 410.0,583.0" fill="none" stroke="var(--texto-suave, #4A564F)" stroke-width="1.8" marker-end="url(#f-segun_medalla)"/>
+<circle cx="410" cy="290" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<circle cx="310" cy="460" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<circle cx="410" cy="460" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<circle cx="510" cy="460" r="3.5" fill="var(--texto-suave, #4A564F)"/>
+<rect x="350.0" y="18.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="410" y="45" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Inicio</text>
+<polygon points="321.0,90.0 531.0,90.0 499.0,140.0 289.0,140.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="410" y="120" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Leer puesto</text>
+<polygon points="410,173.0 495.0,215 410,257.0 325.0,215" fill="var(--aviso-fondo, #FBEFD2)" stroke="var(--aviso, #8A5A00)" stroke-width="2"/>
+<text x="410" y="220" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">puesto</text>
+<rect x="27.5" y="385.0" width="165" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="110" y="415" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">medalla &lt;- &quot;oro&quot;</text>
+<rect x="227.5" y="385.0" width="165" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="310" y="415" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">medalla &lt;- &quot;plata&quot;</text>
+<rect x="427.5" y="385.0" width="165" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="510" y="415" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">medalla &lt;- &quot;bronce&quot;</text>
+<rect x="627.5" y="385.0" width="165" height="50" rx="3" fill="var(--superficie-2, #ECEFE9)" stroke="var(--borde-control, #6F7D75)" stroke-width="2"/>
+<text x="710" y="415" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">medalla &lt;- &quot;ninguna&quot;</text>
+<polygon points="326.0,505.0 526.0,505.0 494.0,555.0 294.0,555.0" fill="var(--info-fondo, #E2EEF7)" stroke="var(--info, #1D5B85)" stroke-width="2"/>
+<text x="410" y="535" font-size="15" text-anchor="middle" fill="var(--texto, #17211C)">Escribir medalla</text>
+<rect x="350.0" y="583.0" width="120" height="44" rx="22.0" fill="var(--principal, #1E5B47)" stroke="var(--principal, #1E5B47)" stroke-width="2"/>
+<text x="410" y="610" font-size="15" text-anchor="middle" fill="var(--sobre-principal, #FFFFFF)" font-weight="700">Fin</text>
+</svg>

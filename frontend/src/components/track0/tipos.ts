@@ -30,7 +30,14 @@ export interface PropsTipo<Spec = Record<string, unknown>> {
   deshabilitado?: boolean
 }
 
-export interface SpecTraceTable {
+export interface SpecConDatos {
+  /** Valor inicial de cada variable; un objeto es un registro. */
+  valores?: Record<string, unknown>
+  /** Lo que devuelve cada Leer, en orden. */
+  entradas?: unknown[]
+}
+
+export interface SpecTraceTable extends SpecConDatos {
   pseudocodigo?: string
   /** Diagrama que se traza, cuando el ejercicio viene de la leccion 6. */
   nodos?: import('./Flowchart').NodoDiagrama[]
@@ -39,8 +46,9 @@ export interface SpecTraceTable {
   ayuda?: string
 }
 
-export interface SpecPredictOutput {
+export interface SpecPredictOutput extends SpecConDatos {
   pseudocodigo?: string
+  diagrama?: unknown
   ayuda?: string
 }
 
