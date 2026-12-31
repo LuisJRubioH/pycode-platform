@@ -222,7 +222,7 @@ async def test_cambiar_de_ruta_no_toca_el_progreso(client, user_a):
 @pytest.mark.parametrize(
     "slug,total",
     [
-        ("logica-algoritmos", 10),
+        ("logica-algoritmos", 37),
         ("python", 10),
         ("analisis-datos", 11),
         ("data-science", 16),

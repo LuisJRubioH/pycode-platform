@@ -51,120 +51,316 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
     LessonTemplate(
         title="Fundamentos · Qué es un algoritmo",
         description=(
-            "Entrada, proceso y salida; que un paso sea preciso, que el algoritmo termine y que el orden importe. Sin escribir codigo."
+            "Qué es un algoritmo y las propiedades que debe cumplir, los símbolos con que se dibuja y tu primer algoritmo clásico: el de Euclides."
         ),
         content=(
-            "# Que es un algoritmo\n"
+            "## Por qué empezar sin código\n"
             "\n"
-            "Antes de escribir una linea de Python hace falta algo mas basico: saber **decir con precision como se hace algo**. Eso es un algoritmo, y es lo unico que se aprende en este track. El lenguaje viene despues, en Track 1, y para entonces ya sabras que quieres decirle a la maquina.\n"
+            "Antes de escribir una línea en cualquier lenguaje hace falta algo más básico: saber\n"
+            "**decir con precisión cómo se hace algo**. Eso es un algoritmo, y es lo que aprendes en\n"
+            "esta ruta. Los lenguajes cambian; la forma de pensar un algoritmo, no.\n"
             "\n"
-            "## Por que empezar sin codigo\n"
+            "Lo que separa a quien programa de quien copia es poder responder **sin ejecutar nada**\n"
+            "preguntas como *¿cuánto vale esta variable en la tercera vuelta?* Es una habilidad de\n"
+            "lápiz y papel, y aquí la entrenas con dos herramientas: el **pseudocódigo** (pasos\n"
+            "escritos en español con unas pocas reglas) y el **diagrama de flujo** (los mismos pasos\n"
+            "dibujados).\n"
             "\n"
-            "Mucha gente aprende a programar memorizando sintaxis: donde van los dos puntos, como se escribe un bucle. Funciona hasta el primer ejercicio que no se parece a ninguno visto, y ahi se acaba.\n"
+            "## Qué es un algoritmo: cinco propiedades\n"
             "\n"
-            "Lo que separa a quien programa de quien copia es poder responder a esto **sin ejecutar nada**: *¿cuanto vale esta variable en la tercera vuelta del bucle?* Es una habilidad de lapiz y papel. Este track la entrena primero, y despues Track 1 le pone encima el idioma.\n"
+            "Un **algoritmo** es una secuencia finita de pasos precisos que resuelve un problema.\n"
+            "Donald Knuth, en *The Art of Computer Programming*, pide cinco propiedades:\n"
             "\n"
-            "Un **algoritmo** es una lista de pasos que resuelve un problema. Una receta de cocina lo es. Las instrucciones para llegar a tu casa lo son. Y el programa que decide si un pedido se devuelve tambien.\n"
+            "1. **Finitud:** termina después de un número finito de pasos.\n"
+            "2. **Definición:** cada paso está definido con precisión, sin nada que interpretar.\n"
+            "3. **Entrada:** recibe cero o más datos de fuera.\n"
+            "4. **Salida:** entrega uno o más resultados.\n"
+            "5. **Efectividad:** cada paso es tan básico que se puede hacer exactamente, en un\n"
+            "   tiempo finito, incluso con lápiz y papel.\n"
+            "\n"
+            "Una receta de cocina se parece a un algoritmo, pero suele fallar en la segunda\n"
+            'propiedad: "sal al gusto" no está definido. El resto de la lección recorre estas\n'
+            "propiedades con ejemplos.\n"
+            "\n"
+            "**Práctica 1 · La propiedad que falta.** Reconocer cuál de las cinco propiedades no se cumple.\n"
+            "\n"
+            "## Cómo se dibuja un algoritmo: los símbolos\n"
+            "\n"
+            "Un **diagrama de flujo** dibuja un algoritmo con símbolos unidos por flechas. Cada\n"
+            "símbolo tiene un significado fijo, definido en la norma **ISO 5807**, y no se puede\n"
+            "cambiar uno por otro: el símbolo le dice a quien lee qué tipo de paso es.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "simbolos_iso5807", "ancho": 820, "alto": 660, "titulo": "Los símbolos de un diagrama de flujo", "descripcion": "Tabla de siete símbolos. Cápsula: inicio o fin del algoritmo. Rectángulo: una acción o proceso, por ejemplo a toma el valor b más 1. Rombo: una pregunta de sí o no que decide el camino, por ejemplo ¿n es mayor que 0? Paralelogramo: leer o escribir datos, por ejemplo Leer n. Rectángulo con dos barras laterales: un subproceso definido en otra parte. Círculo pequeño: un conector que une partes del dibujo. Flecha: la línea de flujo, que indica el orden.", "nodos": {"t": {"forma": "inicio", "texto": "Inicio", "x": 120, "y": 50}, "p": {"forma": "proceso", "texto": "a <- b + 1", "x": 120, "y": 140, "w": 180}, "d": {"forma": "decision", "texto": "¿n > 0?", "x": 120, "y": 245, "w": 180, "h": 84}, "e": {"forma": "entrada", "texto": "Leer n", "x": 120, "y": 350, "w": 160}, "s": {"forma": "subproceso", "texto": "Ordenar(v)", "x": 120, "y": 440, "w": 180}, "c": {"forma": "conector", "texto": "A", "x": 120, "y": 525}}, "aristas": [], "lineas": [[[50, 606], [200, 606]]], "textos": [{"x": 250, "y": 46, "texto": "Terminal: inicio o fin del algoritmo.", "peso": 600}, {"x": 250, "y": 66, "texto": "Hay un solo inicio; puede haber más de un fin.", "color": "--texto-suave"}, {"x": 250, "y": 136, "texto": "Proceso: una acción que cambia datos.", "peso": 600}, {"x": 250, "y": 156, "texto": "Asignar, calcular. Una sola salida.", "color": "--texto-suave"}, {"x": 250, "y": 241, "texto": "Decisión: una pregunta de sí o no.", "peso": 600}, {"x": 250, "y": 261, "texto": "Elige el camino. Cada salida lleva su rótulo: Sí o No.", "color": "--texto-suave"}, {"x": 250, "y": 346, "texto": "Entrada o salida de datos: Leer o Escribir.", "peso": 600}, {"x": 250, "y": 366, "texto": "Lo que entra al algoritmo o lo que entrega.", "color": "--texto-suave"}, {"x": 250, "y": 436, "texto": "Subproceso: un proceso definido en otra parte.", "peso": 600}, {"x": 250, "y": 456, "texto": "Lo verás en la lección de descomposición.", "color": "--texto-suave"}, {"x": 250, "y": 521, "texto": "Conector: une dos partes del mismo dibujo.", "peso": 600}, {"x": 250, "y": 541, "texto": "No es inicio ni fin. Se rotula con una letra.", "color": "--texto-suave"}, {"x": 250, "y": 611, "texto": "Línea de flujo: indica qué paso sigue.", "peso": 600}, {"x": 250, "y": 631, "texto": "La flecha marca el sentido.", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "La diferencia que más importa es entre una **acción** y una **pregunta**:\n"
+            "\n"
+            "- Una **acción** hace algo con los datos: `area <- base * altura` calcula y guarda.\n"
+            "  Va en un **rectángulo** y siempre tiene **una** salida.\n"
+            "- Una **pregunta** no cambia ningún dato: mira un dato y responde Sí o No. Va en un\n"
+            "  **rombo**, y como la respuesta decide por dónde sigue el algoritmo, se llama\n"
+            "  **decisión**. En esta ruta, casi siempre es una pregunta de sí o no, con **dos**\n"
+            "  salidas rotuladas Sí y No. La norma también permite un rombo con más salidas, una por\n"
+            "  cada valor posible y cada una con su rótulo: lo usarás con la instrucción `Según`, en\n"
+            "  la lección «Según». Lo que nunca puede faltar es el rótulo de cada salida, porque sin él\n"
+            "  no se sabe qué camino corresponde a cada respuesta.\n"
+            "- **Leer** y **escribir** no son cálculos: son el contacto con el exterior. Por eso\n"
+            "  tienen su propio símbolo, el **paralelogramo**.\n"
+            "\n"
+            "Estos son tres errores frecuentes al dibujar, con su corrección:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "simbolos_mal_usados", "ancho": 820, "alto": 560, "titulo": "Tres usos incorrectos de los símbolos y su corrección", "descripcion": "Fila 1. Incorrecto: la pregunta ¿edad es mayor o igual que 18? dentro de un rectángulo. Correcto: la misma pregunta dentro de un rombo, con salidas Sí y No. Fila 2. Incorrecto: el cálculo total toma a más b dentro de un rombo. Correcto: el mismo cálculo dentro de un rectángulo; un rombo pregunta, no calcula. Fila 3. Incorrecto: un círculo con la palabra Inicio. Correcto: una cápsula con la palabra Inicio; el círculo es un conector.", "nodos": {"m1": {"forma": "proceso", "texto": "¿edad >= 18?", "x": 200, "y": 95, "w": 180}, "b1": {"forma": "decision", "texto": "¿edad >= 18?", "x": 600, "y": 95, "w": 190, "h": 80}, "m2": {"forma": "decision", "texto": "total <- a + b", "x": 200, "y": 265, "w": 200, "h": 80}, "b2": {"forma": "proceso", "texto": "total <- a + b", "x": 600, "y": 265, "w": 180}, "m3": {"forma": "conector", "texto": "Inicio", "x": 200, "y": 450, "w": 70}, "b3": {"forma": "inicio", "texto": "Inicio", "x": 600, "y": 450}}, "aristas": [{"de": "b1", "a": "_", "sale": "abajo", "llega": [600, 165], "etiqueta": "Sí", "pos_etiqueta": [608, 156]}, {"de": "b1", "a": "_", "sale": "der", "llega": [760, 95], "etiqueta": "No", "pos_etiqueta": [710, 86]}], "textos": [{"x": 200, "y": 26, "texto": "Incorrecto", "peso": 700, "ancla": "middle"}, {"x": 600, "y": 26, "texto": "Correcto", "peso": 700, "ancla": "middle"}, {"x": 200, "y": 150, "texto": "Una pregunta no va en un rectángulo", "ancla": "middle", "color": "--texto-suave"}, {"x": 200, "y": 360, "texto": "Un cálculo no va en un rombo", "ancla": "middle", "color": "--texto-suave"}, {"x": 600, "y": 360, "texto": "Un rombo pregunta; el rectángulo calcula", "ancla": "middle", "color": "--texto-suave"}, {"x": 200, "y": 515, "texto": "El círculo es un conector, no el inicio", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 2 · El símbolo de cada paso.** Elegir el símbolo según el tipo de paso.\n"
             "\n"
             "## Entrada, proceso y salida\n"
             "\n"
-            "Todo algoritmo tiene tres partes, y separarlas es el primer habito que hay que coger.\n"
+            "Todo algoritmo se puede leer en tres partes, y separarlas es el primer hábito que hay\n"
+            "que tomar. Así se escribe en pseudocódigo el área de un rectángulo:\n"
             "\n"
             "```\n"
             "Algoritmo AreaRectangulo\n"
-            "    Leer base                        // ENTRADA: lo que recibe\n"
-            "    Leer altura\n"
+            "    Leer base, altura                // ENTRADA: lo que recibe\n"
             "    area <- base * altura            // PROCESO: lo que calcula\n"
-            "    Escribir area                    // SALIDA: lo que devuelve\n"
+            "    Escribir area                    // SALIDA: lo que entrega\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "- **Entrada**: los datos con los que trabaja. Aqui, `base` y `altura`.\n"
-            "- **Proceso**: lo que hace con ellos. Aqui, una multiplicacion.\n"
-            "- **Salida**: lo que entrega. Aqui, el area.\n"
+            "- **Entrada:** los datos con los que trabaja, aquí `base` y `altura` (con 6 y 4 escribe 24).\n"
+            "- **Proceso:** lo que hace con ellos, aquí una multiplicación.\n"
+            "- **Salida:** lo que entrega, aquí el área.\n"
             "\n"
-            '`<-` se lee **"toma el valor de"**. `area <- base * altura` no es una ecuacion de matematicas: es una orden que dice *calcula `base * altura` y guarda el resultado en `area`*. Volveremos sobre esto en la leccion 2, porque es la fuente del malentendido mas comun del track.\n'
+            '`<-` se lee **"toma el valor de"**. `area <- base * altura` no es una ecuación: es una\n'
+            "orden que dice *calcula `base * altura` y guarda el resultado en `area`*.\n"
             "\n"
-            "Un algoritmo sin salida no sirve para nada (nadie se entera del resultado), y uno sin entrada solo sabe resolver un caso.\n"
+            "El mismo algoritmo, dibujado. Cada línea del pseudocódigo es un símbolo, y las flechas\n"
+            "dan el orden:\n"
             "\n"
-            '## Preciso: nada de "mas o menos"\n'
+            "```diagrama\n"
+            '{"id": "area_rectangulo", "ancho": 520, "alto": 400, "titulo": "Diagrama de flujo: área de un rectángulo", "descripcion": "Inicio. Leer base y altura. Proceso: area toma el valor base por altura. Escribir area. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 260, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer base, altura", "x": 260, "y": 115}, "proc": {"forma": "proceso", "texto": "area <- base * altura", "x": 260, "y": 200, "w": 240}, "esc": {"forma": "salida", "texto": "Escribir area", "x": 260, "y": 285}, "fin": {"forma": "fin", "texto": "Fin", "x": 260, "y": 360}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "proc"}, {"de": "proc", "a": "esc"}, {"de": "esc", "a": "fin"}]}\n'
+            "```\n"
             "\n"
-            "Un algoritmo lo ejecuta una maquina que no interpreta, no pregunta y no tiene sentido comun. Compara estas dos versiones de lo mismo:\n"
+            "**Práctica 3 · Entrada, proceso y salida.** Reconocer las tres partes de un algoritmo.\n"
+            "\n"
+            "**Práctica 4 · Que escribe este algoritmo.** Seguir tres instrucciones en orden y anotar la salida.\n"
+            "\n"
+            '## Preciso: nada de "más o menos"\n'
+            "\n"
+            "Un algoritmo lo ejecuta alguien (o algo) que no interpreta y no tiene sentido común.\n"
+            "Compara estas dos versiones:\n"
             "\n"
             "```\n"
             "// Ambiguo: no es un algoritmo\n"
             "Poner bastante agua a calentar\n"
-            "Cuando este lista, echar la pasta\n"
-            "Escurrir cuando este en su punto\n"
+            "Cuando esté lista, echar la pasta\n"
+            "Escurrir cuando esté en su punto\n"
+            "```\n"
             "\n"
-            "// Preciso: esto si\n"
+            "```\n"
             "Algoritmo Pasta\n"
             "    Llenar la olla con 1 litro de agua\n"
-            "    Calentar hasta 100 grados\n"
+            "    Calentar hasta que hierva\n"
             "    Echar 100 gramos de pasta\n"
             "    Esperar 9 minutos\n"
             "    Escurrir\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            '"Bastante", "cuando este lista" y "en su punto" son decisiones que alguien tiene que tomar. Si la instruccion no dice **cuanto** y **cuando**, el algoritmo esta incompleto: no se puede ejecutar dos veces igual.\n'
+            '"Bastante", "cuando esté lista" y "en su punto" son decisiones que alguien tiene que\n'
+            "tomar. Si un paso no dice **cuánto** y **cuándo**, el algoritmo no cumple la propiedad de\n"
+            "definición: dos personas lo ejecutarían distinto.\n"
+            "\n"
+            "**Práctica 5 · El paso que no se puede ejecutar.** Distinguir una instruccion precisa de una ambigua.\n"
             "\n"
             "## Finito: tiene que terminar\n"
             "\n"
-            "Un algoritmo termina. Siempre. Este no:\n"
+            "Un algoritmo termina. Este no:\n"
             "\n"
             "```\n"
             "Algoritmo NoTermina\n"
             "    numero <- 1\n"
-            "    Mientras numero > 0 Hacer         // numero nunca deja de ser positivo...\n"
-            "        numero <- numero + 1          // ...porque aqui solo crece\n"
+            "    Mientras numero > 0 Hacer        // numero nunca deja de ser positivo...\n"
+            "        numero <- numero + 1         // ...porque aquí solo crece\n"
             "    FinMientras\n"
-            '    Escribir "Fin"                    // esta linea no se ejecuta jamas\n'
+            '    Escribir "Fin"                   // esta línea no se ejecuta nunca\n'
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "`Mientras` repite un bloque *mientras* la condicion sea cierta. Como `numero` solo aumenta, nunca deja de ser mayor que 0 y el algoritmo se queda dando vueltas para siempre. Eso es un **bucle infinito**, y es un error, no un algoritmo lento.\n"
+            "`Mientras` repite un bloque mientras la condición sea cierta. Como `numero` solo\n"
+            "aumenta, nunca deja de ser mayor que 0: es un **bucle infinito**, y es un error, no un\n"
+            "algoritmo lento. La regla: en todo bucle tiene que haber algo que acerque la condición\n"
+            "a ser falsa.\n"
             "\n"
-            "La regla: en todo bucle tiene que haber algo que acerque la condicion a ser falsa.\n"
+            "**Práctica 6 · El bucle que no termina.** Reconocer por que un algoritmo no acaba nunca.\n"
             "\n"
             "## El orden importa\n"
             "\n"
-            "Los mismos pasos en distinto orden son algoritmos distintos:\n"
+            "Los mismos pasos en distinto orden son algoritmos distintos. Un algoritmo se lee de\n"
+            "arriba abajo, un paso cada vez, y **no se puede usar lo que todavía no se ha calculado**:\n"
             "\n"
             "```\n"
-            "Algoritmo Correcto              Algoritmo Incorrecto\n"
-            "    Leer precio                     Leer precio\n"
-            "    total <- precio * 1.21          Escribir total       // total todavia no existe\n"
-            "    Escribir total                  total <- precio * 1.21\n"
-            "FinAlgoritmo                    FinAlgoritmo\n"
+            "Algoritmo Incorrecto\n"
+            "    Leer precio\n"
+            "    Escribir total                   // total todavía no existe\n"
+            "    total <- precio * 2\n"
+            "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "El de la derecha intenta escribir `total` antes de calcularlo. Un algoritmo se lee de arriba abajo, una instruccion cada vez, y **no se puede usar lo que todavia no se ha calculado**.\n"
+            "En el diagrama se ve aún más claro: las flechas obligan a un solo camino, y en ese\n"
+            "camino `total` aparece después de que se quiere escribir.\n"
+            "\n"
+            "**Práctica 7 · El orden lo cambia todo.** Detectar el uso de un dato antes de calcularlo.\n"
+            "\n"
+            "**Práctica 8 · Un algoritmo entero, paso a paso.** Tres calculos encadenados y dos salidas.\n"
+            "\n"
+            "## Tu primer algoritmo de verdad: Euclides\n"
+            "\n"
+            "El **máximo común divisor** de dos números enteros es el mayor entero que divide a los\n"
+            "dos: el de 48 y 18 es 6. Euclides describió hace más de dos mil años un algoritmo para\n"
+            "calcularlo sin probar todos los divisores, y Knuth lo usa para abrir su obra.\n"
+            "\n"
+            "La idea es esta: el máximo común divisor de `m` y `n` es el mismo que el de `n` y el\n"
+            "resto de dividir `m` entre `n`. Es cierto porque todo número que divide a `m` y a `n`\n"
+            "divide también a ese resto, y al revés. Así que se puede repetir el cambio hasta que\n"
+            "el resto sea 0.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Euclides\n"
+            "    Leer m, n\n"
+            "    Mientras n > 0 Hacer\n"
+            "        r <- m MOD n                 // el resto de dividir m entre n\n"
+            "        m <- n\n"
+            "        n <- r\n"
+            "    FinMientras\n"
+            "    Escribir m                       // el máximo común divisor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La traza con `m = 48` y `n = 18`, anotando el estado al terminar cada vuelta:\n"
+            "\n"
+            "| Momento | m | n | r |\n"
+            "|---|---|---|---|\n"
+            "| Antes del bucle | 48 | 18 | - |\n"
+            "| Fin de la vuelta 1 | 18 | 12 | 12 |\n"
+            "| Fin de la vuelta 2 | 12 | 6 | 6 |\n"
+            "| Fin de la vuelta 3 | 6 | 0 | 0 |\n"
+            "\n"
+            "Cuando `n` llega a 0, el bucle termina y `m` vale 6. ¿Por qué termina siempre? Porque el\n"
+            "resto de dividir entre `n` es menor que `n`: en cada vuelta `n` baja y nunca es\n"
+            "negativo, así que en algún momento llega a 0. Esa es la propiedad de finitud,\n"
+            "demostrada.\n"
+            "\n"
+            "El diagrama tiene una **flecha que sube**: es la que hace que el proceso se repita\n"
+            "mientras la respuesta a `¿n > 0?` sea Sí.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "euclides", "ancho": 720, "alto": 540, "titulo": "Diagrama de flujo: algoritmo de Euclides", "descripcion": "Inicio. Leer m y n. Decisión: ¿n es mayor que 0? Si es sí: r toma m MOD n, m toma n, n toma r, y el flujo vuelve a la decisión. Si es no: Escribir m. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer m, n", "x": 300, "y": 115}, "dec": {"forma": "decision", "texto": "¿n > 0?", "x": 300, "y": 225, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "r <- m MOD n\\nm <- n\\nn <- r", "x": 300, "y": 345, "w": 220}, "esc": {"forma": "salida", "texto": "Escribir m", "x": 570, "y": 420, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 500}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [310, 290]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[570, 225]], "etiqueta": "No", "pos_etiqueta": [420, 215]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[300, 410], [110, 410], [110, 160]], "llega": [296, 160]}, {"de": "esc", "a": "fin"}], "uniones": [[300, 160]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 9 · Traza del algoritmo de Euclides.** Seguir m, n y r vuelta a vuelta.\n"
+            "\n"
+            "**Práctica 10 · Sigue el diagrama de Euclides.** Recorrer el diagrama a mano y decir qué escribe.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            '- **Escribir un paso que hay que interpretar.** "Calcular el descuento apropiado" no es un paso: el que ejecuta no sabe cual es. Escribe la regla completa: "Si el importe supera 100, descuento <- 10".\n'
-            "- **Olvidar la salida.** Un algoritmo que calcula el area y nunca la escribe ha trabajado para nada. Si el resultado no sale, el algoritmo esta sin terminar.\n"
-            "- **Usar un dato antes de tenerlo.** Escribir `total` antes de la linea que lo calcula. Se lee de arriba abajo: cada paso solo dispone de lo que ya paso.\n"
-            '- **Un bucle sin final.** Repetir "mientras queden clientes" sin que nadie quite clientes de la lista. Si nada mueve la condicion, no termina.\n'
-            '- **Confundir el problema con la solucion.** "Ordenar la lista" es el problema. El algoritmo es la lista de pasos que la ordena.\n'
+            '- **Escribir un paso que hay que interpretar.** "Calcular el descuento apropiado" no es un\n'
+            '  paso. Escribe la regla: "Si el importe supera 100, descuento <- 10".\n'
+            "- **Olvidar la salida.** Si el resultado no sale, el algoritmo no está terminado.\n"
+            "- **Usar un dato antes de tenerlo.** Cada paso solo dispone de lo que ya pasó.\n"
+            "- **Un bucle sin final.** Si nada mueve la condición, no termina.\n"
+            "- **Poner una pregunta en un rectángulo.** Una pregunta va en un rombo, con cada salida rotulada.\n"
+            "- **Poner un cálculo en un rombo.** El rombo pregunta y no cambia datos; el cálculo va en\n"
+            "  un rectángulo.\n"
+            "- **Dibujar el inicio con un círculo.** El círculo pequeño es un conector; el inicio y el\n"
+            "  fin van en una cápsula.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Algoritmo**: pasos precisos que resuelven un problema, y que cualquiera puede ejecutar sin decidir nada.\n"
-            "- **Entrada, proceso y salida**: qué recibe, qué hace y qué entrega. Las tres.\n"
+            "- **Algoritmo:** pasos finitos, definidos y efectivos, con cero o más entradas y una o\n"
+            "  más salidas.\n"
+            "- **Símbolos:** cápsula para inicio y fin, rectángulo para una acción, rombo para una\n"
+            "  pregunta de sí o no, paralelogramo para leer o escribir, círculo para conectar.\n"
+            "- **Entrada, proceso y salida:** qué recibe, qué hace y qué entrega.\n"
             "- **`<-`** guarda un valor en una variable; no es una igualdad.\n"
-            '- **Preciso**: nada de "bastante" ni "cuando toque"; cuanto y cuando, escritos.\n'
-            "- **Finito**: todo bucle necesita algo que lo acerque a su final.\n"
-            "- **Ordenado**: se lee de arriba abajo y nadie puede usar lo que aun no existe.\n"
+            "- **Euclides:** el máximo común divisor de `m` y `n` es el de `n` y `m MOD n`; se repite\n"
+            "  hasta que el resto es 0.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Si ya sigues la ruta de Python, estos son los dos algoritmos de la lección escritos en\n"
+            "Python. No hace falta para esta ruta.\n"
+            "\n"
+            "```python\n"
+            "base = 6\n"
+            "altura = 4\n"
+            "area = base * altura\n"
+            "print(area)\n"
+            "```\n"
+            "\n"
+            "```python\n"
+            "m, n = 48, 18\n"
+            "while n > 0:\n"
+            "    r = m % n\n"
+            "    m = n\n"
+            "    n = r\n"
+            "print(m)\n"
+            "```\n"
+            "\n"
+            "Los dos escriben 24 y 6, igual que el pseudocódigo. En la Referencia, `%` es el operador\n"
+            "que calcula el resto (lo que aquí es `MOD`).\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-10,
+        order=-37,
         track="track-0",
-        estimated_duration=35,
+        estimated_duration=65,
         prerequisites_titles=[],
         exercises=[
+            ExerciseTemplate(
+                title="La propiedad que falta",
+                description="Reconocer cuál de las cinco propiedades no se cumple.",
+                instructions="Este procedimiento escribe `hola` sin parar. ¿Cuál de las cinco propiedades de un algoritmo **no** cumple?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pseudocodigo": 'Algoritmo Saludo\n    Mientras Verdadero Hacer\n        Escribir "hola"\n    FinMientras\nFinAlgoritmo',
+                    "pregunta": "¿Qué propiedad no cumple?",
+                    "opciones": ["Finitud", "Entrada", "Salida", "Efectividad"],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto: la condición siempre es Verdadero, así que nunca termina.",
+                    "pista": "¿Llega alguna vez a la línea después del FinMientras?",
+                },
+            ),
+            ExerciseTemplate(
+                title="El símbolo de cada paso",
+                description="Elegir el símbolo según el tipo de paso.",
+                instructions="En un diagrama tienes que dibujar el paso `¿el número es par?`. ¿Qué símbolo le corresponde?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué símbolo usas para «¿el número es par?»?",
+                    "opciones": [
+                        "Rectángulo, porque es un paso del algoritmo",
+                        "Rombo, porque es una pregunta de sí o no que decide el camino",
+                        "Paralelogramo, porque trabaja con un número",
+                        "Círculo, porque es un punto importante",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: es una pregunta, no cambia ningún dato, y su respuesta elige por dónde seguir.",
+                    "pista": "¿El paso calcula algo o pregunta algo?",
+                },
+            ),
             ExerciseTemplate(
                 title="Entrada, proceso y salida",
                 description="Reconocer las tres partes de un algoritmo.",
@@ -194,11 +390,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Que escribe este algoritmo",
+                description="Seguir tres instrucciones en orden y anotar la salida.",
+                instructions=(
+                    "Sigue el algoritmo linea a linea y escribe lo que aparece en pantalla.\n"
+                    "\n"
+                    "Hay dos `Escribir`, asi que tu respuesta tiene **dos lineas**."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Compra\n    precio <- 20\n    unidades <- 3\n    total <- precio * unidades\n    Escribir total\n    Escribir precio\nFinAlgoritmo",
+                    "ayuda": "Una linea por cada Escribir, en el orden en que aparecen.",
+                },
+                answer_key={"salida": "60\n20"},
+            ),
+            ExerciseTemplate(
                 title="El paso que no se puede ejecutar",
                 description="Distinguir una instruccion precisa de una ambigua.",
-                instructions=(
-                    "Uno de estos pasos **no** sirve en un algoritmo, porque quien lo ejecuta tendria que decidir por su cuenta que significa. ¿Cual es?"
-                ),
+                instructions="Uno de estos pasos **no** sirve en un algoritmo, porque quien lo ejecuta tendria que decidir por su cuenta que significa. ¿Cual es?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -219,22 +431,28 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Que escribe este algoritmo",
-                description="Seguir tres instrucciones en orden y anotar la salida.",
-                instructions=(
-                    "Sigue el algoritmo linea a linea y escribe lo que aparece en pantalla.\n"
-                    "\n"
-                    "Hay dos `Escribir`, asi que tu respuesta tiene **dos lineas**."
-                ),
+                title="El bucle que no termina",
+                description="Reconocer por que un algoritmo no acaba nunca.",
+                instructions="Este algoritmo **no termina**. Sigue sus primeras vueltas mentalmente y elige el motivo exacto.",
                 starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="predict_output",
+                difficulty="hard",
+                points=20,
+                exercise_type="mcq",
                 spec={
-                    "pseudocodigo": "Algoritmo Compra\n    precio <- 20\n    unidades <- 3\n    total <- precio * unidades\n    Escribir total\n    Escribir precio\nFinAlgoritmo",
-                    "ayuda": "Una linea por cada Escribir, en el orden en que aparecen.",
+                    "pseudocodigo": "Algoritmo Cuenta\n    n <- 10\n    Mientras n > 0 Hacer\n        Escribir n\n        n <- n + 1\n    FinMientras\nFinAlgoritmo",
+                    "pregunta": "¿Por que no termina?",
+                    "opciones": [
+                        "Porque n empieza valiendo 10 y eso es demasiado.",
+                        "Porque falta el Escribir dentro del bucle.",
+                        "Porque n crece en cada vuelta, asi que nunca deja de ser mayor que 0.",
+                        "Porque Mientras siempre repite para siempre.",
+                    ],
                 },
-                answer_key={"salida": "60\n20"},
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Eso es: la condicion pide que n baje hasta 0, y la unica linea que toca n lo sube.",
+                    "pista": "Mira la condicion y despues la linea que cambia n. ¿Se acercan?",
+                },
             ),
             ExerciseTemplate(
                 title="El orden lo cambia todo",
@@ -265,32 +483,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="El bucle que no termina",
-                description="Reconocer por que un algoritmo no acaba nunca.",
-                instructions=(
-                    "Este algoritmo **no termina**. Sigue sus primeras vueltas mentalmente y elige el motivo exacto."
-                ),
-                starter_code="",
-                difficulty="hard",
-                points=20,
-                exercise_type="mcq",
-                spec={
-                    "pseudocodigo": "Algoritmo Cuenta\n    n <- 10\n    Mientras n > 0 Hacer\n        Escribir n\n        n <- n + 1\n    FinMientras\nFinAlgoritmo",
-                    "pregunta": "¿Por que no termina?",
-                    "opciones": [
-                        "Porque n empieza valiendo 10 y eso es demasiado.",
-                        "Porque falta el Escribir dentro del bucle.",
-                        "Porque n crece en cada vuelta, asi que nunca deja de ser mayor que 0.",
-                        "Porque Mientras siempre repite para siempre.",
-                    ],
-                },
-                answer_key={
-                    "correcta": 2,
-                    "motivo": "Eso es: la condicion pide que n baje hasta 0, y la unica linea que toca n lo sube.",
-                    "pista": "Mira la condicion y despues la linea que cambia n. ¿Se acercan?",
-                },
-            ),
-            ExerciseTemplate(
                 title="Un algoritmo entero, paso a paso",
                 description="Tres calculos encadenados y dos salidas.",
                 instructions=(
@@ -308,160 +500,931 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={"salida": "100\n5\n105"},
             ),
+            ExerciseTemplate(
+                title="Traza del algoritmo de Euclides",
+                description="Seguir m, n y r vuelta a vuelta.",
+                instructions="Traza el algoritmo de Euclides con `m = 60` y `n = 36`. Anota el estado **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Euclides\n    Leer m, n\n    Mientras n > 0 Hacer\n        r <- m MOD n                 // el resto de dividir m entre n\n        m <- n\n        n <- r\n    FinMientras\n    Escribir m                       // el máximo común divisor\nFinAlgoritmo",
+                    "columnas": ["m", "n", "r"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["60", "36", "-"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                    ],
+                    "ayuda": "r es el resto de dividir m entre n, con los valores del comienzo de la vuelta.",
+                },
+                answer_key={
+                    "columnas": ["m", "n", "r"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                    ],
+                    "celdas": [
+                        ["60", "36", "-"],
+                        ["36", "24", "24"],
+                        ["24", "12", "12"],
+                        ["12", "0", "0"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de Euclides",
+                description="Recorrer el diagrama a mano y decir qué escribe.",
+                instructions="Recorre el diagrama de Euclides con `m = 105` y `n = 45`, símbolo por símbolo, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "euclides",
+                        "ancho": 720,
+                        "alto": 540,
+                        "titulo": "Diagrama de flujo: algoritmo de Euclides",
+                        "descripcion": "Inicio. Leer m y n. Decisión: ¿n es mayor que 0? Si es sí: r toma m MOD n, m toma n, n toma r, y el flujo vuelve a la decisión. Si es no: Escribir m. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer m, n",
+                                "x": 300,
+                                "y": 115,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿n > 0?",
+                                "x": 300,
+                                "y": 225,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "r <- m MOD n\nm <- n\nn <- r",
+                                "x": 300,
+                                "y": 345,
+                                "w": 220,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir m",
+                                "x": 570,
+                                "y": 420,
+                                "w": 180,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 500},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [310, 290],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[570, 225]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [420, 215],
+                            },
+                            {
+                                "de": "proc",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[300, 410], [110, 410], [110, 160]],
+                                "llega": [296, 160],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[300, 160]],
+                    },
+                    "valores": {"m": 105, "n": 45},
+                    "ayuda": "Cada vez que pases por el rectángulo, actualiza r, m y n. Sales por No cuando n vale 0.",
+                },
+                answer_key={"salida": "15"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Resolver problemas antes de escribir",
+        description=(
+            "Las cuatro fases para resolver un problema antes de escribir: entenderlo, planear, ejecutar el plan y examinar la solución."
+        ),
+        content=(
+            "## Por qué pensar antes de escribir\n"
+            "\n"
+            "El error más común al empezar es escribir pasos apenas se lee el problema. Se avanza\n"
+            "rápido hasta que algo no cuadra, y entonces no se sabe si el error está en los pasos o\n"
+            "en lo que se entendió.\n"
+            "\n"
+            "El matemático George Pólya, en *How to Solve It* (1945), propuso un método de cuatro\n"
+            "fases para resolver problemas de matemáticas, y sirve igual para escribir algoritmos:\n"
+            "\n"
+            "1. **Entender el problema.**\n"
+            "2. **Concebir un plan.**\n"
+            "3. **Ejecutar el plan.**\n"
+            "4. **Examinar la solución obtenida** (mirar hacia atrás).\n"
+            "\n"
+            "En esta lección recorres las cuatro fases con dos problemas. El algoritmo aparece\n"
+            "recién en la tercera.\n"
+            "\n"
+            "## Fase 1: entender el problema\n"
+            "\n"
+            "Entender un problema es poder responder tres preguntas antes de hacer nada:\n"
+            "\n"
+            "- **¿Cuáles son los datos?** Lo que te dan: serán las **entradas**.\n"
+            "- **¿Cuál es la incógnita?** Lo que te piden: será la **salida**.\n"
+            "- **¿Qué condiciones hay?** Reglas que relacionan datos e incógnita, y límites (por\n"
+            "  ejemplo, que una cantidad no puede ser negativa).\n"
+            "\n"
+            "**Problema 1.** *Un terreno rectangular mide `largo` metros por `ancho` metros. Se\n"
+            "quiere cercar todo su borde con un alambre que cuesta `precio` pesos por metro.\n"
+            "¿Cuánto cuesta la cerca?*\n"
+            "\n"
+            "- Datos: `largo`, `ancho` y `precio`.\n"
+            "- Incógnita: el costo de la cerca, en pesos.\n"
+            "- Condiciones: la cerca va por todo el borde, así que importa el **perímetro**, no el\n"
+            "  área. Las medidas no son negativas.\n"
+            "\n"
+            "Fíjate en la trampa: el problema habla de un terreno, y lo primero que viene a la\n"
+            "cabeza es el área. Leer con calma evita resolver otro problema.\n"
+            "\n"
+            "**Práctica 1 · Datos e incógnita.** Separar lo que dan de lo que piden.\n"
+            "\n"
+            "## Fase 2: concebir un plan\n"
+            "\n"
+            "Un plan dice **qué cálculo lleva de los datos a la incógnita**, todavía sin escribir el\n"
+            "algoritmo. La pregunta que más ayuda es: *¿he visto un problema parecido?* El área del\n"
+            "rectángulo de la lección «Qué es un algoritmo» se parece: aquí también hay largo y ancho, pero lo que se\n"
+            "necesita es el borde.\n"
+            "\n"
+            "Plan para el Problema 1:\n"
+            "\n"
+            "1. Calcular el perímetro: los cuatro lados suman `2 * (largo + ancho)`.\n"
+            "2. Multiplicar el perímetro por el precio de cada metro.\n"
+            "\n"
+            "Un buen plan se puede contar en voz alta en pocas frases. Si no puedes contarlo, todavía\n"
+            "no entendiste el problema: vuelve a la fase 1.\n"
+            "\n"
+            "**Práctica 2 · El plan correcto.** Elegir el cálculo que lleva de los datos a la incógnita.\n"
+            "\n"
+            "## Fase 3: ejecutar el plan\n"
+            "\n"
+            "Ahora sí, el plan se convierte en algoritmo. Cada paso del plan es una línea:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Cerca\n"
+            "    Leer largo, ancho, precio        // metros, metros y pesos por metro\n"
+            "    perimetro <- 2 * (largo + ancho)\n"
+            "    costo <- perimetro * precio\n"
+            "    Escribir costo\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `largo = 10`, `ancho = 5` y `precio = 3000`, el perímetro es 2 × (10 + 5) = 30\n"
+            "metros y la cerca cuesta 30 × 3000 = 90 000 pesos. El diagrama muestra los mismos pasos\n"
+            "en orden: una entrada, dos procesos y una salida.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "cerca", "ancho": 560, "alto": 480, "titulo": "Diagrama de flujo: costo de la cerca de un terreno", "descripcion": "Inicio. Leer largo, ancho y precio. Proceso: perimetro toma 2 por la suma de largo y ancho. Proceso: costo toma perimetro por precio. Escribir costo. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 280, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer largo, ancho, precio", "x": 280, "y": 115, "w": 270}, "p1": {"forma": "proceso", "texto": "perimetro <- 2 * (largo + ancho)", "x": 280, "y": 200, "w": 300}, "p2": {"forma": "proceso", "texto": "costo <- perimetro * precio", "x": 280, "y": 285, "w": 280}, "esc": {"forma": "salida", "texto": "Escribir costo", "x": 280, "y": 370}, "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 445}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "p1"}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "esc"}, {"de": "esc", "a": "fin"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 3 · Qué escribe el algoritmo de la cerca.** Ejecutar el plan con otros datos.\n"
+            "\n"
+            "## Fase 4: examinar la solución\n"
+            "\n"
+            "Que el algoritmo escriba un número no quiere decir que sea el correcto. Examinar la\n"
+            "solución es probarla con **casos de prueba**: datos para los que sabes de antemano la\n"
+            "respuesta, elegidos antes de mirar lo que escribe el algoritmo.\n"
+            "\n"
+            "| largo | ancho | precio | Respuesta esperada | Por qué la sé |\n"
+            "|---|---|---|---|---|\n"
+            "| 10 | 5 | 3000 | 90 000 | Calculado a mano arriba |\n"
+            "| 1 | 1 | 1000 | 4000 | Un cuadrado de 1 metro tiene 4 metros de borde |\n"
+            '| 7 | 0 | 2000 | 28 000 | Ancho 0: la "cerca" son dos tramos de 7 metros |\n'
+            "\n"
+            "El tercero es un **caso borde**: un valor en el límite de lo permitido. Sirve para\n"
+            "preguntarse si la respuesta tiene sentido. Aquí el algoritmo responde algo calculable,\n"
+            "pero un terreno de ancho 0 no existe: quizás el enunciado debió pedir medidas mayores que\n"
+            "cero. Encontrar estas preguntas es parte de examinar la solución.\n"
+            "\n"
+            "La otra pregunta de esta fase es: *¿se puede resolver de otra forma?* Si dos caminos\n"
+            "distintos dan lo mismo, la confianza en la respuesta crece mucho.\n"
+            "\n"
+            "**Práctica 4 · Casos de prueba de la cerca.** Calcular la respuesta esperada antes de ejecutar.\n"
+            "\n"
+            "## Las cuatro fases con un bucle\n"
+            "\n"
+            "**Problema 2.** *Sumar los números enteros de 1 hasta `n`.*\n"
+            "\n"
+            "1. **Entender.** Dato: `n`, un entero. Incógnita: 1 + 2 + … + n. Condición: si `n` es 0\n"
+            "   o negativo no hay nada que sumar, y la suma es 0.\n"
+            "2. **Plan.** Recorrer los números de 1 a `n` y sumarlos uno a uno en una variable que\n"
+            "   empieza en 0 (un **acumulador**, que verás a fondo en la lección de bucles).\n"
+            "3. **Ejecutar.**\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaHastaN\n"
+            "    Leer n\n"
+            "    suma <- 0\n"
+            "    i <- 1\n"
+            "    Mientras i <= n Hacer\n"
+            "        suma <- suma + i\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir suma\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La traza con `n = 4`, anotando el estado al terminar cada vuelta:\n"
+            "\n"
+            "| Momento | i | suma |\n"
+            "|---|---|---|\n"
+            "| Antes del bucle | 1 | 0 |\n"
+            "| Fin de la vuelta 1 | 2 | 1 |\n"
+            "| Fin de la vuelta 2 | 3 | 3 |\n"
+            "| Fin de la vuelta 3 | 4 | 6 |\n"
+            "| Fin de la vuelta 4 | 5 | 10 |\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "suma_hasta_n", "ancho": 720, "alto": 600, "titulo": "Diagrama de flujo: suma de 1 hasta n", "descripcion": "Inicio. Leer n. Proceso: suma toma 0, i toma 1. Decisión: ¿i es menor o igual que n? Si es sí: suma toma suma más i, i toma i más 1, y el flujo vuelve a la decisión. Si es no: Escribir suma. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 300, "y": 115}, "init": {"forma": "proceso", "texto": "suma <- 0\\ni <- 1", "x": 300, "y": 200}, "dec": {"forma": "decision", "texto": "¿i <= n?", "x": 300, "y": 320, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "suma <- suma + i\\ni <- i + 1", "x": 300, "y": 440, "w": 220}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 570, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [310, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[570, 320]], "etiqueta": "No", "pos_etiqueta": [420, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[300, 500], [110, 500], [110, 255]], "llega": [296, 255]}, {"de": "esc", "a": "fin"}], "uniones": [[300, 255]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 5 · Traza de la suma hasta n.** Seguir el acumulador vuelta a vuelta.\n"
+            "\n"
+            "**Práctica 6 · Sigue el diagrama de la suma.** Recorrer el diagrama a mano y decir qué escribe.\n"
+            "\n"
+            "## Examinar la suma: otra forma de llegar\n"
+            "\n"
+            "4. **Examinar.** Casos de prueba: con `n = 1` la suma es 1; con `n = 4`, 10; con\n"
+            "   `n = 0` el bucle no da ninguna vuelta y escribe 0, que es lo que pide la condición.\n"
+            "\n"
+            "Y aquí aparece la otra pregunta de Pólya, *¿se puede resolver de otra forma?* Hay una\n"
+            "fórmula: la suma de 1 hasta `n` es `n(n + 1)/2`. Se ve escribiendo la suma dos veces,\n"
+            "una al derecho y otra al revés:\n"
+            "\n"
+            "```\n"
+            "  1   +   2   + ... +   n\n"
+            "  n   + (n-1) + ... +   1\n"
+            "-------------------------\n"
+            "(n+1) + (n+1) + ... + (n+1)     son n sumandos iguales\n"
+            "```\n"
+            "\n"
+            "Las dos filas suman lo mismo, así que el doble de la suma es `n(n + 1)` y la suma es la\n"
+            "mitad. Con `n = 4`: 4 × 5 / 2 = 10, igual que el algoritmo. Dos caminos distintos, la\n"
+            "misma respuesta: eso es examinar la solución.\n"
+            "\n"
+            "**Práctica 7 · Caso borde: n igual a 0.** Predecir qué pasa cuando el bucle no da ninguna vuelta.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Escribir pasos sin saber qué te piden.** Primero datos, incógnita y condiciones.\n"
+            "- **Resolver otro problema.** El terreno pedía el borde, no el área: lee dos veces.\n"
+            "- **Probar solo con el caso del enunciado.** Un caso que pasa no demuestra nada; busca\n"
+            "  casos borde (0, 1, valores negativos, el máximo permitido).\n"
+            "- **Calcular la respuesta esperada mirando lo que escribe el algoritmo.** El caso de\n"
+            "  prueba se resuelve a mano antes de ejecutar; si no, solo copias el error.\n"
+            "- **Saltarse la última fase.** Una segunda forma de llegar al resultado es la mejor\n"
+            "  prueba de que el primero está bien.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Fase 1, entender:** datos (entradas), incógnita (salida) y condiciones.\n"
+            "- **Fase 2, plan:** el cálculo que lleva de los datos a la incógnita; buscar un problema\n"
+            "  parecido ayuda.\n"
+            "- **Fase 3, ejecutar:** el plan se convierte en pseudocódigo y diagrama.\n"
+            "- **Fase 4, examinar:** casos de prueba calculados a mano, casos borde y, si se puede,\n"
+            "  una segunda forma de resolverlo.\n"
+            "- La suma de 1 hasta `n` vale `n(n + 1)/2`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "El algoritmo de la suma y la fórmula, en Python:\n"
+            "\n"
+            "```python\n"
+            "n = 4\n"
+            "suma = 0\n"
+            "i = 1\n"
+            "while i <= n:\n"
+            "    suma = suma + i\n"
+            "    i = i + 1\n"
+            "print(suma)\n"
+            "print(n * (n + 1) // 2)\n"
+            "```\n"
+            "\n"
+            "Escribe 10 dos veces. En Python, `//` es la división entera: aquí la usamos porque\n"
+            "`n(n + 1)` siempre es par, así que la división es exacta.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-36,
+        track="track-0",
+        estimated_duration=45,
+        prerequisites_titles=["Fundamentos · Qué es un algoritmo"],
+        exercises=[
+            ExerciseTemplate(
+                title="Datos e incógnita",
+                description="Separar lo que dan de lo que piden.",
+                instructions=(
+                    "*Una persona camina 4 kilómetros por hora. ¿Cuántos kilómetros recorre en `h` horas?*\n"
+                    "\n"
+                    "Elige la opción que separa bien los datos de la incógnita."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuáles son los datos y cuál es la incógnita?",
+                    "opciones": [
+                        "Datos: la distancia. Incógnita: las horas.",
+                        "Datos: la velocidad (4 km por hora) y las horas h. Incógnita: la distancia recorrida.",
+                        "Datos: 4 y h. Incógnita: la velocidad.",
+                        "No hay datos: hay que inventar las horas.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: te dan la velocidad y el tiempo, y te piden la distancia.",
+                    "pista": "¿Qué cantidad no conoces y te están pidiendo?",
+                },
+            ),
+            ExerciseTemplate(
+                title="El plan correcto",
+                description="Elegir el cálculo que lleva de los datos a la incógnita.",
+                instructions="*Un salón rectangular de `largo` por `ancho` metros se va a cubrir con baldosas que cuestan `precio` pesos el metro cuadrado.* ¿Qué plan calcula el costo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué plan resuelve el problema?",
+                    "opciones": [
+                        "Calcular el perímetro y multiplicarlo por el precio.",
+                        "Calcular el área (largo por ancho) y multiplicarla por el precio.",
+                        "Sumar largo, ancho y precio.",
+                        "Dividir el precio entre el área.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: las baldosas cubren la superficie, así que importa el área, y el precio es por metro cuadrado.",
+                    "pista": "¿Las baldosas van por el borde o por toda la superficie?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Qué escribe el algoritmo de la cerca",
+                description="Ejecutar el plan con otros datos.",
+                instructions="Sigue el algoritmo de la cerca con `largo = 12`, `ancho = 8` y `precio = 2500`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Cerca\n    largo <- 12\n    ancho <- 8\n    precio <- 2500\n    perimetro <- 2 * (largo + ancho)\n    costo <- perimetro * precio\n    Escribir costo\nFinAlgoritmo",
+                    "ayuda": "Primero el perímetro, después el costo. Escribe el número sin puntos ni espacios.",
+                },
+                answer_key={"salida": "100000"},
+            ),
+            ExerciseTemplate(
+                title="Casos de prueba de la cerca",
+                description="Calcular la respuesta esperada antes de ejecutar.",
+                instructions=(
+                    "Completa la respuesta que **debe** dar el algoritmo de la cerca en cada caso. Calcúlala a mano: perímetro por precio.\n"
+                    "\n"
+                    "Escribe los números sin puntos ni espacios."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["costo esperado"],
+                    "filas": [
+                        {
+                            "etiqueta": "largo 10, ancho 5, precio 3000",
+                            "fijas": ["90000"],
+                        },
+                        {"etiqueta": "largo 3, ancho 2, precio 1000"},
+                        {"etiqueta": "largo 6, ancho 6, precio 500"},
+                        {"etiqueta": "largo 9, ancho 0, precio 2000"},
+                    ],
+                    "ayuda": "El perímetro es 2 * (largo + ancho).",
+                },
+                answer_key={
+                    "columnas": ["costo esperado"],
+                    "etiquetas_filas": [
+                        "largo 10, ancho 5, precio 3000",
+                        "largo 3, ancho 2, precio 1000",
+                        "largo 6, ancho 6, precio 500",
+                        "largo 9, ancho 0, precio 2000",
+                    ],
+                    "celdas": [["90000"], ["10000"], ["12000"], ["36000"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Traza de la suma hasta n",
+                description="Seguir el acumulador vuelta a vuelta.",
+                instructions="Traza el algoritmo de la suma con `n = 5`. Anota `i` y `suma` **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaHastaN\n    Leer n\n    suma <- 0\n    i <- 1\n    Mientras i <= n Hacer\n        suma <- suma + i\n        i <- i + 1\n    FinMientras\n    Escribir suma\nFinAlgoritmo",
+                    "columnas": ["i", "suma"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["1", "0"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                        {"etiqueta": "Fin de la vuelta 5"},
+                    ],
+                },
+                answer_key={
+                    "columnas": ["i", "suma"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                        "Fin de la vuelta 5",
+                    ],
+                    "celdas": [
+                        ["1", "0"],
+                        ["2", "1"],
+                        ["3", "3"],
+                        ["4", "6"],
+                        ["5", "10"],
+                        ["6", "15"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la suma",
+                description="Recorrer el diagrama a mano y decir qué escribe.",
+                instructions="Recorre el diagrama de la suma con `n = 6` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "suma_hasta_n",
+                        "ancho": 720,
+                        "alto": 600,
+                        "titulo": "Diagrama de flujo: suma de 1 hasta n",
+                        "descripcion": "Inicio. Leer n. Proceso: suma toma 0, i toma 1. Decisión: ¿i es menor o igual que n? Si es sí: suma toma suma más i, i toma i más 1, y el flujo vuelve a la decisión. Si es no: Escribir suma. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 300,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "suma <- 0\ni <- 1",
+                                "x": 300,
+                                "y": 200,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿i <= n?",
+                                "x": 300,
+                                "y": 320,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "suma <- suma + i\ni <- i + 1",
+                                "x": 300,
+                                "y": 440,
+                                "w": 220,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir suma",
+                                "x": 570,
+                                "y": 480,
+                                "w": 180,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 560},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [310, 385],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[570, 320]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [420, 310],
+                            },
+                            {
+                                "de": "proc",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[300, 500], [110, 500], [110, 255]],
+                                "llega": [296, 255],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[300, 255]],
+                    },
+                    "valores": {"n": 6},
+                    "ayuda": "Sales por No cuando i vale 7.",
+                },
+                answer_key={"salida": "21"},
+            ),
+            ExerciseTemplate(
+                title="Caso borde: n igual a 0",
+                description="Predecir qué pasa cuando el bucle no da ninguna vuelta.",
+                instructions="En el algoritmo de la suma, ¿qué escribe con `n = 0`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaHastaN\n    n <- 0\n    suma <- 0\n    i <- 1\n    Mientras i <= n Hacer\n        suma <- suma + i\n        i <- i + 1\n    FinMientras\n    Escribir suma\nFinAlgoritmo",
+                    "ayuda": "Evalúa la condición del Mientras antes de la primera vuelta.",
+                },
+                answer_key={"salida": "0"},
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Variables, tipos y expresiones",
         description=(
-            "La flecha que guarda un valor, copiar sin enlazar, los tipos basicos y como se evalua una expresion."
+            "La flecha que guarda un valor, copiar sin enlazar, los tipos básicos, el orden de las operaciones y la división entera con DIV y MOD."
         ),
         content=(
-            "# Variables, tipos y expresiones\n"
+            "## Una caja con nombre\n"
             "\n"
-            "Una variable es una **caja con nombre** donde se guarda un valor. Esta leccion trata de las tres cosas que se hacen con ellas: darles un valor, cambiarlo y combinarlas en expresiones. Es corta de leer y larga de entender, porque aqui vive el malentendido que mas cuesta quitar despues.\n"
+            "Una **variable** es una caja con nombre donde se guarda un valor. Con las variables se\n"
+            "hacen tres cosas: darles un valor, cambiarlo y combinarlas en **expresiones**. La\n"
+            "lección es corta de leer y larga de entender, porque aquí vive el malentendido que más\n"
+            "cuesta quitar después: confundir guardar con comparar.\n"
+            "\n"
+            "Al nombrar una variable seguimos tres reglas:\n"
+            "\n"
+            "- Empieza con una letra y no lleva espacios: `precio_total`, no `precio total`.\n"
+            "- Usa solo letras, números y guion bajo, sin tildes ni eñes: `anio`, no `año`. Así el\n"
+            "  nombre se puede llevar a cualquier lenguaje sin cambiarlo.\n"
+            "- Dice qué guarda: `area` se entiende; `x2` obliga a adivinar.\n"
             "\n"
             "## La flecha no es un igual\n"
             "\n"
-            "`<-` guarda un valor en una variable. Se lee de derecha a izquierda: **primero se calcula lo de la derecha, y el resultado se mete en la caja de la izquierda**.\n"
+            "`<-` guarda un valor en una variable. Se lee de derecha a izquierda: **primero se calcula\n"
+            "lo de la derecha, y el resultado se guarda en la caja de la izquierda**.\n"
             "\n"
             "```\n"
             "Algoritmo Cajas\n"
-            '    edad <- 30                       // la caja "edad" guarda 30\n'
-            "    edad <- 31                       // ahora guarda 31; el 30 se perdio\n"
-            "    Escribir edad                    // 31\n"
+            "    edad <- 30                       // la caja edad guarda 30\n"
+            "    edad <- 31                       // ahora guarda 31; el 30 se perdió\n"
+            "    Escribir edad\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "En matematicas `x = x + 1` no tiene solucion. En un algoritmo, `x <- x + 1` es normal y se lee asi: *coge lo que hay en `x`, sumale 1, y guarda el resultado otra vez en `x`*.\n"
+            "En matemáticas, `x = x + 1` no tiene solución. En un algoritmo, `x <- x + 1` es normal y\n"
+            "se lee así: *toma lo que hay en `x`, súmale 1 y guarda el resultado otra vez en `x`*.\n"
             "\n"
             "```\n"
             "Algoritmo Suma\n"
             "    x <- 5\n"
-            "    x <- x + 1                       // derecha: 5 + 1 = 6. Izquierda: x pasa a valer 6\n"
-            "    Escribir x                       // 6\n"
+            "    x <- x + 1                       // derecha: 5 + 1 = 6; izquierda: x pasa a valer 6\n"
+            "    Escribir x\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
             "Una variable guarda **un solo valor a la vez**. Asignarle otro borra el anterior sin avisar.\n"
             "\n"
+            "**Práctica 1 · Reasignar una variable.** Que queda en la caja despues de dos asignaciones.\n"
+            "\n"
+            "**Práctica 2 · La caja que se actualiza sola.** Seguir x <- x + n varias veces.\n"
+            "\n"
             "## Copiar no es enlazar\n"
             "\n"
-            "Cuando se asigna una variable a otra se copia **el valor del momento**, no la variable:\n"
+            "Cuando se asigna una variable a otra, se copia **el valor de ese momento**, no la\n"
+            "variable:\n"
             "\n"
             "```\n"
             "Algoritmo Copia\n"
             "    a <- 10\n"
-            "    b <- a                           // b guarda 10 (una copia del valor de a)\n"
+            "    b <- a                           // b guarda 10, una copia del valor de a\n"
             "    a <- 99                          // a cambia...\n"
-            "    Escribir a                       // 99\n"
-            "    Escribir b                       // 10: b NO se entero\n"
+            "    Escribir a\n"
+            "    Escribir b                       // ...y b no se entera\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            '`b <- a` no deja a `b` "conectada" a `a`. Es el error que mas veces aparece en una traza mal hecha: cambiar una variable y cambiar tambien, sin querer, todas las que se copiaron de ella.\n'
+            "`b <- a` no deja a `b` conectada con `a`. Es el error que más aparece en una traza mal\n"
+            "hecha: cambiar una variable y, sin querer, cambiar también las que se copiaron de ella.\n"
             "\n"
-            "Por ahora las cajas guardan numeros, textos y valores logicos, y para ellos vale esto; en la lección Arreglos y recorridos veremos arreglos. En Python las listas se comportan distinto, y lo veras en la leccion de listas de Track 1.\n"
+            "Esto vale para números, textos y valores lógicos. Los arreglos, que verás más adelante\n"
+            "en la ruta, tienen sus propias reglas.\n"
             "\n"
-            "## Tipos: numeros, texto y verdad\n"
+            "**Práctica 3 · Copiar no es enlazar.** Que pasa con la copia cuando cambia el original.\n"
             "\n"
-            "El tipo dice **que se puede hacer** con un valor.\n"
+            "**Práctica 4 · Dos variables a la vez.** Traza con dos cajas que se cruzan.\n"
+            "\n"
+            "## Intercambiar dos variables\n"
+            "\n"
+            "Un problema clásico: `a` vale 3, `b` vale 8 y se quiere que terminen al revés. La\n"
+            "primera idea falla:\n"
+            "\n"
+            "```\n"
+            "Algoritmo IntercambioMalo\n"
+            "    a <- 3\n"
+            "    b <- 8\n"
+            "    a <- b                           // a vale 8... y el 3 se perdió\n"
+            "    b <- a                           // b copia el 8 que ya tiene a\n"
+            "    Escribir a\n"
+            "    Escribir b\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La primera asignación borra el 3 antes de que nadie lo guarde. La solución es una\n"
+            "**variable auxiliar** que lo guarde mientras tanto, como cuando se cambia el contenido de\n"
+            "dos vasos usando un tercero vacío:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Intercambio\n"
+            "    Leer a, b\n"
+            "    aux <- a\n"
+            "    a <- b\n"
+            "    b <- aux\n"
+            "    Escribir a\n"
+            "    Escribir b\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "| Después de | a | b | aux |\n"
+            "|---|---|---|---|\n"
+            "| Leer a, b | 3 | 8 | - |\n"
+            "| aux <- a | 3 | 8 | 3 |\n"
+            "| a <- b | 8 | 8 | 3 |\n"
+            "| b <- aux | 8 | 3 | 3 |\n"
+            "\n"
+            "En el diagrama, las tres asignaciones van en un solo rectángulo porque son acciones\n"
+            "seguidas, sin preguntas en medio. Se ejecutan de arriba abajo, en ese orden.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "intercambio", "ancho": 520, "alto": 440, "titulo": "Diagrama de flujo: intercambiar dos variables", "descripcion": "Inicio. Leer a y b. Proceso: aux toma a, a toma b, b toma aux. Escribir a y b. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 260, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer a, b", "x": 260, "y": 115}, "proc": {"forma": "proceso", "texto": "aux <- a\\na <- b\\nb <- aux", "x": 260, "y": 215, "h": 96}, "esc": {"forma": "salida", "texto": "Escribir a\\nEscribir b", "x": 260, "y": 320, "h": 64}, "fin": {"forma": "fin", "texto": "Fin", "x": 260, "y": 400}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "proc"}, {"de": "proc", "a": "esc"}, {"de": "esc", "a": "fin"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 5 · Intercambio con variable auxiliar.** Seguir el intercambio línea a línea.\n"
+            "\n"
+            "**Práctica 6 · El intercambio que falla.** Reconocer por qué dos asignaciones no bastan.\n"
+            "\n"
+            "**Práctica 7 · Sigue el diagrama del intercambio.** Recorrer el diagrama a mano y decir qué escribe.\n"
+            "\n"
+            "## Tipos: números, texto y verdad\n"
+            "\n"
+            "El **tipo** de un valor dice qué se puede hacer con él:\n"
             "\n"
             "```\n"
             "Algoritmo Tipos\n"
-            "    cantidad <- 3                    // numero entero\n"
-            "    precio <- 2.50                   // numero con decimales\n"
+            "    cantidad <- 3                    // número entero\n"
+            "    precio <- 2.50                   // número real (con decimales)\n"
             '    nombre <- "Ana"                  // texto: siempre entre comillas\n'
-            "    es_socio <- Verdadero            // logico: solo Verdadero o Falso\n"
-            "    Escribir cantidad * precio       // 7.5: numeros, se multiplican\n"
-            '    Escribir "Hola " + nombre        // Hola Ana: textos, se pegan\n'
+            "    es_socio <- Verdadero            // lógico: solo Verdadero o Falso\n"
+            "    Escribir cantidad * precio       // números: se multiplican\n"
+            '    Escribir "Hola " + nombre        // textos: se pegan\n'
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            'El `+` hace dos cosas distintas segun el tipo: con numeros **suma** y con textos **pega** uno detras de otro. Por eso `"3" + "4"` da `"34"` y no `7`: eso no son numeros, son dos textos que parecen numeros.\n'
+            "El `+` hace dos cosas distintas según el tipo: con números **suma** y con textos **pega**\n"
+            'uno detrás del otro. Por eso `"3" + "4"` da `"34"` y no `7`: no son números, son dos\n'
+            "textos que parecen números.\n"
+            "\n"
+            "```\n"
+            "Algoritmo TextosQueParecenNumeros\n"
+            "    Escribir 3 + 4\n"
+            '    Escribir "3" + "4"\n'
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 8 · Números o textos.** Distinguir la suma del pegado.\n"
             "\n"
             "## Expresiones y el orden de las operaciones\n"
             "\n"
-            "Una expresion es una cuenta que produce un valor. Se evalua con las reglas de siempre: primero lo que esta entre parentesis, despues `*` y `/`, y al final `+` y `-`.\n"
+            "Una **expresión** es una cuenta que produce un valor. Se evalúa con las reglas de\n"
+            "siempre: primero lo que está entre paréntesis, después `*` y `/`, y al final `+` y `-`.\n"
+            "Las operaciones del mismo nivel se hacen de izquierda a derecha.\n"
             "\n"
             "```\n"
             "Algoritmo Cuentas\n"
-            "    Escribir 2 + 3 * 4               // 14: primero 3*4, despues +2\n"
-            "    Escribir (2 + 3) * 4             // 20: los parentesis mandan\n"
-            "    Escribir 10 / 4                  // 2.5\n"
-            "    Escribir 7 - 2 - 1               // 4: de izquierda a derecha\n"
+            "    Escribir 2 + 3 * 4               // primero 3 * 4, después + 2\n"
+            "    Escribir (2 + 3) * 4             // los paréntesis mandan\n"
+            "    Escribir 10 / 4\n"
+            "    Escribir 7 - 2 - 1               // (7 - 2) - 1\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Dos operaciones mas trabajan solo con enteros. `a DIV b` es el **cociente entero**: el resultado de la division sin decimales. `a MOD b` es el **resto**. Van juntas porque `a = b * (a DIV b) + (a MOD b)`:\n"
-            "\n"
-            "```\n"
-            "Algoritmo Division\n"
-            "    Escribir 17 DIV 5                // 3: el 5 cabe 3 veces en 17\n"
-            "    Escribir 17 MOD 5                // 2: y sobran 2, porque 17 = 5 * 3 + 2\n"
-            "    Escribir 8 MOD 2                 // 0: resto 0 quiere decir que 8 es par\n"
-            "FinAlgoritmo\n"
-            "```\n"
-            "\n"
-            "Cuando una expresion lleva variables, se sustituye cada una por su valor **actual** y se calcula:\n"
+            "Cuando una expresión lleva variables, cada una se sustituye por su valor **actual**:\n"
             "\n"
             "```\n"
             "Algoritmo ConVariables\n"
             "    base <- 10\n"
             "    altura <- 4\n"
             "    area <- base * altura / 2        // 10 * 4 = 40, y 40 / 2 = 20\n"
-            "    Escribir area                    // 20\n"
+            "    Escribir area\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
+            "**Práctica 9 · El orden de las operaciones.** Parentesis, multiplicacion y suma en una expresion.\n"
+            "\n"
+            "## División entera y resto: DIV y MOD\n"
+            "\n"
+            "Dos operaciones trabajan solo con enteros. `a DIV b` es el **cociente entero**: la\n"
+            "división sin decimales. `a MOD b` es el **resto**. Van juntas porque, para enteros\n"
+            "`a ≥ 0` y `b > 0`, siempre se cumple\n"
+            "\n"
+            "`a = b * (a DIV b) + (a MOD b)`, con `0 ≤ a MOD b < b`.\n"
+            "\n"
+            "En esta ruta las usamos solo con enteros no negativos: con negativos, cada lenguaje las\n"
+            "define a su manera.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Division\n"
+            "    Escribir 17 DIV 5                // el 5 cabe 3 veces en 17\n"
+            "    Escribir 17 MOD 5                // y sobran 2: 17 = 5 * 3 + 2\n"
+            "    Escribir 8 MOD 2                 // resto 0: 8 es par\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Tres usos que vas a ver muchas veces:\n"
+            "\n"
+            "- **Par o impar:** `n MOD 2` vale 0 si `n` es par y 1 si es impar.\n"
+            "- **Última cifra:** `n MOD 10` es la cifra de las unidades, y `n DIV 10` es el número\n"
+            "  sin esa cifra. Con 347: `347 MOD 10 = 7` y `347 DIV 10 = 34`.\n"
+            "- **Cambiar de unidad:** `total DIV 60` son los minutos completos que caben en `total`\n"
+            "  segundos, y `total MOD 60` los segundos que sobran.\n"
+            "\n"
+            "**Práctica 10 · Cociente y resto.** Calcular DIV y MOD.\n"
+            "\n"
+            "## Separar las cifras de un número\n"
+            "\n"
+            "Con `DIV` y `MOD` se separan las cifras de un número de tres cifras. Con `n = 472`:\n"
+            "\n"
+            "- centenas: `472 DIV 100 = 4`;\n"
+            "- decenas: `472 DIV 10 = 47`, y `47 MOD 10 = 7`;\n"
+            "- unidades: `472 MOD 10 = 2`.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaDeCifras\n"
+            "    Leer n                           // un entero de tres cifras\n"
+            "    c <- n DIV 100                   // centenas\n"
+            "    d <- (n DIV 10) MOD 10           // decenas\n"
+            "    u <- n MOD 10                    // unidades\n"
+            "    suma <- c + d + u\n"
+            "    Escribir suma\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La suma de las cifras de 472 es 4 + 7 + 2 = 13. El diagrama hace las cuatro cuentas en un solo proceso:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "suma_de_cifras", "ancho": 560, "alto": 480, "titulo": "Diagrama de flujo: suma de las cifras de un número de tres cifras", "descripcion": "Inicio. Leer n. Proceso: c toma n DIV 100, d toma n DIV 10 MOD 10, u toma n MOD 10, suma toma c más d más u. Escribir suma. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 280, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 280, "y": 115}, "proc": {"forma": "proceso", "texto": "c <- n DIV 100\\nd <- (n DIV 10) MOD 10\\nu <- n MOD 10\\nsuma <- c + d + u", "x": 280, "y": 235, "w": 260, "h": 124}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 280, "y": 360}, "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 440}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "proc"}, {"de": "proc", "a": "esc"}, {"de": "esc", "a": "fin"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 11 · Sigue el diagrama de las cifras.** Recorrer el diagrama de la suma de cifras.\n"
+            "\n"
+            "## De segundos a horas, minutos y segundos\n"
+            "\n"
+            "Un cronómetro marca `total` segundos y se quiere mostrar en horas, minutos y segundos.\n"
+            "Una hora tiene 3600 segundos y un minuto, 60:\n"
+            "\n"
+            "```\n"
+            "Algoritmo SegundosAHoras\n"
+            "    Leer total                       // segundos\n"
+            "    horas <- total DIV 3600\n"
+            "    resto <- total MOD 3600\n"
+            "    minutos <- resto DIV 60\n"
+            "    segundos <- resto MOD 60\n"
+            "    Escribir horas\n"
+            "    Escribir minutos\n"
+            "    Escribir segundos\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con 3725 segundos: caben 3725 DIV 3600 = 1 hora y sobran 3725 MOD 3600 = 125 segundos;\n"
+            "en esos 125 caben 125 DIV 60 = 2 minutos y sobran 125 MOD 60 = 5 segundos. Comprobación:\n"
+            "1 × 3600 + 2 × 60 + 5 = 3725.\n"
+            "\n"
+            "**Práctica 12 · Segundos a horas, minutos y segundos.** Usar DIV y MOD para cambiar de unidad.\n"
+            "\n"
             "## Comparaciones: expresiones que valen Verdadero o Falso\n"
             "\n"
-            "Comparar tambien es una expresion; lo que produce es un valor logico.\n"
+            "Comparar también es una expresión, y lo que produce es un valor lógico. Los operadores\n"
+            "son `=`, `<>` (distinto), `<`, `>`, `<=` y `>=`.\n"
             "\n"
             "```\n"
             "Algoritmo Comparar\n"
             "    edad <- 20\n"
-            "    Escribir edad > 18               // Verdadero\n"
-            '    Escribir edad = 20               // Verdadero: "=" aqui PREGUNTA si son iguales\n'
-            "    Escribir edad < 18               // Falso\n"
+            "    Escribir edad > 18\n"
+            "    Escribir edad = 20               // aquí = PREGUNTA si son iguales\n"
+            "    Escribir edad < 18\n"
             "    mayor <- edad >= 18              // el resultado se puede guardar\n"
-            "    Escribir mayor                   // Verdadero\n"
+            "    Escribir mayor\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Ojo a la diferencia: `<-` **guarda**, y `=` **pregunta**. `edad <- 20` cambia la caja; `edad = 20` no cambia nada, solo responde Verdadero o Falso. Son las dos mitades de esta leccion y se confunden todo el tiempo.\n"
+            "Fíjate en la diferencia: `<-` **guarda** y `=` **pregunta**. `edad <- 20` cambia la\n"
+            "caja; `edad = 20` no cambia nada, solo responde Verdadero o Falso. Son las dos mitades de\n"
+            "esta lección y se confunden todo el tiempo. En un diagrama, la pregunta va en un rombo y\n"
+            "la asignación en un rectángulo.\n"
+            "\n"
+            "**Práctica 13 · Guardar o preguntar.** La diferencia entre <- y =.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Leer `<-` como una igualdad matematica.** `x <- x + 1` parece imposible y es lo mas normal del mundo: calcula la derecha y guarda a la izquierda.\n"
-            "- **Creer que `b <- a` las deja enlazadas.** Se copia el valor de ese instante. Si `a` cambia despues, `b` se queda como estaba.\n"
-            '- **Sumar textos esperando numeros.** `"3" + "4"` da `"34"`. Las comillas cambian el tipo y con el, lo que hace el `+`.\n'
-            "- **Olvidar los parentesis.** `2 + 3 * 4` es 14, no 20. Si quieres sumar primero, escribelo: `(2 + 3) * 4`.\n"
-            "- **Confundir `<-` con `=`.** Uno guarda y el otro pregunta. Una traza entera se tuerce por esto.\n"
+            "- **Leer `<-` como una igualdad matemática.** `x <- x + 1` calcula la derecha y guarda a\n"
+            "  la izquierda.\n"
+            "- **Creer que `b <- a` las deja enlazadas.** Se copia el valor de ese instante.\n"
+            "- **Intercambiar sin auxiliar.** `a <- b` seguido de `b <- a` deja las dos iguales.\n"
+            '- **Sumar textos esperando números.** `"3" + "4"` da `"34"`.\n'
+            "- **Olvidar los paréntesis.** `2 + 3 * 4` es 14, no 20.\n"
+            "- **Confundir `DIV` con `/`.** `17 / 5` es 3.4; `17 DIV 5` es 3.\n"
+            "- **Confundir `<-` con `=`.** Uno guarda y el otro pregunta.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Variable**: una caja con nombre que guarda **un** valor; asignarle otro borra el anterior.\n"
-            "- **`<-`**: calcula la derecha y guarda en la izquierda; `x <- x + 1` es legitimo.\n"
-            "- **Copiar**: `b <- a` copia el valor del momento, no enlaza las cajas.\n"
-            "- **Tipos**: numero, texto (entre comillas) y logico (Verdadero/Falso); el `+` suma o pega segun el tipo.\n"
-            "- **Expresiones**: parentesis, luego `*` y `/`, luego `+` y `-`; las variables se sustituyen por su valor actual.\n"
+            "- **Variable:** una caja con nombre que guarda **un** valor; asignarle otro borra el\n"
+            "  anterior.\n"
+            "- **`<-`:** calcula la derecha y guarda en la izquierda.\n"
+            "- **Copiar:** `b <- a` copia el valor del momento; para intercambiar hace falta una\n"
+            "  variable auxiliar.\n"
+            "- **Tipos:** número, texto (entre comillas) y lógico; el `+` suma o pega según el tipo.\n"
+            "- **Expresiones:** paréntesis, luego `*` y `/`, luego `+` y `-`.\n"
+            "- **`DIV` y `MOD`:** cociente y resto; `a = b * (a DIV b) + (a MOD b)`. Sirven para\n"
+            "  cifras, paridad y cambios de unidad.\n"
             "- **`=`** pregunta si dos valores son iguales y produce Verdadero o Falso.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, `<-` se escribe `=`, `DIV` se escribe `//` y `MOD` se escribe `%`. La\n"
+            "comparación de igualdad es `==`:\n"
+            "\n"
+            "```python\n"
+            "a, b = 3, 8\n"
+            "aux = a\n"
+            "a = b\n"
+            "b = aux\n"
+            "print(a, b)\n"
+            "print(472 // 100, (472 // 10) % 10, 472 % 10)\n"
+            "print(3725 // 3600, (3725 % 3600) // 60, 3725 % 60)\n"
+            "```\n"
+            "\n"
+            "Escribe `8 3`, `4 7 2` y `1 2 5`. Python también permite intercambiar en una sola línea\n"
+            "con `a, b = b, a`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-9,
+        order=-35,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Qué es un algoritmo",
-        ],
+        estimated_duration=65,
+        prerequisites_titles=["Fundamentos · Resolver problemas antes de escribir"],
         exercises=[
             ExerciseTemplate(
                 title="Reasignar una variable",
                 description="Que queda en la caja despues de dos asignaciones.",
-                instructions=(
-                    "Sigue el algoritmo y escribe la salida. Recuerda que una variable guarda **un solo valor**: el ultimo que se le asigno."
-                ),
+                instructions="Sigue el algoritmo y escribe la salida. Recuerda que una variable guarda **un solo valor**: el ultimo que se le asigno.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -471,65 +1434,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "ayuda": "Escribe el texto sin comillas.",
                 },
                 answer_key={"salida": "azul"},
-            ),
-            ExerciseTemplate(
-                title="Guardar o preguntar",
-                description="La diferencia entre <- y =.",
-                instructions=(
-                    "¿Que hace exactamente la linea `edad = 18` dentro de un algoritmo?"
-                ),
-                starter_code="",
-                difficulty="easy",
-                points=10,
-                exercise_type="mcq",
-                spec={
-                    "pregunta": "¿Que hace `edad = 18`?",
-                    "opciones": [
-                        "Guarda 18 dentro de edad.",
-                        "Pregunta si edad vale 18, y produce Verdadero o Falso.",
-                        "Borra el valor de edad.",
-                        "Crea una variable nueva llamada 18.",
-                    ],
-                },
-                answer_key={
-                    "correcta": 1,
-                    "motivo": "Correcto: `=` pregunta y `<-` guarda.",
-                    "pista": "¿Cual de los dos simbolos cambia el valor de la caja?",
-                },
-            ),
-            ExerciseTemplate(
-                title="Copiar no es enlazar",
-                description="Que pasa con la copia cuando cambia el original.",
-                instructions=(
-                    "Sigue el algoritmo con cuidado. `b` recibe una **copia** del valor que tenia `a` en ese momento.\n"
-                    "\n"
-                    "Escribe las dos lineas de salida."
-                ),
-                starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="predict_output",
-                spec={
-                    "pseudocodigo": "Algoritmo Copia\n    a <- 10\n    b <- a\n    a <- 99\n    Escribir a\n    Escribir b\nFinAlgoritmo"
-                },
-                answer_key={"salida": "99\n10"},
-            ),
-            ExerciseTemplate(
-                title="El orden de las operaciones",
-                description="Parentesis, multiplicacion y suma en una expresion.",
-                instructions=(
-                    "Calcula las tres expresiones y escribe las tres lineas de salida.\n"
-                    "\n"
-                    "Primero los parentesis, despues `*` y `/`, y al final `+` y `-`."
-                ),
-                starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="predict_output",
-                spec={
-                    "pseudocodigo": "Algoritmo Cuentas\n    Escribir 2 + 3 * 4\n    Escribir (2 + 3) * 4\n    Escribir 10 - 2 * 3\nFinAlgoritmo"
-                },
-                answer_key={"salida": "14\n20\n4"},
             ),
             ExerciseTemplate(
                 title="La caja que se actualiza sola",
@@ -564,6 +1468,23 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                     "celdas": [["2"], ["5"], ["10"], ["6"]],
                 },
+            ),
+            ExerciseTemplate(
+                title="Copiar no es enlazar",
+                description="Que pasa con la copia cuando cambia el original.",
+                instructions=(
+                    "Sigue el algoritmo con cuidado. `b` recibe una **copia** del valor que tenia `a` en ese momento.\n"
+                    "\n"
+                    "Escribe las dos lineas de salida."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Copia\n    a <- 10\n    b <- a\n    a <- 99\n    Escribir a\n    Escribir b\nFinAlgoritmo"
+                },
+                answer_key={"salida": "99\n10"},
             ),
             ExerciseTemplate(
                 title="Dos variables a la vez",
@@ -607,27 +1528,302 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                 },
             ),
+            ExerciseTemplate(
+                title="Intercambio con variable auxiliar",
+                description="Seguir el intercambio línea a línea.",
+                instructions=(
+                    "Completa la tabla con el valor de `a`, `b` y `aux` **después** de cada línea.\n"
+                    "\n"
+                    "Usa «-» para una variable que todavía no tiene valor."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Intercambio\n    a <- 15\n    b <- 4\n    aux <- a\n    a <- b\n    b <- aux\nFinAlgoritmo",
+                    "columnas": ["a", "b", "aux"],
+                    "filas": [
+                        {"etiqueta": "a <- 15", "fijas": ["15", "-", "-"]},
+                        {"etiqueta": "b <- 4"},
+                        {"etiqueta": "aux <- a"},
+                        {"etiqueta": "a <- b"},
+                        {"etiqueta": "b <- aux"},
+                    ],
+                    "ayuda": "La primera fila ya está puesta como ejemplo.",
+                },
+                answer_key={
+                    "columnas": ["a", "b", "aux"],
+                    "etiquetas_filas": [
+                        "a <- 15",
+                        "b <- 4",
+                        "aux <- a",
+                        "a <- b",
+                        "b <- aux",
+                    ],
+                    "celdas": [
+                        ["15", "-", "-"],
+                        ["15", "4", "-"],
+                        ["15", "4", "15"],
+                        ["4", "4", "15"],
+                        ["4", "15", "15"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="El intercambio que falla",
+                description="Reconocer por qué dos asignaciones no bastan.",
+                instructions="Un estudiante escribe `a <- b` y después `b <- a` para intercambiar `a` y `b`. ¿Qué pasa?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué pasa con a <- b seguido de b <- a?",
+                    "opciones": [
+                        "Las dos variables quedan intercambiadas.",
+                        "Las dos variables quedan con el valor que tenía b.",
+                        "Las dos variables quedan con el valor que tenía a.",
+                        "El algoritmo no se puede ejecutar.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: a <- b borra el valor de a, y b <- a copia ese mismo valor de vuelta.",
+                    "pista": "Después de a <- b, ¿dónde quedó el valor original de a?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del intercambio",
+                description="Recorrer el diagrama a mano y decir qué escribe.",
+                instructions="Recorre el diagrama con `a = 7` y `b = 2`, y escribe las dos líneas que aparecen en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "intercambio",
+                        "ancho": 520,
+                        "alto": 440,
+                        "titulo": "Diagrama de flujo: intercambiar dos variables",
+                        "descripcion": "Inicio. Leer a y b. Proceso: aux toma a, a toma b, b toma aux. Escribir a y b. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 260,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer a, b",
+                                "x": 260,
+                                "y": 115,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "aux <- a\na <- b\nb <- aux",
+                                "x": 260,
+                                "y": 215,
+                                "h": 96,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir a\nEscribir b",
+                                "x": 260,
+                                "y": 320,
+                                "h": 64,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 260, "y": 400},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "proc"},
+                            {"de": "proc", "a": "esc"},
+                            {"de": "esc", "a": "fin"},
+                        ],
+                    },
+                    "valores": {"a": 7, "b": 2},
+                    "ayuda": "Escribir a, b escribe primero a y después b, cada uno en su línea.",
+                },
+                answer_key={"salida": "2\n7"},
+            ),
+            ExerciseTemplate(
+                title="Números o textos",
+                description="Distinguir la suma del pegado.",
+                instructions="Sigue el algoritmo y escribe las tres líneas de salida. Escribe los textos sin comillas.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Pegar\n    a <- "12"\n    b <- "5"\n    Escribir a + b\n    Escribir 12 + 5\n    Escribir "Total: " + a\nFinAlgoritmo'
+                },
+                answer_key={"salida": "125\n17\nTotal: 12"},
+            ),
+            ExerciseTemplate(
+                title="El orden de las operaciones",
+                description="Parentesis, multiplicacion y suma en una expresion.",
+                instructions=(
+                    "Calcula las tres expresiones y escribe las tres lineas de salida.\n"
+                    "\n"
+                    "Primero los parentesis, despues `*` y `/`, y al final `+` y `-`."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Cuentas\n    Escribir 2 + 3 * 4\n    Escribir (2 + 3) * 4\n    Escribir 10 - 2 * 3\nFinAlgoritmo"
+                },
+                answer_key={"salida": "14\n20\n4"},
+            ),
+            ExerciseTemplate(
+                title="Cociente y resto",
+                description="Calcular DIV y MOD.",
+                instructions="Sigue el algoritmo y escribe las cuatro líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo DivMod\n    Escribir 23 DIV 4\n    Escribir 23 MOD 4\n    Escribir 347 MOD 10\n    Escribir 347 DIV 10\nFinAlgoritmo",
+                    "ayuda": "Comprueba: 23 = 4 * cociente + resto.",
+                },
+                answer_key={"salida": "5\n3\n7\n34"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de las cifras",
+                description="Recorrer el diagrama de la suma de cifras.",
+                instructions="Recorre el diagrama con `n = 805` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "suma_de_cifras",
+                        "ancho": 560,
+                        "alto": 480,
+                        "titulo": "Diagrama de flujo: suma de las cifras de un número de tres cifras",
+                        "descripcion": "Inicio. Leer n. Proceso: c toma n DIV 100, d toma n DIV 10 MOD 10, u toma n MOD 10, suma toma c más d más u. Escribir suma. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 280,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 280,
+                                "y": 115,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "c <- n DIV 100\nd <- (n DIV 10) MOD 10\nu <- n MOD 10\nsuma <- c + d + u",
+                                "x": 280,
+                                "y": 235,
+                                "w": 260,
+                                "h": 124,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir suma",
+                                "x": 280,
+                                "y": 360,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 440},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "proc"},
+                            {"de": "proc", "a": "esc"},
+                            {"de": "esc", "a": "fin"},
+                        ],
+                    },
+                    "valores": {"n": 805},
+                    "ayuda": "Calcula c, d y u por separado y súmalos.",
+                },
+                answer_key={"salida": "13"},
+            ),
+            ExerciseTemplate(
+                title="Segundos a horas, minutos y segundos",
+                description="Usar DIV y MOD para cambiar de unidad.",
+                instructions="Traza el algoritmo con `total = 7384`. Anota el valor de cada variable **después** de su línea.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo SegundosAHoras\n    Leer total                       // segundos\n    horas <- total DIV 3600\n    resto <- total MOD 3600\n    minutos <- resto DIV 60\n    segundos <- resto MOD 60\n    Escribir horas\n    Escribir minutos\n    Escribir segundos\nFinAlgoritmo",
+                    "columnas": ["valor"],
+                    "filas": [
+                        {"etiqueta": "horas"},
+                        {"etiqueta": "resto"},
+                        {"etiqueta": "minutos"},
+                        {"etiqueta": "segundos"},
+                    ],
+                    "ayuda": "Una hora tiene 3600 segundos.",
+                },
+                answer_key={
+                    "columnas": ["valor"],
+                    "etiquetas_filas": ["horas", "resto", "minutos", "segundos"],
+                    "celdas": [["2"], ["184"], ["3"], ["4"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Guardar o preguntar",
+                description="La diferencia entre <- y =.",
+                instructions="¿Que hace exactamente la linea `edad = 18` dentro de un algoritmo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Que hace `edad = 18`?",
+                    "opciones": [
+                        "Guarda 18 dentro de edad.",
+                        "Pregunta si edad vale 18, y produce Verdadero o Falso.",
+                        "Borra el valor de edad.",
+                        "Crea una variable nueva llamada 18.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: `=` pregunta y `<-` guarda.",
+                    "pista": "¿Cual de los dos simbolos cambia el valor de la caja?",
+                },
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Traza de ejecución",
         description=(
-            "La habilidad central del track: seguir un algoritmo a mano, con condicionales y bucles, y saber por que termina."
+            "La habilidad central de la ruta: seguir un algoritmo a mano, con condicionales y bucles, y usar la traza para encontrar errores."
         ),
         content=(
-            "# Traza de ejecucion\n"
+            "## Qué es trazar\n"
             "\n"
-            "Trazar es seguir un algoritmo a mano, linea por linea, anotando cuanto vale cada variable en cada momento. Es **la habilidad central de este track** y la que separa entender un programa de mirarlo.\n"
+            "**Trazar** es seguir un algoritmo a mano, línea por línea, anotando cuánto vale cada\n"
+            "variable en cada momento. Es la habilidad central de esta ruta: la que separa entender un\n"
+            "algoritmo de solo mirarlo.\n"
             "\n"
-            "## Por que se traza\n"
+            "Cuando un algoritmo no hace lo que esperabas hay dos caminos. Uno es cambiar cosas a ver\n"
+            "si por casualidad funciona. El otro es trazar: tomar un ejemplo pequeño, seguir el\n"
+            "algoritmo a mano y comparar lo que pasa con lo que creías que pasaba. Donde dejan de\n"
+            "coincidir está el error.\n"
             "\n"
-            "Cuando un programa no hace lo que esperabas hay dos caminos. Uno es cambiar cosas a ver si suena la flauta. El otro es trazar: coger un ejemplo pequeño, seguir el algoritmo a mano y comparar lo que pasa con lo que creias que pasaba. En el punto donde dejan de coincidir esta el error.\n"
-            "\n"
-            "La traza no necesita ordenador. Es una tabla: una columna por variable, una fila por paso.\n"
+            "La traza no necesita computador. Es una tabla: una columna por variable y una fila por\n"
+            "paso. Robert Floyd (1967) usó esta misma idea, anotar qué es cierto en cada punto, para\n"
+            "demostrar que un algoritmo es correcto; lo verás al final de la ruta.\n"
             "\n"
             "## La tabla de traza\n"
             "\n"
-            "Se ejecuta una linea, se anota el estado de **todas** las variables, y se pasa a la siguiente.\n"
+            "Se ejecuta una línea, se anota el estado de **todas** las variables y se pasa a la\n"
+            "siguiente.\n"
             "\n"
             "```\n"
             "Algoritmo Ejemplo\n"
@@ -643,40 +1839,64 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "| `b <- a + 2` | 3 | 5 |\n"
             "| `a <- a * 2` | 6 | 5 |\n"
             "\n"
-            "Tres detalles que hacen que una traza sea util:\n"
+            "Tres reglas hacen útil una traza:\n"
             "\n"
-            "1. Se anota el valor **despues** de ejecutar la linea.\n"
-            '2. Una variable que todavia no existe se marca con `-`, no con 0. No es lo mismo "vale cero" que "no existe".\n'
-            "3. Las variables que esa linea no toca **se repiten igual**. En la tercera fila `b` sigue siendo 5 aunque nadie la mencione.\n"
+            "1. Se anota el valor **después** de ejecutar la línea.\n"
+            "2. Una variable que todavía no existe se marca con `-`, no con 0. No es lo mismo «vale\n"
+            "   cero» que «no existe».\n"
+            "3. Las variables que la línea no toca **se repiten igual**. En la tercera fila `b` sigue\n"
+            "   valiendo 5 aunque nadie la mencione.\n"
+            "\n"
+            "**Práctica 1 · La variable que nadie toca.** Repetir el valor de lo que esa linea no cambia.\n"
             "\n"
             "## Trazar un condicional\n"
             "\n"
-            "`Si` elige un camino. Al trazar se evalua la condicion con los valores del momento y se anota que rama se tomo.\n"
+            "`Si` elige un camino. Al trazar, se evalúa la condición con los valores del momento y se\n"
+            "anota qué rama se tomó.\n"
             "\n"
             "```\n"
             "Algoritmo Descuento\n"
-            "    importe <- 120\n"
+            "    Leer importe\n"
             "    Si importe > 100 Entonces\n"
             "        descuento <- 10\n"
             "    SiNo\n"
             "        descuento <- 0\n"
             "    FinSi\n"
             "    final <- importe - descuento\n"
+            "    Escribir final\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
             "| Paso | importe | descuento | final |\n"
             "|---|---|---|---|\n"
-            "| `importe <- 120` | 120 | - | - |\n"
-            "| `Si 120 > 100` -> Verdadero | 120 | - | - |\n"
+            "| `Leer importe` | 120 | - | - |\n"
+            "| `Si 120 > 100` → Verdadero | 120 | - | - |\n"
             "| `descuento <- 10` | 120 | 10 | - |\n"
             "| `final <- 120 - 10` | 120 | 10 | 110 |\n"
             "\n"
-            "La rama `SiNo` no se ejecuta: no aparece en la traza. Y la linea del `Si` no cambia ninguna variable, solo decide por donde seguir.\n"
+            "La rama `SiNo` no se ejecuta, así que no aparece en la traza. Y la fila del `Si` no\n"
+            "cambia ninguna variable: solo decide por dónde seguir.\n"
+            "\n"
+            "**Trazar sobre el diagrama.** En un diagrama la traza es literal: pones el dedo en\n"
+            "Inicio y lo mueves por las flechas. En cada rombo respondes la pregunta con los valores\n"
+            "del momento y sigues la flecha Sí o la flecha No. Con `importe = 120` el dedo pasa por la\n"
+            "rama de la izquierda; con `importe = 80`, por la de la derecha. Los dos caminos vuelven a\n"
+            "juntarse en el punto de unión antes de calcular `final`.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "descuento_fijo", "ancho": 640, "alto": 640, "titulo": "Diagrama de flujo: descuento de 10 si el importe pasa de 100", "descripcion": "Inicio. Leer importe. Decisión: ¿importe es mayor que 100? Si es sí: descuento toma 10. Si es no: descuento toma 0. Los dos caminos se unen. final toma importe menos descuento. Escribir final. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer importe", "x": 320, "y": 120}, "dec": {"forma": "decision", "texto": "¿importe > 100?", "x": 320, "y": 220}, "si": {"forma": "proceso", "texto": "descuento <- 10", "x": 150, "y": 330, "w": 190}, "no": {"forma": "proceso", "texto": "descuento <- 0", "x": 490, "y": 330, "w": 190}, "tot": {"forma": "proceso", "texto": "final <- importe - descuento", "x": 320, "y": 450, "w": 270}, "esc": {"forma": "salida", "texto": "Escribir final", "x": 320, "y": 530}, "fin": {"forma": "fin", "texto": "Fin", "x": 320, "y": 605}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "dec"}, {"de": "dec", "a": "si", "sale": "izq", "puntos": [[150, 220]], "etiqueta": "Sí", "pos_etiqueta": [168, 210]}, {"de": "dec", "a": "no", "sale": "der", "puntos": [[490, 220]], "etiqueta": "No", "pos_etiqueta": [450, 210]}, {"de": "si", "a": "tot", "puntos": [[150, 395], [320, 395]], "llega": [320, 395], "sin_flecha": true}, {"de": "no", "a": "tot", "puntos": [[490, 395], [320, 395]]}, {"de": "tot", "a": "esc"}, {"de": "esc", "a": "fin"}], "uniones": [[320, 395]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 2 · Que rama toma.** Evaluar la condicion de un Si con los valores del momento.\n"
+            "\n"
+            "**Práctica 3 · Traza de un condicional.** Anotar el estado cuando solo se ejecuta una rama.\n"
+            "\n"
+            "**Práctica 4 · Sigue el diagrama del descuento.** Recorrer el diagrama con el dedo y decir qué escribe.\n"
             "\n"
             "## Trazar un bucle: una fila por vuelta\n"
             "\n"
-            "Aqui es donde la traza se gana el sueldo. En un bucle hay **una fila por vuelta**, y conviene anotar tambien la condicion.\n"
+            "En un bucle conviene anotar **una fila por vuelta**, con el estado al terminarla, y la\n"
+            "condición al lado.\n"
             "\n"
             "```\n"
             "Algoritmo Sumar\n"
@@ -697,43 +1917,151 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "| Fin de la vuelta 2 | 3 | 3 | Verdadero |\n"
             "| Fin de la vuelta 3 | 4 | 6 | **Falso** |\n"
             "\n"
-            'Escribe 6. Y fijate en lo que cuenta la ultima fila: el bucle da **tres** vueltas, pero `i` acaba valiendo 4. La vuelta que no se hace es la que deja la condicion en Falso, y ese "uno de mas" al final es la causa de la mitad de los errores con bucles.\n'
+            "Escribe 6. Y fíjate en la última fila: el bucle da **tres** vueltas, pero `i` termina\n"
+            "valiendo 4. El bucle se detiene cuando la condición se vuelve Falso, y ese «uno de más»\n"
+            "al final es la causa de muchos errores con bucles.\n"
             "\n"
-            "## Que preguntar cuando algo no cuadra\n"
+            "En general, con `i <- 1`, `Mientras i <= n` y `i <- i + 1`, el bucle da `n` vueltas si\n"
+            "`n ≥ 0`, y al salir `i` vale `n + 1`. Si `n` es negativo, no da ninguna.\n"
+            "\n"
+            "**Práctica 5 · Cuantas vueltas da.** Contar las vueltas de un Mientras sin ejecutarlo.\n"
+            "\n"
+            "**Práctica 6 · Traza de un bucle acumulador.** Una fila por vuelta, con la condicion al lado.\n"
+            "\n"
+            "**Práctica 7 · Bucle con condicional dentro.** Trazar dos vueltas donde no siempre se ejecuta lo mismo.\n"
+            "\n"
+            "## Un bucle con dos variables: invertir las cifras\n"
+            "\n"
+            "Este algoritmo invierte las cifras de un número: con 472 escribe 274. Usa lo que viste\n"
+            "en la lección anterior: `n MOD 10` es la última cifra y `n DIV 10` es el número sin ella.\n"
+            "\n"
+            "```\n"
+            "Algoritmo InvertirCifras\n"
+            "    Leer n                           // entero mayor que 0\n"
+            "    inv <- 0\n"
+            "    Mientras n > 0 Hacer\n"
+            "        inv <- inv * 10 + n MOD 10\n"
+            "        n <- n DIV 10\n"
+            "    FinMientras\n"
+            "    Escribir inv\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La traza con `n = 472`:\n"
+            "\n"
+            "| Momento | n | inv | `n > 0` |\n"
+            "|---|---|---|---|\n"
+            "| Antes del bucle | 472 | 0 | Verdadero |\n"
+            "| Fin de la vuelta 1 | 47 | 2 | Verdadero |\n"
+            "| Fin de la vuelta 2 | 4 | 27 | Verdadero |\n"
+            "| Fin de la vuelta 3 | 0 | 274 | Falso |\n"
+            "\n"
+            "En cada vuelta, la última cifra de `n` pasa al final de `inv`: multiplicar `inv` por 10\n"
+            "le abre un lugar a la derecha, y sumar `n MOD 10` lo llena. Sin la traza, esta línea\n"
+            "parece magia; con la traza se ve cifra por cifra.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "invertir_cifras", "ancho": 760, "alto": 600, "titulo": "Diagrama de flujo: invertir las cifras de un número", "descripcion": "Inicio. Leer n. Proceso: inv toma 0. Decisión: ¿n es mayor que 0? Si es sí: inv toma inv por 10 más n MOD 10, n toma n DIV 10, y el flujo vuelve a la decisión. Si es no: Escribir inv. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "inv <- 0", "x": 320, "y": 200}, "dec": {"forma": "decision", "texto": "¿n > 0?", "x": 320, "y": 320, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "inv <- inv * 10 + n MOD 10\\nn <- n DIV 10", "x": 320, "y": 440, "w": 290}, "esc": {"forma": "salida", "texto": "Escribir inv", "x": 610, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [330, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[610, 320]], "etiqueta": "No", "pos_etiqueta": [440, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[320, 500], [120, 500], [120, 255]], "llega": [316, 255]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 255]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 8 · Traza de invertir las cifras.** Seguir dos variables que cambian en cada vuelta.\n"
+            "\n"
+            "**Práctica 9 · Sigue el diagrama de invertir las cifras.** Recorrer el diagrama con un bucle.\n"
+            "\n"
+            "## Usar la traza para encontrar un error\n"
+            "\n"
+            "Este algoritmo debería calcular el **factorial** de `n`, el producto 1 × 2 × … × n\n"
+            "(por ejemplo, el factorial de 4 es 24). Pero escribe 0 para cualquier `n` positivo.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Factorial\n"
+            "    Leer n\n"
+            "    prod <- 0\n"
+            "    i <- 1\n"
+            "    Mientras i <= n Hacer\n"
+            "        prod <- prod * i\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir prod\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La traza con `n = 4` muestra dónde se tuerce:\n"
+            "\n"
+            "| Momento | i | prod |\n"
+            "|---|---|---|\n"
+            "| Antes del bucle | 1 | 0 |\n"
+            "| Fin de la vuelta 1 | 2 | 0 |\n"
+            "| Fin de la vuelta 2 | 3 | 0 |\n"
+            "| Fin de la vuelta 3 | 4 | 0 |\n"
+            "| Fin de la vuelta 4 | 5 | 0 |\n"
+            "\n"
+            "`prod` vale 0 desde el principio y nunca cambia: cero por cualquier número es cero. El\n"
+            "error está en el valor inicial. Para sumar se empieza en 0, pero **para multiplicar se\n"
+            "empieza en 1**, el número que no cambia un producto. Con `prod <- 1`, la misma traza da\n"
+            "1, 2, 6 y 24.\n"
+            "\n"
+            "Fíjate en el método: la traza no adivina el error, lo muestra. La primera fila donde el\n"
+            "valor no es el que esperabas señala la línea culpable.\n"
+            "\n"
+            "**Práctica 10 · La línea culpable.** Encontrar el error con una traza.\n"
+            "\n"
+            "**Práctica 11 · La vuelta que falta.** Detectar con la traza un bucle que se queda corto.\n"
+            "\n"
+            "## Qué preguntar cuando algo no cuadra\n"
             "\n"
             "Trazar sirve para contestar tres preguntas concretas:\n"
             "\n"
-            "- **¿Cuantas vueltas da?** Cuenta las filas del bucle, no lo supongas.\n"
-            "- **¿Con que valor sale?** Mira la ultima fila, no la penultima.\n"
-            "- **¿Que hizo que saliera?** La condicion de la ultima fila es Falso: ¿por que?\n"
+            "- **¿Cuántas vueltas da?** Cuenta las filas del bucle; no lo supongas.\n"
+            "- **¿Con qué valor sale?** Mira la última fila, no la penúltima.\n"
+            "- **¿Qué hizo que saliera?** En la última fila la condición es Falso: ¿por qué?\n"
             "\n"
-            "Si al trazar el resultado no es el que esperabas, el algoritmo esta mal **o** tu idea de lo que hacia lo estaba. Las dos cosas se arreglan igual de bien.\n"
+            "Si el resultado no es el que esperabas, o el algoritmo está mal o tu idea de lo que\n"
+            "hacía estaba mal. Las dos cosas se arreglan igual de bien.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Anotar el valor antes de ejecutar la linea.** La tabla va *despues* de cada paso; si no, todo va corrido una fila.\n"
-            '- **Dejar en blanco las variables que no cambian.** Se repiten igual. Una casilla vacia se lee como "no existe", que es otra cosa.\n'
-            "- **Poner 0 en una variable que aun no existe.** Usa `-`. Un 0 escondido ahi hace cuadrar cuentas que no cuadran.\n"
-            "- **Olvidar la vuelta que no se da.** El bucle termina porque la condicion falla, y el contador ya se paso: `i` acaba en 4, no en 3.\n"
-            "- **Trazar con un ejemplo enorme.** Con `n = 3` se ve igual de bien que con `n = 1000`, y cabe en una tabla.\n"
+            "- **Anotar el valor antes de ejecutar la línea.** La tabla va *después* de cada paso.\n"
+            "- **Dejar en blanco las variables que no cambian.** Se repiten igual.\n"
+            "- **Poner 0 en una variable que aún no existe.** Usa `-`.\n"
+            "- **Olvidar la vuelta que no se da.** Al salir, `i` ya pasó el límite: termina en 4, no\n"
+            "  en 3.\n"
+            "- **Empezar un producto en 0.** Para sumar se empieza en 0; para multiplicar, en 1.\n"
+            "- **Trazar con un ejemplo enorme.** Con `n = 3` se ve igual de bien que con `n = 1000`.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Trazar**: seguir el algoritmo a mano anotando el estado despues de cada linea.\n"
-            "- **La tabla**: una columna por variable, una fila por paso; `-` para lo que no existe todavia.\n"
-            "- **Lo que no cambia se repite**, no se deja en blanco.\n"
-            "- **Condicional**: se anota que rama se tomo; la otra no se ejecuta.\n"
-            "- **Bucle**: una fila por vuelta, con la condicion al lado; al salir de un `Mientras`, la variable tiene el primer valor que hace falsa la condicion (con paso 1, uno mas que el ultimo usado).\n"
-            "- **Sirve para** contar vueltas, saber con que valor se sale y por que se salio.\n"
+            "- **Trazar:** seguir el algoritmo a mano anotando el estado después de cada línea.\n"
+            "- **La tabla:** una columna por variable y una fila por paso; `-` para lo que no existe.\n"
+            "- **Lo que no cambia se repite.**\n"
+            "- **Condicional:** se anota qué rama se tomó; en el diagrama, el dedo sigue Sí o No.\n"
+            "- **Bucle:** una fila por vuelta, con la condición al lado. Con paso 1 desde 1 y\n"
+            "  `i <= n`, son `n` vueltas y se sale con `i = n + 1`.\n"
+            "- **Depurar:** la primera fila que no coincide con lo esperado señala el error.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python se puede trazar sin papel poniendo un `print` dentro del bucle. Es lo mismo que\n"
+            "la tabla, escrito por el computador:\n"
+            "\n"
+            "```python\n"
+            "n = 472\n"
+            "inv = 0\n"
+            "while n > 0:\n"
+            "    inv = inv * 10 + n % 10\n"
+            "    n = n // 10\n"
+            "    print(n, inv)\n"
+            "print(inv)\n"
+            "```\n"
+            "\n"
+            "Escribe `47 2`, `4 27`, `0 274` y al final `274`: las mismas filas de la tabla de arriba.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-8,
+        order=-34,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Variables, tipos y expresiones",
-        ],
+        estimated_duration=60,
+        prerequisites_titles=["Fundamentos · Variables, tipos y expresiones"],
         exercises=[
             ExerciseTemplate(
                 title="La variable que nadie toca",
@@ -766,9 +2094,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Que rama toma",
                 description="Evaluar la condicion de un Si con los valores del momento.",
-                instructions=(
-                    "Sigue el algoritmo con `importe` valiendo 80 y escribe la salida."
-                ),
+                instructions="Sigue el algoritmo con `importe` valiendo 80 y escribe la salida.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -818,11 +2144,113 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Sigue el diagrama del descuento",
+                description="Recorrer el diagrama con el dedo y decir qué escribe.",
+                instructions="Recorre el diagrama del descuento con `importe = 100` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "descuento_fijo",
+                        "ancho": 640,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: descuento de 10 si el importe pasa de 100",
+                        "descripcion": "Inicio. Leer importe. Decisión: ¿importe es mayor que 100? Si es sí: descuento toma 10. Si es no: descuento toma 0. Los dos caminos se unen. final toma importe menos descuento. Escribir final. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer importe",
+                                "x": 320,
+                                "y": 120,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿importe > 100?",
+                                "x": 320,
+                                "y": 220,
+                            },
+                            "si": {
+                                "forma": "proceso",
+                                "texto": "descuento <- 10",
+                                "x": 150,
+                                "y": 330,
+                                "w": 190,
+                            },
+                            "no": {
+                                "forma": "proceso",
+                                "texto": "descuento <- 0",
+                                "x": 490,
+                                "y": 330,
+                                "w": 190,
+                            },
+                            "tot": {
+                                "forma": "proceso",
+                                "texto": "final <- importe - descuento",
+                                "x": 320,
+                                "y": 450,
+                                "w": 270,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir final",
+                                "x": 320,
+                                "y": 530,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 320, "y": 605},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "si",
+                                "sale": "izq",
+                                "puntos": [[150, 220]],
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [168, 210],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "no",
+                                "sale": "der",
+                                "puntos": [[490, 220]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [450, 210],
+                            },
+                            {
+                                "de": "si",
+                                "a": "tot",
+                                "puntos": [[150, 395], [320, 395]],
+                                "llega": [320, 395],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "no",
+                                "a": "tot",
+                                "puntos": [[490, 395], [320, 395]],
+                            },
+                            {"de": "tot", "a": "esc"},
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 395]],
+                    },
+                    "valores": {"importe": 100},
+                    "ayuda": "¿100 es mayor que 100?",
+                },
+                answer_key={"salida": "100"},
+            ),
+            ExerciseTemplate(
                 title="Cuantas vueltas da",
                 description="Contar las vueltas de un Mientras sin ejecutarlo.",
-                instructions=(
-                    "Traza este bucle mentalmente y responde cuantas veces se ejecuta la linea `Escribir i`."
-                ),
+                instructions="Traza este bucle mentalmente y responde cuantas veces se ejecuta la linea `Escribir i`.",
                 starter_code="",
                 difficulty="medium",
                 points=15,
@@ -922,42 +2350,223 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                 },
             ),
+            ExerciseTemplate(
+                title="Traza de invertir las cifras",
+                description="Seguir dos variables que cambian en cada vuelta.",
+                instructions="Traza el algoritmo con `n = 1203`. Anota `n` e `inv` **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo InvertirCifras\n    Leer n                           // entero mayor que 0\n    inv <- 0\n    Mientras n > 0 Hacer\n        inv <- inv * 10 + n MOD 10\n        n <- n DIV 10\n    FinMientras\n    Escribir inv\nFinAlgoritmo",
+                    "columnas": ["n", "inv"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["1203", "0"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                    ],
+                    "ayuda": "En la vuelta 2 la cifra que pasa es un 0: inv se multiplica por 10 y no se le suma nada.",
+                },
+                answer_key={
+                    "columnas": ["n", "inv"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                    ],
+                    "celdas": [
+                        ["1203", "0"],
+                        ["120", "3"],
+                        ["12", "30"],
+                        ["1", "302"],
+                        ["0", "3021"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de invertir las cifras",
+                description="Recorrer el diagrama con un bucle.",
+                instructions="Recorre el diagrama con `n = 907` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "invertir_cifras",
+                        "ancho": 760,
+                        "alto": 600,
+                        "titulo": "Diagrama de flujo: invertir las cifras de un número",
+                        "descripcion": "Inicio. Leer n. Proceso: inv toma 0. Decisión: ¿n es mayor que 0? Si es sí: inv toma inv por 10 más n MOD 10, n toma n DIV 10, y el flujo vuelve a la decisión. Si es no: Escribir inv. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 320,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "inv <- 0",
+                                "x": 320,
+                                "y": 200,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿n > 0?",
+                                "x": 320,
+                                "y": 320,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "inv <- inv * 10 + n MOD 10\nn <- n DIV 10",
+                                "x": 320,
+                                "y": 440,
+                                "w": 290,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir inv",
+                                "x": 610,
+                                "y": 480,
+                                "w": 180,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [330, 385],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[610, 320]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [440, 310],
+                            },
+                            {
+                                "de": "proc",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[320, 500], [120, 500], [120, 255]],
+                                "llega": [316, 255],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 255]],
+                    },
+                    "valores": {"n": 907},
+                    "ayuda": "El bucle da tres vueltas, una por cifra.",
+                },
+                answer_key={"salida": "709"},
+            ),
+            ExerciseTemplate(
+                title="La línea culpable",
+                description="Encontrar el error con una traza.",
+                instructions="Con la traza de arriba, ¿qué línea hay que cambiar para que el algoritmo calcule el factorial?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué línea está mal?",
+                    "opciones": [
+                        "i <- 1 debe ser i <- 0",
+                        "prod <- 0 debe ser prod <- 1",
+                        "Mientras i <= n debe ser Mientras i < n",
+                        "prod <- prod * i debe ser prod <- prod + i",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: un producto que empieza en 0 se queda en 0. Se empieza en 1.",
+                    "pista": "Mira la columna prod: ¿desde qué fila vale 0?",
+                },
+            ),
+            ExerciseTemplate(
+                title="La vuelta que falta",
+                description="Detectar con la traza un bucle que se queda corto.",
+                instructions="Este algoritmo debería sumar 1 + 2 + 3 + 4 + 5. Trázalo y escribe lo que **realmente** escribe.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaHasta5\n    suma <- 0\n    i <- 1\n    Mientras i < 5 Hacer\n        suma <- suma + i\n        i <- i + 1\n    FinMientras\n    Escribir suma\nFinAlgoritmo",
+                    "ayuda": "Fíjate en la condición: ¿entra con i = 5?",
+                },
+                answer_key={"salida": "10"},
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Condicionales",
         description=(
-            "Decidir: Si/SiNo, decisiones encadenadas, condiciones compuestas con Y, O y NO, y por que el orden de las preguntas importa."
+            "Decidir: Si/SiNo, decisiones encadenadas, condiciones compuestas con Y, O y NO, y dos clásicos: el año bisiesto y el mayor de tres."
         ),
         content=(
-            "# Condicionales\n"
+            "## Por qué hace falta decidir\n"
             "\n"
-            "Hasta ahora todos los algoritmos hacian siempre lo mismo. Un condicional es lo que les permite **decidir**: mirar un dato y tomar un camino u otro. Es la primera vez que dos ejecuciones del mismo algoritmo pueden no parecerse en nada.\n"
+            "Hasta ahora todos los algoritmos hacían siempre lo mismo. Un **condicional** les permite\n"
+            "**decidir**: mirar un dato y tomar un camino u otro. Es la primera vez que dos ejecuciones\n"
+            "del mismo algoritmo pueden no parecerse en nada.\n"
             "\n"
-            "## Por que hace falta decidir\n"
-            "\n"
-            'El algoritmo de la propina que viste en la leccion 1 sirve para cualquier cuenta. Pero en cuanto la regla real aparece —*"si la cuenta pasa de 50 euros, la propina es del 5%; si no, del 10%"*— hace falta algo que mire el dato y elija. Eso es un `Si`.\n'
-            "\n"
-            "Y decidir es donde se cuelan la mitad de los errores de un programa, porque hay que acertar con **tres cosas a la vez**: la condicion, que se hace cuando se cumple y que se hace cuando no.\n"
+            "En cuanto aparece una regla real, como *«si el paquete pesa más de 10 kilos, el envío\n"
+            "cuesta 3 000 pesos más»*, hace falta algo que mire el dato y elija. Eso es un `Si`. Y\n"
+            "decidir es donde se cuelan muchos errores, porque hay que acertar con **tres cosas a la\n"
+            "vez**: la condición, lo que se hace cuando se cumple y lo que se hace cuando no.\n"
             "\n"
             "## Si ... Entonces ... FinSi\n"
             "\n"
-            "La forma mas simple: un bloque que se ejecuta **solo si** la condicion es cierta.\n"
+            "La forma más simple: un bloque que se ejecuta **solo si** la condición es cierta.\n"
             "\n"
             "```\n"
             "Algoritmo Envio\n"
             "    Leer peso\n"
             "    coste <- 5\n"
             "    Si peso > 10 Entonces\n"
-            "        coste <- coste + 3           // esta linea solo se ejecuta si pesa mas de 10\n"
+            "        coste <- coste + 3\n"
             "    FinSi\n"
             "    Escribir coste\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Con `peso` valiendo 12 escribe 8. Con `peso` valiendo 4 escribe 5: la linea de dentro **no se ejecuta**, y el algoritmo sigue en la primera linea despues del `FinSi`.\n"
+            "Con `peso = 12` escribe 8. Con `peso = 4` escribe 5: la línea de dentro **no se\n"
+            "ejecuta**, y el algoritmo sigue en la primera línea después del `FinSi`.\n"
             "\n"
-            "Lo que va dentro del `Si` se escribe mas a la derecha. Esa sangria no es decoracion: es lo que dice donde empieza y acaba el bloque que depende de la condicion.\n"
+            "Lo que va dentro del `Si` se escribe más a la derecha. Esa sangría no es decoración: dice\n"
+            "dónde empieza y dónde termina el bloque que depende de la condición.\n"
+            "\n"
+            "En el diagrama, la pregunta va en un **rombo** con dos salidas rotuladas. Por la salida\n"
+            "Sí está el proceso; la salida No lo **rodea** y se junta con la otra en un punto de unión.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "envio_si_sin_sino", "ancho": 620, "alto": 640, "titulo": "Diagrama de flujo: un Si sin SiNo", "descripcion": "Inicio. Leer peso. Proceso: coste toma 5. Decisión: ¿peso es mayor que 10? Si es sí: coste toma coste más 3. Si es no, el flujo rodea ese proceso. Los dos caminos se unen. Escribir coste. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 280, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer peso", "x": 280, "y": 115}, "init": {"forma": "proceso", "texto": "coste <- 5", "x": 280, "y": 195}, "dec": {"forma": "decision", "texto": "¿peso > 10?", "x": 280, "y": 300, "w": 200, "h": 90}, "si": {"forma": "proceso", "texto": "coste <- coste + 3", "x": 280, "y": 420, "w": 210}, "esc": {"forma": "salida", "texto": "Escribir coste", "x": 280, "y": 530}, "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 605}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "si", "etiqueta": "Sí", "pos_etiqueta": [292, 365]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[500, 300], [500, 478], [280, 478]], "etiqueta": "No", "pos_etiqueta": [410, 290]}, {"de": "si", "a": "esc", "llega": [280, 478], "sin_flecha": true}, {"de": "esc", "a": "fin"}], "uniones": [[280, 478]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Que rama se ejecuta.** Seguir un Si/SiNo con un valor concreto.\n"
+            "\n"
+            "**Práctica 2 · Sigue el diagrama del envío.** Recorrer un rombo cuya salida No rodea el proceso.\n"
             "\n"
             "## SiNo: el otro camino\n"
             "\n"
@@ -969,19 +2578,27 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    Si edad >= 18 Entonces\n"
             '        mensaje <- "Puedes pasar"\n'
             "    SiNo\n"
-            '        mensaje <- "Todavia no"\n'
+            '        mensaje <- "Todavía no"\n'
             "    FinSi\n"
-            "    Escribir mensaje                 // se ejecuta siempre: esta fuera del Si\n"
+            "    Escribir mensaje                 // se ejecuta siempre: está fuera del Si\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Se ejecuta **una** de las dos ramas, nunca las dos y nunca ninguna. Y fijate en el `Escribir` del final: esta fuera del condicional, asi que se ejecuta pase lo que pase. Meterlo dentro de cada rama es escribir dos veces lo mismo.\n"
+            "Se ejecuta **una** de las dos ramas: nunca las dos y nunca ninguna. Y fíjate en el\n"
+            "`Escribir` del final: está fuera del condicional, así que se ejecuta pase lo que pase.\n"
+            "Meterlo dentro de cada rama es escribir dos veces lo mismo. En el diagrama del\n"
+            "descuento de la lección anterior viste esta forma: un proceso en cada salida del rombo y\n"
+            "los dos caminos unidos antes de seguir.\n"
             "\n"
-            "Los comparadores son los de la leccion 2: `=`, `<>` (distinto), `<`, `<=`, `>`, `>=`.\n"
+            "Los comparadores son los de la lección de variables: `=`, `<>` (distinto), `<`, `<=`,\n"
+            "`>` y `>=`.\n"
+            "\n"
+            "**Práctica 3 · Las dos ramas.** Un Si/SiNo completo, con la salida fuera del condicional.\n"
             "\n"
             "## Encadenar decisiones\n"
             "\n"
-            "Con mas de dos casos, los `Si` se meten unos dentro de otros. El de dentro **solo se evalua si el de fuera fue falso**, y eso es justo lo que se quiere:\n"
+            "Con más de dos casos, los `Si` se ponen unos dentro de otros. El de dentro **solo se\n"
+            "evalúa si el de fuera fue falso**, y eso es justo lo que se quiere:\n"
             "\n"
             "```\n"
             "Algoritmo Nota\n"
@@ -989,7 +2606,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    Si puntos >= 90 Entonces\n"
             '        nota <- "A"\n'
             "    SiNo\n"
-            "        Si puntos >= 70 Entonces      // aqui ya se sabe que puntos < 90\n"
+            "        Si puntos >= 70 Entonces\n"
             '            nota <- "B"\n'
             "        SiNo\n"
             '            nota <- "C"\n'
@@ -999,66 +2616,200 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            'Con 95 sale "A". Con 80: falla la primera, entra en el `SiNo`, cumple la segunda y sale "B". Con 60 sale "C".\n'
+            "Con 95 sale A. Con 80, falla la primera pregunta, entra en el `SiNo`, cumple la segunda y\n"
+            "sale B. Con 60 sale C.\n"
             "\n"
-            "Como cada rama ya sabe que fallaron las anteriores, **no hay que repetir la parte que ya se descarto**: la segunda condicion es `puntos >= 70` a secas, no `puntos < 90 Y puntos >= 70`.\n"
+            "Como cada rama ya sabe que fallaron las anteriores, **no hay que repetir lo que ya se\n"
+            "descartó**: la segunda condición es `puntos >= 70` a secas, no\n"
+            "`puntos < 90 Y puntos >= 70`.\n"
             "\n"
-            'Por eso **el orden importa**. Si se pregunta primero por `puntos >= 70`, un 95 tambien la cumple y saldria "B": el caso de la "A" se vuelve inalcanzable. Las condiciones encadenadas van de la mas exigente a la menos.\n'
+            "Por eso **el orden importa**. Si se pregunta primero por `puntos >= 70`, un 95 también la\n"
+            "cumple y saldría B: la A se vuelve inalcanzable. Las condiciones encadenadas van de la más\n"
+            "exigente a la menos.\n"
+            "\n"
+            "En el diagrama, cada pregunta de sí o no es un rombo, así que tres casos con `Si`\n"
+            "encadenados se dibujan con **rombos encadenados**, cada uno con su Sí y su No. Los tres\n"
+            "caminos se juntan antes de `Escribir nota`. (Cuando los casos son valores fijos de una\n"
+            "variable, existe una forma más corta, `Según`, con un solo rombo de varias salidas: la\n"
+            "verás en la próxima lección.)\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "nota_rombos_encadenados", "ancho": 820, "alto": 700, "titulo": "Diagrama de flujo: decisiones encadenadas para la nota", "descripcion": "Inicio. Leer puntos. Decisión: ¿puntos es mayor o igual que 90? Si es sí: nota toma A. Si es no, otra decisión: ¿puntos es mayor o igual que 70? Si es sí: nota toma B. Si es no: nota toma C. Los tres caminos se unen. Escribir nota. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer puntos", "x": 300, "y": 115}, "d1": {"forma": "decision", "texto": "¿puntos >= 90?", "x": 300, "y": 215, "w": 220, "h": 90}, "a": {"forma": "proceso", "texto": "nota <- \\"A\\"", "x": 580, "y": 215, "w": 170}, "d2": {"forma": "decision", "texto": "¿puntos >= 70?", "x": 300, "y": 345, "w": 220, "h": 90}, "b": {"forma": "proceso", "texto": "nota <- \\"B\\"", "x": 580, "y": 345, "w": 170}, "c": {"forma": "proceso", "texto": "nota <- \\"C\\"", "x": 300, "y": 465, "w": 170}, "esc": {"forma": "salida", "texto": "Escribir nota", "x": 300, "y": 590}, "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 665}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "d1"}, {"de": "d1", "a": "a", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [440, 205]}, {"de": "d1", "a": "d2", "etiqueta": "No", "pos_etiqueta": [314, 280]}, {"de": "d2", "a": "b", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [440, 335]}, {"de": "d2", "a": "c", "etiqueta": "No", "pos_etiqueta": [314, 410]}, {"de": "a", "a": "esc", "sale": "der", "puntos": [[740, 215], [740, 535], [300, 535]], "llega": [300, 535], "sin_flecha": true}, {"de": "b", "a": "esc", "sale": "abajo", "puntos": [[580, 535]], "llega": [580, 535], "sin_flecha": true}, {"de": "c", "a": "esc"}, {"de": "esc", "a": "fin"}], "uniones": [[580, 535], [300, 535]]}\n'
+            "```\n"
+            "\n"
+            "**Probar los bordes.** Los errores de un condicional casi siempre están en los valores\n"
+            "donde cambia la respuesta. Para la nota, los casos que más enseñan son 90 y 89, y 70 y\n"
+            "69: si alguien escribió `>` donde iba `>=`, solo esos valores lo delatan.\n"
+            "\n"
+            "**Práctica 4 · Decisiones encadenadas.** Un Si dentro del SiNo, con tres casos posibles.\n"
+            "\n"
+            "**Práctica 5 · El orden de las condiciones.** Traza de una cadena mal ordenada frente a una bien ordenada.\n"
+            "\n"
+            "**Práctica 6 · Sigue el diagrama de la nota.** Recorrer rombos encadenados.\n"
             "\n"
             "## Condiciones compuestas: Y, O, NO\n"
             "\n"
-            "Se combinan condiciones para preguntar por dos cosas a la vez.\n"
+            "Se combinan condiciones para preguntar por dos cosas a la vez:\n"
+            "\n"
+            "- **`Y`**: cierto solo si **las dos** partes lo son.\n"
+            "- **`O`**: cierto si lo es **al menos una** (también si lo son las dos).\n"
+            "- **`NO`**: invierte lo que tenga delante.\n"
+            "\n"
+            "Su **tabla de verdad** lo resume, con `p` y `q` dos condiciones cualesquiera:\n"
+            "\n"
+            "| p | q | p Y q | p O q | NO p |\n"
+            "|---|---|---|---|---|\n"
+            "| Verdadero | Verdadero | Verdadero | Verdadero | Falso |\n"
+            "| Verdadero | Falso | Falso | Verdadero | Falso |\n"
+            "| Falso | Verdadero | Falso | Verdadero | Verdadero |\n"
+            "| Falso | Falso | Falso | Falso | Verdadero |\n"
+            "\n"
+            "Las verás a fondo en la lección de lógica proposicional.\n"
             "\n"
             "```\n"
-            "Algoritmo Descuento\n"
+            "Algoritmo Condiciones\n"
             "    edad <- 20\n"
             "    socio <- Verdadero\n"
-            "    Escribir edad >= 18 Y edad < 65         // Verdadero: las DOS se cumplen\n"
-            "    Escribir edad < 18 O socio = Verdadero  // Verdadero: basta con una\n"
-            "    Escribir NO socio                       // Falso: NO le da la vuelta\n"
-            "    Escribir edad > 30 Y socio              // Falso: la primera falla\n"
+            "    Escribir edad >= 18 Y edad < 65  // las dos se cumplen\n"
+            "    Escribir edad < 18 O socio       // basta con una\n"
+            "    Escribir NO socio\n"
+            "    Escribir edad > 30 Y socio       // la primera falla\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "- **`Y`**: cierto solo si **las dos** partes lo son.\n"
-            "- **`O`**: cierto si lo es **al menos una**.\n"
-            "- **`NO`**: le da la vuelta a lo que tenga delante.\n"
+            "El error clásico es escribir con `Y` una condición que ningún valor puede cumplir:\n"
+            "`edad > 65 Y edad < 18` no es cierta jamás, porque ningún número es las dos cosas.\n"
+            "Cuando una rama no se ejecuta nunca, sospecha del `Y`.\n"
             "\n"
-            "El error clasico es escribir con `Y` una condicion que ningun valor puede cumplir: `edad > 65 Y edad < 18` no es cierta jamas, porque no hay ningun numero que sea las dos cosas. Cuando una rama no se ejecuta nunca, sospecha del `Y`.\n"
+            "**Práctica 7 · Condiciones compuestas.** Evaluar Y, O y NO con unos valores dados.\n"
+            "\n"
+            "**Práctica 8 · La rama que no salta nunca.** Detectar una condicion imposible.\n"
+            "\n"
+            "**Práctica 9 · Tabla de verdad.** Completar la tabla de Y, O y NO.\n"
+            "\n"
+            "## Un clásico: el año bisiesto\n"
+            "\n"
+            "En el calendario gregoriano, un año es **bisiesto** (tiene 29 de febrero) si es\n"
+            "divisible entre 4, salvo los divisibles entre 100, que solo son bisiestos si también son\n"
+            "divisibles entre 400. Así, 2024 es bisiesto, 1900 no lo fue y 2000 sí.\n"
+            "\n"
+            "La regla, traducida a una condición:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Bisiesto\n"
+            "    Leer anio\n"
+            "    Si (anio MOD 4 = 0 Y anio MOD 100 <> 0) O anio MOD 400 = 0 Entonces\n"
+            '        Escribir "Sí"\n'
+            "    SiNo\n"
+            '        Escribir "No"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Los paréntesis dicen qué se agrupa: «divisible entre 4 **y** no entre 100», **o**\n"
+            "«divisible entre 400». «Divisible» se escribe con `MOD`: `anio MOD 4 = 0` pregunta si el\n"
+            "resto de dividir entre 4 es cero.\n"
+            "\n"
+            "**Práctica 10 · Años bisiestos.** Aplicar una condición compuesta.\n"
+            "\n"
+            "## Otro clásico: el mayor de tres números\n"
+            "\n"
+            "Para hallar el mayor de `a`, `b` y `c` no hace falta comparar todos con todos. Basta con\n"
+            "suponer que el mayor es `a` y corregir la suposición cada vez que aparece uno más grande:\n"
+            "\n"
+            "```\n"
+            "Algoritmo MayorDeTres\n"
+            "    Leer a, b, c\n"
+            "    mayor <- a\n"
+            "    Si b > mayor Entonces\n"
+            "        mayor <- b\n"
+            "    FinSi\n"
+            "    Si c > mayor Entonces\n"
+            "        mayor <- c\n"
+            "    FinSi\n"
+            "    Escribir mayor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Los dos `Si` van **uno después del otro**, no encadenados, porque las dos preguntas se\n"
+            "hacen siempre. La misma idea sirve para el mayor de 100 números, como verás en la lección\n"
+            "de arreglos.\n"
+            "\n"
+            "La versión que compara todos con todos parece más directa, pero falla con empates: con\n"
+            "`a = 9`, `b = 9` y `c = 2`, ninguna condición estricta se cumple y `mayor` nunca recibe un\n"
+            "valor.\n"
+            "\n"
+            "```\n"
+            "Algoritmo MayorDeTresMal\n"
+            "    Leer a, b, c\n"
+            "    Si a > b Y a > c Entonces\n"
+            "        mayor <- a\n"
+            "    FinSi\n"
+            "    Si b > a Y b > c Entonces\n"
+            "        mayor <- b\n"
+            "    FinSi\n"
+            "    Si c > a Y c > b Entonces\n"
+            "        mayor <- c\n"
+            "    FinSi\n"
+            "    Escribir mayor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 11 · El mayor de tres.** Seguir dos Si consecutivos.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Poner fuera del `Si` lo que iba dentro.** La sangria decide que depende de la condicion. Una linea mal colocada se ejecuta siempre, y el fallo solo se ve con los datos que no cumplen la condicion.\n"
-            "- **Ordenar mal las condiciones encadenadas.** Si la primera es la menos exigente, se lleva todos los casos y las siguientes no se ejecutan nunca. De la mas exigente a la menos.\n"
-            "- **Repetir lo que ya se descarto.** Dentro del `SiNo` de `puntos >= 90` ya se sabe que son menos de 90. Volver a escribirlo no es mas seguro, es mas largo y se desincroniza al cambiar un numero.\n"
-            '- **Usar `Y` donde iba `O`.** "Si es menor de edad Y no es socio" es mucho mas estrecho que "O". Pregunta: ¿tienen que cumplirse las dos, o basta con una?\n'
-            "- **Escribir una condicion imposible.** `edad > 65 Y edad < 18` nunca es cierta. Si una rama no salta nunca, empieza por ahi.\n"
-            "- **Confundir `=` con `<-`.** En una condicion `=` pregunta. `Si edad <- 18` no tiene sentido: eso guarda, no compara.\n"
+            "- **Poner fuera del `Si` lo que iba dentro.** La sangría decide qué depende de la\n"
+            "  condición; una línea mal colocada se ejecuta siempre.\n"
+            "- **Ordenar mal las condiciones encadenadas.** De la más exigente a la menos.\n"
+            "- **Repetir lo que ya se descartó.** Dentro del `SiNo` de `puntos >= 90` ya se sabe que\n"
+            "  son menos de 90.\n"
+            "- **Usar `Y` donde iba `O`.** ¿Tienen que cumplirse las dos, o basta con una?\n"
+            "- **Escribir una condición imposible.** `edad > 65 Y edad < 18` nunca es cierta.\n"
+            "- **Probar solo valores cómodos.** Prueba los bordes: 89, 90, 69, 70.\n"
+            "- **Dejar una salida del rombo sin rótulo.** Cada salida dice a qué respuesta corresponde.\n"
+            "- **Confundir `=` con `<-`.** En una condición, `=` pregunta.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **`Si ... Entonces ... FinSi`**: el bloque de dentro se ejecuta solo si la condicion es cierta; la sangria marca cual es ese bloque.\n"
-            "- **`SiNo`**: el otro camino; se ejecuta exactamente una de las dos ramas.\n"
-            "- **Encadenar**: `Si` dentro del `SiNo`, de la condicion mas exigente a la menos, sin repetir lo ya descartado.\n"
-            "- **`Y`** pide las dos, **`O`** se conforma con una, **`NO`** le da la vuelta.\n"
-            "- **Comparadores**: `=`, `<>`, `<`, `<=`, `>`, `>=`.\n"
-            "- Una rama que no salta nunca suele ser un `Y` imposible o un orden mal puesto.\n"
+            "- **`Si ... Entonces ... FinSi`:** el bloque se ejecuta solo si la condición es cierta.\n"
+            "- **`SiNo`:** el otro camino; se ejecuta exactamente una de las dos ramas.\n"
+            "- **Encadenar:** `Si` dentro del `SiNo`, de la condición más exigente a la menos; en el\n"
+            "  diagrama, rombos encadenados.\n"
+            "- **`Y`** pide las dos, **`O`** se conforma con una y **`NO`** invierte.\n"
+            "- **Bisiesto:** `(anio MOD 4 = 0 Y anio MOD 100 <> 0) O anio MOD 400 = 0`.\n"
+            "- **Mayor de tres:** suponer y corregir con `Si` consecutivos.\n"
+            "- **Probar los bordes**, donde cambia la respuesta.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, `Si ... SiNo` se escribe `if ... else`, `<>` es `!=` y `Y`, `O`, `NO` son\n"
+            "`and`, `or`, `not`. Para encadenar existe `elif`:\n"
+            "\n"
+            "```python\n"
+            "def bisiesto(anio):\n"
+            "    return (anio % 4 == 0 and anio % 100 != 0) or anio % 400 == 0\n"
+            "\n"
+            "for anio in (2024, 1900, 2000):\n"
+            "    if bisiesto(anio):\n"
+            '        print(anio, "sí")\n'
+            "    else:\n"
+            '        print(anio, "no")\n'
+            "```\n"
+            "\n"
+            "Escribe `2024 sí`, `1900 no` y `2000 sí`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-7,
+        order=-33,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Traza de ejecución",
-        ],
+        estimated_duration=60,
+        prerequisites_titles=["Fundamentos · Traza de ejecución"],
         exercises=[
             ExerciseTemplate(
                 title="Que rama se ejecuta",
                 description="Seguir un Si/SiNo con un valor concreto.",
-                instructions=(
-                    "Con `peso` valiendo 4, ¿que linea se ejecuta dentro del condicional?"
-                ),
+                instructions="Con `peso` valiendo 4, ¿que linea se ejecuta dentro del condicional?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -1080,11 +2831,99 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Sigue el diagrama del envío",
+                description="Recorrer un rombo cuya salida No rodea el proceso.",
+                instructions="Recorre el diagrama del envío con `peso = 10` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "envio_si_sin_sino",
+                        "ancho": 620,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: un Si sin SiNo",
+                        "descripcion": "Inicio. Leer peso. Proceso: coste toma 5. Decisión: ¿peso es mayor que 10? Si es sí: coste toma coste más 3. Si es no, el flujo rodea ese proceso. Los dos caminos se unen. Escribir coste. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 280,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer peso",
+                                "x": 280,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "coste <- 5",
+                                "x": 280,
+                                "y": 195,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿peso > 10?",
+                                "x": 280,
+                                "y": 300,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "si": {
+                                "forma": "proceso",
+                                "texto": "coste <- coste + 3",
+                                "x": 280,
+                                "y": 420,
+                                "w": 210,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir coste",
+                                "x": 280,
+                                "y": 530,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 280, "y": 605},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "si",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [292, 365],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[500, 300], [500, 478], [280, 478]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [410, 290],
+                            },
+                            {
+                                "de": "si",
+                                "a": "esc",
+                                "llega": [280, 478],
+                                "sin_flecha": True,
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[280, 478]],
+                    },
+                    "valores": {"peso": 10},
+                    "ayuda": "¿10 es mayor que 10?",
+                },
+                answer_key={"salida": "5"},
+            ),
+            ExerciseTemplate(
                 title="Las dos ramas",
                 description="Un Si/SiNo completo, con la salida fuera del condicional.",
-                instructions=(
-                    "Sigue el algoritmo y escribe la salida. Fijate en que el `Escribir` esta **fuera** del condicional."
-                ),
+                instructions="Sigue el algoritmo y escribe la salida. Fijate en que el `Escribir` esta **fuera** del condicional.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -1094,23 +2933,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "ayuda": "Escribe el texto sin comillas.",
                 },
                 answer_key={"salida": "Todavia no"},
-            ),
-            ExerciseTemplate(
-                title="Condiciones compuestas",
-                description="Evaluar Y, O y NO con unos valores dados.",
-                instructions=(
-                    "Con `edad` valiendo 20 y `socio` valiendo Verdadero, calcula las cuatro condiciones y escribe las cuatro lineas de salida.\n"
-                    "\n"
-                    "Escribe `Verdadero` o `Falso` en cada linea."
-                ),
-                starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="predict_output",
-                spec={
-                    "pseudocodigo": "Algoritmo Condiciones\n    edad <- 20\n    socio <- Verdadero\n    Escribir edad >= 18 Y edad < 65\n    Escribir edad < 18 O socio\n    Escribir NO socio\n    Escribir edad > 30 Y socio\nFinAlgoritmo"
-                },
-                answer_key={"salida": "Verdadero\nVerdadero\nFalso\nFalso"},
             ),
             ExerciseTemplate(
                 title="Decisiones encadenadas",
@@ -1146,32 +2968,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         "puntos = 69",
                     ],
                     "celdas": [["A"], ["A"], ["B"], ["B"], ["C"]],
-                },
-            ),
-            ExerciseTemplate(
-                title="La rama que no salta nunca",
-                description="Detectar una condicion imposible.",
-                instructions=(
-                    "En este algoritmo hay una rama que **no se ejecuta jamas**, con ningun valor de `edad`. ¿Cual es el problema?"
-                ),
-                starter_code="",
-                difficulty="hard",
-                points=20,
-                exercise_type="mcq",
-                spec={
-                    "pseudocodigo": 'Algoritmo Tarifa\n    Leer edad\n    Si edad > 65 Y edad < 18 Entonces\n        tarifa <- "reducida"\n    SiNo\n        tarifa <- "normal"\n    FinSi\nFinAlgoritmo',
-                    "pregunta": "¿Por que nunca sale la tarifa reducida?",
-                    "opciones": [
-                        "Porque falta leer la tarifa antes.",
-                        "Porque ningun numero es a la vez mayor que 65 y menor que 18: con `Y` hacen falta las dos.",
-                        "Porque el SiNo siempre gana.",
-                        "Porque las condiciones estan al reves y habria que cambiar > por <.",
-                    ],
-                },
-                answer_key={
-                    "correcta": 1,
-                    "motivo": "Eso es: con `Y` tienen que cumplirse las dos, y aqui se excluyen. La regla queria un `O`.",
-                    "pista": "Busca un numero que cumpla las dos partes a la vez. ¿Existe?",
                 },
             ),
             ExerciseTemplate(
@@ -1212,74 +3008,785 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "celdas": [["A", "B"], ["B", "B"], ["C", "C"]],
                 },
             ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la nota",
+                description="Recorrer rombos encadenados.",
+                instructions="Recorre el diagrama de la nota con `puntos = 89` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "nota_rombos_encadenados",
+                        "ancho": 820,
+                        "alto": 700,
+                        "titulo": "Diagrama de flujo: decisiones encadenadas para la nota",
+                        "descripcion": "Inicio. Leer puntos. Decisión: ¿puntos es mayor o igual que 90? Si es sí: nota toma A. Si es no, otra decisión: ¿puntos es mayor o igual que 70? Si es sí: nota toma B. Si es no: nota toma C. Los tres caminos se unen. Escribir nota. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer puntos",
+                                "x": 300,
+                                "y": 115,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿puntos >= 90?",
+                                "x": 300,
+                                "y": 215,
+                                "w": 220,
+                                "h": 90,
+                            },
+                            "a": {
+                                "forma": "proceso",
+                                "texto": 'nota <- "A"',
+                                "x": 580,
+                                "y": 215,
+                                "w": 170,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿puntos >= 70?",
+                                "x": 300,
+                                "y": 345,
+                                "w": 220,
+                                "h": 90,
+                            },
+                            "b": {
+                                "forma": "proceso",
+                                "texto": 'nota <- "B"',
+                                "x": 580,
+                                "y": 345,
+                                "w": 170,
+                            },
+                            "c": {
+                                "forma": "proceso",
+                                "texto": 'nota <- "C"',
+                                "x": 300,
+                                "y": 465,
+                                "w": 170,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir nota",
+                                "x": 300,
+                                "y": 590,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 665},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "a",
+                                "sale": "der",
+                                "entra": "izq",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [440, 205],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [314, 280],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "b",
+                                "sale": "der",
+                                "entra": "izq",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [440, 335],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "c",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [314, 410],
+                            },
+                            {
+                                "de": "a",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[740, 215], [740, 535], [300, 535]],
+                                "llega": [300, 535],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "b",
+                                "a": "esc",
+                                "sale": "abajo",
+                                "puntos": [[580, 535]],
+                                "llega": [580, 535],
+                                "sin_flecha": True,
+                            },
+                            {"de": "c", "a": "esc"},
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[580, 535], [300, 535]],
+                    },
+                    "valores": {"puntos": 89},
+                    "ayuda": "Escribe solo la letra, sin comillas.",
+                },
+                answer_key={"salida": "B"},
+            ),
+            ExerciseTemplate(
+                title="Condiciones compuestas",
+                description="Evaluar Y, O y NO con unos valores dados.",
+                instructions=(
+                    "Con `edad` valiendo 20 y `socio` valiendo Verdadero, calcula las cuatro condiciones y escribe las cuatro lineas de salida.\n"
+                    "\n"
+                    "Escribe `Verdadero` o `Falso` en cada linea."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Condiciones\n    edad <- 20\n    socio <- Verdadero\n    Escribir edad >= 18 Y edad < 65\n    Escribir edad < 18 O socio\n    Escribir NO socio\n    Escribir edad > 30 Y socio\nFinAlgoritmo"
+                },
+                answer_key={"salida": "Verdadero\nVerdadero\nFalso\nFalso"},
+            ),
+            ExerciseTemplate(
+                title="La rama que no salta nunca",
+                description="Detectar una condicion imposible.",
+                instructions="En este algoritmo hay una rama que **no se ejecuta jamas**, con ningun valor de `edad`. ¿Cual es el problema?",
+                starter_code="",
+                difficulty="hard",
+                points=20,
+                exercise_type="mcq",
+                spec={
+                    "pseudocodigo": 'Algoritmo Tarifa\n    Leer edad\n    Si edad > 65 Y edad < 18 Entonces\n        tarifa <- "reducida"\n    SiNo\n        tarifa <- "normal"\n    FinSi\nFinAlgoritmo',
+                    "pregunta": "¿Por que nunca sale la tarifa reducida?",
+                    "opciones": [
+                        "Porque falta leer la tarifa antes.",
+                        "Porque ningun numero es a la vez mayor que 65 y menor que 18: con `Y` hacen falta las dos.",
+                        "Porque el SiNo siempre gana.",
+                        "Porque las condiciones estan al reves y habria que cambiar > por <.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Eso es: con `Y` tienen que cumplirse las dos, y aqui se excluyen. La regla queria un `O`.",
+                    "pista": "Busca un numero que cumpla las dos partes a la vez. ¿Existe?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Tabla de verdad",
+                description="Completar la tabla de Y, O y NO.",
+                instructions="Completa la tabla de verdad. Escribe `Verdadero` o `Falso` en cada celda.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["p Y q", "p O q", "NO p"],
+                    "filas": [
+                        {
+                            "etiqueta": "p Verdadero, q Verdadero",
+                            "fijas": ["Verdadero", "Verdadero", "Falso"],
+                        },
+                        {"etiqueta": "p Verdadero, q Falso"},
+                        {"etiqueta": "p Falso, q Verdadero"},
+                        {"etiqueta": "p Falso, q Falso"},
+                    ],
+                    "ayuda": "Y pide las dos; O se conforma con una.",
+                },
+                answer_key={
+                    "columnas": ["p Y q", "p O q", "NO p"],
+                    "etiquetas_filas": [
+                        "p Verdadero, q Verdadero",
+                        "p Verdadero, q Falso",
+                        "p Falso, q Verdadero",
+                        "p Falso, q Falso",
+                    ],
+                    "celdas": [
+                        ["Verdadero", "Verdadero", "Falso"],
+                        ["Falso", "Verdadero", "Falso"],
+                        ["Falso", "Verdadero", "Verdadero"],
+                        ["Falso", "Falso", "Verdadero"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Años bisiestos",
+                description="Aplicar una condición compuesta.",
+                instructions="Completa la tabla con lo que escribe el algoritmo del año bisiesto para cada año: `Sí` o `No`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo Bisiesto\n    Leer anio\n    Si (anio MOD 4 = 0 Y anio MOD 100 <> 0) O anio MOD 400 = 0 Entonces\n        Escribir "Sí"\n    SiNo\n        Escribir "No"\n    FinSi\nFinAlgoritmo',
+                    "columnas": ["salida"],
+                    "filas": [
+                        {"etiqueta": "anio = 2024", "fijas": ["Sí"]},
+                        {"etiqueta": "anio = 1900"},
+                        {"etiqueta": "anio = 2000"},
+                        {"etiqueta": "anio = 2023"},
+                        {"etiqueta": "anio = 2100"},
+                    ],
+                    "ayuda": "Calcula los tres restos: entre 4, entre 100 y entre 400.",
+                },
+                answer_key={
+                    "columnas": ["salida"],
+                    "etiquetas_filas": [
+                        "anio = 2024",
+                        "anio = 1900",
+                        "anio = 2000",
+                        "anio = 2023",
+                        "anio = 2100",
+                    ],
+                    "celdas": [["Sí"], ["No"], ["Sí"], ["No"], ["No"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="El mayor de tres",
+                description="Seguir dos Si consecutivos.",
+                instructions="Sigue el algoritmo `MayorDeTres` con `a = 3`, `b = 8` y `c = 8`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo MayorDeTres\n    a <- 3\n    b <- 8\n    c <- 8\n    mayor <- a\n    Si b > mayor Entonces\n        mayor <- b\n    FinSi\n    Si c > mayor Entonces\n        mayor <- c\n    FinSi\n    Escribir mayor\nFinAlgoritmo",
+                    "ayuda": "En el segundo Si, ¿8 es mayor que 8?",
+                },
+                answer_key={"salida": "8"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Según: elegir entre varios casos",
+        description=(
+            "Elegir entre muchos casos de un mismo valor con Según, cuándo conviene más que una cadena de Si y qué hacer con los demás casos."
+        ),
+        content=(
+            "## Cuando hay muchos casos de un mismo valor\n"
+            "\n"
+            "En la lección anterior encadenaste `Si` para elegir entre tres notas. Hay un tipo de\n"
+            "problema en el que encadenar resulta largo y repetitivo: cuando la decisión depende de\n"
+            "**cuál de varios valores fijos** tiene una variable. Por ejemplo, el puesto en una\n"
+            "carrera: 1 es oro, 2 es plata, 3 es bronce, y cualquier otro puesto no lleva ninguna.\n"
+            "\n"
+            "Con `Si` habría que preguntar tres veces lo mismo, `puesto = 1`, `puesto = 2`,\n"
+            "`puesto = 3`, con tres niveles de sangría. Para esto existe la **selección múltiple**,\n"
+            "que en pseudocódigo se escribe `Según`.\n"
+            "\n"
+            "## Según ... Hacer ... FinSegun\n"
+            "\n"
+            "`Según` mira el valor de una variable y ejecuta **el caso que coincide**:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Medalla\n"
+            "    Leer puesto\n"
+            "    Segun puesto Hacer\n"
+            "        1:\n"
+            '            medalla <- "oro"\n'
+            "        2:\n"
+            '            medalla <- "plata"\n'
+            "        3:\n"
+            '            medalla <- "bronce"\n'
+            "        De Otro Modo:\n"
+            '            medalla <- "ninguna"\n'
+            "    FinSegun\n"
+            "    Escribir medalla\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "- Cada caso empieza con un valor seguido de dos puntos, y su bloque va más a la derecha.\n"
+            "- Se ejecuta **un solo caso**: el primero cuyo valor coincide.\n"
+            "- `De Otro Modo:` es opcional y recoge todos los valores que no aparecen en ningún caso.\n"
+            "  Si se omite y ningún caso coincide, no se ejecuta nada.\n"
+            "- Después de ejecutar el caso, el algoritmo sigue en la línea que viene después de\n"
+            "  `FinSegun`.\n"
+            "\n"
+            "**En el diagrama.** Aquí sí se usa un **rombo con varias salidas**: dentro va la variable\n"
+            "que se mira, y cada salida lleva **el valor** que la elige. La norma ISO 5807 define el\n"
+            "rombo como el símbolo que decide cuál de varios caminos se sigue; una pregunta de sí o no\n"
+            "es el caso de dos caminos. Lo que no puede faltar es el rótulo de cada salida, y dos\n"
+            "salidas no pueden tener el mismo valor.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "segun_medalla", "ancho": 850, "alto": 640, "titulo": "Diagrama de flujo: Según el puesto, la medalla", "descripcion": "Inicio. Leer puesto. Rombo de selección múltiple con el valor de puesto y cuatro salidas rotuladas: 1, medalla toma oro; 2, medalla toma plata; 3, medalla toma bronce; De otro modo, medalla toma ninguna. Los cuatro caminos se unen. Escribir medalla. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 410, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer puesto", "x": 410, "y": 115}, "seg": {"forma": "decision", "texto": "puesto", "x": 410, "y": 215, "w": 170, "h": 84, "segun": true}, "c1": {"forma": "proceso", "texto": "medalla <- \\"oro\\"", "x": 110, "y": 410, "w": 165}, "c2": {"forma": "proceso", "texto": "medalla <- \\"plata\\"", "x": 310, "y": 410, "w": 165}, "c3": {"forma": "proceso", "texto": "medalla <- \\"bronce\\"", "x": 510, "y": 410, "w": 165}, "c4": {"forma": "proceso", "texto": "medalla <- \\"ninguna\\"", "x": 710, "y": 410, "w": 165}, "esc": {"forma": "salida", "texto": "Escribir medalla", "x": 410, "y": 530, "w": 200}, "fin": {"forma": "fin", "texto": "Fin", "x": 410, "y": 605}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "seg"}, {"de": "seg", "a": "c1", "sale": "abajo", "puntos": [[410, 290], [110, 290]], "etiqueta": "1", "pos_etiqueta": [118, 322]}, {"de": "seg", "a": "c2", "sale": "abajo", "puntos": [[410, 290], [310, 290]], "etiqueta": "2", "pos_etiqueta": [318, 322]}, {"de": "seg", "a": "c3", "sale": "abajo", "puntos": [[410, 290], [510, 290]], "etiqueta": "3", "pos_etiqueta": [518, 322]}, {"de": "seg", "a": "c4", "sale": "abajo", "puntos": [[410, 290], [710, 290]], "etiqueta": "De otro modo", "pos_etiqueta": [718, 322]}, {"de": "c1", "a": "esc", "puntos": [[110, 460], [410, 460]], "llega": [410, 460], "sin_flecha": true}, {"de": "c2", "a": "esc", "puntos": [[310, 460]], "llega": [310, 460], "sin_flecha": true}, {"de": "c3", "a": "esc", "puntos": [[510, 460]], "llega": [510, 460], "sin_flecha": true}, {"de": "c4", "a": "esc", "puntos": [[710, 460], [410, 460]]}, {"de": "esc", "a": "fin"}], "uniones": [[410, 290], [310, 460], [410, 460], [510, 460]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Sigue el diagrama de las medallas.** Recorrer un rombo de varias salidas.\n"
+            "\n"
+            "## Varios valores en un mismo caso\n"
+            "\n"
+            "Un caso puede reunir varios valores separados por comas. Cuántos días tiene un mes (en\n"
+            "un año que no es bisiesto):\n"
+            "\n"
+            "```\n"
+            "Algoritmo DiasDelMes\n"
+            "    Leer mes                         // 1 a 12, en un año que no es bisiesto\n"
+            "    Segun mes Hacer\n"
+            "        1, 3, 5, 7, 8, 10, 12:\n"
+            "            Escribir 31\n"
+            "        4, 6, 9, 11:\n"
+            "            Escribir 30\n"
+            "        2:\n"
+            "            Escribir 28\n"
+            "        De Otro Modo:\n"
+            '            Escribir "mes no válido"\n'
+            "    FinSegun\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Sin la coma harían falta siete casos que escriben 31. Fíjate en que ningún valor aparece\n"
+            "en dos casos: si apareciera, solo contaría el primero y el segundo sería un error de\n"
+            "diseño.\n"
+            "\n"
+            "**Práctica 2 · Días del mes.** Elegir el caso con varios valores.\n"
+            "\n"
+            "**Práctica 3 · El caso repetido.** Reconocer un Según mal diseñado.\n"
+            "\n"
+            "## Según o Si encadenados\n"
+            "\n"
+            "Todo `Según` se puede escribir con `Si` encadenados que preguntan con `=`. Estos dos\n"
+            "algoritmos hacen exactamente lo mismo para cualquier puesto:\n"
+            "\n"
+            "```\n"
+            "Algoritmo MedallaConSi\n"
+            "    Leer puesto\n"
+            "    Si puesto = 1 Entonces\n"
+            '        medalla <- "oro"\n'
+            "    SiNo\n"
+            "        Si puesto = 2 Entonces\n"
+            '            medalla <- "plata"\n'
+            "        SiNo\n"
+            "            Si puesto = 3 Entonces\n"
+            '                medalla <- "bronce"\n'
+            "            SiNo\n"
+            '                medalla <- "ninguna"\n'
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinSi\n"
+            "    Escribir medalla\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Entonces, ¿cuándo usar cada uno?\n"
+            "\n"
+            "- **`Según`**, cuando se compara **una sola variable** con **valores fijos**: un número\n"
+            "  de opción, un mes, un día de la semana, una categoría.\n"
+            "- **`Si`**, cuando la condición es un **rango** (`puntos >= 90`), combina varias\n"
+            "  variables o usa `Y` y `O`. `Según` no puede preguntar «¿mayor que 90?»: solo «¿igual a\n"
+            "  este valor?».\n"
+            "\n"
+            "**Práctica 4 · ¿Según o Si?.** Elegir la estructura adecuada.\n"
+            "\n"
+            "## Un caso puede tener de todo: la calculadora\n"
+            "\n"
+            "Dentro de un caso cabe cualquier cosa, también un `Si`. Una calculadora con menú:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Calculadora\n"
+            "    Leer a, b, op                    // op: 1 suma, 2 resta, 3 producto, 4 división\n"
+            "    Segun op Hacer\n"
+            "        1:\n"
+            "            Escribir a + b\n"
+            "        2:\n"
+            "            Escribir a - b\n"
+            "        3:\n"
+            "            Escribir a * b\n"
+            "        4:\n"
+            "            Si b = 0 Entonces\n"
+            '                Escribir "No se puede dividir entre 0"\n'
+            "            SiNo\n"
+            "                Escribir a / b\n"
+            "            FinSi\n"
+            "        De Otro Modo:\n"
+            '            Escribir "Opción no válida"\n'
+            "    FinSegun\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El caso 4 protege la división: si `b` es 0, avisa en lugar de dividir. Y `De Otro Modo`\n"
+            "atiende a quien escribe una opción que no existe. Pensar en estos dos casos antes de que\n"
+            "pasen es lo que hace robusto a un algoritmo con menú.\n"
+            "\n"
+            "**Práctica 5 · La calculadora.** Seguir un Según con un Si dentro.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar `Según` para rangos.** `Según` compara igualdades; para `>=` o `<` hace falta `Si`.\n"
+            "- **Repetir un valor en dos casos.** Solo se ejecuta el primero.\n"
+            "- **Olvidar `De Otro Modo`.** Si llega un valor inesperado, no pasa nada y el error queda\n"
+            "  escondido.\n"
+            "- **Esperar que se ejecuten varios casos.** Se ejecuta uno solo.\n"
+            "- **Dejar salidas sin rótulo en el diagrama.** Cada salida del rombo dice qué valor la elige.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **`Según variable Hacer`** ejecuta el caso cuyo valor coincide; uno solo.\n"
+            "- **Varios valores** en un caso se separan con comas.\n"
+            "- **`De Otro Modo`** recoge lo que no coincide con ningún caso.\n"
+            "- **Diagrama:** un rombo con la variable dentro y una salida rotulada por caso.\n"
+            "- **`Según`** para valores fijos de una variable; **`Si`** para rangos y condiciones\n"
+            "  compuestas.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Desde la versión 3.10, Python tiene `match`, que cumple el papel de `Según` (y hace\n"
+            "bastante más). `case _` es el `De Otro Modo`:\n"
+            "\n"
+            "```python\n"
+            "puesto = 2\n"
+            "match puesto:\n"
+            "    case 1:\n"
+            '        medalla = "oro"\n'
+            "    case 2:\n"
+            '        medalla = "plata"\n'
+            "    case 3:\n"
+            '        medalla = "bronce"\n'
+            "    case _:\n"
+            '        medalla = "ninguna"\n'
+            "print(medalla)\n"
+            "```\n"
+            "\n"
+            "Escribe `plata`. En versiones anteriores se usa `if`, `elif` y `else`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-32,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Condicionales"],
+        exercises=[
+            ExerciseTemplate(
+                title="Sigue el diagrama de las medallas",
+                description="Recorrer un rombo de varias salidas.",
+                instructions="Recorre el diagrama con `puesto = 4` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "segun_medalla",
+                        "ancho": 850,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: Según el puesto, la medalla",
+                        "descripcion": "Inicio. Leer puesto. Rombo de selección múltiple con el valor de puesto y cuatro salidas rotuladas: 1, medalla toma oro; 2, medalla toma plata; 3, medalla toma bronce; De otro modo, medalla toma ninguna. Los cuatro caminos se unen. Escribir medalla. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 410,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer puesto",
+                                "x": 410,
+                                "y": 115,
+                            },
+                            "seg": {
+                                "forma": "decision",
+                                "texto": "puesto",
+                                "x": 410,
+                                "y": 215,
+                                "w": 170,
+                                "h": 84,
+                                "segun": True,
+                            },
+                            "c1": {
+                                "forma": "proceso",
+                                "texto": 'medalla <- "oro"',
+                                "x": 110,
+                                "y": 410,
+                                "w": 165,
+                            },
+                            "c2": {
+                                "forma": "proceso",
+                                "texto": 'medalla <- "plata"',
+                                "x": 310,
+                                "y": 410,
+                                "w": 165,
+                            },
+                            "c3": {
+                                "forma": "proceso",
+                                "texto": 'medalla <- "bronce"',
+                                "x": 510,
+                                "y": 410,
+                                "w": 165,
+                            },
+                            "c4": {
+                                "forma": "proceso",
+                                "texto": 'medalla <- "ninguna"',
+                                "x": 710,
+                                "y": 410,
+                                "w": 165,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir medalla",
+                                "x": 410,
+                                "y": 530,
+                                "w": 200,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 410, "y": 605},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "seg"},
+                            {
+                                "de": "seg",
+                                "a": "c1",
+                                "sale": "abajo",
+                                "puntos": [[410, 290], [110, 290]],
+                                "etiqueta": "1",
+                                "pos_etiqueta": [118, 322],
+                            },
+                            {
+                                "de": "seg",
+                                "a": "c2",
+                                "sale": "abajo",
+                                "puntos": [[410, 290], [310, 290]],
+                                "etiqueta": "2",
+                                "pos_etiqueta": [318, 322],
+                            },
+                            {
+                                "de": "seg",
+                                "a": "c3",
+                                "sale": "abajo",
+                                "puntos": [[410, 290], [510, 290]],
+                                "etiqueta": "3",
+                                "pos_etiqueta": [518, 322],
+                            },
+                            {
+                                "de": "seg",
+                                "a": "c4",
+                                "sale": "abajo",
+                                "puntos": [[410, 290], [710, 290]],
+                                "etiqueta": "De otro modo",
+                                "pos_etiqueta": [718, 322],
+                            },
+                            {
+                                "de": "c1",
+                                "a": "esc",
+                                "puntos": [[110, 460], [410, 460]],
+                                "llega": [410, 460],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "c2",
+                                "a": "esc",
+                                "puntos": [[310, 460]],
+                                "llega": [310, 460],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "c3",
+                                "a": "esc",
+                                "puntos": [[510, 460]],
+                                "llega": [510, 460],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "c4",
+                                "a": "esc",
+                                "puntos": [[710, 460], [410, 460]],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[410, 290], [310, 460], [410, 460], [510, 460]],
+                    },
+                    "valores": {"puesto": 4},
+                    "ayuda": "¿Hay una salida rotulada 4?",
+                },
+                answer_key={"salida": "ninguna"},
+            ),
+            ExerciseTemplate(
+                title="Días del mes",
+                description="Elegir el caso con varios valores.",
+                instructions=(
+                    "Completa la tabla con lo que escribe el algoritmo `DiasDelMes` para cada mes.\n"
+                    "\n"
+                    "Escribe el texto sin comillas."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo DiasDelMes\n    Leer mes                         // 1 a 12, en un año que no es bisiesto\n    Segun mes Hacer\n        1, 3, 5, 7, 8, 10, 12:\n            Escribir 31\n        4, 6, 9, 11:\n            Escribir 30\n        2:\n            Escribir 28\n        De Otro Modo:\n            Escribir "mes no válido"\n    FinSegun\nFinAlgoritmo',
+                    "columnas": ["salida"],
+                    "filas": [
+                        {"etiqueta": "mes = 1", "fijas": ["31"]},
+                        {"etiqueta": "mes = 2"},
+                        {"etiqueta": "mes = 6"},
+                        {"etiqueta": "mes = 8"},
+                        {"etiqueta": "mes = 13"},
+                    ],
+                    "ayuda": "Busca el valor en cada lista de casos.",
+                },
+                answer_key={
+                    "columnas": ["salida"],
+                    "etiquetas_filas": [
+                        "mes = 1",
+                        "mes = 2",
+                        "mes = 6",
+                        "mes = 8",
+                        "mes = 13",
+                    ],
+                    "celdas": [["31"], ["28"], ["30"], ["31"], ["mes no válido"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="El caso repetido",
+                description="Reconocer un Según mal diseñado.",
+                instructions="Un estudiante escribe estos casos: `1, 2: ...`, `2, 3: ...` y `De Otro Modo: ...`. ¿Qué problema tiene?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué problema tienen esos casos?",
+                    "opciones": [
+                        "Ninguno: con 2 se ejecutan los dos casos.",
+                        "El 2 aparece en dos casos: el segundo nunca se ejecuta con 2, y el diseño es confuso.",
+                        "Falta un caso para el 0.",
+                        "De Otro Modo debe ir primero.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: se ejecuta un solo caso, el primero que coincide; repetir un valor es un error de diseño.",
+                    "pista": "¿Cuántos casos se ejecutan como máximo?",
+                },
+            ),
+            ExerciseTemplate(
+                title="¿Según o Si?",
+                description="Elegir la estructura adecuada.",
+                instructions="¿En cuál de estos problemas encaja mejor un `Según`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Dónde encaja mejor un Según?",
+                    "opciones": [
+                        "Clasificar una temperatura en fría (menos de 15), templada o caliente (más de 25).",
+                        "Escribir el nombre del día a partir de un número del 1 al 7.",
+                        "Decidir si una persona puede votar según su edad y su nacionalidad.",
+                        "Saber si un número está entre 10 y 20.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: es una variable comparada con siete valores fijos. Las demás usan rangos o varias condiciones.",
+                    "pista": "Según solo pregunta si la variable es igual a un valor.",
+                },
+            ),
+            ExerciseTemplate(
+                title="La calculadora",
+                description="Seguir un Según con un Si dentro.",
+                instructions="Sigue el algoritmo `Calculadora` en cada caso y escribe las tres líneas de salida, una por caso, en este orden: (a = 7, b = 0, op = 4), (a = 7, b = 2, op = 2), (a = 7, b = 2, op = 9).",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Calculadora\n    Leer a, b, op                    // op: 1 suma, 2 resta, 3 producto, 4 división\n    Segun op Hacer\n        1:\n            Escribir a + b\n        2:\n            Escribir a - b\n        3:\n            Escribir a * b\n        4:\n            Si b = 0 Entonces\n                Escribir "No se puede dividir entre 0"\n            SiNo\n                Escribir a / b\n            FinSi\n        De Otro Modo:\n            Escribir "Opción no válida"\n    FinSegun\nFinAlgoritmo',
+                    "ayuda": "Escribe los textos sin comillas.",
+                },
+                answer_key={
+                    "salida": "No se puede dividir entre 0\n5\nOpción no válida"
+                },
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Bucles",
         description=(
-            "Repetir: Mientras y Para, contadores y acumuladores, condicion de parada y el uno de mas que se lleva media hora de depuracion."
+            "Repetir: Mientras y Para, contadores y acumuladores, bucles anidados, la condición de parada y el error del uno de más."
         ),
         content=(
-            "# Bucles\n"
+            "## Por qué repetir\n"
             "\n"
-            "Un bucle repite un bloque de instrucciones. Es lo que permite que un algoritmo de diez lineas procese diez mil pedidos, y es tambien donde mas se equivoca todo el mundo: por una vuelta de mas, por una de menos, o porque no termina.\n"
+            "Un **bucle** repite un bloque de instrucciones. Es lo que permite que un algoritmo de\n"
+            "diez líneas procese diez mil pedidos, y es también donde más errores se cometen: por una\n"
+            "vuelta de más, por una de menos o porque no termina.\n"
             "\n"
-            "## Por que repetir\n"
+            "Sumar tres números se puede escribir a mano. Sumar los del 1 al 100 también, con mucha\n"
+            "paciencia. Sumar los de una lista cuyo tamaño todavía no conoces, no. Un bucle separa\n"
+            "**lo que se repite** de **cuántas veces se repite**, y por eso el algoritmo no depende\n"
+            "del tamaño del problema.\n"
             "\n"
-            "Sumar tres numeros se puede escribir a mano. Sumar los numeros del 1 al 100 tambien, con mucha paciencia. Sumar los de una lista que todavia no sabes cuanto mide, no.\n"
+            "## Mientras: repetir mientras algo sea cierto\n"
             "\n"
-            "Un bucle separa **lo que se repite** de **cuantas veces se repite**, y eso es lo que hace que el algoritmo no dependa del tamaño del problema.\n"
-            "\n"
-            "## Mientras: repetir hasta que algo cambie\n"
-            "\n"
-            "`Mientras` comprueba la condicion **antes** de cada vuelta. Si es falsa desde el principio, el bloque no se ejecuta ni una vez.\n"
+            "`Mientras` comprueba la condición **antes** de cada vuelta. Si es falsa desde el\n"
+            "principio, el bloque no se ejecuta ni una vez.\n"
             "\n"
             "```\n"
             "Algoritmo Cuenta\n"
             "    i <- 1\n"
             "    Mientras i <= 3 Hacer\n"
-            "        Escribir i                   // 1, despues 2, despues 3\n"
-            "        i <- i + 1                   // sin esta linea, i se queda en 1 para siempre\n"
+            "        Escribir i\n"
+            "        i <- i + 1                   // sin esta línea, i se queda en 1 para siempre\n"
             "    FinMientras\n"
             '    Escribir "Fin"\n'
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Escribe 1, 2, 3 y Fin. Tres detalles que hay que tener siempre en la cabeza:\n"
+            "Tres detalles para tener siempre presentes:\n"
             "\n"
-            "1. La condicion se comprueba **antes** de entrar, tambien la primera vez.\n"
-            "2. Dentro tiene que haber algo que **acerque la condicion a ser falsa**. Aqui, `i <- i + 1`.\n"
-            "3. Al salir, `i` vale **4**, no 3: la vuelta que no se hace es la que dejo la condicion en falso.\n"
+            "1. La condición se comprueba **antes** de entrar, también la primera vez.\n"
+            "2. Dentro tiene que haber algo que **acerque la condición a ser falsa**: aquí,\n"
+            "   `i <- i + 1`.\n"
+            "3. Al salir, `i` vale **4**, no 3: el bucle termina cuando la condición se vuelve falsa.\n"
+            "\n"
+            "En el diagrama, un `Mientras` es un rombo con una flecha que **vuelve hacia arriba**\n"
+            "desde el final del bloque hasta la pregunta. Esa flecha de regreso es lo que hace que un\n"
+            "diagrama tenga un bucle: lo viste en la suma de la lección «Resolver problemas antes de escribir» y en Euclides.\n"
+            "\n"
+            "**Práctica 1 · Cuantas vueltas da este Mientras.** La diferencia entre < y <=.\n"
             "\n"
             "## Contadores y acumuladores\n"
             "\n"
-            "Son las dos variables que aparecen en casi todos los bucles, y conviene distinguirlas:\n"
+            "Son las dos variables que aparecen en casi todos los bucles:\n"
             "\n"
             "```\n"
             "Algoritmo Estadisticas\n"
-            "    suma <- 0                        // acumulador: empieza en 0 porque se le SUMA\n"
+            "    suma <- 0                        // acumulador: empieza en 0 porque se le suma\n"
             "    cuantos <- 0                     // contador: cuenta vueltas\n"
             "    i <- 2\n"
             "    Mientras i <= 6 Hacer\n"
-            "        suma <- suma + i             // el acumulador crece segun el dato\n"
-            "        cuantos <- cuantos + 1       // el contador crece de uno en uno, siempre\n"
+            "        suma <- suma + i             // crece según el dato\n"
+            "        cuantos <- cuantos + 1       // crece de uno en uno\n"
             "        i <- i + 2                   // 2, 4, 6\n"
             "    FinMientras\n"
-            "    Escribir suma                    // 12\n"
-            "    Escribir cuantos                 // 3\n"
+            "    Escribir suma\n"
+            "    Escribir cuantos\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "- Un **contador** sube de uno en uno. Responde *¿cuantas veces?*\n"
-            "- Un **acumulador** va juntando valores. Responde *¿cuanto en total?*\n"
+            "- Un **contador** sube de uno en uno. Responde *¿cuántas veces?*\n"
+            "- Un **acumulador** va juntando valores. Responde *¿cuánto en total?*\n"
             "\n"
-            "Los dos se inicializan **antes** del bucle. Un acumulador que empieza dentro se reinicia en cada vuelta y acaba valiendo solo lo ultimo; es un error que da resultados casi creibles, que son los peores.\n"
+            "Los dos se inicializan **antes** del bucle. Un acumulador que se inicializa dentro se\n"
+            "reinicia en cada vuelta y termina valiendo solo lo último. Para multiplicar, el\n"
+            "acumulador empieza en **1**, no en 0: cualquier número por cero es cero.\n"
             "\n"
-            "Para multiplicar, el acumulador empieza en **1**, no en 0: cualquier cosa por cero es cero.\n"
+            "**Práctica 2 · Contador y acumulador.** Dos variables que crecen de forma distinta.\n"
             "\n"
-            "## Para: cuando sabes cuantas vueltas\n"
+            "**Práctica 3 · Un acumulador que multiplica.** Por que este no puede empezar en 0.\n"
             "\n"
-            "Cuando el numero de vueltas se sabe de antemano, `Para` dice lo mismo en una linea: la variable, donde empieza y donde acaba.\n"
+            "## Para: cuando sabes cuántas vueltas\n"
+            "\n"
+            "Cuando el número de vueltas se sabe de antemano, `Para` lo dice en una línea: la\n"
+            "variable, dónde empieza y dónde termina.\n"
             "\n"
             "```\n"
             "Algoritmo Tabla\n"
@@ -1287,93 +3794,219 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "    Para i <- 1 Hasta 4 Hacer\n"
             "        total <- total + i           // i vale 1, 2, 3 y 4\n"
             "    FinPara\n"
-            "    Escribir total                   // 10\n"
+            "    Escribir total\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "`Para i <- 1 Hasta 4` da **cuatro** vueltas, con `i` valiendo 1, 2, 3 y 4. El limite esta incluido. Y no hace falta escribir `i <- i + 1`: el `Para` ya se encarga.\n"
+            "`Para i <- 1 Hasta 4` da **cuatro** vueltas, con `i` valiendo 1, 2, 3 y 4: el límite está\n"
+            "incluido, y no hace falta escribir `i <- i + 1` porque el `Para` se encarga.\n"
             "\n"
-            'Los dos bucles hacen lo mismo. Se elige `Para` cuando las vueltas se cuentan (*"para cada uno de los 10 productos"*) y `Mientras` cuando dependen de algo que pasa (*"mientras queden pedidos sin revisar"*).\n'
+            "Se elige `Para` cuando las vueltas se cuentan (*«para cada uno de los 10 productos»*) y\n"
+            "`Mientras` cuando dependen de algo que pasa (*«mientras queden pedidos sin revisar»*).\n"
+            "\n"
+            "**El `Para` en el diagrama.** La norma no tiene un símbolo propio para el `Para`: se\n"
+            "dibuja con las piezas que ya conoces. Un proceso inicializa la variable, un rombo\n"
+            "pregunta si llegó al límite, y al final del bloque un proceso la aumenta y la flecha\n"
+            "vuelve a la pregunta. Así se ve el factorial de `n` (el producto 1 × 2 × … × n):\n"
+            "\n"
+            "```\n"
+            "Algoritmo Factorial\n"
+            "    Leer n\n"
+            "    prod <- 1\n"
+            "    Para i <- 1 Hasta n Hacer\n"
+            "        prod <- prod * i\n"
+            "    FinPara\n"
+            "    Escribir prod\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "factorial_para", "ancho": 760, "alto": 600, "titulo": "Diagrama de flujo: factorial con un bucle Para", "descripcion": "Inicio. Leer n. Proceso: prod toma 1, i toma 1. Decisión: ¿i es menor o igual que n? Si es sí: prod toma prod por i, i toma i más 1, y el flujo vuelve a la decisión. Si es no: Escribir prod. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "prod <- 1\\ni <- 1", "x": 320, "y": 200}, "dec": {"forma": "decision", "texto": "¿i <= n?", "x": 320, "y": 320, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "prod <- prod * i\\ni <- i + 1", "x": 320, "y": 440, "w": 230}, "esc": {"forma": "salida", "texto": "Escribir prod", "x": 600, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 600, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [330, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[600, 320]], "etiqueta": "No", "pos_etiqueta": [440, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[320, 500], [130, 500], [130, 255]], "llega": [316, 255]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 255]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 4 · Un Para sencillo.** La salida de un bucle con limites incluidos.\n"
+            "\n"
+            "**Práctica 5 · Sigue el diagrama del factorial.** Recorrer un Para dibujado con rombo y flecha de regreso.\n"
+            "\n"
+            "## Para con paso\n"
+            "\n"
+            "Si la variable no debe avanzar de uno en uno, se indica el **paso**. Con un paso\n"
+            "negativo, el bucle cuenta hacia atrás:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Pasos\n"
+            "    Para i <- 2 Hasta 10 Con Paso 2 Hacer\n"
+            "        Escribir i                   // 2, 4, 6, 8, 10\n"
+            "    FinPara\n"
+            "    Para j <- 3 Hasta 1 Con Paso -1 Hacer\n"
+            "        Escribir j                   // 3, 2, 1\n"
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El límite se incluye solo si la variable cae exactamente en él: con\n"
+            "`Para i <- 1 Hasta 10 Con Paso 4`, `i` vale 1, 5 y 9, porque 13 ya se pasa.\n"
+            "\n"
+            "**Práctica 6 · Para con paso.** Seguir un bucle que avanza de tres en tres.\n"
+            "\n"
+            "## Bucles dentro de bucles\n"
+            "\n"
+            "Un bucle puede ir dentro de otro. Por cada vuelta del bucle de fuera, el de dentro da\n"
+            "**todas** sus vueltas. Con `n = 4`, este algoritmo dibuja un triángulo:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Triangulo\n"
+            "    Leer n\n"
+            "    Para fila <- 1 Hasta n Hacer\n"
+            '        linea <- ""\n'
+            "        Para k <- 1 Hasta fila Hacer\n"
+            '            linea <- linea + "*"\n'
+            "        FinPara\n"
+            "        Escribir linea\n"
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "En la fila 1 el bucle de dentro da 1 vuelta; en la fila 2, 2 vueltas; y así hasta la\n"
+            'fila `n`. En total, la línea `linea <- linea + "*"` se ejecuta 1 + 2 + … + n veces, que\n'
+            "según la fórmula de la lección «Resolver problemas antes de escribir» son `n(n + 1)/2`: 10 veces con `n = 4`. Cuando los dos\n"
+            "bucles van de 1 a `n` completos, son `n × n` vueltas. Contar así las vueltas es el\n"
+            "primer paso para medir cuánto cuesta un algoritmo, que verás más adelante.\n"
+            "\n"
+            "**Práctica 7 · Bucles anidados.** Seguir un bucle dentro de otro.\n"
+            "\n"
+            "**Práctica 8 · Cuántas veces se ejecuta.** Contar las vueltas de dos bucles anidados.\n"
             "\n"
             "## Cuando el bucle no termina\n"
             "\n"
-            "Un bucle no termina si nada acerca la condicion a ser falsa:\n"
+            "Un bucle no termina si nada acerca la condición a ser falsa:\n"
             "\n"
             "```\n"
             "Algoritmo Infinito\n"
             "    saldo <- 100\n"
             "    Mientras saldo > 0 Hacer\n"
             "        Escribir saldo\n"
-            "    FinMientras                      // saldo nunca cambia: vueltas infinitas\n"
+            "    FinMientras                      // saldo nunca cambia\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Falta la linea que baja `saldo`. La comprobacion es siempre la misma: **elige la variable de la condicion y busca donde cambia dentro del bucle**. Si no cambia, o cambia en la direccion equivocada, no termina.\n"
+            "Falta la línea que baja `saldo`. La revisión es siempre la misma: **elige la variable de\n"
+            "la condición y busca dónde cambia dentro del bucle**. Si no cambia, o cambia en la\n"
+            "dirección equivocada, no termina.\n"
             "\n"
-            "## El uno de mas\n"
-            "\n"
-            "Es el error mas comun con bucles, y merece su propia seccion.\n"
+            "A veces saber si un bucle termina es muy difícil. Este, con `n` entero positivo, divide\n"
+            "entre 2 si `n` es par y calcula `3n + 1` si es impar, hasta llegar a 1:\n"
             "\n"
             "```\n"
-            "Algoritmo Limites\n"
-            "    Para i <- 1 Hasta 5 Hacer\n"
-            "        Escribir i\n"
-            "    FinPara                          // escribe 1 2 3 4 5: CINCO vueltas\n"
-            "\n"
-            "    j <- 1\n"
-            "    Mientras j < 5 Hacer\n"
-            "        Escribir j\n"
-            "        j <- j + 1\n"
-            "    FinMientras                      // escribe 1 2 3 4: CUATRO vueltas\n"
+            "Algoritmo Collatz\n"
+            "    Leer n                           // entero mayor que 0\n"
+            "    pasos <- 0\n"
+            "    Mientras n <> 1 Hacer\n"
+            "        Si n MOD 2 = 0 Entonces\n"
+            "            n <- n DIV 2\n"
+            "        SiNo\n"
+            "            n <- 3 * n + 1\n"
+            "        FinSi\n"
+            "        pasos <- pasos + 1\n"
+            "    FinMientras\n"
+            "    Escribir pasos\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "`Hasta 5` incluye el 5. `Mientras j < 5` no llega a ejecutarse con `j` valiendo 5. Un `<` donde iba un `<=` quita exactamente una vuelta, que es justo lo que cuesta mas ver leyendo el codigo y se ve enseguida trazando.\n"
+            "Con `n = 6` recorre 6, 3, 10, 5, 16, 8, 4, 2, 1: ocho pasos. Se ha comprobado con\n"
+            "computador que llega a 1 para una cantidad enorme de valores de `n`, pero **nadie ha\n"
+            "demostrado** que llegue siempre. Es la **conjetura de Collatz**, un problema abierto de\n"
+            "las matemáticas. Moraleja: «parece que termina» no es una demostración. En la lección de\n"
+            "correctitud verás cómo se demuestra que un bucle termina.\n"
+            "\n"
+            "**Práctica 9 · El bucle que sale por dos motivos.** Trazar una condicion compuesta con Y.\n"
+            "\n"
+            "**Práctica 10 · Traza de Collatz.** Seguir un bucle con un Si dentro hasta que termina.\n"
+            "\n"
+            "## Un bucle con decisión dentro\n"
+            "\n"
+            "Dentro de un bucle cabe un condicional. En cada vuelta se decide qué hacer con el dato\n"
+            "de esa vuelta: aquí, repartir cada número en el acumulador de pares o en el de impares.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Repartir\n"
+            "    pares <- 0\n"
+            "    impares <- 0\n"
+            "    Para n <- 1 Hasta 5 Hacer\n"
+            "        Si n MOD 2 = 0 Entonces\n"
+            "            pares <- pares + n\n"
+            "        SiNo\n"
+            "            impares <- impares + n\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 11 · Bucle con decision dentro.** Dos acumuladores que no crecen en las mismas vueltas.\n"
+            "\n"
+            "## El uno de más\n"
+            "\n"
+            "Es el error más común con bucles:\n"
+            "\n"
+            "```\n"
+            "Para i <- 1 Hasta 5 Hacer ...       // cinco vueltas: 1, 2, 3, 4, 5\n"
+            "j <- 1\n"
+            "Mientras j < 5 Hacer ...            // cuatro vueltas: 1, 2, 3, 4\n"
+            "```\n"
+            "\n"
+            "`Hasta 5` incluye el 5. `Mientras j < 5` no entra con `j = 5`. Un `<` donde iba un `<=`\n"
+            "quita exactamente una vuelta: cuesta verlo leyendo y se ve enseguida trazando.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Olvidar la linea que hace avanzar el bucle.** Sin `i <- i + 1` (o sin nada que cambie la condicion), vueltas infinitas. Busca siempre donde cambia la variable de la condicion.\n"
-            "- **Inicializar el acumulador dentro del bucle.** Se reinicia en cada vuelta y acaba valiendo solo la ultima. Va antes.\n"
-            "- **Empezar en 0 un acumulador que multiplica.** Todo por cero es cero. Para multiplicar se empieza en 1.\n"
-            "- **Confundir `<` con `<=`.** Una vuelta de mas o de menos. Traza tres vueltas y lo ves.\n"
-            "- **Usar la variable de un `Para` despues del bucle.** Al salir de un `Mientras`, la variable tiene el primer valor que hace falsa la condicion; con paso 1, es uno mas que el ultimo usado. Con `Para`, el valor al salir depende del lenguaje (en Python se queda en el de la ultima vuelta), asi que no la uses despues del bucle.\n"
-            "- **Usar `Mientras` para algo contado.** Si sabes cuantas vueltas son, `Para` lo dice en una linea y no se te olvida el incremento.\n"
+            "- **Olvidar la línea que hace avanzar el bucle.** Busca dónde cambia la variable de la\n"
+            "  condición.\n"
+            "- **Inicializar el acumulador dentro del bucle.** Se reinicia en cada vuelta.\n"
+            "- **Empezar en 0 un acumulador que multiplica.** Para multiplicar se empieza en 1.\n"
+            "- **Confundir `<` con `<=`.** Una vuelta de más o de menos.\n"
+            "- **Usar la variable de un `Para` después del bucle.** Su valor al salir depende del\n"
+            "  lenguaje.\n"
+            "- **Creer que el bucle de dentro da una vuelta por vuelta de fuera.** Da todas las suyas.\n"
+            "- **Dar por hecho que un bucle termina.** Hay que mostrar qué lo acerca a la salida.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **`Mientras`**: comprueba antes de cada vuelta; si la condicion nace falsa, no entra ninguna vez.\n"
-            "- **`Para i <- a Hasta b`**: vueltas contadas, con el limite incluido y el incremento automatico.\n"
-            "- **Contador** cuenta vueltas; **acumulador** junta valores. Los dos se inicializan **antes** (en 0 para sumar, en 1 para multiplicar).\n"
-            "- **No termina** si nada acerca la condicion a falsa: mira donde cambia la variable de la condicion.\n"
-            "- **Al salir de un `Mientras`**, la variable tiene el primer valor que hace falsa la condicion (con paso 1, uno mas que el ultimo usado); la variable de un `Para` no se usa despues del bucle.\n"
-            "- **`<` frente a `<=`**: exactamente una vuelta de diferencia.\n"
+            "- **`Mientras`:** comprueba antes de cada vuelta; en el diagrama, rombo con flecha de\n"
+            "  regreso.\n"
+            "- **`Para i <- a Hasta b`:** vueltas contadas, límite incluido; **`Con Paso p`** cambia\n"
+            "  el avance, también hacia atrás.\n"
+            "- **Contador** cuenta vueltas; **acumulador** junta valores; se inicializan antes (0 para\n"
+            "  sumar, 1 para multiplicar).\n"
+            "- **Bucles anidados:** el de dentro da todas sus vueltas por cada vuelta del de fuera.\n"
+            "- **No termina** si nada acerca la condición a falsa; y a veces es un problema abierto,\n"
+            "  como la conjetura de Collatz.\n"
+            "- **`<` frente a `<=`:** exactamente una vuelta de diferencia.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, `Mientras` es `while` y `Para i <- 1 Hasta n` es `for i in range(1, n + 1)`:\n"
+            "el `range` **no** incluye su segundo número, por eso va `n + 1`. El paso es el tercer\n"
+            "número: `range(10, 0, -1)` cuenta hacia atrás de 10 a 1.\n"
+            "\n"
+            "```python\n"
+            "n = 5\n"
+            "prod = 1\n"
+            "for i in range(1, n + 1):\n"
+            "    prod = prod * i\n"
+            "print(prod)\n"
+            "for fila in range(1, 4):\n"
+            '    print("*" * fila)\n'
+            "```\n"
+            "\n"
+            "Escribe `120` y el triángulo de tres filas.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-6,
+        order=-31,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Condicionales",
-        ],
+        estimated_duration=55,
+        prerequisites_titles=["Fundamentos · Según: elegir entre varios casos"],
         exercises=[
-            ExerciseTemplate(
-                title="Un Para sencillo",
-                description="La salida de un bucle con limites incluidos.",
-                instructions=(
-                    "Sigue el bucle y escribe la salida, una linea por cada `Escribir`.\n"
-                    "\n"
-                    "Recuerda que `Hasta 4` **incluye** el 4."
-                ),
-                starter_code="",
-                difficulty="easy",
-                points=10,
-                exercise_type="predict_output",
-                spec={
-                    "pseudocodigo": "Algoritmo Cuenta\n    Para i <- 1 Hasta 4 Hacer\n        Escribir i\n    FinPara\nFinAlgoritmo"
-                },
-                answer_key={"salida": "1\n2\n3\n4"},
-            ),
             ExerciseTemplate(
                 title="Cuantas vueltas da este Mientras",
                 description="La diferencia entre < y <=.",
@@ -1454,6 +4087,171 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "24\n0"},
             ),
             ExerciseTemplate(
+                title="Un Para sencillo",
+                description="La salida de un bucle con limites incluidos.",
+                instructions=(
+                    "Sigue el bucle y escribe la salida, una linea por cada `Escribir`.\n"
+                    "\n"
+                    "Recuerda que `Hasta 4` **incluye** el 4."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Cuenta\n    Para i <- 1 Hasta 4 Hacer\n        Escribir i\n    FinPara\nFinAlgoritmo"
+                },
+                answer_key={"salida": "1\n2\n3\n4"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del factorial",
+                description="Recorrer un Para dibujado con rombo y flecha de regreso.",
+                instructions="Recorre el diagrama del factorial con `n = 5` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "factorial_para",
+                        "ancho": 760,
+                        "alto": 600,
+                        "titulo": "Diagrama de flujo: factorial con un bucle Para",
+                        "descripcion": "Inicio. Leer n. Proceso: prod toma 1, i toma 1. Decisión: ¿i es menor o igual que n? Si es sí: prod toma prod por i, i toma i más 1, y el flujo vuelve a la decisión. Si es no: Escribir prod. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 320,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "prod <- 1\ni <- 1",
+                                "x": 320,
+                                "y": 200,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿i <= n?",
+                                "x": 320,
+                                "y": 320,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "prod <- prod * i\ni <- i + 1",
+                                "x": 320,
+                                "y": 440,
+                                "w": 230,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir prod",
+                                "x": 600,
+                                "y": 480,
+                                "w": 180,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 600, "y": 560},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [330, 385],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[600, 320]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [440, 310],
+                            },
+                            {
+                                "de": "proc",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[320, 500], [130, 500], [130, 255]],
+                                "llega": [316, 255],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 255]],
+                    },
+                    "valores": {"n": 5},
+                    "ayuda": "prod pasa por 1, 2, 6, 24...",
+                },
+                answer_key={"salida": "120"},
+            ),
+            ExerciseTemplate(
+                title="Para con paso",
+                description="Seguir un bucle que avanza de tres en tres.",
+                instructions="Sigue el algoritmo y escribe la salida, una línea por cada `Escribir`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Saltos\n    Para i <- 20 Hasta 5 Con Paso -5 Hacer\n        Escribir i\n    FinPara\n    Para k <- 1 Hasta 10 Con Paso 3 Hacer\n        Escribir k\n    FinPara\nFinAlgoritmo",
+                    "ayuda": "En el segundo bucle, ¿k llega a valer 10?",
+                },
+                answer_key={"salida": "20\n15\n10\n5\n1\n4\n7\n10"},
+            ),
+            ExerciseTemplate(
+                title="Bucles anidados",
+                description="Seguir un bucle dentro de otro.",
+                instructions="Sigue el algoritmo y escribe la salida, una línea por cada `Escribir`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Tabla\n    Para i <- 1 Hasta 3 Hacer\n        Para j <- 1 Hasta 2 Hacer\n            Escribir i * j\n        FinPara\n    FinPara\nFinAlgoritmo",
+                    "ayuda": "Para cada valor de i, j vale 1 y después 2.",
+                },
+                answer_key={"salida": "1\n2\n2\n4\n3\n6"},
+            ),
+            ExerciseTemplate(
+                title="Cuántas veces se ejecuta",
+                description="Contar las vueltas de dos bucles anidados.",
+                instructions=(
+                    "¿Cuántas veces se ejecuta la línea `c <- c + 1`?\n"
+                    "\n"
+                    "```\n"
+                    "Para i <- 1 Hasta 5 Hacer\n"
+                    "    Para j <- 1 Hasta 4 Hacer\n"
+                    "        c <- c + 1\n"
+                    "    FinPara\n"
+                    "FinPara\n"
+                    "```"
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas veces se ejecuta c <- c + 1?",
+                    "opciones": ["9 veces", "20 veces", "5 veces", "25 veces"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: 5 vueltas de fuera, y en cada una 4 de dentro: 5 × 4 = 20.",
+                    "pista": "Por cada vuelta del bucle de fuera, el de dentro da todas las suyas.",
+                },
+            ),
+            ExerciseTemplate(
                 title="El bucle que sale por dos motivos",
                 description="Trazar una condicion compuesta con Y.",
                 instructions=(
@@ -1492,6 +4290,80 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                         ["60", "1", "Verdadero"],
                         ["20", "2", "Verdadero"],
                         ["-20", "3", "Falso"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Traza de Collatz",
+                description="Seguir un bucle con un Si dentro hasta que termina.",
+                instructions="Traza el algoritmo de Collatz con `n = 7`. Anota `n` y `pasos` **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Collatz\n    Leer n                           // entero mayor que 0\n    pasos <- 0\n    Mientras n <> 1 Hacer\n        Si n MOD 2 = 0 Entonces\n            n <- n DIV 2\n        SiNo\n            n <- 3 * n + 1\n        FinSi\n        pasos <- pasos + 1\n    FinMientras\n    Escribir pasos\nFinAlgoritmo",
+                    "columnas": ["n", "pasos"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["7", "0"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                        {"etiqueta": "Fin de la vuelta 5"},
+                        {"etiqueta": "Fin de la vuelta 6"},
+                        {"etiqueta": "Fin de la vuelta 7"},
+                        {"etiqueta": "Fin de la vuelta 8"},
+                        {"etiqueta": "Fin de la vuelta 9"},
+                        {"etiqueta": "Fin de la vuelta 10"},
+                        {"etiqueta": "Fin de la vuelta 11"},
+                        {"etiqueta": "Fin de la vuelta 12"},
+                        {"etiqueta": "Fin de la vuelta 13"},
+                        {"etiqueta": "Fin de la vuelta 14"},
+                        {"etiqueta": "Fin de la vuelta 15"},
+                        {"etiqueta": "Fin de la vuelta 16"},
+                    ],
+                    "ayuda": "7 es impar: 3 × 7 + 1 = 22.",
+                },
+                answer_key={
+                    "columnas": ["n", "pasos"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                        "Fin de la vuelta 5",
+                        "Fin de la vuelta 6",
+                        "Fin de la vuelta 7",
+                        "Fin de la vuelta 8",
+                        "Fin de la vuelta 9",
+                        "Fin de la vuelta 10",
+                        "Fin de la vuelta 11",
+                        "Fin de la vuelta 12",
+                        "Fin de la vuelta 13",
+                        "Fin de la vuelta 14",
+                        "Fin de la vuelta 15",
+                        "Fin de la vuelta 16",
+                    ],
+                    "celdas": [
+                        ["7", "0"],
+                        ["22", "1"],
+                        ["11", "2"],
+                        ["34", "3"],
+                        ["17", "4"],
+                        ["52", "5"],
+                        ["26", "6"],
+                        ["13", "7"],
+                        ["40", "8"],
+                        ["20", "9"],
+                        ["10", "10"],
+                        ["5", "11"],
+                        ["16", "12"],
+                        ["8", "13"],
+                        ["4", "14"],
+                        ["2", "15"],
+                        ["1", "16"],
                     ],
                 },
             ),
@@ -1542,190 +4414,679 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         ],
     ),
     LessonTemplate(
-        title="Fundamentos · Diagramas de flujo",
+        title="Fundamentos · Repetir, centinelas y banderas",
         description=(
-            "El mismo algoritmo, dibujado: los cuatro simbolos, el camino que se parte en un condicional y la flecha que vuelve en un bucle."
+            "Repetir ... Hasta Que, el centinela que marca el final de los datos y la bandera que recuerda que algo pasó."
         ),
         content=(
-            "# Diagramas de flujo\n"
+            "## Tres maneras de repetir\n"
             "\n"
-            "Un diagrama de flujo es el mismo algoritmo que ya sabes escribir, dibujado. No aporta ninguna idea nueva: aporta **verlo**. Y hay dos cosas que se ven mucho mejor en un dibujo que en una lista de lineas: por donde se bifurca el camino y por donde vuelve un bucle.\n"
+            "Ya conoces dos bucles: `Mientras`, que pregunta **antes** de cada vuelta, y `Para`, que\n"
+            "cuenta las vueltas. Esta lección agrega el tercero, `Repetir`, que pregunta **después**,\n"
+            "y dos técnicas que aparecen en muchísimos algoritmos: el **centinela** y la **bandera**.\n"
             "\n"
-            "## Por que dibujarlo\n"
+            "| Bucle | Pregunta | Vueltas mínimas | Cuándo usarlo |\n"
+            "|---|---|---|---|\n"
+            "| `Para` | No pregunta: cuenta | 0 | Se sabe cuántas vueltas son |\n"
+            "| `Mientras` | Antes de cada vuelta | 0 | Depende de algo que pasa, y puede no hacer falta ninguna vuelta |\n"
+            "| `Repetir` | Después de cada vuelta | 1 | El bloque tiene que hacerse al menos una vez |\n"
             "\n"
-            "En pseudocodigo, un `Mientras` es una palabra y su `FinMientras` esta doce lineas mas abajo. Que el flujo **vuelve atras** hay que imaginarlo. En un diagrama esa vuelta es una flecha que sube: se ve, y ya no se olvida.\n"
+            "## Repetir ... Hasta Que\n"
             "\n"
-            "Por eso esta leccion no enseña a programar nada nuevo. Enseña a **traducir en los dos sentidos**, y esa equivalencia es todo el contenido: el mismo algoritmo, dos notaciones.\n"
+            "`Repetir` ejecuta el bloque y **después** pregunta. Si la condición de `Hasta Que` es\n"
+            "cierta, termina; si es falsa, vuelve a empezar. El bloque se ejecuta **siempre al menos\n"
+            "una vez**.\n"
             "\n"
-            "## Los simbolos\n"
-            "\n"
-            "Cuatro formas y una flecha. No hay mas.\n"
-            "\n"
-            "```\n"
-            "   ╭───────────╮      ovalo: Inicio y Fin. Uno de cada, y solo uno\n"
-            "   │  Inicio   │\n"
-            "   ╰───────────╯\n"
-            "\n"
-            "   ┌───────────┐      paralelogramo (aqui, rectangulo azul):\n"
-            "   │ Leer base │      entrada y salida de datos (Leer / Escribir)\n"
-            "   └───────────┘\n"
-            "\n"
-            "   ┌───────────┐      rectangulo: un proceso, un calculo\n"
-            "   │ a <- b*h  │      (una asignacion)\n"
-            "   └───────────┘\n"
-            "\n"
-            "       ◇           rombo: una decision. Es el UNICO simbolo\n"
-            "   ◇ a > 10 ◇      del que salen DOS flechas: si y no\n"
-            "       ◇\n"
-            "\n"
-            "       │           flecha: por donde sigue el flujo\n"
-            "       ↓\n"
-            "```\n"
-            "\n"
-            "La regla que mas se incumple: **de un rombo salen exactamente dos flechas y de todo lo demas sale una**. Si de un rectangulo te salen dos, lo que tienes ahi es una decision mal dibujada.\n"
-            "\n"
-            "## Un algoritmo lineal\n"
-            "\n"
-            "Sin decisiones ni bucles, el diagrama es una columna:\n"
+            "Contar las cifras de un número es un buen ejemplo: todo número tiene al menos una\n"
+            "cifra, también el 0.\n"
             "\n"
             "```\n"
-            "Algoritmo Area               ╭──────────────╮\n"
-            "    Leer base                │    Inicio    │\n"
-            "    Leer altura              ╰───────┬──────╯\n"
-            "    area <- base * altura            ↓\n"
-            "    Escribir area            ┌──────────────┐\n"
-            "FinAlgoritmo                 │  Leer base   │\n"
-            "                             └───────┬──────┘\n"
-            "                                     ↓\n"
-            "                             ┌──────────────┐\n"
-            "                             │ Leer altura  │\n"
-            "                             └───────┬──────┘\n"
-            "                                     ↓\n"
-            "                             ┌──────────────────┐\n"
-            "                             │ area <- base*alt │\n"
-            "                             └───────┬──────────┘\n"
-            "                                     ↓\n"
-            "                             ┌──────────────┐\n"
-            "                             │Escribir area │\n"
-            "                             └───────┬──────╯\n"
-            "                                     ↓\n"
-            "                             ╭──────────────╮\n"
-            "                             │     Fin      │\n"
-            "                             ╰──────────────╯\n"
+            "Algoritmo ContarCifras\n"
+            "    Leer n                           // entero, 0 o mayor\n"
+            "    c <- 0\n"
+            "    Repetir\n"
+            "        n <- n DIV 10\n"
+            "        c <- c + 1\n"
+            "    Hasta Que n = 0\n"
+            "    Escribir c\n"
+            "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Una linea de pseudocodigo, una caja. En el mismo orden. Aqui el dibujo no aporta gran cosa, y por eso casi nadie dibuja algoritmos lineales.\n"
+            "Fíjate en que la condición de `Hasta Que` es la condición para **salir**, al revés que la\n"
+            "de `Mientras`, que es la condición para **seguir**. `Repetir ... Hasta Que n = 0` equivale\n"
+            "a «repetir mientras `n <> 0`, pero haciendo siempre la primera vuelta».\n"
             "\n"
-            "## Un condicional: donde el camino se parte\n"
+            "Con `Mientras n > 0`, el mismo algoritmo diría que 0 tiene **cero** cifras, porque no\n"
+            "entra al bucle ni una vez. Para cualquier otro número los dos coinciden.\n"
             "\n"
-            "```\n"
-            "Algoritmo Acceso                      ╭────────────╮\n"
-            "    Leer edad                         │   Inicio   │\n"
-            "    Si edad >= 18 Entonces            ╰──────┬─────╯\n"
-            '        Escribir "Pasa"                      ↓\n'
-            "    SiNo                              ┌────────────┐\n"
-            '        Escribir "No pasa"            │ Leer edad  │\n'
-            "    FinSi                             └──────┬─────┘\n"
-            "FinAlgoritmo                                 ↓\n"
-            "                                        ◇─────────◇\n"
-            "                                   si ◇ edad >= 18 ◇ no\n"
-            "                                  ┌────◇─────────◇────┐\n"
-            "                                  ↓                   ↓\n"
-            "                          ┌──────────────┐   ┌────────────────┐\n"
-            '                          │Escribir "Pasa"│   │Escribir "No pasa"│\n'
-            "                          └───────┬───────┘   └────────┬────────┘\n"
-            "                                  └─────────┬──────────┘\n"
-            "                                            ↓\n"
-            "                                     ╭────────────╮\n"
-            "                                     │    Fin     │\n"
-            "                                     ╰────────────╯\n"
-            "```\n"
+            "En el diagrama, el rombo de un `Repetir` va **después** del bloque: la salida No vuelve\n"
+            "hacia arriba, al comienzo del bloque, y la salida Sí continúa.\n"
             "\n"
-            "Dos cosas que enseña el dibujo y el pseudocodigo esconde:\n"
+            "**Práctica 1 · Repetir frente a Mientras.** Comparar los dos bucles en un caso borde.\n"
             "\n"
-            "- **Las dos flechas se vuelven a juntar.** Pase lo que pase se sigue por el mismo sitio. Eso es lo que significaba el `FinSi`.\n"
-            "- **Solo se recorre uno de los dos caminos.** No hay forma de dibujar que se pasa por los dos.\n"
+            "**Práctica 2 · La condición de Hasta Que.** Pasar de Mientras a Repetir.\n"
             "\n"
-            'Un `Si` sin `SiNo` es lo mismo con la rama del "no" vacia: baja directa hasta donde se juntan.\n'
+            "## El centinela: un valor que marca el final\n"
             "\n"
-            "## Un bucle: la flecha que sube\n"
+            "Muchas veces no se sabe cuántos datos van a llegar: las notas de un curso, las ventas\n"
+            "del día. Un **centinela** es un valor especial, que no puede ser un dato real, y que\n"
+            "avisa que los datos terminaron. Para notas de 0 a 100 sirve el -1.\n"
             "\n"
-            "Aqui es donde el diagrama se gana el sueldo.\n"
+            "El patrón tiene una forma fija: **se lee un dato antes del bucle, y se lee el siguiente\n"
+            "al final del cuerpo**. Así la pregunta del `Mientras` siempre mira el dato recién leído,\n"
+            "y el centinela nunca entra en la cuenta.\n"
             "\n"
             "```\n"
-            "Algoritmo Sumar                       ╭────────────╮\n"
-            "    suma <- 0                         │   Inicio   │\n"
-            "    i <- 1                            ╰──────┬─────╯\n"
-            "    Mientras i <= 3 Hacer                    ↓\n"
-            "        suma <- suma + i              ┌────────────┐\n"
-            "        i <- i + 1                    │  suma <- 0 │\n"
-            "    FinMientras                       └──────┬─────┘\n"
-            "    Escribir suma                            ↓\n"
-            "FinAlgoritmo                          ┌────────────┐\n"
-            "                                      │   i <- 1   │\n"
-            "                                      └──────┬─────┘\n"
-            "                                             ↓\n"
-            "                                 ┌──→   ◇─────────◇\n"
-            "                                 │    ◇  i <= 3   ◇ ── no ──→ Escribir suma\n"
-            "                                 │      ◇─────────◇\n"
-            "                                 │           │ si\n"
-            "                                 │           ↓\n"
-            "                                 │   ┌────────────────┐\n"
-            "                                 │   │suma <- suma + i│\n"
-            "                                 │   └───────┬────────┘\n"
-            "                                 │           ↓\n"
-            "                                 │   ┌────────────────┐\n"
-            "                                 └───│  i <- i + 1    │\n"
-            "                                     └────────────────┘\n"
+            "Algoritmo SumaConCentinela\n"
+            "    suma <- 0\n"
+            "    cuenta <- 0\n"
+            "    Leer nota                        // -1 marca el final de los datos\n"
+            "    Mientras nota <> -1 Hacer\n"
+            "        suma <- suma + nota\n"
+            "        cuenta <- cuenta + 1\n"
+            "        Leer nota\n"
+            "    FinMientras\n"
+            "    Escribir suma\n"
+            "    Escribir cuenta\n"
+            "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "La flecha que sube desde `i <- i + 1` hasta el rombo **es** el bucle. Y el dibujo deja ver de un vistazo las dos cosas que mas cuesta ver en el codigo:\n"
+            "Con los datos 8, 6, 10 y -1, escribe 24 y 3. En el diagrama se ven las **dos lecturas**:\n"
+            "una antes del rombo y otra al final del bloque, justo antes de que la flecha regrese a la\n"
+            "pregunta.\n"
             "\n"
-            "1. La condicion se comprueba **antes** de cada vuelta, incluida la primera: por eso el rombo esta arriba.\n"
-            '2. Solo se sale por la flecha del "no". Si nada de lo que hay dentro del bucle acerca la condicion a ser falsa, esa flecha no se toma nunca y el diagrama da vueltas para siempre. **Un bucle infinito se ve dibujado.**\n'
+            "```diagrama\n"
+            '{"id": "centinela", "ancho": 780, "alto": 640, "titulo": "Diagrama de flujo: sumar datos hasta el centinela -1", "descripcion": "Inicio. Proceso: suma toma 0, cuenta toma 0. Leer nota. Decisión: ¿nota es distinta de -1? Si es sí: suma toma suma más nota, cuenta toma cuenta más 1, Leer nota, y el flujo vuelve a la decisión. Si es no: Escribir suma y cuenta. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "init": {"forma": "proceso", "texto": "suma <- 0\\ncuenta <- 0", "x": 320, "y": 125}, "leer1": {"forma": "entrada", "texto": "Leer nota", "x": 320, "y": 215}, "dec": {"forma": "decision", "texto": "¿nota <> -1?", "x": 320, "y": 330, "w": 210, "h": 90}, "proc": {"forma": "proceso", "texto": "suma <- suma + nota\\ncuenta <- cuenta + 1", "x": 320, "y": 450, "w": 240}, "leer2": {"forma": "entrada", "texto": "Leer nota", "x": 320, "y": 545}, "esc": {"forma": "salida", "texto": "Escribir suma\\nEscribir cuenta", "x": 610, "y": 470, "w": 230, "h": 64}, "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560}}, "aristas": [{"de": "ini", "a": "init"}, {"de": "init", "a": "leer1"}, {"de": "leer1", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [332, 395]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[610, 330]], "etiqueta": "No", "pos_etiqueta": [445, 320]}, {"de": "proc", "a": "leer2"}, {"de": "leer2", "a": "dec", "sale": "abajo", "puntos": [[320, 600], [110, 600], [110, 268]], "llega": [316, 268]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 268]]}\n'
+            "```\n"
             "\n"
-            "## Cuando ayuda y cuando estorba\n"
+            "Para el **promedio** hay que cuidar un caso: si el primer dato ya es el centinela, no hay\n"
+            "notas y dividir entre `cuenta = 0` no tiene sentido. Un `Si` lo evita:\n"
             "\n"
-            "El diagrama es una herramienta para **pensar y explicar**, no para escribir programas. Con veinte cajas deja de caber en la pantalla y se vuelve peor que el codigo.\n"
+            "```\n"
+            "Algoritmo Promedio\n"
+            "    suma <- 0\n"
+            "    cuenta <- 0\n"
+            "    Leer nota\n"
+            "    Mientras nota <> -1 Hacer\n"
+            "        suma <- suma + nota\n"
+            "        cuenta <- cuenta + 1\n"
+            "        Leer nota\n"
+            "    FinMientras\n"
+            "    Si cuenta > 0 Entonces\n"
+            "        Escribir suma / cuenta\n"
+            "    SiNo\n"
+            '        Escribir "sin datos"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
             "\n"
-            "- **Ayuda** con una decision enredada, con un bucle que no entiendes por que no termina, y para explicarle a alguien como funciona algo sin que sepa leer codigo.\n"
-            "- **Estorba** con un algoritmo largo, con muchas funciones, o cuando ya tienes el codigo escrito y funcionando.\n"
+            "**Práctica 3 · Promedio con centinela.** Seguir un bucle que lee hasta el centinela.\n"
             "\n"
-            "Un buen uso es dibujar **solo el trozo dificil**: el bucle raro, la cadena de condiciones. No hace falta dibujar el programa entero.\n"
+            "**Práctica 4 · Sigue el diagrama del centinela.** Recorrer un diagrama con dos lecturas.\n"
+            "\n"
+            "**Práctica 5 · El centinela que se suma.** Encontrar el error de un centinela mal leído.\n"
+            "\n"
+            "## La bandera: recordar que algo pasó\n"
+            "\n"
+            "Una **bandera** es una variable lógica que empieza en `Falso` y se pone en `Verdadero`\n"
+            "cuando ocurre algo, para que el resto del algoritmo lo sepa. El ejemplo clásico es\n"
+            "decidir si un número es **primo**: se buscan divisores, y la bandera recuerda si se\n"
+            "encontró alguno.\n"
+            "\n"
+            "```\n"
+            "Algoritmo EsPrimo\n"
+            "    Leer n                           // entero mayor que 1\n"
+            "    encontrado <- Falso              // bandera: ¿ya apareció un divisor?\n"
+            "    d <- 2\n"
+            "    Mientras d * d <= n Y NO encontrado Hacer\n"
+            "        Si n MOD d = 0 Entonces\n"
+            "            encontrado <- Verdadero\n"
+            "        FinSi\n"
+            "        d <- d + 1\n"
+            "    FinMientras\n"
+            "    Si encontrado Entonces\n"
+            '        Escribir "compuesto"\n'
+            "    SiNo\n"
+            '        Escribir "primo"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Dos detalles hacen bueno este algoritmo:\n"
+            "\n"
+            "- **La bandera también detiene el bucle.** La condición incluye `NO encontrado`: apenas\n"
+            "  aparece un divisor, no tiene sentido seguir buscando.\n"
+            "- **Basta con buscar hasta la raíz cuadrada.** Si `n = a × b` con `a ≤ b`, entonces\n"
+            "  `a × a ≤ a × b = n`. Es decir, si `n` tiene un divisor distinto de 1 y de `n`, tiene\n"
+            "  uno con `d × d ≤ n`. Por eso la condición es `d * d <= n`: para `n = 91` se prueban 2,\n"
+            "  3, 4, 5, 6 y 7, en lugar de todos los números hasta 90.\n"
+            "\n"
+            "**Práctica 6 · Traza de la bandera.** Seguir una bandera que detiene el bucle.\n"
+            "\n"
+            "## El mayor de una lista de datos\n"
+            "\n"
+            "Con un centinela también se busca el mayor de una lista de datos. El truco está en el\n"
+            "valor inicial: `mayor` empieza con **el primer dato**, no con 0. Si empezara en 0 y\n"
+            "todos los datos fueran negativos, el algoritmo respondería 0, que ni siquiera es un dato.\n"
+            "(Aquí el centinela es 0, así que los datos son positivos; en la lección de arreglos verás\n"
+            "la versión general.)\n"
+            "\n"
+            "```\n"
+            "Algoritmo MayorDeLosDatos\n"
+            "    Leer x                           // datos positivos; 0 marca el final\n"
+            "    mayor <- x\n"
+            "    Mientras x <> 0 Hacer\n"
+            "        Si x > mayor Entonces\n"
+            "            mayor <- x\n"
+            "        FinSi\n"
+            "        Leer x\n"
+            "    FinMientras\n"
+            "    Escribir mayor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 7 · El mayor de los datos.** Seguir un centinela con un Si dentro.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Sacar dos flechas de un rectangulo.** Solo el rombo se bifurca. Si un proceso lleva a dos sitios, ahi faltaba una decision.\n"
-            "- **Dejar un camino sin salida.** Todas las ramas acaban juntandose o llegando al Fin. Una flecha que muere a medias es un algoritmo que no termina.\n"
-            "- **Olvidar la flecha que vuelve.** Sin ella no hay bucle: es un algoritmo lineal que se ejecuta una vez.\n"
-            "- **Poner la condicion del bucle abajo.** En un `Mientras` se comprueba **antes** de entrar, asi que el rombo va arriba. Abajo significa otra cosa: que el cuerpo se ejecuta al menos una vez.\n"
-            '- **Escribir frases en las cajas.** En la caja va lo mismo que iria en el pseudocodigo (`suma <- suma + i`), no "sumar el numero a la suma".\n'
-            "- **Dibujarlo todo.** Un diagrama de treinta cajas no lo lee nadie. Dibuja el trozo que cuesta.\n"
+            "- **Usar `Mientras` cuando el bloque debe hacerse al menos una vez.** Un número tiene al\n"
+            "  menos una cifra.\n"
+            "- **Copiar la condición del `Mientras` en el `Hasta Que`.** `Hasta Que` lleva la\n"
+            "  contraria: la condición para salir.\n"
+            "- **Sumar el centinela.** Lee antes del bucle y al final del cuerpo.\n"
+            "- **Elegir un centinela que puede ser un dato.** Si 0 es una nota posible, 0 no sirve\n"
+            "  para marcar el final.\n"
+            "- **Dividir sin revisar que hay datos.** Si `cuenta` es 0, no hay promedio.\n"
+            "- **Olvidar inicializar la bandera.** Empieza en `Falso` antes del bucle.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Cuatro simbolos**: ovalo (Inicio/Fin), entrada/salida (Leer/Escribir), rectangulo (proceso) y rombo (decision).\n"
-            "- **Del rombo salen dos flechas**, si y no; de todo lo demas, una.\n"
-            "- **Lineal**: una linea de pseudocodigo, una caja, en el mismo orden.\n"
-            "- **Condicional**: dos caminos que **se vuelven a juntar**, y solo se recorre uno.\n"
-            "- **Bucle**: el rombo arriba (se comprueba antes de cada vuelta) y una **flecha que sube**; sin ella no hay bucle.\n"
-            "- Sirve para pensar y explicar el trozo dificil, no para escribir el programa entero.\n"
+            "- **`Repetir ... Hasta Que c`:** pregunta después; al menos una vuelta; `c` es la\n"
+            "  condición para salir.\n"
+            "- **Centinela:** un valor que no es dato y marca el final; se lee antes del bucle y al\n"
+            "  final del cuerpo.\n"
+            "- **Bandera:** variable lógica que recuerda si algo pasó; puede también detener el bucle.\n"
+            "- **Primo:** basta con probar divisores `d` con `d * d <= n`.\n"
+            "- **Mayor de una lista:** se empieza con el primer dato.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Python no tiene `Repetir`: se escribe con `while True` y un `break` que sale del bucle\n"
+            "al final del bloque. La bandera es una variable `bool`:\n"
+            "\n"
+            "```python\n"
+            "n = 0\n"
+            "c = 0\n"
+            "while True:\n"
+            "    n = n // 10\n"
+            "    c = c + 1\n"
+            "    if n == 0:\n"
+            "        break\n"
+            "print(c)\n"
+            "\n"
+            "n = 91\n"
+            "encontrado = False\n"
+            "d = 2\n"
+            "while d * d <= n and not encontrado:\n"
+            "    if n % d == 0:\n"
+            "        encontrado = True\n"
+            "    d = d + 1\n"
+            'print("compuesto" if encontrado else "primo")\n'
+            "```\n"
+            "\n"
+            "Escribe `1` y `compuesto`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-5,
+        order=-30,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Bucles",
+        estimated_duration=40,
+        prerequisites_titles=["Fundamentos · Bucles"],
+        exercises=[
+            ExerciseTemplate(
+                title="Repetir frente a Mientras",
+                description="Comparar los dos bucles en un caso borde.",
+                instructions="Completa la tabla con lo que escriben `ContarCifras` (con `Repetir`) y `ContarCifrasMientras` (con `Mientras n > 0`) para cada valor de `n`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["con Repetir", "con Mientras"],
+                    "filas": [
+                        {"etiqueta": "n = 2026", "fijas": ["4", "4"]},
+                        {"etiqueta": "n = 7"},
+                        {"etiqueta": "n = 0"},
+                        {"etiqueta": "n = 100"},
+                    ],
+                    "ayuda": "Con n = 0, ¿cuál de los dos entra al bucle?",
+                },
+                answer_key={
+                    "columnas": ["con Repetir", "con Mientras"],
+                    "etiquetas_filas": ["n = 2026", "n = 7", "n = 0", "n = 100"],
+                    "celdas": [["4", "4"], ["1", "1"], ["1", "0"], ["3", "3"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="La condición de Hasta Que",
+                description="Pasar de Mientras a Repetir.",
+                instructions="Un bucle `Mientras saldo > 0 Hacer` se quiere escribir con `Repetir`, sabiendo que la primera vuelta siempre se hace. ¿Qué condición va en `Hasta Que`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué va en Hasta Que?",
+                    "opciones": ["saldo > 0", "saldo <= 0", "saldo < 0", "saldo = 0"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: Hasta Que lleva la condición para salir, la contraria de la de Mientras: NO (saldo > 0) es saldo <= 0.",
+                    "pista": "Hasta Que dice cuándo parar; Mientras dice cuándo seguir.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Promedio con centinela",
+                description="Seguir un bucle que lee hasta el centinela.",
+                instructions="Sigue el algoritmo `Promedio` con los datos 70, 85, 90, 75 y -1, en ese orden, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Promedio\n    suma <- 0\n    cuenta <- 0\n    Leer nota\n    Mientras nota <> -1 Hacer\n        suma <- suma + nota\n        cuenta <- cuenta + 1\n        Leer nota\n    FinMientras\n    Si cuenta > 0 Entonces\n        Escribir suma / cuenta\n    SiNo\n        Escribir "sin datos"\n    FinSi\nFinAlgoritmo',
+                    "entradas": [70, 85, 90, 75, -1],
+                    "ayuda": "El -1 no se suma ni se cuenta.",
+                },
+                answer_key={"salida": "80"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del centinela",
+                description="Recorrer un diagrama con dos lecturas.",
+                instructions="Recorre el diagrama del centinela. Los datos que se leen son 5, 7 y -1, en ese orden. Escribe las dos líneas que aparecen en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "centinela",
+                        "ancho": 780,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: sumar datos hasta el centinela -1",
+                        "descripcion": "Inicio. Proceso: suma toma 0, cuenta toma 0. Leer nota. Decisión: ¿nota es distinta de -1? Si es sí: suma toma suma más nota, cuenta toma cuenta más 1, Leer nota, y el flujo vuelve a la decisión. Si es no: Escribir suma y cuenta. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "suma <- 0\ncuenta <- 0",
+                                "x": 320,
+                                "y": 125,
+                            },
+                            "leer1": {
+                                "forma": "entrada",
+                                "texto": "Leer nota",
+                                "x": 320,
+                                "y": 215,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿nota <> -1?",
+                                "x": 320,
+                                "y": 330,
+                                "w": 210,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "suma <- suma + nota\ncuenta <- cuenta + 1",
+                                "x": 320,
+                                "y": 450,
+                                "w": 240,
+                            },
+                            "leer2": {
+                                "forma": "entrada",
+                                "texto": "Leer nota",
+                                "x": 320,
+                                "y": 545,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir suma\nEscribir cuenta",
+                                "x": 610,
+                                "y": 470,
+                                "w": 230,
+                                "h": 64,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "init"},
+                            {"de": "init", "a": "leer1"},
+                            {"de": "leer1", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [332, 395],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[610, 330]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [445, 320],
+                            },
+                            {"de": "proc", "a": "leer2"},
+                            {
+                                "de": "leer2",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[320, 600], [110, 600], [110, 268]],
+                                "llega": [316, 268],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 268]],
+                    },
+                    "entradas": [5, 7, -1],
+                    "ayuda": "Cada paralelogramo Leer toma el siguiente dato de la lista.",
+                },
+                answer_key={"salida": "12\n2"},
+            ),
+            ExerciseTemplate(
+                title="El centinela que se suma",
+                description="Encontrar el error de un centinela mal leído.",
+                instructions=(
+                    "Este algoritmo quiere sumar datos hasta el -1:\n"
+                    "\n"
+                    "```\n"
+                    "suma <- 0\n"
+                    "Repetir\n"
+                    "    Leer nota\n"
+                    "    suma <- suma + nota\n"
+                    "Hasta Que nota = -1\n"
+                    "Escribir suma\n"
+                    "```\n"
+                    "\n"
+                    "Con los datos 8, 6 y -1, ¿qué escribe?"
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué escribe con 8, 6 y -1?",
+                    "opciones": [
+                        "14",
+                        "13, porque suma también el -1",
+                        "15",
+                        "No termina",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: lee el -1, lo suma y solo después pregunta. Por eso el patrón lee antes del bucle y al final del cuerpo.",
+                    "pista": "¿Qué pasa con el -1 entre Leer y Hasta Que?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Traza de la bandera",
+                description="Seguir una bandera que detiene el bucle.",
+                instructions="Traza `EsPrimo` con `n = 91`. Anota `d` y `encontrado` **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo EsPrimo\n    Leer n                           // entero mayor que 1\n    encontrado <- Falso              // bandera: ¿ya apareció un divisor?\n    d <- 2\n    Mientras d * d <= n Y NO encontrado Hacer\n        Si n MOD d = 0 Entonces\n            encontrado <- Verdadero\n        FinSi\n        d <- d + 1\n    FinMientras\n    Si encontrado Entonces\n        Escribir "compuesto"\n    SiNo\n        Escribir "primo"\n    FinSi\nFinAlgoritmo',
+                    "columnas": ["d", "encontrado"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["2", "Falso"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                        {"etiqueta": "Fin de la vuelta 5"},
+                        {"etiqueta": "Fin de la vuelta 6"},
+                    ],
+                    "ayuda": "91 = 7 × 13.",
+                },
+                answer_key={
+                    "columnas": ["d", "encontrado"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                        "Fin de la vuelta 5",
+                        "Fin de la vuelta 6",
+                    ],
+                    "celdas": [
+                        ["2", "Falso"],
+                        ["3", "Falso"],
+                        ["4", "Falso"],
+                        ["5", "Falso"],
+                        ["6", "Falso"],
+                        ["7", "Falso"],
+                        ["8", "Verdadero"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="El mayor de los datos",
+                description="Seguir un centinela con un Si dentro.",
+                instructions="Sigue el algoritmo `MayorDeLosDatos` con los datos 4, 19, 19, 2 y 0, en ese orden, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo MayorDeLosDatos\n    Leer x                           // datos positivos; 0 marca el final\n    mayor <- x\n    Mientras x <> 0 Hacer\n        Si x > mayor Entonces\n            mayor <- x\n        FinSi\n        Leer x\n    FinMientras\n    Escribir mayor\nFinAlgoritmo",
+                    "entradas": [4, 19, 19, 2, 0],
+                    "ayuda": "Cuando llega el segundo 19, ¿19 > 19?",
+                },
+                answer_key={"salida": "19"},
+            ),
         ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Diagramas de flujo",
+        description=(
+            "El mismo algoritmo, dibujado: los símbolos, las tres estructuras y cómo pasar del pseudocódigo al diagrama y al revés."
+        ),
+        content=(
+            "## El mismo algoritmo, dos notaciones\n"
+            "\n"
+            "Desde la primera lección has visto cada algoritmo dos veces: en pseudocódigo y en\n"
+            "diagrama de flujo. Esta lección reúne todas las reglas del diagrama y enseña a\n"
+            "**traducir en los dos sentidos**, del pseudocódigo al dibujo y del dibujo al\n"
+            "pseudocódigo.\n"
+            "\n"
+            "El diagrama no aporta ninguna idea nueva: aporta **verla**. En pseudocódigo, que un\n"
+            "`Mientras` vuelve atrás hay que imaginarlo; en el diagrama es una flecha que sube. Los\n"
+            "diagramas de flujo para programas los propusieron Herman Goldstine y John von Neumann en\n"
+            "1947, y hoy sus símbolos están fijados por la norma internacional ISO 5807.\n"
+            "\n"
+            "## Los símbolos, todos juntos\n"
+            "\n"
+            "Esta es la tabla de la lección «Qué es un algoritmo», ahora con todas las reglas:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "simbolos_iso5807", "ancho": 820, "alto": 660, "titulo": "Los símbolos de un diagrama de flujo", "descripcion": "Tabla de siete símbolos. Cápsula: inicio o fin del algoritmo. Rectángulo: una acción o proceso, por ejemplo a toma el valor b más 1. Rombo: una pregunta de sí o no que decide el camino, por ejemplo ¿n es mayor que 0? Paralelogramo: leer o escribir datos, por ejemplo Leer n. Rectángulo con dos barras laterales: un subproceso definido en otra parte. Círculo pequeño: un conector que une partes del dibujo. Flecha: la línea de flujo, que indica el orden.", "nodos": {"t": {"forma": "inicio", "texto": "Inicio", "x": 120, "y": 50}, "p": {"forma": "proceso", "texto": "a <- b + 1", "x": 120, "y": 140, "w": 180}, "d": {"forma": "decision", "texto": "¿n > 0?", "x": 120, "y": 245, "w": 180, "h": 84}, "e": {"forma": "entrada", "texto": "Leer n", "x": 120, "y": 350, "w": 160}, "s": {"forma": "subproceso", "texto": "Ordenar(v)", "x": 120, "y": 440, "w": 180}, "c": {"forma": "conector", "texto": "A", "x": 120, "y": 525}}, "aristas": [], "lineas": [[[50, 606], [200, 606]]], "textos": [{"x": 250, "y": 46, "texto": "Terminal: inicio o fin del algoritmo.", "peso": 600}, {"x": 250, "y": 66, "texto": "Hay un solo inicio; puede haber más de un fin.", "color": "--texto-suave"}, {"x": 250, "y": 136, "texto": "Proceso: una acción que cambia datos.", "peso": 600}, {"x": 250, "y": 156, "texto": "Asignar, calcular. Una sola salida.", "color": "--texto-suave"}, {"x": 250, "y": 241, "texto": "Decisión: una pregunta de sí o no.", "peso": 600}, {"x": 250, "y": 261, "texto": "Elige el camino. Cada salida lleva su rótulo: Sí o No.", "color": "--texto-suave"}, {"x": 250, "y": 346, "texto": "Entrada o salida de datos: Leer o Escribir.", "peso": 600}, {"x": 250, "y": 366, "texto": "Lo que entra al algoritmo o lo que entrega.", "color": "--texto-suave"}, {"x": 250, "y": 436, "texto": "Subproceso: un proceso definido en otra parte.", "peso": 600}, {"x": 250, "y": 456, "texto": "Lo verás en la lección de descomposición.", "color": "--texto-suave"}, {"x": 250, "y": 521, "texto": "Conector: une dos partes del mismo dibujo.", "peso": 600}, {"x": 250, "y": 541, "texto": "No es inicio ni fin. Se rotula con una letra.", "color": "--texto-suave"}, {"x": 250, "y": 611, "texto": "Línea de flujo: indica qué paso sigue.", "peso": 600}, {"x": 250, "y": 631, "texto": "La flecha marca el sentido.", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "Las reglas que hacen que un diagrama se pueda leer sin dudas:\n"
+            "\n"
+            "1. **Un solo Inicio**, y todo camino termina en un Fin.\n"
+            "2. **De cada símbolo sale una flecha**, salvo del rombo, que tiene una salida por cada\n"
+            "   respuesta posible y **cada una con su rótulo**: Sí y No en una pregunta, un valor por\n"
+            "   salida en un `Según`.\n"
+            "3. **El texto de cada caja es pseudocódigo**: `suma <- suma + i`, no «sumar el número».\n"
+            "4. **El flujo va de arriba abajo y de izquierda a derecha**; las flechas que van en otro\n"
+            "   sentido, como la que regresa en un bucle, llevan su punta para que no haya dudas.\n"
+            "5. **Cuando dos caminos se juntan**, se marca el punto de unión. Si el dibujo no cabe, un\n"
+            "   **conector** (círculo con una letra) une las dos partes: la misma letra en los dos\n"
+            "   extremos.\n"
+            "\n"
+            "**Práctica 1 · El simbolo de la decision.** Cual de las cuatro formas se bifurca.\n"
+            "\n"
+            "## Tres estructuras bastan\n"
+            "\n"
+            "Todo lo que has dibujado hasta ahora se arma con solo tres piezas:\n"
+            "\n"
+            "- **Secuencia:** una acción después de otra.\n"
+            "- **Selección:** un rombo que elige un camino, y los caminos se vuelven a juntar.\n"
+            "- **Iteración:** un rombo con una flecha que vuelve hacia arriba.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "tres_estructuras", "ancho": 900, "alto": 440, "titulo": "Las tres estructuras de la programación estructurada", "descripcion": "Tres dibujos. Secuencia: paso 1 y después paso 2, una flecha tras otra. Selección: un rombo con salidas Sí y No; por Sí se hace el paso A, por No el paso B, y los dos caminos se unen. Iteración: un rombo; por Sí se hace un paso y una flecha vuelve hacia arriba hasta antes del rombo; por No se sale.", "nodos": {"s1": {"forma": "proceso", "texto": "paso 1", "x": 150, "y": 150, "w": 140}, "s2": {"forma": "proceso", "texto": "paso 2", "x": 150, "y": 260, "w": 140}, "dsel": {"forma": "decision", "texto": "¿condición?", "x": 450, "y": 150, "w": 150, "h": 70}, "a": {"forma": "proceso", "texto": "paso A", "x": 365, "y": 265, "w": 110}, "b": {"forma": "proceso", "texto": "paso B", "x": 535, "y": 265, "w": 110}, "dit": {"forma": "decision", "texto": "¿condición?", "x": 750, "y": 160, "w": 150, "h": 70}, "cuerpo": {"forma": "proceso", "texto": "paso", "x": 750, "y": 270, "w": 120}}, "aristas": [{"de": "s1", "a": "s2"}, {"de": "s2", "a": "_", "llega": [150, 340]}, {"de": "dsel", "a": "a", "sale": "izq", "puntos": [[365, 150]], "etiqueta": "Sí", "pos_etiqueta": [372, 142]}, {"de": "dsel", "a": "b", "sale": "der", "puntos": [[535, 150]], "etiqueta": "No", "pos_etiqueta": [505, 142]}, {"de": "a", "a": "_", "puntos": [[365, 325], [450, 325]], "llega": [450, 325], "sin_flecha": true}, {"de": "b", "a": "_", "puntos": [[535, 325], [450, 325]], "llega": [450, 325], "sin_flecha": true}, {"de": "dit", "a": "cuerpo", "etiqueta": "Sí", "pos_etiqueta": [760, 220]}, {"de": "cuerpo", "a": "_", "sale": "abajo", "puntos": [[750, 320], [655, 320], [655, 110]], "llega": [746, 110]}, {"de": "dit", "a": "_", "sale": "der", "puntos": [[860, 160]], "llega": [860, 345], "etiqueta": "No", "pos_etiqueta": [836, 150]}], "lineas": [[[150, 80], [150, 125.0]], [[450, 80], [450, 115]], [[450, 325], [450, 360]], [[750, 75], [750, 125]]], "uniones": [[450, 325], [750, 110]], "textos": [{"x": 150, "y": 36, "texto": "Secuencia", "peso": 700, "ancla": "middle"}, {"x": 450, "y": 36, "texto": "Selección", "peso": 700, "ancla": "middle"}, {"x": 750, "y": 36, "texto": "Iteración", "peso": 700, "ancla": "middle"}, {"x": 150, "y": 410, "texto": "una acción tras otra", "ancla": "middle", "color": "--texto-suave"}, {"x": 450, "y": 410, "texto": "uno de dos caminos", "ancla": "middle", "color": "--texto-suave"}, {"x": 750, "y": 410, "texto": "repetir mientras se cumpla", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "En 1966, Corrado Böhm y Giuseppe Jacopini demostraron que **todo diagrama de flujo puede\n"
+            "reescribirse de forma equivalente usando solo estas tres estructuras** (a veces hace\n"
+            "falta agregar variables lógicas, como las banderas de la lección anterior). Es el\n"
+            "**teorema del programa estructurado**.\n"
+            "\n"
+            "La consecuencia práctica: un diagrama donde las flechas saltan de cualquier parte a\n"
+            "cualquier otra (un «diagrama espagueti») nunca es necesario. En 1968, Edsger Dijkstra\n"
+            "defendió en una carta famosa que esos saltos libres hacen los programas difíciles de\n"
+            "entender, y desde entonces se programa con estas tres estructuras, anidadas unas dentro\n"
+            "de otras. Si, Según, Mientras, Repetir y Para son formas de escribirlas.\n"
+            "\n"
+            "**Práctica 2 · Qué estructura es.** Reconocer una estructura por su forma.\n"
+            "\n"
+            "## Del pseudocódigo al diagrama\n"
+            "\n"
+            "Cada instrucción tiene su dibujo:\n"
+            "\n"
+            "| Pseudocódigo | Diagrama |\n"
+            "|---|---|\n"
+            "| `Leer x` / `Escribir x` | Paralelogramo |\n"
+            "| `x <- expresión` | Rectángulo; varias asignaciones seguidas pueden ir en el mismo |\n"
+            "| `Si c Entonces ... SiNo ... FinSi` | Rombo, una rama por salida, punto de unión |\n"
+            "| `Si` sin `SiNo` | Rombo; la salida No rodea la rama y llega al punto de unión |\n"
+            "| `Según v Hacer` | Rombo con `v`, una salida rotulada por caso |\n"
+            "| `Mientras c Hacer` | Rombo **antes** del bloque; flecha que sube del final del bloque al rombo |\n"
+            "| `Repetir ... Hasta Que c` | Rombo **después** del bloque; la salida No sube al comienzo |\n"
+            "| `Para i <- a Hasta b` | `i <- a`; rombo `¿i <= b?`; al final del bloque `i <- i + 1` y flecha que sube |\n"
+            "\n"
+            "Una línea de pseudocódigo, una caja (o una línea dentro de una caja), en el mismo orden.\n"
+            "\n"
+            "**Práctica 3 · Completar un diagrama lineal.** Poner el calculo y la salida en su caja.\n"
+            "\n"
+            "**Práctica 4 · Un Si sin SiNo.** Completar el rombo y su rama.\n"
+            "\n"
+            "**Práctica 5 · La condicion del bucle.** Que va en el rombo y que hace que el bucle termine.\n"
+            "\n"
+            "**Práctica 6 · Cada trozo con su diagrama.** Emparejar pseudocodigo y dibujo.\n"
+            "\n"
+            "## Del diagrama al pseudocódigo\n"
+            "\n"
+            "Al revés se trabaja buscando las estructuras: un rombo con una flecha que vuelve es un\n"
+            "bucle; un rombo cuyos caminos se juntan más abajo es un `Si`. Este diagrama cuenta los\n"
+            "divisores de `n`. Tiene un `Si` **dentro** de un `Mientras`:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "contar_divisores", "ancho": 720, "alto": 820, "titulo": "Diagrama de flujo: contar los divisores de n", "descripcion": "Inicio. Leer n. Proceso: c toma 0, d toma 1. Decisión: ¿d es menor o igual que n? Si es no: Escribir c y Fin. Si es sí, otra decisión: ¿n MOD d es igual a 0? Si es sí: c toma c más 1. Si es no, se rodea ese proceso. Los dos caminos se unen. Proceso: d toma d más 1, y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "c <- 0\\nd <- 1", "x": 320, "y": 200}, "d1": {"forma": "decision", "texto": "¿d <= n?", "x": 320, "y": 320, "w": 200, "h": 90}, "d2": {"forma": "decision", "texto": "¿n MOD d = 0?", "x": 320, "y": 450, "w": 230, "h": 90}, "p1": {"forma": "proceso", "texto": "c <- c + 1", "x": 320, "y": 570}, "p2": {"forma": "proceso", "texto": "d <- d + 1", "x": 320, "y": 690}, "esc": {"forma": "salida", "texto": "Escribir c", "x": 570, "y": 690, "w": 170}, "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 775}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [332, 385]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[570, 320]], "etiqueta": "No", "pos_etiqueta": [440, 310]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [332, 515]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[150, 450], [150, 635], [320, 635]], "llega": [320, 635], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [170, 440]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[320, 740], [60, 740], [60, 262]], "llega": [316, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 262], [320, 635]]}\n'
+            "```\n"
+            "\n"
+            "Se lee así: el primer rombo, con la flecha que regresa desde `d <- d + 1`, es el\n"
+            "`Mientras d <= n`. Dentro, el segundo rombo tiene sus dos caminos unidos antes de\n"
+            "`d <- d + 1`: es un `Si` sin `SiNo`. Su pseudocódigo:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Divisores\n"
+            "    Leer n                           // entero mayor que 0\n"
+            "    c <- 0\n"
+            "    d <- 1\n"
+            "    Mientras d <= n Hacer\n"
+            "        Si n MOD d = 0 Entonces\n"
+            "            c <- c + 1\n"
+            "        FinSi\n"
+            "        d <- d + 1\n"
+            "    FinMientras\n"
+            "    Escribir c\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `n = 12` cuenta 1, 2, 3, 4, 6 y 12: seis divisores.\n"
+            "\n"
+            "**Práctica 7 · Sigue el diagrama de los divisores.** Recorrer un diagrama con un Si dentro de un bucle.\n"
+            "\n"
+            "**Práctica 8 · Trazar un diagrama.** Del dibujo a la tabla, sin pasar por el pseudocodigo.\n"
+            "\n"
+            "**Práctica 9 · Leer un diagrama.** Reconocer las estructuras de un diagrama.\n"
+            "\n"
+            "## Cuándo ayuda y cuándo estorba\n"
+            "\n"
+            "El diagrama es una herramienta para **pensar y explicar**, no para escribir programas\n"
+            "largos. Con veinte cajas deja de caber en la pantalla y se vuelve más difícil que el\n"
+            "pseudocódigo.\n"
+            "\n"
+            "- **Ayuda** con una decisión enredada, con un bucle que no entiendes por qué no termina,\n"
+            "  y para explicar un algoritmo a alguien que no lee código.\n"
+            "- **Estorba** con un algoritmo largo o con muchas partes. Para eso está la\n"
+            "  descomposición en subprocesos, que es la próxima lección.\n"
+            "\n"
+            "Un buen uso es dibujar **solo la parte difícil**: el bucle raro, la cadena de\n"
+            "condiciones.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Sacar dos flechas de un rectángulo.** Solo el rombo se bifurca.\n"
+            "- **Dejar salidas del rombo sin rótulo.** No se sabe qué camino es cuál.\n"
+            "- **Dejar un camino sin salida.** Todas las ramas se juntan o llegan al Fin.\n"
+            "- **Olvidar la flecha que vuelve.** Sin ella no hay bucle.\n"
+            "- **Poner el rombo de un `Mientras` debajo del bloque.** Eso es un `Repetir`.\n"
+            "- **Escribir frases en las cajas.** Va el pseudocódigo.\n"
+            "- **Saltar de cualquier parte a cualquier otra.** Con secuencia, selección e iteración\n"
+            "  basta.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Símbolos (ISO 5807):** cápsula, paralelogramo, rectángulo, rombo, subproceso,\n"
+            "  conector y flechas.\n"
+            "- **Reglas:** un Inicio; una salida por símbolo salvo el rombo, con cada salida\n"
+            "  rotulada; el texto de las cajas es pseudocódigo.\n"
+            "- **Böhm y Jacopini (1966):** secuencia, selección e iteración bastan para cualquier\n"
+            "  algoritmo.\n"
+            "- **Traducir:** cada instrucción tiene su dibujo; al revés, se buscan los rombos con\n"
+            "  flecha de regreso (bucles) y los caminos que se juntan (condicionales).\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "El diagrama de los divisores, en Python:\n"
+            "\n"
+            "```python\n"
+            "n = 12\n"
+            "c = 0\n"
+            "for d in range(1, n + 1):\n"
+            "    if n % d == 0:\n"
+            "        c = c + 1\n"
+            "print(c)\n"
+            "```\n"
+            "\n"
+            "Escribe `6`. Las tres estructuras se ven en la sangría: el `if` dentro del `for`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-29,
+        track="track-0",
+        estimated_duration=55,
+        prerequisites_titles=["Fundamentos · Repetir, centinelas y banderas"],
         exercises=[
             ExerciseTemplate(
                 title="El simbolo de la decision",
                 description="Cual de las cuatro formas se bifurca.",
-                instructions=(
-                    "De todos los simbolos de un diagrama de flujo, solo uno tiene **dos** flechas de salida. ¿Cual es?"
-                ),
+                instructions="De todos los símbolos de un diagrama de flujo, solo uno puede tener **dos o más** flechas de salida. ¿Cuál es?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -1736,8 +5097,31 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
                 answer_key={
                     "correcta": 1,
-                    "motivo": "Correcto: el rombo es el unico del que salen dos caminos, si y no.",
-                    "pista": "¿Cual de las formas necesita dos salidas para tener sentido?",
+                    "motivo": "Correcto: el rombo es el único del que salen varios caminos: Sí y No en una pregunta, o uno por valor en un Según.",
+                    "pista": "¿Cuál de las formas necesita más de una salida para tener sentido?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Qué estructura es",
+                description="Reconocer una estructura por su forma.",
+                instructions="En un diagrama ves un bloque de cajas y, **debajo** de ellas, un rombo cuya salida No vuelve hacia arriba, al comienzo del bloque. ¿Qué instrucción de pseudocódigo es?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué instrucción tiene el rombo después del bloque?",
+                    "opciones": [
+                        "Mientras",
+                        "Repetir ... Hasta Que",
+                        "Si ... SiNo",
+                        "Según",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: el bloque se hace primero y la pregunta va después; por eso se ejecuta al menos una vez.",
+                    "pista": "¿La pregunta va antes o después del bloque?",
                 },
             ),
             ExerciseTemplate(
@@ -1774,87 +5158,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={
                     "huecos": [0, 1],
                     "etiquetas_huecos": ["el calculo", "la salida"],
-                },
-            ),
-            ExerciseTemplate(
-                title="Cada trozo con su diagrama",
-                description="Emparejar pseudocodigo y dibujo.",
-                instructions=(
-                    "Tienes tres diagramas y tres trozos de pseudocodigo. Empareja cada trozo con el diagrama que dice lo mismo.\n"
-                    "\n"
-                    "Fijate en lo que solo se ve en el dibujo: si hay un rombo, y si hay una flecha que vuelve hacia arriba."
-                ),
-                starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="flowchart_match",
-                spec={
-                    "fragmentos": [
-                        {
-                            "etiqueta": "El trozo 1",
-                            "codigo": "Leer n\ndoble <- n * 2\nEscribir doble",
-                        },
-                        {
-                            "etiqueta": "El trozo 2",
-                            "codigo": "Leer n\nMientras n > 0 Hacer\n    n <- n - 1\nFinMientras",
-                        },
-                        {
-                            "etiqueta": "El trozo 3",
-                            "codigo": 'Leer n\nSi n > 0 Entonces\n    Escribir "positivo"\nFinSi',
-                        },
-                    ],
-                    "diagramas": [
-                        {
-                            "descripcion": "Un rombo con una rama y sin vuelta atras",
-                            "nodos": [
-                                {"forma": "inicio", "texto": "Inicio"},
-                                {"forma": "entrada", "texto": "Leer n"},
-                                {
-                                    "forma": "decision",
-                                    "texto": "n > 0",
-                                    "etiqueta": "no",
-                                    "etiquetaRama": "si",
-                                    "rama": "Escribir positivo",
-                                },
-                                {"forma": "fin", "texto": "Fin"},
-                            ],
-                        },
-                        {
-                            "descripcion": "Tres cajas seguidas, sin rombos",
-                            "nodos": [
-                                {"forma": "inicio", "texto": "Inicio"},
-                                {"forma": "entrada", "texto": "Leer n"},
-                                {"forma": "proceso", "texto": "doble <- n * 2"},
-                                {"forma": "salida", "texto": "Escribir doble"},
-                                {"forma": "fin", "texto": "Fin"},
-                            ],
-                        },
-                        {
-                            "descripcion": "Un rombo con una flecha que vuelve hacia arriba",
-                            "nodos": [
-                                {"forma": "inicio", "texto": "Inicio"},
-                                {"forma": "entrada", "texto": "Leer n"},
-                                {
-                                    "forma": "decision",
-                                    "texto": "n > 0",
-                                    "etiqueta": "si",
-                                    "etiquetaRama": "no",
-                                    "rama": "Fin",
-                                    "id": "rombo",
-                                },
-                                {
-                                    "forma": "proceso",
-                                    "texto": "n <- n - 1",
-                                    "volver": "rombo",
-                                },
-                            ],
-                        },
-                    ],
-                    "ayuda": "Los tres empiezan igual: lo que los distingue esta en el medio.",
-                },
-                answer_key={
-                    "asignaciones": [1, 2, 0],
-                    "etiquetas_fragmentos": ["El trozo 1", "El trozo 2", "El trozo 3"],
                 },
             ),
             ExerciseTemplate(
@@ -1952,6 +5255,209 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Cada trozo con su diagrama",
+                description="Emparejar pseudocodigo y dibujo.",
+                instructions=(
+                    "Tienes tres diagramas y tres trozos de pseudocodigo. Empareja cada trozo con el diagrama que dice lo mismo.\n"
+                    "\n"
+                    "Fijate en lo que solo se ve en el dibujo: si hay un rombo, y si hay una flecha que vuelve hacia arriba."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="flowchart_match",
+                spec={
+                    "fragmentos": [
+                        {
+                            "etiqueta": "El trozo 1",
+                            "codigo": "Leer n\ndoble <- n * 2\nEscribir doble",
+                        },
+                        {
+                            "etiqueta": "El trozo 2",
+                            "codigo": "Leer n\nMientras n > 0 Hacer\n    n <- n - 1\nFinMientras",
+                        },
+                        {
+                            "etiqueta": "El trozo 3",
+                            "codigo": 'Leer n\nSi n > 0 Entonces\n    Escribir "positivo"\nFinSi',
+                        },
+                    ],
+                    "diagramas": [
+                        {
+                            "descripcion": "Un rombo con una rama y sin vuelta atras",
+                            "nodos": [
+                                {"forma": "inicio", "texto": "Inicio"},
+                                {"forma": "entrada", "texto": "Leer n"},
+                                {
+                                    "forma": "decision",
+                                    "texto": "n > 0",
+                                    "etiqueta": "no",
+                                    "etiquetaRama": "si",
+                                    "rama": "Escribir positivo",
+                                },
+                                {"forma": "fin", "texto": "Fin"},
+                            ],
+                        },
+                        {
+                            "descripcion": "Tres cajas seguidas, sin rombos",
+                            "nodos": [
+                                {"forma": "inicio", "texto": "Inicio"},
+                                {"forma": "entrada", "texto": "Leer n"},
+                                {"forma": "proceso", "texto": "doble <- n * 2"},
+                                {"forma": "salida", "texto": "Escribir doble"},
+                                {"forma": "fin", "texto": "Fin"},
+                            ],
+                        },
+                        {
+                            "descripcion": "Un rombo con una flecha que vuelve hacia arriba",
+                            "nodos": [
+                                {"forma": "inicio", "texto": "Inicio"},
+                                {"forma": "entrada", "texto": "Leer n"},
+                                {
+                                    "forma": "decision",
+                                    "texto": "n > 0",
+                                    "etiqueta": "si",
+                                    "etiquetaRama": "no",
+                                    "rama": "Fin",
+                                    "id": "rombo",
+                                },
+                                {
+                                    "forma": "proceso",
+                                    "texto": "n <- n - 1",
+                                    "volver": "rombo",
+                                },
+                            ],
+                        },
+                    ],
+                    "ayuda": "Los tres empiezan igual: lo que los distingue esta en el medio.",
+                },
+                answer_key={
+                    "asignaciones": [1, 2, 0],
+                    "etiquetas_fragmentos": ["El trozo 1", "El trozo 2", "El trozo 3"],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de los divisores",
+                description="Recorrer un diagrama con un Si dentro de un bucle.",
+                instructions="Recorre el diagrama de los divisores con `n = 18` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "contar_divisores",
+                        "ancho": 720,
+                        "alto": 820,
+                        "titulo": "Diagrama de flujo: contar los divisores de n",
+                        "descripcion": "Inicio. Leer n. Proceso: c toma 0, d toma 1. Decisión: ¿d es menor o igual que n? Si es no: Escribir c y Fin. Si es sí, otra decisión: ¿n MOD d es igual a 0? Si es sí: c toma c más 1. Si es no, se rodea ese proceso. Los dos caminos se unen. Proceso: d toma d más 1, y el flujo vuelve a la primera decisión.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 320,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "c <- 0\nd <- 1",
+                                "x": 320,
+                                "y": 200,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿d <= n?",
+                                "x": 320,
+                                "y": 320,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿n MOD d = 0?",
+                                "x": 320,
+                                "y": 450,
+                                "w": 230,
+                                "h": 90,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "c <- c + 1",
+                                "x": 320,
+                                "y": 570,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "d <- d + 1",
+                                "x": 320,
+                                "y": 690,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir c",
+                                "x": 570,
+                                "y": 690,
+                                "w": 170,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 775},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [332, 385],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[570, 320]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [440, 310],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [332, 515],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "izq",
+                                "puntos": [[150, 450], [150, 635], [320, 635]],
+                                "llega": [320, 635],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [170, 440],
+                            },
+                            {"de": "p1", "a": "p2"},
+                            {
+                                "de": "p2",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[320, 740], [60, 740], [60, 262]],
+                                "llega": [316, 262],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 262], [320, 635]],
+                    },
+                    "valores": {"n": 18},
+                    "ayuda": "Los divisores de 18 son los d que dejan resto 0.",
+                },
+                answer_key={"salida": "6"},
+            ),
+            ExerciseTemplate(
                 title="Trazar un diagrama",
                 description="Del dibujo a la tabla, sin pasar por el pseudocodigo.",
                 instructions=(
@@ -2004,34 +5510,59 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                 },
             ),
+            ExerciseTemplate(
+                title="Leer un diagrama",
+                description="Reconocer las estructuras de un diagrama.",
+                instructions="En el diagrama de los divisores, ¿qué estructura corresponde al segundo rombo, `¿n MOD d = 0?`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué es el segundo rombo?",
+                    "opciones": [
+                        "Un Mientras dentro del Si",
+                        "Un Si sin SiNo dentro del Mientras",
+                        "Un Repetir",
+                        "Un Según con dos casos",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: sus dos caminos se juntan antes de d <- d + 1, sin flecha que regrese a él, y está dentro del bucle.",
+                    "pista": "¿Alguna flecha vuelve a ese rombo?",
+                },
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Descomposición",
         description=(
-            "Partir un algoritmo en funciones con nombre: parametros por posicion, Retornar, y por que lo de dentro no existe fuera."
+            "Partir un algoritmo en funciones con nombre: parámetros, Retornar, variables locales, procedimientos y diseño descendente."
         ),
         content=(
-            "# Descomposicion: partir un algoritmo en piezas\n"
+            "## Por qué partir\n"
             "\n"
-            "Un algoritmo de cuarenta lineas seguidas no se entiende, no se prueba y no se arregla. Descomponer es partirlo en **piezas con nombre** que hacen una cosa cada una. En pseudocodigo esas piezas son funciones; en Track 1 seran exactamente lo mismo, escrito en Python.\n"
+            "Un algoritmo de cuarenta líneas seguidas no se entiende, no se prueba y no se arregla.\n"
+            "**Descomponer** es partirlo en **piezas con nombre** que hacen una cosa cada una. En\n"
+            "pseudocódigo esas piezas se llaman **funciones**, y existen con el mismo sentido en todos\n"
+            "los lenguajes de programación.\n"
             "\n"
-            "## Por que partir\n"
-            "\n"
-            "Mira este trozo y responde rapido que hace:\n"
+            "Mira este trozo y responde rápido qué hace:\n"
             "\n"
             "```\n"
             "Algoritmo Factura\n"
-            "    total <- 0\n"
-            "    total <- total + precio * unidades\n"
+            "    total <- precio * unidades\n"
             "    Si total > 100 Entonces\n"
             "        total <- total - total * 0.1\n"
             "    FinSi\n"
-            "    total <- total * 1.21\n"
+            "    total <- total * 1.19\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Hay tres ideas mezcladas —el subtotal, el descuento y el impuesto— y ninguna tiene nombre. Con nombres, el algoritmo principal se lee de un vistazo y cada idea se puede probar por separado:\n"
+            "Hay tres ideas mezcladas, el subtotal, el descuento y el impuesto, y ninguna tiene\n"
+            "nombre. Con nombres, el algoritmo principal se lee de un vistazo y cada idea se puede\n"
+            "probar por separado:\n"
             "\n"
             "```\n"
             "total <- subtotal(precio, unidades)\n"
@@ -2039,48 +5570,51 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "total <- con_impuesto(total)\n"
             "```\n"
             "\n"
-            "Ese es el trabajo de esta leccion: **poner nombres a las partes**.\n"
-            "\n"
-            "## Una funcion: nombre, parametros y Retornar\n"
+            "## Una función: nombre, parámetros y Retornar\n"
             "\n"
             "```\n"
             "Funcion area_rectangulo(base, altura)\n"
-            "    Retornar base * altura           // calcula y devuelve; aqui se acaba\n"
+            "    Retornar base * altura           // calcula y devuelve; aquí termina\n"
             "FinFuncion\n"
             "\n"
             "Algoritmo Principal\n"
             "    a <- area_rectangulo(3, 4)       // 3 va a base, 4 va a altura\n"
-            "    Escribir a                       // 12\n"
-            "    Escribir area_rectangulo(10, 2)  // 20: se puede usar directamente\n"
+            "    Escribir a\n"
+            "    Escribir area_rectangulo(10, 2)  // se puede usar directamente\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Tres partes, y cada una tiene su nombre propio:\n"
+            "- **El nombre** dice qué hace: `area_rectangulo` se entiende sin leer el cuerpo.\n"
+            "- **Los parámetros** (`base`, `altura`) son los datos que recibe. Se llenan **por\n"
+            "  posición**: el primer valor de la llamada va al primer parámetro.\n"
+            "- **`Retornar`** entrega el resultado a quien la llamó.\n"
             "\n"
-            "- **El nombre** dice que hace. `area_rectangulo` se entiende sin leer el cuerpo.\n"
-            "- **Los parametros** (`base`, `altura`) son los datos que recibe. Se rellenan **por posicion**: el primer valor de la llamada va al primer parametro.\n"
-            "- **`Retornar`** entrega el resultado a quien llamo.\n"
+            "Una función sin `Retornar` calcula algo y se lo queda: quien la llamó no recibe nada.\n"
             "\n"
-            "Una funcion sin `Retornar` calcula algo y se lo queda: quien la llamo no recibe nada.\n"
+            "**Práctica 1 · Llamar a una funcion.** Los argumentos se rellenan por posicion.\n"
+            "\n"
+            "**Práctica 2 · La funcion que no devuelve nada.** Detectar el Retornar que falta.\n"
             "\n"
             "## Lo de dentro no existe fuera\n"
             "\n"
-            "Las variables que nacen dentro de una funcion **solo viven ahi**. Es lo que hace que una funcion se pueda leer sola, sin mirar el resto del algoritmo.\n"
+            "Las variables que nacen dentro de una función **solo viven ahí**. Eso hace que una\n"
+            "función se pueda leer sola, sin mirar el resto del algoritmo.\n"
             "\n"
             "```\n"
             "Funcion doble(n)\n"
-            '    resultado <- n * 2               // "resultado" nace aqui...\n'
+            "    resultado <- n * 2               // resultado nace aquí...\n"
             "    Retornar resultado\n"
-            "FinFuncion                           // ...y muere aqui\n"
+            "FinFuncion                           // ...y desaparece aquí\n"
             "\n"
             "Algoritmo Principal\n"
             "    x <- doble(5)\n"
             "    Escribir x                       // 10\n"
-            "    Escribir resultado               // ERROR: aqui fuera no existe\n"
+            "    Escribir resultado               // ERROR: aquí fuera no existe\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Y al reves: cambiar un parametro dentro no toca la variable de fuera, porque lo que llega es **una copia del valor**, como en la leccion 2. Eso vale para numeros, textos y valores logicos. Con las listas de Python, modificar la que llega (con `append`) se ve afuera; reasignarla con `l = l + [1]` no. Lo veras en Track 1.\n"
+            "Y al revés: cambiar un parámetro dentro no toca la variable de fuera, porque lo que llega\n"
+            "es **una copia del valor**, como viste en la lección de variables:\n"
             "\n"
             "```\n"
             "Funcion suma_diez(n)\n"
@@ -2090,32 +5624,43 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "\n"
             "Algoritmo Principal\n"
             "    valor <- 5\n"
-            "    Escribir suma_diez(valor)        // 15\n"
-            "    Escribir valor                   // 5: no se entero de nada\n"
+            "    Escribir suma_diez(valor)\n"
+            "    Escribir valor                   // no se enteró de nada\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "## Retornar corta la funcion\n"
+            "Esto vale para números, textos y valores lógicos. Los arreglos tienen sus propias reglas, que verás en su lección.\n"
             "\n"
-            "En cuanto se ejecuta un `Retornar`, la funcion termina. Lo que venga despues no se ejecuta, y eso se usa a proposito:\n"
+            "**Práctica 3 · La variable que no sale de la funcion.** Que pasa al usar fuera algo declarado dentro.\n"
+            "\n"
+            "**Práctica 4 · El parametro es una copia.** Traza de lo que pasa dentro y fuera de la funcion.\n"
+            "\n"
+            "## Retornar termina la función\n"
+            "\n"
+            "En cuanto se ejecuta un `Retornar`, la función termina. Lo que venga después no se\n"
+            "ejecuta, y eso se usa a propósito:\n"
             "\n"
             "```\n"
             "Funcion clasificar(nota)\n"
             "    Si nota >= 90 Entonces\n"
-            '        Retornar "A"                 // si entra aqui, ya no sigue leyendo\n'
+            '        Retornar "A"                 // si entra aquí, ya no sigue\n'
             "    FinSi\n"
             "    Si nota >= 70 Entonces\n"
             '        Retornar "B"\n'
             "    FinSi\n"
             '    Retornar "C"                     // solo se llega si fallaron las dos\n'
             "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir clasificar(80)\n"
+            "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Esta version hace lo mismo que la cadena de `SiNo` anidados de la leccion 4, con menos sangria. El orden sigue mandando igual: de la condicion mas exigente a la menos.\n"
+            "Hace lo mismo que la cadena de `SiNo` de la lección de condicionales, con menos sangría. El orden sigue mandando: de la condición más exigente a la menos.\n"
+            "\n"
+            "**Práctica 5 · Retornar corta la funcion.** Lo que viene despues de un Retornar que se ejecuta.\n"
             "\n"
             "## Componer: funciones que usan funciones\n"
-            "\n"
-            "Una funcion puede llamar a otra, y ahi es donde descomponer empieza a pagar:\n"
             "\n"
             "```\n"
             "Funcion subtotal(precio, unidades)\n"
@@ -2127,46 +5672,193 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinFuncion\n"
             "\n"
             "Algoritmo Principal\n"
-            "    base <- subtotal(10, 3)          // 30\n"
-            "    Escribir con_impuesto(base)      // 36.3\n"
+            "    base <- subtotal(10, 3)\n"
+            "    Escribir con_impuesto(base)\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Para trazar una llamada anidada se empieza **por dentro**: primero `subtotal(10, 3)` da 30, y ese 30 es lo que entra en `con_impuesto`. Igual que los parentesis de una expresion.\n"
+            "Para trazar una llamada dentro de otra se empieza **por dentro**: primero\n"
+            "`subtotal(10, 3)` da 30, y ese 30 es lo que entra en `con_impuesto`. Igual que los\n"
+            "paréntesis de una expresión.\n"
             "\n"
-            "## Cuando partir\n"
+            "**Práctica 6 · Funciones compuestas.** Trazar una llamada dentro de otra, empezando por dentro.\n"
             "\n"
-            "Dos señales, y las dos son faciles de comprobar:\n"
+            "## La función en el diagrama: el subproceso\n"
             "\n"
-            "- **El nombre sale solo.** Si al mirar un bloque puedes decir en tres palabras que hace, ese bloque es una funcion y ese es su nombre. Si no puedes, es que hace mas de una cosa.\n"
-            "- **Se repite.** El mismo calculo escrito dos veces son dos sitios donde arreglar el mismo error. Y siempre se arregla uno solo.\n"
+            "En un diagrama, la llamada a una función se dibuja con el símbolo de **subproceso**: un\n"
+            "rectángulo con una barra a cada lado. Dice «aquí se hace algo que está definido en otra\n"
+            "parte». La función tiene **su propio diagrama**, que empieza con un terminal que lleva su\n"
+            "nombre y sus parámetros y termina con un terminal que dice qué retorna.\n"
+            "\n"
+            "El ejemplo: simplificar una fracción. Se divide el numerador y el denominador entre su\n"
+            "máximo común divisor, que calcula el algoritmo de Euclides de la lección «Qué es un algoritmo», ahora como\n"
+            "función:\n"
+            "\n"
+            "```\n"
+            "Funcion mcd(a, b)\n"
+            "    Mientras b > 0 Hacer\n"
+            "        r <- a MOD b\n"
+            "        a <- b\n"
+            "        b <- r\n"
+            "    FinMientras\n"
+            "    Retornar a\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Simplificar\n"
+            "    Leer num, den                    // enteros positivos\n"
+            "    m <- mcd(num, den)\n"
+            "    num <- num DIV m\n"
+            "    den <- den DIV m\n"
+            "    Escribir num\n"
+            "    Escribir den\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El diagrama principal usa el subproceso `mcd`:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "simplificar_fraccion", "ancho": 600, "alto": 500, "titulo": "Diagrama de flujo: simplificar una fracción con el subproceso mcd", "descripcion": "Inicio. Leer num y den. Subproceso: m toma mcd de num y den. Proceso: num toma num DIV m, den toma den DIV m. Escribir num y den. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer num, den", "x": 300, "y": 115, "w": 220}, "sub": {"forma": "subproceso", "texto": "m <- mcd(num, den)", "x": 300, "y": 200, "w": 240}, "proc": {"forma": "proceso", "texto": "num <- num DIV m\\nden <- den DIV m", "x": 300, "y": 290, "w": 230}, "esc": {"forma": "salida", "texto": "Escribir num\\nEscribir den", "x": 300, "y": 385, "w": 220, "h": 64}, "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 460}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "sub"}, {"de": "sub", "a": "proc"}, {"de": "proc", "a": "esc"}, {"de": "esc", "a": "fin"}]}\n'
+            "```\n"
+            "\n"
+            "Y este es el diagrama de la función `mcd`, con sus dos terminales:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "funcion_mcd", "ancho": 660, "alto": 400, "titulo": "Diagrama de flujo de la función mcd", "descripcion": "Terminal de entrada: mcd de a y b. Decisión: ¿b es mayor que 0? Si es sí: r toma a MOD b, a toma b, b toma r, y el flujo vuelve a la decisión. Si es no: terminal de salida, Retornar a.", "nodos": {"ini": {"forma": "inicio", "texto": "mcd(a, b)", "x": 300, "y": 40}, "dec": {"forma": "decision", "texto": "¿b > 0?", "x": 300, "y": 150, "w": 190, "h": 90}, "proc": {"forma": "proceso", "texto": "r <- a MOD b\\na <- b\\nb <- r", "x": 300, "y": 270}, "ret": {"forma": "fin", "texto": "Retornar a", "x": 540, "y": 300}}, "aristas": [{"de": "ini", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [312, 215]}, {"de": "dec", "a": "ret", "sale": "der", "puntos": [[540, 150]], "etiqueta": "No", "pos_etiqueta": [420, 140]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[300, 345], [110, 345], [110, 88]], "llega": [296, 88]}], "uniones": [[300, 88]]}\n'
+            "```\n"
+            "\n"
+            "Así un diagrama grande se parte en diagramas pequeños, cada uno de una página: el\n"
+            "principal cuenta **qué** se hace y cada subproceso cuenta **cómo**.\n"
+            "\n"
+            "**Práctica 7 · Simplificar la fracción.** Seguir un algoritmo que llama a una función.\n"
+            "\n"
+            "**Práctica 8 · El símbolo de una llamada.** Elegir el símbolo para llamar a una función.\n"
+            "\n"
+            "## Reutilizar: una función que ya funciona\n"
+            "\n"
+            "La ventaja más grande de una función es que, una vez probada, se usa en otros problemas\n"
+            "sin pensar otra vez en cómo funciona por dentro. La prueba de primalidad con bandera de\n"
+            "la lección «Repetir, centinelas y banderas» se vuelve una función, y contar los primos hasta `n` se escribe en pocas\n"
+            "líneas:\n"
+            "\n"
+            "```\n"
+            "Funcion es_primo(n)\n"
+            "    encontrado <- Falso\n"
+            "    d <- 2\n"
+            "    Mientras d * d <= n Y NO encontrado Hacer\n"
+            "        Si n MOD d = 0 Entonces\n"
+            "            encontrado <- Verdadero\n"
+            "        FinSi\n"
+            "        d <- d + 1\n"
+            "    FinMientras\n"
+            "    Retornar NO encontrado\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo ContarPrimos\n"
+            "    Leer n\n"
+            "    c <- 0\n"
+            "    Para k <- 2 Hasta n Hacer\n"
+            "        Si es_primo(k) Entonces\n"
+            "            c <- c + 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir c\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Hasta 20 hay 8 primos: 2, 3, 5, 7, 11, 13, 17 y 19.\n"
+            "\n"
+            "**Práctica 9 · Contar primos.** Usar una función dentro de un bucle.\n"
+            "\n"
+            "## Procedimientos: funciones que hacen sin retornar\n"
+            "\n"
+            "Algunas funciones no calculan un valor sino que **hacen algo**, como escribir. Se llaman\n"
+            "**procedimientos**, no tienen `Retornar` y se llaman en una línea propia, sin asignar el\n"
+            "resultado:\n"
+            "\n"
+            "```\n"
+            "Funcion linea_de(n)\n"
+            '    linea <- ""\n'
+            "    Para k <- 1 Hasta n Hacer\n"
+            '        linea <- linea + "*"\n'
+            "    FinPara\n"
+            "    Escribir linea\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Escalera\n"
+            "    Para fila <- 1 Hasta 3 Hacer\n"
+            "        linea_de(fila)\n"
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Fíjate en la diferencia con la función `area` sin `Retornar` de arriba: aquel era un\n"
+            "error, porque se esperaba un valor; este procedimiento está bien, porque su trabajo es\n"
+            "escribir.\n"
+            "\n"
+            "## Diseño descendente: de lo general a lo particular\n"
+            "\n"
+            "Niklaus Wirth describió en 1971 una forma de diseñar que sigue vigente: el **refinamiento\n"
+            "paso a paso**, o diseño descendente. Se escribe primero el algoritmo principal con pasos\n"
+            "grandes, cada uno con un nombre, y después se refina cada paso por separado, hasta que\n"
+            "todos son instrucciones simples.\n"
+            "\n"
+            "1. Principal: `Leer fracción`, `Simplificar`, `Escribir fracción`.\n"
+            "2. Simplificar: calcular `m <- mcd(num, den)` y dividir.\n"
+            "3. mcd: el algoritmo de Euclides.\n"
+            "\n"
+            "Dos señales de que un bloque merece ser función:\n"
+            "\n"
+            "- **El nombre sale solo.** Si puedes decir en tres palabras qué hace, ese es su nombre.\n"
+            "  Si no puedes, hace más de una cosa.\n"
+            "- **Se repite.** El mismo cálculo escrito dos veces son dos sitios donde arreglar el\n"
+            "  mismo error.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Olvidar el `Retornar`.** La funcion calcula bien y no entrega nada. Quien la llama se queda sin valor y el fallo aparece lejos del sitio real.\n"
-            "- **Usar fuera una variable de dentro.** Nace y muere dentro de la funcion. Si hace falta fuera, se devuelve.\n"
-            "- **Creer que cambiar un parametro cambia el original.** Llega una copia del valor: `n <- n + 10` dentro no toca la variable de quien llamo.\n"
-            "- **Pasar los argumentos en otro orden.** Van por posicion, no por nombre: `area_rectangulo(altura, base)` compila igual y da otro numero cuando la funcion no es simetrica.\n"
-            "- **Poner codigo despues de un `Retornar` que siempre se ejecuta.** No se ejecuta nunca. Si tiene que correr, va antes.\n"
-            '- **Una funcion que hace tres cosas.** Si el nombre lleva un "y" (`calcular_y_escribir`), son dos funciones.\n'
+            "- **Olvidar el `Retornar`** en una función que debe dar un valor.\n"
+            "- **Usar fuera una variable de dentro.** Si hace falta fuera, se devuelve.\n"
+            "- **Creer que cambiar un parámetro cambia el original.** Llega una copia.\n"
+            "- **Pasar los argumentos en otro orden.** Van por posición.\n"
+            "- **Poner instrucciones después de un `Retornar` que siempre se ejecuta.** No se ejecutan.\n"
+            "- **Una función que hace tres cosas.** Si el nombre lleva una «y», son dos funciones.\n"
+            "- **Dibujar la llamada como un proceso común.** Va en un subproceso.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **`Funcion nombre(parametros) ... Retornar ... FinFuncion`**: una pieza con nombre que recibe datos y devuelve un resultado.\n"
-            "- **Los parametros se rellenan por posicion** y llegan como copia: cambiarlos dentro no toca el original.\n"
-            "- **Lo declarado dentro no existe fuera**; lo que haga falta fuera, se devuelve.\n"
-            "- **`Retornar` corta**: sirve para quitar anidamiento en una cadena de condiciones.\n"
-            "- **Componer**: para trazar una llamada dentro de otra, se empieza por dentro.\n"
-            "- **Se parte** cuando el nombre sale solo o cuando algo se repite.\n"
+            "- **`Funcion nombre(parámetros) ... Retornar ... FinFuncion`:** una pieza con nombre que\n"
+            "  recibe datos y devuelve un resultado.\n"
+            "- **Parámetros:** por posición y como copia.\n"
+            "- **Lo de dentro no existe fuera.**\n"
+            "- **`Retornar` termina** la función.\n"
+            "- **Componer:** para trazar, se empieza por dentro.\n"
+            "- **Diagrama:** la llamada es un subproceso; la función tiene su propio diagrama.\n"
+            "- **Procedimiento:** función que hace algo sin retornar un valor.\n"
+            "- **Diseño descendente:** de los pasos grandes a los detalles.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, `Funcion` se escribe `def` y `Retornar` se escribe `return`. Una función\n"
+            "puede devolver varios valores a la vez, y el máximo común divisor ya viene en el módulo\n"
+            "`math`:\n"
+            "\n"
+            "```python\n"
+            "from math import gcd\n"
+            "\n"
+            "def simplificar(num, den):\n"
+            "    m = gcd(num, den)\n"
+            "    return num // m, den // m\n"
+            "\n"
+            "print(simplificar(84, 36))\n"
+            "```\n"
+            "\n"
+            "Escribe `(7, 3)`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-4,
+        order=-28,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Bucles",
-        ],
+        estimated_duration=50,
+        prerequisites_titles=["Fundamentos · Diagramas de flujo"],
         exercises=[
             ExerciseTemplate(
                 title="Llamar a una funcion",
@@ -2186,9 +5878,33 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "12\n20"},
             ),
             ExerciseTemplate(
+                title="La funcion que no devuelve nada",
+                description="Detectar el Retornar que falta.",
+                instructions="Este algoritmo escribe algo que no es 12. ¿Cual es el problema?",
+                starter_code="",
+                difficulty="hard",
+                points=20,
+                exercise_type="mcq",
+                spec={
+                    "pseudocodigo": "Funcion area(base, altura)\n    resultado <- base * altura\nFinFuncion\n\nAlgoritmo Principal\n    Escribir area(3, 4)\nFinAlgoritmo",
+                    "pregunta": "¿Que le falta a este algoritmo?",
+                    "opciones": [
+                        "Los parametros estan en el orden equivocado.",
+                        "Falta `Retornar resultado`: la funcion calcula y no entrega nada.",
+                        "Falta declarar `resultado` fuera de la funcion.",
+                        "Hay que llamarla con `Escribir area(altura, base)`.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Eso es: sin `Retornar`, la funcion se queda el resultado y quien la llamo no recibe nada.",
+                    "pista": "Sigue el valor de `resultado`: ¿llega a salir de la funcion?",
+                },
+            ),
+            ExerciseTemplate(
                 title="La variable que no sale de la funcion",
                 description="Que pasa al usar fuera algo declarado dentro.",
-                instructions=("¿Que ocurre con la ultima linea de este algoritmo?"),
+                instructions="¿Que ocurre con la ultima linea de este algoritmo?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -2262,32 +5978,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "A\nB\nC"},
             ),
             ExerciseTemplate(
-                title="La funcion que no devuelve nada",
-                description="Detectar el Retornar que falta.",
-                instructions=(
-                    "Este algoritmo escribe algo que no es 12. ¿Cual es el problema?"
-                ),
-                starter_code="",
-                difficulty="hard",
-                points=20,
-                exercise_type="mcq",
-                spec={
-                    "pseudocodigo": "Funcion area(base, altura)\n    resultado <- base * altura\nFinFuncion\n\nAlgoritmo Principal\n    Escribir area(3, 4)\nFinAlgoritmo",
-                    "pregunta": "¿Que le falta a este algoritmo?",
-                    "opciones": [
-                        "Los parametros estan en el orden equivocado.",
-                        "Falta `Retornar resultado`: la funcion calcula y no entrega nada.",
-                        "Falta declarar `resultado` fuera de la funcion.",
-                        "Hay que llamarla con `Escribir area(altura, base)`.",
-                    ],
-                },
-                answer_key={
-                    "correcta": 1,
-                    "motivo": "Eso es: sin `Retornar`, la funcion se queda el resultado y quien la llamo no recibe nada.",
-                    "pista": "Sigue el valor de `resultado`: ¿llega a salir de la funcion?",
-                },
-            ),
-            ExerciseTemplate(
                 title="Funciones compuestas",
                 description="Trazar una llamada dentro de otra, empezando por dentro.",
                 instructions=(
@@ -2330,86 +6020,1277 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "celdas": [["30", "60"], ["20", "40"], ["0", "0"], ["18", "36"]],
                 },
             ),
+            ExerciseTemplate(
+                title="Simplificar la fracción",
+                description="Seguir un algoritmo que llama a una función.",
+                instructions="Sigue el algoritmo `Simplificar` con `num = 45` y `den = 60`, y escribe las dos líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion mcd(a, b)\n    Mientras b > 0 Hacer\n        r <- a MOD b\n        a <- b\n        b <- r\n    FinMientras\n    Retornar a\nFinFuncion\n\nAlgoritmo Simplificar\n    Leer num, den                    // enteros positivos\n    m <- mcd(num, den)\n    num <- num DIV m\n    den <- den DIV m\n    Escribir num\n    Escribir den\nFinAlgoritmo",
+                    "entradas": [45, 60],
+                    "ayuda": "Primero calcula mcd(45, 60) con Euclides.",
+                },
+                answer_key={"salida": "3\n4"},
+            ),
+            ExerciseTemplate(
+                title="El símbolo de una llamada",
+                description="Elegir el símbolo para llamar a una función.",
+                instructions="En un diagrama tienes que dibujar el paso `m <- mcd(num, den)`, donde `mcd` es una función con su propio diagrama. ¿Qué símbolo usas?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué símbolo lleva m <- mcd(num, den)?",
+                    "opciones": [
+                        "Un rombo, porque mcd decide algo",
+                        "Un subproceso: rectángulo con una barra a cada lado",
+                        "Un paralelogramo, porque recibe datos",
+                        "Un conector, porque une dos diagramas",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: el subproceso indica un paso definido en otra parte, en el diagrama de la función.",
+                    "pista": "¿Qué símbolo dice «esto está definido en otro lugar»?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Contar primos",
+                description="Usar una función dentro de un bucle.",
+                instructions="Sigue el algoritmo `ContarPrimos` con `n = 30` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion es_primo(n)\n    encontrado <- Falso\n    d <- 2\n    Mientras d * d <= n Y NO encontrado Hacer\n        Si n MOD d = 0 Entonces\n            encontrado <- Verdadero\n        FinSi\n        d <- d + 1\n    FinMientras\n    Retornar NO encontrado\nFinFuncion\n\nAlgoritmo ContarPrimos\n    Leer n\n    c <- 0\n    Para k <- 2 Hasta n Hacer\n        Si es_primo(k) Entonces\n            c <- c + 1\n        FinSi\n    FinPara\n    Escribir c\nFinAlgoritmo",
+                    "entradas": [30],
+                    "ayuda": "A los 8 primos hasta 20, agrega los que hay entre 21 y 30.",
+                },
+                answer_key={"salida": "10"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Lógica proposicional",
+        description=(
+            "Proposiciones y tablas de verdad, condiciones equivalentes, cómo negar y simplificar una condición y la evaluación en cortocircuito."
+        ),
+        content=(
+            "## Proposiciones: afirmaciones verdaderas o falsas\n"
+            "\n"
+            "En los condicionales y los bucles has escrito condiciones como `edad >= 18` o\n"
+            "`n MOD 2 = 0`. Cada una es una **proposición**: una afirmación que, con los valores del\n"
+            "momento, es **verdadera o falsa**, sin término medio. La **lógica proposicional** estudia\n"
+            "cómo se combinan y cómo saber cuándo dos condiciones distintas dicen lo mismo. Es la\n"
+            "herramienta para escribir condiciones correctas y simples.\n"
+            "\n"
+            "Usamos letras para proposiciones cualesquiera: `p` puede ser `edad >= 18` y `q`,\n"
+            "`saldo >= 5000`. Los **conectivos** las combinan:\n"
+            "\n"
+            "| Conectivo | Pseudocódigo | Es verdadero cuando |\n"
+            "|---|---|---|\n"
+            "| Conjunción | `p Y q` | las dos son verdaderas |\n"
+            "| Disyunción | `p O q` | al menos una es verdadera |\n"
+            "| Negación | `NO p` | `p` es falsa |\n"
+            "\n"
+            "## Tablas de verdad\n"
+            "\n"
+            "Una **tabla de verdad** evalúa una expresión en **todas** las combinaciones de valores.\n"
+            "Con dos letras hay 4 filas; con tres, 8; con `k` letras, `2^k`, porque cada letra tiene\n"
+            "dos valores posibles. Para expresiones compuestas se agrega una columna por cada parte:\n"
+            "\n"
+            "| p | q | p Y q | NO (p Y q) |\n"
+            "|---|---|---|---|\n"
+            "| Verdadero | Verdadero | Verdadero | Falso |\n"
+            "| Verdadero | Falso | Falso | Verdadero |\n"
+            "| Falso | Verdadero | Falso | Verdadero |\n"
+            "| Falso | Falso | Falso | Verdadero |\n"
+            "\n"
+            "Una expresión que es verdadera en todas las filas se llama **tautología**, por ejemplo\n"
+            "`p O NO p`. Una que es falsa en todas, **contradicción**, por ejemplo `p Y NO p`: es la\n"
+            "«condición imposible» de la lección de condicionales.\n"
+            "\n"
+            "**Práctica 1 · Tabla de verdad compuesta.** Evaluar una expresión en todas las combinaciones.\n"
+            "\n"
+            "**Práctica 2 · Siempre verdadera.** Reconocer una tautología.\n"
+            "\n"
+            "## Equivalencias: dos condiciones que dicen lo mismo\n"
+            "\n"
+            "Dos expresiones son **equivalentes** si tienen la misma tabla de verdad: dan el mismo\n"
+            "resultado en todas las filas. Se escribe `≡`. Las más útiles:\n"
+            "\n"
+            "| Nombre | Equivalencia |\n"
+            "|---|---|\n"
+            "| Doble negación | `NO (NO p) ≡ p` |\n"
+            "| Conmutativas | `p Y q ≡ q Y p`; `p O q ≡ q O p` |\n"
+            "| Asociativas | `(p Y q) Y r ≡ p Y (q Y r)`; igual con `O` |\n"
+            "| Distributivas | `p Y (q O r) ≡ (p Y q) O (p Y r)`; `p O (q Y r) ≡ (p O q) Y (p O r)` |\n"
+            "| **De Morgan** | `NO (p Y q) ≡ NO p O NO q`; `NO (p O q) ≡ NO p Y NO q` |\n"
+            "\n"
+            "Las **leyes de De Morgan**, publicadas por Augustus De Morgan en 1847, son las que más se\n"
+            "usan al programar: para negar un `Y` se niegan las partes y se cambia por `O`, y al revés.\n"
+            "La tabla que completaste en la práctica anterior es la de `NO p O NO q`: compárala con la\n"
+            "de `NO (p Y q)` de arriba. Son iguales fila por fila.\n"
+            "\n"
+            "## Negar una condición\n"
+            "\n"
+            "Negar comparaciones es frecuente, por ejemplo para pasar de la condición de un `Mientras`\n"
+            "a la de un `Repetir`:\n"
+            "\n"
+            "| Condición | Su negación |\n"
+            "|---|---|\n"
+            "| `x > 5` | `x <= 5` |\n"
+            "| `x >= 5` | `x < 5` |\n"
+            "| `x = 5` | `x <> 5` |\n"
+            "\n"
+            "Con De Morgan se niegan las compuestas. «`x` está entre 0 y 10»:\n"
+            "`x >= 0 Y x <= 10`. Su negación, «`x` está fuera»:\n"
+            "\n"
+            "`NO (x >= 0 Y x <= 10) ≡ x < 0 O x > 10`.\n"
+            "\n"
+            "Un error muy común es negar las partes y dejar el `Y`: `x < 0 Y x > 10` es una\n"
+            "contradicción, ningún número la cumple.\n"
+            "\n"
+            "**Práctica 3 · Negar con De Morgan.** Escribir la negación de una condición compuesta.\n"
+            "\n"
+            "## Simplificar condiciones\n"
+            "\n"
+            "Las equivalencias sirven para escribir condiciones más cortas y claras. Un ejemplo:\n"
+            "\n"
+            "`NO (NO activo O vencido)`\n"
+            "`≡ NO (NO activo) Y NO vencido` (De Morgan)\n"
+            "`≡ activo Y NO vencido` (doble negación)\n"
+            "\n"
+            "La última se lee de una vez: «está activo y no está vencido». Cuando una condición te\n"
+            "cuesta leerla, casi siempre se puede simplificar así, y la tabla de verdad confirma que\n"
+            "no cambió nada.\n"
+            "\n"
+            "**Práctica 4 · Simplificar.** Usar las equivalencias para simplificar.\n"
+            "\n"
+            "## Y y O en el diagrama\n"
+            "\n"
+            "En un diagrama, una condición compuesta se puede dibujar en un solo rombo, o separada en\n"
+            "rombos simples. Separarla muestra cómo se evalúa:\n"
+            "\n"
+            "- **`p Y q` son dos rombos en serie:** solo si `p` es verdadera se pregunta por `q`; un\n"
+            "  No en cualquiera de los dos lleva a la misma rama.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Ingreso\n"
+            "    Leer edad, saldo\n"
+            "    Si edad >= 18 Y saldo >= 5000 Entonces\n"
+            '        Escribir "puede entrar"\n'
+            "    SiNo\n"
+            '        Escribir "no puede"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "y_dos_rombos_en_serie", "ancho": 760, "alto": 640, "titulo": "Diagrama de flujo: una condición con Y, como dos rombos en serie", "descripcion": "Inicio. Leer edad y saldo. Decisión: ¿edad es mayor o igual que 18? Si es no: Escribir no puede. Si es sí, segunda decisión: ¿saldo es mayor o igual que 5000? Si es sí: Escribir puede entrar. Si es no: Escribir no puede. Los caminos se unen en el Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer edad, saldo", "x": 300, "y": 115, "w": 230}, "d1": {"forma": "decision", "texto": "¿edad >= 18?", "x": 300, "y": 225, "w": 210, "h": 90}, "d2": {"forma": "decision", "texto": "¿saldo >= 5000?", "x": 300, "y": 355, "w": 230, "h": 90}, "si": {"forma": "salida", "texto": "Escribir \\"puede entrar\\"", "x": 300, "y": 475, "w": 260}, "no": {"forma": "salida", "texto": "Escribir \\"no puede\\"", "x": 600, "y": 475, "w": 230}, "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 590}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [312, 290]}, {"de": "d1", "a": "no", "sale": "der", "puntos": [[600, 225]], "etiqueta": "No", "pos_etiqueta": [430, 215]}, {"de": "d2", "a": "si", "etiqueta": "Sí", "pos_etiqueta": [312, 420]}, {"de": "d2", "a": "no", "sale": "der", "puntos": [[600, 355]], "llega": [600, 355], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [440, 345]}, {"de": "si", "a": "fin"}, {"de": "no", "a": "fin", "puntos": [[600, 590]], "entra": "der"}], "uniones": [[600, 355]]}\n'
+            "```\n"
+            "\n"
+            "- **`p O q` son dos rombos en paralelo:** si `p` es verdadera ya se toma la rama del Sí;\n"
+            "  solo si es falsa se pregunta por `q`.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Chaqueta\n"
+            "    Leer lluvia, temp                // milímetros de lluvia y grados\n"
+            "    Si lluvia > 0 O temp < 15 Entonces\n"
+            '        Escribir "lleva chaqueta"\n'
+            "    SiNo\n"
+            '        Escribir "sin chaqueta"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "o_dos_rombos_en_paralelo", "ancho": 780, "alto": 640, "titulo": "Diagrama de flujo: una condición con O, como dos rombos en paralelo", "descripcion": "Inicio. Leer lluvia y temp. Decisión: ¿lluvia es mayor que 0? Si es sí: Escribir lleva chaqueta. Si es no, segunda decisión: ¿temp es menor que 15? Si es sí: Escribir lleva chaqueta. Si es no: Escribir sin chaqueta. Los caminos se unen en el Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer lluvia, temp", "x": 300, "y": 115, "w": 230}, "d1": {"forma": "decision", "texto": "¿lluvia > 0?", "x": 300, "y": 225, "w": 210, "h": 90}, "d2": {"forma": "decision", "texto": "¿temp < 15?", "x": 300, "y": 355, "w": 210, "h": 90}, "si": {"forma": "salida", "texto": "Escribir \\"lleva chaqueta\\"", "x": 610, "y": 355, "w": 270}, "no": {"forma": "salida", "texto": "Escribir \\"sin chaqueta\\"", "x": 300, "y": 475, "w": 250}, "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 590}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "d1"}, {"de": "d1", "a": "si", "sale": "der", "puntos": [[610, 225]], "etiqueta": "Sí", "pos_etiqueta": [430, 215]}, {"de": "d1", "a": "d2", "etiqueta": "No", "pos_etiqueta": [312, 290]}, {"de": "d2", "a": "si", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [420, 345]}, {"de": "d2", "a": "no", "etiqueta": "No", "pos_etiqueta": [312, 420]}, {"de": "no", "a": "fin"}, {"de": "si", "a": "fin", "puntos": [[610, 590]], "entra": "der"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 5 · Sigue el diagrama del Y.** Recorrer dos rombos en serie.\n"
+            "\n"
+            "**Práctica 6 · Sigue el diagrama del O.** Recorrer dos rombos en paralelo.\n"
+            "\n"
+            "## Evaluación en cortocircuito\n"
+            "\n"
+            "Los diagramas de arriba muestran algo que pasa también en el pseudocódigo de esta ruta y\n"
+            "en lenguajes como Python, C y Java: **`Y` y `O` se evalúan de izquierda a derecha y se\n"
+            "detienen apenas conocen el resultado**. Es la **evaluación en cortocircuito**:\n"
+            "\n"
+            "- En `p Y q`, si `p` es falsa, el resultado ya es falso y `q` **no se evalúa**.\n"
+            "- En `p O q`, si `p` es verdadera, el resultado ya es verdadero y `q` **no se evalúa**.\n"
+            "\n"
+            "Esto se usa para proteger operaciones peligrosas. Dividir entre 0 es un error, pero este\n"
+            "algoritmo no falla:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Cortocircuito\n"
+            "    n <- 10\n"
+            "    d <- 0\n"
+            "    Escribir d <> 0 Y n MOD d = 0    // la primera parte es Falso: la segunda no se evalúa\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Como `d <> 0` es falso, `n MOD d` nunca se calcula. Si se escribe al revés,\n"
+            "`n MOD d = 0 Y d <> 0`, el error aparece, porque la división se intenta primero. **El\n"
+            "orden de las partes importa**, aunque `Y` sea conmutativo en la tabla de verdad.\n"
+            "\n"
+            "**Práctica 7 · El orden que protege.** Usar el cortocircuito a favor.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Negar las partes sin cambiar el conectivo.** `NO (p Y q)` no es `NO p Y NO q`.\n"
+            "- **Negar `>` como `<`.** La negación de `x > 5` es `x <= 5`.\n"
+            "- **Escribir una contradicción.** `x < 0 Y x > 10` nunca es cierta.\n"
+            "- **Poner primero la parte peligrosa.** Pregunta `d <> 0` antes de dividir entre `d`.\n"
+            "- **Confiar en la intuición.** Si dudas de que dos condiciones digan lo mismo, haz su\n"
+            "  tabla de verdad.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Proposición:** verdadera o falsa. **Conectivos:** `Y`, `O`, `NO`.\n"
+            "- **Tabla de verdad:** `2^k` filas para `k` letras. **Tautología** y **contradicción**.\n"
+            "- **Equivalentes:** misma tabla de verdad. **De Morgan:** `NO (p Y q) ≡ NO p O NO q` y\n"
+            "  `NO (p O q) ≡ NO p Y NO q`.\n"
+            "- **Diagrama:** `Y` en serie, `O` en paralelo.\n"
+            "- **Cortocircuito:** se evalúa de izquierda a derecha y se detiene al conocer el\n"
+            "  resultado; úsalo para proteger operaciones.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python los conectivos son `and`, `or` y `not`. Este programa comprueba De Morgan en\n"
+            "las cuatro filas:\n"
+            "\n"
+            "```python\n"
+            "from itertools import product\n"
+            "\n"
+            "for p, q in product([True, False], repeat=2):\n"
+            "    print(p, q, (not (p and q)) == ((not p) or (not q)))\n"
+            "```\n"
+            "\n"
+            "Escribe `True` al final de cada una de las cuatro líneas.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-27,
+        track="track-0",
+        estimated_duration=45,
+        prerequisites_titles=["Fundamentos · Descomposición"],
+        exercises=[
+            ExerciseTemplate(
+                title="Tabla de verdad compuesta",
+                description="Evaluar una expresión en todas las combinaciones.",
+                instructions="Completa la tabla. Escribe `Verdadero` o `Falso` en cada celda.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["NO p", "NO q", "NO p O NO q"],
+                    "filas": [
+                        {
+                            "etiqueta": "p Verdadero, q Verdadero",
+                            "fijas": ["Falso", "Falso", "Falso"],
+                        },
+                        {"etiqueta": "p Verdadero, q Falso"},
+                        {"etiqueta": "p Falso, q Verdadero"},
+                        {"etiqueta": "p Falso, q Falso"},
+                    ],
+                    "ayuda": "Calcula primero NO p y NO q, y después el O.",
+                },
+                answer_key={
+                    "columnas": ["NO p", "NO q", "NO p O NO q"],
+                    "etiquetas_filas": [
+                        "p Verdadero, q Verdadero",
+                        "p Verdadero, q Falso",
+                        "p Falso, q Verdadero",
+                        "p Falso, q Falso",
+                    ],
+                    "celdas": [
+                        ["Falso", "Falso", "Falso"],
+                        ["Falso", "Verdadero", "Verdadero"],
+                        ["Verdadero", "Falso", "Verdadero"],
+                        ["Verdadero", "Verdadero", "Verdadero"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Siempre verdadera",
+                description="Reconocer una tautología.",
+                instructions="¿Cuál de estas expresiones es verdadera para **cualquier** valor de `p` y `q`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál es una tautología?",
+                    "opciones": ["p Y q", "p O NO p", "p Y NO p", "NO p O q"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: p es verdadera o es falsa; en los dos casos una de las partes del O es verdadera.",
+                    "pista": "Prueba las cuatro filas de la tabla con cada opción.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Negar con De Morgan",
+                description="Escribir la negación de una condición compuesta.",
+                instructions="¿Cuál es la negación de `edad >= 18 Y edad < 65`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál es NO (edad >= 18 Y edad < 65)?",
+                    "opciones": [
+                        "edad < 18 Y edad >= 65",
+                        "edad < 18 O edad >= 65",
+                        "edad <= 18 O edad > 65",
+                        "edad >= 18 O edad < 65",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: se niega cada parte (>= pasa a <, < pasa a >=) y el Y se cambia por O.",
+                    "pista": "De Morgan: NO (p Y q) es NO p O NO q.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Simplificar",
+                description="Usar las equivalencias para simplificar.",
+                instructions="¿Cuál de estas expresiones es equivalente a `NO (NO p Y q)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué es equivalente a NO (NO p Y q)?",
+                    "opciones": ["NO p Y NO q", "p O NO q", "p Y NO q", "NO p O q"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: De Morgan da NO (NO p) O NO q, y la doble negación deja p O NO q.",
+                    "pista": "Aplica De Morgan y después la doble negación.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del Y",
+                description="Recorrer dos rombos en serie.",
+                instructions="Recorre el diagrama del ingreso con `edad = 17` y `saldo = 9000`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "y_dos_rombos_en_serie",
+                        "ancho": 760,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: una condición con Y, como dos rombos en serie",
+                        "descripcion": "Inicio. Leer edad y saldo. Decisión: ¿edad es mayor o igual que 18? Si es no: Escribir no puede. Si es sí, segunda decisión: ¿saldo es mayor o igual que 5000? Si es sí: Escribir puede entrar. Si es no: Escribir no puede. Los caminos se unen en el Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer edad, saldo",
+                                "x": 300,
+                                "y": 115,
+                                "w": 230,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿edad >= 18?",
+                                "x": 300,
+                                "y": 225,
+                                "w": 210,
+                                "h": 90,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿saldo >= 5000?",
+                                "x": 300,
+                                "y": 355,
+                                "w": 230,
+                                "h": 90,
+                            },
+                            "si": {
+                                "forma": "salida",
+                                "texto": 'Escribir "puede entrar"',
+                                "x": 300,
+                                "y": 475,
+                                "w": 260,
+                            },
+                            "no": {
+                                "forma": "salida",
+                                "texto": 'Escribir "no puede"',
+                                "x": 600,
+                                "y": 475,
+                                "w": 230,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 590},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [312, 290],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "no",
+                                "sale": "der",
+                                "puntos": [[600, 225]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [430, 215],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "si",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [312, 420],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "no",
+                                "sale": "der",
+                                "puntos": [[600, 355]],
+                                "llega": [600, 355],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [440, 345],
+                            },
+                            {"de": "si", "a": "fin"},
+                            {
+                                "de": "no",
+                                "a": "fin",
+                                "puntos": [[600, 590]],
+                                "entra": "der",
+                            },
+                        ],
+                        "uniones": [[600, 355]],
+                    },
+                    "valores": {"edad": 17, "saldo": 9000},
+                    "ayuda": "¿Llegas al segundo rombo?",
+                },
+                answer_key={"salida": "no puede"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del O",
+                description="Recorrer dos rombos en paralelo.",
+                instructions="Recorre el diagrama de la chaqueta con `lluvia = 0` y `temp = 22`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "o_dos_rombos_en_paralelo",
+                        "ancho": 780,
+                        "alto": 640,
+                        "titulo": "Diagrama de flujo: una condición con O, como dos rombos en paralelo",
+                        "descripcion": "Inicio. Leer lluvia y temp. Decisión: ¿lluvia es mayor que 0? Si es sí: Escribir lleva chaqueta. Si es no, segunda decisión: ¿temp es menor que 15? Si es sí: Escribir lleva chaqueta. Si es no: Escribir sin chaqueta. Los caminos se unen en el Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer lluvia, temp",
+                                "x": 300,
+                                "y": 115,
+                                "w": 230,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿lluvia > 0?",
+                                "x": 300,
+                                "y": 225,
+                                "w": 210,
+                                "h": 90,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿temp < 15?",
+                                "x": 300,
+                                "y": 355,
+                                "w": 210,
+                                "h": 90,
+                            },
+                            "si": {
+                                "forma": "salida",
+                                "texto": 'Escribir "lleva chaqueta"',
+                                "x": 610,
+                                "y": 355,
+                                "w": 270,
+                            },
+                            "no": {
+                                "forma": "salida",
+                                "texto": 'Escribir "sin chaqueta"',
+                                "x": 300,
+                                "y": 475,
+                                "w": 250,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 300, "y": 590},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "si",
+                                "sale": "der",
+                                "puntos": [[610, 225]],
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [430, 215],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [312, 290],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "si",
+                                "sale": "der",
+                                "entra": "izq",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [420, 345],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "no",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [312, 420],
+                            },
+                            {"de": "no", "a": "fin"},
+                            {
+                                "de": "si",
+                                "a": "fin",
+                                "puntos": [[610, 590]],
+                                "entra": "der",
+                            },
+                        ],
+                    },
+                    "valores": {"lluvia": 0, "temp": 22},
+                    "ayuda": "Los dos rombos responden No.",
+                },
+                answer_key={"salida": "sin chaqueta"},
+            ),
+            ExerciseTemplate(
+                title="El orden que protege",
+                description="Usar el cortocircuito a favor.",
+                instructions="Con `d = 0`, ¿cuál de estas condiciones se puede evaluar **sin error**?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál no falla con d = 0?",
+                    "opciones": [
+                        "n MOD d = 0 Y d <> 0",
+                        "d <> 0 Y n MOD d = 0",
+                        "n MOD d = 0 O d = 0",
+                        "n DIV d > 1 Y d > 0",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: d <> 0 es falso y el Y se detiene antes de dividir.",
+                    "pista": "¿Cuál pregunta primero por d?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Números",
+        description=(
+            "Divisores, cifras, números primos, factores, máximo común divisor y mínimo común múltiplo, y cómo se escriben los números en base 2."
+        ),
+        content=(
+            "## Divisores y múltiplos\n"
+            "\n"
+            "Muchos algoritmos clásicos trabajan con números enteros. Esta lección reúne los que más\n"
+            "aparecen, y casi todos se apoyan en dos operaciones que ya conoces: `DIV` y `MOD`.\n"
+            "\n"
+            "`b` es **divisor** de `a`, y `a` es **múltiplo** de `b`, cuando `a MOD b = 0`. Por\n"
+            "ejemplo, 4 es divisor de 12 y 12 es múltiplo de 4. Los divisores vienen **en parejas**:\n"
+            "si `d` divide a `n`, también `n DIV d` lo divide (2 y 6 para 12, 3 y 4 para 12). Por eso,\n"
+            "para buscar divisores basta mirar hasta la raíz cuadrada, como en la lección «Repetir, centinelas y banderas»: el menor\n"
+            "de cada pareja cumple `d × d ≤ n`.\n"
+            "\n"
+            "## Las cifras de cualquier número\n"
+            "\n"
+            "En la lección de variables separaste las cifras de un número de **tres** cifras. Con un\n"
+            "bucle sirve para cualquier número: se suma la última cifra (`n MOD 10`) y se quita\n"
+            "(`n DIV 10`) hasta que no queda nada.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaDeCifras\n"
+            "    Leer n                           // entero, 0 o mayor\n"
+            "    suma <- 0\n"
+            "    Mientras n > 0 Hacer\n"
+            "        suma <- suma + n MOD 10\n"
+            "        n <- n DIV 10\n"
+            "    FinMientras\n"
+            "    Escribir suma\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "suma_de_cifras_bucle", "ancho": 760, "alto": 600, "titulo": "Diagrama de flujo: suma de las cifras de cualquier número", "descripcion": "Inicio. Leer n. Proceso: suma toma 0. Decisión: ¿n es mayor que 0? Si es sí: suma toma suma más n MOD 10, n toma n DIV 10, y el flujo vuelve a la decisión. Si es no: Escribir suma. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "suma <- 0", "x": 320, "y": 200}, "dec": {"forma": "decision", "texto": "¿n > 0?", "x": 320, "y": 320, "w": 200, "h": 90}, "proc": {"forma": "proceso", "texto": "suma <- suma + n MOD 10\\nn <- n DIV 10", "x": 320, "y": 440, "w": 270}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 610, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [330, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[610, 320]], "etiqueta": "No", "pos_etiqueta": [440, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[320, 500], [120, 500], [120, 255]], "llega": [316, 255]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 255]]}\n'
+            "```\n"
+            "\n"
+            "La suma de cifras da dos **criterios de divisibilidad** conocidos: **un número es\n"
+            "divisible entre 3 si y solo si la suma de sus cifras lo es**, y lo mismo con 9. La razón:\n"
+            "10 deja resto 1 al dividir entre 9 (y entre 3), así que cada cifra aporta al resto\n"
+            "exactamente su valor. Por ejemplo, 2 + 0 + 2 + 6 = 10 no es múltiplo de 3, y 2026\n"
+            "tampoco lo es.\n"
+            "\n"
+            "**Práctica 1 · Sigue el diagrama de la suma de cifras.** Recorrer un bucle que quita una cifra por vuelta.\n"
+            "\n"
+            "**Práctica 2 · Divisible entre 9.** Aplicar el criterio de la suma de cifras.\n"
+            "\n"
+            "## Números primos\n"
+            "\n"
+            "Un número entero mayor que 1 es **primo** si sus únicos divisores positivos son 1 y él\n"
+            "mismo; si no, es **compuesto**. El algoritmo de la lección «Repetir, centinelas y banderas», con su bandera, en diagrama:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "es_primo", "ancho": 1040, "alto": 820, "titulo": "Diagrama de flujo: ¿es primo?", "descripcion": "Inicio. Leer n. Proceso: encontrado toma Falso, d toma 2. Decisión del bucle: ¿d por d es menor o igual que n y no encontrado? Si es sí, otra decisión: ¿n MOD d es igual a 0? Si es sí: encontrado toma Verdadero. Los dos caminos se unen; d toma d más 1 y el flujo vuelve a la decisión del bucle. Si la decisión del bucle es no: decisión ¿encontrado? Si es sí: Escribir compuesto. Si es no: Escribir primo. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "encontrado <- Falso\\nd <- 2", "x": 330, "y": 200, "w": 230}, "d1": {"forma": "decision", "texto": "¿d * d <= n Y\\nNO encontrado?", "x": 330, "y": 340, "w": 260, "h": 110}, "d2": {"forma": "decision", "texto": "¿n MOD d = 0?", "x": 330, "y": 490, "w": 230, "h": 90}, "p1": {"forma": "proceso", "texto": "encontrado <- Verdadero", "x": 330, "y": 610, "w": 250}, "p2": {"forma": "proceso", "texto": "d <- d + 1", "x": 330, "y": 730, "w": 170}, "d3": {"forma": "decision", "texto": "¿encontrado?", "x": 650, "y": 470, "w": 200, "h": 84}, "s1": {"forma": "salida", "texto": "Escribir \\"compuesto\\"", "x": 650, "y": 600, "w": 230}, "s2": {"forma": "salida", "texto": "Escribir \\"primo\\"", "x": 900, "y": 600, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 730}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 410]}, {"de": "d1", "a": "d3", "sale": "der", "puntos": [[650, 340]], "etiqueta": "No", "pos_etiqueta": [475, 330]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [342, 555]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[160, 490], [160, 672], [330, 672]], "llega": [330, 672], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [178, 480]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[330, 780], [50, 780], [50, 262]], "llega": [326, 262]}, {"de": "d3", "a": "s1", "etiqueta": "Sí", "pos_etiqueta": [662, 535]}, {"de": "d3", "a": "s2", "sale": "der", "puntos": [[900, 470]], "etiqueta": "No", "pos_etiqueta": [770, 460]}, {"de": "s1", "a": "fin"}, {"de": "s2", "a": "fin", "puntos": [[900, 730]], "entra": "der"}], "uniones": [[330, 262], [330, 672]]}\n'
+            "```\n"
+            "\n"
+            "Fíjate en el rombo del bucle: lleva una condición compuesta con `Y`. Apenas la bandera\n"
+            "`encontrado` se vuelve verdadera, la condición es falsa y el bucle termina, aunque falten\n"
+            "divisores por probar.\n"
+            "\n"
+            "**Práctica 3 · Sigue el diagrama de ¿es primo?.** Recorrer un diagrama con bandera.\n"
+            "\n"
+            "## Descomponer en factores primos\n"
+            "\n"
+            "Todo entero mayor que 1 se escribe como producto de primos, y de una sola manera salvo el\n"
+            "orden: es el **teorema fundamental de la aritmética** (Euclides ya probó la parte esencial\n"
+            "en sus *Elementos*; Gauss lo enunció completo en 1801). Por ejemplo, 60 = 2 × 2 × 3 × 5.\n"
+            "\n"
+            "El algoritmo prueba divisores desde 2: mientras `d` divide a `n`, lo escribe y divide;\n"
+            "cuando ya no divide, pasa al siguiente.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Factorizar\n"
+            "    Leer n                           // entero mayor que 1\n"
+            "    d <- 2\n"
+            "    Mientras n > 1 Hacer\n"
+            "        Si n MOD d = 0 Entonces\n"
+            "            Escribir d\n"
+            "            n <- n DIV d\n"
+            "        SiNo\n"
+            "            d <- d + 1\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "¿Por qué solo escribe primos, si prueba también 4 o 6? Porque cuando `d` llega a 4, todos\n"
+            "los 2 ya salieron de `n`, y un número sin el factor 2 no es divisible entre 4. Lo mismo\n"
+            "pasa con cualquier compuesto: sus factores primos, más pequeños, ya se quitaron.\n"
+            "\n"
+            "**Práctica 4 · Factores primos.** Seguir el algoritmo de factorización.\n"
+            "\n"
+            "## Máximo común divisor y mínimo común múltiplo\n"
+            "\n"
+            "El **máximo común divisor** `mcd(a, b)` lo calcula el algoritmo de Euclides de la\n"
+            "lección «Qué es un algoritmo». El **mínimo común múltiplo** `mcm(a, b)`, el menor número positivo que es\n"
+            "múltiplo de los dos, sale de él, porque para enteros positivos se cumple\n"
+            "\n"
+            "`mcd(a, b) × mcm(a, b) = a × b`.\n"
+            "\n"
+            "```\n"
+            "Funcion mcd(a, b)\n"
+            "    Mientras b > 0 Hacer\n"
+            "        r <- a MOD b\n"
+            "        a <- b\n"
+            "        b <- r\n"
+            "    FinMientras\n"
+            "    Retornar a\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo MinimoComunMultiplo\n"
+            "    Leer a, b                        // enteros positivos\n"
+            "    Escribir a DIV mcd(a, b) * b\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Se divide antes de multiplicar, `a DIV mcd(a, b) * b`, para que los números intermedios\n"
+            "no crezcan de más; la división es exacta porque `mcd(a, b)` divide a `a`.\n"
+            "\n"
+            "**Práctica 5 · Mínimo común múltiplo.** Usar el mcd para calcular el mcm.\n"
+            "\n"
+            "## Base 2: cómo guarda los números un computador\n"
+            "\n"
+            "Escribimos los números en **base 10**: en 2026, el 2 de la izquierda vale 2 × 1000. En\n"
+            "**base 2** solo hay dos cifras, 0 y 1, llamadas **bits**, y cada posición vale el doble\n"
+            "de la anterior: 1, 2, 4, 8, 16… Así, 1101 en base 2 es 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 13.\n"
+            "Los computadores guardan todo en bits porque un circuito distingue fácilmente dos\n"
+            "estados.\n"
+            "\n"
+            "**De decimal a binario:** se divide entre 2 repetidamente; los restos, leídos al revés,\n"
+            "son los bits. Cada resto se pega **a la izquierda** de los anteriores:\n"
+            "\n"
+            "```\n"
+            "Algoritmo DecimalABinario\n"
+            "    Leer n                           // entero, 0 o mayor\n"
+            '    bits <- ""\n'
+            "    Repetir\n"
+            "        bits <- ConvertirATexto(n MOD 2) + bits\n"
+            "        n <- n DIV 2\n"
+            "    Hasta Que n = 0\n"
+            "    Escribir bits\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            'Se usa `Repetir` para que el 0 dé `"0"`, y no un texto vacío. `ConvertirATexto` pasa el\n'
+            "resto (0 o 1) a texto para poder pegarlo.\n"
+            "\n"
+            "**De binario a decimal:** se recorren los bits desde la derecha, sumando cada uno por su\n"
+            "potencia de 2:\n"
+            "\n"
+            "```\n"
+            "Algoritmo BinarioADecimal\n"
+            "    Leer b                           // escrito con cifras 0 y 1, por ejemplo 1101\n"
+            "    valor <- 0\n"
+            "    potencia <- 1\n"
+            "    Mientras b > 0 Hacer\n"
+            "        valor <- valor + (b MOD 10) * potencia\n"
+            "        potencia <- potencia * 2\n"
+            "        b <- b DIV 10\n"
+            "    FinMientras\n"
+            "    Escribir valor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `k` bits se pueden escribir `2^k` valores distintos, de 0 a `2^k - 1`. Un **byte** son\n"
+            "8 bits: 256 valores, de 0 a 255.\n"
+            "\n"
+            "**Práctica 6 · De decimal a binario.** Trazar las divisiones entre 2.\n"
+            "\n"
+            "**Práctica 7 · De binario a decimal.** Sumar cada bit por su potencia de 2.\n"
+            "\n"
+            "**Práctica 8 · Cuántos valores caben.** Contar los valores posibles con k bits.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Decir que 1 es primo.** Un primo es mayor que 1.\n"
+            "- **Probar todos los divisores hasta `n`.** Basta hasta la raíz cuadrada.\n"
+            "- **Multiplicar antes de dividir en el mcm.** Los números intermedios crecen sin\n"
+            "  necesidad.\n"
+            "- **Pegar los bits a la derecha.** Los restos salen del bit menos significativo al más\n"
+            "  significativo: van a la izquierda.\n"
+            "- **Leer 1101 en base 2 como «mil ciento uno».** Es 13.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Divisor:** `a MOD b = 0`; los divisores vienen en parejas.\n"
+            "- **Suma de cifras:** `n MOD 10` y `n DIV 10` en un bucle; criterios del 3 y del 9.\n"
+            "- **Primo:** mayor que 1, solo divisible entre 1 y sí mismo; se prueba hasta `√n`.\n"
+            "- **Factores primos:** únicos salvo el orden (teorema fundamental de la aritmética).\n"
+            "- **mcm:** `a DIV mcd(a, b) * b`.\n"
+            "- **Base 2:** divisiones entre 2 para pasar a binario; potencias de 2 para volver.\n"
+            "  Con `k` bits caben `2^k` valores.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Python trae estas herramientas listas. `math.lcm` existe desde la versión 3.9:\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "print(math.gcd(12, 18), math.lcm(12, 18))\n"
+            'print(bin(13), int("1101", 2))\n'
+            "print(sum(int(c) for c in str(2026)))\n"
+            "```\n"
+            "\n"
+            "Escribe `6 36`, `0b1101 13` y `10`. El prefijo `0b` indica que el número está en base 2.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-26,
+        track="track-0",
+        estimated_duration=45,
+        prerequisites_titles=["Fundamentos · Lógica proposicional"],
+        exercises=[
+            ExerciseTemplate(
+                title="Sigue el diagrama de la suma de cifras",
+                description="Recorrer un bucle que quita una cifra por vuelta.",
+                instructions="Recorre el diagrama con `n = 4096` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "suma_de_cifras_bucle",
+                        "ancho": 760,
+                        "alto": 600,
+                        "titulo": "Diagrama de flujo: suma de las cifras de cualquier número",
+                        "descripcion": "Inicio. Leer n. Proceso: suma toma 0. Decisión: ¿n es mayor que 0? Si es sí: suma toma suma más n MOD 10, n toma n DIV 10, y el flujo vuelve a la decisión. Si es no: Escribir suma. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 320,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 320,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "suma <- 0",
+                                "x": 320,
+                                "y": 200,
+                            },
+                            "dec": {
+                                "forma": "decision",
+                                "texto": "¿n > 0?",
+                                "x": 320,
+                                "y": 320,
+                                "w": 200,
+                                "h": 90,
+                            },
+                            "proc": {
+                                "forma": "proceso",
+                                "texto": "suma <- suma + n MOD 10\nn <- n DIV 10",
+                                "x": 320,
+                                "y": 440,
+                                "w": 270,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir suma",
+                                "x": 610,
+                                "y": 480,
+                                "w": 180,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 560},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "dec"},
+                            {
+                                "de": "dec",
+                                "a": "proc",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [330, 385],
+                            },
+                            {
+                                "de": "dec",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[610, 320]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [440, 310],
+                            },
+                            {
+                                "de": "proc",
+                                "a": "dec",
+                                "sale": "abajo",
+                                "puntos": [[320, 500], [120, 500], [120, 255]],
+                                "llega": [316, 255],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[320, 255]],
+                    },
+                    "valores": {"n": 4096},
+                    "ayuda": "El bucle da una vuelta por cifra.",
+                },
+                answer_key={"salida": "19"},
+            ),
+            ExerciseTemplate(
+                title="Divisible entre 9",
+                description="Aplicar el criterio de la suma de cifras.",
+                instructions="Sin dividir, ¿es 123 456 789 divisible entre 9?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿123 456 789 es divisible entre 9?",
+                    "opciones": [
+                        "No, porque termina en 9",
+                        "Sí, porque la suma de sus cifras es 45, que es múltiplo de 9",
+                        "No, porque es impar",
+                        "Solo si es divisible entre 3",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: 1 + 2 + … + 9 = 45 = 9 × 5.",
+                    "pista": "Suma las cifras.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de ¿es primo?",
+                description="Recorrer un diagrama con bandera.",
+                instructions="Recorre el diagrama con `n = 77` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "es_primo",
+                        "ancho": 1040,
+                        "alto": 820,
+                        "titulo": "Diagrama de flujo: ¿es primo?",
+                        "descripcion": "Inicio. Leer n. Proceso: encontrado toma Falso, d toma 2. Decisión del bucle: ¿d por d es menor o igual que n y no encontrado? Si es sí, otra decisión: ¿n MOD d es igual a 0? Si es sí: encontrado toma Verdadero. Los dos caminos se unen; d toma d más 1 y el flujo vuelve a la decisión del bucle. Si la decisión del bucle es no: decisión ¿encontrado? Si es sí: Escribir compuesto. Si es no: Escribir primo. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer n",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "encontrado <- Falso\nd <- 2",
+                                "x": 330,
+                                "y": 200,
+                                "w": 230,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿d * d <= n Y\nNO encontrado?",
+                                "x": 330,
+                                "y": 340,
+                                "w": 260,
+                                "h": 110,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿n MOD d = 0?",
+                                "x": 330,
+                                "y": 490,
+                                "w": 230,
+                                "h": 90,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "encontrado <- Verdadero",
+                                "x": 330,
+                                "y": 610,
+                                "w": 250,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "d <- d + 1",
+                                "x": 330,
+                                "y": 730,
+                                "w": 170,
+                            },
+                            "d3": {
+                                "forma": "decision",
+                                "texto": "¿encontrado?",
+                                "x": 650,
+                                "y": 470,
+                                "w": 200,
+                                "h": 84,
+                            },
+                            "s1": {
+                                "forma": "salida",
+                                "texto": 'Escribir "compuesto"',
+                                "x": 650,
+                                "y": 600,
+                                "w": 230,
+                            },
+                            "s2": {
+                                "forma": "salida",
+                                "texto": 'Escribir "primo"',
+                                "x": 900,
+                                "y": 600,
+                                "w": 190,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 730},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 410],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "d3",
+                                "sale": "der",
+                                "puntos": [[650, 340]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [475, 330],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 555],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "izq",
+                                "puntos": [[160, 490], [160, 672], [330, 672]],
+                                "llega": [330, 672],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [178, 480],
+                            },
+                            {"de": "p1", "a": "p2"},
+                            {
+                                "de": "p2",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[330, 780], [50, 780], [50, 262]],
+                                "llega": [326, 262],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "s1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [662, 535],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "s2",
+                                "sale": "der",
+                                "puntos": [[900, 470]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [770, 460],
+                            },
+                            {"de": "s1", "a": "fin"},
+                            {
+                                "de": "s2",
+                                "a": "fin",
+                                "puntos": [[900, 730]],
+                                "entra": "der",
+                            },
+                        ],
+                        "uniones": [[330, 262], [330, 672]],
+                    },
+                    "valores": {"n": 77},
+                    "ayuda": "77 = 7 × 11; ¿7 × 7 ≤ 77?",
+                },
+                answer_key={"salida": "compuesto"},
+            ),
+            ExerciseTemplate(
+                title="Factores primos",
+                description="Seguir el algoritmo de factorización.",
+                instructions="Sigue `Factorizar` con `n = 84` y escribe la salida, una línea por cada `Escribir`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Factorizar\n    Leer n                           // entero mayor que 1\n    d <- 2\n    Mientras n > 1 Hacer\n        Si n MOD d = 0 Entonces\n            Escribir d\n            n <- n DIV d\n        SiNo\n            d <- d + 1\n        FinSi\n    FinMientras\nFinAlgoritmo",
+                    "entradas": [84],
+                    "ayuda": "84 = 2 × 42.",
+                },
+                answer_key={"salida": "2\n2\n3\n7"},
+            ),
+            ExerciseTemplate(
+                title="Mínimo común múltiplo",
+                description="Usar el mcd para calcular el mcm.",
+                instructions="Sigue `MinimoComunMultiplo` con `a = 8` y `b = 20`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion mcd(a, b)\n    Mientras b > 0 Hacer\n        r <- a MOD b\n        a <- b\n        b <- r\n    FinMientras\n    Retornar a\nFinFuncion\n\nAlgoritmo MinimoComunMultiplo\n    Leer a, b                        // enteros positivos\n    Escribir a DIV mcd(a, b) * b\nFinAlgoritmo",
+                    "entradas": [8, 20],
+                    "ayuda": "mcd(8, 20) = 4.",
+                },
+                answer_key={"salida": "40"},
+            ),
+            ExerciseTemplate(
+                title="De decimal a binario",
+                description="Trazar las divisiones entre 2.",
+                instructions="Traza `DecimalABinario` con `n = 13`. Anota `n` y `bits` **al terminar** cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo DecimalABinario\n    Leer n                           // entero, 0 o mayor\n    bits <- ""\n    Repetir\n        bits <- ConvertirATexto(n MOD 2) + bits\n        n <- n DIV 2\n    Hasta Que n = 0\n    Escribir bits\nFinAlgoritmo',
+                    "columnas": ["n", "bits"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["13", "(vacío)"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                    ],
+                    "ayuda": "Escribe bits sin comillas. Cada resto va a la izquierda.",
+                },
+                answer_key={
+                    "columnas": ["n", "bits"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                    ],
+                    "celdas": [
+                        ["13", "(vacío)"],
+                        ["6", "1"],
+                        ["3", "01"],
+                        ["1", "101"],
+                        ["0", "1101"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="De binario a decimal",
+                description="Sumar cada bit por su potencia de 2.",
+                instructions="Sigue `BinarioADecimal` con `b = 101101` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo BinarioADecimal\n    Leer b                           // escrito con cifras 0 y 1, por ejemplo 1101\n    valor <- 0\n    potencia <- 1\n    Mientras b > 0 Hacer\n        valor <- valor + (b MOD 10) * potencia\n        potencia <- potencia * 2\n        b <- b DIV 10\n    FinMientras\n    Escribir valor\nFinAlgoritmo",
+                    "entradas": [101101],
+                    "ayuda": "Las posiciones valen 32, 16, 8, 4, 2 y 1.",
+                },
+                answer_key={"salida": "45"},
+            ),
+            ExerciseTemplate(
+                title="Cuántos valores caben",
+                description="Contar los valores posibles con k bits.",
+                instructions="¿Cuántos valores distintos se pueden escribir con 10 bits?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántos valores caben en 10 bits?",
+                    "opciones": ["20", "1024", "100", "1023"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: 2^10 = 1024, de 0 a 1023.",
+                    "pista": "Cada bit duplica la cantidad de valores.",
+                },
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Arreglos y recorridos",
         description=(
-            "Muchos valores bajo un nombre: posiciones desde 0, recorrer y acumular, buscar decidiendo el caso «no esta», y el maximo."
+            "Muchos valores bajo un nombre: posiciones desde 0, recorrer, buscar, el máximo, invertir, filtrar y la criba de Eratóstenes."
         ),
         content=(
-            "# Arreglos y recorridos\n"
+            "## Por qué hace falta un arreglo\n"
             "\n"
-            "Hasta ahora cada variable guardaba un valor. Un **arreglo** guarda muchos bajo un solo nombre, y eso es lo que permite escribir un algoritmo que funciona igual con 5 datos que con 5.000.\n"
+            "Hasta ahora cada variable guardaba un valor. Un **arreglo** guarda muchos bajo un solo\n"
+            "nombre, y eso permite escribir un algoritmo que funciona igual con 5 datos que con 5 000.\n"
+            "Es la primera **estructura de datos** de la ruta: una forma organizada de guardar varios\n"
+            "valores para trabajar con ellos.\n"
             "\n"
-            "## Por que hace falta\n"
-            "\n"
-            "Para sumar tres notas bastan tres variables. Para sumar las notas de una clase entera, no: no sabes cuantas hay al escribir el algoritmo, y aunque lo supieras, `nota1 + nota2 + ... + nota30` no es un algoritmo, es una lista de la compra.\n"
-            "\n"
-            "Un arreglo resuelve las dos cosas: un nombre para todo el conjunto y una forma de recorrerlo sin saber cuantos son.\n"
+            "Para sumar tres notas bastan tres variables. Para sumar las notas de un curso entero, no:\n"
+            "no sabes cuántas hay al escribir el algoritmo, y `nota1 + nota2 + ... + nota30` no es un\n"
+            "algoritmo. Un arreglo da un nombre al conjunto y una forma de recorrerlo sin saber\n"
+            "cuántos son.\n"
             "\n"
             "## Posiciones: se cuenta desde 0\n"
             "\n"
-            "Cada elemento tiene una **posicion** (o indice). La primera es la **0**, no la 1.\n"
+            "Cada elemento tiene una **posición** (o **índice**). La primera es la **0**.\n"
             "\n"
             "```\n"
             "Algoritmo Notas\n"
             "    notas <- [7, 4, 9, 6]            // cuatro elementos\n"
-            "    Escribir notas[0]                // 7: el primero\n"
-            "    Escribir notas[3]                // 6: el ultimo\n"
-            "    Escribir Longitud(notas)         // 4: cuantos hay\n"
-            "    Escribir notas[Longitud(notas) - 1]  // 6: el ultimo, sin saber cuantos hay\n"
+            "    Escribir notas[0]                // el primero\n"
+            "    Escribir notas[3]                // el último\n"
+            "    Escribir Longitud(notas)         // cuántos hay\n"
+            "    Escribir notas[Longitud(notas) - 1]  // el último, sin saber cuántos hay\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Que se empiece en 0 tiene una consecuencia que hay que memorizar: con `n` elementos, **las posiciones van de 0 a n-1**. La posicion `n` no existe. Pedir `notas[4]` en un arreglo de cuatro es el error mas comun de esta leccion, y en Track 1 lo veras con su nombre de Python: `IndexError`.\n"
+            "Con `n` elementos, **las posiciones van de 0 a n - 1**. La posición `n` no existe: pedir\n"
+            "`notas[4]` en un arreglo de cuatro es el error más común de esta lección. Se cuenta desde\n"
+            "0 porque así lo hacen Python, C, Java y la mayoría de los lenguajes.\n"
             "\n"
-            "Se cuenta desde 0 porque es lo que hacen Python y casi todos los lenguajes. Aqui ya lo aprendes con la numeracion buena.\n"
+            "**Práctica 1 · Posiciones de un arreglo.** El primero es el 0 y el ultimo es Longitud menos uno.\n"
             "\n"
-            "## Recorrer: una vuelta por posicion\n"
+            "**Práctica 2 · La posicion que no existe.** Por que el ultimo indice es n menos uno.\n"
             "\n"
-            "Para recorrerlo entero se usa un `Para` que va de 0 a `Longitud - 1`:\n"
+            "## Recorrer y acumular\n"
             "\n"
-            "```\n"
-            "Algoritmo Recorrer\n"
-            "    notas <- [7, 4, 9]\n"
-            "    Para i <- 0 Hasta Longitud(notas) - 1 Hacer\n"
-            "        Escribir notas[i]            // 7, despues 4, despues 9\n"
-            "    FinPara\n"
-            "FinAlgoritmo\n"
-            "```\n"
-            "\n"
-            "Fijate en que `i` **no es el valor**: es la posicion. El valor es `notas[i]`. Confundirlos es lo que hace que un algoritmo sume 0+1+2 en vez de 7+4+9.\n"
-            "\n"
-            "## Acumular sobre un arreglo\n"
-            "\n"
-            "Con lo de la leccion 5, recorrer y acumular es la combinacion que mas se repite en toda la programacion:\n"
+            "Para recorrer un arreglo entero se usa un `Para` de 0 a `Longitud - 1`. Fíjate en que `i`\n"
+            "**no es el valor**: es la posición. El valor es `notas[i]`.\n"
             "\n"
             "```\n"
             "Algoritmo Media\n"
             "    notas <- [7, 4, 9, 6]\n"
-            "    suma <- 0                        // acumulador, ANTES del bucle\n"
+            "    suma <- 0                        // acumulador, antes del bucle\n"
             "    Para i <- 0 Hasta Longitud(notas) - 1 Hacer\n"
-            "        suma <- suma + notas[i]      // se acumula el VALOR, no la posicion\n"
+            "        suma <- suma + notas[i]      // se acumula el valor, no la posición\n"
             "    FinPara\n"
-            "    Escribir suma                    // 26\n"
-            "    Escribir suma / Longitud(notas)  // 6.5\n"
+            "    Escribir suma\n"
+            "    Escribir suma / Longitud(notas)\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
+            "Recorrer y acumular es la combinación que más se repite en toda la programación.\n"
+            "\n"
+            "**Práctica 3 · Recorrer y acumular.** Sumar los valores, no las posiciones.\n"
+            "\n"
+            "**Práctica 4 · El recorrido que se deja uno fuera.** Comparar dos bucles que solo se diferencian en el inicio.\n"
+            "\n"
+            "**Práctica 5 · Contar apariciones.** Recorrer con un contador y una condición.\n"
+            "\n"
             "## Buscar: el recorrido que puede parar antes\n"
             "\n"
-            "Buscar es recorrer preguntando. Y tiene dos cosas que no tenia acumular: puede **terminar antes** y puede **no encontrar nada**.\n"
+            "Buscar es recorrer preguntando. Puede **terminar antes** y puede **no encontrar nada**,\n"
+            "así que hay que decidir de antemano qué se devuelve si el dato no está: aquí, `-1`.\n"
             "\n"
             "```\n"
             "Algoritmo Buscar\n"
             "    notas <- [7, 4, 9, 6]\n"
             "    buscado <- 9\n"
-            '    posicion <- -1                   // -1 significa "no encontrado"\n'
+            "    posicion <- -1                   // -1 significa «no encontrado»\n"
             "    i <- 0\n"
             "    Mientras i <= Longitud(notas) - 1 Y posicion = -1 Hacer\n"
             "        Si notas[i] = buscado Entonces\n"
-            "            posicion <- i            // encontrado: la condicion del bucle ya es falsa\n"
+            "            posicion <- i            // encontrado: la condición ya es falsa\n"
             "        FinSi\n"
             "        i <- i + 1\n"
             "    FinMientras\n"
@@ -2417,62 +7298,178 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            'El `-1` inicial es el detalle importante: **hay que decidir que se devuelve cuando no esta**, y decidirlo antes de buscar. Un algoritmo que solo contempla el caso "lo encuentra" falla justo el dia que el dato no aparece.\n'
+            "Es la **búsqueda lineal**: en el peor caso mira los `n` elementos. Si el arreglo está\n"
+            "ordenado se puede hacer mucho mejor; lo verás con la búsqueda binaria.\n"
             "\n"
-            "Como la condicion lleva `Y posicion = -1`, en cuanto encuentra deja de dar vueltas. Con un arreglo de cuatro da igual; con uno de un millon, no.\n"
+            "**Práctica 6 · Busqueda lineal, encuentre o no.** El caso «no esta» tambien hay que trazarlo.\n"
             "\n"
-            "## El maximo: guardar el mejor hasta ahora\n"
+            "## El máximo: guardar el mejor hasta ahora\n"
             "\n"
-            "El otro recorrido clasico. La idea es llevar un candidato e ir cambiandolo cuando aparece algo mejor:\n"
+            "La idea es llevar un candidato e ir cambiándolo cuando aparece algo mejor. El primer\n"
+            "candidato tiene que ser **un elemento de verdad**, `v[0]`: con `maximo <- 0` y datos\n"
+            "negativos, el resultado sería 0, que ni siquiera está en el arreglo.\n"
             "\n"
             "```\n"
             "Algoritmo Maximo\n"
-            "    notas <- [7, 4, 9, 6]\n"
-            "    maximo <- notas[0]               // el primero es el mejor por ahora\n"
-            "    Para i <- 1 Hasta Longitud(notas) - 1 Hacer   // desde 1: el 0 ya esta dentro\n"
-            "        Si notas[i] > maximo Entonces\n"
-            "            maximo <- notas[i]\n"
+            "    Leer v                           // un arreglo con al menos un elemento\n"
+            "    maximo <- v[0]\n"
+            "    i <- 1\n"
+            "    Mientras i <= Longitud(v) - 1 Hacer\n"
+            "        Si v[i] > maximo Entonces\n"
+            "            maximo <- v[i]\n"
             "        FinSi\n"
-            "    FinPara\n"
-            "    Escribir maximo                  // 9\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir maximo\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Empezar con `maximo <- 0` parece equivalente y no lo es: con notas negativas devolveria 0, que no esta en el arreglo. **El primer candidato tiene que ser un elemento de verdad.**\n"
+            "En el diagrama se ve la estructura: un `Si` dentro del bucle, como en el de los divisores.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "maximo_arreglo", "ancho": 760, "alto": 820, "titulo": "Diagrama de flujo: el máximo de un arreglo", "descripcion": "Inicio. Leer v. Proceso: maximo toma v en la posición 0, i toma 1. Decisión: ¿i es menor o igual que Longitud de v menos 1? Si es no: Escribir maximo y Fin. Si es sí, otra decisión: ¿v en la posición i es mayor que maximo? Si es sí: maximo toma v en la posición i. Los dos caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "maximo <- v[0]\\ni <- 1", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(v) - 1?", "x": 330, "y": 330, "w": 280, "h": 100}, "d2": {"forma": "decision", "texto": "¿v[i] > maximo?", "x": 330, "y": 470, "w": 230, "h": 90}, "p1": {"forma": "proceso", "texto": "maximo <- v[i]", "x": 330, "y": 590}, "p2": {"forma": "proceso", "texto": "i <- i + 1", "x": 330, "y": 710}, "esc": {"forma": "salida", "texto": "Escribir maximo", "x": 610, "y": 710, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 780}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 395]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[610, 330]], "etiqueta": "No", "pos_etiqueta": [490, 320]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [342, 535]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[165, 470], [165, 652], [330, 652]], "llega": [330, 652], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [183, 460]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[330, 760], [60, 760], [60, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 652]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 7 · El maximo, paso a paso.** Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.\n"
+            "\n"
+            "**Práctica 8 · Sigue el diagrama del máximo.** Recorrer el diagrama con un arreglo.\n"
+            "\n"
+            "## Cambiar los elementos: invertir un arreglo\n"
+            "\n"
+            "Un elemento se cambia como cualquier variable: `v[i] <- valor`. Invertir un arreglo **sin\n"
+            "usar otro** es un clásico: dos índices, uno al principio y otro al final, intercambian sus\n"
+            "elementos (con la variable auxiliar de la lección de variables) y se acercan hasta\n"
+            "cruzarse.\n"
+            "\n"
+            "```\n"
+            "Algoritmo InvertirArreglo\n"
+            "    v <- [1, 2, 3, 4, 5]\n"
+            "    i <- 0\n"
+            "    j <- Longitud(v) - 1\n"
+            "    Mientras i < j Hacer\n"
+            "        aux <- v[i]\n"
+            "        v[i] <- v[j]\n"
+            "        v[j] <- aux\n"
+            "        i <- i + 1\n"
+            "        j <- j - 1\n"
+            "    FinMientras\n"
+            "    Escribir v\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con 5 elementos da 2 vueltas: intercambia las posiciones 0 y 4, después 1 y 3, y el del\n"
+            "medio se queda en su sitio. Con `n` elementos da `n DIV 2` vueltas.\n"
+            "\n"
+            "**Práctica 9 · Traza de invertir el arreglo.** Seguir dos índices que se acercan.\n"
+            "\n"
+            "## Construir un arreglo nuevo: filtrar\n"
+            "\n"
+            "A veces el resultado es otro arreglo. Se empieza con un arreglo vacío, `[]`, y se le\n"
+            "añaden elementos al final con `Agregar`. Filtrar los pares:\n"
+            "\n"
+            "```\n"
+            "Algoritmo FiltrarPares\n"
+            "    v <- [5, 4, 8, 1, 2, 9]\n"
+            "    pares <- []                      // un arreglo vacío\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        Si v[i] MOD 2 = 0 Entonces\n"
+            "            Agregar(pares, v[i])     // lo añade al final\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir pares\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El arreglo original no cambia; `pares` crece solo cuando el elemento cumple la condición.\n"
+            "\n"
+            "**Práctica 10 · Filtrar.** Construir un arreglo con los elementos que cumplen algo.\n"
+            "\n"
+            "## Un clásico con arreglos: la criba de Eratóstenes\n"
+            "\n"
+            "Para saber cuáles números hasta `n` son primos, Eratóstenes de Cirene (siglo III a. C.)\n"
+            "propuso un método que no divide nada: se tachan los múltiplos. Se empieza en 2, que es\n"
+            "primo, y se tachan 4, 6, 8…; el siguiente no tachado, 3, es primo, y se tachan sus\n"
+            "múltiplos; y así hasta `√n`. Lo que queda sin tachar son los primos.\n"
+            "\n"
+            "Un arreglo de valores lógicos guarda qué está tachado. `ArregloDe(n + 1, Falso)` crea un\n"
+            "arreglo con las posiciones 0 a `n`, todas en `Falso`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Criba\n"
+            "    Leer n                           // entero mayor que 1\n"
+            "    compuesto <- ArregloDe(n + 1, Falso)   // posiciones 0 a n, todas en Falso\n"
+            "    p <- 2\n"
+            "    Mientras p * p <= n Hacer\n"
+            "        Si NO compuesto[p] Entonces\n"
+            "            m <- p * p\n"
+            "            Mientras m <= n Hacer\n"
+            "                compuesto[m] <- Verdadero\n"
+            "                m <- m + p\n"
+            "            FinMientras\n"
+            "        FinSi\n"
+            "        p <- p + 1\n"
+            "    FinMientras\n"
+            "    cuenta <- 0\n"
+            "    Para k <- 2 Hasta n Hacer\n"
+            "        Si NO compuesto[k] Entonces\n"
+            "            cuenta <- cuenta + 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir cuenta\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Hasta 100 hay 25 primos. Dos detalles: los múltiplos de `p` se tachan **desde `p × p`**,\n"
+            "porque los menores ya los tachó un primo más pequeño; y el bucle de fuera se detiene en\n"
+            "`√n`, por la misma razón de la lección «Repetir, centinelas y banderas».\n"
+            "\n"
+            "**Práctica 11 · La criba hasta 30.** Seguir la criba de Eratóstenes.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Pasarse del final.** Con `n` elementos las posiciones llegan a `n-1`. `Para i <- 0 Hasta Longitud(v)` da una vuelta de mas y pide una posicion que no existe.\n"
-            "- **Empezar en 1.** La primera posicion es la 0. Un recorrido de 1 a `n-1` se deja el primer elemento fuera, y eso no da error: solo da un resultado mal.\n"
-            "- **Confundir la posicion con el valor.** `i` es donde esta; `v[i]` es lo que hay. Sumar `i` en vez de `v[i]` da un numero perfectamente creible.\n"
-            "- **Inicializar el maximo en 0.** Con datos negativos devuelve algo que no esta en el arreglo. Empieza por `v[0]`.\n"
-            '- **No decidir que pasa si no se encuentra.** El caso "no esta" llega siempre. Decide el valor (`-1`) antes de escribir el bucle.\n'
-            "- **Declarar el acumulador dentro del bucle.** Igual que en la leccion 5: se reinicia en cada vuelta.\n"
+            "- **Pasarse del final.** Con `n` elementos las posiciones llegan a `n - 1`.\n"
+            "- **Empezar en 1.** Se deja fuera el primer elemento, y no da error: solo da mal.\n"
+            "- **Confundir la posición con el valor.** `i` es dónde está; `v[i]` es lo que hay.\n"
+            "- **Inicializar el máximo en 0.** Empieza por `v[0]`.\n"
+            "- **No decidir qué pasa si no se encuentra.** Decide el `-1` antes del bucle.\n"
+            "- **Intercambiar sin auxiliar** al invertir: se pierde un valor.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Arreglo**: muchos valores bajo un nombre; `v[i]` es el de la posicion `i` y `Longitud(v)` dice cuantos hay.\n"
-            "- **Se cuenta desde 0**: con `n` elementos, las posiciones van de **0 a n-1** (igual que en Python).\n"
-            "- **Recorrer**: `Para i <- 0 Hasta Longitud(v) - 1`; `i` es la posicion y `v[i]` el valor.\n"
-            "- **Acumular**: acumulador antes del bucle, y dentro se suma `v[i]`.\n"
-            "- **Buscar**: decide de antemano que devolver si no esta (`-1`), y para en cuanto encuentres.\n"
-            "- **Maximo**: empieza con `v[0]` como candidato y recorre desde la posicion 1.\n"
+            "- **Arreglo:** muchos valores bajo un nombre; `v[i]` y `Longitud(v)`.\n"
+            "- **Posiciones de 0 a n - 1.**\n"
+            "- **Recorrer y acumular**, **contar**, **buscar** (con `-1` si no está) y **máximo**\n"
+            "  (empezando por `v[0]`).\n"
+            "- **Cambiar:** `v[i] <- valor`; invertir con dos índices que se acercan.\n"
+            "- **Construir:** `[]` y `Agregar`.\n"
+            "- **Criba de Eratóstenes:** tachar múltiplos desde `p × p` hasta `√n`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python los arreglos se llaman **listas** y cuentan desde 0. Muchos recorridos ya vienen\n"
+            "hechos:\n"
+            "\n"
+            "```python\n"
+            "v = [7, 4, 9, 6]\n"
+            "print(sum(v), max(v), len(v))\n"
+            "print(v[::-1])\n"
+            "print([x for x in [5, 4, 8, 1, 2, 9] if x % 2 == 0])\n"
+            "```\n"
+            "\n"
+            "Escribe `26 9 4`, `[6, 9, 4, 7]` y `[4, 8, 2]`. Aun así, saber escribir el recorrido a\n"
+            "mano es lo que permite resolver los problemas que ninguna función resuelve sola.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-3,
+        order=-25,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Descomposición",
-        ],
+        estimated_duration=55,
+        prerequisites_titles=["Fundamentos · Números"],
         exercises=[
             ExerciseTemplate(
                 title="Posiciones de un arreglo",
                 description="El primero es el 0 y el ultimo es Longitud menos uno.",
-                instructions=(
-                    "Sigue el algoritmo y escribe las tres lineas de salida."
-                ),
+                instructions="Sigue el algoritmo y escribe las tres lineas de salida.",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -2485,9 +7482,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="La posicion que no existe",
                 description="Por que el ultimo indice es n menos uno.",
-                instructions=(
-                    "El arreglo `notas` tiene 4 elementos. ¿Que pasa al pedir `notas[4]`?"
-                ),
+                instructions="El arreglo `notas` tiene 4 elementos. ¿Que pasa al pedir `notas[4]`?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -2550,9 +7545,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="El recorrido que se deja uno fuera",
                 description="Comparar dos bucles que solo se diferencian en el inicio.",
-                instructions=(
-                    "Estos dos bucles recorren el mismo arreglo, pero empiezan en posiciones distintas. Escribe las dos lineas de salida."
-                ),
+                instructions="Estos dos bucles recorren el mismo arreglo, pero empiezan en posiciones distintas. Escribe las dos lineas de salida.",
                 starter_code="",
                 difficulty="medium",
                 points=15,
@@ -2563,42 +7556,18 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 answer_key={"salida": "15\n10"},
             ),
             ExerciseTemplate(
-                title="El maximo, paso a paso",
-                description="Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.",
-                instructions=(
-                    "Completa la traza con el estado al terminar cada vuelta.\n"
-                    "\n"
-                    "`maximo` empieza valiendo `v[0]` y el bucle arranca en la posicion 1. Si el valor de la vuelta no supera al maximo, `maximo` repite su valor."
-                ),
+                title="Contar apariciones",
+                description="Recorrer con un contador y una condición.",
+                instructions="Sigue el algoritmo y escribe lo que aparece en pantalla.",
                 starter_code="",
-                difficulty="hard",
-                points=20,
-                exercise_type="trace_table",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
                 spec={
-                    "pseudocodigo": "Algoritmo Maximo\n    v <- [7, 4, 9, 6]\n    maximo <- v[0]\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        Si v[i] > maximo Entonces\n            maximo <- v[i]\n        FinSi\n    FinPara\nFinAlgoritmo",
-                    "columnas": ["i", "v[i]", "maximo"],
-                    "filas": [
-                        {"etiqueta": "Antes del bucle", "fijas": ["-", "-", "7"]},
-                        {"etiqueta": "Fin de la vuelta i = 1"},
-                        {"etiqueta": "Fin de la vuelta i = 2"},
-                        {"etiqueta": "Fin de la vuelta i = 3"},
-                    ],
+                    "pseudocodigo": "Algoritmo ContarApariciones\n    v <- [3, 7, 3, 1, 3, 7]\n    buscado <- 7\n    cuenta <- 0\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        Si v[i] = buscado Entonces\n            cuenta <- cuenta + 1\n        FinSi\n    FinPara\n    Escribir cuenta\nFinAlgoritmo",
+                    "ayuda": "Cuenta cuántas posiciones tienen el valor buscado.",
                 },
-                answer_key={
-                    "columnas": ["i", "v[i]", "maximo"],
-                    "etiquetas_filas": [
-                        "Antes del bucle",
-                        "Fin de la vuelta i = 1",
-                        "Fin de la vuelta i = 2",
-                        "Fin de la vuelta i = 3",
-                    ],
-                    "celdas": [
-                        ["-", "-", "7"],
-                        ["1", "4", "7"],
-                        ["2", "9", "9"],
-                        ["3", "6", "9"],
-                    ],
-                },
+                answer_key={"salida": "2"},
             ),
             ExerciseTemplate(
                 title="Busqueda lineal, encuentre o no",
@@ -2644,157 +7613,1630 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "celdas": [["0"], ["2"], ["1"], ["-1"]],
                 },
             ),
+            ExerciseTemplate(
+                title="El maximo, paso a paso",
+                description="Guardar el mejor hasta ahora y cambiarlo solo si aparece otro.",
+                instructions=(
+                    "Completa la traza con el estado al terminar cada vuelta.\n"
+                    "\n"
+                    "`maximo` empieza valiendo `v[0]` y el bucle arranca en la posicion 1. Si el valor de la vuelta no supera al maximo, `maximo` repite su valor."
+                ),
+                starter_code="",
+                difficulty="hard",
+                points=20,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Maximo\n    v <- [7, 4, 9, 6]\n    maximo <- v[0]\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        Si v[i] > maximo Entonces\n            maximo <- v[i]\n        FinSi\n    FinPara\nFinAlgoritmo",
+                    "columnas": ["i", "v[i]", "maximo"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["-", "-", "7"]},
+                        {"etiqueta": "Fin de la vuelta i = 1"},
+                        {"etiqueta": "Fin de la vuelta i = 2"},
+                        {"etiqueta": "Fin de la vuelta i = 3"},
+                    ],
+                },
+                answer_key={
+                    "columnas": ["i", "v[i]", "maximo"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta i = 1",
+                        "Fin de la vuelta i = 2",
+                        "Fin de la vuelta i = 3",
+                    ],
+                    "celdas": [
+                        ["-", "-", "7"],
+                        ["1", "4", "7"],
+                        ["2", "9", "9"],
+                        ["3", "6", "9"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del máximo",
+                description="Recorrer el diagrama con un arreglo.",
+                instructions="Recorre el diagrama del máximo con `v = [3, 11, 5, 11, 2]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "maximo_arreglo",
+                        "ancho": 760,
+                        "alto": 820,
+                        "titulo": "Diagrama de flujo: el máximo de un arreglo",
+                        "descripcion": "Inicio. Leer v. Proceso: maximo toma v en la posición 0, i toma 1. Decisión: ¿i es menor o igual que Longitud de v menos 1? Si es no: Escribir maximo y Fin. Si es sí, otra decisión: ¿v en la posición i es mayor que maximo? Si es sí: maximo toma v en la posición i. Los dos caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer v",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "maximo <- v[0]\ni <- 1",
+                                "x": 330,
+                                "y": 200,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿i <= Longitud(v) - 1?",
+                                "x": 330,
+                                "y": 330,
+                                "w": 280,
+                                "h": 100,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿v[i] > maximo?",
+                                "x": 330,
+                                "y": 470,
+                                "w": 230,
+                                "h": 90,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "maximo <- v[i]",
+                                "x": 330,
+                                "y": 590,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "i <- i + 1",
+                                "x": 330,
+                                "y": 710,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir maximo",
+                                "x": 610,
+                                "y": 710,
+                                "w": 190,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 610, "y": 780},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 395],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[610, 330]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [490, 320],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 535],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "izq",
+                                "puntos": [[165, 470], [165, 652], [330, 652]],
+                                "llega": [330, 652],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [183, 460],
+                            },
+                            {"de": "p1", "a": "p2"},
+                            {
+                                "de": "p2",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[330, 760], [60, 760], [60, 262]],
+                                "llega": [326, 262],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[330, 262], [330, 652]],
+                    },
+                    "valores": {"v": [3, 11, 5, 11, 2]},
+                    "ayuda": "Cuando llega el segundo 11, ¿11 > 11?",
+                },
+                answer_key={"salida": "11"},
+            ),
+            ExerciseTemplate(
+                title="Traza de invertir el arreglo",
+                description="Seguir dos índices que se acercan.",
+                instructions="Traza `InvertirArreglo` con `v <- [8, 6, 4, 2]`. Anota `i`, `j` y `v` **al terminar** cada vuelta. Escribe el arreglo como `[8, 6, 4, 2]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo InvertirArreglo\n    v <- [8, 6, 4, 2]\n    i <- 0\n    j <- Longitud(v) - 1\n    Mientras i < j Hacer\n        aux <- v[i]\n        v[i] <- v[j]\n        v[j] <- aux\n        i <- i + 1\n        j <- j - 1\n    FinMientras\n    Escribir v\nFinAlgoritmo",
+                    "columnas": ["i", "j", "v"],
+                    "filas": [
+                        {
+                            "etiqueta": "Antes del bucle",
+                            "fijas": ["0", "3", "[8, 6, 4, 2]"],
+                        },
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                    ],
+                    "ayuda": "Cuando i deja de ser menor que j, el bucle termina.",
+                },
+                answer_key={
+                    "columnas": ["i", "j", "v"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                    ],
+                    "celdas": [
+                        ["0", "3", "[8, 6, 4, 2]"],
+                        ["1", "2", "[2, 6, 4, 8]"],
+                        ["2", "1", "[2, 4, 6, 8]"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Filtrar",
+                description="Construir un arreglo con los elementos que cumplen algo.",
+                instructions="Cambia la condición de `FiltrarPares` por `v[i] > 4` y sigue el algoritmo. ¿Qué escribe? Escribe el arreglo como `[1, 2]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo FiltrarPares\n    v <- [5, 4, 8, 1, 2, 9]\n    pares <- []                      // un arreglo vacío\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        Si v[i] > 4 Entonces\n            Agregar(pares, v[i])     // lo añade al final\n        FinSi\n    FinPara\n    Escribir pares\nFinAlgoritmo",
+                    "ayuda": "Recorre v y quédate con los mayores que 4, en orden.",
+                },
+                answer_key={"salida": "[5, 8, 9]"},
+            ),
+            ExerciseTemplate(
+                title="La criba hasta 30",
+                description="Seguir la criba de Eratóstenes.",
+                instructions="Sigue `Criba` con `n = 30` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Criba\n    Leer n                           // entero mayor que 1\n    compuesto <- ArregloDe(n + 1, Falso)   // posiciones 0 a n, todas en Falso\n    p <- 2\n    Mientras p * p <= n Hacer\n        Si NO compuesto[p] Entonces\n            m <- p * p\n            Mientras m <= n Hacer\n                compuesto[m] <- Verdadero\n                m <- m + p\n            FinMientras\n        FinSi\n        p <- p + 1\n    FinMientras\n    cuenta <- 0\n    Para k <- 2 Hasta n Hacer\n        Si NO compuesto[k] Entonces\n            cuenta <- cuenta + 1\n        FinSi\n    FinPara\n    Escribir cuenta\nFinAlgoritmo",
+                    "entradas": [30],
+                    "ayuda": "Al final se cuentan las posiciones de 2 a 30 que no quedaron tachadas.",
+                },
+                answer_key={"salida": "10"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Cadenas de texto",
+        description=(
+            "El texto como secuencia de caracteres: recorrerlo, invertirlo, reconocer palíndromos, comparar cadenas y el cifrado César."
+        ),
+        content=(
+            "## Una cadena es una secuencia de caracteres\n"
+            "\n"
+            'Un texto como `"algoritmo"` se llama **cadena** (en inglés, *string*). Se comporta como un\n'
+            "arreglo de **caracteres**: letras, cifras, espacios y signos, cada uno en una posición\n"
+            "que empieza en 0.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Letras\n"
+            '    s <- "algoritmo"\n'
+            "    Escribir s[0]                    // la primera letra\n"
+            "    Escribir s[Longitud(s) - 1]      // la última\n"
+            "    Escribir Longitud(s)             // cuántos caracteres tiene\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Una diferencia importante con los arreglos: en esta ruta, como en Python y Java, **una\n"
+            'cadena no se cambia carácter por carácter**. `s[0] <- "A"` no está permitido; para\n'
+            "obtener otro texto se **construye una cadena nueva**, pegando pedazos con `+`. Un espacio\n"
+            'también es un carácter: `"hola mundo"` tiene 10.\n'
+            "\n"
+            "**Práctica 1 · Posiciones en una cadena.** Leer caracteres por su posición.\n"
+            "\n"
+            "## Recorrer una cadena: contar vocales\n"
+            "\n"
+            "Se recorre igual que un arreglo. Para saber si un carácter es vocal se compara con cada\n"
+            'una de `"aeiou"`: un bucle dentro de otro.\n'
+            "\n"
+            "```\n"
+            "Algoritmo ContarVocales\n"
+            "    Leer s                           // en minúsculas y sin tildes\n"
+            '    vocales <- "aeiou"\n'
+            "    cuenta <- 0\n"
+            "    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n"
+            "        Para k <- 0 Hasta Longitud(vocales) - 1 Hacer\n"
+            "            Si s[i] = vocales[k] Entonces\n"
+            "                cuenta <- cuenta + 1\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir cuenta\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Contar vocales.** Recorrer una cadena con un bucle anidado.\n"
+            "\n"
+            "## Construir una cadena: invertir\n"
+            "\n"
+            "Para invertir se construye una cadena nueva, poniendo **cada carácter al comienzo** de lo\n"
+            "que ya se tiene:\n"
+            "\n"
+            "```\n"
+            "Algoritmo InvertirCadena\n"
+            "    Leer s\n"
+            '    inv <- ""\n'
+            "    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n"
+            "        inv <- s[i] + inv                // cada letra va al comienzo\n"
+            "    FinPara\n"
+            "    Escribir inv\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "| Vuelta | inv |\n"
+            "|---|---|\n"
+            "| Antes | (vacío) |\n"
+            "| 1 | r |\n"
+            "| 2 | ir |\n"
+            "| 3 | tir |\n"
+            "| 4 | otir |\n"
+            "\n"
+            "**Práctica 3 · Traza de invertir una cadena.** Construir una cadena carácter a carácter.\n"
+            "\n"
+            "## Palíndromos: dos índices que se acercan\n"
+            "\n"
+            'Un **palíndromo** se lee igual al derecho y al revés: `"radar"`, `"reconocer"`. Se\n'
+            "comprueba como se invertía un arreglo: un índice al principio, otro al final, y se\n"
+            "comparan los caracteres mientras se acercan. Apenas dos no coinciden, una bandera lo\n"
+            "recuerda y el bucle termina.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Palindromo\n"
+            "    Leer s\n"
+            "    i <- 0\n"
+            "    j <- Longitud(s) - 1\n"
+            "    es <- Verdadero\n"
+            "    Mientras i < j Y es Hacer\n"
+            "        Si s[i] <> s[j] Entonces\n"
+            "            es <- Falso\n"
+            "        FinSi\n"
+            "        i <- i + 1\n"
+            "        j <- j - 1\n"
+            "    FinMientras\n"
+            "    Si es Entonces\n"
+            '        Escribir "es palíndromo"\n'
+            "    SiNo\n"
+            '        Escribir "no es palíndromo"\n'
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "palindromo", "ancho": 1120, "alto": 840, "titulo": "Diagrama de flujo: ¿es palíndromo?", "descripcion": "Inicio. Leer s. Proceso: i toma 0, j toma Longitud de s menos 1, es toma Verdadero. Decisión del bucle: ¿i menor que j y es? Si es sí, otra decisión: ¿s en i es distinto de s en j? Si es sí: es toma Falso. Los dos caminos se unen; i toma i más 1, j toma j menos 1, y el flujo vuelve a la decisión del bucle. Si la decisión del bucle es no: decisión ¿es? Si es sí: Escribir es palíndromo. Si es no: Escribir no es palíndromo. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer s", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "i <- 0\\nj <- Longitud(s) - 1\\nes <- Verdadero", "x": 330, "y": 210, "w": 230}, "d1": {"forma": "decision", "texto": "¿i < j Y es?", "x": 330, "y": 350, "w": 220, "h": 90}, "d2": {"forma": "decision", "texto": "¿s[i] <> s[j]?", "x": 330, "y": 480, "w": 230, "h": 90}, "p1": {"forma": "proceso", "texto": "es <- Falso", "x": 330, "y": 600}, "p2": {"forma": "proceso", "texto": "i <- i + 1\\nj <- j - 1", "x": 330, "y": 730}, "d3": {"forma": "decision", "texto": "¿es?", "x": 650, "y": 480, "w": 170, "h": 80}, "s1": {"forma": "salida", "texto": "Escribir \\"es palíndromo\\"", "x": 650, "y": 610, "w": 260}, "s2": {"forma": "salida", "texto": "Escribir \\"no es palíndromo\\"", "x": 960, "y": 610, "w": 250}, "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 740}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 415]}, {"de": "d1", "a": "d3", "sale": "der", "puntos": [[650, 350]], "etiqueta": "No", "pos_etiqueta": [460, 340]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [342, 545]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[165, 480], [165, 665], [330, 665]], "llega": [330, 665], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [183, 470]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[330, 790], [50, 790], [50, 290]], "llega": [326, 290]}, {"de": "d3", "a": "s1", "etiqueta": "Sí", "pos_etiqueta": [662, 540]}, {"de": "d3", "a": "s2", "sale": "der", "puntos": [[960, 480]], "etiqueta": "No", "pos_etiqueta": [750, 470]}, {"de": "s1", "a": "fin"}, {"de": "s2", "a": "fin", "puntos": [[960, 740]], "entra": "der"}], "uniones": [[330, 290], [330, 665]]}\n'
+            "```\n"
+            "\n"
+            "Solo hace falta llegar a la mitad: con `n` caracteres son, como mucho, `n DIV 2`\n"
+            "comparaciones. Esta versión distingue mayúsculas, espacios y tildes; para frases como\n"
+            "«Anita lava la tina» habría que quitarlos antes.\n"
+            "\n"
+            "**Práctica 4 · Sigue el diagrama del palíndromo.** Recorrer un diagrama con dos índices y una bandera.\n"
+            "\n"
+            "## Comparar cadenas\n"
+            "\n"
+            "`=` y `<>` comparan cadenas carácter por carácter. `<` y `>` comparan en **orden\n"
+            "lexicográfico**, como en un diccionario: se mira el primer carácter distinto. Así\n"
+            '`"casa" < "caso"`, porque en la cuarta posición `a` va antes que `o`.\n'
+            "\n"
+            "Hay una trampa: la comparación usa el código de cada carácter, y en ese código **todas\n"
+            'las mayúsculas van antes que todas las minúsculas**. Por eso `"Zorro" < "abeja"` es\n'
+            "verdadero. Para ordenar palabras como en un diccionario se comparan todas en minúsculas.\n"
+            "\n"
+            "**Práctica 5 · Orden lexicográfico.** Comparar cadenas como en un diccionario.\n"
+            "\n"
+            "## El cifrado César\n"
+            "\n"
+            "Según el historiador Suetonio, Julio César escribía sus mensajes reemplazando cada letra\n"
+            "por la que está tres lugares más adelante en el alfabeto. Es el **cifrado César**: con\n"
+            "desplazamiento 3, `a` pasa a `d`, `b` a `e`, y al final se vuelve a empezar: `x` pasa a\n"
+            "`a`. Ese «volver a empezar» es exactamente lo que hace `MOD 26`.\n"
+            "\n"
+            "El algoritmo busca la posición de cada letra con una función, como la búsqueda lineal de\n"
+            "la lección de arreglos, y construye el texto cifrado:\n"
+            "\n"
+            "```\n"
+            "Funcion posicion_en(c, alfabeto)\n"
+            "    Para k <- 0 Hasta Longitud(alfabeto) - 1 Hacer\n"
+            "        Si alfabeto[k] = c Entonces\n"
+            "            Retornar k\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Retornar -1\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Cesar\n"
+            '    alfabeto <- "abcdefghijklmnopqrstuvwxyz"\n'
+            "    Leer texto, k                    // texto en minúsculas sin tildes; k desplazamiento\n"
+            '    cifrado <- ""\n'
+            "    Para i <- 0 Hasta Longitud(texto) - 1 Hacer\n"
+            "        p <- posicion_en(texto[i], alfabeto)\n"
+            "        Si p = -1 Entonces\n"
+            "            cifrado <- cifrado + texto[i]    // espacios y signos quedan igual\n"
+            "        SiNo\n"
+            "            cifrado <- cifrado + alfabeto[(p + k) MOD 26]\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir cifrado\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Para descifrar se usa el desplazamiento contrario: 26 - 3 = 23. Con solo 25\n"
+            "desplazamientos posibles, se descifra probándolos todos: por eso hoy es un ejercicio, no\n"
+            "una forma segura de proteger un mensaje.\n"
+            "\n"
+            "**Práctica 6 · Cifrar con César.** Aplicar el desplazamiento con MOD 26.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Querer cambiar una letra con `s[i] <- ...`.** Se construye una cadena nueva.\n"
+            "- **Olvidar que el espacio es un carácter.** Cuenta en `Longitud`.\n"
+            "- **Pegar al final al invertir.** Para invertir, cada carácter va al comienzo.\n"
+            '- **Comparar sin unificar mayúsculas.** `"Zorro" < "abeja"` es verdadero.\n'
+            "- **Olvidar el `MOD 26`** en César: después de la `z` no hay más letras.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Cadena:** secuencia de caracteres, posiciones desde 0, `Longitud(s)` y `s[i]`.\n"
+            "- **No se cambia carácter por carácter:** se construye otra con `+`.\n"
+            "- **Recorrer**, **invertir** (cada carácter al comienzo) y **palíndromo** (dos índices\n"
+            "  que se acercan).\n"
+            "- **Comparar:** orden lexicográfico; las mayúsculas van antes que las minúsculas.\n"
+            "- **César:** posición + desplazamiento, `MOD 26`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, las cadenas son `str` y tienen muchas operaciones listas:\n"
+            "\n"
+            "```python\n"
+            's = "algoritmo"\n'
+            "print(s[0], s[-1], len(s))\n"
+            'print(s[::-1], "radar" == "radar"[::-1])\n'
+            'print(sum(c in "aeiou" for c in "murcielago"))\n'
+            'print("casa" < "caso", "Zorro" < "abeja")\n'
+            "```\n"
+            "\n"
+            "Escribe `a o 9`, `omtirogla True`, `5` y `True True`. `s[-1]` es el último carácter y\n"
+            "`s[::-1]` la cadena invertida.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-24,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Arreglos y recorridos"],
+        exercises=[
+            ExerciseTemplate(
+                title="Posiciones en una cadena",
+                description="Leer caracteres por su posición.",
+                instructions="Sigue el algoritmo y escribe las tres líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Pos\n    s <- "datos"\n    Escribir s[1]\n    Escribir s[Longitud(s) - 2]\n    Escribir Longitud(s)\nFinAlgoritmo'
+                },
+                answer_key={"salida": "a\no\n5"},
+            ),
+            ExerciseTemplate(
+                title="Contar vocales",
+                description="Recorrer una cadena con un bucle anidado.",
+                instructions='Sigue `ContarVocales` con `s = "murcielago"` y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo ContarVocales\n    Leer s                           // en minúsculas y sin tildes\n    vocales <- "aeiou"\n    cuenta <- 0\n    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n        Para k <- 0 Hasta Longitud(vocales) - 1 Hacer\n            Si s[i] = vocales[k] Entonces\n                cuenta <- cuenta + 1\n            FinSi\n        FinPara\n    FinPara\n    Escribir cuenta\nFinAlgoritmo',
+                    "entradas": ["murcielago"],
+                    "ayuda": "Es una palabra famosa por tener las cinco vocales.",
+                },
+                answer_key={"salida": "5"},
+            ),
+            ExerciseTemplate(
+                title="Traza de invertir una cadena",
+                description="Construir una cadena carácter a carácter.",
+                instructions='Traza `InvertirCadena` con `s = "ruta"`. Anota `inv` **al terminar** cada vuelta, sin comillas.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo InvertirCadena\n    Leer s\n    inv <- ""\n    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n        inv <- s[i] + inv                // cada letra va al comienzo\n    FinPara\n    Escribir inv\nFinAlgoritmo',
+                    "columnas": ["inv"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["(vacío)"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                        {"etiqueta": "Fin de la vuelta 4"},
+                    ],
+                    "ayuda": "Cada letra se pega a la izquierda.",
+                },
+                answer_key={
+                    "columnas": ["inv"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                        "Fin de la vuelta 4",
+                    ],
+                    "celdas": [["(vacío)"], ["r"], ["ur"], ["tur"], ["atur"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama del palíndromo",
+                description="Recorrer un diagrama con dos índices y una bandera.",
+                instructions='Recorre el diagrama con `s = "reconocer"` y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "palindromo",
+                        "ancho": 1120,
+                        "alto": 840,
+                        "titulo": "Diagrama de flujo: ¿es palíndromo?",
+                        "descripcion": "Inicio. Leer s. Proceso: i toma 0, j toma Longitud de s menos 1, es toma Verdadero. Decisión del bucle: ¿i menor que j y es? Si es sí, otra decisión: ¿s en i es distinto de s en j? Si es sí: es toma Falso. Los dos caminos se unen; i toma i más 1, j toma j menos 1, y el flujo vuelve a la decisión del bucle. Si la decisión del bucle es no: decisión ¿es? Si es sí: Escribir es palíndromo. Si es no: Escribir no es palíndromo. Fin.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer s",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "i <- 0\nj <- Longitud(s) - 1\nes <- Verdadero",
+                                "x": 330,
+                                "y": 210,
+                                "w": 230,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿i < j Y es?",
+                                "x": 330,
+                                "y": 350,
+                                "w": 220,
+                                "h": 90,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿s[i] <> s[j]?",
+                                "x": 330,
+                                "y": 480,
+                                "w": 230,
+                                "h": 90,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "es <- Falso",
+                                "x": 330,
+                                "y": 600,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "i <- i + 1\nj <- j - 1",
+                                "x": 330,
+                                "y": 730,
+                            },
+                            "d3": {
+                                "forma": "decision",
+                                "texto": "¿es?",
+                                "x": 650,
+                                "y": 480,
+                                "w": 170,
+                                "h": 80,
+                            },
+                            "s1": {
+                                "forma": "salida",
+                                "texto": 'Escribir "es palíndromo"',
+                                "x": 650,
+                                "y": 610,
+                                "w": 260,
+                            },
+                            "s2": {
+                                "forma": "salida",
+                                "texto": 'Escribir "no es palíndromo"',
+                                "x": 960,
+                                "y": 610,
+                                "w": 250,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 740},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 415],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "d3",
+                                "sale": "der",
+                                "puntos": [[650, 350]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [460, 340],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 545],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "izq",
+                                "puntos": [[165, 480], [165, 665], [330, 665]],
+                                "llega": [330, 665],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [183, 470],
+                            },
+                            {"de": "p1", "a": "p2"},
+                            {
+                                "de": "p2",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[330, 790], [50, 790], [50, 290]],
+                                "llega": [326, 290],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "s1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [662, 540],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "s2",
+                                "sale": "der",
+                                "puntos": [[960, 480]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [750, 470],
+                            },
+                            {"de": "s1", "a": "fin"},
+                            {
+                                "de": "s2",
+                                "a": "fin",
+                                "puntos": [[960, 740]],
+                                "entra": "der",
+                            },
+                        ],
+                        "uniones": [[330, 290], [330, 665]],
+                    },
+                    "valores": {"s": "reconocer"},
+                    "ayuda": "Compara r con r, e con e, c con c...",
+                },
+                answer_key={"salida": "es palíndromo"},
+            ),
+            ExerciseTemplate(
+                title="Orden lexicográfico",
+                description="Comparar cadenas como en un diccionario.",
+                instructions="¿Cuál de estas comparaciones es **verdadera**?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál es verdadera?",
+                    "opciones": [
+                        '"caso" < "casa"',
+                        '"perro" < "perros"',
+                        '"sol" = "Sol"',
+                        '"b" < "a"',
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: perro es el comienzo de perros, y una cadena que es el comienzo de otra va antes.",
+                    "pista": "Busca el primer carácter distinto; si una se acaba antes, va primero.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Cifrar con César",
+                description="Aplicar el desplazamiento con MOD 26.",
+                instructions='Sigue `Cesar` con `texto = "hola"` y `k = 3`, y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Funcion posicion_en(c, alfabeto)\n    Para k <- 0 Hasta Longitud(alfabeto) - 1 Hacer\n        Si alfabeto[k] = c Entonces\n            Retornar k\n        FinSi\n    FinPara\n    Retornar -1\nFinFuncion\n\nAlgoritmo Cesar\n    alfabeto <- "abcdefghijklmnopqrstuvwxyz"\n    Leer texto, k                    // texto en minúsculas sin tildes; k desplazamiento\n    cifrado <- ""\n    Para i <- 0 Hasta Longitud(texto) - 1 Hacer\n        p <- posicion_en(texto[i], alfabeto)\n        Si p = -1 Entonces\n            cifrado <- cifrado + texto[i]    // espacios y signos quedan igual\n        SiNo\n            cifrado <- cifrado + alfabeto[(p + k) MOD 26]\n        FinSi\n    FinPara\n    Escribir cifrado\nFinAlgoritmo',
+                    "entradas": ["hola", 3],
+                    "ayuda": "h → k; a → d.",
+                },
+                answer_key={"salida": "krod"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Matrices",
+        description=(
+            "Tablas de datos con filas y columnas: recorrerlas con dos bucles, la diagonal, la transpuesta y el producto de matrices."
+        ),
+        content=(
+            "## Una tabla de datos\n"
+            "\n"
+            "Muchos datos vienen en **tabla**: las notas de cada estudiante en cada materia, un\n"
+            "tablero de juego, una imagen en píxeles. Una **matriz** es un arreglo de **filas**, donde\n"
+            "cada fila es un arreglo con el mismo número de **columnas**. El elemento de la fila `i` y\n"
+            "la columna `j` es `m[i][j]`, contando las dos desde 0.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Tabla\n"
+            "    m <- [[1, 2, 3], [4, 5, 6]]      // 2 filas, 3 columnas\n"
+            "    Escribir m[1][0]                 // fila 1, columna 0\n"
+            "    Escribir m[0][2]                 // fila 0, columna 2\n"
+            "    Escribir Longitud(m)             // número de filas\n"
+            "    Escribir Longitud(m[0])          // número de columnas\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Se dice que `m` es una matriz de **2 × 3** (filas por columnas). En matemáticas las filas y\n"
+            "columnas se numeran desde 1, así que el elemento `a₂₁` de un libro de álgebra lineal es\n"
+            "`m[1][0]` aquí. Para crear una matriz llena de un valor se usa `MatrizDe(filas,\n"
+            "columnas, valor)`.\n"
+            "\n"
+            "**Práctica 1 · Posiciones en una matriz.** Leer elementos por fila y columna.\n"
+            "\n"
+            "## Recorrer: un bucle dentro de otro\n"
+            "\n"
+            "Para visitar todos los elementos, el bucle de fuera recorre las filas y el de dentro las\n"
+            "columnas de cada fila. Con `f` filas y `c` columnas, el cuerpo se ejecuta `f × c` veces.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaMatriz\n"
+            "    Leer m                           // una matriz con al menos una fila\n"
+            "    suma <- 0\n"
+            "    i <- 0\n"
+            "    Mientras i <= Longitud(m) - 1 Hacer\n"
+            "        j <- 0\n"
+            "        Mientras j <= Longitud(m[0]) - 1 Hacer\n"
+            "            suma <- suma + m[i][j]\n"
+            "            j <- j + 1\n"
+            "        FinMientras\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir suma\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "En el diagrama se ven los dos bucles anidados: la flecha interior regresa al rombo de las\n"
+            "columnas, y la exterior, después de `i <- i + 1`, regresa al rombo de las filas. Fíjate en\n"
+            "que `j <- 0` va **dentro** del bucle de filas: cada fila empieza en la columna 0.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "suma_matriz", "ancho": 900, "alto": 920, "titulo": "Diagrama de flujo: suma de todos los elementos de una matriz", "descripcion": "Inicio. Leer m. Proceso: suma toma 0, i toma 0. Decisión de las filas: ¿i es menor o igual que Longitud de m menos 1? Si es no: Escribir suma y Fin. Si es sí: j toma 0. Decisión de las columnas: ¿j es menor o igual que Longitud de la fila 0 menos 1? Si es sí: suma toma suma más m en i, j; j toma j más 1; y el flujo vuelve a la decisión de las columnas. Si es no: i toma i más 1 y el flujo vuelve a la decisión de las filas.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer m", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "suma <- 0\\ni <- 0", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(m) - 1?", "x": 330, "y": 330, "w": 290, "h": 100}, "pj": {"forma": "proceso", "texto": "j <- 0", "x": 330, "y": 450}, "d2": {"forma": "decision", "texto": "¿j <= Longitud(m[0]) - 1?", "x": 330, "y": 580, "w": 310, "h": 100}, "body": {"forma": "proceso", "texto": "suma <- suma + m[i][j]\\nj <- j + 1", "x": 330, "y": 710, "w": 270}, "pi": {"forma": "proceso", "texto": "i <- i + 1", "x": 600, "y": 700, "w": 170}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 760, "y": 450, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 530}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "pj", "etiqueta": "Sí", "pos_etiqueta": [342, 400]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[760, 330]], "etiqueta": "No", "pos_etiqueta": [490, 320]}, {"de": "pj", "a": "d2"}, {"de": "d2", "a": "body", "etiqueta": "Sí", "pos_etiqueta": [342, 650]}, {"de": "d2", "a": "pi", "sale": "der", "puntos": [[600, 580]], "etiqueta": "No", "pos_etiqueta": [500, 570]}, {"de": "body", "a": "d2", "sale": "abajo", "puntos": [[330, 770], [140, 770], [140, 512]], "llega": [326, 512]}, {"de": "pi", "a": "d1", "sale": "abajo", "puntos": [[600, 880], [40, 880], [40, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 512]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 2 · Sigue el diagrama de la suma.** Recorrer dos bucles anidados en un diagrama.\n"
+            "\n"
+            "**Práctica 3 · Un acumulador por fila.** Reiniciar el acumulador en cada fila.\n"
+            "\n"
+            "## La diagonal y la traza\n"
+            "\n"
+            "En una matriz **cuadrada** (igual número de filas y columnas), la **diagonal principal**\n"
+            "son los elementos con fila igual a columna: `m[0][0]`, `m[1][1]`… Su suma es la **traza**.\n"
+            "Basta un solo bucle, porque `i` hace de fila y de columna a la vez:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Traza\n"
+            "    m <- [[3, 1, 4], [1, 5, 9], [2, 6, 5]]\n"
+            "    t <- 0\n"
+            "    Para i <- 0 Hasta Longitud(m) - 1 Hacer\n"
+            "        t <- t + m[i][i]                 // diagonal: fila igual a columna\n"
+            "    FinPara\n"
+            "    Escribir t\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · La traza.** Sumar la diagonal con un solo bucle.\n"
+            "\n"
+            "## La transpuesta\n"
+            "\n"
+            "La **transpuesta** cambia filas por columnas: lo que estaba en `m[i][j]` pasa a\n"
+            "`t[j][i]`. Una matriz de 2 × 3 da una de 3 × 2, así que `t` se crea con las dimensiones\n"
+            "invertidas:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Transpuesta\n"
+            "    m <- [[1, 2, 3], [4, 5, 6]]          // 2 filas y 3 columnas\n"
+            "    t <- MatrizDe(Longitud(m[0]), Longitud(m), 0)   // 3 filas y 2 columnas\n"
+            "    Para i <- 0 Hasta Longitud(m) - 1 Hacer\n"
+            "        Para j <- 0 Hasta Longitud(m[0]) - 1 Hacer\n"
+            "            t[j][i] <- m[i][j]\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir t\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Transponer.** Pasar filas a columnas.\n"
+            "\n"
+            "## El producto de matrices\n"
+            "\n"
+            "Si `a` es de `n × p` y `b` es de `p × q`, su producto `c = a · b` es de `n × q`, y cada\n"
+            "elemento es la suma de los productos de una fila de `a` por una columna de `b`:\n"
+            "\n"
+            "`c[i][j] = a[i][0] · b[0][j] + a[i][1] · b[1][j] + … + a[i][p-1] · b[p-1][j]`.\n"
+            "\n"
+            "Es la definición del álgebra lineal, y en pseudocódigo son **tres bucles anidados**: dos\n"
+            "para recorrer `c` y uno para la suma.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Producto\n"
+            "    a <- [[1, 2], [3, 4]]\n"
+            "    b <- [[5, 6], [7, 8]]\n"
+            "    n <- Longitud(a)                 // filas de a\n"
+            "    p <- Longitud(b)                 // columnas de a = filas de b\n"
+            "    q <- Longitud(b[0])              // columnas de b\n"
+            "    c <- MatrizDe(n, q, 0)\n"
+            "    Para i <- 0 Hasta n - 1 Hacer\n"
+            "        Para j <- 0 Hasta q - 1 Hacer\n"
+            "            Para k <- 0 Hasta p - 1 Hacer\n"
+            "                c[i][j] <- c[i][j] + a[i][k] * b[k][j]\n"
+            "            FinPara\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir c\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Por ejemplo, `c[0][0] = 1 · 5 + 2 · 7 = 19`. El cuerpo se ejecuta `n · q · p` veces: con\n"
+            "matrices cuadradas de tamaño `n`, son `n³`. Contar así lo que cuesta un algoritmo es el\n"
+            "tema de la lección «Cuánto cuesta un algoritmo».\n"
+            "\n"
+            "**Práctica 6 · Producto de matrices.** Seguir tres bucles anidados.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Confundir fila y columna.** `m[i][j]`: primero la fila.\n"
+            "- **Usar `Longitud(m)` para las columnas.** Las columnas son `Longitud(m[0])`.\n"
+            "- **Poner `j <- 0` fuera del bucle de filas.** La segunda fila ya no se recorre.\n"
+            "- **Olvidar invertir las dimensiones** al crear la transpuesta.\n"
+            "- **Multiplicar elemento por elemento.** El producto de matrices suma productos de fila\n"
+            "  por columna.\n"
+            "- **Traducir mal los índices de un libro.** `a₂₁` es `m[1][0]`.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Matriz:** arreglo de filas; `m[i][j]`; `Longitud(m)` filas y `Longitud(m[0])`\n"
+            "  columnas; `MatrizDe(f, c, valor)`.\n"
+            "- **Recorrer:** dos bucles anidados, `f × c` vueltas.\n"
+            "- **Traza:** suma de `m[i][i]`. **Transpuesta:** `t[j][i] <- m[i][j]`.\n"
+            "- **Producto:** tres bucles; `c[i][j]` suma `a[i][k] · b[k][j]`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python una matriz es una lista de listas. Más adelante, NumPy hace estas operaciones\n"
+            "directamente (`m.T`, `a @ b`):\n"
+            "\n"
+            "```python\n"
+            "m = [[1, 2, 3], [4, 5, 6]]\n"
+            "print(sum(sum(fila) for fila in m))\n"
+            "print([list(col) for col in zip(*m)])\n"
+            "a = [[1, 2], [3, 4]]; b = [[5, 6], [7, 8]]\n"
+            "print([[sum(a[i][k] * b[k][j] for k in range(2)) for j in range(2)] for i in range(2)])\n"
+            "```\n"
+            "\n"
+            "Escribe `21`, `[[1, 4], [2, 5], [3, 6]]` y `[[19, 22], [43, 50]]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-23,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Cadenas de texto"],
+        exercises=[
+            ExerciseTemplate(
+                title="Posiciones en una matriz",
+                description="Leer elementos por fila y columna.",
+                instructions="Sigue el algoritmo y escribe las tres líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo X\n    m <- [[8, 1], [6, 3], [2, 9]]\n    Escribir m[2][1]\n    Escribir m[0][0] + m[1][1]\n    Escribir Longitud(m)\nFinAlgoritmo"
+                },
+                answer_key={"salida": "9\n11\n3"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la suma",
+                description="Recorrer dos bucles anidados en un diagrama.",
+                instructions="Recorre el diagrama con `m = [[2, 5], [1, 7], [3, 0]]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "suma_matriz",
+                        "ancho": 900,
+                        "alto": 920,
+                        "titulo": "Diagrama de flujo: suma de todos los elementos de una matriz",
+                        "descripcion": "Inicio. Leer m. Proceso: suma toma 0, i toma 0. Decisión de las filas: ¿i es menor o igual que Longitud de m menos 1? Si es no: Escribir suma y Fin. Si es sí: j toma 0. Decisión de las columnas: ¿j es menor o igual que Longitud de la fila 0 menos 1? Si es sí: suma toma suma más m en i, j; j toma j más 1; y el flujo vuelve a la decisión de las columnas. Si es no: i toma i más 1 y el flujo vuelve a la decisión de las filas.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer m",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "suma <- 0\ni <- 0",
+                                "x": 330,
+                                "y": 200,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿i <= Longitud(m) - 1?",
+                                "x": 330,
+                                "y": 330,
+                                "w": 290,
+                                "h": 100,
+                            },
+                            "pj": {
+                                "forma": "proceso",
+                                "texto": "j <- 0",
+                                "x": 330,
+                                "y": 450,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿j <= Longitud(m[0]) - 1?",
+                                "x": 330,
+                                "y": 580,
+                                "w": 310,
+                                "h": 100,
+                            },
+                            "body": {
+                                "forma": "proceso",
+                                "texto": "suma <- suma + m[i][j]\nj <- j + 1",
+                                "x": 330,
+                                "y": 710,
+                                "w": 270,
+                            },
+                            "pi": {
+                                "forma": "proceso",
+                                "texto": "i <- i + 1",
+                                "x": 600,
+                                "y": 700,
+                                "w": 170,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir suma",
+                                "x": 760,
+                                "y": 450,
+                                "w": 190,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 530},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "pj",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 400],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[760, 330]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [490, 320],
+                            },
+                            {"de": "pj", "a": "d2"},
+                            {
+                                "de": "d2",
+                                "a": "body",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 650],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "pi",
+                                "sale": "der",
+                                "puntos": [[600, 580]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [500, 570],
+                            },
+                            {
+                                "de": "body",
+                                "a": "d2",
+                                "sale": "abajo",
+                                "puntos": [[330, 770], [140, 770], [140, 512]],
+                                "llega": [326, 512],
+                            },
+                            {
+                                "de": "pi",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[600, 880], [40, 880], [40, 262]],
+                                "llega": [326, 262],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[330, 262], [330, 512]],
+                    },
+                    "valores": {"m": [[2, 5], [1, 7], [3, 0]]},
+                    "ayuda": "3 filas de 2 columnas: 6 elementos.",
+                },
+                answer_key={"salida": "18"},
+            ),
+            ExerciseTemplate(
+                title="Un acumulador por fila",
+                description="Reiniciar el acumulador en cada fila.",
+                instructions="Sigue `SumaPorFilas` y escribe las tres líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaPorFilas\n    m <- [[3, 1, 4], [1, 5, 9], [2, 6, 5]]\n    Para i <- 0 Hasta Longitud(m) - 1 Hacer\n        s <- 0                           // un acumulador por fila\n        Para j <- 0 Hasta Longitud(m[0]) - 1 Hacer\n            s <- s + m[i][j]\n        FinPara\n        Escribir s\n    FinPara\nFinAlgoritmo",
+                    "ayuda": "s vuelve a 0 al comienzo de cada fila.",
+                },
+                answer_key={"salida": "8\n15\n13"},
+            ),
+            ExerciseTemplate(
+                title="La traza",
+                description="Sumar la diagonal con un solo bucle.",
+                instructions="Cambia la matriz de `Traza` por `[[2, 0, 1], [4, 7, 3], [5, 8, 6]]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Traza\n    m <- [[2, 0, 1], [4, 7, 3], [5, 8, 6]]\n    t <- 0\n    Para i <- 0 Hasta Longitud(m) - 1 Hacer\n        t <- t + m[i][i]                 // diagonal: fila igual a columna\n    FinPara\n    Escribir t\nFinAlgoritmo",
+                    "ayuda": "Solo cuentan m[0][0], m[1][1] y m[2][2].",
+                },
+                answer_key={"salida": "15"},
+            ),
+            ExerciseTemplate(
+                title="Transponer",
+                description="Pasar filas a columnas.",
+                instructions="Cambia la matriz de `Transpuesta` por `[[7, 8], [9, 0]]` y escribe lo que aparece en pantalla, con el formato `[[1, 2], [3, 4]]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Transpuesta\n    m <- [[7, 8], [9, 0]]          \n    t <- MatrizDe(Longitud(m[0]), Longitud(m), 0)   \n    Para i <- 0 Hasta Longitud(m) - 1 Hacer\n        Para j <- 0 Hasta Longitud(m[0]) - 1 Hacer\n            t[j][i] <- m[i][j]\n        FinPara\n    FinPara\n    Escribir t\nFinAlgoritmo",
+                    "ayuda": "La primera fila de la transpuesta es la primera columna de m.",
+                },
+                answer_key={"salida": "[[7, 9], [8, 0]]"},
+            ),
+            ExerciseTemplate(
+                title="Producto de matrices",
+                description="Seguir tres bucles anidados.",
+                instructions="Cambia `a` por `[[2, 0], [1, 3]]` y `b` por `[[4, 1], [2, 5]]` en `Producto`, y escribe lo que aparece en pantalla, con el formato `[[1, 2], [3, 4]]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Producto\n    a <- [[2, 0], [1, 3]]\n    b <- [[4, 1], [2, 5]]\n    n <- Longitud(a)                 // filas de a\n    p <- Longitud(b)                 // columnas de a = filas de b\n    q <- Longitud(b[0])              // columnas de b\n    c <- MatrizDe(n, q, 0)\n    Para i <- 0 Hasta n - 1 Hacer\n        Para j <- 0 Hasta q - 1 Hacer\n            Para k <- 0 Hasta p - 1 Hacer\n                c[i][j] <- c[i][j] + a[i][k] * b[k][j]\n            FinPara\n        FinPara\n    FinPara\n    Escribir c\nFinAlgoritmo",
+                    "ayuda": "c[1][0] = 1 · 4 + 3 · 2.",
+                },
+                answer_key={"salida": "[[8, 2], [10, 16]]"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Registros",
+        description=(
+            "Varios datos de una misma cosa bajo un nombre: campos, arreglos de registros y cómo buscar el mejor guardando su posición."
+        ),
+        content=(
+            "## Varios datos de una misma cosa\n"
+            "\n"
+            "Un estudiante tiene nombre y nota; un producto, código, nombre y precio. Con lo visto\n"
+            "hasta ahora, esos datos irían en **arreglos paralelos**: `nombres[2]` y `notas[2]` son del\n"
+            "mismo estudiante porque están en la misma posición.\n"
+            "\n"
+            "```\n"
+            'nombres <- ["Ana", "Luis", "Sara"]\n'
+            "notas <- [85, 58, 92]\n"
+            "```\n"
+            "\n"
+            "Funciona, pero es frágil: si se ordenan las notas y se olvida mover los nombres igual, los\n"
+            "datos quedan mezclados sin que nada avise. Un **registro** junta en una sola variable los\n"
+            "datos de una misma cosa, cada uno en un **campo** con nombre.\n"
+            "\n"
+            "**Práctica 1 · Arreglos paralelos.** Reconocer el riesgo de los arreglos paralelos.\n"
+            "\n"
+            "## Un registro y sus campos\n"
+            "\n"
+            "En pseudocódigo escribimos un registro con `Registro(campo: valor, ...)`, y cada campo se\n"
+            "lee o se cambia con un **punto**:\n"
+            "\n"
+            "```\n"
+            "Algoritmo UnEstudiante\n"
+            '    e <- Registro(nombre: "Ana", nota: 85)\n'
+            "    Escribir e.nombre\n"
+            "    e.nota <- e.nota + 5             // se cambia un campo, como una variable\n"
+            "    Escribir e.nota\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Un registro agrupa datos de **tipos distintos** (texto y número), a diferencia de un\n"
+            "arreglo, que guarda una lista de datos del mismo tipo. Pascal los llama *records*, C los\n"
+            "llama *structs* y en Python cumplen ese papel los objetos de una clase o los diccionarios.\n"
+            "\n"
+            "**Práctica 2 · Leer y cambiar campos.** Usar la notación con punto.\n"
+            "\n"
+            "## Un arreglo de registros\n"
+            "\n"
+            "La combinación más útil: un arreglo donde cada elemento es un registro. `est[i]` es el\n"
+            "estudiante de la posición `i` y `est[i].nota`, su nota. Los recorridos son los de siempre:\n"
+            "\n"
+            "```\n"
+            "Algoritmo PromedioCurso\n"
+            '    est <- [Registro(nombre: "Ana", nota: 85), Registro(nombre: "Luis", nota: 58), Registro(nombre: "Sara", nota: 92), Registro(nombre: "Tomás", nota: 74)]\n'
+            "    suma <- 0\n"
+            "    Para i <- 0 Hasta Longitud(est) - 1 Hacer\n"
+            "        suma <- suma + est[i].nota\n"
+            "    FinPara\n"
+            "    Escribir suma / Longitud(est)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Y para filtrar, se pregunta por un campo y se usa otro:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Aprobados\n"
+            '    est <- [Registro(nombre: "Ana", nota: 85), Registro(nombre: "Luis", nota: 58), Registro(nombre: "Sara", nota: 92), Registro(nombre: "Tomás", nota: 74)]\n'
+            "    Para i <- 0 Hasta Longitud(est) - 1 Hacer\n"
+            "        Si est[i].nota >= 60 Entonces\n"
+            "            Escribir est[i].nombre\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Promedio de un campo.** Recorrer un arreglo de registros.\n"
+            "\n"
+            "**Práctica 4 · Filtrar por un campo.** Escribir el campo de los registros que cumplen una condición.\n"
+            "\n"
+            "## Buscar el mejor: guardar la posición\n"
+            "\n"
+            "Para saber **quién** tiene la mejor nota no basta guardar la nota máxima: hay que guardar\n"
+            "**dónde** está. Se lleva la posición del mejor hasta ahora y se compara por el campo:\n"
+            "\n"
+            "```\n"
+            "Algoritmo MejorNota\n"
+            "    Leer est                         // arreglo de registros con nombre y nota\n"
+            "    mejor <- 0                       // posición del mejor hasta ahora\n"
+            "    i <- 1\n"
+            "    Mientras i <= Longitud(est) - 1 Hacer\n"
+            "        Si est[i].nota > est[mejor].nota Entonces\n"
+            "            mejor <- i\n"
+            "        FinSi\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir est[mejor].nombre\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "mejor_nota_registros", "ancho": 820, "alto": 820, "titulo": "Diagrama de flujo: el estudiante con la mejor nota", "descripcion": "Inicio. Leer est. Proceso: mejor toma 0, i toma 1. Decisión: ¿i es menor o igual que Longitud de est menos 1? Si es no: Escribir el nombre de est en la posición mejor, y Fin. Si es sí, otra decisión: ¿la nota de est en i es mayor que la nota de est en mejor? Si es sí: mejor toma i. Los dos caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer est", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "mejor <- 0\\ni <- 1", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(est) - 1?", "x": 330, "y": 330, "w": 290, "h": 100}, "d2": {"forma": "decision", "texto": "¿est[i].nota >\\nest[mejor].nota?", "x": 330, "y": 475, "w": 250, "h": 104}, "p1": {"forma": "proceso", "texto": "mejor <- i", "x": 330, "y": 600}, "p2": {"forma": "proceso", "texto": "i <- i + 1", "x": 330, "y": 715}, "esc": {"forma": "salida", "texto": "Escribir est[mejor].nombre", "x": 630, "y": 715, "w": 270}, "fin": {"forma": "fin", "texto": "Fin", "x": 630, "y": 785}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 400]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[630, 330]], "etiqueta": "No", "pos_etiqueta": [490, 320]}, {"de": "d2", "a": "p1", "etiqueta": "Sí", "pos_etiqueta": [342, 545]}, {"de": "d2", "a": "p2", "sale": "izq", "puntos": [[165, 475], [165, 660], [330, 660]], "llega": [330, 660], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [183, 465]}, {"de": "p1", "a": "p2"}, {"de": "p2", "a": "d1", "sale": "abajo", "puntos": [[330, 765], [60, 765], [60, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 660]]}\n'
+            "```\n"
+            "\n"
+            "Si dos estudiantes empatan con la mejor nota, gana el primero, porque la condición es `>`\n"
+            "estricto. Con `>=` ganaría el último. Decidir cómo se resuelven los empates es parte del\n"
+            "diseño.\n"
+            "\n"
+            "**Práctica 5 · Sigue el diagrama de la mejor nota.** Recorrer un diagrama con un arreglo de registros.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar arreglos paralelos y moverlos por separado.** Los datos se mezclan.\n"
+            "- **Olvidar el punto.** `est[i]` es el registro completo; la nota es `est[i].nota`.\n"
+            "- **Guardar el valor en lugar de la posición** cuando se necesita saber quién es.\n"
+            "- **No decidir los empates.** `>` deja al primero; `>=`, al último.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Registro:** datos de una misma cosa en campos con nombre; `Registro(campo: valor)`.\n"
+            "- **Acceso con punto:** `e.campo` se lee y se cambia como una variable.\n"
+            "- **Arreglo de registros:** `est[i].campo`; se recorre, filtra y busca como cualquier\n"
+            "  arreglo.\n"
+            "- **Para saber quién, guarda la posición.**\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, un registro se escribe con una **clase**; `dataclass` la crea con poco código:\n"
+            "\n"
+            "```python\n"
+            "from dataclasses import dataclass\n"
+            "\n"
+            "@dataclass\n"
+            "class Estudiante:\n"
+            "    nombre: str\n"
+            "    nota: int\n"
+            "\n"
+            'est = [Estudiante("Ana", 85), Estudiante("Luis", 58), Estudiante("Sara", 92)]\n'
+            "print(max(est, key=lambda e: e.nota).nombre)\n"
+            "print([e.nombre for e in est if e.nota >= 60])\n"
+            "```\n"
+            "\n"
+            "Escribe `Sara` y `['Ana', 'Sara']`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-22,
+        track="track-0",
+        estimated_duration=25,
+        prerequisites_titles=["Fundamentos · Matrices"],
+        exercises=[
+            ExerciseTemplate(
+                title="Arreglos paralelos",
+                description="Reconocer el riesgo de los arreglos paralelos.",
+                instructions='Se tienen `nombres <- ["Ana", "Luis", "Sara"]` y `notas <- [85, 58, 92]`. Alguien ordena **solo** `notas` de menor a mayor. ¿Qué nota queda junto a "Ana"?',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué nota queda en la posición de Ana?",
+                    "opciones": ["85", "58", "92", "Ninguna"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: las notas quedan [58, 85, 92] y Ana, en la posición 0, aparece con 58, que era la nota de Luis.",
+                    "pista": "Ordena las notas y mira la posición 0.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Leer y cambiar campos",
+                description="Usar la notación con punto.",
+                instructions="Sigue el algoritmo y escribe las dos líneas de salida.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Producto\n    p <- Registro(nombre: "lápiz", precio: 1200, cantidad: 3)\n    p.precio <- p.precio - 200\n    Escribir p.nombre\n    Escribir p.precio * p.cantidad\nFinAlgoritmo'
+                },
+                answer_key={"salida": "lápiz\n3000"},
+            ),
+            ExerciseTemplate(
+                title="Promedio de un campo",
+                description="Recorrer un arreglo de registros.",
+                instructions="En `PromedioCurso`, cambia las notas a 70, 80, 90 y 60 (en ese orden) y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo PromedioCurso\n    est <- [Registro(nombre: "Ana", nota: 70), Registro(nombre: "Luis", nota: 80), Registro(nombre: "Sara", nota: 90), Registro(nombre: "Tomás", nota: 60)]\n    suma <- 0\n    Para i <- 0 Hasta Longitud(est) - 1 Hacer\n        suma <- suma + est[i].nota\n    FinPara\n    Escribir suma / Longitud(est)\nFinAlgoritmo',
+                    "ayuda": "Suma las cuatro notas y divide entre 4.",
+                },
+                answer_key={"salida": "75"},
+            ),
+            ExerciseTemplate(
+                title="Filtrar por un campo",
+                description="Escribir el campo de los registros que cumplen una condición.",
+                instructions="En `Aprobados`, cambia la condición por `est[i].nota >= 80` y escribe la salida, un nombre por línea.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Aprobados\n    est <- [Registro(nombre: "Ana", nota: 85), Registro(nombre: "Luis", nota: 58), Registro(nombre: "Sara", nota: 92), Registro(nombre: "Tomás", nota: 74)]\n    Para i <- 0 Hasta Longitud(est) - 1 Hacer\n        Si est[i].nota >= 80 Entonces\n            Escribir est[i].nombre\n        FinSi\n    FinPara\nFinAlgoritmo',
+                    "ayuda": "Mira las cuatro notas.",
+                },
+                answer_key={"salida": "Ana\nSara"},
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la mejor nota",
+                description="Recorrer un diagrama con un arreglo de registros.",
+                instructions="Recorre el diagrama con estos estudiantes, en este orden: Pedro con 70, Lina con 88, Juan con 88 y Rosa con 65. ¿Qué escribe?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "mejor_nota_registros",
+                        "ancho": 820,
+                        "alto": 820,
+                        "titulo": "Diagrama de flujo: el estudiante con la mejor nota",
+                        "descripcion": "Inicio. Leer est. Proceso: mejor toma 0, i toma 1. Decisión: ¿i es menor o igual que Longitud de est menos 1? Si es no: Escribir el nombre de est en la posición mejor, y Fin. Si es sí, otra decisión: ¿la nota de est en i es mayor que la nota de est en mejor? Si es sí: mejor toma i. Los dos caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer est",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "mejor <- 0\ni <- 1",
+                                "x": 330,
+                                "y": 200,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿i <= Longitud(est) - 1?",
+                                "x": 330,
+                                "y": 330,
+                                "w": 290,
+                                "h": 100,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿est[i].nota >\nest[mejor].nota?",
+                                "x": 330,
+                                "y": 475,
+                                "w": 250,
+                                "h": 104,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "mejor <- i",
+                                "x": 330,
+                                "y": 600,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "i <- i + 1",
+                                "x": 330,
+                                "y": 715,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir est[mejor].nombre",
+                                "x": 630,
+                                "y": 715,
+                                "w": 270,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 630, "y": 785},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 400],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[630, 330]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [490, 320],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p1",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 545],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "izq",
+                                "puntos": [[165, 475], [165, 660], [330, 660]],
+                                "llega": [330, 660],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [183, 465],
+                            },
+                            {"de": "p1", "a": "p2"},
+                            {
+                                "de": "p2",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[330, 765], [60, 765], [60, 262]],
+                                "llega": [326, 262],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[330, 262], [330, 660]],
+                    },
+                    "valores": {
+                        "est": [
+                            {"nombre": "Pedro", "nota": 70},
+                            {"nombre": "Lina", "nota": 88},
+                            {"nombre": "Juan", "nota": 88},
+                            {"nombre": "Rosa", "nota": 65},
+                        ]
+                    },
+                    "ayuda": "Cuando llega Juan, ¿88 > 88?",
+                },
+                answer_key={"salida": "Lina"},
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Algoritmos clásicos",
         description=(
-            "Las piezas que reaparecen en todas partes: intercambiar con una variable temporal, contar con condicion y ordenar por seleccion y por burbuja."
+            "Las piezas que reaparecen en todos los programas y dos formas de ordenar: por selección y por burbuja."
         ),
         content=(
-            "# Algoritmos clasicos\n"
+            "## Piezas que reaparecen\n"
             "\n"
-            "Hay cuatro algoritmos que aparecen una y otra vez, dentro de cosas mucho mas grandes. Esta leccion los reune: intercambiar, contar con una condicion y ordenar. Ninguno es dificil por separado; lo que cuesta es verlos cuando estan escondidos dentro de otro problema.\n"
-            "\n"
-            "## Intercambiar dos valores: hace falta una tercera caja\n"
-            "\n"
-            "Parece lo mas simple del mundo y casi nadie lo acierta a la primera:\n"
+            "Antes de ordenar, dos piezas de lecciones anteriores que van a aparecer dentro de los\n"
+            "ordenamientos: el **intercambio** con una variable auxiliar (lección de variables) y el\n"
+            "**contador con condición** (lección de arreglos).\n"
             "\n"
             "```\n"
-            "Algoritmo IntercambioMal\n"
-            "    a <- 5\n"
-            "    b <- 9\n"
-            "    a <- b                           // a vale 9... y el 5 se ha perdido\n"
-            "    b <- a                           // b <- 9: los dos valen lo mismo\n"
-            "    Escribir a                       // 9\n"
-            "    Escribir b                       // 9\n"
-            "FinAlgoritmo\n"
+            "temporal <- a                        // guarda a antes de que se borre\n"
+            "a <- b\n"
+            "b <- temporal\n"
             "```\n"
             "\n"
-            "El 5 desaparece en la primera linea, porque asignar **borra** lo que habia (leccion 2). Para no perderlo hay que guardarlo antes en una tercera variable:\n"
+            "Contar los que cumplen algo recorre **todo** el arreglo: no se puede parar antes, porque\n"
+            "cualquiera de los que faltan podría cumplir la condición. Buscar sí puede parar.\n"
             "\n"
-            "```\n"
-            "Algoritmo IntercambioBien\n"
-            "    a <- 5\n"
-            "    b <- 9\n"
-            "    temporal <- a                    // el 5 queda a salvo\n"
-            "    a <- b                           // a vale 9\n"
-            "    b <- temporal                    // b recupera el 5\n"
-            "    Escribir a                       // 9\n"
-            "    Escribir b                       // 5\n"
-            "FinAlgoritmo\n"
-            "```\n"
+            "**Práctica 1 · El intercambio que pierde un valor.** Que pasa al intercambiar sin variable temporal.\n"
             "\n"
-            "Ese `temporal` es el intercambio, y va a aparecer dentro de los dos ordenamientos de esta leccion.\n"
+            "**Práctica 2 · Para que sirve la tercera caja.** El papel de la variable temporal.\n"
             "\n"
-            "## Contar con una condicion\n"
+            "**Práctica 3 · Contar los que cumplen.** Un contador con un Si dentro del bucle.\n"
             "\n"
-            "Un contador que no cuenta vueltas, sino **las que cumplen algo**. Es el mismo patron de la leccion 5, con un `Si` dentro:\n"
+            "## Qué es ordenar\n"
             "\n"
-            "```\n"
-            "Algoritmo ContarAprobados\n"
-            "    notas <- [7, 4, 9, 6, 3]\n"
-            "    aprobados <- 0                   // el contador, antes del bucle\n"
-            "    Para i <- 0 Hasta Longitud(notas) - 1 Hacer\n"
-            "        Si notas[i] >= 5 Entonces\n"
-            "            aprobados <- aprobados + 1   // solo cuando cumple\n"
-            "        FinSi\n"
-            "    FinPara\n"
-            "    Escribir aprobados               // 3\n"
-            "FinAlgoritmo\n"
-            "```\n"
+            "**Ordenar** es reacomodar los elementos de un arreglo para que queden de menor a mayor:\n"
+            "`v[0] <= v[1] <= … <= v[n-1]`. Se ordena para presentar datos, para encontrar repetidos\n"
+            "(quedan juntos) y, sobre todo, para buscar rápido: la búsqueda binaria, dos lecciones\n"
+            "más adelante, solo funciona sobre datos ordenados.\n"
             "\n"
-            "Fijate en que el bucle recorre **todos** los elementos: no se puede parar antes, porque cualquiera de los que faltan podria cumplir la condicion. Contar siempre recorre entero; buscar no.\n"
+            "Hay muchos algoritmos de ordenamiento. En esta lección, los dos más sencillos; en el\n"
+            "bloque siguiente, los rápidos.\n"
             "\n"
-            "## Ordenar por seleccion: el mas pequeño primero\n"
+            "## Ordenar por selección: el menor primero\n"
             "\n"
-            "Ordenar es poner los elementos de menor a mayor. La **seleccion** hace lo que harias con cartas en la mano: buscar la mas pequeña de las que quedan y ponerla en su sitio.\n"
+            "La **selección** hace lo que harías con cartas en la mano: buscar la más pequeña de las\n"
+            "que quedan y ponerla en su sitio.\n"
             "\n"
             "```\n"
             "Algoritmo Seleccion\n"
-            "    v <- [7, 4, 9, 6]\n"
+            "    Leer v\n"
             "    Para i <- 0 Hasta Longitud(v) - 2 Hacer\n"
-            "        menor <- i                                   // candidato: el primero sin ordenar\n"
+            "        menor <- i                       // candidato: el primero sin ordenar\n"
             "        Para j <- i + 1 Hasta Longitud(v) - 1 Hacer\n"
             "            Si v[j] < v[menor] Entonces\n"
-            "                menor <- j                           // buscar el minimo, como el maximo de la leccion 8\n"
+            "                menor <- j\n"
             "            FinSi\n"
             "        FinPara\n"
-            "        temporal <- v[i]                             // y ponerlo en su sitio\n"
+            "        temporal <- v[i]                 // ponerlo en su sitio\n"
             "        v[i] <- v[menor]\n"
             "        v[menor] <- temporal\n"
             "    FinPara\n"
+            "    Escribir v\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Paso a paso, con `[7, 4, 9, 6]`:\n"
-            "\n"
-            "| Vuelta | El menor de los que quedan | El arreglo despues |\n"
+            "| Vuelta | El menor de los que quedan | El arreglo después |\n"
             "|---|---|---|\n"
-            "| `i = 0` | 4 (posicion 1) | `[4, 7, 9, 6]` |\n"
-            "| `i = 1` | 6 (posicion 3) | `[4, 6, 9, 7]` |\n"
-            "| `i = 2` | 7 (posicion 3) | `[4, 6, 7, 9]` |\n"
+            "| `i = 0` | 4 (posición 1) | `[4, 7, 9, 6]` |\n"
+            "| `i = 1` | 6 (posición 3) | `[4, 6, 9, 7]` |\n"
+            "| `i = 2` | 7 (posición 3) | `[4, 6, 7, 9]` |\n"
             "\n"
-            "Dos detalles: el bucle de fuera llega hasta `Longitud - 2`, porque cuando solo queda **un** elemento sin colocar ya esta ordenado; y la parte de la izquierda, hasta `i`, no se vuelve a tocar nunca.\n"
+            "El bucle de fuera llega hasta `Longitud - 2`, porque cuando queda **un** elemento sin\n"
+            "colocar ya está en su sitio; y la parte de la izquierda, hasta `i`, no se vuelve a tocar.\n"
+            "Hace siempre `n(n - 1)/2` comparaciones y, como mucho, `n - 1` intercambios.\n"
+            "\n"
+            "**Práctica 4 · Ordenar por seleccion.** Como queda el arreglo tras cada vuelta del bucle de fuera.\n"
             "\n"
             "## Ordenar por burbuja: comparar vecinos\n"
             "\n"
-            "La **burbuja** no busca el minimo: compara cada elemento con el siguiente y los intercambia si estan del reves. Repitiendo pasadas, los grandes van subiendo al final como burbujas.\n"
+            "La **burbuja** compara cada elemento con el siguiente y los intercambia si están al\n"
+            "revés. Repitiendo pasadas, los grandes suben al final como burbujas. En diagrama tiene\n"
+            "tres rombos: el de las pasadas, el de las comparaciones y el que decide si se\n"
+            "intercambia.\n"
             "\n"
             "```\n"
             "Algoritmo Burbuja\n"
-            "    v <- [7, 4, 9, 6]\n"
-            "    Para pasada <- 1 Hasta Longitud(v) - 1 Hacer\n"
-            "        Para j <- 0 Hasta Longitud(v) - 2 Hacer\n"
+            "    Leer v\n"
+            "    pasada <- 1\n"
+            "    Mientras pasada <= Longitud(v) - 1 Hacer\n"
+            "        j <- 0\n"
+            "        Mientras j <= Longitud(v) - 2 Hacer\n"
             "            Si v[j] > v[j + 1] Entonces\n"
             "                temporal <- v[j]\n"
             "                v[j] <- v[j + 1]\n"
             "                v[j + 1] <- temporal\n"
             "            FinSi\n"
-            "        FinPara\n"
-            "    FinPara\n"
+            "            j <- j + 1\n"
+            "        FinMientras\n"
+            "        pasada <- pasada + 1\n"
+            "    FinMientras\n"
+            "    Escribir v\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "La primera pasada sobre `[7, 4, 9, 6]`, comparacion a comparacion:\n"
+            "```diagrama\n"
+            '{"id": "burbuja", "ancho": 980, "alto": 1100, "titulo": "Diagrama de flujo: ordenamiento por burbuja", "descripcion": "Inicio. Leer v. Proceso: pasada toma 1. Decisión de las pasadas: ¿pasada es menor o igual que Longitud de v menos 1? Si es no: Escribir v y Fin. Si es sí: j toma 0. Decisión de las comparaciones: ¿j es menor o igual que Longitud de v menos 2? Si es no: pasada toma pasada más 1 y el flujo vuelve a la decisión de las pasadas. Si es sí: decisión ¿v en j es mayor que v en j más 1? Si es sí: se intercambian con temporal. Los dos caminos se unen; j toma j más 1 y el flujo vuelve a la decisión de las comparaciones.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "pasada <- 1", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿pasada <= Longitud(v) - 1?", "x": 330, "y": 330, "w": 330, "h": 100}, "pj": {"forma": "proceso", "texto": "j <- 0", "x": 330, "y": 450}, "d2": {"forma": "decision", "texto": "¿j <= Longitud(v) - 2?", "x": 330, "y": 575, "w": 290, "h": 100}, "d3": {"forma": "decision", "texto": "¿v[j] > v[j + 1]?", "x": 330, "y": 715, "w": 250, "h": 90}, "sw": {"forma": "proceso", "texto": "temporal <- v[j]\\nv[j] <- v[j + 1]\\nv[j + 1] <- temporal", "x": 330, "y": 840, "w": 260}, "pjj": {"forma": "proceso", "texto": "j <- j + 1", "x": 330, "y": 975}, "pp": {"forma": "proceso", "texto": "pasada <- pasada + 1", "x": 640, "y": 700, "w": 230}, "esc": {"forma": "salida", "texto": "Escribir v", "x": 830, "y": 450, "w": 170}, "fin": {"forma": "fin", "texto": "Fin", "x": 830, "y": 530}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "pj", "etiqueta": "Sí", "pos_etiqueta": [342, 400]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[830, 330]], "etiqueta": "No", "pos_etiqueta": [515, 320]}, {"de": "pj", "a": "d2"}, {"de": "d2", "a": "d3", "etiqueta": "Sí", "pos_etiqueta": [342, 645]}, {"de": "d2", "a": "pp", "sale": "der", "puntos": [[640, 575]], "etiqueta": "No", "pos_etiqueta": [500, 565]}, {"de": "d3", "a": "sw", "etiqueta": "Sí", "pos_etiqueta": [342, 780]}, {"de": "d3", "a": "pjj", "sale": "izq", "puntos": [[185, 715], [185, 925], [330, 925]], "llega": [330, 925], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [200, 705]}, {"de": "sw", "a": "pjj"}, {"de": "pjj", "a": "d2", "sale": "abajo", "puntos": [[330, 1020], [150, 1020], [150, 507]], "llega": [326, 507]}, {"de": "pp", "a": "d1", "sale": "abajo", "puntos": [[640, 1065], [40, 1065], [40, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 507], [330, 925]]}\n'
+            "```\n"
+            "\n"
+            "La primera pasada sobre `[7, 4, 9, 6]`:\n"
             "\n"
             "| Compara | ¿Intercambia? | El arreglo |\n"
             "|---|---|---|\n"
-            "| `7` y `4` | si | `[4, 7, 9, 6]` |\n"
+            "| `7` y `4` | sí | `[4, 7, 9, 6]` |\n"
             "| `7` y `9` | no | `[4, 7, 9, 6]` |\n"
-            "| `9` y `6` | si | `[4, 7, 6, 9]` |\n"
+            "| `9` y `6` | sí | `[4, 7, 6, 9]` |\n"
             "\n"
-            "Al acabar la pasada, el **9 esta en su sitio definitivo**: el mayor siempre acaba al final. Esa es la propiedad de la burbuja, y por eso con `n` elementos bastan `n - 1` pasadas.\n"
+            "Al acabar la pasada, el **9 está en su sitio definitivo**: el mayor siempre llega al\n"
+            "final. Por eso con `n` elementos bastan `n - 1` pasadas.\n"
             "\n"
-            "## Que tienen en comun\n"
+            "**Práctica 5 · Una pasada de burbuja.** Comparar vecinos e intercambiar, comparacion a comparacion.\n"
             "\n"
-            "Los dos ordenamientos son **un bucle dentro de otro**, y los dos usan el intercambio de la primera seccion. Tambien son los dos igual de lentos, y eso tiene un nombre y una forma de medirse: es la leccion 10.\n"
+            "**Práctica 6 · Burbuja entera, pasada a pasada.** Por que una sola pasada no ordena el arreglo.\n"
+            "\n"
+            "**Práctica 7 · Sigue el diagrama de la burbuja.** Recorrer un diagrama con tres rombos.\n"
+            "\n"
+            "## Una burbuja más lista\n"
+            "\n"
+            "La burbuja de arriba hace siempre `n - 1` pasadas completas, aunque el arreglo ya esté\n"
+            "ordenado. Dos mejoras clásicas, que aparecen en entrevistas:\n"
+            "\n"
+            "1. **Acortar cada pasada:** después de la pasada `k`, los `k` últimos ya están en su\n"
+            "   sitio, así que no hace falta compararlos otra vez.\n"
+            "2. **Parar si no hubo intercambios:** si una pasada entera no intercambió nada, el\n"
+            "   arreglo ya está ordenado. Una bandera lo recuerda.\n"
+            "\n"
+            "```\n"
+            "Algoritmo BurbujaMejorada\n"
+            "    Leer v\n"
+            "    n <- Longitud(v)\n"
+            "    pasadas <- 0\n"
+            "    Repetir\n"
+            "        hubo <- Falso                    // bandera: ¿hubo algún intercambio?\n"
+            "        Para j <- 0 Hasta n - 2 Hacer\n"
+            "            Si v[j] > v[j + 1] Entonces\n"
+            "                temporal <- v[j]\n"
+            "                v[j] <- v[j + 1]\n"
+            "                v[j + 1] <- temporal\n"
+            "                hubo <- Verdadero\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "        n <- n - 1                       // el último ya está en su sitio\n"
+            "        pasadas <- pasadas + 1\n"
+            "    Hasta Que NO hubo O n <= 1\n"
+            "    Escribir v\n"
+            "    Escribir pasadas\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `[1, 2, 3, 5, 4]` basta una pasada para ordenar y otra para comprobar que no hay nada\n"
+            "que intercambiar: 2 pasadas en lugar de 4. Con un arreglo ya ordenado, hace **una sola\n"
+            "pasada** de `n - 1` comparaciones. En el peor caso, un arreglo al revés, sigue haciendo\n"
+            "`n(n - 1)/2` comparaciones: la mejora ayuda cuando los datos están casi ordenados.\n"
+            "\n"
+            "**Práctica 8 · Pasadas de la burbuja mejorada.** Contar cuántas pasadas hace la versión con bandera.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Intercambiar sin variable temporal.** `a <- b` y luego `b <- a` deja los dos valores iguales: el primero se perdio en la primera linea.\n"
-            "- **Parar de contar al encontrar uno.** Contar recorre entero; el que para en cuanto encuentra es buscar. Si sales antes, cuentas de menos.\n"
-            "- **Inicializar el contador dentro del bucle.** Igual que en la leccion 5: se reinicia en cada vuelta.\n"
-            "- **Pasarse del final en la burbuja.** El bucle de dentro compara `v[j]` con `v[j + 1]`, asi que `j` tiene que parar en `Longitud - 2`. Llegar a `Longitud - 1` pide una posicion que no existe.\n"
-            "- **Buscar el menor entre todos en la seleccion.** El bucle de dentro empieza en `i + 1`, no en 0: lo de la izquierda ya esta ordenado y volver a mirarlo lo estropea.\n"
-            "- **Creer que una pasada de burbuja ordena.** Deja el mayor en su sitio, no el arreglo entero. Hacen falta `n - 1` pasadas.\n"
+            "- **Intercambiar sin variable temporal.** Se pierde un valor.\n"
+            "- **Pasarse del final en la burbuja.** `j` compara con `j + 1`, así que para en\n"
+            "  `Longitud - 2`.\n"
+            "- **Buscar el menor entre todos en la selección.** El bucle de dentro empieza en `i + 1`.\n"
+            "- **Creer que una pasada de burbuja ordena.** Solo deja el mayor en su sitio.\n"
+            "- **Olvidar reiniciar la bandera** al comienzo de cada pasada.\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **Intercambiar**: `temporal <- a`, `a <- b`, `b <- temporal`. Sin la tercera caja se pierde un valor.\n"
-            "- **Contar con condicion**: contador antes del bucle, `Si` dentro, y se recorre **entero**.\n"
-            "- **Seleccion**: buscar el minimo de lo que queda e intercambiarlo con la primera posicion sin ordenar; `n - 1` vueltas.\n"
-            "- **Burbuja**: comparar vecinos e intercambiar; cada pasada deja el mayor al final, y hacen falta `n - 1` pasadas.\n"
-            "- Los dos ordenamientos son **un bucle dentro de otro** y los dos llevan dentro el intercambio.\n"
+            "- **Ordenar:** de menor a mayor; sirve para presentar, agrupar y buscar rápido.\n"
+            "- **Selección:** el menor de lo que queda va a la posición `i`; `n(n - 1)/2`\n"
+            "  comparaciones y a lo sumo `n - 1` intercambios.\n"
+            "- **Burbuja:** comparar vecinos e intercambiar; cada pasada deja el mayor al final;\n"
+            "  `n - 1` pasadas.\n"
+            "- **Burbuja mejorada:** pasadas cada vez más cortas y parada cuando no hubo\n"
+            "  intercambios.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python el intercambio se escribe en una línea, `a, b = b, a`, y `sorted` ordena\n"
+            "cualquier lista (con un algoritmo mucho más rápido, que se llama Timsort):\n"
+            "\n"
+            "```python\n"
+            "def burbuja(v):\n"
+            "    v = list(v)\n"
+            "    n = len(v)\n"
+            "    while n > 1:\n"
+            "        hubo = False\n"
+            "        for j in range(n - 1):\n"
+            "            if v[j] > v[j + 1]:\n"
+            "                v[j], v[j + 1] = v[j + 1], v[j]\n"
+            "                hubo = True\n"
+            "        n -= 1\n"
+            "        if not hubo:\n"
+            "            break\n"
+            "    return v\n"
+            "\n"
+            "print(burbuja([7, 4, 9, 6]), sorted([7, 4, 9, 6]))\n"
+            "```\n"
+            "\n"
+            "Escribe `[4, 6, 7, 9] [4, 6, 7, 9]`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-2,
+        order=-21,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Arreglos y recorridos",
-        ],
+        estimated_duration=45,
+        prerequisites_titles=["Fundamentos · Registros"],
         exercises=[
             ExerciseTemplate(
                 title="El intercambio que pierde un valor",
@@ -2816,9 +9258,7 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
             ExerciseTemplate(
                 title="Para que sirve la tercera caja",
                 description="El papel de la variable temporal.",
-                instructions=(
-                    "¿Que hace exactamente la linea `temporal <- a` en un intercambio?"
-                ),
+                instructions="¿Que hace exactamente la linea `temporal <- a` en un intercambio?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -2884,44 +9324,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Una pasada de burbuja",
-                description="Comparar vecinos e intercambiar, comparacion a comparacion.",
-                instructions=(
-                    "Traza la **primera pasada** de la burbuja sobre `[7, 4, 9, 6]`.\n"
-                    "\n"
-                    "Completa el arreglo tal como queda **despues** de cada comparacion. Si no hay intercambio, repite los mismos valores."
-                ),
-                starter_code="",
-                difficulty="medium",
-                points=15,
-                exercise_type="trace_table",
-                spec={
-                    "pseudocodigo": "Para j <- 0 Hasta Longitud(v) - 2 Hacer\n    Si v[j] > v[j + 1] Entonces\n        temporal <- v[j]\n        v[j] <- v[j + 1]\n        v[j + 1] <- temporal\n    FinSi\nFinPara",
-                    "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
-                    "filas": [
-                        {"etiqueta": "Al empezar", "fijas": ["7", "4", "9", "6"]},
-                        {"etiqueta": "Despues de comparar v[0] y v[1]"},
-                        {"etiqueta": "Despues de comparar v[1] y v[2]"},
-                        {"etiqueta": "Despues de comparar v[2] y v[3]"},
-                    ],
-                },
-                answer_key={
-                    "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
-                    "etiquetas_filas": [
-                        "Al empezar",
-                        "Despues de comparar v[0] y v[1]",
-                        "Despues de comparar v[1] y v[2]",
-                        "Despues de comparar v[2] y v[3]",
-                    ],
-                    "celdas": [
-                        ["7", "4", "9", "6"],
-                        ["4", "7", "9", "6"],
-                        ["4", "7", "9", "6"],
-                        ["4", "7", "6", "9"],
-                    ],
-                },
-            ),
-            ExerciseTemplate(
                 title="Ordenar por seleccion",
                 description="Como queda el arreglo tras cada vuelta del bucle de fuera.",
                 instructions=(
@@ -2961,12 +9363,50 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Una pasada de burbuja",
+                description="Comparar vecinos e intercambiar, comparacion a comparacion.",
+                instructions=(
+                    "Traza la **primera pasada** de la burbuja sobre `[7, 4, 9, 6]`.\n"
+                    "\n"
+                    "Completa el arreglo tal como queda **despues** de cada comparacion. Si no hay intercambio, repite los mismos valores."
+                ),
+                starter_code="",
+                difficulty="medium",
+                points=15,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Para j <- 0 Hasta Longitud(v) - 2 Hacer\n    Si v[j] > v[j + 1] Entonces\n        temporal <- v[j]\n        v[j] <- v[j + 1]\n        v[j + 1] <- temporal\n    FinSi\nFinPara",
+                    "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
+                    "filas": [
+                        {"etiqueta": "Al empezar", "fijas": ["7", "4", "9", "6"]},
+                        {"etiqueta": "Despues de comparar v[0] y v[1]"},
+                        {"etiqueta": "Despues de comparar v[1] y v[2]"},
+                        {"etiqueta": "Despues de comparar v[2] y v[3]"},
+                    ],
+                },
+                answer_key={
+                    "columnas": ["v[0]", "v[1]", "v[2]", "v[3]"],
+                    "etiquetas_filas": [
+                        "Al empezar",
+                        "Despues de comparar v[0] y v[1]",
+                        "Despues de comparar v[1] y v[2]",
+                        "Despues de comparar v[2] y v[3]",
+                    ],
+                    "celdas": [
+                        ["7", "4", "9", "6"],
+                        ["4", "7", "9", "6"],
+                        ["4", "7", "9", "6"],
+                        ["4", "7", "6", "9"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
                 title="Burbuja entera, pasada a pasada",
                 description="Por que una sola pasada no ordena el arreglo.",
                 instructions=(
-                    "Traza la burbuja completa sobre `[5, 3, 8, 1]`, anotando como queda el arreglo **al terminar cada pasada**.\n"
+                    "Traza la burbuja completa sobre `[5, 3, 8, 1]`, anotando cómo queda el arreglo **al terminar cada pasada**.\n"
                     "\n"
-                    "Cada pasada recorre el arreglo entero comparando vecinos. Fijate en que ya esta ordenado antes de la ultima pasada: el bucle no lo sabe y la hace igual."
+                    "Cada pasada recorre el arreglo entero comparando vecinos. Fíjate en que el 1, que empieza al final, avanza solo una posición por pasada: por eso hacen falta las tres."
                 ),
                 starter_code="",
                 difficulty="hard",
@@ -2999,126 +9439,382 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     ],
                 },
             ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la burbuja",
+                description="Recorrer un diagrama con tres rombos.",
+                instructions="Recorre el diagrama de la burbuja con `v = [3, 1, 2]` y escribe lo que aparece en pantalla, con el formato `[1, 2]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "burbuja",
+                        "ancho": 980,
+                        "alto": 1100,
+                        "titulo": "Diagrama de flujo: ordenamiento por burbuja",
+                        "descripcion": "Inicio. Leer v. Proceso: pasada toma 1. Decisión de las pasadas: ¿pasada es menor o igual que Longitud de v menos 1? Si es no: Escribir v y Fin. Si es sí: j toma 0. Decisión de las comparaciones: ¿j es menor o igual que Longitud de v menos 2? Si es no: pasada toma pasada más 1 y el flujo vuelve a la decisión de las pasadas. Si es sí: decisión ¿v en j es mayor que v en j más 1? Si es sí: se intercambian con temporal. Los dos caminos se unen; j toma j más 1 y el flujo vuelve a la decisión de las comparaciones.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 330,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer v",
+                                "x": 330,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "pasada <- 1",
+                                "x": 330,
+                                "y": 200,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿pasada <= Longitud(v) - 1?",
+                                "x": 330,
+                                "y": 330,
+                                "w": 330,
+                                "h": 100,
+                            },
+                            "pj": {
+                                "forma": "proceso",
+                                "texto": "j <- 0",
+                                "x": 330,
+                                "y": 450,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿j <= Longitud(v) - 2?",
+                                "x": 330,
+                                "y": 575,
+                                "w": 290,
+                                "h": 100,
+                            },
+                            "d3": {
+                                "forma": "decision",
+                                "texto": "¿v[j] > v[j + 1]?",
+                                "x": 330,
+                                "y": 715,
+                                "w": 250,
+                                "h": 90,
+                            },
+                            "sw": {
+                                "forma": "proceso",
+                                "texto": "temporal <- v[j]\nv[j] <- v[j + 1]\nv[j + 1] <- temporal",
+                                "x": 330,
+                                "y": 840,
+                                "w": 260,
+                            },
+                            "pjj": {
+                                "forma": "proceso",
+                                "texto": "j <- j + 1",
+                                "x": 330,
+                                "y": 975,
+                            },
+                            "pp": {
+                                "forma": "proceso",
+                                "texto": "pasada <- pasada + 1",
+                                "x": 640,
+                                "y": 700,
+                                "w": 230,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir v",
+                                "x": 830,
+                                "y": 450,
+                                "w": 170,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 830, "y": 530},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "pj",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 400],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "esc",
+                                "sale": "der",
+                                "puntos": [[830, 330]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [515, 320],
+                            },
+                            {"de": "pj", "a": "d2"},
+                            {
+                                "de": "d2",
+                                "a": "d3",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 645],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "pp",
+                                "sale": "der",
+                                "puntos": [[640, 575]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [500, 565],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "sw",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [342, 780],
+                            },
+                            {
+                                "de": "d3",
+                                "a": "pjj",
+                                "sale": "izq",
+                                "puntos": [[185, 715], [185, 925], [330, 925]],
+                                "llega": [330, 925],
+                                "sin_flecha": True,
+                                "etiqueta": "No",
+                                "pos_etiqueta": [200, 705],
+                            },
+                            {"de": "sw", "a": "pjj"},
+                            {
+                                "de": "pjj",
+                                "a": "d2",
+                                "sale": "abajo",
+                                "puntos": [[330, 1020], [150, 1020], [150, 507]],
+                                "llega": [326, 507],
+                            },
+                            {
+                                "de": "pp",
+                                "a": "d1",
+                                "sale": "abajo",
+                                "puntos": [[640, 1065], [40, 1065], [40, 262]],
+                                "llega": [326, 262],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[330, 262], [330, 507], [330, 925]],
+                    },
+                    "valores": {"v": [3, 1, 2]},
+                    "ayuda": "Son 2 pasadas de 2 comparaciones cada una.",
+                },
+                answer_key={"salida": "[1, 2, 3]"},
+            ),
+            ExerciseTemplate(
+                title="Pasadas de la burbuja mejorada",
+                description="Contar cuántas pasadas hace la versión con bandera.",
+                instructions="Sigue `BurbujaMejorada` con `v = [2, 1, 3, 4, 5]` y escribe las dos líneas de salida, con el arreglo en el formato `[1, 2]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo BurbujaMejorada\n    Leer v\n    n <- Longitud(v)\n    pasadas <- 0\n    Repetir\n        hubo <- Falso                    // bandera: ¿hubo algún intercambio?\n        Para j <- 0 Hasta n - 2 Hacer\n            Si v[j] > v[j + 1] Entonces\n                temporal <- v[j]\n                v[j] <- v[j + 1]\n                v[j + 1] <- temporal\n                hubo <- Verdadero\n            FinSi\n        FinPara\n        n <- n - 1                       // el último ya está en su sitio\n        pasadas <- pasadas + 1\n    Hasta Que NO hubo O n <= 1\n    Escribir v\n    Escribir pasadas\nFinAlgoritmo",
+                    "entradas": [[2, 1, 3, 4, 5]],
+                    "ayuda": "La primera pasada intercambia el 2 y el 1; la segunda no intercambia nada.",
+                },
+                answer_key={"salida": "[1, 2, 3, 4, 5]\n2"},
+            ),
         ],
     ),
     LessonTemplate(
         title="Fundamentos · Cuánto cuesta un algoritmo",
         description=(
-            "Comparar algoritmos sin ejecutarlos: contar operaciones, ver como crecen n y n cuadrado, y por que se mira el peor caso."
+            "Contar operaciones en vez de medir tiempo: bucles seguidos y anidados, el mejor y el peor caso, y cómo crecen las funciones."
         ),
         content=(
-            "# Cuanto cuesta un algoritmo\n"
+            "## Por qué no se mide con un reloj\n"
             "\n"
-            "Dos algoritmos pueden resolver el mismo problema y tardar cosas muy distintas. Esta leccion enseña a compararlos **sin ejecutarlos**: contando cuantas operaciones hacen segun el tamaño del problema.\n"
+            "Dos algoritmos pueden resolver el mismo problema y tardar cosas muy distintas. Esta\n"
+            "lección enseña a compararlos **sin ejecutarlos**: contando cuántas operaciones hacen según\n"
+            "el tamaño del problema, que llamamos `n`.\n"
             "\n"
-            "## Por que no se mide con un reloj\n"
+            "Cronometrar parece lo natural y engaña: el mismo algoritmo tarda distinto en cada\n"
+            "computador, y con 10 datos todo parece rápido. La pregunta útil no es *cuánto tarda hoy*\n"
+            "sino **cómo crece cuando los datos crecen**. Por eso se elige la operación que se repite\n"
+            "(una comparación, una suma) y se cuenta cuántas veces se hace para un tamaño `n`.\n"
             "\n"
-            "Cronometrar parece lo natural y engaña: el mismo algoritmo tarda distinto en tu portatil que en el servidor, y con 10 datos todo parece rapido. La pregunta util no es *cuanto tarda hoy*, es **como crece cuando los datos crecen**.\n"
+            "## Contar caja por caja\n"
             "\n"
-            "Asi que se cuenta. Se elige la operacion que se repite —una comparacion, una suma— y se cuenta cuantas veces se hace para un tamaño `n`.\n"
+            "En un diagrama se puede anotar al lado de cada caja cuántas veces se ejecuta. Para sumar\n"
+            "un arreglo de `n` elementos:\n"
             "\n"
-            "## Contar un bucle simple\n"
-            "\n"
+            "```diagrama\n"
+            '{"id": "costo_de_cada_caja", "ancho": 900, "alto": 600, "titulo": "Diagrama de flujo con cuántas veces se ejecuta cada caja", "descripcion": "Suma de un arreglo de n elementos. Inicio. Leer v: 1 vez. Proceso suma toma 0 e i toma 0: 1 vez. Decisión ¿i es menor o igual que Longitud de v menos 1?: n más 1 veces. Proceso suma toma suma más v en i, i toma i más 1: n veces. Escribir suma: 1 vez. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "suma <- 0\\ni <- 0", "x": 320, "y": 200}, "dec": {"forma": "decision", "texto": "¿i <= Longitud(v) - 1?", "x": 320, "y": 320, "w": 280, "h": 96}, "proc": {"forma": "proceso", "texto": "suma <- suma + v[i]\\ni <- i + 1", "x": 320, "y": 450, "w": 240}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 650, "y": 470, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 550}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "proc", "etiqueta": "Sí", "pos_etiqueta": [332, 385]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[650, 320]], "etiqueta": "No", "pos_etiqueta": [475, 310]}, {"de": "proc", "a": "dec", "sale": "abajo", "puntos": [[320, 510], [110, 510], [110, 258]], "llega": [316, 258]}, {"de": "esc", "a": "fin"}], "uniones": [[320, 258]], "textos": [{"x": 452, "y": 120, "texto": "× 1", "peso": 700, "color": "--aviso"}, {"x": 452, "y": 205, "texto": "× 1", "peso": 700, "color": "--aviso"}, {"x": 478, "y": 365, "texto": "× (n + 1)", "peso": 700, "color": "--aviso"}, {"x": 452, "y": 455, "texto": "× n", "peso": 700, "color": "--aviso"}, {"x": 752, "y": 475, "texto": "× 1", "peso": 700, "color": "--aviso"}]}\n'
             "```\n"
-            "Algoritmo Sumar\n"
-            "    suma <- 0\n"
-            "    Para i <- 0 Hasta n - 1 Hacer\n"
-            "        suma <- suma + v[i]          // esta linea: ¿cuantas veces?\n"
-            "    FinPara\n"
-            "FinAlgoritmo\n"
-            "```\n"
             "\n"
-            "El bucle da una vuelta por elemento, asi que la linea se ejecuta **`n` veces**. Con 10 elementos, 10 veces. Con 1.000, mil. Crece **igual de rapido que los datos**: si doblas `n`, doblas el trabajo.\n"
+            "Lo de fuera del bucle se ejecuta una vez. El proceso del bucle, `n` veces. Y el rombo,\n"
+            "**`n + 1`** veces: pregunta una vez por cada vuelta y una más, la que responde No y deja\n"
+            "salir. Contado así, el total crece igual de rápido que los datos: si doblas `n`, doblas el\n"
+            "trabajo.\n"
             "\n"
-            "## Contar un bucle dentro de otro\n"
+            "**Práctica 1 · Cuantas veces se ejecuta.** Contar las ejecuciones de la linea de un bucle simple.\n"
+            "\n"
+            "**Práctica 2 · La tabla del bucle simple.** Contar operaciones para varios tamaños.\n"
+            "\n"
+            "**Práctica 3 · Cuántas veces pregunta el rombo.** Contar las evaluaciones de la condición de un bucle.\n"
+            "\n"
+            "## Bucles seguidos suman, bucles anidados multiplican\n"
+            "\n"
+            "- Dos bucles **uno después del otro**, de `n` vueltas cada uno: `n + n = 2n` operaciones.\n"
+            "- Un bucle **dentro de otro**, de `n` vueltas cada uno: por cada vuelta de fuera, el de\n"
+            "  dentro da `n`: `n × n = n²`.\n"
+            "\n"
+            "Y si el de dentro empieza donde va el de fuera, como al comparar cada pareja una sola vez,\n"
+            "son `(n - 1) + (n - 2) + … + 1 = n(n - 1)/2`, la suma de la lección «Resolver problemas antes de escribir»:\n"
             "\n"
             "```\n"
             "Algoritmo Parejas\n"
-            "    Para i <- 0 Hasta n - 1 Hacer\n"
-            "        Para j <- 0 Hasta n - 1 Hacer\n"
-            "            Escribir v[i], v[j]      // esta linea: ¿cuantas veces?\n"
+            "    Leer n\n"
+            "    c <- 0\n"
+            "    Para i <- 0 Hasta n - 2 Hacer\n"
+            "        Para j <- i + 1 Hasta n - 1 Hacer\n"
+            "            c <- c + 1                   // una vez por cada pareja i < j\n"
             "        FinPara\n"
             "    FinPara\n"
+            "    Escribir c\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "Por **cada** vuelta del bucle de fuera, el de dentro da `n` vueltas enteras. Como el de fuera da `n`, la linea se ejecuta `n * n` veces, o sea **`n²`**.\n"
-            "\n"
-            "Aqui doblar los datos **cuadruplica** el trabajo, y esa diferencia es la unica que importa de verdad:\n"
-            "\n"
-            "| `n` | bucle simple (`n`) | bucle anidado (`n²`) |\n"
+            "| `n` | un bucle (`n`) | anidado (`n²`) |\n"
             "|---|---|---|\n"
-            "| 5 | 5 | 25 |\n"
             "| 10 | 10 | 100 |\n"
-            "| 100 | 100 | 10.000 |\n"
-            "| 1.000 | 1.000 | 1.000.000 |\n"
+            "| 100 | 100 | 10 000 |\n"
+            "| 1000 | 1000 | 1 000 000 |\n"
             "\n"
-            "Con 1.000 datos, uno hace mil operaciones y el otro un millon. Si cada una costara un milisegundo, serian un segundo frente a **casi diecisiete minutos**. Ningun ordenador mas rapido arregla esa diferencia: solo la mueve un poco mas lejos.\n"
+            "Con 1000 datos, uno hace mil operaciones y el otro un millón. Si cada una costara un\n"
+            "milisegundo, serían un segundo frente a casi diecisiete minutos. Un computador más rápido\n"
+            "no arregla esa diferencia: solo la corre un poco más lejos.\n"
             "\n"
-            "Los ordenamientos de la leccion 9 tambien son un bucle dentro de otro: la burbuja hace `(n - 1)²` comparaciones y la seleccion `n(n - 1) / 2`. No son exactamente `n²`, pero crecen igual: al doblar `n`, el trabajo se multiplica aproximadamente por cuatro. Por eso no se usan con datos grandes.\n"
+            "**Práctica 4 · Simple contra anidado.** Comparar como crecen los dos.\n"
             "\n"
-            "## El mejor y el peor caso\n"
+            "**Práctica 5 · Doblar los datos en un bucle anidado.** Que le pasa al trabajo cuando n se dobla.\n"
             "\n"
-            "Un mismo algoritmo puede hacer mucho o poco trabajo con el mismo `n`, segun **que datos le toquen**. La busqueda lineal de la leccion 8 es el ejemplo perfecto:\n"
+            "**Práctica 6 · Contar las comparaciones de la burbuja.** Cuantas comparaciones hace el ordenamiento de «Algoritmos clásicos».\n"
+            "\n"
+            "**Práctica 7 · Cada pareja una vez.** Contar un bucle triangular.\n"
+            "\n"
+            "## El bucle que divide entre 2\n"
+            "\n"
+            "Hay bucles que no avanzan de uno en uno sino que **reducen el problema a la mitad** en\n"
+            "cada vuelta. Este cuenta cuántas veces se puede dividir `n` entre 2 hasta llegar a 0:\n"
             "\n"
             "```\n"
-            "Algoritmo Buscar\n"
-            "    i <- 0\n"
-            "    posicion <- -1\n"
-            "    Mientras i <= n - 1 Y posicion = -1 Hacer\n"
-            "        Si v[i] = buscado Entonces   // esta comparacion: ¿cuantas veces?\n"
-            "            posicion <- i\n"
-            "        FinSi\n"
-            "        i <- i + 1\n"
+            "Algoritmo Mitades\n"
+            "    Leer n                           // entero mayor que 0\n"
+            "    vueltas <- 0\n"
+            "    Mientras n > 0 Hacer\n"
+            "        n <- n DIV 2\n"
+            "        vueltas <- vueltas + 1\n"
             "    FinMientras\n"
+            "    Escribir vueltas\n"
             "FinAlgoritmo\n"
             "```\n"
             "\n"
-            "- **Mejor caso**: esta en la primera posicion. **1** comparacion.\n"
-            "- **Peor caso**: esta en la ultima, o no esta. **`n`** comparaciones.\n"
+            "Con `n = 13`: 13, 6, 3, 1, 0, cuatro vueltas, que son justo las cifras de 13 en base 2\n"
+            "(1101), como en la lección de números. En general son `⌊log₂ n⌋ + 1` vueltas: para\n"
+            "`n = 1000` son solo 10, y para un millón, 20. Crecer como el **logaritmo** es crecer\n"
+            "muchísimo más despacio que `n`; es lo que hace tan rápida a la búsqueda binaria de la\n"
+            "próxima lección.\n"
             "\n"
-            'Se habla casi siempre del **peor caso**, porque es el unico que da una garantia: "nunca tardara mas de esto". El mejor caso es una anecdota, y ademas suele ser suerte.\n'
+            "**Práctica 8 · Cuántas mitades.** Contar las vueltas de un bucle que divide entre 2.\n"
             "\n"
-            "## Que hacer con esto\n"
+            "## Mejor caso, peor caso y caso promedio\n"
             "\n"
-            "Tres decisiones practicas que salen de contar:\n"
+            "Un mismo algoritmo puede hacer mucho o poco trabajo con el mismo `n`, según **qué datos\n"
+            "le toquen**. En la búsqueda lineal:\n"
             "\n"
-            "- **Salir en cuanto puedas.** El `Y posicion = -1` del buscar corta el bucle al encontrar. No cambia el peor caso, pero se nota todos los dias.\n"
-            "- **Saca del bucle lo que no depende de la vuelta.** Un calculo que no usa `i` puesto dentro del bucle se repite `n` veces para nada.\n"
-            "- **Sospecha de un bucle dentro de otro.** No siempre se puede evitar, pero es donde hay que mirar primero cuando algo va lento.\n"
+            "- **Mejor caso:** el dato está en la primera posición: **1** comparación.\n"
+            "- **Peor caso:** está en la última o no está: **`n`** comparaciones.\n"
+            "- **Caso promedio:** si el dato está y cada posición es igual de probable, se hacen en\n"
+            "  promedio `(1 + 2 + … + n)/n = (n + 1)/2` comparaciones.\n"
+            "\n"
+            "Se habla casi siempre del **peor caso**, porque es una garantía: «nunca tardará más de\n"
+            "esto». El mejor caso suele ser suerte.\n"
+            "\n"
+            "**Práctica 9 · Mejor caso y peor caso.** El mismo algoritmo con datos distintos.\n"
+            "\n"
+            "## Cómo crecen las funciones\n"
+            "\n"
+            "Cuando `n` crece, lo que manda es la **forma** de la cuenta, no las constantes: `3n + 5`\n"
+            "y `n` crecen igual (si `n` se dobla, se doblan), mientras que `n²` crece mucho más. Las\n"
+            "formas más comunes, de la más lenta a la más rápida:\n"
+            "\n"
+            "| `n` | `⌈log₂ n⌉` | `n²` | `n³` | `2ⁿ` |\n"
+            "|---|---|---|---|---|\n"
+            "| 10 | 4 | 100 | 1000 | 1 024 |\n"
+            "| 20 | 5 | 400 | 8000 | 1 048 576 |\n"
+            "| 30 | 5 | 900 | 27000 | 1 073 741 824 |\n"
+            "| 40 | 6 | 1600 | 64000 | 1 099 511 627 776 |\n"
+            "\n"
+            "Con `n = 40`, un algoritmo `2ⁿ` hace más de un billón de operaciones: a un millón por\n"
+            "segundo, unos trece días. Uno `n³` hace 64 000, una fracción de segundo. La próxima\n"
+            "lección da a esto un lenguaje preciso: la notación O.\n"
+            "\n"
+            "**Práctica 10 · Cuál crece más rápido.** Comparar funciones de crecimiento.\n"
+            "\n"
+            "## Qué hacer con esto\n"
+            "\n"
+            "- **Salir en cuanto puedas.** Cortar un bucle al encontrar no cambia el peor caso, pero se\n"
+            "  nota todos los días.\n"
+            "- **Sacar del bucle lo que no depende de la vuelta.** Un cálculo que no usa `i` dentro del\n"
+            "  bucle se repite `n` veces sin necesidad.\n"
+            "- **Sospechar de un bucle dentro de otro.** Es donde hay que mirar primero cuando algo va\n"
+            "  lento.\n"
             "\n"
             "## Errores comunes\n"
             "\n"
-            "- **Medir con un reloj y sacar conclusiones.** Con 10 datos todo es rapido. Lo que hay que saber es como crece, y eso se cuenta.\n"
-            "- **Contar las vueltas del bucle de fuera en uno anidado.** Son `n` vueltas de fuera, pero `n * n` ejecuciones de lo de dentro.\n"
-            "- **Fijarse en el mejor caso.** Es el que no da ninguna garantia. Mira el peor.\n"
-            "- **Creer que un ordenador mas rapido arregla un `n²`.** Con 1.000 datos son un millon de operaciones; el doble de velocidad te deja en medio millon, y con 2.000 datos vuelves a cuatro millones.\n"
-            "- **Optimizar sin contar.** Antes de reescribir nada, cuenta cuantas veces se ejecuta la linea sospechosa. Muchas veces no es la que parecia.\n"
+            "- **Medir con un reloj y sacar conclusiones.** Lo que importa es cómo crece.\n"
+            "- **Contar solo las vueltas de fuera en un bucle anidado.** Son `n × n` ejecuciones.\n"
+            "- **Olvidar la última evaluación de la condición.** El rombo se evalúa `n + 1` veces.\n"
+            "- **Fijarse en el mejor caso.** No da garantías.\n"
+            "- **Creer que un computador más rápido arregla un `n²` o un `2ⁿ`.**\n"
             "\n"
             "## Resumen\n"
             "\n"
-            "- **No se cronometra, se cuenta**: cuantas veces se ejecuta la operacion que se repite, en funcion de `n`.\n"
-            "- **Un bucle simple** hace `n` operaciones; **doblar los datos dobla el trabajo**.\n"
-            "- **Un bucle dentro de otro** hace `n²`; **doblar los datos lo cuadruplica**.\n"
-            "- Los ordenamientos de la leccion 9 crecen como `n²` (`(n - 1)²` y `n(n - 1) / 2` comparaciones): por eso no se usan con datos grandes.\n"
-            "- **Mejor y peor caso**: en la busqueda lineal, 1 y `n`. Se decide mirando el **peor**.\n"
-            "- Salir antes, sacar del bucle lo que no depende de la vuelta, y desconfiar de los bucles anidados.\n"
+            "- **Se cuenta, no se cronometra:** cuántas veces se ejecuta la operación que se repite,\n"
+            "  en función de `n`.\n"
+            "- **Seguidos suman, anidados multiplican;** un bucle triangular hace `n(n - 1)/2`.\n"
+            "- **Dividir entre 2 en cada vuelta:** `⌊log₂ n⌋ + 1` vueltas.\n"
+            "- **Mejor, peor y promedio:** en la búsqueda lineal, `1`, `n` y `(n + 1)/2`. Se decide\n"
+            "  mirando el peor.\n"
+            "- **Lo que manda es la forma:** `log n` < `n` < `n²` < `n³` < `2ⁿ`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python se cuenta igual, con una variable que suma 1. `bit_length` da el número de\n"
+            "cifras en base 2, que es `⌊log₂ n⌋ + 1`:\n"
+            "\n"
+            "```python\n"
+            "def contar_parejas(n):\n"
+            "    c = 0\n"
+            "    for i in range(n):\n"
+            "        for j in range(i + 1, n):\n"
+            "            c += 1\n"
+            "    return c\n"
+            "\n"
+            "print([contar_parejas(n) for n in (5, 8, 100)])\n"
+            "print([n.bit_length() for n in (13, 1000, 10**6)])\n"
+            "```\n"
+            "\n"
+            "Escribe `[10, 28, 4950]` y `[4, 10, 20]`.\n"
         ),
         difficulty="beginner",
         category="algoritmos",
-        order=-1,
+        order=-20,
         track="track-0",
-        estimated_duration=35,
-        prerequisites_titles=[
-            "Fundamentos · Algoritmos clásicos",
-        ],
+        estimated_duration=50,
+        prerequisites_titles=["Fundamentos · Algoritmos clásicos"],
         exercises=[
             ExerciseTemplate(
                 title="Cuantas veces se ejecuta",
                 description="Contar las ejecuciones de la linea de un bucle simple.",
-                instructions=(
-                    "Con `n` valiendo 6, ¿cuantas veces se ejecuta la linea marcada?"
-                ),
+                instructions="Con `n` valiendo 6, ¿cuantas veces se ejecuta la linea marcada?",
                 starter_code="",
                 difficulty="easy",
                 points=10,
@@ -3132,32 +9828,6 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "correcta": 1,
                     "motivo": "Correcto: una vuelta por elemento, de la posicion 0 a la n-1.",
                     "pista": "Cuenta los valores que toma i: de 0 a n-1. ¿Cuantos son?",
-                },
-            ),
-            ExerciseTemplate(
-                title="Doblar los datos en un bucle anidado",
-                description="Que le pasa al trabajo cuando n se dobla.",
-                instructions=(
-                    "Este algoritmo hace `n²` operaciones. Si pasas de 100 a 200 datos, ¿cuanto trabajo hace?"
-                ),
-                starter_code="",
-                difficulty="easy",
-                points=10,
-                exercise_type="mcq",
-                spec={
-                    "pseudocodigo": "Para i <- 0 Hasta n - 1 Hacer\n    Para j <- 0 Hasta n - 1 Hacer\n        Escribir v[i], v[j]\n    FinPara\nFinPara",
-                    "pregunta": "Al doblar n de 100 a 200, el trabajo...",
-                    "opciones": [
-                        "se queda igual",
-                        "se dobla: pasa de 10.000 a 20.000",
-                        "se cuadruplica: pasa de 10.000 a 40.000",
-                        "se multiplica por 100",
-                    ],
-                },
-                answer_key={
-                    "correcta": 2,
-                    "motivo": "Eso es: 100² = 10.000 y 200² = 40.000. Doblar n cuadruplica n².",
-                    "pista": "Calcula 100 * 100 y 200 * 200 y compara.",
                 },
             ),
             ExerciseTemplate(
@@ -3190,6 +9860,24 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                     "columnas": ["operaciones"],
                     "etiquetas_filas": ["n = 1", "n = 4", "n = 10", "n = 100"],
                     "celdas": [["1"], ["4"], ["10"], ["100"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Cuántas veces pregunta el rombo",
+                description="Contar las evaluaciones de la condición de un bucle.",
+                instructions="En el diagrama de la suma, con un arreglo de 5 elementos, ¿cuántas veces se evalúa el rombo `¿i <= Longitud(v) - 1?`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "Con 5 elementos, ¿cuántas veces se evalúa el rombo?",
+                    "opciones": ["5 veces", "6 veces", "4 veces", "1 vez"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: 5 respuestas Sí, una por vuelta, y una respuesta No para salir.",
+                    "pista": "Cuenta también la pregunta que deja salir del bucle.",
                 },
             ),
             ExerciseTemplate(
@@ -3227,6 +9915,106 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
+                title="Doblar los datos en un bucle anidado",
+                description="Que le pasa al trabajo cuando n se dobla.",
+                instructions="Este algoritmo hace `n²` operaciones. Si pasas de 100 a 200 datos, ¿cuanto trabajo hace?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pseudocodigo": "Para i <- 0 Hasta n - 1 Hacer\n    Para j <- 0 Hasta n - 1 Hacer\n        Escribir v[i], v[j]\n    FinPara\nFinPara",
+                    "pregunta": "Al doblar n de 100 a 200, el trabajo...",
+                    "opciones": [
+                        "se queda igual",
+                        "se dobla: pasa de 10.000 a 20.000",
+                        "se cuadruplica: pasa de 10.000 a 40.000",
+                        "se multiplica por 100",
+                    ],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Eso es: 100² = 10.000 y 200² = 40.000. Doblar n cuadruplica n².",
+                    "pista": "Calcula 100 * 100 y 200 * 200 y compara.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Contar las comparaciones de la burbuja",
+                description="Cuantas comparaciones hace el ordenamiento de «Algoritmos clásicos».",
+                instructions=(
+                    "La burbuja de «Algoritmos clásicos» hace `Longitud(v) - 1` pasadas, y en cada pasada `Longitud(v) - 1` comparaciones.\n"
+                    "\n"
+                    "Completa la tabla con el total de comparaciones para cada tamaño, y con las que haria un algoritmo de **un solo bucle** sobre los mismos datos.\n"
+                    "\n"
+                    "```\n"
+                    "Para pasada <- 1 Hasta Longitud(v) - 1 Hacer\n"
+                    "    Para j <- 0 Hasta Longitud(v) - 2 Hacer\n"
+                    "        Si v[j] > v[j + 1] Entonces ...\n"
+                    "    FinPara\n"
+                    "FinPara\n"
+                    "```"
+                ),
+                starter_code="",
+                difficulty="hard",
+                points=25,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["burbuja", "un solo bucle"],
+                    "filas": [
+                        {"etiqueta": "n = 4", "fijas": ["9", "4"]},
+                        {"etiqueta": "n = 5"},
+                        {"etiqueta": "n = 10"},
+                        {"etiqueta": "n = 100"},
+                    ],
+                    "ayuda": "Con n = 4 son 3 pasadas x 3 comparaciones = 9. Escribe los numeros sin puntos.",
+                },
+                answer_key={
+                    "columnas": ["burbuja", "un solo bucle"],
+                    "etiquetas_filas": ["n = 4", "n = 5", "n = 10", "n = 100"],
+                    "celdas": [["9", "4"], ["16", "5"], ["81", "10"], ["9801", "100"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Cada pareja una vez",
+                description="Contar un bucle triangular.",
+                instructions="Sigue `Parejas` con `n = 8` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Parejas\n    Leer n\n    c <- 0\n    Para i <- 0 Hasta n - 2 Hacer\n        Para j <- i + 1 Hasta n - 1 Hacer\n            c <- c + 1                   // una vez por cada pareja i < j\n        FinPara\n    FinPara\n    Escribir c\nFinAlgoritmo",
+                    "entradas": [8],
+                    "ayuda": "7 + 6 + 5 + … + 1.",
+                },
+                answer_key={"salida": "28"},
+            ),
+            ExerciseTemplate(
+                title="Cuántas mitades",
+                description="Contar las vueltas de un bucle que divide entre 2.",
+                instructions="Completa la tabla con lo que escribe `Mitades` para cada `n`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Mitades\n    Leer n                           // entero mayor que 0\n    vueltas <- 0\n    Mientras n > 0 Hacer\n        n <- n DIV 2\n        vueltas <- vueltas + 1\n    FinMientras\n    Escribir vueltas\nFinAlgoritmo",
+                    "columnas": ["vueltas"],
+                    "filas": [
+                        {"etiqueta": "n = 1", "fijas": ["1"]},
+                        {"etiqueta": "n = 8"},
+                        {"etiqueta": "n = 10"},
+                        {"etiqueta": "n = 1000"},
+                    ],
+                    "ayuda": "Cuenta las cifras de n en base 2.",
+                },
+                answer_key={
+                    "columnas": ["vueltas"],
+                    "etiquetas_filas": ["n = 1", "n = 8", "n = 10", "n = 1000"],
+                    "celdas": [["1"], ["4"], ["4"], ["10"]],
+                },
+            ),
+            ExerciseTemplate(
                 title="Mejor caso y peor caso",
                 description="El mismo algoritmo con datos distintos.",
                 instructions=(
@@ -3260,40 +10048,6151 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                 },
             ),
             ExerciseTemplate(
-                title="Contar las comparaciones de la burbuja",
-                description="Cuantas comparaciones hace el ordenamiento de la leccion 9.",
+                title="Cuál crece más rápido",
+                description="Comparar funciones de crecimiento.",
+                instructions="Con `n = 30`, ¿cuál de estos algoritmos hace **más** operaciones?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "Con n = 30, ¿cuál hace más operaciones?",
+                    "opciones": ["n³", "2ⁿ", "100 · n²", "n · log₂ n"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: 2³⁰ es más de mil millones; n³ = 27 000 y 100 · n² = 90 000.",
+                    "pista": "Calcula 2³⁰: es 1024 × 1024 × 1024.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Búsqueda binaria y notación O",
+        description=(
+            "Buscar descartando la mitad en cada paso, por qué siempre acierta y la notación O para comparar cómo crecen los algoritmos."
+        ),
+        content=(
+            "## Por qué buscar mejor\n"
+            "\n"
+            "En la lección de arreglos buscaste un dato recorriendo el arreglo de principio a fin: la\n"
+            "**búsqueda lineal**. Funciona con cualquier arreglo, pero en el peor caso (el dato\n"
+            "está al final o no está) compara con **todos** los elementos. Con un millón de\n"
+            "datos, un millón de comparaciones.\n"
+            "\n"
+            "Piensa en cómo buscas una palabra en un diccionario de papel. No lees página por\n"
+            "página: abres por la mitad, miras si la palabra va antes o después y descartas la\n"
+            "mitad que no sirve. Repites con la mitad que queda. En pocas aperturas llegas.\n"
+            "\n"
+            "Eso funciona por una sola razón: **el diccionario está ordenado**. Esta lección\n"
+            "convierte esa idea en un algoritmo, demuestra que siempre da la respuesta correcta\n"
+            "y cuenta cuántas comparaciones hace. Esa cuenta te lleva a una función nueva, el\n"
+            "**logaritmo**, y a la forma en que se comparan algoritmos: la **notación O**.\n"
+            "\n"
+            "**Práctica 1 · El peor caso de la búsqueda lineal.** Contar comparaciones cuando el dato no está.\n"
+            "\n"
+            "## La idea: descartar la mitad\n"
+            "\n"
+            "Toma el arreglo ordenado `[3, 8, 12, 17, 21, 30, 42]` y busca el 30.\n"
+            "\n"
+            "1. Miras el elemento del centro, posición 3: vale 17. Como 17 es **menor** que 30 y\n"
+            "   el arreglo está ordenado, todo lo que está a la izquierda del 17, y el propio 17,\n"
+            "   es menor que 30. Lo descartas: el 30, si está, está entre las posiciones 4 y 6.\n"
+            "2. Miras el centro de lo que queda, posición 5: vale 30. Lo encontraste.\n"
+            "\n"
+            "Dos comparaciones en vez de seis. La condición para poder hacerlo es una\n"
+            "**precondición**: algo que tiene que ser cierto **antes** de ejecutar el algoritmo.\n"
+            "Aquí la precondición es que el arreglo esté **ordenado de menor a mayor**. Si no lo\n"
+            "está, el algoritmo puede descartar justo la mitad donde estaba el dato y contestar\n"
+            "que no está, aunque sí esté.\n"
+            "\n"
+            "Los elementos repetidos no rompen la precondición: `[1, 4, 4, 7]` está ordenado.\n"
+            "Lo que se pide es que cada elemento sea menor **o igual** que el siguiente.\n"
+            "\n"
+            "**Práctica 2 · La precondición.** Reconocer cuándo se puede usar la búsqueda binaria.\n"
+            "\n"
+            "## El algoritmo, línea a línea\n"
+            "\n"
+            "El algoritmo guarda los límites del tramo donde todavía puede estar el dato:\n"
+            "`izq` (primera posición del tramo) y `der` (última). Al principio el tramo es el\n"
+            "arreglo entero.\n"
+            "\n"
+            "La posición del medio se calcula con **`DIV`**, el cociente entero de la lección de variables:\n"
+            "`(0 + 5) DIV 2` vale 2, mientras que `(0 + 5) / 2` vale 2.5, que no es una posición.\n"
+            "\n"
+            "```\n"
+            "Algoritmo BusquedaBinaria\n"
+            "    v <- [3, 8, 12, 17, 21, 30, 42]\n"
+            "    buscado <- 30\n"
+            "    izq <- 0\n"
+            "    der <- Longitud(v) - 1\n"
+            "    posicion <- -1\n"
+            "    Mientras izq <= der Y posicion = -1 Hacer\n"
+            "        medio <- (izq + der) DIV 2\n"
+            "        Si v[medio] = buscado Entonces\n"
+            "            posicion <- medio\n"
+            "        SiNo\n"
+            "            Si v[medio] < buscado Entonces\n"
+            "                izq <- medio + 1\n"
+            "            SiNo\n"
+            "                der <- medio - 1\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir posicion\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La traza con `buscado <- 30`, anotando el estado al terminar cada vuelta:\n"
+            "\n"
+            "| Momento | izq | der | medio | posicion |\n"
+            "|---|---|---|---|---|\n"
+            "| Antes del bucle | 0 | 6 | - | -1 |\n"
+            "| Fin de la vuelta 1 | 4 | 6 | 3 | -1 |\n"
+            "| Fin de la vuelta 2 | 4 | 6 | 5 | 5 |\n"
+            "\n"
+            "Fíjate en tres cosas. `medio` no existe antes del bucle, por eso lleva `-`. El\n"
+            "`Mientras` tiene **dos** motivos para parar: encontrar el dato (`posicion` deja de\n"
+            "valer -1) o quedarse sin tramo (`izq` pasa a ser mayor que `der`). Y cada vuelta mira **un**\n"
+            "elemento, `v[medio]`, y descarta como mínimo la mitad de lo que quedaba.\n"
+            "\n"
+            "En diagrama, el bucle tiene un rombo con la condición compuesta y, dentro, dos rombos\n"
+            "encadenados que deciden si se encontró el dato, si hay que buscar a la derecha o a la\n"
+            "izquierda:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "busqueda_binaria", "ancho": 820, "alto": 1000, "titulo": "Diagrama de flujo: búsqueda binaria", "descripcion": "Inicio. Leer v y buscado; v está ordenado de menor a mayor. Proceso: izq toma 0, der toma Longitud de v menos 1, posicion toma menos 1. Decisión del bucle: ¿izq es menor o igual que der y posicion es igual a menos 1? Si es no, se sale del bucle: Escribir posicion y Fin. Si es sí: medio toma (izq + der) DIV 2. Decisión: ¿v en la posición medio es igual a buscado? Si es sí, posicion toma medio. Si es no, otra decisión: ¿v en la posición medio es menor que buscado? Si es sí, izq toma medio + 1. Si es no, der toma medio - 1. Después de cualquiera de los tres procesos, el flujo vuelve a la decisión del bucle.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v, buscado", "x": 300, "y": 115}, "init": {"forma": "proceso", "texto": "izq <- 0\\nder <- Longitud(v) - 1\\nposicion <- -1", "x": 300, "y": 205, "w": 240}, "cond": {"forma": "decision", "texto": "¿izq <= der Y\\nposicion = -1?", "x": 300, "y": 340, "w": 250, "h": 104}, "medio": {"forma": "proceso", "texto": "medio <- (izq + der) DIV 2", "x": 300, "y": 460, "w": 250}, "d1": {"forma": "decision", "texto": "¿v[medio] = buscado?", "x": 300, "y": 570, "w": 250}, "p1": {"forma": "proceso", "texto": "posicion <- medio", "x": 580, "y": 570, "w": 190}, "d2": {"forma": "decision", "texto": "¿v[medio] < buscado?", "x": 300, "y": 700, "w": 250}, "p2": {"forma": "proceso", "texto": "izq <- medio + 1", "x": 580, "y": 700, "w": 190}, "p3": {"forma": "proceso", "texto": "der <- medio - 1", "x": 300, "y": 820, "w": 190}, "esc": {"forma": "salida", "texto": "Escribir posicion", "x": 105, "y": 880, "w": 170}, "fin": {"forma": "fin", "texto": "Fin", "x": 105, "y": 960}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "cond"}, {"de": "cond", "a": "medio", "etiqueta": "Sí", "pos_etiqueta": [310, 410]}, {"de": "cond", "a": "esc", "sale": "izq", "puntos": [[105, 340]], "etiqueta": "No", "pos_etiqueta": [140, 330]}, {"de": "medio", "a": "d1"}, {"de": "d1", "a": "p1", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [432, 560]}, {"de": "d1", "a": "d2", "etiqueta": "No", "pos_etiqueta": [310, 638]}, {"de": "d2", "a": "p2", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [432, 690]}, {"de": "d2", "a": "p3", "etiqueta": "No", "pos_etiqueta": [310, 768]}, {"de": "p1", "a": "cond", "sale": "der", "puntos": [[760, 570]], "llega": [760, 570], "sin_flecha": true}, {"de": "p2", "a": "cond", "sale": "der", "puntos": [[760, 700]], "llega": [760, 700], "sin_flecha": true}, {"de": "p3", "a": "cond", "sale": "abajo", "puntos": [[300, 900], [760, 900], [760, 270]], "llega": [304, 270]}, {"de": "esc", "a": "fin"}], "uniones": [[760, 570], [760, 700], [300, 270]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 3 · Traza de una búsqueda que encuentra.** Seguir izq, der y medio vuelta a vuelta.\n"
+            "\n"
+            "**Práctica 4 · Sigue el diagrama de la búsqueda binaria.** Recorrer el diagrama de la búsqueda binaria.\n"
+            "\n"
+            "## Cuando el dato no está\n"
+            "\n"
+            "Si el dato no está, el tramo se va achicando hasta quedar **vacío**: `izq` termina\n"
+            "mayor que `der`. En ese momento la condición `izq <= der` es Falso, el bucle termina\n"
+            'y `posicion` sigue valiendo -1, que es la forma de decir "no está".\n'
+            "\n"
+            "Con `buscado <- 25`:\n"
+            "\n"
+            "| Momento | izq | der | medio | posicion |\n"
+            "|---|---|---|---|---|\n"
+            "| Antes del bucle | 0 | 6 | - | -1 |\n"
+            "| Fin de la vuelta 1 | 4 | 6 | 3 | -1 |\n"
+            "| Fin de la vuelta 2 | 4 | 4 | 5 | -1 |\n"
+            "| Fin de la vuelta 3 | 5 | 4 | 4 | -1 |\n"
+            "\n"
+            "En la última fila `izq` vale 5 y `der` vale 4: no queda ninguna posición entre las\n"
+            "dos. El algoritmo escribe -1 después de mirar solo 3 elementos de 7.\n"
+            "\n"
+            "```\n"
+            "Algoritmo BusquedaBinaria\n"
+            "    v <- [3, 8, 12, 17, 21, 30, 42]\n"
+            "    buscado <- 25\n"
+            "    izq <- 0\n"
+            "    der <- Longitud(v) - 1\n"
+            "    posicion <- -1\n"
+            "    Mientras izq <= der Y posicion = -1 Hacer\n"
+            "        medio <- (izq + der) DIV 2\n"
+            "        Si v[medio] = buscado Entonces\n"
+            "            posicion <- medio\n"
+            "        SiNo\n"
+            "            Si v[medio] < buscado Entonces\n"
+            "                izq <- medio + 1\n"
+            "            SiNo\n"
+            "                der <- medio - 1\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir posicion\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Traza de una búsqueda que no encuentra.** Ver cómo se vacía el tramo.\n"
+            "\n"
+            "## Por qué siempre acierta: el invariante\n"
+            "\n"
+            "Probar con ejemplos convence, pero no demuestra. Para saber que el algoritmo acierta\n"
+            "**con cualquier arreglo ordenado y cualquier dato** se usa un **invariante**: una\n"
+            "afirmación que es cierta antes de la primera vuelta y que cada vuelta mantiene.\n"
+            "\n"
+            "El invariante de la búsqueda binaria es este:\n"
+            "\n"
+            "> Si `buscado` está en `v`, está en alguna posición entre `izq` y `der`.\n"
+            "\n"
+            "La demostración tiene tres partes.\n"
+            "\n"
+            "1. **Empieza cierto.** Antes del bucle, `izq` es 0 y `der` es la última posición: el\n"
+            "   tramo es el arreglo entero.\n"
+            "2. **Cada vuelta lo mantiene.** Si `v[medio] < buscado`, como el arreglo está\n"
+            "   ordenado, todas las posiciones de `izq` a `medio` guardan valores menores o\n"
+            "   iguales que `v[medio]`, y por tanto menores que `buscado`. Ahí no está, y\n"
+            "   `izq <- medio + 1` las descarta sin perder nada. El caso `v[medio] > buscado` es\n"
+            "   igual, por la derecha. Y si `v[medio] = buscado`, ya lo encontraste.\n"
+            "3. **El bucle termina.** El tramo tiene `der - izq + 1` posiciones. `medio` siempre\n"
+            "   está dentro del tramo y cada vuelta lo deja fuera, así que el tramo pierde al\n"
+            "   menos una posición por vuelta. Un número entero que baja en cada vuelta y no\n"
+            "   puede bajar de 0 llega a 0 en un número finito de pasos.\n"
+            "\n"
+            "Cuando el bucle termina sin encontrar, el tramo está vacío. Por el invariante, si\n"
+            "el dato estuviera en `v` estaría en ese tramo vacío, cosa imposible: así que no\n"
+            "está, y escribir -1 es correcto.\n"
+            "\n"
+            "Esta forma de razonar (empieza cierto, se mantiene, termina) sirve para demostrar\n"
+            "cualquier bucle, y es la que usan los textos clásicos de algoritmos.\n"
+            "\n"
+            "**Práctica 6 · Por qué se puede descartar.** El paso del invariante que usa la precondición.\n"
+            "\n"
+            "## Cuántas vueltas: el logaritmo\n"
+            "\n"
+            "Si el tramo tiene `m` posiciones, después de una vuelta sin encontrar le quedan como\n"
+            "mucho `m DIV 2`. Las dos mitades que pueden quedar tienen `(m - 1) DIV 2` y\n"
+            "`m DIV 2` posiciones, y la grande es la segunda. Así que en el peor caso el tramo\n"
+            "pasa por `n`, `n DIV 2`, `(n DIV 2) DIV 2`, ... hasta 0, y cada paso es una vuelta.\n"
+            "\n"
+            "¿Cuántas veces se puede dividir `n` entre 2 antes de llegar a 0? Eso lo responde el\n"
+            "**logaritmo en base 2**. Por definición, `log₂ n = k` quiere decir `2ᵏ = n`: por\n"
+            "ejemplo, `log₂ 8 = 3` porque `2³ = 8`, y `log₂ 1024 = 10`. Cuando `n` no es una\n"
+            "potencia de 2, el logaritmo tiene decimales y se toma su parte entera, `⌊log₂ n⌋`.\n"
+            "\n"
+            "El número de vueltas de la búsqueda binaria en el peor caso es exactamente\n"
+            "\n"
+            "> `⌊log₂ n⌋ + 1`\n"
+            "\n"
+            "| n | vueltas en el peor caso | búsqueda lineal |\n"
+            "|---|---|---|\n"
+            "| 7 | 3 | 7 |\n"
+            "| 15 | 4 | 15 |\n"
+            "| 1 000 | 10 | 1 000 |\n"
+            "| 1 000 000 | 20 | 1 000 000 |\n"
+            "\n"
+            "Duplicar `n` añade **una sola** vuelta. Con mil millones de datos bastan 30. Esa es\n"
+            "la diferencia entre recorrer y descartar.\n"
+            "\n"
+            "**Práctica 7 · Vueltas en el peor caso.** Aplicar ⌊log₂ n⌋ + 1.\n"
+            "\n"
+            "## Notación O: comparar cómo crecen\n"
+            "\n"
+            "En la lección anterior contaste operaciones exactas: la burbuja hace `(n - 1)²`\n"
+            "comparaciones y un recorrido hace `n`. Para comparar algoritmos interesa **cómo\n"
+            "crece** esa cuenta cuando `n` crece, sin fijarse en constantes. Eso lo dice la\n"
+            "**notación O**.\n"
+            "\n"
+            "**Definición.** Sean `f` y `g` funciones de `n` con valores no negativos. Se dice que\n"
+            "`f(n)` es `O(g(n))` si existen dos números, `c > 0` y `n₀`, tales que\n"
+            "\n"
+            "> `f(n) ≤ c · g(n)` para todo `n ≥ n₀`.\n"
+            "\n"
+            'Se lee "`f` crece como mucho como `g`, salvo un factor constante". Para demostrarlo\n'
+            "basta con encontrar una pareja `(c, n₀)` que funcione.\n"
+            "\n"
+            "- `3n + 5` es `O(n)`: con `c = 4` y `n₀ = 5`, porque `3n + 5 ≤ 4n` equivale a `5 ≤ n`.\n"
+            "- La burbuja, `(n - 1)²`, es `O(n²)`: con `c = 1` y `n₀ = 1`, porque `(n - 1)² ≤ n²`\n"
+            "  para `n ≥ 1`.\n"
+            "- La selección hace `n(n - 1) / 2` comparaciones, que es `O(n²)`: con `c = 1/2`.\n"
+            "- La búsqueda lineal es `O(n)` y la binaria es `O(log n)`.\n"
+            "\n"
+            "En `O(log n)` no se escribe la base porque cambiarla solo multiplica por una\n"
+            "constante: `log₂ n = log₁₀ n / log₁₀ 2`, y en la notación O las constantes no\n"
+            "cuentan.\n"
+            "\n"
+            "Una advertencia de rigor: O da una **cota superior**. Decir que un algoritmo es\n"
+            "`O(n²)` no dice que sea lento; un `O(n)` también es `O(n²)`. Cuando se habla del\n"
+            "costo de un algoritmo se da la cota más ajustada que se conoce.\n"
+            "\n"
+            "**Práctica 8 · Encontrar c y n₀.** Demostrar una cota con la definición.\n"
+            "\n"
+            "## Cuatro ritmos de crecimiento\n"
+            "\n"
+            "Casi todos los algoritmos de este camino caen en uno de estos cuatro ritmos. La\n"
+            "tabla da el valor de cada función para tres tamaños (logaritmos en base 2):\n"
+            "\n"
+            "| n | log₂ n | n | n · log₂ n | n² |\n"
+            "|---|---|---|---|---|\n"
+            "| 8 | 3 | 8 | 24 | 64 |\n"
+            "| 1 024 | 10 | 1 024 | 10 240 | 1 048 576 |\n"
+            "| 1 048 576 | 20 | 1 048 576 | 20 971 520 | 1 099 511 627 776 |\n"
+            "\n"
+            "- `log n`: buscar en un arreglo ordenado.\n"
+            "- `n`: recorrer una vez (sumar, contar, buscar sin orden).\n"
+            "- `n log n`: los buenos algoritmos de ordenamiento, que verás más adelante.\n"
+            "- `n²`: dos bucles anidados, como la burbuja y la selección.\n"
+            "\n"
+            "Con un millón de datos, `n²` supera el billón de operaciones (un billón es un\n"
+            "millón de millones). Esa fila explica por qué ordenar una vez y buscar muchas veces\n"
+            "con búsqueda binaria es mejor que buscar muchas veces con búsqueda lineal.\n"
+            "\n"
+            "**Práctica 9 · Completar la tabla de crecimiento.** Calcular log₂ n, n · log₂ n y n².\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usarla en un arreglo sin ordenar.** No da error: da una respuesta equivocada.\n"
+            "  Comprueba la precondición antes, o ordena primero.\n"
+            "- **`izq <- medio` en vez de `izq <- medio + 1`.** Cuando el tramo tiene dos\n"
+            "  posiciones, `medio` vale `izq` y el tramo deja de achicarse: el bucle no termina.\n"
+            "  Pasa lo mismo con `der <- medio`.\n"
+            "- **`der <- Longitud(v)`.** La última posición es `Longitud(v) - 1`. Con\n"
+            "  `Longitud(v)` el algoritmo puede pedir una posición que no existe.\n"
+            "- **`Mientras izq < der`.** Deja sin mirar el tramo de una sola posición. Con\n"
+            "  `[3, 8, 12, 17, 21, 30, 42]` y `buscado <- 42` el algoritmo escribe -1, aunque el\n"
+            "  42 está en la posición 6.\n"
+            "- **Calcular `medio` con `/`.** `(izq + der) / 2` puede dar 2.5, que no es una\n"
+            "  posición. Se usa `DIV`.\n"
+            "- **Leer O como un tiempo exacto.** `O(n²)` es una cota que dice cómo crece, no\n"
+            "  cuántos segundos tarda.\n"
+            "\n"
+            "```\n"
+            "Algoritmo BusquedaBinaria\n"
+            "    v <- [3, 8, 12, 17, 21, 30, 42]\n"
+            "    buscado <- 42\n"
+            "    izq <- 0\n"
+            "    der <- Longitud(v) - 1\n"
+            "    posicion <- -1\n"
+            "    Mientras izq < der Y posicion = -1 Hacer\n"
+            "        medio <- (izq + der) DIV 2\n"
+            "        Si v[medio] = buscado Entonces\n"
+            "            posicion <- medio\n"
+            "        SiNo\n"
+            "            Si v[medio] < buscado Entonces\n"
+            "                izq <- medio + 1\n"
+            "            SiNo\n"
+            "                der <- medio - 1\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir posicion\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 10 · El cambio que no deja terminar.** Encontrar por qué un bucle se queda dando vueltas.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Búsqueda binaria**: mira el centro del tramo y descarta la mitad que no puede\n"
+            "  tener el dato. Precondición: arreglo ordenado de menor a mayor.\n"
+            "- **`DIV`**: cociente entero; `medio <- (izq + der) DIV 2`.\n"
+            "- **Para cuando** encuentra el dato o cuando el tramo queda vacío (`izq > der`); en\n"
+            "  ese caso escribe -1.\n"
+            "- **Invariante**: si el dato está, está entre `izq` y `der`. Empieza cierto, cada\n"
+            "  vuelta lo mantiene y el bucle termina; por eso el algoritmo es correcto.\n"
+            "- **Vueltas en el peor caso**: `⌊log₂ n⌋ + 1`. Duplicar `n` añade una vuelta.\n"
+            "- **Notación O**: `f(n)` es `O(g(n))` si `f(n) ≤ c · g(n)` desde algún `n₀`. Lineal\n"
+            "  `O(n)`, binaria `O(log n)`, burbuja y selección `O(n²)`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-19,
+        track="track-0",
+        estimated_duration=65,
+        prerequisites_titles=["Fundamentos · Cuánto cuesta un algoritmo"],
+        exercises=[
+            ExerciseTemplate(
+                title="El peor caso de la búsqueda lineal",
+                description="Contar comparaciones cuando el dato no está.",
+                instructions="Un arreglo tiene 1 000 000 de elementos y el dato que buscas **no está**. ¿Cuántas veces compara la búsqueda lineal de «Arreglos y recorridos»?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas comparaciones hace en el peor caso?",
+                    "opciones": ["20", "1 000", "500 000", "1 000 000"],
+                },
+                answer_key={
+                    "correcta": 3,
+                    "motivo": "Correcto: si el dato no está, la búsqueda lineal tiene que mirar los n elementos para estar segura.",
+                    "pista": "Si no está, ¿puede parar antes de mirar el último?",
+                },
+            ),
+            ExerciseTemplate(
+                title="La precondición",
+                description="Reconocer cuándo se puede usar la búsqueda binaria.",
+                instructions="La búsqueda binaria de esta lección supone el arreglo ordenado **de menor a mayor**. ¿En cuál de estos arreglos se puede usar tal como está?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué arreglo cumple la precondición?",
+                    "opciones": [
+                        "[5, 2, 9, 1]",
+                        "[1, 4, 4, 7, 10]",
+                        "[9, 7, 5, 3]",
+                        "[3, 1, 2]",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: cada elemento es menor o igual que el siguiente; los repetidos no molestan.",
+                    "pista": "Recorre cada arreglo y pregunta: ¿cada número es menor o igual que el que sigue?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Traza de una búsqueda que encuentra",
+                description="Seguir izq, der y medio vuelta a vuelta.",
                 instructions=(
-                    "La burbuja de la leccion 9 hace `Longitud(v) - 1` pasadas, y en cada pasada `Longitud(v) - 1` comparaciones.\n"
+                    "Traza la búsqueda binaria sobre `[3, 8, 12, 17, 21, 30, 42]` con `buscado <- 12`. Anota el estado **al terminar** cada vuelta.\n"
                     "\n"
-                    "Completa la tabla con el total de comparaciones para cada tamaño, y con las que haria un algoritmo de **un solo bucle** sobre los mismos datos.\n"
+                    "Recuerda: `medio <- (izq + der) DIV 2` usa el cociente entero."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo BusquedaBinaria\n    v <- [3, 8, 12, 17, 21, 30, 42]\n    buscado <- 12\n    izq <- 0\n    der <- Longitud(v) - 1\n    posicion <- -1\n    Mientras izq <= der Y posicion = -1 Hacer\n        medio <- (izq + der) DIV 2\n        Si v[medio] = buscado Entonces\n            posicion <- medio\n        SiNo\n            Si v[medio] < buscado Entonces\n                izq <- medio + 1\n            SiNo\n                der <- medio - 1\n            FinSi\n        FinSi\n    FinMientras\n    Escribir posicion\nFinAlgoritmo",
+                    "columnas": ["izq", "der", "medio", "posicion"],
+                    "filas": [
+                        {"etiqueta": "Antes del bucle", "fijas": ["0", "6", "-", "-1"]},
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                    ],
+                    "ayuda": "En cada vuelta cambia izq o der, o se encuentra el dato; nunca las dos cosas.",
+                },
+                answer_key={
+                    "columnas": ["izq", "der", "medio", "posicion"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                    ],
+                    "celdas": [
+                        ["0", "6", "-", "-1"],
+                        ["0", "2", "3", "-1"],
+                        ["2", "2", "1", "-1"],
+                        ["2", "2", "2", "2"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Sigue el diagrama de la búsqueda binaria",
+                description="Recorrer el diagrama de la búsqueda binaria.",
+                instructions="Recorre el diagrama con `v = [2, 5, 9, 14, 20, 27]` y `buscado = 20`, y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "diagrama": {
+                        "id": "busqueda_binaria",
+                        "ancho": 820,
+                        "alto": 1000,
+                        "titulo": "Diagrama de flujo: búsqueda binaria",
+                        "descripcion": "Inicio. Leer v y buscado; v está ordenado de menor a mayor. Proceso: izq toma 0, der toma Longitud de v menos 1, posicion toma menos 1. Decisión del bucle: ¿izq es menor o igual que der y posicion es igual a menos 1? Si es no, se sale del bucle: Escribir posicion y Fin. Si es sí: medio toma (izq + der) DIV 2. Decisión: ¿v en la posición medio es igual a buscado? Si es sí, posicion toma medio. Si es no, otra decisión: ¿v en la posición medio es menor que buscado? Si es sí, izq toma medio + 1. Si es no, der toma medio - 1. Después de cualquiera de los tres procesos, el flujo vuelve a la decisión del bucle.",
+                        "nodos": {
+                            "ini": {
+                                "forma": "inicio",
+                                "texto": "Inicio",
+                                "x": 300,
+                                "y": 40,
+                            },
+                            "leer": {
+                                "forma": "entrada",
+                                "texto": "Leer v, buscado",
+                                "x": 300,
+                                "y": 115,
+                            },
+                            "init": {
+                                "forma": "proceso",
+                                "texto": "izq <- 0\nder <- Longitud(v) - 1\nposicion <- -1",
+                                "x": 300,
+                                "y": 205,
+                                "w": 240,
+                            },
+                            "cond": {
+                                "forma": "decision",
+                                "texto": "¿izq <= der Y\nposicion = -1?",
+                                "x": 300,
+                                "y": 340,
+                                "w": 250,
+                                "h": 104,
+                            },
+                            "medio": {
+                                "forma": "proceso",
+                                "texto": "medio <- (izq + der) DIV 2",
+                                "x": 300,
+                                "y": 460,
+                                "w": 250,
+                            },
+                            "d1": {
+                                "forma": "decision",
+                                "texto": "¿v[medio] = buscado?",
+                                "x": 300,
+                                "y": 570,
+                                "w": 250,
+                            },
+                            "p1": {
+                                "forma": "proceso",
+                                "texto": "posicion <- medio",
+                                "x": 580,
+                                "y": 570,
+                                "w": 190,
+                            },
+                            "d2": {
+                                "forma": "decision",
+                                "texto": "¿v[medio] < buscado?",
+                                "x": 300,
+                                "y": 700,
+                                "w": 250,
+                            },
+                            "p2": {
+                                "forma": "proceso",
+                                "texto": "izq <- medio + 1",
+                                "x": 580,
+                                "y": 700,
+                                "w": 190,
+                            },
+                            "p3": {
+                                "forma": "proceso",
+                                "texto": "der <- medio - 1",
+                                "x": 300,
+                                "y": 820,
+                                "w": 190,
+                            },
+                            "esc": {
+                                "forma": "salida",
+                                "texto": "Escribir posicion",
+                                "x": 105,
+                                "y": 880,
+                                "w": 170,
+                            },
+                            "fin": {"forma": "fin", "texto": "Fin", "x": 105, "y": 960},
+                        },
+                        "aristas": [
+                            {"de": "ini", "a": "leer"},
+                            {"de": "leer", "a": "init"},
+                            {"de": "init", "a": "cond"},
+                            {
+                                "de": "cond",
+                                "a": "medio",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [310, 410],
+                            },
+                            {
+                                "de": "cond",
+                                "a": "esc",
+                                "sale": "izq",
+                                "puntos": [[105, 340]],
+                                "etiqueta": "No",
+                                "pos_etiqueta": [140, 330],
+                            },
+                            {"de": "medio", "a": "d1"},
+                            {
+                                "de": "d1",
+                                "a": "p1",
+                                "sale": "der",
+                                "entra": "izq",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [432, 560],
+                            },
+                            {
+                                "de": "d1",
+                                "a": "d2",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [310, 638],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p2",
+                                "sale": "der",
+                                "entra": "izq",
+                                "etiqueta": "Sí",
+                                "pos_etiqueta": [432, 690],
+                            },
+                            {
+                                "de": "d2",
+                                "a": "p3",
+                                "etiqueta": "No",
+                                "pos_etiqueta": [310, 768],
+                            },
+                            {
+                                "de": "p1",
+                                "a": "cond",
+                                "sale": "der",
+                                "puntos": [[760, 570]],
+                                "llega": [760, 570],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "p2",
+                                "a": "cond",
+                                "sale": "der",
+                                "puntos": [[760, 700]],
+                                "llega": [760, 700],
+                                "sin_flecha": True,
+                            },
+                            {
+                                "de": "p3",
+                                "a": "cond",
+                                "sale": "abajo",
+                                "puntos": [[300, 900], [760, 900], [760, 270]],
+                                "llega": [304, 270],
+                            },
+                            {"de": "esc", "a": "fin"},
+                        ],
+                        "uniones": [[760, 570], [760, 700], [300, 270]],
+                    },
+                    "valores": {"v": [2, 5, 9, 14, 20, 27], "buscado": 20},
+                    "ayuda": "Primer medio: (0 + 5) DIV 2 = 2.",
+                },
+                answer_key={"salida": "4"},
+            ),
+            ExerciseTemplate(
+                title="Traza de una búsqueda que no encuentra",
+                description="Ver cómo se vacía el tramo.",
+                instructions=(
+                    "Traza la búsqueda sobre `[3, 8, 12, 17, 21, 30, 42]` con `buscado <- 40`. La última columna es si la condición del `Mientras` sigue siendo cierta con esos valores.\n"
+                    "\n"
+                    "Escribe `Verdadero` o `Falso` en la última columna."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo BusquedaBinaria\n    v <- [3, 8, 12, 17, 21, 30, 42]\n    buscado <- 40\n    izq <- 0\n    der <- Longitud(v) - 1\n    posicion <- -1\n    Mientras izq <= der Y posicion = -1 Hacer\n        medio <- (izq + der) DIV 2\n        Si v[medio] = buscado Entonces\n            posicion <- medio\n        SiNo\n            Si v[medio] < buscado Entonces\n                izq <- medio + 1\n            SiNo\n                der <- medio - 1\n            FinSi\n        FinSi\n    FinMientras\n    Escribir posicion\nFinAlgoritmo",
+                    "columnas": ["izq", "der", "medio", "posicion", "sigue"],
+                    "filas": [
+                        {
+                            "etiqueta": "Antes del bucle",
+                            "fijas": ["0", "6", "-", "-1", "Verdadero"],
+                        },
+                        {"etiqueta": "Fin de la vuelta 1"},
+                        {"etiqueta": "Fin de la vuelta 2"},
+                        {"etiqueta": "Fin de la vuelta 3"},
+                    ],
+                    "ayuda": "El bucle sigue mientras izq <= der Y posicion = -1.",
+                },
+                answer_key={
+                    "columnas": ["izq", "der", "medio", "posicion", "sigue"],
+                    "etiquetas_filas": [
+                        "Antes del bucle",
+                        "Fin de la vuelta 1",
+                        "Fin de la vuelta 2",
+                        "Fin de la vuelta 3",
+                    ],
+                    "celdas": [
+                        ["0", "6", "-", "-1", "Verdadero"],
+                        ["4", "6", "3", "-1", "Verdadero"],
+                        ["6", "6", "5", "-1", "Verdadero"],
+                        ["6", "5", "6", "-1", "Falso"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Por qué se puede descartar",
+                description="El paso del invariante que usa la precondición.",
+                instructions="En una vuelta, `v[medio] < buscado`. El algoritmo hace `izq <- medio + 1` y descarta las posiciones de `izq` a `medio`. ¿Por qué no puede perder el dato?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Por qué es seguro descartar esas posiciones?",
+                    "opciones": [
+                        "Porque medio siempre está en el centro exacto del arreglo.",
+                        "Porque el arreglo está ordenado: esas posiciones guardan valores menores o iguales que v[medio], que ya es menor que buscado.",
+                        "Porque la búsqueda binaria solo funciona si el dato está.",
+                        "Porque izq nunca puede valer más que der.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Eso es: el orden garantiza que nada de esa parte puede ser igual a buscado.",
+                    "pista": "¿Qué propiedad del arreglo te dice algo sobre los valores a la izquierda de medio?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Vueltas en el peor caso",
+                description="Aplicar ⌊log₂ n⌋ + 1.",
+                instructions=(
+                    "Completa el número de vueltas que da la búsqueda binaria **en el peor caso** para cada tamaño `n`.\n"
+                    "\n"
+                    "Ayuda: 2⁶ = 64, 2⁷ = 128, 2⁹ = 512, 2¹⁰ = 1024."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["vueltas"],
+                    "filas": [
+                        {"etiqueta": "n = 1", "fijas": ["1"]},
+                        {"etiqueta": "n = 8"},
+                        {"etiqueta": "n = 100"},
+                        {"etiqueta": "n = 1000"},
+                    ],
+                    "ayuda": "Busca la potencia de 2 más grande que no pasa de n; su exponente más 1 son las vueltas.",
+                },
+                answer_key={
+                    "columnas": ["vueltas"],
+                    "etiquetas_filas": ["n = 1", "n = 8", "n = 100", "n = 1000"],
+                    "celdas": [["1"], ["4"], ["7"], ["10"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Encontrar c y n₀",
+                description="Demostrar una cota con la definición.",
+                instructions="Quieres demostrar que `2n + 10` es `O(n)`. ¿Qué pareja `(c, n₀)` sirve, es decir, cumple `2n + 10 ≤ c · n` para **todo** `n ≥ n₀`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué pareja demuestra que 2n + 10 es O(n)?",
+                    "opciones": [
+                        "c = 2, n₀ = 1",
+                        "c = 3, n₀ = 10",
+                        "c = 3, n₀ = 5",
+                        "c = 1, n₀ = 100",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: 2n + 10 ≤ 3n equivale a 10 ≤ n, que se cumple desde n = 10.",
+                    "pista": "Despeja n en la desigualdad 2n + 10 ≤ c · n para cada c, y compara con n₀.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Completar la tabla de crecimiento",
+                description="Calcular log₂ n, n · log₂ n y n².",
+                instructions=(
+                    "Completa la tabla para cada `n`. Todos los `n` son potencias de 2, así que `log₂ n` es entero.\n"
+                    "\n"
+                    "Escribe los números sin puntos ni espacios."
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["log2 n", "n * log2 n", "n^2"],
+                    "filas": [
+                        {"etiqueta": "n = 8", "fijas": ["3", "24", "64"]},
+                        {"etiqueta": "n = 16"},
+                        {"etiqueta": "n = 1024"},
+                    ],
+                    "ayuda": "16 = 2⁴ y 1024 = 2¹⁰.",
+                },
+                answer_key={
+                    "columnas": ["log2 n", "n * log2 n", "n^2"],
+                    "etiquetas_filas": ["n = 8", "n = 16", "n = 1024"],
+                    "celdas": [
+                        ["3", "24", "64"],
+                        ["4", "64", "256"],
+                        ["10", "10240", "1048576"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="El cambio que no deja terminar",
+                description="Encontrar por qué un bucle se queda dando vueltas.",
+                instructions="Alguien cambió `izq <- medio + 1` por `izq <- medio` y busca el 42 en `[3, 8, 12, 17, 21, 30, 42]`. Traza mentalmente las primeras vueltas. ¿Qué pasa?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué hace el algoritmo modificado?",
+                    "opciones": [
+                        "Encuentra el 42 y escribe 6.",
+                        "Escribe -1.",
+                        "No termina: con izq = 5 y der = 6, medio vale 5 e izq ya no cambia.",
+                        "Pide la posición 7, que no existe.",
+                    ],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Exacto: (5 + 6) DIV 2 = 5, y izq <- medio deja izq en 5 vuelta tras vuelta.",
+                    "pista": "Anota izq, der y medio en cada vuelta hasta que dos vueltas seguidas se repitan.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Recursión",
+        description=(
+            "Funciones que se llaman a sí mismas: el caso base, la pila de llamadas, por qué funciona y la búsqueda binaria recursiva."
+        ),
+        content=(
+            "## Una función que se llama a sí misma\n"
+            "\n"
+            "El factorial de `n` es `n! = n × (n - 1) × … × 1`. Mirado de otra forma:\n"
+            "`n! = n × (n - 1)!`. Es decir, para calcular el factorial de `n` basta saber el de\n"
+            "`n - 1`. Una función que se usa a sí misma en su propia definición se llama\n"
+            "**recursiva**.\n"
+            "\n"
+            "Toda función recursiva correcta tiene dos partes:\n"
+            "\n"
+            "- **Caso base:** un caso tan pequeño que se responde directamente, sin llamarse. Aquí,\n"
+            "  `1! = 1` (y también `0! = 1`).\n"
+            "- **Caso recursivo:** se llama a sí misma con un problema **más pequeño**, que se acerca\n"
+            "  al caso base. Aquí, `factorial(n - 1)`.\n"
+            "\n"
+            "```\n"
+            "Funcion factorial(n)\n"
+            "    Si n <= 1 Entonces\n"
+            "        Retornar 1                       // caso base\n"
+            "    SiNo\n"
+            "        Retornar n * factorial(n - 1)    // caso recursivo\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir factorial(4)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "En el diagrama, la llamada a sí misma es un **subproceso** dentro del diagrama de la\n"
+            "propia función, que tiene **dos** terminales de salida: uno para el caso base y otro para\n"
+            "el recursivo.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "factorial_recursivo", "ancho": 660, "alto": 420, "titulo": "Diagrama de flujo de la función recursiva factorial", "descripcion": "Terminal de entrada: factorial de n. Decisión: ¿n es menor o igual que 1? Si es sí: terminal Retornar 1. Si es no: subproceso r toma n por factorial de n menos 1, que es una llamada a la misma función; después, terminal Retornar r.", "nodos": {"ini": {"forma": "inicio", "texto": "factorial(n)", "x": 300, "y": 40}, "dec": {"forma": "decision", "texto": "¿n <= 1?", "x": 300, "y": 150, "w": 190, "h": 90}, "base": {"forma": "fin", "texto": "Retornar 1", "x": 540, "y": 150}, "rec": {"forma": "subproceso", "texto": "r <- n * factorial(n - 1)", "x": 300, "y": 270, "w": 270}, "ret": {"forma": "fin", "texto": "Retornar r", "x": 300, "y": 370}}, "aristas": [{"de": "ini", "a": "dec"}, {"de": "dec", "a": "base", "sale": "der", "entra": "izq", "etiqueta": "Sí", "pos_etiqueta": [410, 140]}, {"de": "dec", "a": "rec", "etiqueta": "No", "pos_etiqueta": [312, 215]}, {"de": "rec", "a": "ret"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Factorial recursivo.** Seguir una función recursiva.\n"
+            "\n"
+            "## La pila de llamadas\n"
+            "\n"
+            "¿Cómo se ejecuta? Cada llamada queda **esperando** el resultado de la siguiente. El\n"
+            "computador las guarda en una **pila**: la última que empezó es la primera que termina.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "pila_de_llamadas", "ancho": 760, "alto": 430, "titulo": "La pila de llamadas de factorial(4)", "descripcion": "Cuatro cajas apiladas. factorial de 4 llama a factorial de 3, que llama a factorial de 2, que llama a factorial de 1. factorial de 1 devuelve 1. Entonces factorial de 2 devuelve 2 por 1, que es 2; factorial de 3 devuelve 3 por 2, que es 6; y factorial de 4 devuelve 4 por 6, que es 24.", "nodos": {"f4": {"forma": "proceso", "texto": "factorial(4)", "x": 200, "y": 70, "w": 200}, "f3": {"forma": "proceso", "texto": "factorial(3)", "x": 200, "y": 165, "w": 200}, "f2": {"forma": "proceso", "texto": "factorial(2)", "x": 200, "y": 260, "w": 200}, "f1": {"forma": "proceso", "texto": "factorial(1)", "x": 200, "y": 355, "w": 200}}, "aristas": [{"de": "f4", "a": "f3", "etiqueta": "llama", "pos_etiqueta": [128, 122]}, {"de": "f3", "a": "f2", "etiqueta": "llama", "pos_etiqueta": [128, 217]}, {"de": "f2", "a": "f1", "etiqueta": "llama", "pos_etiqueta": [128, 312]}], "lineas": [[[300, 363], [330, 363], [330, 268], [302, 268]], [[300, 268], [330, 268], [330, 173], [302, 173]], [[300, 173], [330, 173], [330, 78], [302, 78]]], "textos": [{"x": 380, "y": 360, "texto": "devuelve 1 (caso base)", "peso": 600}, {"x": 380, "y": 265, "texto": "devuelve 2 × 1 = 2", "peso": 600}, {"x": 380, "y": 170, "texto": "devuelve 3 × 2 = 6", "peso": 600}, {"x": 380, "y": 75, "texto": "devuelve 4 × 6 = 24", "peso": 600}, {"x": 380, "y": 400, "texto": "Las llamadas bajan; los resultados suben.", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "| Llamada | Espera a | Devuelve |\n"
+            "|---|---|---|\n"
+            "| `factorial(4)` | `factorial(3)` | 4 × 6 = 24 |\n"
+            "| `factorial(3)` | `factorial(2)` | 3 × 2 = 6 |\n"
+            "| `factorial(2)` | `factorial(1)` | 2 × 1 = 2 |\n"
+            "| `factorial(1)` | nadie: es el caso base | 1 |\n"
+            "\n"
+            "Las llamadas bajan hasta el caso base; después los resultados suben y cada llamada\n"
+            "termina su multiplicación. Si no hubiera caso base, las llamadas bajarían para siempre\n"
+            "hasta agotar la memoria de la pila: es el error que en inglés se llama *stack overflow*.\n"
+            "\n"
+            "**Práctica 2 · Qué devuelve cada llamada.** Seguir la pila de llamadas.\n"
+            "\n"
+            "## Por qué funciona: inducción\n"
+            "\n"
+            "Que el factorial recursivo es correcto se demuestra por **inducción matemática**, la misma\n"
+            "idea con otra ropa:\n"
+            "\n"
+            "1. **Base:** `factorial(1)` devuelve 1, que es `1!`.\n"
+            "2. **Paso:** si `factorial(n - 1)` devuelve `(n - 1)!`, entonces `factorial(n)` devuelve\n"
+            "   `n × (n - 1)! = n!`.\n"
+            "\n"
+            "Con las dos, vale para todo `n ≥ 1`. Para escribir una función recursiva se piensa igual:\n"
+            "**suponer que la llamada con el problema más pequeño ya funciona** y preguntarse cómo usar\n"
+            "su resultado. No hace falta seguir mentalmente todas las llamadas.\n"
+            "\n"
+            "**Práctica 3 · El caso base que falta.** Reconocer una recursión que no termina.\n"
+            "\n"
+            "## Más ejemplos: cifras y potencias\n"
+            "\n"
+            "La suma de las cifras de la lección de números, en recursivo: la suma de las cifras de\n"
+            "`n` es su última cifra más la suma de las cifras del resto.\n"
+            "\n"
+            "```\n"
+            "Funcion suma_cifras(n)\n"
+            "    Si n < 10 Entonces\n"
+            "        Retornar n\n"
+            "    SiNo\n"
+            "        Retornar n MOD 10 + suma_cifras(n DIV 10)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir suma_cifras(2026)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La **potencia rápida** calcula `xⁿ` con muy pocas multiplicaciones usando que, si `n` es\n"
+            "par, `xⁿ = (x^(n/2))²`: el problema se reduce a la mitad, como en la búsqueda binaria.\n"
+            "\n"
+            "```\n"
+            "Funcion potencia(x, n)\n"
+            "    Si n = 0 Entonces\n"
+            "        Retornar 1\n"
+            "    FinSi\n"
+            "    Si n MOD 2 = 0 Entonces\n"
+            "        mitad <- potencia(x, n DIV 2)\n"
+            "        Retornar mitad * mitad           // x^n = (x^(n/2))²\n"
+            "    SiNo\n"
+            "        Retornar x * potencia(x, n - 1)  // x^n = x · x^(n-1)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir potencia(2, 10)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Multiplicar `x` por sí mismo `n` veces cuesta `n` multiplicaciones. La potencia rápida,\n"
+            "como mucho `2⌊log₂ n⌋ + 1`: para `n = 1000`, 15 en lugar de 1000. Es el\n"
+            "algoritmo que usan los programas de criptografía para elevar a potencias enormes.\n"
+            "\n"
+            "**Práctica 4 · Suma de cifras recursiva.** Seguir una recursión que quita una cifra.\n"
+            "\n"
+            "**Práctica 5 · Potencia rápida.** Seguir la potencia rápida.\n"
+            "\n"
+            "## La búsqueda binaria, recursiva\n"
+            "\n"
+            "La búsqueda binaria se describe naturalmente en recursivo: buscar en un tramo es mirar el\n"
+            "medio y, si no está, **buscar en la mitad que corresponde**. El caso base es el tramo\n"
+            "vacío.\n"
+            "\n"
+            "```\n"
+            "Funcion buscar(v, buscado, izq, der)\n"
+            "    Si izq > der Entonces\n"
+            "        Retornar -1                      // tramo vacío: no está\n"
+            "    FinSi\n"
+            "    medio <- (izq + der) DIV 2\n"
+            "    Si v[medio] = buscado Entonces\n"
+            "        Retornar medio\n"
+            "    FinSi\n"
+            "    Si v[medio] < buscado Entonces\n"
+            "        Retornar buscar(v, buscado, medio + 1, der)\n"
+            "    SiNo\n"
+            "        Retornar buscar(v, buscado, izq, medio - 1)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    v <- [3, 8, 12, 17, 21, 30, 42]\n"
+            "    Escribir buscar(v, 30, 0, Longitud(v) - 1)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Hace las mismas comparaciones que la versión con `Mientras` de la lección anterior. La\n"
+            "recursión no es más rápida ni más lenta por sí misma: es otra forma de escribir, que a\n"
+            "veces deja la idea mucho más clara.\n"
+            "\n"
+            "**Práctica 6 · Búsqueda binaria recursiva.** Seguir las llamadas de una búsqueda.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar el caso base.** Las llamadas no paran.\n"
+            "- **Un caso recursivo que no se acerca al base.** `factorial(n + 1)` nunca llega a 1.\n"
+            "- **Seguir mentalmente todas las llamadas.** Confía en la inducción: supón que la llamada\n"
+            "  más pequeña funciona.\n"
+            "- **Creer que la recursión siempre es más elegante.** Para sumar un arreglo, un bucle es\n"
+            "  más claro; la recursión brilla cuando el problema se parte en problemas iguales más\n"
+            "  pequeños.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Recursión:** una función que se llama a sí misma con un problema más pequeño.\n"
+            "- **Caso base** (se responde directo) y **caso recursivo** (se acerca al base).\n"
+            "- **Pila de llamadas:** las llamadas bajan hasta el base y los resultados suben.\n"
+            "- **Se demuestra por inducción.**\n"
+            "- **Potencia rápida:** `xⁿ = (x^(n/2))²`; a lo sumo `2⌊log₂ n⌋ + 1` multiplicaciones.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python se escribe igual. La función `pow` ya trae la potencia rápida:\n"
+            "\n"
+            "```python\n"
+            "def factorial(n):\n"
+            "    return 1 if n <= 1 else n * factorial(n - 1)\n"
+            "\n"
+            "def potencia(x, n):\n"
+            "    if n == 0:\n"
+            "        return 1\n"
+            "    if n % 2 == 0:\n"
+            "        mitad = potencia(x, n // 2)\n"
+            "        return mitad * mitad\n"
+            "    return x * potencia(x, n - 1)\n"
+            "\n"
+            "print(factorial(5), potencia(2, 10), pow(2, 10))\n"
+            "```\n"
+            "\n"
+            "Escribe `120 1024 1024`. Python limita la profundidad de la pila (unas mil llamadas por\n"
+            "defecto), así que una recursión muy profunda termina con `RecursionError`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-18,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Búsqueda binaria y notación O"],
+        exercises=[
+            ExerciseTemplate(
+                title="Factorial recursivo",
+                description="Seguir una función recursiva.",
+                instructions="Con la función `factorial` de arriba, ¿qué escribe `Escribir factorial(5)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion factorial(n)\n    Si n <= 1 Entonces\n        Retornar 1                       // caso base\n    SiNo\n        Retornar n * factorial(n - 1)    // caso recursivo\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    Escribir factorial(5)\nFinAlgoritmo",
+                    "ayuda": "factorial(5) = 5 × factorial(4).",
+                },
+                answer_key={"salida": "120"},
+            ),
+            ExerciseTemplate(
+                title="Qué devuelve cada llamada",
+                description="Seguir la pila de llamadas.",
+                instructions="Completa lo que devuelve cada llamada al calcular `factorial(5)`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Funcion factorial(n)\n    Si n <= 1 Entonces\n        Retornar 1                       // caso base\n    SiNo\n        Retornar n * factorial(n - 1)    // caso recursivo\n    FinSi\nFinFuncion",
+                    "columnas": ["devuelve"],
+                    "filas": [
+                        {"etiqueta": "factorial(1)", "fijas": ["1"]},
+                        {"etiqueta": "factorial(2)"},
+                        {"etiqueta": "factorial(3)"},
+                        {"etiqueta": "factorial(4)"},
+                        {"etiqueta": "factorial(5)"},
+                    ],
+                    "ayuda": "Empieza por abajo de la pila: cada una multiplica lo que le devuelve la anterior.",
+                },
+                answer_key={
+                    "columnas": ["devuelve"],
+                    "etiquetas_filas": [
+                        "factorial(1)",
+                        "factorial(2)",
+                        "factorial(3)",
+                        "factorial(4)",
+                        "factorial(5)",
+                    ],
+                    "celdas": [["1"], ["2"], ["6"], ["24"], ["120"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="El caso base que falta",
+                description="Reconocer una recursión que no termina.",
+                instructions=(
+                    "¿Qué pasa con esta función al llamar `cuenta(3)`?\n"
                     "\n"
                     "```\n"
-                    "Para pasada <- 1 Hasta Longitud(v) - 1 Hacer\n"
-                    "    Para j <- 0 Hasta Longitud(v) - 2 Hacer\n"
-                    "        Si v[j] > v[j + 1] Entonces ...\n"
-                    "    FinPara\n"
-                    "FinPara\n"
+                    "Funcion cuenta(n)\n"
+                    "    Retornar n + cuenta(n - 1)\n"
+                    "FinFuncion\n"
                     "```"
                 ),
                 starter_code="",
-                difficulty="hard",
-                points=25,
-                exercise_type="trace_table",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
                 spec={
-                    "columnas": ["burbuja", "un solo bucle"],
-                    "filas": [
-                        {"etiqueta": "n = 4", "fijas": ["9", "4"]},
-                        {"etiqueta": "n = 5"},
-                        {"etiqueta": "n = 10"},
-                        {"etiqueta": "n = 100"},
+                    "pregunta": "¿Qué pasa con cuenta(3)?",
+                    "opciones": [
+                        "Devuelve 6",
+                        "No termina: no tiene caso base y las llamadas nunca paran",
+                        "Devuelve 3",
+                        "Devuelve 0",
                     ],
-                    "ayuda": "Con n = 4 son 3 pasadas x 3 comparaciones = 9. Escribe los numeros sin puntos.",
                 },
                 answer_key={
-                    "columnas": ["burbuja", "un solo bucle"],
-                    "etiquetas_filas": ["n = 4", "n = 5", "n = 10", "n = 100"],
-                    "celdas": [["9", "4"], ["16", "5"], ["81", "10"], ["9801", "100"]],
+                    "correcta": 1,
+                    "motivo": "Exacto: cuenta(3) llama a cuenta(2), a cuenta(1), a cuenta(0), a cuenta(-1)... sin fin.",
+                    "pista": "¿Hay algún caso en que no se llame a sí misma?",
                 },
+            ),
+            ExerciseTemplate(
+                title="Suma de cifras recursiva",
+                description="Seguir una recursión que quita una cifra.",
+                instructions="Con la función `suma_cifras`, ¿qué escribe `Escribir suma_cifras(98765)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion suma_cifras(n)\n    Si n < 10 Entonces\n        Retornar n\n    SiNo\n        Retornar n MOD 10 + suma_cifras(n DIV 10)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    Escribir suma_cifras(98765)\nFinAlgoritmo",
+                    "ayuda": "5 + suma_cifras(9876)...",
+                },
+                answer_key={"salida": "35"},
+            ),
+            ExerciseTemplate(
+                title="Potencia rápida",
+                description="Seguir la potencia rápida.",
+                instructions="Con la función `potencia`, ¿qué escribe `Escribir potencia(3, 5)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion potencia(x, n)\n    Si n = 0 Entonces\n        Retornar 1\n    FinSi\n    Si n MOD 2 = 0 Entonces\n        mitad <- potencia(x, n DIV 2)\n        Retornar mitad * mitad           // x^n = (x^(n/2))²\n    SiNo\n        Retornar x * potencia(x, n - 1)  // x^n = x · x^(n-1)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    Escribir potencia(3, 5)\nFinAlgoritmo",
+                    "ayuda": "5 es impar: 3 × potencia(3, 4).",
+                },
+                answer_key={"salida": "243"},
+            ),
+            ExerciseTemplate(
+                title="Búsqueda binaria recursiva",
+                description="Seguir las llamadas de una búsqueda.",
+                instructions="Con la función `buscar` y `v = [3, 8, 12, 17, 21, 30, 42]`, ¿qué escribe `Escribir buscar(v, 20, 0, 6)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion buscar(v, buscado, izq, der)\n    Si izq > der Entonces\n        Retornar -1                      // tramo vacío: no está\n    FinSi\n    medio <- (izq + der) DIV 2\n    Si v[medio] = buscado Entonces\n        Retornar medio\n    FinSi\n    Si v[medio] < buscado Entonces\n        Retornar buscar(v, buscado, medio + 1, der)\n    SiNo\n        Retornar buscar(v, buscado, izq, medio - 1)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    v <- [3, 8, 12, 17, 21, 30, 42]\n    Escribir buscar(v, 20, 0, 6)\nFinAlgoritmo",
+                    "ayuda": "20 no está en el arreglo.",
+                },
+                answer_key={"salida": "-1"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Recursión clásica",
+        description=(
+            "Fibonacci y por qué su versión recursiva es lenta, las torres de Hanoi y el algoritmo de Euclides en recursivo."
+        ),
+        content=(
+            "## Fibonacci: la recursión que se repite\n"
+            "\n"
+            "La **sucesión de Fibonacci** empieza con 0 y 1, y cada término es la suma de los dos\n"
+            "anteriores: 0, 1, 1, 2, 3, 5, 8, 13, 21… Su definición ya es recursiva:\n"
+            "`fib(0) = 0`, `fib(1) = 1` y `fib(n) = fib(n - 1) + fib(n - 2)`. Escrita tal cual:\n"
+            "\n"
+            "```\n"
+            "Funcion fib(n)\n"
+            "    Si n < 2 Entonces\n"
+            "        Retornar n                       // fib(0) = 0, fib(1) = 1\n"
+            "    SiNo\n"
+            "        Retornar fib(n - 1) + fib(n - 2)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir fib(10)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Es correcta, pero **muy lenta**. Cada llamada con `n ≥ 2` hace otras dos, y muchas\n"
+            "repiten el mismo cálculo. El árbol de llamadas de `fib(5)` lo muestra:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "arbol_fib5", "ancho": 820, "alto": 470, "titulo": "Árbol de llamadas de fib(5)", "descripcion": "fib(5) llama a fib(4) y a fib(3). Cada llamada con n mayor que 1 llama a otras dos, hasta llegar a fib(1) o fib(0). En total hay 15 llamadas: fib(3) se calcula 2 veces, fib(2) 3 veces, fib(1) 5 veces y fib(0) 3 veces.", "nodos": {"n0": {"forma": "proceso", "texto": "fib(5)", "x": 474.0, "y": 50, "w": 64, "h": 36}, "n1": {"forma": "proceso", "texto": "fib(4)", "x": 288.0, "y": 140, "w": 64, "h": 36}, "n2": {"forma": "proceso", "texto": "fib(3)", "x": 180.0, "y": 230, "w": 64, "h": 36}, "n3": {"forma": "proceso", "texto": "fib(2)", "x": 108.0, "y": 320, "w": 64, "h": 36}, "n4": {"forma": "proceso", "texto": "fib(1)", "x": 60, "y": 410, "w": 64, "h": 36}, "n5": {"forma": "proceso", "texto": "fib(0)", "x": 156, "y": 410, "w": 64, "h": 36}, "n6": {"forma": "proceso", "texto": "fib(1)", "x": 252, "y": 320, "w": 64, "h": 36}, "n7": {"forma": "proceso", "texto": "fib(2)", "x": 396.0, "y": 230, "w": 64, "h": 36}, "n8": {"forma": "proceso", "texto": "fib(1)", "x": 348, "y": 320, "w": 64, "h": 36}, "n9": {"forma": "proceso", "texto": "fib(0)", "x": 444, "y": 320, "w": 64, "h": 36}, "n10": {"forma": "proceso", "texto": "fib(3)", "x": 660.0, "y": 140, "w": 64, "h": 36}, "n11": {"forma": "proceso", "texto": "fib(2)", "x": 588.0, "y": 230, "w": 64, "h": 36}, "n12": {"forma": "proceso", "texto": "fib(1)", "x": 540, "y": 320, "w": 64, "h": 36}, "n13": {"forma": "proceso", "texto": "fib(0)", "x": 636, "y": 320, "w": 64, "h": 36}, "n14": {"forma": "proceso", "texto": "fib(1)", "x": 732, "y": 230, "w": 64, "h": 36}}, "aristas": [{"de": "n3", "a": "n4"}, {"de": "n3", "a": "n5"}, {"de": "n2", "a": "n3"}, {"de": "n2", "a": "n6"}, {"de": "n7", "a": "n8"}, {"de": "n7", "a": "n9"}, {"de": "n1", "a": "n2"}, {"de": "n1", "a": "n7"}, {"de": "n11", "a": "n12"}, {"de": "n11", "a": "n13"}, {"de": "n10", "a": "n11"}, {"de": "n10", "a": "n14"}, {"de": "n0", "a": "n1"}, {"de": "n0", "a": "n10"}], "textos": [{"x": 410, "y": 455, "texto": "15 llamadas: fib(3) se calcula 2 veces y fib(2), 3 veces", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Fibonacci recursivo.** Seguir la definición recursiva.\n"
+            "\n"
+            "## Cuántas llamadas: por qué es lenta\n"
+            "\n"
+            "Si `C(n)` es el número de llamadas para calcular `fib(n)`, entonces `C(0) = C(1) = 1` y\n"
+            "`C(n) = 1 + C(n - 1) + C(n - 2)`. Se demuestra por inducción que\n"
+            "`C(n) = 2 · fib(n + 1) - 1`. Crece como la propia sucesión, es decir, de forma\n"
+            "**exponencial**:\n"
+            "\n"
+            "| `n` | `fib(n)` | llamadas |\n"
+            "|---|---|---|\n"
+            "| 5 | 5 | 15 |\n"
+            "| 10 | 55 | 177 |\n"
+            "| 20 | 6 765 | 21 891 |\n"
+            "| 30 | 832 040 | 2 692 537 |\n"
+            "\n"
+            "Para `fib(30)` hacen falta casi 2,7 millones de llamadas para obtener un número de seis\n"
+            "cifras.\n"
+            "\n"
+            "La solución es **no repetir**: con un bucle y dos variables se lleva el par\n"
+            "`(fib(k), fib(k + 1))` y se avanza un paso por vuelta. Son `n` vueltas en total.\n"
+            "\n"
+            "```\n"
+            "Algoritmo FibonacciConBucle\n"
+            "    Leer n\n"
+            "    a <- 0                           // fib(0)\n"
+            "    b <- 1                           // fib(1)\n"
+            "    Para k <- 1 Hasta n Hacer\n"
+            "        siguiente <- a + b\n"
+            "        a <- b\n"
+            "        b <- siguiente\n"
+            "    FinPara\n"
+            "    Escribir a                       // a es fib(n)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Guardar resultados ya calculados para no repetirlos es la idea de la **programación\n"
+            "dinámica**, que tendrá su propia lección al final de la ruta.\n"
+            "\n"
+            "**Práctica 2 · Cuántas llamadas hace fib(5).** Contar el árbol de llamadas.\n"
+            "\n"
+            "**Práctica 3 · Fibonacci con un bucle.** Seguir la versión iterativa.\n"
+            "\n"
+            "## Las torres de Hanoi\n"
+            "\n"
+            "Un juego propuesto por el matemático Édouard Lucas en 1883: hay tres postes y `n` discos\n"
+            "de tamaños distintos apilados en el poste 1, del más grande abajo al más pequeño arriba.\n"
+            "Hay que pasarlos todos al poste 3 moviendo **un disco a la vez** y **sin poner nunca un\n"
+            "disco sobre uno más pequeño**.\n"
+            "\n"
+            "La solución recursiva es corta: para mover `n` discos de `origen` a `destino`,\n"
+            "\n"
+            "1. mover los `n - 1` de arriba al poste auxiliar (problema más pequeño);\n"
+            "2. mover el disco más grande a `destino`;\n"
+            "3. mover los `n - 1` del auxiliar a `destino` (otra vez el problema más pequeño).\n"
+            "\n"
+            "```\n"
+            "Funcion hanoi(n, origen, destino, auxiliar)\n"
+            "    Si n >= 1 Entonces\n"
+            "        hanoi(n - 1, origen, auxiliar, destino)      // los n - 1 de arriba, al auxiliar\n"
+            '        Escribir ConvertirATexto(origen) + " -> " + ConvertirATexto(destino)   // el más grande, a su sitio\n'
+            "        hanoi(n - 1, auxiliar, destino, origen)      // los n - 1, encima del grande\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    hanoi(3, 1, 3, 2)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con 3 discos son 7 movimientos. Si `M(n)` es el número de movimientos, `M(1) = 1` y\n"
+            "`M(n) = 2 · M(n - 1) + 1`, de donde `M(n) = 2ⁿ - 1`. Y no se puede con menos: el disco\n"
+            "más grande solo se mueve cuando los otros `n - 1` están todos en el poste auxiliar. Con\n"
+            "64 discos, a un movimiento por segundo, se tardaría más de 580 000 millones de años.\n"
+            "\n"
+            "**Práctica 4 · Hanoi con dos discos.** Seguir las llamadas de Hanoi.\n"
+            "\n"
+            "**Práctica 5 · Movimientos de Hanoi.** Contar los movimientos para cada número de discos.\n"
+            "\n"
+            "## Euclides, en recursivo\n"
+            "\n"
+            "El algoritmo de Euclides de la lección «Qué es un algoritmo» se apoya en que `mcd(a, b) = mcd(b, a MOD b)`, y\n"
+            "que `mcd(a, 0) = a`. Eso ya es una función recursiva:\n"
+            "\n"
+            "```\n"
+            "Funcion mcd(a, b)\n"
+            "    Si b = 0 Entonces\n"
+            "        Retornar a\n"
+            "    SiNo\n"
+            "        Retornar mcd(b, a MOD b)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir mcd(48, 18)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La versión con `Mientras` de la lección «Qué es un algoritmo» y esta hacen exactamente las mismas divisiones.\n"
+            "Gabriel Lamé demostró en 1844 que el número de pasos nunca supera unas cinco veces la\n"
+            "cantidad de cifras del menor de los dos números: Euclides es muy rápido.\n"
+            "\n"
+            "**Práctica 6 · Euclides recursivo.** Seguir las llamadas de mcd.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar la recursión directa de Fibonacci para `n` grande.** Repite cálculos de forma\n"
+            "  exponencial.\n"
+            "- **Olvidar uno de los dos casos base** de Fibonacci (`fib(0)` y `fib(1)`).\n"
+            "- **Mezclar los postes** en Hanoi: en la primera llamada el destino es el auxiliar.\n"
+            "- **Creer que recursivo significa lento.** Factorial, Euclides y la búsqueda binaria son\n"
+            "  rápidos; lo lento es repetir subproblemas.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Fibonacci recursivo:** `2 · fib(n + 1) - 1` llamadas; con un bucle, `n` vueltas.\n"
+            "- **Hanoi:** mover `n - 1`, mover el grande, mover `n - 1`; `2ⁿ - 1` movimientos, el\n"
+            "  mínimo posible.\n"
+            "- **Euclides:** `mcd(a, b) = mcd(b, a MOD b)`, con `mcd(a, 0) = a`.\n"
+            "- **Repetir subproblemas** es lo que vuelve lenta una recursión; guardarlos es la idea de\n"
+            "  la programación dinámica.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, `lru_cache` guarda los resultados de una función y vuelve rápida la versión\n"
+            "recursiva de Fibonacci:\n"
+            "\n"
+            "```python\n"
+            "from functools import lru_cache\n"
+            "\n"
+            "@lru_cache(maxsize=None)\n"
+            "def fib(n):\n"
+            "    return n if n < 2 else fib(n - 1) + fib(n - 2)\n"
+            "\n"
+            "def hanoi(n, o, d, a):\n"
+            "    if n >= 1:\n"
+            "        hanoi(n - 1, o, a, d)\n"
+            '        print(o, "->", d)\n'
+            "        hanoi(n - 1, a, d, o)\n"
+            "\n"
+            "print(fib(30))\n"
+            "hanoi(2, 1, 3, 2)\n"
+            "```\n"
+            "\n"
+            "Escribe `832040` al instante, y después `1 -> 2`, `1 -> 3` y `2 -> 3`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-17,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Recursión"],
+        exercises=[
+            ExerciseTemplate(
+                title="Fibonacci recursivo",
+                description="Seguir la definición recursiva.",
+                instructions="Con la función `fib`, ¿qué escribe `Escribir fib(7)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion fib(n)\n    Si n < 2 Entonces\n        Retornar n                       // fib(0) = 0, fib(1) = 1\n    SiNo\n        Retornar fib(n - 1) + fib(n - 2)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    Escribir fib(7)\nFinAlgoritmo",
+                    "ayuda": "0, 1, 1, 2, 3, 5, 8, ...",
+                },
+                answer_key={"salida": "13"},
+            ),
+            ExerciseTemplate(
+                title="Cuántas llamadas hace fib(5)",
+                description="Contar el árbol de llamadas.",
+                instructions="Cuenta las cajas del árbol de llamadas de `fib(5)`. ¿Cuántas llamadas hay en total?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas llamadas hace fib(5)?",
+                    "opciones": ["5", "15", "8", "25"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: C(5) = 2 · fib(6) - 1 = 2 · 8 - 1 = 15.",
+                    "pista": "Cuenta todas las cajas del árbol, también las hojas.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Fibonacci con un bucle",
+                description="Seguir la versión iterativa.",
+                instructions="Sigue `FibonacciConBucle` con `n = 20` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo FibonacciConBucle\n    Leer n\n    a <- 0                           // fib(0)\n    b <- 1                           // fib(1)\n    Para k <- 1 Hasta n Hacer\n        siguiente <- a + b\n        a <- b\n        b <- siguiente\n    FinPara\n    Escribir a                       // a es fib(n)\nFinAlgoritmo",
+                    "entradas": [20],
+                    "ayuda": "fib(10) = 55; sigue la sucesión hasta el término 20.",
+                },
+                answer_key={"salida": "6765"},
+            ),
+            ExerciseTemplate(
+                title="Hanoi con dos discos",
+                description="Seguir las llamadas de Hanoi.",
+                instructions="Con la función `hanoi`, ¿qué escribe `hanoi(2, 1, 3, 2)`? Escribe un movimiento por línea, con el formato `1 -> 3`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Funcion hanoi(n, origen, destino, auxiliar)\n    Si n >= 1 Entonces\n        hanoi(n - 1, origen, auxiliar, destino)      // los n - 1 de arriba, al auxiliar\n        Escribir ConvertirATexto(origen) + " -> " + ConvertirATexto(destino)   // el más grande, a su sitio\n        hanoi(n - 1, auxiliar, destino, origen)      // los n - 1, encima del grande\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    hanoi(2, 1, 3, 2)\nFinAlgoritmo',
+                    "ayuda": "Primero el disco pequeño al poste auxiliar.",
+                },
+                answer_key={"salida": "1 -> 2\n1 -> 3\n2 -> 3"},
+            ),
+            ExerciseTemplate(
+                title="Movimientos de Hanoi",
+                description="Contar los movimientos para cada número de discos.",
+                instructions="Completa cuántos movimientos escribe `hanoi(n, 1, 3, 2)` para cada `n`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["movimientos"],
+                    "filas": [
+                        {"etiqueta": "n = 1", "fijas": ["1"]},
+                        {"etiqueta": "n = 2"},
+                        {"etiqueta": "n = 4"},
+                        {"etiqueta": "n = 10"},
+                    ],
+                    "ayuda": "M(n) = 2 · M(n - 1) + 1.",
+                },
+                answer_key={
+                    "columnas": ["movimientos"],
+                    "etiquetas_filas": ["n = 1", "n = 2", "n = 4", "n = 10"],
+                    "celdas": [["1"], ["3"], ["15"], ["1023"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Euclides recursivo",
+                description="Seguir las llamadas de mcd.",
+                instructions="Con la función `mcd`, ¿qué escribe `Escribir mcd(84, 36)`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion mcd(a, b)\n    Si b = 0 Entonces\n        Retornar a\n    SiNo\n        Retornar mcd(b, a MOD b)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    Escribir mcd(84, 36)\nFinAlgoritmo",
+                    "ayuda": "mcd(84, 36) = mcd(36, 12).",
+                },
+                answer_key={"salida": "12"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Ordenamiento por inserción",
+        description=(
+            "Ordenar como las cartas en la mano: el algoritmo paso a paso, cuánto cuesta y por qué es bueno con datos casi ordenados."
+        ),
+        content=(
+            "## Ordenar como las cartas en la mano\n"
+            "\n"
+            "Al recoger cartas una por una, casi todo el mundo las ordena así: la mano ya está\n"
+            "ordenada, se toma la carta nueva y se **corre** hacia la izquierda, pasando las que son\n"
+            "mayores, hasta encontrar su sitio. Eso es el **ordenamiento por inserción**.\n"
+            "\n"
+            "En un arreglo: la parte `v[0..i - 1]` ya está ordenada; se guarda `x = v[i]`, se corren\n"
+            "un puesto a la derecha los elementos mayores que `x` y se deja `x` en el hueco.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Insercion\n"
+            "    Leer v\n"
+            "    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n"
+            "        x <- v[i]                        // la carta que se va a insertar\n"
+            "        j <- i - 1\n"
+            "        Mientras j >= 0 Y v[j] > x Hacer\n"
+            "            v[j + 1] <- v[j]             // correr el mayor un puesto a la derecha\n"
+            "            j <- j - 1\n"
+            "        FinMientras\n"
+            "        v[j + 1] <- x                    // dejar la carta en el hueco\n"
+            "    FinPara\n"
+            "    Escribir v\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El `Mientras` interno se detiene por una de dos razones: se llegó al comienzo del arreglo\n"
+            "(`j` vale -1) o se encontró un elemento que no es mayor que `x`. Con `Y`, la segunda\n"
+            "condición solo se evalúa si la primera es verdadera, así que nunca se lee `v[-1]`.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "insercion", "ancho": 960, "alto": 1000, "titulo": "Diagrama de flujo: ordenamiento por inserción", "descripcion": "Inicio. Leer v. Proceso: i toma 1. Decisión: ¿i es menor o igual que Longitud de v menos 1? Si es no: Escribir v y Fin. Si es sí: x toma v en i y j toma i menos 1. Decisión: ¿j es mayor o igual que 0 y v en j es mayor que x? Si es sí: v en j más 1 toma v en j, j toma j menos 1, y el flujo vuelve a esa decisión. Si es no: v en j más 1 toma x, i toma i más 1, y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "i <- 1", "x": 330, "y": 200}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(v) - 1?", "x": 330, "y": 325, "w": 300, "h": 100}, "px": {"forma": "proceso", "texto": "x <- v[i]\\nj <- i - 1", "x": 330, "y": 455, "w": 200}, "d2": {"forma": "decision", "texto": "¿j >= 0 Y v[j] > x?", "x": 330, "y": 595, "w": 290, "h": 100}, "corre": {"forma": "proceso", "texto": "v[j + 1] <- v[j]\\nj <- j - 1", "x": 330, "y": 730, "w": 220}, "deja": {"forma": "proceso", "texto": "v[j + 1] <- x\\ni <- i + 1", "x": 680, "y": 730, "w": 200}, "esc": {"forma": "salida", "texto": "Escribir v", "x": 800, "y": 455, "w": 170}, "fin": {"forma": "fin", "texto": "Fin", "x": 800, "y": 535}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "px", "etiqueta": "Sí", "pos_etiqueta": [342, 395]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[800, 325]], "etiqueta": "No", "pos_etiqueta": [500, 315]}, {"de": "px", "a": "d2"}, {"de": "d2", "a": "corre", "etiqueta": "Sí", "pos_etiqueta": [342, 665]}, {"de": "d2", "a": "deja", "sale": "der", "puntos": [[680, 595]], "etiqueta": "No", "pos_etiqueta": [500, 585]}, {"de": "corre", "a": "d2", "sale": "abajo", "puntos": [[330, 830], [150, 830], [150, 520]], "llega": [326, 520]}, {"de": "deja", "a": "d1", "sale": "abajo", "puntos": [[680, 950], [60, 950], [60, 262]], "llega": [326, 262]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 262], [330, 520]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Inserción completa.** Seguir el ordenamiento por inserción.\n"
+            "\n"
+            "## Paso a paso\n"
+            "\n"
+            "Con `v = [5, 2, 4, 6, 1, 3]`, así queda el arreglo después de insertar cada `v[i]`. La\n"
+            "parte ordenada crece un elemento por vuelta:\n"
+            "\n"
+            "| `i` | se inserta | `v` después |\n"
+            "|---|---|---|\n"
+            "| 1 | 2 | `[2, 5, 4, 6, 1, 3]` |\n"
+            "| 2 | 4 | `[2, 4, 5, 6, 1, 3]` |\n"
+            "| 3 | 6 | `[2, 4, 5, 6, 1, 3]` |\n"
+            "| 4 | 1 | `[1, 2, 4, 5, 6, 3]` |\n"
+            "| 5 | 3 | `[1, 2, 3, 4, 5, 6]` |\n"
+            "\n"
+            "Fíjate en `i = 4`: el 1 es menor que todos, así que los cuatro anteriores se corren y el\n"
+            "1 llega al comienzo.\n"
+            "\n"
+            "**Práctica 2 · El arreglo después de cada inserción.** Llenar el estado tras cada vuelta.\n"
+            "\n"
+            "## Cuánto cuesta\n"
+            "\n"
+            "Contemos las comparaciones `v[j] > x` en un arreglo de `n` elementos.\n"
+            "\n"
+            "- **Mejor caso, ya ordenado:** cada `x` se compara una sola vez con su vecino y se queda\n"
+            "  donde está. Son `n - 1` comparaciones: tiempo **lineal**, `O(n)`.\n"
+            "- **Peor caso, ordenado al revés:** cada `x` tiene que correr hasta el comienzo. El\n"
+            "  elemento `i` se compara `i` veces, y `1 + 2 + … + (n - 1) = n(n - 1)/2`: tiempo\n"
+            "  **cuadrático**, `O(n²)`.\n"
+            "\n"
+            "| `n` | ya ordenado | al revés |\n"
+            "|---|---|---|\n"
+            "| 5 | 4 | 10 |\n"
+            "| 10 | 9 | 45 |\n"
+            "| 100 | 99 | 4950 |\n"
+            "| 1000 | 999 | 499 500 |\n"
+            "\n"
+            "Además, cada vez que se corre un elemento se deshace exactamente un par desordenado (una\n"
+            "**inversión**: dos posiciones `a < b` con `v[a] > v[b]`). Por eso el número de\n"
+            "movimientos es igual al número de inversiones del arreglo. Si el arreglo está **casi\n"
+            "ordenado**, hay pocas inversiones y la inserción es muy rápida.\n"
+            "\n"
+            "```\n"
+            "Algoritmo InsercionContando\n"
+            "    Leer v\n"
+            "    movimientos <- 0\n"
+            "    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n"
+            "        x <- v[i]\n"
+            "        j <- i - 1\n"
+            "        Mientras j >= 0 Y v[j] > x Hacer\n"
+            "            v[j + 1] <- v[j]\n"
+            "            j <- j - 1\n"
+            "            movimientos <- movimientos + 1\n"
+            "        FinMientras\n"
+            "        v[j + 1] <- x\n"
+            "    FinPara\n"
+            "    Escribir movimientos\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Contar los movimientos.** Contar inversiones con el algoritmo.\n"
+            "\n"
+            "**Práctica 4 · El mejor caso de la inserción.** Reconocer el mejor caso.\n"
+            "\n"
+            "## Dos propiedades útiles\n"
+            "\n"
+            "- **En el lugar:** solo usa unas pocas variables extra (`x`, `i`, `j`), no otro arreglo.\n"
+            "- **Estable:** dos elementos iguales conservan su orden original, porque `x` deja de\n"
+            "  correrse en cuanto encuentra uno que **no es mayor** (con `>`, no con `>=`). Importa al\n"
+            "  ordenar registros: si se ordena por nota una lista que ya estaba por nombre, los que\n"
+            "  empatan en nota siguen en orden alfabético.\n"
+            "\n"
+            "Por estas razones, y porque es muy rápida con arreglos pequeños o casi ordenados, muchas\n"
+            "bibliotecas la usan para los tramos cortos dentro de algoritmos más grandes.\n"
+            "\n"
+            "**Práctica 5 · Mayor o mayor o igual.** Entender la estabilidad.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar guardar `x` antes de correr.** El primer `v[j + 1] <- v[j]` lo pisa.\n"
+            "- **Escribir la condición al revés** (`v[j] > x Y j >= 0`). Primero hay que comprobar que\n"
+            "  `j` no salió del arreglo.\n"
+            "- **Dejar `x` en `v[j]`.** El hueco queda en `v[j + 1]`.\n"
+            "- **Creer que siempre es lenta.** Con datos casi ordenados es casi lineal.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Inserción:** tomar `v[i]`, correr los mayores a la derecha y dejarlo en el hueco.\n"
+            "- **Comparaciones:** `n - 1` si ya está ordenado; `n(n - 1)/2` si está al revés.\n"
+            "- **Movimientos = inversiones** del arreglo.\n"
+            "- **En el lugar y estable.**\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "La misma idea en Python. `sorted` y `list.sort` usan Timsort, que también es estable y\n"
+            "aplica inserción en los tramos cortos:\n"
+            "\n"
+            "```python\n"
+            "def insercion(v):\n"
+            "    for i in range(1, len(v)):\n"
+            "        x, j = v[i], i - 1\n"
+            "        while j >= 0 and v[j] > x:\n"
+            "            v[j + 1] = v[j]\n"
+            "            j -= 1\n"
+            "        v[j + 1] = x\n"
+            "    return v\n"
+            "\n"
+            "print(insercion([5, 2, 4, 6, 1, 3]))\n"
+            "```\n"
+            "\n"
+            "Escribe `[1, 2, 3, 4, 5, 6]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-16,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Recursión clásica"],
+        exercises=[
+            ExerciseTemplate(
+                title="Inserción completa",
+                description="Seguir el ordenamiento por inserción.",
+                instructions="Sigue `Insercion` con `v = [4, 3, 2, 10, 12, 1, 5, 6]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Insercion\n    Leer v\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        x <- v[i]                        // la carta que se va a insertar\n        j <- i - 1\n        Mientras j >= 0 Y v[j] > x Hacer\n            v[j + 1] <- v[j]             // correr el mayor un puesto a la derecha\n            j <- j - 1\n        FinMientras\n        v[j + 1] <- x                    // dejar la carta en el hueco\n    FinPara\n    Escribir v\nFinAlgoritmo",
+                    "valores": {"v": [4, 3, 2, 10, 12, 1, 5, 6]},
+                    "ayuda": "Al final el arreglo queda ordenado de menor a mayor.",
+                },
+                answer_key={"salida": "[1, 2, 3, 4, 5, 6, 10, 12]"},
+            ),
+            ExerciseTemplate(
+                title="El arreglo después de cada inserción",
+                description="Llenar el estado tras cada vuelta.",
+                instructions="Sigue `Insercion` con `v = [3, 7, 1, 8, 2]`. Escribe cómo queda `v` después de insertar cada `v[i]`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Insercion\n    Leer v\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        x <- v[i]                        // la carta que se va a insertar\n        j <- i - 1\n        Mientras j >= 0 Y v[j] > x Hacer\n            v[j + 1] <- v[j]             // correr el mayor un puesto a la derecha\n            j <- j - 1\n        FinMientras\n        v[j + 1] <- x                    // dejar la carta en el hueco\n    FinPara\n    Escribir v\nFinAlgoritmo",
+                    "valores": {"v": [3, 7, 1, 8, 2]},
+                    "columnas": ["v después"],
+                    "filas": [
+                        {"etiqueta": "i = 1", "fijas": ["[3, 7, 1, 8, 2]"]},
+                        {"etiqueta": "i = 2"},
+                        {"etiqueta": "i = 3"},
+                        {"etiqueta": "i = 4"},
+                    ],
+                    "ayuda": "En i = 1 el 7 ya es mayor que el 3: no se corre nada.",
+                },
+                answer_key={
+                    "columnas": ["v después"],
+                    "etiquetas_filas": ["i = 1", "i = 2", "i = 3", "i = 4"],
+                    "celdas": [
+                        ["[3, 7, 1, 8, 2]"],
+                        ["[1, 3, 7, 8, 2]"],
+                        ["[1, 3, 7, 8, 2]"],
+                        ["[1, 2, 3, 7, 8]"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Contar los movimientos",
+                description="Contar inversiones con el algoritmo.",
+                instructions="Sigue `InsercionContando` con `v = [2, 4, 1, 3]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo InsercionContando\n    Leer v\n    movimientos <- 0\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        x <- v[i]\n        j <- i - 1\n        Mientras j >= 0 Y v[j] > x Hacer\n            v[j + 1] <- v[j]\n            j <- j - 1\n            movimientos <- movimientos + 1\n        FinMientras\n        v[j + 1] <- x\n    FinPara\n    Escribir movimientos\nFinAlgoritmo",
+                    "valores": {"v": [2, 4, 1, 3]},
+                    "ayuda": "Cuenta los pares desordenados: (2, 1), (4, 1), (4, 3).",
+                },
+                answer_key={"salida": "3"},
+            ),
+            ExerciseTemplate(
+                title="El mejor caso de la inserción",
+                description="Reconocer el mejor caso.",
+                instructions="¿Cuántas comparaciones `v[j] > x` hace la inserción con un arreglo de 50 elementos que **ya está ordenado**?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas comparaciones hace?",
+                    "opciones": ["49", "1225", "2500", "0"],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto: cada uno de los 49 elementos desde la posición 1 se compara una vez con su vecino y se queda quieto.",
+                    "pista": "¿Cuántas veces se mira el vecino de cada elemento si ya está en su sitio?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Mayor o mayor o igual",
+                description="Entender la estabilidad.",
+                instructions="Si en `Insercion` se cambia `v[j] > x` por `v[j] >= x`, ¿qué cambia?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué cambia con >=?",
+                    "opciones": [
+                        "Nada",
+                        "Sigue ordenando, pero los iguales se intercambian: deja de ser estable",
+                        "Ya no ordena",
+                        "Se vuelve más rápida",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: el arreglo queda ordenado, pero un elemento pasa por delante de los que son iguales a él.",
+                    "pista": "Prueba con dos elementos iguales: ¿se corre uno detrás del otro?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Mezcla y quicksort",
+        description=(
+            "Divide y vencerás: mezclar dos arreglos ordenados, el ordenamiento por mezcla, quicksort y cuándo elegir cada uno."
+        ),
+        content=(
+            "## Divide y vencerás\n"
+            "\n"
+            "Burbuja, selección e inserción hacen del orden de `n²` comparaciones en el peor caso. Para\n"
+            "bajar de ahí se usa la estrategia **divide y vencerás**:\n"
+            "\n"
+            "1. **Dividir** el problema en partes más pequeñas del mismo tipo.\n"
+            "2. **Resolver** cada parte, casi siempre con una llamada recursiva.\n"
+            "3. **Combinar** las soluciones de las partes.\n"
+            "\n"
+            "Los dos ordenamientos de esta lección la usan de formas opuestas: la **mezcla** divide sin\n"
+            "pensar y trabaja al combinar; **quicksort** trabaja al dividir y combina sin hacer nada.\n"
+            "\n"
+            "## Mezclar dos arreglos ordenados\n"
+            "\n"
+            "La pieza clave: si `a` y `b` ya están ordenados, se pueden unir en uno ordenado mirando\n"
+            "solo el primero que queda de cada uno y tomando el menor. Cuando uno se acaba, se copia\n"
+            "lo que queda del otro.\n"
+            "\n"
+            "```\n"
+            "Funcion mezclar(a, b)\n"
+            "    r <- ArregloDe(Longitud(a) + Longitud(b), 0)\n"
+            "    i <- 0                               // próximo de a\n"
+            "    j <- 0                               // próximo de b\n"
+            "    Para k <- 0 Hasta Longitud(r) - 1 Hacer\n"
+            "        Si j >= Longitud(b) O (i < Longitud(a) Y a[i] <= b[j]) Entonces\n"
+            "            r[k] <- a[i]\n"
+            "            i <- i + 1\n"
+            "        SiNo\n"
+            "            r[k] <- b[j]\n"
+            "            j <- j + 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Retornar r\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir mezclar([2, 5, 8], [1, 3, 9, 10])\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Cada vuelta coloca un elemento en `r` y hace a lo sumo una comparación `a[i] <= b[j]`,\n"
+            "así que mezclar `m` y `n` elementos cuesta a lo sumo `m + n - 1` comparaciones.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "funcion_mezclar", "ancho": 900, "alto": 720, "titulo": "Diagrama de flujo de la función mezclar", "descripcion": "Terminal de entrada: mezclar a y b. Proceso: r es un arreglo de Longitud de a más Longitud de b ceros; i, j y k toman 0. Decisión: ¿k es menor o igual que Longitud de r menos 1? Si es no: terminal Retornar r. Si es sí: decisión ¿j es mayor o igual que Longitud de b, o i es menor que Longitud de a y a en i es menor o igual que b en j? Si es sí: r en k toma a en i e i aumenta en 1. Si es no: r en k toma b en j y j aumenta en 1. Los dos caminos se unen, k aumenta en 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "mezclar(a, b)", "x": 360, "y": 40}, "prep": {"forma": "proceso", "texto": "r <- ArregloDe(Longitud(a) + Longitud(b), 0)\\ni <- 0\\nj <- 0\\nk <- 0", "x": 360, "y": 140, "w": 380, "h": 96}, "d1": {"forma": "decision", "texto": "¿k <= Longitud(r) - 1?", "x": 360, "y": 280, "w": 290, "h": 90}, "d2": {"forma": "decision", "texto": "¿j >= Longitud(b) O\\n(i < Longitud(a) Y a[i] <= b[j])?", "x": 360, "y": 410, "w": 380, "h": 110}, "pa": {"forma": "proceso", "texto": "r[k] <- a[i]\\ni <- i + 1", "x": 120, "y": 530, "w": 170}, "pb": {"forma": "proceso", "texto": "r[k] <- b[j]\\nj <- j + 1", "x": 640, "y": 530, "w": 170}, "pk": {"forma": "proceso", "texto": "k <- k + 1", "x": 360, "y": 660, "w": 150}, "ret": {"forma": "fin", "texto": "Retornar r", "x": 780, "y": 280}}, "aristas": [{"de": "ini", "a": "prep"}, {"de": "prep", "a": "d1"}, {"de": "d1", "a": "ret", "sale": "der", "entra": "izq", "etiqueta": "No", "pos_etiqueta": [560, 270]}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [372, 345]}, {"de": "d2", "a": "pa", "sale": "izq", "puntos": [[120, 410]], "etiqueta": "Sí", "pos_etiqueta": [140, 400]}, {"de": "d2", "a": "pb", "sale": "der", "puntos": [[640, 410]], "etiqueta": "No", "pos_etiqueta": [590, 400]}, {"de": "pa", "a": "pk", "sale": "abajo", "puntos": [[120, 605], [360, 605]], "llega": [360, 605], "sin_flecha": true}, {"de": "pb", "a": "pk", "sale": "abajo", "puntos": [[640, 605], [360, 605]]}, {"de": "pk", "a": "d1", "sale": "der", "puntos": [[870, 660], [870, 205], [360, 205]], "llega": [360, 235]}], "uniones": [[360, 605], [360, 205]]}\n'
+            "```\n"
+            "\n"
+            "**Práctica 1 · Mezclar dos arreglos.** Seguir la función mezclar.\n"
+            "\n"
+            "## Ordenamiento por mezcla\n"
+            "\n"
+            "Con `mezclar`, ordenar es casi inmediato: un arreglo de 0 o 1 elementos ya está ordenado\n"
+            "(caso base); si no, se parte en dos mitades, se ordena cada una con una llamada recursiva\n"
+            "y se mezclan.\n"
+            "\n"
+            "```\n"
+            "Funcion mezclar(a, b)\n"
+            "    r <- ArregloDe(Longitud(a) + Longitud(b), 0)\n"
+            "    i <- 0                               // próximo de a\n"
+            "    j <- 0                               // próximo de b\n"
+            "    Para k <- 0 Hasta Longitud(r) - 1 Hacer\n"
+            "        Si j >= Longitud(b) O (i < Longitud(a) Y a[i] <= b[j]) Entonces\n"
+            "            r[k] <- a[i]\n"
+            "            i <- i + 1\n"
+            "        SiNo\n"
+            "            r[k] <- b[j]\n"
+            "            j <- j + 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Retornar r\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion copiar(v, inicio, final)         // copia v[inicio], ..., v[final - 1]\n"
+            "    r <- ArregloDe(final - inicio, 0)\n"
+            "    Para k <- inicio Hasta final - 1 Hacer\n"
+            "        r[k - inicio] <- v[k]\n"
+            "    FinPara\n"
+            "    Retornar r\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion ordenar(v)\n"
+            "    Si Longitud(v) <= 1 Entonces\n"
+            "        Retornar v                       // caso base: ya está ordenado\n"
+            "    FinSi\n"
+            "    medio <- Longitud(v) DIV 2\n"
+            "    izquierda <- ordenar(copiar(v, 0, medio))\n"
+            "    derecha <- ordenar(copiar(v, medio, Longitud(v)))\n"
+            "    Retornar mezclar(izquierda, derecha)\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir ordenar([5, 2, 4, 7, 1, 3, 2, 6])\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "partir_y_mezclar", "ancho": 860, "alto": 590, "titulo": "Ordenamiento por mezcla de [5, 2, 4, 7, 1, 3, 2, 6]", "descripcion": "Mitad de arriba: el arreglo se parte en dos mitades, cada mitad otra vez en dos, hasta quedar ocho arreglos de un elemento. Mitad de abajo: se mezclan de dos en dos: [2,5], [4,7], [1,3], [2,6]; después [2,4,5,7] y [1,2,3,6]; al final [1,2,2,3,4,5,6,7].", "nodos": {"p": {"forma": "proceso", "texto": "[5,2,4,7,1,3,2,6]", "x": 424.0, "y": 40, "w": 164, "h": 34}, "p0": {"forma": "proceso", "texto": "[5,2,4,7]", "x": 216.0, "y": 118, "w": 92, "h": 34}, "p00": {"forma": "proceso", "texto": "[5,2]", "x": 112.0, "y": 196, "w": 56, "h": 34}, "p000": {"forma": "proceso", "texto": "[5]", "x": 60.0, "y": 274, "w": 52, "h": 34}, "p001": {"forma": "proceso", "texto": "[2]", "x": 164.0, "y": 274, "w": 52, "h": 34}, "p01": {"forma": "proceso", "texto": "[4,7]", "x": 320.0, "y": 196, "w": 56, "h": 34}, "p010": {"forma": "proceso", "texto": "[4]", "x": 268.0, "y": 274, "w": 52, "h": 34}, "p011": {"forma": "proceso", "texto": "[7]", "x": 372.0, "y": 274, "w": 52, "h": 34}, "p1": {"forma": "proceso", "texto": "[1,3,2,6]", "x": 632.0, "y": 118, "w": 92, "h": 34}, "p10": {"forma": "proceso", "texto": "[1,3]", "x": 528.0, "y": 196, "w": 56, "h": 34}, "p100": {"forma": "proceso", "texto": "[1]", "x": 476.0, "y": 274, "w": 52, "h": 34}, "p101": {"forma": "proceso", "texto": "[3]", "x": 580.0, "y": 274, "w": 52, "h": 34}, "p11": {"forma": "proceso", "texto": "[2,6]", "x": 736.0, "y": 196, "w": 56, "h": 34}, "p110": {"forma": "proceso", "texto": "[2]", "x": 684.0, "y": 274, "w": 52, "h": 34}, "p111": {"forma": "proceso", "texto": "[6]", "x": 788.0, "y": 274, "w": 52, "h": 34}, "m00": {"forma": "proceso", "texto": "[2,5]", "x": 112.0, "y": 352, "w": 56, "h": 34}, "m01": {"forma": "proceso", "texto": "[4,7]", "x": 320.0, "y": 352, "w": 56, "h": 34}, "m0": {"forma": "proceso", "texto": "[2,4,5,7]", "x": 216.0, "y": 430, "w": 92, "h": 34}, "m10": {"forma": "proceso", "texto": "[1,3]", "x": 528.0, "y": 352, "w": 56, "h": 34}, "m11": {"forma": "proceso", "texto": "[2,6]", "x": 736.0, "y": 352, "w": 56, "h": 34}, "m1": {"forma": "proceso", "texto": "[1,2,3,6]", "x": 632.0, "y": 430, "w": 92, "h": 34}, "m": {"forma": "proceso", "texto": "[1,2,2,3,4,5,6,7]", "x": 424.0, "y": 508, "w": 164, "h": 34}}, "aristas": [{"de": "p00", "a": "p000"}, {"de": "p00", "a": "p001"}, {"de": "p0", "a": "p00"}, {"de": "p01", "a": "p010"}, {"de": "p01", "a": "p011"}, {"de": "p0", "a": "p01"}, {"de": "p", "a": "p0"}, {"de": "p10", "a": "p100"}, {"de": "p10", "a": "p101"}, {"de": "p1", "a": "p10"}, {"de": "p11", "a": "p110"}, {"de": "p11", "a": "p111"}, {"de": "p1", "a": "p11"}, {"de": "p", "a": "p1"}, {"de": "p000", "a": "m00"}, {"de": "p001", "a": "m00"}, {"de": "p010", "a": "m01"}, {"de": "p011", "a": "m01"}, {"de": "m00", "a": "m0"}, {"de": "m01", "a": "m0"}, {"de": "p100", "a": "m10"}, {"de": "p101", "a": "m10"}, {"de": "p110", "a": "m11"}, {"de": "p111", "a": "m11"}, {"de": "m10", "a": "m1"}, {"de": "m11", "a": "m1"}, {"de": "m0", "a": "m"}, {"de": "m1", "a": "m"}], "textos": [{"x": 820, "y": 157.0, "texto": "partir", "ancla": "end", "color": "--texto-suave"}, {"x": 820, "y": 391.0, "texto": "mezclar", "ancla": "end", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "Hay unos `log₂ n` niveles de mitades, y en cada nivel las mezclas, juntas, hacen menos de\n"
+            "`n` comparaciones. Por eso el total es **a lo sumo `n⌈log₂ n⌉`**, en cualquier caso: es\n"
+            "`O(n log n)`. Para `n = 1000` son menos de 10 000 comparaciones, contra 499 500 de la\n"
+            "burbuja en su peor caso. El precio es memoria: necesita arreglos auxiliares de tamaño `n`.\n"
+            "\n"
+            "**Práctica 2 · Qué devuelve cada llamada.** Seguir el ordenamiento por mezcla.\n"
+            "\n"
+            "## Quicksort: partir alrededor de un pivote\n"
+            "\n"
+            "**Quicksort** (Tony Hoare, 1961) elige un elemento, el **pivote**, y reacomoda el arreglo\n"
+            "para que los menores o iguales queden a su izquierda y los mayores a su derecha. El\n"
+            "pivote queda ya en su lugar definitivo, y basta ordenar, con la misma idea, cada lado.\n"
+            "\n"
+            "La partición de abajo (la de Lomuto) toma como pivote el último del tramo y recorre el\n"
+            "resto con `j`; `i` marca dónde termina la zona de los menores o iguales. Todo ocurre\n"
+            "**dentro del mismo arreglo**, sin arreglos auxiliares.\n"
+            "\n"
+            "```\n"
+            "Funcion particion(v, izq, der)\n"
+            "    pivote <- v[der]\n"
+            "    i <- izq - 1                         // fin de la zona de los menores o iguales\n"
+            "    Para j <- izq Hasta der - 1 Hacer\n"
+            "        Si v[j] <= pivote Entonces\n"
+            "            i <- i + 1\n"
+            "            temporal <- v[i]\n"
+            "            v[i] <- v[j]\n"
+            "            v[j] <- temporal\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    temporal <- v[i + 1]                 // el pivote, entre las dos zonas\n"
+            "    v[i + 1] <- v[der]\n"
+            "    v[der] <- temporal\n"
+            "    Retornar i + 1\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion quicksort(v, izq, der)\n"
+            "    Si izq < der Entonces\n"
+            "        p <- particion(v, izq, der)\n"
+            "        quicksort(v, izq, p - 1)\n"
+            "        quicksort(v, p + 1, der)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    v <- [7, 2, 9, 4, 3, 8, 5]\n"
+            "    quicksort(v, 0, Longitud(v) - 1)\n"
+            "    Escribir v\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Una partición.** Seguir la partición de Lomuto.\n"
+            "\n"
+            "## Cuánto cuesta quicksort\n"
+            "\n"
+            "Cada partición de un tramo de `m` elementos hace `m - 1` comparaciones. Todo depende de\n"
+            "qué tan parejo quede el corte:\n"
+            "\n"
+            "- **Peor caso:** si el pivote es siempre el mayor (por ejemplo, con el arreglo **ya\n"
+            "  ordenado**), un lado queda vacío y el otro con todo lo demás. Son\n"
+            "  `(n - 1) + (n - 2) + … + 1 = n(n - 1)/2` comparaciones: `O(n²)`.\n"
+            "- **En promedio,** si todos los órdenes del arreglo son igual de probables, el número\n"
+            "  esperado es exactamente `2(n + 1)Hₙ - 4n`, donde `Hₙ = 1 + 1/2 + … + 1/n`. Eso es\n"
+            "  aproximadamente `1,39 n log₂ n`: `O(n log n)`.\n"
+            "\n"
+            "Para no caer en el peor caso con datos ya ordenados, en la práctica se elige el pivote al\n"
+            "azar o como la mediana de tres elementos. Con eso quicksort suele ser el más rápido de\n"
+            "los dos, porque trabaja en el mismo arreglo.\n"
+            "\n"
+            "**Práctica 4 · El peor caso de quicksort.** Calcular el peor caso.\n"
+            "\n"
+            "## Mezcla o quicksort\n"
+            "\n"
+            "| | Mezcla | Quicksort |\n"
+            "|---|---|---|\n"
+            "| Peor caso | `O(n log n)` | `O(n²)` |\n"
+            "| Promedio | `O(n log n)` | `O(n log n)`, con menos movimientos |\n"
+            "| Memoria extra | arreglos de tamaño `n` | solo la pila de llamadas |\n"
+            "| Estable | sí, con `<=` en la mezcla | no |\n"
+            "\n"
+            "La mezcla da una **garantía**; quicksort suele ser más rápido en la práctica. La próxima\n"
+            "lección los compara con los demás y muestra que ningún ordenamiento por comparaciones\n"
+            "puede bajar de `n log n`.\n"
+            "\n"
+            "**Práctica 5 · La garantía.** Comparar los dos algoritmos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar copiar lo que queda** de un arreglo cuando el otro se acaba en la mezcla.\n"
+            "- **Usar `<` en vez de `<=` en la mezcla:** sigue ordenando, pero deja de ser estable.\n"
+            "- **Llamar `quicksort(v, izq, p)`** en vez de `p - 1`: el pivote ya está en su sitio, y\n"
+            "  con un tramo de dos elementos la recursión puede no terminar.\n"
+            "- **Creer que quicksort siempre es rápido.** Con el pivote fijo y datos ordenados es\n"
+            "  cuadrático.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Divide y vencerás:** dividir, resolver las partes, combinar.\n"
+            "- **Mezcla:** partir en mitades y mezclar; a lo sumo `n⌈log₂ n⌉` comparaciones; estable;\n"
+            "  memoria extra.\n"
+            "- **Quicksort:** partir alrededor de un pivote; `n(n - 1)/2` en el peor caso y\n"
+            "  `2(n + 1)Hₙ - 4n` en promedio; en el mismo arreglo.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Con las rebanadas (`v[:m]`) la mezcla queda más corta:\n"
+            "\n"
+            "```python\n"
+            "def mezclar(a, b):\n"
+            "    r, i, j = [], 0, 0\n"
+            "    while i < len(a) and j < len(b):\n"
+            "        if a[i] <= b[j]:\n"
+            "            r.append(a[i]); i += 1\n"
+            "        else:\n"
+            "            r.append(b[j]); j += 1\n"
+            "    return r + a[i:] + b[j:]\n"
+            "\n"
+            "def ordenar(v):\n"
+            "    if len(v) <= 1:\n"
+            "        return v\n"
+            "    m = len(v) // 2\n"
+            "    return mezclar(ordenar(v[:m]), ordenar(v[m:]))\n"
+            "\n"
+            "print(ordenar([5, 2, 4, 7, 1, 3, 2, 6]))\n"
+            "```\n"
+            "\n"
+            "Escribe `[1, 2, 2, 3, 4, 5, 6, 7]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-15,
+        track="track-0",
+        estimated_duration=40,
+        prerequisites_titles=["Fundamentos · Ordenamiento por inserción"],
+        exercises=[
+            ExerciseTemplate(
+                title="Mezclar dos arreglos",
+                description="Seguir la función mezclar.",
+                instructions="Con la función `mezclar`, ¿qué escribe `Escribir mezclar([1, 4, 9], [2, 3, 10, 12])`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion mezclar(a, b)\n    r <- ArregloDe(Longitud(a) + Longitud(b), 0)\n    i <- 0                               // próximo de a\n    j <- 0                               // próximo de b\n    Para k <- 0 Hasta Longitud(r) - 1 Hacer\n        Si j >= Longitud(b) O (i < Longitud(a) Y a[i] <= b[j]) Entonces\n            r[k] <- a[i]\n            i <- i + 1\n        SiNo\n            r[k] <- b[j]\n            j <- j + 1\n        FinSi\n    FinPara\n    Retornar r\nFinFuncion\n\nAlgoritmo Principal\n    Escribir mezclar([1, 4, 9], [2, 3, 10, 12])\nFinAlgoritmo",
+                    "ayuda": "En cada paso, el menor de los dos primeros que quedan.",
+                },
+                answer_key={"salida": "[1, 2, 3, 4, 9, 10, 12]"},
+            ),
+            ExerciseTemplate(
+                title="Qué devuelve cada llamada",
+                description="Seguir el ordenamiento por mezcla.",
+                instructions="Al ejecutar `ordenar([6, 1, 5, 2])`, completa lo que devuelve cada llamada.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Funcion mezclar(a, b)\n    r <- ArregloDe(Longitud(a) + Longitud(b), 0)\n    i <- 0                               // próximo de a\n    j <- 0                               // próximo de b\n    Para k <- 0 Hasta Longitud(r) - 1 Hacer\n        Si j >= Longitud(b) O (i < Longitud(a) Y a[i] <= b[j]) Entonces\n            r[k] <- a[i]\n            i <- i + 1\n        SiNo\n            r[k] <- b[j]\n            j <- j + 1\n        FinSi\n    FinPara\n    Retornar r\nFinFuncion\n\nFuncion copiar(v, inicio, final)         // copia v[inicio], ..., v[final - 1]\n    r <- ArregloDe(final - inicio, 0)\n    Para k <- inicio Hasta final - 1 Hacer\n        r[k - inicio] <- v[k]\n    FinPara\n    Retornar r\nFinFuncion\n\nFuncion ordenar(v)\n    Si Longitud(v) <= 1 Entonces\n        Retornar v                       // caso base: ya está ordenado\n    FinSi\n    medio <- Longitud(v) DIV 2\n    izquierda <- ordenar(copiar(v, 0, medio))\n    derecha <- ordenar(copiar(v, medio, Longitud(v)))\n    Retornar mezclar(izquierda, derecha)\nFinFuncion",
+                    "columnas": ["devuelve"],
+                    "filas": [
+                        {"etiqueta": "ordenar([6, 1])"},
+                        {"etiqueta": "ordenar([5, 2])"},
+                        {"etiqueta": "ordenar([6, 1, 5, 2])"},
+                    ],
+                    "ayuda": "Cada mitad queda ordenada y después se mezclan.",
+                },
+                answer_key={
+                    "columnas": ["devuelve"],
+                    "etiquetas_filas": [
+                        "ordenar([6, 1])",
+                        "ordenar([5, 2])",
+                        "ordenar([6, 1, 5, 2])",
+                    ],
+                    "celdas": [["[1, 6]"], ["[2, 5]"], ["[1, 2, 5, 6]"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Una partición",
+                description="Seguir la partición de Lomuto.",
+                instructions="Con la función `particion`, sigue este algoritmo y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion particion(v, izq, der)\n    pivote <- v[der]\n    i <- izq - 1                         // fin de la zona de los menores o iguales\n    Para j <- izq Hasta der - 1 Hacer\n        Si v[j] <= pivote Entonces\n            i <- i + 1\n            temporal <- v[i]\n            v[i] <- v[j]\n            v[j] <- temporal\n        FinSi\n    FinPara\n    temporal <- v[i + 1]                 // el pivote, entre las dos zonas\n    v[i + 1] <- v[der]\n    v[der] <- temporal\n    Retornar i + 1\nFinFuncion\n\nFuncion quicksort(v, izq, der)\n    Si izq < der Entonces\n        p <- particion(v, izq, der)\n        quicksort(v, izq, p - 1)\n        quicksort(v, p + 1, der)\n    FinSi\nFinFuncion\n\nAlgoritmo Principal\n    v <- [7, 2, 9, 4, 3, 8, 5]\n    p <- particion(v, 0, 6)\n    Escribir p\n    Escribir v\nFinAlgoritmo",
+                    "ayuda": "El pivote es 5. Los menores o iguales son 2, 4 y 3.",
+                },
+                answer_key={"salida": "3\n[2, 4, 3, 5, 9, 8, 7]"},
+            ),
+            ExerciseTemplate(
+                title="El peor caso de quicksort",
+                description="Calcular el peor caso.",
+                instructions="¿Cuántas comparaciones `v[j] <= pivote` hace este `quicksort` con un arreglo de 100 elementos que **ya está ordenado**?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas comparaciones hace?",
+                    "opciones": ["99", "664", "4950", "10000"],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: el pivote siempre es el mayor, y 99 + 98 + … + 1 = 100 · 99 / 2 = 4950.",
+                    "pista": "Cada partición deja un lado vacío y el otro con un elemento menos.",
+                },
+            ),
+            ExerciseTemplate(
+                title="La garantía",
+                description="Comparar los dos algoritmos.",
+                instructions="Necesitas un ordenamiento que **nunca** pase de `O(n log n)` comparaciones, sin importar cómo lleguen los datos. ¿Cuál de estos lo garantiza?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál lo garantiza?",
+                    "opciones": [
+                        "Quicksort con el último elemento como pivote",
+                        "Ordenamiento por mezcla",
+                        "Burbuja",
+                        "Inserción",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: la mezcla hace a lo sumo n⌈log₂ n⌉ comparaciones en cualquier caso.",
+                    "pista": "¿Cuál de ellos no tiene un peor caso cuadrático?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Comparar ordenamientos",
+        description=(
+            "Los cinco ordenamientos lado a lado, qué es la estabilidad, el límite de ordenar comparando y el ordenamiento por conteo."
+        ),
+        content=(
+            "## Los cinco, lado a lado\n"
+            "\n"
+            "Estos son los ordenamientos de las lecciones anteriores, con las comparaciones que hacen\n"
+            "sobre un arreglo de `n` elementos:\n"
+            "\n"
+            "| Algoritmo | Ya ordenado | Al revés | Promedio | Memoria extra | Estable |\n"
+            "|---|---|---|---|---|---|\n"
+            "| Selección | `n(n - 1)/2` | `n(n - 1)/2` | `O(n²)` | ninguna | no |\n"
+            "| Burbuja mejorada | `n - 1` | `n(n - 1)/2` | `O(n²)` | ninguna | sí |\n"
+            "| Inserción | `n - 1` | `n(n - 1)/2` | `O(n²)` | ninguna | sí |\n"
+            "| Mezcla | `O(n log n)` | `O(n log n)` | `O(n log n)` | `n` | sí |\n"
+            "| Quicksort | `n(n - 1)/2` | `n(n - 1)/2` | `O(n log n)` | la pila | no |\n"
+            "\n"
+            "Y estas son las comparaciones **contadas al ejecutar** el pseudocódigo de cada lección con\n"
+            "`n = 100`:\n"
+            "\n"
+            "| Algoritmo | Ya ordenado | Al revés | Al azar |\n"
+            "|---|---|---|---|\n"
+            "| Selección | 4 950 | 4 950 | 4 950 |\n"
+            "| Burbuja mejorada | 99 | 4 950 | 4797 |\n"
+            "| Inserción | 99 | 4 950 | 2487 |\n"
+            "| Mezcla | 316 | 356 | 541 |\n"
+            "| Quicksort | 4 950 | 4 950 | 574 |\n"
+            "\n"
+            "Quicksort con el último elemento como pivote es justo el peor con datos ordenados; con\n"
+            "datos al azar, quicksort y mezcla quedan muy por debajo de los tres cuadráticos.\n"
+            "\n"
+            "**Práctica 1 · El que no cambia.** Leer la tabla de comparaciones.\n"
+            "\n"
+            "## Estabilidad\n"
+            "\n"
+            "Un ordenamiento es **estable** si los elementos que empatan quedan en el mismo orden en\n"
+            "que estaban. No importa con números sueltos, pero sí con registros. Aquí la lista está\n"
+            "en orden alfabético y se ordena por nota con inserción, que es estable:\n"
+            "\n"
+            "```\n"
+            "Algoritmo OrdenarPorNota\n"
+            "    v <- ArregloDe(4, 0)                 // en orden alfabético\n"
+            '    v[0] <- Registro(nombre: "Ana", nota: 4)\n'
+            '    v[1] <- Registro(nombre: "Beto", nota: 3)\n'
+            '    v[2] <- Registro(nombre: "Caro", nota: 4)\n'
+            '    v[3] <- Registro(nombre: "Dani", nota: 3)\n'
+            "    Para i <- 1 Hasta Longitud(v) - 1 Hacer      // inserción, comparando solo la nota\n"
+            "        x <- v[i]\n"
+            "        j <- i - 1\n"
+            "        Mientras j >= 0 Y v[j].nota > x.nota Hacer\n"
+            "            v[j + 1] <- v[j]\n"
+            "            j <- j - 1\n"
+            "        FinMientras\n"
+            "        v[j + 1] <- x\n"
+            "    FinPara\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            '        Escribir v[i].nombre, " ", v[i].nota\n'
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Beto sigue antes que Dani y Ana antes que Caro: los que empatan conservan el orden\n"
+            "alfabético. Con un ordenamiento **no estable** podría salir Dani antes que Beto.\n"
+            "\n"
+            "Selección no es estable porque su intercambio puede saltar por encima de un igual: en\n"
+            "`[2ᵃ, 2ᵇ, 1]`, el menor es el 1 y se intercambia con el primer 2, que queda **después**\n"
+            "del otro: `[1, 2ᵇ, 2ᵃ]`. Quicksort tampoco lo es, por la misma razón.\n"
+            "\n"
+            "**Práctica 2 · Selección con empates.** Ver por qué selección no es estable.\n"
+            "\n"
+            "## Ningún ordenamiento por comparaciones baja de n log n\n"
+            "\n"
+            "Todos los ordenamientos anteriores solo aprenden del arreglo **comparando dos\n"
+            "elementos**. Cualquier algoritmo así se puede dibujar como un **árbol de decisión**: cada\n"
+            'rombo es una comparación y cada salida dice en qué orden quedan (`"a, c, b"` quiere decir `a <= c <= b`). Para tres valores `a`, `b`, `c`:\n'
+            "\n"
+            "```diagrama\n"
+            '{"id": "arbol_de_decision_3", "ancho": 1240, "alto": 700, "titulo": "Árbol de decisión para ordenar tres valores a, b y c", "descripcion": "Leer a, b, c. Decisión ¿a menor o igual que b? Si es sí: decisión ¿b menor o igual que c? Si es sí: escribe a, b, c. Si es no: decisión ¿a menor o igual que c? Si es sí: escribe a, c, b; si es no: escribe c, a, b. Si a no es menor o igual que b: decisión ¿a menor o igual que c? Si es sí: escribe b, a, c. Si es no: decisión ¿b menor o igual que c? Si es sí: escribe b, c, a; si es no: escribe c, b, a. Cada camino hace a lo sumo tres comparaciones y hay seis salidas.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 560, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer a, b, c", "x": 560, "y": 115, "w": 170}, "d1": {"forma": "decision", "texto": "¿a <= b?", "x": 560, "y": 210, "w": 150, "h": 76}, "d2": {"forma": "decision", "texto": "¿b <= c?", "x": 290, "y": 320, "w": 150, "h": 76}, "d4": {"forma": "decision", "texto": "¿a <= c?", "x": 830, "y": 320, "w": 150, "h": 76}, "h1": {"forma": "salida", "texto": "Escribir \\"a, b, c\\"", "x": 120, "y": 440, "w": 176}, "d3": {"forma": "decision", "texto": "¿a <= c?", "x": 450, "y": 440, "w": 150, "h": 76}, "h2": {"forma": "salida", "texto": "Escribir \\"a, c, b\\"", "x": 340, "y": 570, "w": 176}, "h3": {"forma": "salida", "texto": "Escribir \\"c, a, b\\"", "x": 560, "y": 570, "w": 176}, "h4": {"forma": "salida", "texto": "Escribir \\"b, a, c\\"", "x": 720, "y": 440, "w": 176}, "d5": {"forma": "decision", "texto": "¿b <= c?", "x": 1010, "y": 440, "w": 150, "h": 76}, "h5": {"forma": "salida", "texto": "Escribir \\"b, c, a\\"", "x": 900, "y": 570, "w": 176}, "h6": {"forma": "salida", "texto": "Escribir \\"c, b, a\\"", "x": 1120, "y": 570, "w": 176}, "f1": {"forma": "fin", "texto": "Fin", "x": 120, "y": 515}, "f2": {"forma": "fin", "texto": "Fin", "x": 340, "y": 645}, "f3": {"forma": "fin", "texto": "Fin", "x": 560, "y": 645}, "f4": {"forma": "fin", "texto": "Fin", "x": 720, "y": 510, "w": 80}, "f5": {"forma": "fin", "texto": "Fin", "x": 900, "y": 645}, "f6": {"forma": "fin", "texto": "Fin", "x": 1120, "y": 645}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "d1"}, {"de": "d1", "a": "d2", "sale": "izq", "puntos": [[290, 210]], "etiqueta": "Sí", "pos_etiqueta": [465, 200]}, {"de": "d1", "a": "d4", "sale": "der", "puntos": [[830, 210]], "etiqueta": "No", "pos_etiqueta": [655, 200]}, {"de": "d2", "a": "h1", "sale": "izq", "puntos": [[120, 320]], "etiqueta": "Sí", "pos_etiqueta": [195, 310]}, {"de": "d2", "a": "d3", "sale": "der", "puntos": [[450, 320]], "etiqueta": "No", "pos_etiqueta": [385, 310]}, {"de": "d3", "a": "h2", "sale": "izq", "puntos": [[340, 440]], "etiqueta": "Sí", "pos_etiqueta": [362, 430]}, {"de": "d3", "a": "h3", "sale": "der", "puntos": [[560, 440]], "etiqueta": "No", "pos_etiqueta": [538, 430]}, {"de": "d4", "a": "h4", "sale": "izq", "puntos": [[720, 320]], "etiqueta": "Sí", "pos_etiqueta": [745, 310]}, {"de": "d4", "a": "d5", "sale": "der", "puntos": [[1010, 320]], "etiqueta": "No", "pos_etiqueta": [925, 310]}, {"de": "d5", "a": "h5", "sale": "izq", "puntos": [[900, 440]], "etiqueta": "Sí", "pos_etiqueta": [922, 430]}, {"de": "d5", "a": "h6", "sale": "der", "puntos": [[1120, 440]], "etiqueta": "No", "pos_etiqueta": [1098, 430]}, {"de": "h1", "a": "f1"}, {"de": "h2", "a": "f2"}, {"de": "h3", "a": "f3"}, {"de": "h4", "a": "f4"}, {"de": "h5", "a": "f5"}, {"de": "h6", "a": "f6"}]}\n'
+            "```\n"
+            "\n"
+            "Con `n` elementos hay `n!` órdenes posibles, y cada uno necesita su propia salida. Un\n"
+            "árbol en el que cada camino hace a lo sumo `h` comparaciones tiene como mucho `2ʰ`\n"
+            "salidas. Entonces `2ʰ ≥ n!`, es decir, en el peor caso hacen falta **al menos\n"
+            "`⌈log₂ n!⌉` comparaciones**:\n"
+            "\n"
+            "| `n` | `n!` | `⌈log₂ n!⌉` |\n"
+            "|---|---|---|\n"
+            "| 3 | 6 | 3 |\n"
+            "| 4 | 24 | 5 |\n"
+            "| 8 | 40 320 | 16 |\n"
+            "| 16 | 20 922 789 888 000 | 45 |\n"
+            "\n"
+            "Como `log₂ n!` es del orden de `n log₂ n`, **ningún** ordenamiento por comparaciones\n"
+            "puede ser mejor que `O(n log n)` en el peor caso. La mezcla está en ese orden: es óptima\n"
+            "salvo por una constante. Con 4 elementos, la mezcla del pseudocódigo hace en el peor caso\n"
+            "exactamente 5 comparaciones, el mínimo posible.\n"
+            "\n"
+            "**Práctica 3 · La cota para cuatro.** Aplicar la cota inferior.\n"
+            "\n"
+            "## Ordenar sin comparar: conteo\n"
+            "\n"
+            "La cota anterior vale para algoritmos que comparan. Si los datos son **números enteros\n"
+            "entre 0 y `k`**, se puede ordenar sin comparar nada: se **cuenta** cuántas veces aparece\n"
+            "cada valor y se escriben en orden.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Conteo\n"
+            "    Leer v, k                            // números enteros entre 0 y k\n"
+            "    cuenta <- ArregloDe(k + 1, 0)\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        cuenta[v[i]] <- cuenta[v[i]] + 1 // cuántas veces aparece cada valor\n"
+            "    FinPara\n"
+            "    r <- []\n"
+            "    Para x <- 0 Hasta k Hacer\n"
+            "        Para veces <- 1 Hasta cuenta[x] Hacer\n"
+            "            Agregar(r, x)                // x, tantas veces como apareció\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir r\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El primer `Para` hace `n` vueltas y el segundo, contando las vueltas internas, `k + 1 +\n"
+            "n`. Es tiempo `O(n + k)`: lineal si `k` no es mucho más grande que `n`. No contradice la\n"
+            "cota de `n log n` porque **no compara** elementos. A cambio, solo sirve con claves enteras\n"
+            "en un rango pequeño y gasta un arreglo de tamaño `k + 1`.\n"
+            "\n"
+            "**Práctica 4 · Ordenar por conteo.** Seguir el ordenamiento por conteo.\n"
+            "\n"
+            "**Práctica 5 · Cuándo sirve el conteo.** Reconocer cuándo conviene contar.\n"
+            "\n"
+            "## Cuál usar\n"
+            "\n"
+            "- **Pocos datos o casi ordenados:** inserción. Simple y muy rápida en esos casos.\n"
+            "- **Garantía de `O(n log n)` y estabilidad:** mezcla.\n"
+            "- **Lo más rápido en promedio, sin memoria extra:** quicksort con pivote al azar.\n"
+            "- **Enteros en un rango pequeño:** conteo.\n"
+            "- **En un programa real:** el ordenamiento de la biblioteca del lenguaje, que ya combina\n"
+            "  varias de estas ideas.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Elegir por el mejor caso.** Importan el peor y el promedio con tus datos.\n"
+            "- **Olvidar la estabilidad** al ordenar registros por una segunda clave.\n"
+            "- **Creer que hay ordenamientos por comparaciones más rápidos que `n log n`** en el peor\n"
+            "  caso: la cota lo impide.\n"
+            "- **Usar conteo con valores enormes**: el arreglo `cuenta` sería gigantesco.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Cuadráticos:** selección, burbuja, inserción; **`n log n`:** mezcla y quicksort (en\n"
+            "  promedio).\n"
+            "- **Estables:** burbuja, inserción, mezcla; **no estables:** selección, quicksort.\n"
+            "- **Cota inferior:** al menos `⌈log₂ n!⌉` comparaciones en el peor caso.\n"
+            "- **Conteo:** `O(n + k)` sin comparar, solo con enteros en un rango pequeño.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "`sorted` es estable y acepta una función `key` que dice por qué ordenar:\n"
+            "\n"
+            "```python\n"
+            'estudiantes = [("Ana", 4), ("Beto", 3), ("Caro", 4), ("Dani", 3)]\n'
+            "print(sorted(estudiantes, key=lambda e: e[1]))\n"
+            "```\n"
+            "\n"
+            "Escribe `[('Beto', 3), ('Dani', 3), ('Ana', 4), ('Caro', 4)]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-14,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Mezcla y quicksort"],
+        exercises=[
+            ExerciseTemplate(
+                title="El que no cambia",
+                description="Leer la tabla de comparaciones.",
+                instructions="¿Cuál de estos ordenamientos hace **exactamente el mismo número** de comparaciones con cualquier arreglo de `n` elementos?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál hace siempre las mismas comparaciones?",
+                    "opciones": [
+                        "Inserción",
+                        "Selección",
+                        "Quicksort",
+                        "Burbuja mejorada",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: selección siempre busca el menor en todo lo que falta, n(n - 1)/2 comparaciones.",
+                    "pista": "¿Cuál recorre siempre todo lo que falta, aunque ya esté ordenado?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Selección con empates",
+                description="Ver por qué selección no es estable.",
+                instructions="Se ordena con selección `[3ᵃ, 3ᵇ, 1, 2]` comparando solo el número (las letras marcan el orden original). ¿Cómo queda?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cómo queda?",
+                    "opciones": [
+                        "[1, 2, 3ᵃ, 3ᵇ]",
+                        "[1, 2, 3ᵇ, 3ᵃ]",
+                        "[2, 1, 3ᵃ, 3ᵇ]",
+                        "[1, 3ᵃ, 2, 3ᵇ]",
+                    ],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto, aquí no se nota: el 1 cambia con 3ᵃ ([1, 3ᵇ, 3ᵃ, 2]) y luego el 2 cambia con 3ᵇ ([1, 2, 3ᵃ, 3ᵇ]). Dos saltos devolvieron el orden; en [2ᵃ, 2ᵇ, 1] solo hay uno y sí se invierte.",
+                    "pista": "Haz los intercambios uno por uno.",
+                },
+            ),
+            ExerciseTemplate(
+                title="La cota para cuatro",
+                description="Aplicar la cota inferior.",
+                instructions="¿Cuál es el menor número de comparaciones con el que **cualquier** algoritmo puede ordenar 4 elementos en el peor caso?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas comparaciones, como mínimo?",
+                    "opciones": ["4", "5", "6", "24"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: hay 4! = 24 órdenes, 2⁴ = 16 < 24 ≤ 32 = 2⁵, así que hacen falta 5.",
+                    "pista": "Busca la menor potencia de 2 que sea al menos 4! = 24.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Ordenar por conteo",
+                description="Seguir el ordenamiento por conteo.",
+                instructions="Sigue `Conteo` con `v = [4, 0, 2, 4, 1, 0]` y `k = 4`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Conteo\n    Leer v, k                            // números enteros entre 0 y k\n    cuenta <- ArregloDe(k + 1, 0)\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        cuenta[v[i]] <- cuenta[v[i]] + 1 // cuántas veces aparece cada valor\n    FinPara\n    r <- []\n    Para x <- 0 Hasta k Hacer\n        Para veces <- 1 Hasta cuenta[x] Hacer\n            Agregar(r, x)                // x, tantas veces como apareció\n        FinPara\n    FinPara\n    Escribir r\nFinAlgoritmo",
+                    "valores": {"v": [4, 0, 2, 4, 1, 0], "k": 4},
+                    "ayuda": "cuenta = [2, 1, 1, 0, 2].",
+                },
+                answer_key={"salida": "[0, 0, 1, 2, 4, 4]"},
+            ),
+            ExerciseTemplate(
+                title="Cuándo sirve el conteo",
+                description="Reconocer cuándo conviene contar.",
+                instructions="¿En cuál de estos casos conviene el ordenamiento por conteo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Dónde conviene contar?",
+                    "opciones": [
+                        "Ordenar un millón de notas enteras de 0 a 100",
+                        "Ordenar 50 nombres",
+                        "Ordenar 1000 números reales cualesquiera",
+                        "Ordenar 10 números entre 0 y mil millones",
+                    ],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Exacto: son enteros con k = 100, muy pequeño frente a n = 1 000 000.",
+                    "pista": "Necesita claves enteras y un k pequeño frente a n.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Correctitud",
+        description=(
+            "Probar no basta: afirmaciones, invariantes y variantes para demostrar que un algoritmo acierta y termina."
+        ),
+        content=(
+            "## Probar no basta\n"
+            "\n"
+            "Hasta ahora hemos comprobado los algoritmos con casos: si da bien con 5, 10 y 100,\n"
+            "parece correcto. Pero un caso que funciona no demuestra nada sobre los infinitos casos\n"
+            "que no probamos. Edsger Dijkstra lo resumió así: las pruebas pueden mostrar que hay\n"
+            "errores, pero no que no los hay.\n"
+            "\n"
+            "Un algoritmo es **correcto** si, para **toda** entrada que cumple lo que se supone\n"
+            "(la **precondición**), termina y deja lo que promete (la **poscondición**). Para\n"
+            "demostrarlo se usan dos herramientas: la **invariante**, que dice qué es verdad en cada\n"
+            "vuelta, y la **variante**, que muestra que las vueltas se acaban.\n"
+            "\n"
+            "## Afirmaciones sobre el diagrama\n"
+            "\n"
+            "Robert Floyd propuso en 1967 escribir, sobre las flechas de un diagrama de flujo, una\n"
+            "**afirmación**: algo que es verdad **cada vez** que el flujo pasa por ahí. Así queda la\n"
+            "suma `1 + 2 + … + n`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaHastaN\n"
+            "    Leer n                           // se supone n >= 0\n"
+            "    suma <- 0\n"
+            "    i <- 1\n"
+            "    Mientras i <= n Hacer            // invariante: suma = 1 + 2 + ... + (i - 1)\n"
+            "        suma <- suma + i\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir suma                    // aquí i = n + 1, así que suma = 1 + 2 + ... + n\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "suma_con_asertos", "ancho": 900, "alto": 640, "titulo": "Diagrama de flujo de la suma 1 + 2 + … + n, con sus afirmaciones", "descripcion": "Inicio. Leer n, con n mayor o igual que 0. Proceso: suma toma 0 e i toma 1. Sobre la flecha que llega a la decisión está escrita la afirmación: suma es igual a 1 más 2 hasta i menos 1, e i es menor o igual que n más 1. Decisión: ¿i es menor o igual que n? Si es sí: suma toma suma más i, i toma i más 1, y el flujo vuelve a la decisión. Si es no, sobre la flecha está escrito: i es igual a n más 1, así que suma es 1 más 2 hasta n. Escribir suma. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 260, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer n", "x": 260, "y": 115}, "init": {"forma": "proceso", "texto": "suma <- 0\\ni <- 1", "x": 260, "y": 205}, "dec": {"forma": "decision", "texto": "¿i <= n?", "x": 260, "y": 350, "w": 170, "h": 84}, "cuerpo": {"forma": "proceso", "texto": "suma <- suma + i\\ni <- i + 1", "x": 260, "y": 480, "w": 200}, "esc": {"forma": "salida", "texto": "Escribir suma", "x": 640, "y": 480, "w": 180}, "fin": {"forma": "fin", "texto": "Fin", "x": 640, "y": 565}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "cuerpo", "etiqueta": "Sí", "pos_etiqueta": [272, 420]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[640, 350]], "etiqueta": "No", "pos_etiqueta": [365, 340]}, {"de": "cuerpo", "a": "dec", "sale": "abajo", "puntos": [[260, 555], [90, 555], [90, 280]], "llega": [256, 280]}, {"de": "esc", "a": "fin"}], "uniones": [[260, 280]], "textos": [{"x": 330, "y": 263, "texto": "{ suma = 1 + 2 + … + (i − 1) }", "peso": 700, "color": "--aviso"}, {"x": 330, "y": 283, "texto": "{ 1 ≤ i ≤ n + 1 }", "peso": 700, "color": "--aviso"}, {"x": 455, "y": 385, "texto": "{ i = n + 1 }", "peso": 700, "color": "--aviso"}, {"x": 455, "y": 405, "texto": "{ suma = 1 + 2 + … + n }", "peso": 700, "color": "--aviso"}, {"x": 20, "y": 615, "texto": "Entre llaves: lo que se cumple cada vez que el flujo pasa por esa flecha.", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "La afirmación de la flecha que llega al rombo es la **invariante del bucle**:\n"
+            "`suma = 1 + 2 + … + (i - 1)`. Se demuestra en tres pasos, igual que una inducción:\n"
+            "\n"
+            "1. **Al empezar:** `i = 1` y `suma = 0`, que es la suma vacía. Se cumple.\n"
+            "2. **Se conserva:** si se cumple al entrar a una vuelta, la vuelta suma `i` y aumenta\n"
+            "   `i` en 1, así que al final vuelve a cumplirse con el nuevo `i`.\n"
+            "3. **Al salir:** el bucle termina cuando `i <= n` es falso. Como `i` empieza en 1, crece\n"
+            "   de uno en uno y `n >= 0`, sale exactamente con `i = n + 1`. Reemplazando,\n"
+            "   `suma = 1 + 2 + … + n`, que es lo que se quería.\n"
+            "\n"
+            "**Práctica 1 · La invariante en una traza.** Comprobar la invariante vuelta por vuelta.\n"
+            "\n"
+            "## Que termine: la variante\n"
+            "\n"
+            "La invariante dice que, **si** el bucle termina, el resultado es el correcto. Falta ver\n"
+            "que termina. Para eso se busca una **variante**: una cantidad entera que **baja** en cada\n"
+            "vuelta y **no puede bajar para siempre** (por ejemplo, porque nunca es negativa).\n"
+            "\n"
+            "- En la suma, la variante es `n + 1 - i`: empieza en `n` y baja 1 por vuelta.\n"
+            "- En Euclides, la variante es `n`: el nuevo `n` es un resto de dividir entre el viejo\n"
+            "  `n`, así que es menor, y un resto nunca es negativo.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Euclides\n"
+            "    Leer m, n                        // se supone m >= 0, n >= 0, no los dos 0\n"
+            "    Mientras n > 0 Hacer             // invariante: mcd(m, n) no cambia\n"
+            "        r <- m MOD n\n"
+            "        m <- n\n"
+            "        n <- r                       // variante: n baja y nunca es negativo\n"
+            "    FinMientras\n"
+            "    Escribir m                       // aquí n = 0 y mcd(m, 0) = m\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La invariante de Euclides es que `mcd(m, n)` no cambia, porque `mcd(m, n) = mcd(n, m MOD\n"
+            "n)`. Al salir, `n = 0`, y `mcd(m, 0) = m`. Invariante más variante: Euclides es correcto\n"
+            "para toda pareja de enteros no negativos que no sean los dos 0.\n"
+            "\n"
+            "**Práctica 2 · La variante de Euclides.** Reconocer qué garantiza que un bucle termina.\n"
+            "\n"
+            "## Invariantes de algoritmos que ya conoces\n"
+            "\n"
+            "| Algoritmo | Invariante | Variante |\n"
+            "|---|---|---|\n"
+            "| Inserción | `v[0..i - 1]` está ordenado y tiene los mismos elementos que al comienzo | `n - i` |\n"
+            "| Búsqueda binaria | si `buscado` está en `v`, está entre `v[izq]` y `v[der]` | `der - izq` |\n"
+            "| Máximo de un arreglo | `maximo` es el máximo de `v[0..i - 1]` | `n - i` |\n"
+            "\n"
+            "La invariante de la búsqueda binaria explica por qué se puede descartar media mitad: si\n"
+            "`v[medio] < buscado`, como el arreglo está ordenado, `buscado` no puede estar en\n"
+            "`v[izq..medio]`, y la invariante se conserva con `izq = medio + 1`.\n"
+            "\n"
+            "**Práctica 3 · La invariante de la búsqueda binaria.** Reconocer la invariante.\n"
+            "\n"
+            "## Encontrar un error con la invariante\n"
+            "\n"
+            "Las invariantes también sirven para **encontrar** errores. En esta versión de la suma\n"
+            "alguien escribió `i < n`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo SumaConError\n"
+            "    Leer n                           // se supone n >= 0\n"
+            "    suma <- 0\n"
+            "    i <- 1\n"
+            "    Mientras i < n Hacer\n"
+            "        suma <- suma + i\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir suma                    // aquí i = n + 1, así que suma = 1 + 2 + ... + n\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "La invariante se sigue cumpliendo, pero ahora el bucle sale cuando `i < n` es falso, es\n"
+            "decir, con `i = n`. Reemplazando, `suma = 1 + … + (n - 1)`: falta sumar `n`. El error\n"
+            "no está en el cuerpo del bucle, sino en la condición de salida.\n"
+            "\n"
+            "**Práctica 4 · La suma que se queda corta.** Usar la invariante para predecir un error.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Elegir una invariante que no sirve.** Debe ser verdad siempre **y**, junto con la\n"
+            "  condición de salida, dar la poscondición.\n"
+            "- **Olvidar la precondición.** La suma supone `n >= 0`; Euclides, que no son los dos 0.\n"
+            "- **Demostrar que se conserva y olvidar el inicio.** Los tres pasos van juntos.\n"
+            "- **Olvidar la terminación.** Una invariante correcta no impide un bucle infinito.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Correcto:** para toda entrada que cumple la precondición, termina y cumple la\n"
+            "  poscondición.\n"
+            "- **Invariante:** se cumple al empezar, se conserva en cada vuelta y, al salir, da el\n"
+            "  resultado.\n"
+            "- **Variante:** un entero que baja en cada vuelta y no puede bajar para siempre.\n"
+            "- **Afirmaciones de Floyd:** lo que es verdad cada vez que el flujo pasa por una flecha.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Python tiene `assert`, que detiene el programa con un error si la condición es falsa.\n"
+            "Sirve para dejar escritas las afirmaciones y vigilarlas mientras se prueba:\n"
+            "\n"
+            "```python\n"
+            "def suma_hasta(n):\n"
+            "    assert n >= 0                       # precondición\n"
+            "    suma, i = 0, 1\n"
+            "    while i <= n:\n"
+            "        assert suma == i * (i - 1) // 2  # invariante\n"
+            "        suma += i\n"
+            "        i += 1\n"
+            "    assert i == n + 1 and suma == n * (n + 1) // 2  # poscondición\n"
+            "    return suma\n"
+            "\n"
+            "print(suma_hasta(100))\n"
+            "```\n"
+            "\n"
+            "Escribe `5050`. Un `assert` comprueba solo los casos que se ejecutan; no reemplaza la\n"
+            "demostración.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-13,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Comparar ordenamientos"],
+        exercises=[
+            ExerciseTemplate(
+                title="La invariante en una traza",
+                description="Comprobar la invariante vuelta por vuelta.",
+                instructions="Sigue `SumaHastaN` con `n = 4` y completa los valores al **final** de cada vuelta. La última columna es `1 + … + (i - 1)`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaHastaN\n    Leer n                           // se supone n >= 0\n    suma <- 0\n    i <- 1\n    Mientras i <= n Hacer            // invariante: suma = 1 + 2 + ... + (i - 1)\n        suma <- suma + i\n        i <- i + 1\n    FinMientras\n    Escribir suma                    // aquí i = n + 1, así que suma = 1 + 2 + ... + n\nFinAlgoritmo",
+                    "valores": {"n": 4},
+                    "columnas": ["i", "suma", "1 + … + (i - 1)"],
+                    "filas": [
+                        {"etiqueta": "vuelta 1", "fijas": ["2", "1", "1"]},
+                        {"etiqueta": "vuelta 2"},
+                        {"etiqueta": "vuelta 3"},
+                        {"etiqueta": "vuelta 4"},
+                    ],
+                    "ayuda": "Si las dos últimas columnas no coinciden, revisa la traza: la invariante siempre se cumple.",
+                },
+                answer_key={
+                    "columnas": ["i", "suma", "1 + … + (i - 1)"],
+                    "etiquetas_filas": ["vuelta 1", "vuelta 2", "vuelta 3", "vuelta 4"],
+                    "celdas": [
+                        ["2", "1", "1"],
+                        ["3", "3", "3"],
+                        ["4", "6", "6"],
+                        ["5", "10", "10"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="La variante de Euclides",
+                description="Reconocer qué garantiza que un bucle termina.",
+                instructions="¿Por qué el bucle de `Euclides` siempre termina?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Por qué termina?",
+                    "opciones": [
+                        "Porque m siempre es mayor que n",
+                        "Porque n es un entero que baja en cada vuelta y nunca es negativo",
+                        "Porque mcd(m, n) no cambia",
+                        "Porque se repite a lo sumo 10 veces",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: el nuevo n es m MOD n, que está entre 0 y n - 1. Una cantidad así no puede bajar para siempre.",
+                    "pista": "La invariante dice qué se conserva; la variante, qué se acaba.",
+                },
+            ),
+            ExerciseTemplate(
+                title="La invariante de la búsqueda binaria",
+                description="Reconocer la invariante.",
+                instructions="¿Cuál es la afirmación que se mantiene en cada vuelta de la búsqueda binaria?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuál es la invariante?",
+                    "opciones": [
+                        "izq es siempre 0",
+                        "Si buscado está en v, está entre v[izq] y v[der]",
+                        "v[medio] es igual a buscado",
+                        "der - izq aumenta",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: cada vuelta descarta solo la parte donde buscado no puede estar.",
+                    "pista": "¿Qué se puede asegurar del tramo que queda por revisar?",
+                },
+            ),
+            ExerciseTemplate(
+                title="La suma que se queda corta",
+                description="Usar la invariante para predecir un error.",
+                instructions="Sigue `SumaConError` con `n = 8` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SumaConError\n    Leer n                           // se supone n >= 0\n    suma <- 0\n    i <- 1\n    Mientras i < n Hacer\n        suma <- suma + i\n        i <- i + 1\n    FinMientras\n    Escribir suma                    // aquí i = n + 1, así que suma = 1 + 2 + ... + n\nFinAlgoritmo",
+                    "valores": {"n": 8},
+                    "ayuda": "Sale con i = n: suma = 1 + … + (n - 1).",
+                },
+                answer_key={"salida": "28"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Pilas y colas",
+        description=(
+            "Dos formas de guardar y sacar datos: la pila, con los paréntesis balanceados, y la cola, con el costo de cada operación."
+        ),
+        content=(
+            "## Pila: el último que entra es el primero que sale\n"
+            "\n"
+            "Una **pila** guarda elementos uno encima de otro, como una pila de platos: solo se puede\n"
+            "poner un elemento **arriba** (*apilar*) y quitar el de **arriba** (*desapilar*). El\n"
+            "último que entra es el primero que sale; en inglés se le dice LIFO (*last in, first out*).\n"
+            "\n"
+            "En el pseudocódigo, la pila es un arreglo cuyo final es la cima: `Agregar(pila, x)` apila\n"
+            "y `QuitarUltimo(pila)` desapila y devuelve el elemento quitado. Las dos operaciones\n"
+            "cuestan un solo paso, sin importar cuántos elementos haya.\n"
+            "\n"
+            "```\n"
+            "Algoritmo UsarPila\n"
+            "    pila <- []\n"
+            "    Agregar(pila, 10)                // apilar\n"
+            "    Agregar(pila, 20)\n"
+            "    Agregar(pila, 30)\n"
+            "    Escribir QuitarUltimo(pila)      // desapilar: sale el último que entró\n"
+            "    Escribir QuitarUltimo(pila)\n"
+            "    Agregar(pila, 40)\n"
+            "    Escribir pila\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Qué sale de la pila.** Seguir apilar y desapilar.\n"
+            "\n"
+            "## Paréntesis balanceados\n"
+            "\n"
+            "Un uso clásico: revisar si los paréntesis de un texto están bien cerrados. Cada `(` se\n"
+            "apila; cada `)` desapila su pareja. Hay error si llega un `)` con la pila vacía, o si al\n"
+            "final quedan `(` sin cerrar.\n"
+            "\n"
+            "```\n"
+            "Algoritmo ParentesisBalanceados\n"
+            "    Leer s                           // un texto con solo ( y )\n"
+            "    pila <- []\n"
+            "    i <- 0\n"
+            "    bien <- Verdadero\n"
+            "    Mientras i < Longitud(s) Y bien Hacer\n"
+            '        Si s[i] = "(" Entonces\n'
+            "            Agregar(pila, s[i])\n"
+            "        SiNo\n"
+            "            Si Longitud(pila) = 0 Entonces\n"
+            "                bien <- Falso            // un ) sin su (\n"
+            "            SiNo\n"
+            "                x <- QuitarUltimo(pila)\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir bien Y Longitud(pila) = 0   // y no sobra ningún (\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "parentesis_con_pila", "ancho": 1000, "alto": 950, "titulo": "Diagrama de flujo: paréntesis balanceados con una pila", "descripcion": "Inicio. Leer s. Proceso: pila vacía, i toma 0, bien toma Verdadero. Decisión: ¿i es menor que Longitud de s y bien? Si es no: Escribir bien y Longitud de pila igual a 0, y Fin. Si es sí: decisión ¿s en i es un paréntesis que abre? Si es sí: Agregar s en i a la pila. Si es no: decisión ¿la pila está vacía? Si es sí: bien toma Falso. Si es no: x toma QuitarUltimo de pila. Los tres caminos se unen; i toma i más 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer s", "x": 300, "y": 115}, "init": {"forma": "proceso", "texto": "pila <- []\\ni <- 0\\nbien <- Verdadero", "x": 300, "y": 210, "w": 220, "h": 80}, "d1": {"forma": "decision", "texto": "¿i < Longitud(s) Y bien?", "x": 300, "y": 350, "w": 290, "h": 90}, "d2": {"forma": "decision", "texto": "¿s[i] = \\"(\\"?", "x": 300, "y": 480, "w": 200, "h": 84}, "push": {"forma": "proceso", "texto": "Agregar(pila, s[i])", "x": 150, "y": 600, "w": 200}, "d3": {"forma": "decision", "texto": "¿Longitud(pila) = 0?", "x": 490, "y": 600, "w": 250, "h": 84}, "mal": {"forma": "proceso", "texto": "bien <- Falso", "x": 330, "y": 720, "w": 170}, "pop": {"forma": "proceso", "texto": "x <- QuitarUltimo(pila)", "x": 660, "y": 720, "w": 240}, "inc": {"forma": "proceso", "texto": "i <- i + 1", "x": 300, "y": 850}, "esc": {"forma": "salida", "texto": "Escribir bien Y Longitud(pila) = 0", "x": 760, "y": 460, "w": 330}, "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 540}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [312, 420]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[760, 350]], "etiqueta": "No", "pos_etiqueta": [470, 340]}, {"de": "d2", "a": "push", "sale": "izq", "puntos": [[150, 480]], "etiqueta": "Sí", "pos_etiqueta": [180, 470]}, {"de": "d2", "a": "d3", "sale": "der", "puntos": [[490, 480]], "etiqueta": "No", "pos_etiqueta": [420, 470]}, {"de": "d3", "a": "mal", "sale": "izq", "puntos": [[330, 600]], "etiqueta": "Sí", "pos_etiqueta": [350, 590]}, {"de": "d3", "a": "pop", "sale": "der", "puntos": [[660, 600]], "etiqueta": "No", "pos_etiqueta": [625, 590]}, {"de": "push", "a": "inc", "sale": "abajo", "puntos": [[150, 790], [300, 790]], "llega": [300, 790], "sin_flecha": true}, {"de": "mal", "a": "inc", "sale": "abajo", "puntos": [[330, 790]], "llega": [330, 790], "sin_flecha": true}, {"de": "pop", "a": "inc", "sale": "abajo", "puntos": [[660, 790], [300, 790]]}, {"de": "inc", "a": "d1", "sale": "abajo", "puntos": [[300, 905], [22, 905], [22, 287]], "llega": [296, 287]}, {"de": "esc", "a": "fin"}], "uniones": [[300, 790], [330, 790], [300, 287]]}\n'
+            "```\n"
+            "\n"
+            "Con un solo tipo de paréntesis bastaría un contador. La pila hace falta cuando hay varios\n"
+            "tipos, porque cada cierre debe coincidir con **el último** que se abrió: `([)]` tiene\n"
+            "la misma cantidad de cada uno y aun así está mal.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Balanceados\n"
+            "    Leer s                           // un texto con ( ) [ ] { }\n"
+            "    pila <- []\n"
+            "    bien <- Verdadero\n"
+            "    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n"
+            "        c <- s[i]\n"
+            '        Si c = "(" O c = "[" O c = "{" Entonces\n'
+            "            Agregar(pila, c)\n"
+            "        SiNo\n"
+            "            Si Longitud(pila) = 0 Entonces\n"
+            "                bien <- Falso\n"
+            "            SiNo\n"
+            "                abre <- QuitarUltimo(pila)\n"
+            '                Si NO ((abre = "(" Y c = ")") O (abre = "[" Y c = "]") O (abre = "{" Y c = "}")) Entonces\n'
+            "                    bien <- Falso        // cierra con otro tipo\n"
+            "                FinSi\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir bien Y Longitud(pila) = 0\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · La pila, carácter por carácter.** Seguir la pila de los paréntesis.\n"
+            "\n"
+            "**Práctica 3 · ¿Están balanceados?.** Aplicar el algoritmo de la pila.\n"
+            "\n"
+            "## Cola: el primero que entra es el primero que sale\n"
+            "\n"
+            "Una **cola** es una fila: se entra por el final (*encolar*) y se sale por el frente\n"
+            "(*desencolar*). El primero que llega es el primero que sale; en inglés, FIFO (*first in,\n"
+            "first out*). En el pseudocódigo, `Agregar(cola, x)` encola y `QuitarPrimero(cola)`\n"
+            "desencola y devuelve el elemento.\n"
+            "\n"
+            "```\n"
+            "Algoritmo UsarCola\n"
+            "    cola <- []\n"
+            "    Agregar(cola, 10)                // encolar, al final\n"
+            "    Agregar(cola, 20)\n"
+            "    Agregar(cola, 30)\n"
+            "    Escribir QuitarPrimero(cola)     // desencolar: sale el primero que entró\n"
+            "    Escribir QuitarPrimero(cola)\n"
+            "    Agregar(cola, 40)\n"
+            "    Escribir cola\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Así funcionan los turnos de un banco, la cola de impresión o los mensajes pendientes. En\n"
+            'este algoritmo, un nombre llega a la fila y `"*"` significa atender al siguiente:\n'
+            "\n"
+            "```\n"
+            "Algoritmo Turnos\n"
+            '    Leer eventos                     // un nombre llega a la fila; "*" atiende al siguiente\n'
+            "    cola <- []\n"
+            "    Para i <- 0 Hasta Longitud(eventos) - 1 Hacer\n"
+            '        Si eventos[i] = "*" Entonces\n'
+            "            Si Longitud(cola) > 0 Entonces\n"
+            '                Escribir "atiende a ", QuitarPrimero(cola)\n'
+            "            FinSi\n"
+            "        SiNo\n"
+            "            Agregar(cola, eventos[i])\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            '    Escribir "quedan ", Longitud(cola)\n'
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Los turnos del banco.** Seguir una cola.\n"
+            "\n"
+            "## Cuánto cuesta cada operación\n"
+            "\n"
+            "Apilar, desapilar y encolar cuestan un paso. Desencolar con `QuitarPrimero` en un arreglo\n"
+            "común, en cambio, obliga a **correr** todos los que quedan un puesto a la izquierda: con\n"
+            "`n` elementos son unos `n` pasos.\n"
+            "\n"
+            "Para que también cueste un paso, se guarda la posición del **frente** y se avanza, en vez\n"
+            "de correr a nadie:\n"
+            "\n"
+            "```\n"
+            "Algoritmo ColaConFrente\n"
+            "    cola <- []\n"
+            "    frente <- 0                      // posición del primero que falta atender\n"
+            "    Agregar(cola, 10)\n"
+            "    Agregar(cola, 20)\n"
+            "    Agregar(cola, 30)\n"
+            "    Escribir cola[frente]            // atiende al 10, sin correr a nadie\n"
+            "    frente <- frente + 1\n"
+            "    Agregar(cola, 40)\n"
+            "    Escribir cola[frente]            // atiende al 20\n"
+            "    frente <- frente + 1\n"
+            "    Escribir Longitud(cola) - frente // cuántos quedan en la fila\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Las posiciones de atrás del frente quedan sin usar. Una **cola circular** las\n"
+            "reaprovecha volviendo al comienzo del arreglo cuando se llega al final; otra opción es\n"
+            "la lista enlazada de la próxima lección.\n"
+            "\n"
+            "| Operación | Pila | Cola con `QuitarPrimero` | Cola con frente |\n"
+            "|---|---|---|---|\n"
+            "| Agregar | 1 paso | 1 paso | 1 paso |\n"
+            "| Quitar | 1 paso | unos `n` pasos | 1 paso |\n"
+            "\n"
+            "**Práctica 5 · Pila o cola.** Elegir la estructura adecuada.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Desapilar una pila vacía.** Hay que preguntar antes si `Longitud(pila) = 0`.\n"
+            "- **Confundir el orden:** la pila devuelve al revés de como entraron; la cola, en el\n"
+            "  mismo orden.\n"
+            "- **Contar solo cuántos abren y cuántos cierran** cuando hay varios tipos de paréntesis.\n"
+            "- **Creer que desencolar siempre es barato.** Con un arreglo común, quitar el primero\n"
+            "  cuesta del orden de `n`.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Pila (LIFO):** `Agregar` y `QuitarUltimo`; un paso cada una.\n"
+            "- **Cola (FIFO):** `Agregar` y `QuitarPrimero`; con un índice al frente, un paso cada una.\n"
+            "- **Paréntesis balanceados:** apilar al abrir, desapilar y comparar al cerrar, y que la\n"
+            "  pila quede vacía.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, una lista sirve de pila (`append` y `pop`). Para una cola se usa `deque`, cuyo\n"
+            "`popleft` quita el primero en un solo paso:\n"
+            "\n"
+            "```python\n"
+            "from collections import deque\n"
+            "\n"
+            "pila = [10, 20, 30]\n"
+            "print(pila.pop())          # 30\n"
+            "\n"
+            "cola = deque([10, 20, 30])\n"
+            "print(cola.popleft())      # 10, en un solo paso\n"
+            "cola.append(40)\n"
+            "print(list(cola))\n"
+            "```\n"
+            "\n"
+            "Escribe `30`, `10` y `[20, 30, 40]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-12,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Correctitud"],
+        exercises=[
+            ExerciseTemplate(
+                title="Qué sale de la pila",
+                description="Seguir apilar y desapilar.",
+                instructions="Sigue este algoritmo y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Pila2\n    pila <- []\n    Agregar(pila, 5)\n    Agregar(pila, 8)\n    Escribir QuitarUltimo(pila)\n    Agregar(pila, 3)\n    Agregar(pila, 1)\n    Escribir QuitarUltimo(pila)\n    Escribir QuitarUltimo(pila)\n    Escribir pila\nFinAlgoritmo",
+                    "ayuda": "Sale siempre el que está arriba.",
+                },
+                answer_key={"salida": "8\n1\n3\n[5]"},
+            ),
+            ExerciseTemplate(
+                title="La pila, carácter por carácter",
+                description="Seguir la pila de los paréntesis.",
+                instructions='Sigue `Balanceados` con `s = "([]{}"`. Escribe cómo queda la pila (de abajo hacia arriba) después de leer cada carácter.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo Balanceados\n    Leer s                           // un texto con ( ) [ ] { }\n    pila <- []\n    bien <- Verdadero\n    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n        c <- s[i]\n        Si c = "(" O c = "[" O c = "{" Entonces\n            Agregar(pila, c)\n        SiNo\n            Si Longitud(pila) = 0 Entonces\n                bien <- Falso\n            SiNo\n                abre <- QuitarUltimo(pila)\n                Si NO ((abre = "(" Y c = ")") O (abre = "[" Y c = "]") O (abre = "{" Y c = "}")) Entonces\n                    bien <- Falso        // cierra con otro tipo\n                FinSi\n            FinSi\n        FinSi\n    FinPara\n    Escribir bien Y Longitud(pila) = 0\nFinAlgoritmo',
+                    "valores": {"s": "([]{}"},
+                    "columnas": ["pila después"],
+                    "filas": [
+                        {"etiqueta": "lee (", "fijas": ["("]},
+                        {"etiqueta": "lee ["},
+                        {"etiqueta": "lee ]"},
+                        {"etiqueta": "lee {"},
+                        {"etiqueta": "lee }"},
+                    ],
+                    "ayuda": "Al final queda un ( sin cerrar: el algoritmo escribe Falso.",
+                },
+                answer_key={
+                    "columnas": ["pila después"],
+                    "etiquetas_filas": ["lee (", "lee [", "lee ]", "lee {", "lee }"],
+                    "celdas": [["("], ["(["], ["("], ["({"], ["("]],
+                },
+            ),
+            ExerciseTemplate(
+                title="¿Están balanceados?",
+                description="Aplicar el algoritmo de la pila.",
+                instructions='Sigue `Balanceados` con `s = "{[()()]}"` y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Balanceados\n    Leer s                           // un texto con ( ) [ ] { }\n    pila <- []\n    bien <- Verdadero\n    Para i <- 0 Hasta Longitud(s) - 1 Hacer\n        c <- s[i]\n        Si c = "(" O c = "[" O c = "{" Entonces\n            Agregar(pila, c)\n        SiNo\n            Si Longitud(pila) = 0 Entonces\n                bien <- Falso\n            SiNo\n                abre <- QuitarUltimo(pila)\n                Si NO ((abre = "(" Y c = ")") O (abre = "[" Y c = "]") O (abre = "{" Y c = "}")) Entonces\n                    bien <- Falso        // cierra con otro tipo\n                FinSi\n            FinSi\n        FinSi\n    FinPara\n    Escribir bien Y Longitud(pila) = 0\nFinAlgoritmo',
+                    "valores": {"s": "{[()()]}"},
+                    "ayuda": "Cada cierre coincide con el último que se abrió.",
+                },
+                answer_key={"salida": "Verdadero"},
+            ),
+            ExerciseTemplate(
+                title="Los turnos del banco",
+                description="Seguir una cola.",
+                instructions='Sigue `Turnos` con `eventos = ["Ana", "*", "Beto", "Caro", "Dani", "*", "*"]` y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo Turnos\n    Leer eventos                     // un nombre llega a la fila; "*" atiende al siguiente\n    cola <- []\n    Para i <- 0 Hasta Longitud(eventos) - 1 Hacer\n        Si eventos[i] = "*" Entonces\n            Si Longitud(cola) > 0 Entonces\n                Escribir "atiende a ", QuitarPrimero(cola)\n            FinSi\n        SiNo\n            Agregar(cola, eventos[i])\n        FinSi\n    FinPara\n    Escribir "quedan ", Longitud(cola)\nFinAlgoritmo',
+                    "valores": {
+                        "eventos": ["Ana", "*", "Beto", "Caro", "Dani", "*", "*"]
+                    },
+                    "ayuda": "Atiende siempre al que lleva más tiempo en la fila.",
+                },
+                answer_key={
+                    "salida": "atiende a Ana\natiende a Beto\natiende a Caro\nquedan 1"
+                },
+            ),
+            ExerciseTemplate(
+                title="Pila o cola",
+                description="Elegir la estructura adecuada.",
+                instructions="El botón **Deshacer** de un editor de texto debe revertir primero el **último** cambio. ¿Qué estructura conviene para guardar los cambios?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué estructura conviene?",
+                    "opciones": [
+                        "Una cola",
+                        "Una pila",
+                        "Un arreglo ordenado",
+                        "Una matriz",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: el último cambio guardado es el primero que se deshace, como en una pila.",
+                    "pista": "¿Sale primero el que entró último o el que entró primero?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Listas enlazadas",
+        description=(
+            "Nodos que apuntan al siguiente: recorrer, insertar, borrar e invertir una lista, y cuándo conviene más que un arreglo."
+        ),
+        content=(
+            "## Nodos que apuntan al siguiente\n"
+            "\n"
+            "En un arreglo, los elementos están uno al lado del otro en la memoria, y `v[i]` se\n"
+            "encuentra de inmediato. Una **lista enlazada** guarda cada elemento en un **nodo**\n"
+            "aparte, y cada nodo sabe **dónde está el siguiente**. El último no apunta a nadie: su\n"
+            "referencia es **`Nulo`**. Para usar la lista basta conocer el primer nodo, la **cabeza**.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "lista_enlazada", "ancho": 820, "alto": 190, "titulo": "La lista enlazada 4 → 7 → 1", "descripcion": "Tres cajas en fila. Cada caja tiene dos partes: el valor y la referencia al siguiente nodo. La variable cabeza apunta a la caja del 4; la del 4 apunta a la del 7; la del 7 apunta a la del 1; la del 1 tiene Nulo, porque es la última.", "nodos": {"n4": {"forma": "proceso", "texto": "valor: 4\\nsiguiente", "x": 210, "y": 100, "w": 130}, "n7": {"forma": "proceso", "texto": "valor: 7\\nsiguiente", "x": 420, "y": 100, "w": 130}, "n1": {"forma": "proceso", "texto": "valor: 1\\nsiguiente: Nulo", "x": 650, "y": 100, "w": 170}}, "aristas": [{"de": "n4", "a": "n7", "sale": "der", "entra": "izq"}, {"de": "n7", "a": "n1", "sale": "der", "entra": "izq"}], "lineas": [[[60, 100], [143, 100]]], "textos": [{"x": 20, "y": 85, "texto": "cabeza", "peso": 700}, {"x": 20, "y": 170, "texto": "Cada nodo guarda un valor y la referencia al siguiente.", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "En el pseudocódigo, un nodo es un registro con dos campos: `valor` y `siguiente`. Para\n"
+            "recorrer la lista se empieza en la cabeza y se salta de nodo en nodo hasta llegar a\n"
+            "`Nulo`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo RecorrerLista\n"
+            "    c <- Registro(valor: 1, siguiente: Nulo)     // el último nodo no apunta a nadie\n"
+            "    b <- Registro(valor: 7, siguiente: c)\n"
+            "    cabeza <- Registro(valor: 4, siguiente: b)   // la lista es 4 -> 7 -> 1\n"
+            "    actual <- cabeza\n"
+            "    Mientras actual <> Nulo Hacer\n"
+            "        Escribir actual.valor\n"
+            "        actual <- actual.siguiente               // pasar al nodo siguiente\n"
+            "    FinMientras\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Recorrer una lista.** Seguir las referencias.\n"
+            "\n"
+            "## Recorrer hasta llegar al nulo\n"
+            "\n"
+            "Casi todo lo que se hace con una lista es un recorrido. Este diagrama cuenta los nodos:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "recorrer_hasta_nulo", "ancho": 720, "alto": 560, "titulo": "Diagrama de flujo: recorrer una lista hasta llegar al nulo", "descripcion": "Inicio. Leer cabeza. Proceso: cuenta toma 0 y actual toma cabeza. Decisión: ¿actual es distinto de Nulo? Si es sí: cuenta aumenta en 1, actual toma actual punto siguiente, y el flujo vuelve a la decisión. Si es no: Escribir cuenta. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 260, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer cabeza", "x": 260, "y": 115}, "init": {"forma": "proceso", "texto": "cuenta <- 0\\nactual <- cabeza", "x": 260, "y": 205, "w": 200}, "dec": {"forma": "decision", "texto": "¿actual <> Nulo?", "x": 260, "y": 330, "w": 220, "h": 88}, "cuerpo": {"forma": "proceso", "texto": "cuenta <- cuenta + 1\\nactual <- actual.siguiente", "x": 260, "y": 455, "w": 260}, "esc": {"forma": "salida", "texto": "Escribir cuenta", "x": 570, "y": 410, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 570, "y": 490}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "cuerpo", "etiqueta": "Sí", "pos_etiqueta": [272, 395]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[570, 330]], "etiqueta": "No", "pos_etiqueta": [395, 320]}, {"de": "cuerpo", "a": "dec", "sale": "abajo", "puntos": [[260, 525], [70, 525], [70, 268]], "llega": [256, 268]}, {"de": "esc", "a": "fin"}], "uniones": [[260, 268]]}\n'
+            "```\n"
+            "\n"
+            "La condición `actual <> Nulo` va **antes** de usar `actual.siguiente`: con una lista\n"
+            "vacía, la cabeza ya es `Nulo` y no hay ningún nodo que leer.\n"
+            "\n"
+            "## Insertar y borrar sin correr a nadie\n"
+            "\n"
+            "Aquí está la ventaja de la lista. Para **insertar al comienzo** basta crear un nodo que\n"
+            "apunte a la cabeza vieja. Para **insertar después de un nodo**, el nuevo apunta al que\n"
+            "seguía y el nodo apunta al nuevo. Para **borrar** un nodo, el anterior se lo salta. Ningún\n"
+            "elemento se mueve: solo cambian dos referencias.\n"
+            "\n"
+            "Las funciones `desde_arreglo` y `a_texto` arman una lista a partir de un arreglo y la\n"
+            "escriben con flechas:\n"
+            "\n"
+            "```\n"
+            "Funcion desde_arreglo(v)               // arma la lista con los valores de v\n"
+            "    cabeza <- Nulo\n"
+            "    Para i <- Longitud(v) - 1 Hasta 0 Con Paso -1 Hacer\n"
+            "        cabeza <- Registro(valor: v[i], siguiente: cabeza)\n"
+            "    FinPara\n"
+            "    Retornar cabeza\n"
+            "FinFuncion\n"
+            "\n"
+            'Funcion a_texto(cabeza)                  // "4 -> 7 -> 1"\n'
+            '    texto <- ""\n'
+            "    actual <- cabeza\n"
+            "    Mientras actual <> Nulo Hacer\n"
+            "        texto <- texto + ConvertirATexto(actual.valor)\n"
+            "        Si actual.siguiente <> Nulo Entonces\n"
+            '            texto <- texto + " -> "\n'
+            "        FinSi\n"
+            "        actual <- actual.siguiente\n"
+            "    FinMientras\n"
+            "    Retornar texto\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion borrar(cabeza, x)               // quita el primer nodo con valor x\n"
+            "    Si cabeza = Nulo Entonces\n"
+            "        Retornar Nulo\n"
+            "    FinSi\n"
+            "    Si cabeza.valor = x Entonces\n"
+            "        Retornar cabeza.siguiente        // la nueva cabeza es el segundo\n"
+            "    FinSi\n"
+            "    actual <- cabeza\n"
+            "    Mientras actual.siguiente <> Nulo Y actual.siguiente.valor <> x Hacer\n"
+            "        actual <- actual.siguiente\n"
+            "    FinMientras\n"
+            "    Si actual.siguiente <> Nulo Entonces\n"
+            "        actual.siguiente <- actual.siguiente.siguiente   // saltarse el nodo\n"
+            "    FinSi\n"
+            "    Retornar cabeza\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    lista <- desde_arreglo([4, 7, 1])\n"
+            "    lista <- Registro(valor: 9, siguiente: lista)      // insertar al comienzo\n"
+            "    Escribir a_texto(lista)\n"
+            "    lista.siguiente.siguiente <- Registro(valor: 5, siguiente: lista.siguiente.siguiente)   // insertar después del 4\n"
+            "    Escribir a_texto(lista)\n"
+            "    lista <- borrar(lista, 7)\n"
+            "    Escribir a_texto(lista)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Borrar de una lista.** Seguir la función borrar.\n"
+            "\n"
+            "## Invertir una lista\n"
+            "\n"
+            "Un clásico de entrevistas: dar vuelta la lista cambiando las referencias, sin crear nodos\n"
+            "nuevos. Se recorre con dos referencias, `anterior` y `actual`, y en cada paso se voltea la\n"
+            "flecha de `actual`. Antes de voltearla hay que guardar el `resto`, porque después ya no se\n"
+            "puede llegar a él.\n"
+            "\n"
+            "```\n"
+            "Funcion desde_arreglo(v)               // arma la lista con los valores de v\n"
+            "    cabeza <- Nulo\n"
+            "    Para i <- Longitud(v) - 1 Hasta 0 Con Paso -1 Hacer\n"
+            "        cabeza <- Registro(valor: v[i], siguiente: cabeza)\n"
+            "    FinPara\n"
+            "    Retornar cabeza\n"
+            "FinFuncion\n"
+            "\n"
+            'Funcion a_texto(cabeza)                  // "4 -> 7 -> 1"\n'
+            '    texto <- ""\n'
+            "    actual <- cabeza\n"
+            "    Mientras actual <> Nulo Hacer\n"
+            "        texto <- texto + ConvertirATexto(actual.valor)\n"
+            "        Si actual.siguiente <> Nulo Entonces\n"
+            '            texto <- texto + " -> "\n'
+            "        FinSi\n"
+            "        actual <- actual.siguiente\n"
+            "    FinMientras\n"
+            "    Retornar texto\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion invertir(cabeza)\n"
+            "    anterior <- Nulo\n"
+            "    actual <- cabeza\n"
+            "    Mientras actual <> Nulo Hacer\n"
+            "        resto <- actual.siguiente        // guardar el resto antes de perderlo\n"
+            "        actual.siguiente <- anterior     // voltear la flecha\n"
+            "        anterior <- actual\n"
+            "        actual <- resto\n"
+            "    FinMientras\n"
+            "    Retornar anterior\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir a_texto(invertir(desde_arreglo([4, 7, 1, 3])))\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Recorre la lista una vez: `n` pasos, y solo tres referencias extra.\n"
+            "\n"
+            "**Práctica 3 · Por qué guardar el resto.** Entender el orden de los pasos.\n"
+            "\n"
+            "## Lista o arreglo\n"
+            "\n"
+            "| Operación | Arreglo | Lista enlazada |\n"
+            "|---|---|---|\n"
+            "| Leer el elemento en la posición `k` | 1 paso | `k` pasos |\n"
+            "| Insertar o borrar al comienzo | unos `n` pasos (correr todo) | 1 paso |\n"
+            "| Insertar o borrar después de un nodo que ya tienes | unos `n` pasos | 1 paso |\n"
+            "| Buscar un valor | `n` pasos (o `log₂ n` si está ordenado) | `n` pasos |\n"
+            "| Memoria extra | ninguna | una referencia por nodo |\n"
+            "\n"
+            "La lista no permite búsqueda binaria, porque no se puede saltar al medio. Se usa cuando\n"
+            "hay muchas inserciones y borrados, y es la base de otras estructuras: una **cola** con\n"
+            "referencias al primero y al último nodo encola y desencola en un paso.\n"
+            "\n"
+            "**Práctica 4 · El elemento número k.** Comparar costos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer `actual.siguiente` cuando `actual` es `Nulo`.** Hay que preguntar primero.\n"
+            "- **Perder el resto de la lista** al cambiar una referencia antes de guardarla.\n"
+            "- **Olvidar devolver la nueva cabeza** cuando se borra o se inserta al comienzo.\n"
+            "- **Usar una lista para leer posiciones al azar.** Para eso está el arreglo.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Lista enlazada:** nodos con `valor` y `siguiente`; el último apunta a `Nulo`.\n"
+            "- **Recorrer:** desde la cabeza hasta `Nulo`.\n"
+            "- **Insertar y borrar:** cambiar referencias, sin mover elementos; un paso si ya se tiene el\n"
+            "  nodo.\n"
+            "- **Leer la posición `k`:** `k` pasos.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, un nodo se define con una clase y `Nulo` es `None`:\n"
+            "\n"
+            "```python\n"
+            "class Nodo:\n"
+            "    def __init__(self, valor, siguiente=None):\n"
+            "        self.valor = valor\n"
+            "        self.siguiente = siguiente\n"
+            "\n"
+            "def invertir(cabeza):\n"
+            "    anterior, actual = None, cabeza\n"
+            "    while actual is not None:\n"
+            "        actual.siguiente, anterior, actual = anterior, actual, actual.siguiente\n"
+            "    return anterior\n"
+            "\n"
+            "lista = invertir(Nodo(4, Nodo(7, Nodo(1))))\n"
+            "while lista is not None:\n"
+            "    print(lista.valor)\n"
+            "    lista = lista.siguiente\n"
+            "```\n"
+            "\n"
+            "Escribe `1`, `7` y `4`. Las listas de Python (`list`) son arreglos, no listas enlazadas.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-11,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Pilas y colas"],
+        exercises=[
+            ExerciseTemplate(
+                title="Recorrer una lista",
+                description="Seguir las referencias.",
+                instructions="Sigue este algoritmo y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Recorrer2\n    c <- Registro(valor: 8, siguiente: Nulo)\n    a <- Registro(valor: 2, siguiente: Nulo)\n    b <- Registro(valor: 5, siguiente: c)\n    a.siguiente <- b\n    actual <- a\n    Mientras actual <> Nulo Hacer\n        Escribir actual.valor\n        actual <- actual.siguiente\n    FinMientras\nFinAlgoritmo",
+                    "ayuda": "El orden lo dan las referencias, no el orden en que se crearon los nodos.",
+                },
+                answer_key={"salida": "2\n5\n8"},
+            ),
+            ExerciseTemplate(
+                title="Borrar de una lista",
+                description="Seguir la función borrar.",
+                instructions="Con las funciones de arriba, ¿qué escribe `Escribir a_texto(borrar(desde_arreglo([3, 6, 9, 6]), 6))`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Funcion desde_arreglo(v)               // arma la lista con los valores de v\n    cabeza <- Nulo\n    Para i <- Longitud(v) - 1 Hasta 0 Con Paso -1 Hacer\n        cabeza <- Registro(valor: v[i], siguiente: cabeza)\n    FinPara\n    Retornar cabeza\nFinFuncion\n\nFuncion a_texto(cabeza)                  // "4 -> 7 -> 1"\n    texto <- ""\n    actual <- cabeza\n    Mientras actual <> Nulo Hacer\n        texto <- texto + ConvertirATexto(actual.valor)\n        Si actual.siguiente <> Nulo Entonces\n            texto <- texto + " -> "\n        FinSi\n        actual <- actual.siguiente\n    FinMientras\n    Retornar texto\nFinFuncion\n\nFuncion borrar(cabeza, x)               // quita el primer nodo con valor x\n    Si cabeza = Nulo Entonces\n        Retornar Nulo\n    FinSi\n    Si cabeza.valor = x Entonces\n        Retornar cabeza.siguiente        // la nueva cabeza es el segundo\n    FinSi\n    actual <- cabeza\n    Mientras actual.siguiente <> Nulo Y actual.siguiente.valor <> x Hacer\n        actual <- actual.siguiente\n    FinMientras\n    Si actual.siguiente <> Nulo Entonces\n        actual.siguiente <- actual.siguiente.siguiente   // saltarse el nodo\n    FinSi\n    Retornar cabeza\nFinFuncion\n\nAlgoritmo Principal\n    Escribir a_texto(borrar(desde_arreglo([3, 6, 9, 6]), 6))\nFinAlgoritmo',
+                    "ayuda": "borrar quita solo el primer nodo con ese valor.",
+                },
+                answer_key={"salida": "3 -> 9 -> 6"},
+            ),
+            ExerciseTemplate(
+                title="Por qué guardar el resto",
+                description="Entender el orden de los pasos.",
+                instructions="En `invertir`, ¿qué pasaría si se quitara la línea `resto <- actual.siguiente` y al final se escribiera `actual <- actual.siguiente`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué pasaría?",
+                    "opciones": [
+                        "Nada, da lo mismo",
+                        "Se perdería el resto: actual.siguiente ya apunta al anterior",
+                        "La lista quedaría ordenada",
+                        "Se duplicarían los nodos",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Exacto: después de voltear la flecha, actual.siguiente es el anterior, así que el recorrido volvería hacia atrás.",
+                    "pista": "Mira qué contiene actual.siguiente después de voltear la flecha.",
+                },
+            ),
+            ExerciseTemplate(
+                title="El elemento número k",
+                description="Comparar costos.",
+                instructions="¿Cuántos saltos de `actual <- actual.siguiente` hacen falta, desde la cabeza, para llegar al nodo en la posición 500 (contando desde 0) de una lista de mil nodos?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántos saltos?",
+                    "opciones": ["1", "10", "500", "1000"],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: hay que pasar por los 500 nodos anteriores; en un arreglo sería un solo paso.",
+                    "pista": "Desde la cabeza, cada salto avanza un nodo.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Tablas hash y conjuntos",
+        description=(
+            "Encontrar un dato sin recorrerlos todos: la función hash, las colisiones, los diccionarios y los conjuntos."
+        ),
+        content=(
+            "## Buscar sin recorrer\n"
+            "\n"
+            "Para saber si un número está en un arreglo desordenado hay que mirarlos todos: `n`\n"
+            "pasos. Si estuviera ordenado, `log₂ n`. ¿Se puede en **un paso**?\n"
+            "\n"
+            "Si las claves fueran números pequeños, bastaría un arreglo `presente` con\n"
+            "`presente[x] = Verdadero`: la posición **es** la clave. Una **tabla hash** generaliza esa\n"
+            "idea: una **función hash** convierte cada clave en una posición entre `0` y `m - 1`, y la\n"
+            "clave se guarda en esa **casilla**. La función más simple para enteros es\n"
+            "`clave MOD m`.\n"
+            "\n"
+            "## Colisiones\n"
+            "\n"
+            "Como hay muchas más claves posibles que casillas, dos claves pueden caer en la misma\n"
+            "casilla: es una **colisión**. La solución más común es el **encadenamiento**: cada casilla\n"
+            "guarda una lista con todas las claves que caen en ella. Para buscar, se calcula la\n"
+            "casilla y se revisa solo su lista.\n"
+            "\n"
+            "```\n"
+            "Funcion nueva_tabla(m)                  // m casillas, cada una con una lista vacía\n"
+            "    tabla <- []\n"
+            "    Para i <- 0 Hasta m - 1 Hacer\n"
+            "        Agregar(tabla, [])\n"
+            "    FinPara\n"
+            "    Retornar tabla\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion insertar(tabla, clave)\n"
+            "    casilla <- clave MOD Longitud(tabla)       // la función hash\n"
+            "    Agregar(tabla[casilla], clave)\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion contiene(tabla, clave)\n"
+            "    lista <- tabla[clave MOD Longitud(tabla)]  // solo se mira una casilla\n"
+            "    Para j <- 0 Hasta Longitud(lista) - 1 Hacer\n"
+            "        Si lista[j] = clave Entonces\n"
+            "            Retornar Verdadero\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Retornar Falso\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo ConjuntoHash\n"
+            "    tabla <- nueva_tabla(7)\n"
+            "    datos <- [15, 8, 4, 30, 12]\n"
+            "    Para i <- 0 Hasta Longitud(datos) - 1 Hacer\n"
+            "        insertar(tabla, datos[i])\n"
+            "    FinPara\n"
+            "    Escribir tabla\n"
+            "    Escribir contiene(tabla, 30)\n"
+            "    Escribir contiene(tabla, 22)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `m = 7`, el 15 y el 8 chocan en la casilla 1 (`15 MOD 7 = 8 MOD 7 = 1`). Buscar el\n"
+            "22 solo mira la casilla 1, que tiene dos claves, y no lo encuentra.\n"
+            "\n"
+            "**Práctica 1 · En qué casilla cae.** Aplicar la función hash.\n"
+            "\n"
+            "**Práctica 2 · Llenar una tabla hash.** Seguir las inserciones con colisiones.\n"
+            "\n"
+            "## Cuánto cuesta\n"
+            "\n"
+            "Con `n` claves en `m` casillas, el **factor de carga** es `α = n / m`. Si la función hash\n"
+            "reparte las claves de forma pareja, cada lista tiene en promedio `α` claves, y buscar\n"
+            "cuesta en promedio unos `1 + α` pasos. Si `m` crece al mismo ritmo que `n` (por ejemplo,\n"
+            "duplicando la tabla cuando `α` pasa de 1), `α` se mantiene acotado y buscar, insertar y\n"
+            "borrar cuestan en promedio **un número constante de pasos**.\n"
+            "\n"
+            "El peor caso sigue siendo malo: si todas las claves caen en la misma casilla, buscar\n"
+            "cuesta `n` pasos. Con `clave MOD 10`, por ejemplo, los múltiplos de 10 caen todos en la\n"
+            "casilla 0. Por eso las funciones hash reales mezclan todas las cifras de la clave.\n"
+            "\n"
+            "**Práctica 3 · Una mala función hash.** Reconocer el peor caso.\n"
+            "\n"
+            "## El diccionario: una tabla hash ya hecha\n"
+            "\n"
+            "Casi todos los lenguajes traen una tabla hash lista para usar. En el pseudocódigo se\n"
+            "llama **diccionario**: `d <- Diccionario()` crea uno vacío, `d[clave] <- valor` guarda,\n"
+            "`d[clave]` lee y `Contiene(d, clave)` pregunta si la clave está. Las claves pueden ser\n"
+            "números o textos.\n"
+            "\n"
+            "El uso más común es **contar frecuencias**:\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "contar_frecuencias", "ancho": 900, "alto": 760, "titulo": "Diagrama de flujo: contar frecuencias con un diccionario", "descripcion": "Inicio. Leer v. Proceso: d es un diccionario vacío e i toma 0. Decisión: ¿i es menor o igual que Longitud de v menos 1? Si es no: Escribir d y Fin. Si es sí: decisión ¿d contiene v en i? Si es sí: d en v en i aumenta en 1. Si es no: d en v en i toma 1. Los dos caminos se unen, i toma i más 1, y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v", "x": 330, "y": 115}, "init": {"forma": "proceso", "texto": "d <- Diccionario()\\ni <- 0", "x": 330, "y": 205, "w": 210}, "d1": {"forma": "decision", "texto": "¿i <= Longitud(v) - 1?", "x": 330, "y": 335, "w": 290, "h": 92}, "d2": {"forma": "decision", "texto": "¿Contiene(d, v[i])?", "x": 330, "y": 465, "w": 250, "h": 88}, "mas": {"forma": "proceso", "texto": "d[v[i]] <- d[v[i]] + 1", "x": 150, "y": 580, "w": 230}, "uno": {"forma": "proceso", "texto": "d[v[i]] <- 1", "x": 520, "y": 580, "w": 170}, "inc": {"forma": "proceso", "texto": "i <- i + 1", "x": 330, "y": 690}, "esc": {"forma": "salida", "texto": "Escribir d", "x": 760, "y": 450, "w": 160}, "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 530}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [342, 405]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[760, 335]], "etiqueta": "No", "pos_etiqueta": [500, 325]}, {"de": "d2", "a": "mas", "sale": "izq", "puntos": [[150, 465]], "etiqueta": "Sí", "pos_etiqueta": [190, 455]}, {"de": "d2", "a": "uno", "sale": "der", "puntos": [[520, 465]], "etiqueta": "No", "pos_etiqueta": [470, 455]}, {"de": "mas", "a": "inc", "sale": "abajo", "puntos": [[150, 640], [330, 640]], "llega": [330, 640], "sin_flecha": true}, {"de": "uno", "a": "inc", "sale": "abajo", "puntos": [[520, 640], [330, 640]]}, {"de": "inc", "a": "d1", "sale": "abajo", "puntos": [[330, 735], [25, 735], [25, 270]], "llega": [326, 270]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 640], [330, 270]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo ContarFrecuencias\n"
+            "    Leer v\n"
+            "    d <- Diccionario()\n"
+            "    i <- 0\n"
+            "    Mientras i <= Longitud(v) - 1 Hacer\n"
+            "        Si Contiene(d, v[i]) Entonces\n"
+            "            d[v[i]] <- d[v[i]] + 1           // ya apareció: una vez más\n"
+            "        SiNo\n"
+            "            d[v[i]] <- 1                     // primera vez\n"
+            "        FinSi\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            "    Escribir d\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Recorre el arreglo una vez: `n` pasos, cada uno de costo constante en promedio. Con\n"
+            "textos funciona igual. `Claves(d)` da las claves en el orden en que se agregaron:\n"
+            "\n"
+            "```\n"
+            "Algoritmo ContarPalabras\n"
+            "    Leer palabras\n"
+            "    d <- Diccionario()\n"
+            "    Para i <- 0 Hasta Longitud(palabras) - 1 Hacer\n"
+            "        p <- palabras[i]\n"
+            "        Si Contiene(d, p) Entonces\n"
+            "            d[p] <- d[p] + 1\n"
+            "        SiNo\n"
+            "            d[p] <- 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    claves <- Claves(d)\n"
+            "    Para i <- 0 Hasta Longitud(claves) - 1 Hacer\n"
+            '        Escribir claves[i], ": ", d[claves[i]]\n'
+            "    FinPara\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Contar palabras.** Seguir el conteo con un diccionario.\n"
+            "\n"
+            "## Conjuntos: ¿ya lo vi?\n"
+            "\n"
+            "Un **conjunto** es una tabla hash en la que solo importan las claves. Sirve para\n"
+            "preguntar rápido «¿ya apareció este valor?». Detectar repetidos comparando cada par\n"
+            "cuesta `n(n - 1)/2` comparaciones; con un conjunto, `n` pasos en promedio:\n"
+            "\n"
+            "```\n"
+            "Algoritmo HayRepetidos\n"
+            "    Leer v\n"
+            "    vistos <- Diccionario()          // se usa como conjunto: solo importan las claves\n"
+            "    repetido <- Falso\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        Si Contiene(vistos, v[i]) Entonces\n"
+            "            repetido <- Verdadero\n"
+            "        SiNo\n"
+            "            vistos[v[i]] <- Verdadero\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir repetido\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 5 · Repetidos con un conjunto.** Usar un conjunto para detectar repetidos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer `d[clave]` sin saber si la clave está.** Primero `Contiene(d, clave)`.\n"
+            "- **Olvidar las colisiones.** Dos claves distintas pueden caer en la misma casilla.\n"
+            "- **Elegir una función hash que agrupa** las claves (como `MOD 10` con múltiplos de 10).\n"
+            "- **Creer que es constante siempre.** Lo es en promedio, con una buena función y una\n"
+            "  tabla que crece.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Tabla hash:** la función hash lleva cada clave a una casilla.\n"
+            "- **Colisiones:** con encadenamiento, cada casilla es una lista.\n"
+            "- **Costo:** en promedio `1 + α`, con `α = n / m`; constante si la tabla crece con `n`.\n"
+            "- **Diccionario y conjunto:** tablas hash ya hechas; contar frecuencias y detectar\n"
+            "  repetidos en `n` pasos.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, el diccionario es `dict`, el conjunto es `set` y `Counter` cuenta frecuencias:\n"
+            "\n"
+            "```python\n"
+            "from collections import Counter\n"
+            "\n"
+            'palabras = ["el", "gato", "y", "el", "perro"]\n'
+            "frec = {}\n"
+            "for p in palabras:\n"
+            "    frec[p] = frec.get(p, 0) + 1\n"
+            "print(frec)\n"
+            "print(Counter(palabras).most_common(1))\n"
+            "print(len(set([4, 9, 2, 7, 9])) < 5)   # hay repetidos\n"
+            "```\n"
+            "\n"
+            "Escribe `{'el': 2, 'gato': 1, 'y': 1, 'perro': 1}`, `[('el', 2)]` y `True`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-10,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Listas enlazadas"],
+        exercises=[
+            ExerciseTemplate(
+                title="En qué casilla cae",
+                description="Aplicar la función hash.",
+                instructions="Con una tabla de `m = 10` casillas y la función `clave MOD 10`, completa la casilla de cada clave.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["casilla"],
+                    "filas": [
+                        {"etiqueta": "clave 47", "fijas": ["7"]},
+                        {"etiqueta": "clave 130"},
+                        {"etiqueta": "clave 5"},
+                        {"etiqueta": "clave 87"},
+                    ],
+                    "ayuda": "La casilla es la última cifra de la clave.",
+                },
+                answer_key={
+                    "columnas": ["casilla"],
+                    "etiquetas_filas": ["clave 47", "clave 130", "clave 5", "clave 87"],
+                    "celdas": [["7"], ["0"], ["5"], ["7"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Llenar una tabla hash",
+                description="Seguir las inserciones con colisiones.",
+                instructions=(
+                    "Con las funciones de arriba, ¿qué escribe este algoritmo?\n"
+                    "\n"
+                    "```\n"
+                    "tabla <- nueva_tabla(5)\n"
+                    "insertar(tabla, 12)\n"
+                    "insertar(tabla, 7)\n"
+                    "insertar(tabla, 20)\n"
+                    "insertar(tabla, 3)\n"
+                    "Escribir tabla\n"
+                    "```"
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion nueva_tabla(m)                  // m casillas, cada una con una lista vacía\n    tabla <- []\n    Para i <- 0 Hasta m - 1 Hacer\n        Agregar(tabla, [])\n    FinPara\n    Retornar tabla\nFinFuncion\n\nFuncion insertar(tabla, clave)\n    casilla <- clave MOD Longitud(tabla)       // la función hash\n    Agregar(tabla[casilla], clave)\nFinFuncion\n\nFuncion contiene(tabla, clave)\n    lista <- tabla[clave MOD Longitud(tabla)]  // solo se mira una casilla\n    Para j <- 0 Hasta Longitud(lista) - 1 Hacer\n        Si lista[j] = clave Entonces\n            Retornar Verdadero\n        FinSi\n    FinPara\n    Retornar Falso\nFinFuncion\n\nAlgoritmo Principal\n    tabla <- nueva_tabla(5)\n    insertar(tabla, 12)\n    insertar(tabla, 7)\n    insertar(tabla, 20)\n    insertar(tabla, 3)\n    Escribir tabla\nFinAlgoritmo",
+                    "ayuda": "12 MOD 5 = 2 y 7 MOD 5 = 2: chocan.",
+                },
+                answer_key={"salida": "[[20], [], [12, 7], [3], []]"},
+            ),
+            ExerciseTemplate(
+                title="Una mala función hash",
+                description="Reconocer el peor caso.",
+                instructions="Se guardan las claves 10, 20, 30, …, 1000 en una tabla de 10 casillas con `clave MOD 10`. ¿Cuántas claves quedan en la casilla 0?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas claves en la casilla 0?",
+                    "opciones": ["10", "1", "100", "0"],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: las 100 claves son múltiplos de 10 y todas caen en la casilla 0; buscar cuesta como en una lista.",
+                    "pista": "¿Cuál es la última cifra de cada clave?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Contar palabras",
+                description="Seguir el conteo con un diccionario.",
+                instructions='Sigue `ContarPalabras` con `palabras = ["sol", "mar", "sol", "sol", "luna", "mar"]` y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo ContarPalabras\n    Leer palabras\n    d <- Diccionario()\n    Para i <- 0 Hasta Longitud(palabras) - 1 Hacer\n        p <- palabras[i]\n        Si Contiene(d, p) Entonces\n            d[p] <- d[p] + 1\n        SiNo\n            d[p] <- 1\n        FinSi\n    FinPara\n    claves <- Claves(d)\n    Para i <- 0 Hasta Longitud(claves) - 1 Hacer\n        Escribir claves[i], ": ", d[claves[i]]\n    FinPara\nFinAlgoritmo',
+                    "valores": {
+                        "palabras": ["sol", "mar", "sol", "sol", "luna", "mar"]
+                    },
+                    "ayuda": "Las claves salen en el orden en que aparecieron por primera vez.",
+                },
+                answer_key={"salida": "sol: 3\nmar: 2\nluna: 1"},
+            ),
+            ExerciseTemplate(
+                title="Repetidos con un conjunto",
+                description="Usar un conjunto para detectar repetidos.",
+                instructions="Sigue `HayRepetidos` con `v = [5, 1, 8, 3, 2]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo HayRepetidos\n    Leer v\n    vistos <- Diccionario()          // se usa como conjunto: solo importan las claves\n    repetido <- Falso\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        Si Contiene(vistos, v[i]) Entonces\n            repetido <- Verdadero\n        SiNo\n            vistos[v[i]] <- Verdadero\n        FinSi\n    FinPara\n    Escribir repetido\nFinAlgoritmo",
+                    "valores": {"v": [5, 1, 8, 3, 2]},
+                    "ayuda": "Ningún valor aparece dos veces.",
+                },
+                answer_key={"salida": "Falso"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Montículos y heapsort",
+        description=(
+            "Una cola con prioridades guardada en un arreglo: insertar, sacar el mínimo y ordenar con un montículo."
+        ),
+        content=(
+            "## Una cola con prioridades\n"
+            "\n"
+            "En urgencias no se atiende por orden de llegada, sino primero al más grave. Hace falta\n"
+            "una **cola de prioridad**: insertar elementos y sacar siempre el **menor** (el de mayor\n"
+            "urgencia). Con un arreglo desordenado, sacar el menor cuesta `n` pasos; con uno\n"
+            "ordenado, insertar cuesta `n` pasos. Un **montículo** hace las dos cosas en unos\n"
+            "`log₂ n` pasos.\n"
+            "\n"
+            "## Un árbol guardado en un arreglo\n"
+            "\n"
+            "Un **montículo de mínimos** (en inglés, *heap*) es un árbol binario casi completo en el\n"
+            "que **cada padre es menor o igual que sus hijos**. Por eso el menor de todos está en la\n"
+            "raíz. El árbol se guarda en un arreglo, nivel por nivel, sin referencias: el elemento en\n"
+            "la posición `i` tiene a su padre en `(i - 1) DIV 2` y a sus hijos en `2i + 1` y `2i + 2`.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "monticulo_como_arbol", "ancho": 820, "alto": 350, "titulo": "El montículo [1, 3, 2, 7, 4, 5, 8] dibujado como árbol", "descripcion": "La raíz es 1, en la posición 0. Sus hijos son 3 y 2, en las posiciones 1 y 2. Los hijos de 3 son 7 y 4; los de 2 son 5 y 8. Cada padre es menor o igual que sus hijos. Abajo, el mismo montículo como arreglo, con las posiciones de 0 a 6.", "nodos": {"n0": {"forma": "proceso", "texto": "1", "x": 410.0, "y": 50, "w": 56, "h": 40}, "n1": {"forma": "proceso", "texto": "3", "x": 220.0, "y": 145, "w": 56, "h": 40}, "n2": {"forma": "proceso", "texto": "2", "x": 600.0, "y": 145, "w": 56, "h": 40}, "n3": {"forma": "proceso", "texto": "7", "x": 125.0, "y": 240, "w": 56, "h": 40}, "n4": {"forma": "proceso", "texto": "4", "x": 315.0, "y": 240, "w": 56, "h": 40}, "n5": {"forma": "proceso", "texto": "5", "x": 505.0, "y": 240, "w": 56, "h": 40}, "n6": {"forma": "proceso", "texto": "8", "x": 695.0, "y": 240, "w": 56, "h": 40}}, "aristas": [{"de": "n0", "a": "n1"}, {"de": "n0", "a": "n2"}, {"de": "n1", "a": "n3"}, {"de": "n1", "a": "n4"}, {"de": "n2", "a": "n5"}, {"de": "n2", "a": "n6"}], "textos": [{"x": 444.0, "y": 32, "texto": "[0]", "color": "--texto-suave"}, {"x": 254.0, "y": 127, "texto": "[1]", "color": "--texto-suave"}, {"x": 634.0, "y": 127, "texto": "[2]", "color": "--texto-suave"}, {"x": 159.0, "y": 222, "texto": "[3]", "color": "--texto-suave"}, {"x": 349.0, "y": 222, "texto": "[4]", "color": "--texto-suave"}, {"x": 539.0, "y": 222, "texto": "[5]", "color": "--texto-suave"}, {"x": 729.0, "y": 222, "texto": "[6]", "color": "--texto-suave"}, {"x": 410, "y": 300, "texto": "Como arreglo: [1, 3, 2, 7, 4, 5, 8]", "ancla": "middle", "peso": 600}, {"x": 410, "y": 325, "texto": "Padre de i: (i - 1) DIV 2. Hijos de i: 2i + 1 y 2i + 2.", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "Un montículo de `n` elementos tiene `⌊log₂ n⌋ + 1` niveles: con mil elementos, 10\n"
+            "niveles. El montículo no está ordenado, solo cumple la regla entre padres e hijos.\n"
+            "\n"
+            "**Práctica 1 · Padre e hijos en el arreglo.** Usar las fórmulas de posición.\n"
+            "\n"
+            "## Insertar: subir hasta su lugar\n"
+            "\n"
+            "Para insertar, se pone el nuevo elemento al final del arreglo (la primera hoja libre) y\n"
+            "se **sube**: mientras sea menor que su padre, se intercambian.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "subir_en_el_monticulo", "ancho": 820, "alto": 600, "titulo": "Diagrama de flujo: subir un elemento hasta su lugar", "descripcion": "Inicio. Leer h y x. Proceso: agregar x al final de h; i toma Longitud de h menos 1. Decisión: ¿i es mayor que 0 y el padre, h en (i menos 1) DIV 2, es mayor que h en i? Si es sí: p toma (i menos 1) DIV 2, se intercambian h en i y h en p, i toma p, y el flujo vuelve a la decisión. Si es no: Escribir h. Fin.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 290, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer h, x", "x": 290, "y": 115}, "init": {"forma": "proceso", "texto": "Agregar(h, x)\\ni <- Longitud(h) - 1", "x": 290, "y": 205, "w": 220}, "dec": {"forma": "decision", "texto": "¿i > 0 Y\\nh[(i - 1) DIV 2] > h[i]?", "x": 290, "y": 335, "w": 270, "h": 100}, "sw": {"forma": "proceso", "texto": "p <- (i - 1) DIV 2\\ntemporal <- h[i]\\nh[i] <- h[p]\\nh[p] <- temporal\\ni <- p", "x": 290, "y": 490, "w": 210, "h": 120}, "esc": {"forma": "salida", "texto": "Escribir h", "x": 650, "y": 450, "w": 160}, "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 530}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "dec"}, {"de": "dec", "a": "sw", "etiqueta": "Sí", "pos_etiqueta": [302, 408]}, {"de": "dec", "a": "esc", "sale": "der", "puntos": [[650, 335]], "etiqueta": "No", "pos_etiqueta": [450, 325]}, {"de": "sw", "a": "dec", "sale": "abajo", "puntos": [[290, 570], [90, 570], [90, 268]], "llega": [286, 268]}, {"de": "esc", "a": "fin"}], "uniones": [[290, 268]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo SubirAlInsertar\n"
+            "    Leer h, x                        // h ya es un montículo\n"
+            "    Agregar(h, x)\n"
+            "    i <- Longitud(h) - 1\n"
+            "    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n"
+            "        p <- (i - 1) DIV 2\n"
+            "        temporal <- h[i]\n"
+            "        h[i] <- h[p]\n"
+            "        h[p] <- temporal\n"
+            "        i <- p\n"
+            "    FinMientras\n"
+            "    Escribir h\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Cada intercambio sube un nivel, así que hay a lo sumo tantos intercambios como niveles\n"
+            "menos uno: `⌊log₂ n⌋` para un montículo que queda con `n` elementos.\n"
+            "\n"
+            "**Práctica 2 · Insertar en un montículo.** Seguir la subida.\n"
+            "\n"
+            "**Práctica 3 · Cuántos intercambios, como mucho.** Acotar el costo de insertar.\n"
+            "\n"
+            "## Sacar el mínimo: bajar hasta su lugar\n"
+            "\n"
+            "El mínimo está en la raíz. Para sacarlo, se pone el **último** elemento en la raíz y se\n"
+            "**baja**: mientras sea mayor que alguno de sus hijos, se intercambia con el **menor** de\n"
+            "los dos. También son a lo sumo `⌊log₂ n⌋` intercambios.\n"
+            "\n"
+            "```\n"
+            "Funcion subir(h, i)                     // sube h[i] mientras sea menor que su padre\n"
+            "    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n"
+            "        p <- (i - 1) DIV 2\n"
+            "        temporal <- h[i]\n"
+            "        h[i] <- h[p]\n"
+            "        h[p] <- temporal\n"
+            "        i <- p\n"
+            "    FinMientras\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion insertar(h, x)\n"
+            "    Agregar(h, x)                        // al final del arreglo\n"
+            "    subir(h, Longitud(h) - 1)\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion bajar(h, i)                     // baja h[i] mientras sea mayor que algún hijo\n"
+            "    n <- Longitud(h)\n"
+            "    sigue <- Verdadero\n"
+            "    Mientras sigue Hacer\n"
+            "        menor <- i\n"
+            "        izq <- 2 * i + 1\n"
+            "        der <- 2 * i + 2\n"
+            "        Si izq < n Y h[izq] < h[menor] Entonces\n"
+            "            menor <- izq\n"
+            "        FinSi\n"
+            "        Si der < n Y h[der] < h[menor] Entonces\n"
+            "            menor <- der\n"
+            "        FinSi\n"
+            "        Si menor = i Entonces\n"
+            "            sigue <- Falso               // ya está en su lugar\n"
+            "        SiNo\n"
+            "            temporal <- h[i]\n"
+            "            h[i] <- h[menor]\n"
+            "            h[menor] <- temporal\n"
+            "            i <- menor\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion extraer_minimo(h)\n"
+            "    minimo <- h[0]\n"
+            "    ultimo <- QuitarUltimo(h)\n"
+            "    Si Longitud(h) > 0 Entonces\n"
+            "        h[0] <- ultimo                   // el último pasa a la raíz\n"
+            "        bajar(h, 0)\n"
+            "    FinSi\n"
+            "    Retornar minimo\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    h <- [1, 3, 2, 7, 4, 5, 8]\n"
+            "    Escribir extraer_minimo(h)\n"
+            "    Escribir h\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 4 · Sacar el mínimo.** Seguir la bajada.\n"
+            "\n"
+            "## Ordenar con un montículo\n"
+            "\n"
+            "Si se insertan todos los elementos y luego se saca el mínimo una y otra vez, salen en\n"
+            "orden. Son `n` inserciones y `n` extracciones de a lo sumo `⌊log₂ n⌋` intercambios cada\n"
+            "una: **`O(n log n)` en el peor caso**, como la mezcla.\n"
+            "\n"
+            "```\n"
+            "Funcion subir(h, i)                     // sube h[i] mientras sea menor que su padre\n"
+            "    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n"
+            "        p <- (i - 1) DIV 2\n"
+            "        temporal <- h[i]\n"
+            "        h[i] <- h[p]\n"
+            "        h[p] <- temporal\n"
+            "        i <- p\n"
+            "    FinMientras\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion insertar(h, x)\n"
+            "    Agregar(h, x)                        // al final del arreglo\n"
+            "    subir(h, Longitud(h) - 1)\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion bajar(h, i)                     // baja h[i] mientras sea mayor que algún hijo\n"
+            "    n <- Longitud(h)\n"
+            "    sigue <- Verdadero\n"
+            "    Mientras sigue Hacer\n"
+            "        menor <- i\n"
+            "        izq <- 2 * i + 1\n"
+            "        der <- 2 * i + 2\n"
+            "        Si izq < n Y h[izq] < h[menor] Entonces\n"
+            "            menor <- izq\n"
+            "        FinSi\n"
+            "        Si der < n Y h[der] < h[menor] Entonces\n"
+            "            menor <- der\n"
+            "        FinSi\n"
+            "        Si menor = i Entonces\n"
+            "            sigue <- Falso               // ya está en su lugar\n"
+            "        SiNo\n"
+            "            temporal <- h[i]\n"
+            "            h[i] <- h[menor]\n"
+            "            h[menor] <- temporal\n"
+            "            i <- menor\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion extraer_minimo(h)\n"
+            "    minimo <- h[0]\n"
+            "    ultimo <- QuitarUltimo(h)\n"
+            "    Si Longitud(h) > 0 Entonces\n"
+            "        h[0] <- ultimo                   // el último pasa a la raíz\n"
+            "        bajar(h, 0)\n"
+            "    FinSi\n"
+            "    Retornar minimo\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion ordenar_con_monticulo(v)\n"
+            "    h <- []\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        insertar(h, v[i])\n"
+            "    FinPara\n"
+            "    r <- []\n"
+            "    Mientras Longitud(h) > 0 Hacer\n"
+            "        Agregar(r, extraer_minimo(h))    // sale siempre el menor que queda\n"
+            "    FinMientras\n"
+            "    Retornar r\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir ordenar_con_monticulo([5, 2, 9, 1, 7, 3])\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Esta versión usa un arreglo extra. El **heapsort** clásico (J. W. J. Williams, 1964) hace\n"
+            "lo mismo dentro del propio arreglo: arma un montículo de máximos y va dejando el mayor al\n"
+            "final, sin memoria extra. No es estable.\n"
+            "\n"
+            "**Práctica 5 · Ordenar con el montículo.** Seguir el ordenamiento por montículo.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Creer que el montículo está ordenado.** Solo cada padre es menor que sus hijos.\n"
+            "- **Bajar por el hijo equivocado.** Hay que intercambiar con el **menor** de los dos.\n"
+            "- **Usar `i DIV 2` como padre** con posiciones desde 0: es `(i - 1) DIV 2`.\n"
+            "- **Olvidar el caso de un solo elemento** al sacar el mínimo.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Montículo de mínimos:** cada padre `<=` sus hijos; el menor está en la raíz.\n"
+            "- **En un arreglo:** padre `(i - 1) DIV 2`, hijos `2i + 1` y `2i + 2`.\n"
+            "- **Insertar** (subir) y **sacar el mínimo** (bajar): a lo sumo `⌊log₂ n⌋` intercambios.\n"
+            "- **Ordenar con un montículo:** `O(n log n)` en el peor caso.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "El módulo `heapq` trabaja con una lista como montículo de mínimos:\n"
+            "\n"
+            "```python\n"
+            "import heapq\n"
+            "\n"
+            "h = []\n"
+            "for x in [5, 2, 9, 1, 7, 3]:\n"
+            "    heapq.heappush(h, x)\n"
+            "print(h[0])                                     # el mínimo\n"
+            "print([heapq.heappop(h) for _ in range(len(h))])\n"
+            "```\n"
+            "\n"
+            "Escribe `1` y `[1, 2, 3, 5, 7, 9]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-9,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Tablas hash y conjuntos"],
+        exercises=[
+            ExerciseTemplate(
+                title="Padre e hijos en el arreglo",
+                description="Usar las fórmulas de posición.",
+                instructions="En un montículo guardado en un arreglo de 20 elementos, completa las posiciones para el elemento en la posición `i = 4`.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "columnas": ["posición"],
+                    "filas": [
+                        {"etiqueta": "padre", "fijas": ["1"]},
+                        {"etiqueta": "hijo izquierdo"},
+                        {"etiqueta": "hijo derecho"},
+                    ],
+                    "ayuda": "Padre: (i - 1) DIV 2. Hijos: 2i + 1 y 2i + 2.",
+                },
+                answer_key={
+                    "columnas": ["posición"],
+                    "etiquetas_filas": ["padre", "hijo izquierdo", "hijo derecho"],
+                    "celdas": [["1"], ["9"], ["10"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Insertar en un montículo",
+                description="Seguir la subida.",
+                instructions="Sigue `SubirAlInsertar` con `h = [3, 6, 4, 9, 8, 5]` y `x = 2`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SubirAlInsertar\n    Leer h, x                        // h ya es un montículo\n    Agregar(h, x)\n    i <- Longitud(h) - 1\n    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n        p <- (i - 1) DIV 2\n        temporal <- h[i]\n        h[i] <- h[p]\n        h[p] <- temporal\n        i <- p\n    FinMientras\n    Escribir h\nFinAlgoritmo",
+                    "valores": {"h": [3, 6, 4, 9, 8, 5], "x": 2},
+                    "ayuda": "El 2 entra en la posición 6; su padre está en la 2.",
+                },
+                answer_key={"salida": "[2, 6, 3, 9, 8, 5, 4]"},
+            ),
+            ExerciseTemplate(
+                title="Cuántos intercambios, como mucho",
+                description="Acotar el costo de insertar.",
+                instructions="Un montículo tiene 1000 elementos y se inserta uno más. ¿Cuántos intercambios hace la subida, como máximo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántos intercambios, como máximo?",
+                    "opciones": ["1", "9", "10", "1000"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: el nuevo queda en la posición 1000, en el nivel ⌊log₂ 1001⌋ = 9, y cada intercambio sube un nivel.",
+                    "pista": "Cuenta en qué nivel queda la posición 1000.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Sacar el mínimo",
+                description="Seguir la bajada.",
+                instructions=(
+                    "Con las funciones de arriba, ¿qué escribe este algoritmo?\n"
+                    "\n"
+                    "```\n"
+                    "h <- [2, 4, 3, 9, 5, 6]\n"
+                    "Escribir extraer_minimo(h)\n"
+                    "Escribir h\n"
+                    "```"
+                ),
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion subir(h, i)                     // sube h[i] mientras sea menor que su padre\n    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n        p <- (i - 1) DIV 2\n        temporal <- h[i]\n        h[i] <- h[p]\n        h[p] <- temporal\n        i <- p\n    FinMientras\nFinFuncion\n\nFuncion insertar(h, x)\n    Agregar(h, x)                        // al final del arreglo\n    subir(h, Longitud(h) - 1)\nFinFuncion\n\nFuncion bajar(h, i)                     // baja h[i] mientras sea mayor que algún hijo\n    n <- Longitud(h)\n    sigue <- Verdadero\n    Mientras sigue Hacer\n        menor <- i\n        izq <- 2 * i + 1\n        der <- 2 * i + 2\n        Si izq < n Y h[izq] < h[menor] Entonces\n            menor <- izq\n        FinSi\n        Si der < n Y h[der] < h[menor] Entonces\n            menor <- der\n        FinSi\n        Si menor = i Entonces\n            sigue <- Falso               // ya está en su lugar\n        SiNo\n            temporal <- h[i]\n            h[i] <- h[menor]\n            h[menor] <- temporal\n            i <- menor\n        FinSi\n    FinMientras\nFinFuncion\n\nFuncion extraer_minimo(h)\n    minimo <- h[0]\n    ultimo <- QuitarUltimo(h)\n    Si Longitud(h) > 0 Entonces\n        h[0] <- ultimo                   // el último pasa a la raíz\n        bajar(h, 0)\n    FinSi\n    Retornar minimo\nFinFuncion\n\nAlgoritmo Principal\n    h <- [2, 4, 3, 9, 5, 6]\n    Escribir extraer_minimo(h)\n    Escribir h\nFinAlgoritmo",
+                    "ayuda": "El 6 pasa a la raíz y baja por el lado del hijo menor.",
+                },
+                answer_key={"salida": "2\n[3, 4, 6, 9, 5]"},
+            ),
+            ExerciseTemplate(
+                title="Ordenar con el montículo",
+                description="Seguir el ordenamiento por montículo.",
+                instructions="Con las funciones de arriba, ¿qué escribe `Escribir ordenar_con_monticulo([4, 4, 1, 8, 0])`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion subir(h, i)                     // sube h[i] mientras sea menor que su padre\n    Mientras i > 0 Y h[(i - 1) DIV 2] > h[i] Hacer\n        p <- (i - 1) DIV 2\n        temporal <- h[i]\n        h[i] <- h[p]\n        h[p] <- temporal\n        i <- p\n    FinMientras\nFinFuncion\n\nFuncion insertar(h, x)\n    Agregar(h, x)                        // al final del arreglo\n    subir(h, Longitud(h) - 1)\nFinFuncion\n\nFuncion bajar(h, i)                     // baja h[i] mientras sea mayor que algún hijo\n    n <- Longitud(h)\n    sigue <- Verdadero\n    Mientras sigue Hacer\n        menor <- i\n        izq <- 2 * i + 1\n        der <- 2 * i + 2\n        Si izq < n Y h[izq] < h[menor] Entonces\n            menor <- izq\n        FinSi\n        Si der < n Y h[der] < h[menor] Entonces\n            menor <- der\n        FinSi\n        Si menor = i Entonces\n            sigue <- Falso               // ya está en su lugar\n        SiNo\n            temporal <- h[i]\n            h[i] <- h[menor]\n            h[menor] <- temporal\n            i <- menor\n        FinSi\n    FinMientras\nFinFuncion\n\nFuncion extraer_minimo(h)\n    minimo <- h[0]\n    ultimo <- QuitarUltimo(h)\n    Si Longitud(h) > 0 Entonces\n        h[0] <- ultimo                   // el último pasa a la raíz\n        bajar(h, 0)\n    FinSi\n    Retornar minimo\nFinFuncion\n\nFuncion ordenar_con_monticulo(v)\n    h <- []\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        insertar(h, v[i])\n    FinPara\n    r <- []\n    Mientras Longitud(h) > 0 Hacer\n        Agregar(r, extraer_minimo(h))    // sale siempre el menor que queda\n    FinMientras\n    Retornar r\nFinFuncion\n\nAlgoritmo Principal\n    Escribir ordenar_con_monticulo([4, 4, 1, 8, 0])\nFinAlgoritmo",
+                    "ayuda": "Salen de menor a mayor.",
+                },
+                answer_key={"salida": "[0, 1, 4, 4, 8]"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Árboles",
+        description=(
+            "Árboles binarios de búsqueda: buscar eligiendo un lado, insertar, recorrerlos y por qué su forma decide el costo."
+        ),
+        content=(
+            "## Un árbol de nodos\n"
+            "\n"
+            "Un **árbol** es una estructura de nodos en la que cada nodo puede tener **hijos**. El de\n"
+            "arriba es la **raíz**; los que no tienen hijos son **hojas**. En un **árbol binario**\n"
+            "cada nodo tiene a lo sumo dos hijos, `izq` y `der`. Como en la lista enlazada, un hijo que\n"
+            "no existe es `Nulo`.\n"
+            "\n"
+            "Un **árbol binario de búsqueda** cumple además una regla en **cada** nodo: todos los\n"
+            "valores del lado izquierdo son **menores** que el del nodo, y todos los del lado derecho,\n"
+            "**mayores**.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "arbol_binario_de_busqueda", "ancho": 780, "alto": 400, "titulo": "Árbol binario de búsqueda con 8, 3, 10, 1, 6, 14, 4, 7, 13", "descripcion": "La raíz es 8. A su izquierda, 3, con hijos 1 y 6; 6 tiene hijos 4 y 7. A la derecha de 8, 10, con hijo derecho 14; 14 tiene hijo izquierdo 13. En cada nodo, los de la izquierda son menores y los de la derecha, mayores.", "nodos": {"n1": {"forma": "proceso", "texto": "1", "x": 60, "y": 230, "w": 52, "h": 40}, "n3": {"forma": "proceso", "texto": "3", "x": 140, "y": 140, "w": 52, "h": 40}, "n4": {"forma": "proceso", "texto": "4", "x": 220, "y": 320, "w": 52, "h": 40}, "n6": {"forma": "proceso", "texto": "6", "x": 300, "y": 230, "w": 52, "h": 40}, "n7": {"forma": "proceso", "texto": "7", "x": 380, "y": 320, "w": 52, "h": 40}, "n8": {"forma": "proceso", "texto": "8", "x": 460, "y": 50, "w": 52, "h": 40}, "n10": {"forma": "proceso", "texto": "10", "x": 540, "y": 140, "w": 52, "h": 40}, "n13": {"forma": "proceso", "texto": "13", "x": 620, "y": 320, "w": 52, "h": 40}, "n14": {"forma": "proceso", "texto": "14", "x": 700, "y": 230, "w": 52, "h": 40}}, "aristas": [{"de": "n3", "a": "n1"}, {"de": "n3", "a": "n6"}, {"de": "n6", "a": "n4"}, {"de": "n6", "a": "n7"}, {"de": "n8", "a": "n3"}, {"de": "n8", "a": "n10"}, {"de": "n10", "a": "n14"}, {"de": "n14", "a": "n13"}], "textos": [{"x": 390, "y": 385, "texto": "A la izquierda de cada nodo, los menores; a la derecha, los mayores.", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "## Buscar: elegir un lado en cada paso\n"
+            "\n"
+            "Para buscar `x` se empieza en la raíz. Si el nodo tiene `x`, se encontró; si `x` es\n"
+            "menor, solo puede estar a la izquierda; si es mayor, a la derecha. Es la misma idea de la\n"
+            "búsqueda binaria, pero siguiendo referencias.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "buscar_en_abb", "ancho": 940, "alto": 850, "titulo": "Diagrama de flujo: buscar en un árbol binario de búsqueda", "descripcion": "Inicio. Leer raiz y x. Proceso: actual toma raiz y encontrado toma Falso. Decisión: ¿actual es distinto de Nulo y no encontrado? Si es no: Escribir encontrado y Fin. Si es sí: decisión ¿el valor de actual es igual a x? Si es sí: encontrado toma Verdadero. Si es no: decisión ¿x es menor que el valor de actual? Si es sí: actual pasa a su hijo izquierdo; si es no, a su hijo derecho. Los tres caminos vuelven a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer raiz, x", "x": 300, "y": 115, "w": 180}, "init": {"forma": "proceso", "texto": "actual <- raiz\\nencontrado <- Falso", "x": 300, "y": 210, "w": 230}, "d1": {"forma": "decision", "texto": "¿actual <> Nulo Y\\nNO encontrado?", "x": 300, "y": 345, "w": 280, "h": 100}, "d2": {"forma": "decision", "texto": "¿actual.valor = x?", "x": 300, "y": 480, "w": 230, "h": 84}, "ver": {"forma": "proceso", "texto": "encontrado <- Verdadero", "x": 150, "y": 600, "w": 230}, "d3": {"forma": "decision", "texto": "¿x < actual.valor?", "x": 490, "y": 600, "w": 230, "h": 84}, "izq": {"forma": "proceso", "texto": "actual <- actual.izq", "x": 360, "y": 720, "w": 200}, "der": {"forma": "proceso", "texto": "actual <- actual.der", "x": 640, "y": 720, "w": 200}, "esc": {"forma": "salida", "texto": "Escribir encontrado", "x": 780, "y": 470, "w": 220}, "fin": {"forma": "fin", "texto": "Fin", "x": 780, "y": 550}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [312, 418]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[780, 345]], "etiqueta": "No", "pos_etiqueta": [475, 335]}, {"de": "d2", "a": "ver", "sale": "izq", "puntos": [[150, 480]], "etiqueta": "Sí", "pos_etiqueta": [170, 470]}, {"de": "d2", "a": "d3", "sale": "der", "puntos": [[490, 480]], "etiqueta": "No", "pos_etiqueta": [440, 470]}, {"de": "d3", "a": "izq", "sale": "izq", "puntos": [[360, 600]], "etiqueta": "Sí", "pos_etiqueta": [362, 590]}, {"de": "d3", "a": "der", "sale": "der", "puntos": [[640, 600]], "etiqueta": "No", "pos_etiqueta": [615, 590]}, {"de": "ver", "a": "d1", "sale": "abajo", "puntos": [[150, 800]], "llega": [150, 800], "sin_flecha": true}, {"de": "izq", "a": "d1", "sale": "abajo", "puntos": [[360, 800]], "llega": [360, 800], "sin_flecha": true}, {"de": "der", "a": "d1", "sale": "abajo", "puntos": [[640, 800], [15, 800], [15, 283]], "llega": [296, 283]}, {"de": "esc", "a": "fin"}], "uniones": [[150, 800], [360, 800], [300, 283]]}\n'
+            "```\n"
+            "\n"
+            "Cada paso baja un nivel, así que buscar cuesta a lo sumo tantos pasos como niveles tenga\n"
+            "el árbol (su **altura**).\n"
+            "\n"
+            "**Práctica 1 · El camino de una búsqueda.** Seguir la búsqueda en el árbol.\n"
+            "\n"
+            "## Insertar\n"
+            "\n"
+            "Para insertar se baja como en la búsqueda hasta encontrar un hijo `Nulo`, y ahí se cuelga\n"
+            "el nodo nuevo. La versión recursiva es corta: insertar en un árbol vacío crea el nodo; si\n"
+            "no, se inserta en el lado que corresponde.\n"
+            "\n"
+            "```\n"
+            "Funcion insertar(raiz, x)               // devuelve la raíz del árbol con x agregado\n"
+            "    Si raiz = Nulo Entonces\n"
+            "        Retornar Registro(valor: x, izq: Nulo, der: Nulo)\n"
+            "    FinSi\n"
+            "    Si x < raiz.valor Entonces\n"
+            "        raiz.izq <- insertar(raiz.izq, x)        // los menores, a la izquierda\n"
+            "    SiNo\n"
+            "        Si x > raiz.valor Entonces\n"
+            "            raiz.der <- insertar(raiz.der, x)    // los mayores, a la derecha\n"
+            "        FinSi                                    // si es igual, ya está\n"
+            "    FinSi\n"
+            "    Retornar raiz\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion desde_arreglo(v)                 // inserta los valores en ese orden\n"
+            "    raiz <- Nulo\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        raiz <- insertar(raiz, v[i])\n"
+            "    FinPara\n"
+            "    Retornar raiz\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion en_orden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        en_orden(nodo.izq, r)\n"
+            "        Agregar(r, nodo.valor)\n"
+            "        en_orden(nodo.der, r)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion preorden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        Agregar(r, nodo.valor)\n"
+            "        preorden(nodo.izq, r)\n"
+            "        preorden(nodo.der, r)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion postorden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        postorden(nodo.izq, r)\n"
+            "        postorden(nodo.der, r)\n"
+            "        Agregar(r, nodo.valor)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion altura(nodo)                     // niveles del árbol\n"
+            "    Si nodo = Nulo Entonces\n"
+            "        Retornar 0\n"
+            "    FinSi\n"
+            "    a <- altura(nodo.izq)\n"
+            "    b <- altura(nodo.der)\n"
+            "    Si a > b Entonces\n"
+            "        Retornar a + 1\n"
+            "    SiNo\n"
+            "        Retornar b + 1\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    raiz <- desde_arreglo([8, 3, 10, 1, 6, 14, 4, 7, 13])\n"
+            "    Escribir raiz.izq.der.valor     // el hijo derecho del 3\n"
+            "    Escribir altura(raiz)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Dónde queda el nuevo nodo.** Seguir la inserción.\n"
+            "\n"
+            "## Recorrer todo el árbol\n"
+            "\n"
+            "Hay tres recorridos clásicos, según **cuándo** se visita el nodo respecto de sus\n"
+            "subárboles:\n"
+            "\n"
+            "- **En orden:** izquierdo, nodo, derecho.\n"
+            "- **Preorden:** nodo, izquierdo, derecho.\n"
+            "- **Postorden:** izquierdo, derecho, nodo.\n"
+            "\n"
+            "En un árbol binario de búsqueda, el recorrido **en orden** da los valores **ordenados**,\n"
+            "por la regla de izquierda y derecha.\n"
+            "\n"
+            "```\n"
+            "Funcion insertar(raiz, x)               // devuelve la raíz del árbol con x agregado\n"
+            "    Si raiz = Nulo Entonces\n"
+            "        Retornar Registro(valor: x, izq: Nulo, der: Nulo)\n"
+            "    FinSi\n"
+            "    Si x < raiz.valor Entonces\n"
+            "        raiz.izq <- insertar(raiz.izq, x)        // los menores, a la izquierda\n"
+            "    SiNo\n"
+            "        Si x > raiz.valor Entonces\n"
+            "            raiz.der <- insertar(raiz.der, x)    // los mayores, a la derecha\n"
+            "        FinSi                                    // si es igual, ya está\n"
+            "    FinSi\n"
+            "    Retornar raiz\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion desde_arreglo(v)                 // inserta los valores en ese orden\n"
+            "    raiz <- Nulo\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        raiz <- insertar(raiz, v[i])\n"
+            "    FinPara\n"
+            "    Retornar raiz\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion en_orden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        en_orden(nodo.izq, r)\n"
+            "        Agregar(r, nodo.valor)\n"
+            "        en_orden(nodo.der, r)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion preorden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        Agregar(r, nodo.valor)\n"
+            "        preorden(nodo.izq, r)\n"
+            "        preorden(nodo.der, r)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion postorden(nodo, r)\n"
+            "    Si nodo <> Nulo Entonces\n"
+            "        postorden(nodo.izq, r)\n"
+            "        postorden(nodo.der, r)\n"
+            "        Agregar(r, nodo.valor)\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Funcion altura(nodo)                     // niveles del árbol\n"
+            "    Si nodo = Nulo Entonces\n"
+            "        Retornar 0\n"
+            "    FinSi\n"
+            "    a <- altura(nodo.izq)\n"
+            "    b <- altura(nodo.der)\n"
+            "    Si a > b Entonces\n"
+            "        Retornar a + 1\n"
+            "    SiNo\n"
+            "        Retornar b + 1\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    raiz <- desde_arreglo([8, 3, 10, 1, 6, 14, 4, 7, 13])\n"
+            "    r <- []\n"
+            "    en_orden(raiz, r)\n"
+            "    Escribir r\n"
+            "    r <- []\n"
+            "    preorden(raiz, r)\n"
+            "    Escribir r\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El preorden sirve para copiar un árbol (insertar en ese orden reconstruye el mismo\n"
+            "árbol); el postorden, para calcular algo de cada nodo después de sus hijos, como la\n"
+            "altura.\n"
+            "\n"
+            "**Práctica 3 · Los tres recorridos.** Recorrer un árbol de tres maneras.\n"
+            "\n"
+            "## La forma del árbol decide el costo\n"
+            "\n"
+            "Buscar e insertar cuestan tantos pasos como la altura. Si el árbol está **equilibrado**,\n"
+            "la altura es unos `log₂ n`; con `n = 1000`, unos 10 niveles. Pero la forma depende del\n"
+            "orden en que llegan los datos: si llegan **ya ordenados**, cada nodo nuevo queda a la\n"
+            "derecha del anterior y el árbol es una lista, de altura `n`.\n"
+            "\n"
+            "| Orden de inserción | Altura |\n"
+            "|---|---|\n"
+            "| `[4, 2, 6, 1, 3, 5, 7]` | 3 |\n"
+            "| `[1, 2, 3, 4, 5, 6, 7]` | 7 |\n"
+            "\n"
+            "Los árboles **equilibrados** (AVL, rojinegros) reacomodan los nodos al insertar para que\n"
+            "la altura nunca pase de un múltiplo de `log₂ n`.\n"
+            "\n"
+            "**Práctica 4 · Datos que llegan ordenados.** Ver el peor caso del árbol de búsqueda.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Comparar solo con el padre.** La regla es para **todo** el subárbol: en el lado\n"
+            "  izquierdo de 8 no puede haber un 9, aunque sea hijo de un 3.\n"
+            "- **Olvidar asignar lo que devuelve `insertar`** (`raiz.izq <- insertar(raiz.izq, x)`).\n"
+            "- **Confundir los recorridos.** El nombre dice dónde va el nodo: en orden, en el medio.\n"
+            "- **Suponer que buscar siempre cuesta `log₂ n`.** Solo si el árbol está equilibrado.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Árbol binario de búsqueda:** a la izquierda, menores; a la derecha, mayores.\n"
+            "- **Buscar e insertar:** bajar eligiendo un lado; tantos pasos como la altura.\n"
+            "- **Recorridos:** en orden (da los valores ordenados), preorden y postorden.\n"
+            "- **Altura:** unos `log₂ n` si está equilibrado; `n` si los datos llegan ordenados.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, igual que la lista enlazada, el nodo se define con una clase:\n"
+            "\n"
+            "```python\n"
+            "class Nodo:\n"
+            "    def __init__(self, valor):\n"
+            "        self.valor, self.izq, self.der = valor, None, None\n"
+            "\n"
+            "def insertar(raiz, x):\n"
+            "    if raiz is None:\n"
+            "        return Nodo(x)\n"
+            "    if x < raiz.valor:\n"
+            "        raiz.izq = insertar(raiz.izq, x)\n"
+            "    elif x > raiz.valor:\n"
+            "        raiz.der = insertar(raiz.der, x)\n"
+            "    return raiz\n"
+            "\n"
+            "def en_orden(n):\n"
+            "    return [] if n is None else en_orden(n.izq) + [n.valor] + en_orden(n.der)\n"
+            "\n"
+            "raiz = None\n"
+            "for x in [8, 3, 10, 1, 6]:\n"
+            "    raiz = insertar(raiz, x)\n"
+            "print(en_orden(raiz))\n"
+            "```\n"
+            "\n"
+            "Escribe `[1, 3, 6, 8, 10]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-8,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Montículos y heapsort"],
+        exercises=[
+            ExerciseTemplate(
+                title="El camino de una búsqueda",
+                description="Seguir la búsqueda en el árbol.",
+                instructions="En el árbol del dibujo se busca el 7. ¿Por qué nodos pasa `actual`, en orden, hasta encontrarlo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Por qué nodos pasa?",
+                    "opciones": ["8, 3, 6, 7", "8, 10, 14, 7", "1, 3, 4, 6, 7", "8, 7"],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto: 7 < 8 va a la izquierda (3); 7 > 3 va a la derecha (6); 7 > 6 va a la derecha y lo encuentra.",
+                    "pista": "En cada nodo compara: ¿7 es menor o mayor?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Dónde queda el nuevo nodo",
+                description="Seguir la inserción.",
+                instructions="Se arma el árbol con `desde_arreglo([5, 2, 8, 6])` y luego se inserta el 7. ¿De qué nodo queda colgado el 7?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿De qué nodo cuelga el 7?",
+                    "opciones": [
+                        "Del 5, a la derecha",
+                        "Del 8, a la derecha",
+                        "Del 6, a la derecha",
+                        "Del 2, a la derecha",
+                    ],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: 7 > 5 baja a la derecha (8); 7 < 8 baja a la izquierda (6); 7 > 6 y el 6 no tiene hijo derecho: ahí queda.",
+                    "pista": "Baja comparando como en la búsqueda hasta encontrar un Nulo.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Los tres recorridos",
+                description="Recorrer un árbol de tres maneras.",
+                instructions="Se arma el árbol con `desde_arreglo([5, 2, 8, 1, 4, 9])`. Completa cada recorrido.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Funcion en_orden(nodo, r)\n    Si nodo <> Nulo Entonces\n        en_orden(nodo.izq, r)\n        Agregar(r, nodo.valor)\n        en_orden(nodo.der, r)\n    FinSi\nFinFuncion\n\nFuncion preorden(nodo, r)\n    Si nodo <> Nulo Entonces\n        Agregar(r, nodo.valor)\n        preorden(nodo.izq, r)\n        preorden(nodo.der, r)\n    FinSi\nFinFuncion\n\nFuncion postorden(nodo, r)\n    Si nodo <> Nulo Entonces\n        postorden(nodo.izq, r)\n        postorden(nodo.der, r)\n        Agregar(r, nodo.valor)\n    FinSi\nFinFuncion\n\nFuncion altura(nodo)                     // niveles del árbol\n    Si nodo = Nulo Entonces\n        Retornar 0\n    FinSi\n    a <- altura(nodo.izq)\n    b <- altura(nodo.der)\n    Si a > b Entonces\n        Retornar a + 1\n    SiNo\n        Retornar b + 1\n    FinSi\nFinFuncion",
+                    "columnas": ["valores"],
+                    "filas": [
+                        {"etiqueta": "en orden", "fijas": ["[1, 2, 4, 5, 8, 9]"]},
+                        {"etiqueta": "preorden"},
+                        {"etiqueta": "postorden"},
+                    ],
+                    "ayuda": "Dibuja primero el árbol: 5 en la raíz, 2 y 8 como hijos.",
+                },
+                answer_key={
+                    "columnas": ["valores"],
+                    "etiquetas_filas": ["en orden", "preorden", "postorden"],
+                    "celdas": [
+                        ["[1, 2, 4, 5, 8, 9]"],
+                        ["[5, 2, 1, 4, 8, 9]"],
+                        ["[1, 4, 2, 9, 8, 5]"],
+                    ],
+                },
+            ),
+            ExerciseTemplate(
+                title="Datos que llegan ordenados",
+                description="Ver el peor caso del árbol de búsqueda.",
+                instructions="¿Qué altura tiene el árbol que arma `desde_arreglo` con los números del 1 al 100 en orden?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué altura tiene?",
+                    "opciones": ["7", "10", "50", "100"],
+                },
+                answer_key={
+                    "correcta": 3,
+                    "motivo": "Correcto: cada número es mayor que todos los anteriores y queda a la derecha del último: es una lista de 100 niveles.",
+                    "pista": "¿Dónde queda cada número nuevo si es mayor que todos los que ya están?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Grafos: recorridos",
+        description=(
+            "Vértices y aristas, el recorrido en anchura con una cola, las distancias más cortas y el recorrido en profundidad."
+        ),
+        content=(
+            "## Vértices y aristas\n"
+            "\n"
+            "Un **grafo** es un conjunto de **vértices** unidos por **aristas**. Sirve para casi todo\n"
+            "lo que tiene conexiones: ciudades y carreteras, personas y amistades, páginas y enlaces.\n"
+            "Si las aristas tienen sentido (de `a` hacia `b`), el grafo es **dirigido**; si no, cada\n"
+            "arista se puede recorrer en los dos sentidos.\n"
+            "\n"
+            "La forma más usada de guardarlo es la **lista de adyacencia**: un arreglo `g` en el que\n"
+            "`g[u]` es el arreglo de los vecinos de `u`. En un grafo no dirigido, cada arista aparece\n"
+            "dos veces, una en cada extremo.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "grafo_de_ejemplo", "ancho": 820, "alto": 250, "titulo": "Un grafo de seis vértices", "descripcion": "Seis vértices, del 0 al 5. Aristas: 0 con 1, 0 con 2, 1 con 3, 2 con 3, 3 con 4 y 4 con 5.", "nodos": {"v0": {"forma": "conector", "texto": "0", "x": 90, "y": 110}, "v1": {"forma": "conector", "texto": "1", "x": 250, "y": 40}, "v2": {"forma": "conector", "texto": "2", "x": 250, "y": 180}, "v3": {"forma": "conector", "texto": "3", "x": 410, "y": 110}, "v4": {"forma": "conector", "texto": "4", "x": 570, "y": 110}, "v5": {"forma": "conector", "texto": "5", "x": 730, "y": 110}}, "aristas": [], "trazos": [[[110.2, 101.2], [229.8, 48.8]], [[110.2, 118.8], [229.8, 171.2]], [[270.2, 48.8], [389.8, 101.2]], [[270.2, 171.2], [389.8, 118.8]], [[432.0, 110.0], [548.0, 110.0]], [[592.0, 110.0], [708.0, 110.0]]], "textos": [{"x": 410, "y": 235, "texto": "g = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "## Recorrido en anchura: por capas, con una cola\n"
+            "\n"
+            "El **recorrido en anchura** (en inglés, BFS) visita primero el vértice de partida, luego\n"
+            "todos sus vecinos, luego los vecinos de los vecinos, y así por capas. Usa una **cola**:\n"
+            "los vértices se atienden en el orden en que se descubrieron. Cada vértice se marca como\n"
+            "visitado **al entrar a la cola**, para no encolarlo dos veces.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "recorrido_en_anchura", "ancho": 860, "alto": 1200, "titulo": "Diagrama de flujo: recorrido en anchura con una cola", "descripcion": "Inicio. Leer g y s. Proceso: visitado es un arreglo de Falso, visitado en s toma Verdadero, la cola empieza con s. Decisión: ¿la cola tiene elementos? Si es no: Fin. Si es sí: u toma QuitarPrimero de la cola; Escribir u; j toma 0. Decisión: ¿j es menor que la cantidad de vecinos de u? Si es no: el flujo vuelve a la decisión de la cola. Si es sí: decisión ¿el vecino j de u no está visitado? Si es sí: se marca como visitado y se agrega a la cola. Los dos caminos se unen, j aumenta en 1 y el flujo vuelve a la decisión de los vecinos.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 320, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer g, s", "x": 320, "y": 115}, "init": {"forma": "proceso", "texto": "visitado <- ArregloDe(Longitud(g), Falso)\\nvisitado[s] <- Verdadero\\ncola <- [s]", "x": 320, "y": 215, "w": 380, "h": 80}, "d1": {"forma": "decision", "texto": "¿Longitud(cola) > 0?", "x": 320, "y": 350, "w": 260, "h": 86}, "quitar": {"forma": "proceso", "texto": "u <- QuitarPrimero(cola)", "x": 320, "y": 465, "w": 250}, "esc": {"forma": "salida", "texto": "Escribir u", "x": 320, "y": 545, "w": 160}, "j0": {"forma": "proceso", "texto": "j <- 0", "x": 320, "y": 620}, "d2": {"forma": "decision", "texto": "¿j < Longitud(g[u])?", "x": 320, "y": 735, "w": 260, "h": 86}, "d3": {"forma": "decision", "texto": "¿NO visitado[g[u][j]]?", "x": 320, "y": 865, "w": 280, "h": 86}, "marcar": {"forma": "proceso", "texto": "visitado[g[u][j]] <- Verdadero\\nAgregar(cola, g[u][j])", "x": 320, "y": 985, "w": 300, "h": 64}, "inc": {"forma": "proceso", "texto": "j <- j + 1", "x": 320, "y": 1100}, "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 440}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "quitar", "etiqueta": "Sí", "pos_etiqueta": [332, 418]}, {"de": "d1", "a": "fin", "sale": "der", "puntos": [[760, 350]], "etiqueta": "No", "pos_etiqueta": [480, 340]}, {"de": "quitar", "a": "esc"}, {"de": "esc", "a": "j0"}, {"de": "j0", "a": "d2"}, {"de": "d2", "a": "d3", "etiqueta": "Sí", "pos_etiqueta": [332, 805]}, {"de": "d2", "a": "d1", "sale": "izq", "puntos": [[40, 735], [40, 290]], "llega": [316, 290], "etiqueta": "No", "pos_etiqueta": [160, 725]}, {"de": "d3", "a": "marcar", "etiqueta": "Sí", "pos_etiqueta": [332, 935]}, {"de": "d3", "a": "inc", "sale": "der", "puntos": [[540, 865], [540, 1050], [320, 1050]], "llega": [320, 1050], "sin_flecha": true, "etiqueta": "No", "pos_etiqueta": [480, 855]}, {"de": "marcar", "a": "inc"}, {"de": "inc", "a": "d2", "sale": "abajo", "puntos": [[320, 1150], [640, 1150], [640, 675], [320, 675]], "llega": [324, 675]}], "uniones": [[320, 290], [320, 675], [320, 1050]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo RecorridoEnAnchura\n"
+            "    Leer g, s                        // g[u] = vecinos de u; s = vértice de partida\n"
+            "    visitado <- ArregloDe(Longitud(g), Falso)\n"
+            "    visitado[s] <- Verdadero\n"
+            "    cola <- [s]\n"
+            "    Mientras Longitud(cola) > 0 Hacer\n"
+            "        u <- QuitarPrimero(cola)\n"
+            "        Escribir u\n"
+            "        j <- 0\n"
+            "        Mientras j < Longitud(g[u]) Hacer\n"
+            "            Si NO visitado[g[u][j]] Entonces\n"
+            "                visitado[g[u][j]] <- Verdadero   // se marca al encolar, no al salir\n"
+            "                Agregar(cola, g[u][j])\n"
+            "            FinSi\n"
+            "            j <- j + 1\n"
+            "        FinMientras\n"
+            "    FinMientras\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Recorrido en anchura.** Seguir la cola del recorrido.\n"
+            "\n"
+            "## Distancias más cortas\n"
+            "\n"
+            "Como el recorrido en anchura avanza por capas, la primera vez que llega a un vértice lo\n"
+            "hace por un camino con el **menor número de aristas**. Basta anotar, al descubrir `w`\n"
+            "desde `u`, que `dist[w] = dist[u] + 1`:\n"
+            "\n"
+            "```\n"
+            "Algoritmo Distancias\n"
+            "    Leer g, s\n"
+            "    dist <- ArregloDe(Longitud(g), -1)   // -1: todavía no alcanzado\n"
+            "    dist[s] <- 0\n"
+            "    cola <- [s]\n"
+            "    Mientras Longitud(cola) > 0 Hacer\n"
+            "        u <- QuitarPrimero(cola)\n"
+            "        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n"
+            "            w <- g[u][j]\n"
+            "            Si dist[w] = -1 Entonces\n"
+            "                dist[w] <- dist[u] + 1   // un paso más que u\n"
+            "                Agregar(cola, w)\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinMientras\n"
+            "    Escribir dist\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Así se calcula, por ejemplo, cuántos saltos separan a dos personas en una red social.\n"
+            "Los vértices que quedan con `-1` no se pueden alcanzar desde el de partida.\n"
+            "\n"
+            "**Práctica 2 · Distancias desde el vértice 5.** Calcular distancias con el recorrido en anchura.\n"
+            "\n"
+            "## Recorrido en profundidad: hasta el fondo, con una pila\n"
+            "\n"
+            "El **recorrido en profundidad** (DFS) avanza por un camino lo más lejos que puede y solo\n"
+            "retrocede cuando no hay vecinos sin visitar. La forma más natural de escribirlo es\n"
+            "recursiva: la pila de llamadas recuerda por dónde volver.\n"
+            "\n"
+            "```\n"
+            "Funcion profundidad(g, u, visitado, orden)\n"
+            "    visitado[u] <- Verdadero\n"
+            "    Agregar(orden, u)\n"
+            "    Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n"
+            "        Si NO visitado[g[u][j]] Entonces\n"
+            "            profundidad(g, g[u][j], visitado, orden)   // ir hasta el fondo antes de seguir\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo RecorridoEnProfundidad\n"
+            "    Leer g, s\n"
+            "    visitado <- ArregloDe(Longitud(g), Falso)\n"
+            "    orden <- []\n"
+            "    profundidad(g, s, visitado, orden)\n"
+            "    Escribir orden\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Desde 0 va a 1, de 1 a 3, de 3 a 2 (el primer vecino de 3 sin visitar); de 2 ya no puede\n"
+            "seguir, vuelve a 3 y sigue a 4 y a 5. Con una **pila** explícita en vez de recursión se\n"
+            "obtiene el mismo orden si los vecinos se apilan al revés:\n"
+            "\n"
+            "```\n"
+            "Algoritmo ProfundidadConPila\n"
+            "    Leer g, s\n"
+            "    visitado <- ArregloDe(Longitud(g), Falso)\n"
+            "    pila <- [s]\n"
+            "    orden <- []\n"
+            "    Mientras Longitud(pila) > 0 Hacer\n"
+            "        u <- QuitarUltimo(pila)\n"
+            "        Si NO visitado[u] Entonces\n"
+            "            visitado[u] <- Verdadero\n"
+            "            Agregar(orden, u)\n"
+            "            Para j <- Longitud(g[u]) - 1 Hasta 0 Con Paso -1 Hacer\n"
+            "                Agregar(pila, g[u][j])   // al revés, para visitar primero el primer vecino\n"
+            "            FinPara\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir orden\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 3 · Recorrido en profundidad.** Seguir el recorrido recursivo.\n"
+            "\n"
+            "## Cuánto cuesta\n"
+            "\n"
+            "En los dos recorridos, cada vértice entra a la cola o a la pila de visitados una sola\n"
+            "vez, y la lista de vecinos de cada vértice se revisa una sola vez. Con `V` vértices y `A`\n"
+            "aristas, eso es del orden de `V + A` pasos: lineal en el tamaño del grafo.\n"
+            "\n"
+            "| | Anchura | Profundidad |\n"
+            "|---|---|---|\n"
+            "| Estructura | cola | pila (o recursión) |\n"
+            "| Orden | por capas, de cerca a lejos | un camino hasta el fondo |\n"
+            "| Sirve para | distancias en número de aristas | explorar todo, detectar ciclos, componentes |\n"
+            "\n"
+            "**Práctica 4 · Cola o pila.** Relacionar el recorrido con su estructura.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **No marcar los visitados.** En un grafo con ciclos, el recorrido no termina.\n"
+            "- **Marcar al sacar de la cola en vez de al encolar:** un vértice puede entrar varias\n"
+            "  veces.\n"
+            "- **Olvidar que en un grafo no dirigido** cada arista va en las dos listas.\n"
+            "- **Usar profundidad para distancias mínimas.** No las garantiza.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Grafo:** vértices y aristas; se guarda con listas de adyacencia.\n"
+            "- **Anchura:** cola, por capas; da distancias en número de aristas.\n"
+            "- **Profundidad:** pila o recursión, hasta el fondo y vuelta atrás.\n"
+            "- **Costo:** del orden de `V + A`.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Las distancias con el recorrido en anchura, en Python:\n"
+            "\n"
+            "```python\n"
+            "from collections import deque\n"
+            "\n"
+            "g = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]\n"
+            "dist = [-1] * len(g)\n"
+            "dist[0] = 0\n"
+            "cola = deque([0])\n"
+            "while cola:\n"
+            "    u = cola.popleft()\n"
+            "    for w in g[u]:\n"
+            "        if dist[w] == -1:\n"
+            "            dist[w] = dist[u] + 1\n"
+            "            cola.append(w)\n"
+            "print(dist)\n"
+            "```\n"
+            "\n"
+            "Escribe `[0, 1, 1, 2, 3, 4]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-7,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Árboles"],
+        exercises=[
+            ExerciseTemplate(
+                title="Recorrido en anchura",
+                description="Seguir la cola del recorrido.",
+                instructions="Sigue `RecorridoEnAnchura` con el grafo del dibujo, `g = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]`, empezando en `s = 4`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo RecorridoEnAnchura\n    Leer g, s                        // g[u] = vecinos de u; s = vértice de partida\n    visitado <- ArregloDe(Longitud(g), Falso)\n    visitado[s] <- Verdadero\n    cola <- [s]\n    Mientras Longitud(cola) > 0 Hacer\n        u <- QuitarPrimero(cola)\n        Escribir u\n        j <- 0\n        Mientras j < Longitud(g[u]) Hacer\n            Si NO visitado[g[u][j]] Entonces\n                visitado[g[u][j]] <- Verdadero   // se marca al encolar, no al salir\n                Agregar(cola, g[u][j])\n            FinSi\n            j <- j + 1\n        FinMientras\n    FinMientras\nFinAlgoritmo",
+                    "valores": {
+                        "g": [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]],
+                        "s": 4,
+                    },
+                    "ayuda": "Primero 4, después sus vecinos 3 y 5, después los vecinos de 3 que falten.",
+                },
+                answer_key={"salida": "4\n3\n5\n1\n2\n0"},
+            ),
+            ExerciseTemplate(
+                title="Distancias desde el vértice 5",
+                description="Calcular distancias con el recorrido en anchura.",
+                instructions="Sigue `Distancias` con el grafo del dibujo y `s = 5`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Distancias\n    Leer g, s\n    dist <- ArregloDe(Longitud(g), -1)   // -1: todavía no alcanzado\n    dist[s] <- 0\n    cola <- [s]\n    Mientras Longitud(cola) > 0 Hacer\n        u <- QuitarPrimero(cola)\n        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n            w <- g[u][j]\n            Si dist[w] = -1 Entonces\n                dist[w] <- dist[u] + 1   // un paso más que u\n                Agregar(cola, w)\n            FinSi\n        FinPara\n    FinMientras\n    Escribir dist\nFinAlgoritmo",
+                    "valores": {
+                        "g": [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]],
+                        "s": 5,
+                    },
+                    "ayuda": "5 está a 1 de 4, 4 a 1 de 3, y así.",
+                },
+                answer_key={"salida": "[4, 3, 3, 2, 1, 0]"},
+            ),
+            ExerciseTemplate(
+                title="Recorrido en profundidad",
+                description="Seguir el recorrido recursivo.",
+                instructions="Sigue `RecorridoEnProfundidad` con `g = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]]` y `s = 3`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion profundidad(g, u, visitado, orden)\n    visitado[u] <- Verdadero\n    Agregar(orden, u)\n    Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n        Si NO visitado[g[u][j]] Entonces\n            profundidad(g, g[u][j], visitado, orden)   // ir hasta el fondo antes de seguir\n        FinSi\n    FinPara\nFinFuncion\n\nAlgoritmo RecorridoEnProfundidad\n    Leer g, s\n    visitado <- ArregloDe(Longitud(g), Falso)\n    orden <- []\n    profundidad(g, s, visitado, orden)\n    Escribir orden\nFinAlgoritmo",
+                    "valores": {
+                        "g": [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3, 5], [4]],
+                        "s": 3,
+                    },
+                    "ayuda": "Desde 3, el primer vecino es 1; desde 1, el primero sin visitar es 0.",
+                },
+                answer_key={"salida": "[3, 1, 0, 2, 4, 5]"},
+            ),
+            ExerciseTemplate(
+                title="Cola o pila",
+                description="Relacionar el recorrido con su estructura.",
+                instructions="Se necesita el menor número de conexiones entre dos usuarios de una red social. ¿Qué recorrido conviene?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué recorrido conviene?",
+                    "opciones": [
+                        "En profundidad, con una pila",
+                        "En anchura, con una cola",
+                        "Cualquiera da distancias mínimas",
+                        "Ninguno: hay que probar todos los caminos",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: la anchura avanza por capas y llega a cada vértice por un camino con el mínimo de aristas.",
+                    "pista": "¿Cuál visita primero lo que está más cerca?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Grafos: caminos y dependencias",
+        description=(
+            "Grafos con pesos y el algoritmo de Dijkstra, cuándo falla y el orden topológico para resolver dependencias."
+        ),
+        content=(
+            "## Caminos con pesos\n"
+            "\n"
+            "En un mapa, no todas las carreteras miden lo mismo. Si cada arista tiene un **peso** (una\n"
+            "distancia, un tiempo, un costo), el camino más corto ya no es el de menos aristas sino el\n"
+            "de **menor suma de pesos**. El recorrido en anchura no sirve: cuenta aristas, no pesos.\n"
+            "\n"
+            "En la lista de adyacencia, cada vecino se guarda con su peso: `g[u]` es un arreglo de\n"
+            "pares `[v, peso]`.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "grafo_con_pesos", "ancho": 790, "alto": 300, "titulo": "Un grafo con pesos", "descripcion": "Cinco vértices, del 0 al 4. Aristas con su peso: 0 y 1 pesan 4; 0 y 2 pesan 1; 2 y 1 pesan 2; 1 y 3 pesan 1; 2 y 3 pesan 5; 3 y 4 pesan 3.", "nodos": {"v0": {"forma": "conector", "texto": "0", "x": 90, "y": 140}, "v1": {"forma": "conector", "texto": "1", "x": 290, "y": 50}, "v2": {"forma": "conector", "texto": "2", "x": 290, "y": 230}, "v3": {"forma": "conector", "texto": "3", "x": 490, "y": 140}, "v4": {"forma": "conector", "texto": "4", "x": 690, "y": 140}}, "aristas": [], "trazos": [[[110.1, 131.0], [269.9, 59.0]], [[110.1, 149.0], [269.9, 221.0]], [[290.0, 208.0], [290.0, 72.0]], [[310.1, 59.0], [469.9, 131.0]], [[310.1, 221.0], [469.9, 149.0]], [[512.0, 140.0], [668.0, 140.0]]], "textos": [{"x": 178.0, "y": 87.0, "texto": "4", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 178.0, "y": 203.0, "texto": "1", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 304.0, "y": 140.0, "texto": "2", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 402.0, "y": 87.0, "texto": "1", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 402.0, "y": 203.0, "texto": "5", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 590.0, "y": 128.0, "texto": "3", "peso": 700, "color": "--aviso", "ancla": "middle"}, {"x": 395, "y": 290, "texto": "El número sobre cada arista es su peso: el costo de recorrerla.", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "## El algoritmo de Dijkstra\n"
+            "\n"
+            "Edsger Dijkstra publicó en 1959 este algoritmo para pesos **no negativos**. Mantiene\n"
+            "`dist[v]`, la mejor distancia conocida hasta `v`, y repite:\n"
+            "\n"
+            "1. Elegir, entre los vértices que todavía no están listos, el de **menor `dist`**. Su\n"
+            "   distancia ya es definitiva: cualquier otro camino tendría que pasar por un vértice con\n"
+            "   `dist` mayor o igual, y los pesos no son negativos.\n"
+            "2. Para cada vecino `v`, ver si llegar **pasando por `u`** es mejor: si\n"
+            "   `dist[u] + peso < dist[v]`, actualizar `dist[v]`.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Dijkstra\n"
+            "    Leer g, s                        // g[u] = pares [v, peso], con pesos >= 0\n"
+            "    n <- Longitud(g)\n"
+            "    dist <- ArregloDe(n, 999999)     // 999999 hace de infinito\n"
+            "    listo <- ArregloDe(n, Falso)\n"
+            "    dist[s] <- 0\n"
+            "    Para paso <- 1 Hasta n Hacer\n"
+            "        u <- -1                      // buscar el no listo con menor distancia\n"
+            "        Para k <- 0 Hasta n - 1 Hacer\n"
+            "            Si NO listo[k] Y (u = -1 O dist[k] < dist[u]) Entonces\n"
+            "                u <- k\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "        listo[u] <- Verdadero        // su distancia ya es definitiva\n"
+            "        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n"
+            "            v <- g[u][j][0]\n"
+            "            peso <- g[u][j][1]\n"
+            "            Si dist[u] + peso < dist[v] Entonces\n"
+            "                dist[v] <- dist[u] + peso   // mejor camino a v pasando por u\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir dist\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Paso a paso, desde el vértice 0:\n"
+            "\n"
+            "| Paso | Queda listo | `dist` después |\n"
+            "|---|---|---|\n"
+            "| 1 | 0 | `[0, 4, 1, 999999, 999999]` |\n"
+            "| 2 | 2 | `[0, 3, 1, 6, 999999]` |\n"
+            "| 3 | 1 | `[0, 3, 1, 4, 999999]` |\n"
+            "| 4 | 3 | `[0, 3, 1, 4, 7]` |\n"
+            "| 5 | 4 | `[0, 3, 1, 4, 7]` |\n"
+            "\n"
+            "Al vértice 1 se llega mejor por 0 → 2 → 1 (1 + 2 = 3) que directo (4).\n"
+            "\n"
+            "**Práctica 1 · En qué orden quedan listos.** Seguir Dijkstra paso a paso.\n"
+            "\n"
+            "**Práctica 2 · Distancias con pesos.** Aplicar Dijkstra.\n"
+            "\n"
+            "## Cuánto cuesta y cuándo falla\n"
+            "\n"
+            "Esta versión hace `n` pasos y en cada uno busca el mínimo entre `n` vértices: del orden\n"
+            "de `n²`. Con un **montículo** (lección «Montículos y heapsort») para elegir el mínimo, baja a unos\n"
+            "`(V + A) log₂ V`, mucho mejor en grafos grandes con pocas aristas.\n"
+            "\n"
+            "Dijkstra **necesita pesos no negativos**. En el grafo dirigido con aristas 0 → 1 (peso\n"
+            "2), 0 → 2 (5), 2 → 1 (−4) y 1 → 3 (1), el vértice 1 queda listo con distancia 2 y el 3\n"
+            "con 3; después aparece el camino 0 → 2 → 1 de peso 1, pero el 3 ya no se corrige. El\n"
+            "algoritmo escribe `[0, 1, 5, 3]`, y la distancia real al\n"
+            "3 es 2. Para pesos negativos existe el algoritmo de Bellman y Ford.\n"
+            "\n"
+            "**Práctica 3 · Pesos negativos.** Saber cuándo se puede usar Dijkstra.\n"
+            "\n"
+            "## Dependencias: el orden topológico\n"
+            "\n"
+            "Otra pregunta clásica: hay tareas que dependen de otras (materias con requisitos, pasos\n"
+            "de una receta, módulos de un programa) y hay que encontrar un orden en el que **cada\n"
+            "tarea vaya después de todas sus requisitos**. Es un **orden topológico** de un grafo\n"
+            "dirigido.\n"
+            "\n"
+            "El algoritmo de Kahn cuenta cuántos requisitos le faltan a cada tarea; empieza por las\n"
+            "que no tienen ninguno y, cada vez que termina una, descuenta un requisito a las que\n"
+            "dependen de ella. Si alguna nunca llega a cero, hay un **ciclo**: no existe orden posible.\n"
+            "\n"
+            "```\n"
+            "Algoritmo OrdenTopologico\n"
+            "    Leer g, nombres                  // g[u] = las que dependen de u\n"
+            "    n <- Longitud(g)\n"
+            "    entran <- ArregloDe(n, 0)        // cuántos requisitos le faltan a cada una\n"
+            "    Para u <- 0 Hasta n - 1 Hacer\n"
+            "        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n"
+            "            entran[g[u][j]] <- entran[g[u][j]] + 1\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    cola <- []\n"
+            "    Para u <- 0 Hasta n - 1 Hacer\n"
+            "        Si entran[u] = 0 Entonces\n"
+            "            Agregar(cola, u)         // las que no tienen requisitos\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    orden <- []\n"
+            "    Mientras Longitud(cola) > 0 Hacer\n"
+            "        u <- QuitarPrimero(cola)\n"
+            "        Agregar(orden, nombres[u])\n"
+            "        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n"
+            "            v <- g[u][j]\n"
+            "            entran[v] <- entran[v] - 1   // u ya está: v tiene un requisito menos\n"
+            "            Si entran[v] = 0 Entonces\n"
+            "                Agregar(cola, v)\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinMientras\n"
+            "    Si Longitud(orden) < n Entonces\n"
+            '        Escribir "hay un ciclo"\n'
+            "    SiNo\n"
+            "        Escribir orden\n"
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Cada vértice entra a la cola una vez y cada arista se descuenta una vez: del orden de\n"
+            "`V + A` pasos.\n"
+            "\n"
+            "**Práctica 4 · Un orden para cocinar.** Seguir el algoritmo de Kahn.\n"
+            "\n"
+            "**Práctica 5 · Requisitos en círculo.** Reconocer un ciclo.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar Dijkstra con pesos negativos.** Puede dar distancias equivocadas.\n"
+            "- **Elegir cualquier vértice** en vez del no listo con menor distancia.\n"
+            "- **Usar el recorrido en anchura con pesos.** Cuenta aristas, no pesos.\n"
+            "- **Olvidar revisar si quedaron tareas** en el orden topológico: eso indica un ciclo.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Dijkstra:** elegir el no listo más cercano y mejorar sus vecinos; pesos no negativos.\n"
+            "- **Costo:** `n²` con arreglos; unos `(V + A) log₂ V` con un montículo.\n"
+            "- **Orden topológico (Kahn):** empezar por las tareas sin requisitos y descontar; si no\n"
+            "  caben todas, hay un ciclo.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Dijkstra con un montículo de `heapq`:\n"
+            "\n"
+            "```python\n"
+            "import heapq\n"
+            "\n"
+            "g = [[(1, 4), (2, 1)], [(0, 4), (2, 2), (3, 1)], [(0, 1), (1, 2), (3, 5)], [(1, 1), (2, 5), (4, 3)], [(3, 3)]]\n"
+            'dist = [float("inf")] * len(g)\n'
+            "dist[0] = 0\n"
+            "monticulo = [(0, 0)]\n"
+            "while monticulo:\n"
+            "    d, u = heapq.heappop(monticulo)\n"
+            "    if d > dist[u]:\n"
+            "        continue                      # una entrada vieja\n"
+            "    for v, peso in g[u]:\n"
+            "        if d + peso < dist[v]:\n"
+            "            dist[v] = d + peso\n"
+            "            heapq.heappush(monticulo, (dist[v], v))\n"
+            "print(dist)\n"
+            "```\n"
+            "\n"
+            "Escribe `[0, 3, 1, 4, 7]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-6,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Grafos: recorridos"],
+        exercises=[
+            ExerciseTemplate(
+                title="En qué orden quedan listos",
+                description="Seguir Dijkstra paso a paso.",
+                instructions="En el grafo del dibujo, Dijkstra empieza en el vértice 4. Completa qué vértice queda listo en cada paso.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo Dijkstra\n    Leer g, s                        // g[u] = pares [v, peso], con pesos >= 0\n    n <- Longitud(g)\n    dist <- ArregloDe(n, 999999)     // 999999 hace de infinito\n    listo <- ArregloDe(n, Falso)\n    dist[s] <- 0\n    Para paso <- 1 Hasta n Hacer\n        u <- -1                      // buscar el no listo con menor distancia\n        Para k <- 0 Hasta n - 1 Hacer\n            Si NO listo[k] Y (u = -1 O dist[k] < dist[u]) Entonces\n                u <- k\n            FinSi\n        FinPara\n        listo[u] <- Verdadero        // su distancia ya es definitiva\n        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n            v <- g[u][j][0]\n            peso <- g[u][j][1]\n            Si dist[u] + peso < dist[v] Entonces\n                dist[v] <- dist[u] + peso   // mejor camino a v pasando por u\n            FinSi\n        FinPara\n    FinPara\n    Escribir dist\nFinAlgoritmo",
+                    "valores": {
+                        "g": [
+                            [[1, 4], [2, 1]],
+                            [[0, 4], [2, 2], [3, 1]],
+                            [[0, 1], [1, 2], [3, 5]],
+                            [[1, 1], [2, 5], [4, 3]],
+                            [[3, 3]],
+                        ],
+                        "s": 4,
+                    },
+                    "columnas": ["queda listo"],
+                    "filas": [
+                        {"etiqueta": "paso 1", "fijas": ["4"]},
+                        {"etiqueta": "paso 2"},
+                        {"etiqueta": "paso 3"},
+                        {"etiqueta": "paso 4"},
+                        {"etiqueta": "paso 5"},
+                    ],
+                    "ayuda": "Desde 4: el 3 está a 3; después el 1 está a 4.",
+                },
+                answer_key={
+                    "columnas": ["queda listo"],
+                    "etiquetas_filas": [
+                        "paso 1",
+                        "paso 2",
+                        "paso 3",
+                        "paso 4",
+                        "paso 5",
+                    ],
+                    "celdas": [["4"], ["3"], ["1"], ["2"], ["0"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Distancias con pesos",
+                description="Aplicar Dijkstra.",
+                instructions="Sigue `Dijkstra` con el grafo del dibujo y `s = 4`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Dijkstra\n    Leer g, s                        // g[u] = pares [v, peso], con pesos >= 0\n    n <- Longitud(g)\n    dist <- ArregloDe(n, 999999)     // 999999 hace de infinito\n    listo <- ArregloDe(n, Falso)\n    dist[s] <- 0\n    Para paso <- 1 Hasta n Hacer\n        u <- -1                      // buscar el no listo con menor distancia\n        Para k <- 0 Hasta n - 1 Hacer\n            Si NO listo[k] Y (u = -1 O dist[k] < dist[u]) Entonces\n                u <- k\n            FinSi\n        FinPara\n        listo[u] <- Verdadero        // su distancia ya es definitiva\n        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n            v <- g[u][j][0]\n            peso <- g[u][j][1]\n            Si dist[u] + peso < dist[v] Entonces\n                dist[v] <- dist[u] + peso   // mejor camino a v pasando por u\n            FinSi\n        FinPara\n    FinPara\n    Escribir dist\nFinAlgoritmo",
+                    "valores": {
+                        "g": [
+                            [[1, 4], [2, 1]],
+                            [[0, 4], [2, 2], [3, 1]],
+                            [[0, 1], [1, 2], [3, 5]],
+                            [[1, 1], [2, 5], [4, 3]],
+                            [[3, 3]],
+                        ],
+                        "s": 4,
+                    },
+                    "ayuda": "Del 4 al 0 el mejor camino es 4 → 3 → 1 → 2 → 0.",
+                },
+                answer_key={"salida": "[7, 4, 6, 3, 0]"},
+            ),
+            ExerciseTemplate(
+                title="Pesos negativos",
+                description="Saber cuándo se puede usar Dijkstra.",
+                instructions="¿En cuál de estas situaciones **no** se debe usar Dijkstra?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Dónde no se debe usar?",
+                    "opciones": [
+                        "Distancias en kilómetros entre ciudades",
+                        "Tiempos de viaje en minutos",
+                        "Ganancias y pérdidas en una red de cambios de moneda, que pueden ser negativas",
+                        "Costo en pasajes de bus",
+                    ],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: con pesos negativos, un vértice que ya quedó listo puede tener después un camino mejor.",
+                    "pista": "¿Cuál permite pesos negativos?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Un orden para cocinar",
+                description="Seguir el algoritmo de Kahn.",
+                instructions='Sigue `OrdenTopologico` con `nombres = ["lavar", "picar", "sofreír", "hervir agua", "servir"]` y `g = [[1], [2], [4], [4], []]`. Escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo OrdenTopologico\n    Leer g, nombres                  // g[u] = las que dependen de u\n    n <- Longitud(g)\n    entran <- ArregloDe(n, 0)        // cuántos requisitos le faltan a cada una\n    Para u <- 0 Hasta n - 1 Hacer\n        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n            entran[g[u][j]] <- entran[g[u][j]] + 1\n        FinPara\n    FinPara\n    cola <- []\n    Para u <- 0 Hasta n - 1 Hacer\n        Si entran[u] = 0 Entonces\n            Agregar(cola, u)         // las que no tienen requisitos\n        FinSi\n    FinPara\n    orden <- []\n    Mientras Longitud(cola) > 0 Hacer\n        u <- QuitarPrimero(cola)\n        Agregar(orden, nombres[u])\n        Para j <- 0 Hasta Longitud(g[u]) - 1 Hacer\n            v <- g[u][j]\n            entran[v] <- entran[v] - 1   // u ya está: v tiene un requisito menos\n            Si entran[v] = 0 Entonces\n                Agregar(cola, v)\n            FinSi\n        FinPara\n    FinMientras\n    Si Longitud(orden) < n Entonces\n        Escribir "hay un ciclo"\n    SiNo\n        Escribir orden\n    FinSi\nFinAlgoritmo',
+                    "valores": {
+                        "g": [[1], [2], [4], [4], []],
+                        "nombres": [
+                            "lavar",
+                            "picar",
+                            "sofreír",
+                            "hervir agua",
+                            "servir",
+                        ],
+                    },
+                    "ayuda": "Al comienzo no tienen requisitos lavar y hervir agua.",
+                },
+                answer_key={
+                    "salida": "['lavar', 'hervir agua', 'picar', 'sofreír', 'servir']"
+                },
+            ),
+            ExerciseTemplate(
+                title="Requisitos en círculo",
+                description="Reconocer un ciclo.",
+                instructions='Sigue `OrdenTopologico` con `nombres = ["A", "B", "C"]` y `g = [[1], [2], [0]]` (A antes que B, B antes que C y C antes que A). ¿Qué escribe?',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué escribe?",
+                    "opciones": [
+                        "['A', 'B', 'C']",
+                        "hay un ciclo",
+                        "['C', 'B', 'A']",
+                        "[]",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: ninguna empieza con cero requisitos, la cola queda vacía y el orden tiene menos de 3 tareas.",
+                    "pista": "¿Alguna tarea empieza sin requisitos?",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Dos punteros y ventana deslizante",
+        description=(
+            "Resolver con una sola pasada: dos punteros que se acercan o avanzan juntos, y ventanas de tamaño fijo o variable."
+        ),
+        content=(
+            "## Dos punteros que se acercan\n"
+            "\n"
+            "Problema: en un arreglo **ordenado**, encontrar dos posiciones cuyos valores sumen un\n"
+            "objetivo. Probar todos los pares cuesta `n(n - 1)/2` sumas. Con **dos punteros**, uno en\n"
+            "cada extremo, basta una pasada:\n"
+            "\n"
+            "- si la suma es el objetivo, ya está;\n"
+            "- si es **menor**, hay que subirla: se avanza `i` (el menor de los dos ya no sirve con\n"
+            "  ningún otro, porque el mayor posible ya no alcanza);\n"
+            "- si es **mayor**, se retrocede `j` por la razón contraria.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "dos_punteros", "ancho": 960, "alto": 920, "titulo": "Diagrama de flujo: dos punteros para la suma objetivo", "descripcion": "Inicio. Leer v y objetivo. Proceso: i toma 0, j toma Longitud de v menos 1, pi y pj toman menos 1. Decisión: ¿i es menor que j y pi es igual a menos 1? Si es no: Escribir pi y pj, y Fin. Si es sí: s toma v en i más v en j. Decisión: ¿s es igual al objetivo? Si es sí: pi toma i y pj toma j. Si es no: decisión ¿s es menor que el objetivo? Si es sí: i aumenta en 1; si es no: j disminuye en 1. Los tres caminos vuelven a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v, objetivo", "x": 300, "y": 115, "w": 200}, "init": {"forma": "proceso", "texto": "i <- 0\\nj <- Longitud(v) - 1\\npi <- -1\\npj <- -1", "x": 300, "y": 225, "w": 220, "h": 100}, "d1": {"forma": "decision", "texto": "¿i < j Y pi = -1?", "x": 300, "y": 370, "w": 240, "h": 86}, "suma": {"forma": "proceso", "texto": "s <- v[i] + v[j]", "x": 300, "y": 480, "w": 190}, "d2": {"forma": "decision", "texto": "¿s = objetivo?", "x": 300, "y": 590, "w": 210, "h": 84}, "hallo": {"forma": "proceso", "texto": "pi <- i\\npj <- j", "x": 140, "y": 710, "w": 150}, "d3": {"forma": "decision", "texto": "¿s < objetivo?", "x": 470, "y": 710, "w": 210, "h": 84}, "sube": {"forma": "proceso", "texto": "i <- i + 1", "x": 360, "y": 820, "w": 140}, "baja": {"forma": "proceso", "texto": "j <- j - 1", "x": 600, "y": 820, "w": 140}, "esc": {"forma": "salida", "texto": "Escribir pi, \\" \\", pj", "x": 790, "y": 480, "w": 220}, "fin": {"forma": "fin", "texto": "Fin", "x": 790, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "suma", "etiqueta": "Sí", "pos_etiqueta": [312, 440]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[790, 370]], "etiqueta": "No", "pos_etiqueta": [450, 360]}, {"de": "suma", "a": "d2"}, {"de": "d2", "a": "hallo", "sale": "izq", "puntos": [[140, 590]], "etiqueta": "Sí", "pos_etiqueta": [170, 580]}, {"de": "d2", "a": "d3", "sale": "der", "puntos": [[470, 590]], "etiqueta": "No", "pos_etiqueta": [420, 580]}, {"de": "d3", "a": "sube", "sale": "izq", "puntos": [[360, 710]], "etiqueta": "Sí", "pos_etiqueta": [350, 700]}, {"de": "d3", "a": "baja", "sale": "der", "puntos": [[600, 710]], "etiqueta": "No", "pos_etiqueta": [585, 700]}, {"de": "hallo", "a": "d1", "sale": "abajo", "puntos": [[140, 880]], "llega": [140, 880], "sin_flecha": true}, {"de": "sube", "a": "d1", "sale": "abajo", "puntos": [[360, 880]], "llega": [360, 880], "sin_flecha": true}, {"de": "baja", "a": "d1", "sale": "abajo", "puntos": [[600, 880], [25, 880], [25, 310]], "llega": [296, 310]}, {"de": "esc", "a": "fin"}], "uniones": [[140, 880], [360, 880], [300, 310]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo DosSumasOrdenado\n"
+            "    Leer v, objetivo                 // v ordenado de menor a mayor\n"
+            "    i <- 0                           // puntero izquierdo\n"
+            "    j <- Longitud(v) - 1             // puntero derecho\n"
+            "    pi <- -1\n"
+            "    pj <- -1\n"
+            "    Mientras i < j Y pi = -1 Hacer\n"
+            "        s <- v[i] + v[j]\n"
+            "        Si s = objetivo Entonces\n"
+            "            pi <- i\n"
+            "            pj <- j\n"
+            "        SiNo\n"
+            "            Si s < objetivo Entonces\n"
+            "                i <- i + 1           // falta: la suma tiene que subir\n"
+            "            SiNo\n"
+            "                j <- j - 1           // sobra: la suma tiene que bajar\n"
+            "            FinSi\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            '    Escribir pi, " ", pj\n'
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Cada vuelta mueve un puntero hacia el otro, así que hay a lo sumo `n - 1` vueltas: del\n"
+            "orden de `n`, frente a `n²` de la fuerza bruta. Y no se pierde ninguna solución: cada\n"
+            "puntero solo se mueve cuando el valor que deja no puede formar parte de ninguna pareja\n"
+            "que quede por revisar.\n"
+            "\n"
+            "**Práctica 1 · Dos punteros paso a paso.** Seguir los punteros.\n"
+            "\n"
+            "**Práctica 2 · La suma objetivo.** Aplicar los dos punteros.\n"
+            "\n"
+            "## Dos punteros en el mismo sentido\n"
+            "\n"
+            "Los punteros también pueden avanzar juntos, uno **lento** y uno **rápido**. Para quitar\n"
+            "los repetidos de un arreglo ordenado sin usar otro arreglo, el rápido recorre todo y el\n"
+            "lento marca hasta dónde llegan los valores distintos:\n"
+            "\n"
+            "```\n"
+            "Algoritmo QuitarRepetidos\n"
+            "    Leer v                           // ordenado de menor a mayor\n"
+            "    k <- 1                           // v[0..k - 1] ya no tiene repetidos\n"
+            "    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n"
+            "        Si v[i] <> v[k - 1] Entonces\n"
+            "            v[k] <- v[i]             // el lento copia lo que encontró el rápido\n"
+            "            k <- k + 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir k                       // cuántos distintos quedaron al comienzo\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Al terminar, `v[0..3]` es `[1, 2, 4, 7]`. Una sola pasada, sin memoria extra.\n"
+            "\n"
+            "**Práctica 3 · Quitar repetidos.** Seguir el puntero lento y el rápido.\n"
+            "\n"
+            "## Ventana deslizante de tamaño fijo\n"
+            "\n"
+            "Problema: la mayor suma de `k` elementos **seguidos**. Sumar cada ventana desde cero\n"
+            "cuesta unos `n·k` pasos. Pero al correr la ventana un puesto, solo **entra** un elemento\n"
+            "y **sale** otro: basta sumar el que entra y restar el que sale.\n"
+            "\n"
+            "```\n"
+            "Algoritmo MaximaVentana\n"
+            "    Leer v, k                        // 1 <= k <= Longitud(v)\n"
+            "    suma <- 0\n"
+            "    Para i <- 0 Hasta k - 1 Hacer\n"
+            "        suma <- suma + v[i]          // la primera ventana\n"
+            "    FinPara\n"
+            "    mejor <- suma\n"
+            "    Para i <- k Hasta Longitud(v) - 1 Hacer\n"
+            "        suma <- suma + v[i] - v[i - k]   // entra v[i], sale v[i - k]\n"
+            "        Si suma > mejor Entonces\n"
+            "            mejor <- suma\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir mejor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Las ventanas de 3 suman 15, 12, 17, 11 y 15: la mayor es `[9, 1, 7]`, que suma 17. Son `n`\n"
+            "pasos en total.\n"
+            "\n"
+            "**Práctica 4 · La mejor ventana.** Aplicar la ventana deslizante.\n"
+            "\n"
+            "## Ventana de tamaño variable\n"
+            "\n"
+            "Problema: con números **positivos**, la ventana más corta cuya suma sea al menos el\n"
+            "objetivo. La ventana **crece** por la derecha hasta alcanzar el objetivo y luego se\n"
+            "**achica** por la izquierda mientras siga alcanzándolo, anotando el largo.\n"
+            "\n"
+            "```\n"
+            "Algoritmo VentanaMasCorta\n"
+            "    Leer v, objetivo                 // números positivos y objetivo > 0\n"
+            "    mejor <- Longitud(v) + 1         // si queda así, no hay ninguna\n"
+            "    suma <- 0\n"
+            "    izq <- 0\n"
+            "    Para der <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        suma <- suma + v[der]        // la ventana crece por la derecha\n"
+            "        Mientras suma >= objetivo Hacer\n"
+            "            Si der - izq + 1 < mejor Entonces\n"
+            "                mejor <- der - izq + 1\n"
+            "            FinSi\n"
+            "            suma <- suma - v[izq]    // y se achica por la izquierda\n"
+            "            izq <- izq + 1\n"
+            "        FinMientras\n"
+            "    FinPara\n"
+            "    Si mejor = Longitud(v) + 1 Entonces\n"
+            "        Escribir 0\n"
+            "    SiNo\n"
+            "        Escribir mejor\n"
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Cada elemento entra una vez a la ventana (con `der`) y sale a lo sumo una vez (con `izq`):\n"
+            "en total, del orden de `n` pasos, aunque haya un `Mientras` dentro del `Para`. Que los\n"
+            "números sean positivos es esencial: así, achicar la ventana siempre baja la suma, y nunca\n"
+            "hace falta volver a mirar una ventana descartada.\n"
+            "\n"
+            "**Práctica 5 · Por qué positivos.** Entender la condición de la ventana variable.\n"
+            "\n"
+            "**Práctica 6 · La ventana más corta.** Aplicar la ventana variable.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar dos punteros desde los extremos en un arreglo desordenado.** El razonamiento\n"
+            "  necesita el orden.\n"
+            "- **Recalcular cada ventana desde cero.** Basta sumar lo que entra y restar lo que sale.\n"
+            "- **Usar la ventana variable con números negativos.** Puede dar una respuesta falsa.\n"
+            "- **Mover los dos punteros a la vez.** Se puede saltar la solución.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Dos punteros desde los extremos:** suma objetivo en un arreglo ordenado en `n` pasos.\n"
+            "- **Lento y rápido:** compactar un arreglo en una pasada.\n"
+            "- **Ventana fija:** sumar el que entra y restar el que sale.\n"
+            "- **Ventana variable:** crecer por la derecha, achicar por la izquierda; con positivos,\n"
+            "  `n` pasos.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Los dos punteros en Python:\n"
+            "\n"
+            "```python\n"
+            "def dos_sumas(v, objetivo):\n"
+            "    i, j = 0, len(v) - 1\n"
+            "    while i < j:\n"
+            "        s = v[i] + v[j]\n"
+            "        if s == objetivo:\n"
+            "            return i, j\n"
+            "        if s < objetivo:\n"
+            "            i += 1\n"
+            "        else:\n"
+            "            j -= 1\n"
+            "    return -1, -1\n"
+            "\n"
+            "print(dos_sumas([1, 3, 4, 6, 9, 11], 13))\n"
+            "```\n"
+            "\n"
+            "Escribe `(2, 4)`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-5,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Grafos: caminos y dependencias"],
+        exercises=[
+            ExerciseTemplate(
+                title="Dos punteros paso a paso",
+                description="Seguir los punteros.",
+                instructions="Sigue `DosSumasOrdenado` con `v = [2, 4, 5, 8, 11, 15]` y `objetivo = 16`. Completa `i` y `j` al **final** de cada vuelta.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": 'Algoritmo DosSumasOrdenado\n    Leer v, objetivo                 // v ordenado de menor a mayor\n    i <- 0                           // puntero izquierdo\n    j <- Longitud(v) - 1             // puntero derecho\n    pi <- -1\n    pj <- -1\n    Mientras i < j Y pi = -1 Hacer\n        s <- v[i] + v[j]\n        Si s = objetivo Entonces\n            pi <- i\n            pj <- j\n        SiNo\n            Si s < objetivo Entonces\n                i <- i + 1           // falta: la suma tiene que subir\n            SiNo\n                j <- j - 1           // sobra: la suma tiene que bajar\n            FinSi\n        FinSi\n    FinMientras\n    Escribir pi, " ", pj\nFinAlgoritmo',
+                    "valores": {"v": [2, 4, 5, 8, 11, 15], "objetivo": 16},
+                    "columnas": ["i", "j"],
+                    "filas": [
+                        {"etiqueta": "vuelta 1", "fijas": ["0", "4"]},
+                        {"etiqueta": "vuelta 2"},
+                        {"etiqueta": "vuelta 3"},
+                        {"etiqueta": "vuelta 4"},
+                    ],
+                    "ayuda": "2 + 15 = 17 sobra; 2 + 11 = 13 falta; 4 + 11 = 15 falta; 5 + 11 = 16 es el objetivo y ya no se mueve ninguno.",
+                },
+                answer_key={
+                    "columnas": ["i", "j"],
+                    "etiquetas_filas": ["vuelta 1", "vuelta 2", "vuelta 3", "vuelta 4"],
+                    "celdas": [["0", "4"], ["1", "4"], ["2", "4"], ["2", "4"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="La suma objetivo",
+                description="Aplicar los dos punteros.",
+                instructions="Sigue `DosSumasOrdenado` con `v = [1, 2, 6, 7, 10]` y `objetivo = 15`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo DosSumasOrdenado\n    Leer v, objetivo                 // v ordenado de menor a mayor\n    i <- 0                           // puntero izquierdo\n    j <- Longitud(v) - 1             // puntero derecho\n    pi <- -1\n    pj <- -1\n    Mientras i < j Y pi = -1 Hacer\n        s <- v[i] + v[j]\n        Si s = objetivo Entonces\n            pi <- i\n            pj <- j\n        SiNo\n            Si s < objetivo Entonces\n                i <- i + 1           // falta: la suma tiene que subir\n            SiNo\n                j <- j - 1           // sobra: la suma tiene que bajar\n            FinSi\n        FinSi\n    FinMientras\n    Escribir pi, " ", pj\nFinAlgoritmo',
+                    "valores": {"v": [1, 2, 6, 7, 10], "objetivo": 15},
+                    "ayuda": "¿Hay dos que sumen 15?",
+                },
+                answer_key={"salida": "-1 -1"},
+            ),
+            ExerciseTemplate(
+                title="Quitar repetidos",
+                description="Seguir el puntero lento y el rápido.",
+                instructions="Sigue `QuitarRepetidos` con `v = [3, 3, 3, 5, 8, 8, 9]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo QuitarRepetidos\n    Leer v                           // ordenado de menor a mayor\n    k <- 1                           // v[0..k - 1] ya no tiene repetidos\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        Si v[i] <> v[k - 1] Entonces\n            v[k] <- v[i]             // el lento copia lo que encontró el rápido\n            k <- k + 1\n        FinSi\n    FinPara\n    Escribir k                       // cuántos distintos quedaron al comienzo\nFinAlgoritmo",
+                    "valores": {"v": [3, 3, 3, 5, 8, 8, 9]},
+                    "ayuda": "Los distintos son 3, 5, 8 y 9.",
+                },
+                answer_key={"salida": "4"},
+            ),
+            ExerciseTemplate(
+                title="La mejor ventana",
+                description="Aplicar la ventana deslizante.",
+                instructions="Sigue `MaximaVentana` con `v = [3, -1, 4, 1, 5, -9, 2, 6]` y `k = 2`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo MaximaVentana\n    Leer v, k                        // 1 <= k <= Longitud(v)\n    suma <- 0\n    Para i <- 0 Hasta k - 1 Hacer\n        suma <- suma + v[i]          // la primera ventana\n    FinPara\n    mejor <- suma\n    Para i <- k Hasta Longitud(v) - 1 Hacer\n        suma <- suma + v[i] - v[i - k]   // entra v[i], sale v[i - k]\n        Si suma > mejor Entonces\n            mejor <- suma\n        FinSi\n    FinPara\n    Escribir mejor\nFinAlgoritmo",
+                    "valores": {"v": [3, -1, 4, 1, 5, -9, 2, 6], "k": 2},
+                    "ayuda": "Las ventanas son de dos elementos seguidos.",
+                },
+                answer_key={"salida": "8"},
+            ),
+            ExerciseTemplate(
+                title="Por qué positivos",
+                description="Entender la condición de la ventana variable.",
+                instructions="¿Por qué `VentanaMasCorta` exige que los números sean positivos?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Por qué positivos?",
+                    "opciones": [
+                        "Para que la suma quepa en una variable",
+                        "Porque así, quitar elementos por la izquierda siempre baja la suma y agregar por la derecha la sube",
+                        "Porque el arreglo debe estar ordenado",
+                        "No hace falta: funciona con cualquier número",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: con negativos, achicar la ventana podría subir la suma, y el algoritmo podría perder la mejor ventana.",
+                    "pista": "¿Qué le pasa a la suma al quitar un número negativo?",
+                },
+            ),
+            ExerciseTemplate(
+                title="La ventana más corta",
+                description="Aplicar la ventana variable.",
+                instructions="Sigue `VentanaMasCorta` con `v = [1, 4, 4, 2, 1, 5]` y `objetivo = 8`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo VentanaMasCorta\n    Leer v, objetivo                 // números positivos y objetivo > 0\n    mejor <- Longitud(v) + 1         // si queda así, no hay ninguna\n    suma <- 0\n    izq <- 0\n    Para der <- 0 Hasta Longitud(v) - 1 Hacer\n        suma <- suma + v[der]        // la ventana crece por la derecha\n        Mientras suma >= objetivo Hacer\n            Si der - izq + 1 < mejor Entonces\n                mejor <- der - izq + 1\n            FinSi\n            suma <- suma - v[izq]    // y se achica por la izquierda\n            izq <- izq + 1\n        FinMientras\n    FinPara\n    Si mejor = Longitud(v) + 1 Entonces\n        Escribir 0\n    SiNo\n        Escribir mejor\n    FinSi\nFinAlgoritmo",
+                    "valores": {"v": [1, 4, 4, 2, 1, 5], "objetivo": 8},
+                    "ayuda": "4 + 4 = 8 ya alcanza.",
+                },
+                answer_key={"salida": "2"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Vuelta atrás (backtracking)",
+        description=(
+            "Probar, avanzar y deshacer: permutaciones, subconjuntos que suman un valor y el problema de las n reinas."
+        ),
+        content=(
+            "## Probar, avanzar y deshacer\n"
+            "\n"
+            "Muchos problemas piden **construir** una solución eligiendo pieza por pieza: el orden de\n"
+            "unos elementos, qué objetos llevar, dónde poner cada reina. La **vuelta atrás** prueba\n"
+            "una opción, **avanza** a la siguiente decisión y, cuando termina o se da cuenta de que por\n"
+            "ahí no hay solución, **deshace** la última elección y prueba otra.\n"
+            "\n"
+            "La recursión es la forma natural de escribirlo: cada llamada toma una decisión, y al\n"
+            "volver de la llamada se deshace.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "arbol_de_vuelta_atras", "ancho": 990, "alto": 420, "titulo": "Buscar subconjuntos de [3, 2, 4] que sumen 6, con poda", "descripcion": "Árbol de decisiones. En cada nivel se decide si se usa el siguiente número o no. Desde la suma 0: con 3 se llega a 3, sin 3 se queda en 0. Con 3 y con 2 se llega a 5; con 4 se pasaría a 9 y esa rama se poda. La única hoja con suma 6 es sin 3, con 2 y con 4. Las ramas con 3 y 4 juntos también se podan, porque suman 7.", "nodos": {"nccc": {"forma": "proceso", "texto": "suma 9", "x": 70, "y": 345, "w": 86, "h": 36}, "nccs": {"forma": "proceso", "texto": "suma 5", "x": 190, "y": 345, "w": 86, "h": 36}, "ncc": {"forma": "proceso", "texto": "suma 5", "x": 130.0, "y": 250, "w": 86, "h": 36}, "ncsc": {"forma": "proceso", "texto": "suma 7", "x": 310, "y": 345, "w": 86, "h": 36}, "ncss": {"forma": "proceso", "texto": "suma 3", "x": 430, "y": 345, "w": 86, "h": 36}, "ncs": {"forma": "proceso", "texto": "suma 3", "x": 370.0, "y": 250, "w": 86, "h": 36}, "nc": {"forma": "proceso", "texto": "suma 3", "x": 250.0, "y": 155, "w": 86, "h": 36}, "nscc": {"forma": "proceso", "texto": "suma 6", "x": 550, "y": 345, "w": 86, "h": 36}, "nscs": {"forma": "proceso", "texto": "suma 2", "x": 670, "y": 345, "w": 86, "h": 36}, "nsc": {"forma": "proceso", "texto": "suma 2", "x": 610.0, "y": 250, "w": 86, "h": 36}, "nssc": {"forma": "proceso", "texto": "suma 4", "x": 790, "y": 345, "w": 86, "h": 36}, "nsss": {"forma": "proceso", "texto": "suma 0", "x": 910, "y": 345, "w": 86, "h": 36}, "nss": {"forma": "proceso", "texto": "suma 0", "x": 850.0, "y": 250, "w": 86, "h": 36}, "ns": {"forma": "proceso", "texto": "suma 0", "x": 730.0, "y": 155, "w": 86, "h": 36}, "n": {"forma": "proceso", "texto": "suma 0", "x": 490.0, "y": 60, "w": 86, "h": 36}}, "aristas": [{"de": "ncc", "a": "nccc"}, {"de": "ncc", "a": "nccs"}, {"de": "ncs", "a": "ncsc"}, {"de": "ncs", "a": "ncss"}, {"de": "nc", "a": "ncc"}, {"de": "nc", "a": "ncs"}, {"de": "nsc", "a": "nscc"}, {"de": "nsc", "a": "nscs"}, {"de": "nss", "a": "nssc"}, {"de": "nss", "a": "nsss"}, {"de": "ns", "a": "nsc"}, {"de": "ns", "a": "nss"}, {"de": "n", "a": "nc"}, {"de": "n", "a": "ns"}], "textos": [{"x": 70, "y": 383, "texto": "se pasó: poda", "ancla": "middle", "peso": 700, "color": "--aviso"}, {"x": 92.0, "y": 300, "texto": "con 4", "ancla": "end", "color": "--texto-suave"}, {"x": 168.0, "y": 300, "texto": "sin 4", "color": "--texto-suave"}, {"x": 310, "y": 383, "texto": "se pasó: poda", "ancla": "middle", "peso": 700, "color": "--aviso"}, {"x": 332.0, "y": 300, "texto": "con 4", "ancla": "end", "color": "--texto-suave"}, {"x": 408.0, "y": 300, "texto": "sin 4", "color": "--texto-suave"}, {"x": 182.0, "y": 205, "texto": "con 2", "ancla": "end", "color": "--texto-suave"}, {"x": 318.0, "y": 205, "texto": "sin 2", "color": "--texto-suave"}, {"x": 550, "y": 383, "texto": "solución", "ancla": "middle", "peso": 700, "color": "--aviso"}, {"x": 572.0, "y": 300, "texto": "con 4", "ancla": "end", "color": "--texto-suave"}, {"x": 648.0, "y": 300, "texto": "sin 4", "color": "--texto-suave"}, {"x": 812.0, "y": 300, "texto": "con 4", "ancla": "end", "color": "--texto-suave"}, {"x": 888.0, "y": 300, "texto": "sin 4", "color": "--texto-suave"}, {"x": 662.0, "y": 205, "texto": "con 2", "ancla": "end", "color": "--texto-suave"}, {"x": 798.0, "y": 205, "texto": "sin 2", "color": "--texto-suave"}, {"x": 362.0, "y": 110, "texto": "con 3", "ancla": "end", "color": "--texto-suave"}, {"x": 618.0, "y": 110, "texto": "sin 3", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "La **poda** es lo que vuelve útil la vuelta atrás: si una elección parcial ya no puede\n"
+            "llevar a una solución (aquí, porque la suma se pasó y los números son positivos), no se\n"
+            "sigue por esa rama. En el pseudocódigo de abajo, la poda se revisa antes de entrar: esas\n"
+            "ramas ni siquiera se visitan.\n"
+            "\n"
+            "## Permutaciones\n"
+            "\n"
+            "Para escribir todos los órdenes posibles de un arreglo, en cada puesto se prueba cada\n"
+            "elemento que todavía no se usó:\n"
+            "\n"
+            "```\n"
+            "Funcion permutar(v, usado, actual)\n"
+            "    Si Longitud(actual) = Longitud(v) Entonces\n"
+            "        Escribir actual                      // una solución completa\n"
+            "    SiNo\n"
+            "        Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "            Si NO usado[i] Entonces\n"
+            "                usado[i] <- Verdadero        // probar v[i] en el siguiente puesto\n"
+            "                Agregar(actual, v[i])\n"
+            "                permutar(v, usado, actual)   // avanzar\n"
+            "                x <- QuitarUltimo(actual)    // deshacer, para probar el siguiente\n"
+            "                usado[i] <- Falso\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinSi\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Permutaciones\n"
+            "    Leer v\n"
+            "    permutar(v, ArregloDe(Longitud(v), Falso), [])\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con `n` elementos hay `n!` permutaciones: 6 con 3, 120 con 5 y más de 3 millones con 10.\n"
+            "Cuando hay que mirar todas, no hay forma de hacerlo más rápido que `n!`.\n"
+            "\n"
+            "**Práctica 1 · Cuántas permutaciones.** Contar las soluciones.\n"
+            "\n"
+            "## Subconjuntos que suman un valor\n"
+            "\n"
+            "Para encontrar todos los grupos de números que suman un objetivo, se decide uno por uno\n"
+            "qué números agregar. Con números positivos, si la suma ya se pasó, agregar más solo la\n"
+            "hace crecer: esa rama se poda.\n"
+            "\n"
+            "```\n"
+            "Funcion subconjuntos(v, i, actual, suma, objetivo)\n"
+            "    Si suma = objetivo Entonces\n"
+            "        Escribir actual\n"
+            "    FinSi\n"
+            "    Para j <- i Hasta Longitud(v) - 1 Hacer\n"
+            "        Si suma + v[j] <= objetivo Entonces              // poda: con positivos, pasarse no tiene arreglo\n"
+            "            Agregar(actual, v[j])\n"
+            "            subconjuntos(v, j + 1, actual, suma + v[j], objetivo)\n"
+            "            x <- QuitarUltimo(actual)\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo SubconjuntosQueSuman\n"
+            "    Leer v, objetivo                     // números positivos\n"
+            "    subconjuntos(v, 0, [], 0, objetivo)\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Un arreglo de `n` elementos tiene `2ⁿ` subconjuntos. La poda evita muchos, pero en el\n"
+            "peor caso el trabajo sigue creciendo como `2ⁿ`.\n"
+            "\n"
+            "**Práctica 2 · Grupos que suman 10.** Seguir la búsqueda con poda.\n"
+            "\n"
+            "## Las n reinas\n"
+            "\n"
+            "El problema clásico: poner `n` reinas en un tablero de `n × n` sin que dos se ataquen, es\n"
+            "decir, sin dos en la misma fila, columna o diagonal. Se pone una reina por fila; en cada\n"
+            "fila se prueba cada columna libre y se deshace al volver.\n"
+            "\n"
+            "Para saber en un paso si una casilla está atacada, se marcan las columnas usadas y las\n"
+            "dos clases de diagonales: en una, `fila + columna` es constante; en la otra,\n"
+            "`fila - columna`.\n"
+            "\n"
+            "```\n"
+            "Funcion reinas(fila, n, col, diag1, diag2)\n"
+            "    Si fila = n Entonces\n"
+            "        Retornar 1                       // las n reinas están puestas\n"
+            "    FinSi\n"
+            "    total <- 0\n"
+            "    Para c <- 0 Hasta n - 1 Hacer\n"
+            "        Si NO col[c] Y NO diag1[fila + c] Y NO diag2[fila - c + n - 1] Entonces\n"
+            "            col[c] <- Verdadero          // poner la reina en (fila, c)\n"
+            "            diag1[fila + c] <- Verdadero\n"
+            "            diag2[fila - c + n - 1] <- Verdadero\n"
+            "            total <- total + reinas(fila + 1, n, col, diag1, diag2)\n"
+            "            col[c] <- Falso              // quitarla\n"
+            "            diag1[fila + c] <- Falso\n"
+            "            diag2[fila - c + n - 1] <- Falso\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Retornar total\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo NReinas\n"
+            "    Leer n\n"
+            "    Escribir reinas(0, n, ArregloDe(n, Falso), ArregloDe(2 * n - 1, Falso), ArregloDe(2 * n - 1, Falso))\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con 8 reinas hay 92 soluciones. Probar todas las formas de poner 8 reinas en 64 casillas\n"
+            "serían más de 4 000 millones de casos; la vuelta atrás, con la poda, revisa unos pocos\n"
+            "miles de posiciones parciales.\n"
+            "\n"
+            "**Práctica 3 · Cuatro reinas.** Contar soluciones con vuelta atrás.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar deshacer.** Si no se quita lo agregado, la siguiente opción hereda basura.\n"
+            "- **Escribir una copia vieja de la solución.** Hay que escribirla en el momento en que\n"
+            "  está completa.\n"
+            "- **Podar con una condición que no es segura.** Con números negativos, que la suma se\n"
+            "  pase no impide que vuelva a bajar.\n"
+            "- **Esperar que sea rápida siempre.** La poda ayuda, pero el peor caso sigue siendo\n"
+            "  exponencial.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Vuelta atrás:** probar una opción, avanzar recursivamente, deshacer y probar otra.\n"
+            "- **Poda:** cortar las ramas que no pueden llevar a una solución.\n"
+            "- **Permutaciones:** `n!`; **subconjuntos:** `2ⁿ`; **8 reinas:** 92 soluciones.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python, con conjuntos nuevos en cada llamada no hace falta deshacer: cada llamada\n"
+            "recibe su propia copia. El módulo `itertools` trae `permutations` y `combinations` ya\n"
+            "hechos.\n"
+            "\n"
+            "```python\n"
+            "def reinas(n, fila=0, cols=set(), d1=set(), d2=set()):\n"
+            "    if fila == n:\n"
+            "        return 1\n"
+            "    total = 0\n"
+            "    for c in range(n):\n"
+            "        if c not in cols and fila + c not in d1 and fila - c not in d2:\n"
+            "            total += reinas(n, fila + 1, cols | {c}, d1 | {fila + c}, d2 | {fila - c})\n"
+            "    return total\n"
+            "\n"
+            "print([reinas(n) for n in range(1, 9)])\n"
+            "```\n"
+            "\n"
+            "Escribe `[1, 0, 0, 2, 10, 4, 40, 92]`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-4,
+        track="track-0",
+        estimated_duration=25,
+        prerequisites_titles=["Fundamentos · Dos punteros y ventana deslizante"],
+        exercises=[
+            ExerciseTemplate(
+                title="Cuántas permutaciones",
+                description="Contar las soluciones.",
+                instructions="¿Cuántas líneas escribe `Permutaciones` con `v = [4, 5, 6, 7, 8]`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas líneas?",
+                    "opciones": ["25", "60", "120", "3125"],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: 5 opciones para el primer puesto, 4 para el segundo… 5! = 120.",
+                    "pista": "¿Cuántas opciones hay para cada puesto, sin repetir?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Grupos que suman 10",
+                description="Seguir la búsqueda con poda.",
+                instructions="Sigue `SubconjuntosQueSuman` con `v = [2, 3, 5, 7]` y `objetivo = 10`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Funcion subconjuntos(v, i, actual, suma, objetivo)\n    Si suma = objetivo Entonces\n        Escribir actual\n    FinSi\n    Para j <- i Hasta Longitud(v) - 1 Hacer\n        Si suma + v[j] <= objetivo Entonces              // poda: con positivos, pasarse no tiene arreglo\n            Agregar(actual, v[j])\n            subconjuntos(v, j + 1, actual, suma + v[j], objetivo)\n            x <- QuitarUltimo(actual)\n        FinSi\n    FinPara\nFinFuncion\n\nAlgoritmo SubconjuntosQueSuman\n    Leer v, objetivo                     // números positivos\n    subconjuntos(v, 0, [], 0, objetivo)\nFinAlgoritmo",
+                    "valores": {"v": [2, 3, 5, 7], "objetivo": 10},
+                    "ayuda": "Salen en el orden en que se encuentran, empezando por los que llevan el 2.",
+                },
+                answer_key={"salida": "[2, 3, 5]\n[3, 7]"},
+            ),
+            ExerciseTemplate(
+                title="Cuatro reinas",
+                description="Contar soluciones con vuelta atrás.",
+                instructions="¿Qué escribe `NReinas` con `n = 4`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas soluciones hay con 4 reinas?",
+                    "opciones": ["0", "1", "2", "4"],
+                },
+                answer_key={
+                    "correcta": 2,
+                    "motivo": "Correcto: hay dos, una el reflejo de la otra: columnas 1, 3, 0, 2 y 2, 0, 3, 1.",
+                    "pista": "Prueba la reina de la primera fila en la columna 1.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Programación dinámica",
+        description=(
+            "No calcular dos veces lo mismo: el cambio con el mínimo de monedas, la mochila 0/1 y la subsecuencia común más larga."
+        ),
+        content=(
+            "## No calcular dos veces lo mismo\n"
+            "\n"
+            "En la lección de recursión clásica, `fib(30)` hacía casi 2,7 millones de llamadas porque\n"
+            "repetía los mismos subproblemas. La **programación dinámica** se aplica cuando un\n"
+            "problema se parte en subproblemas que **se repiten**: cada uno se resuelve **una sola\n"
+            "vez** y se guarda su resultado.\n"
+            "\n"
+            "Hay dos formas de hacerlo. **De arriba hacia abajo** (memorización): la misma recursión,\n"
+            "pero antes de calcular se mira si el resultado ya está guardado.\n"
+            "\n"
+            "```\n"
+            "Funcion fib(n, memo)                    // memo[k] = -1 si fib(k) aún no se calculó\n"
+            "    Si memo[n] = -1 Entonces\n"
+            "        Si n < 2 Entonces\n"
+            "            memo[n] <- n\n"
+            "        SiNo\n"
+            "            memo[n] <- fib(n - 1, memo) + fib(n - 2, memo)\n"
+            "        FinSi\n"
+            "    FinSi\n"
+            "    Retornar memo[n]                     // cada fib(k) se calcula una sola vez\n"
+            "FinFuncion\n"
+            "\n"
+            "Algoritmo Principal\n"
+            "    Escribir fib(30, ArregloDe(31, -1))\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Ahora `fib(30)` hace 59 llamadas en vez de 2 692 537. **De abajo hacia\n"
+            "arriba** (tabulación): se llena una tabla desde los casos más pequeños, como en el bucle\n"
+            "de Fibonacci. Las dos dan lo mismo; la tabla evita la recursión.\n"
+            "\n"
+            "**Práctica 1 · Llamadas con memoria.** Contar las llamadas con memorización.\n"
+            "\n"
+            "## Los pasos de un problema de programación dinámica\n"
+            "\n"
+            "1. **Definir el subproblema** con palabras: «`formas[i]` = de cuántas maneras se suben\n"
+            "   `i` escalones».\n"
+            "2. **Escribir la relación** con subproblemas más pequeños: el último paso fue de 1 o de\n"
+            "   2, así que `formas[i] = formas[i - 1] + formas[i - 2]`.\n"
+            "3. **Fijar los casos base:** `formas[0] = 1`.\n"
+            "4. **Llenar la tabla** en un orden en el que lo que se necesita ya esté calculado.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Escaleras\n"
+            "    Leer n                           // subir n escalones, de a 1 o de a 2\n"
+            "    formas <- ArregloDe(n + 1, 0)\n"
+            "    formas[0] <- 1                   // quedarse quieto: una forma\n"
+            "    Para i <- 1 Hasta n Hacer\n"
+            "        formas[i] <- formas[i - 1]   // el último paso fue de 1\n"
+            "        Si i >= 2 Entonces\n"
+            "            formas[i] <- formas[i] + formas[i - 2]   // o fue de 2\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir formas[n]\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · Subir escaleras.** Aplicar la tabla de las escaleras.\n"
+            "\n"
+            "## Cambio con el mínimo de monedas\n"
+            "\n"
+            "Problema: pagar un monto con el **menor número de monedas** de ciertas denominaciones.\n"
+            "Subproblema: `menos[m]` = mínimo de monedas para pagar `m`. Relación: la última moneda fue\n"
+            "alguna `c`, y antes había que pagar `m - c` con el mínimo posible:\n"
+            "`menos[m] = 1 + mínimo de menos[m - c]` entre las monedas `c <= m`.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "tabla_del_cambio", "ancho": 820, "alto": 260, "titulo": "La tabla del cambio con monedas de 1, 3 y 4", "descripcion": "Siete casillas, de monto 0 a monto 6, con el menor número de monedas: 0, 1, 2, 1, 1, 2, 2. Flechas desde la casilla 6 hacia las casillas 5, 3 y 2, que son 6 menos 1, 6 menos 3 y 6 menos 4: la casilla 6 vale 1 más el menor de esos tres valores, que es el 1 de la casilla 3.", "nodos": {"m0": {"forma": "proceso", "texto": "0", "x": 90, "y": 120, "w": 70, "h": 50}, "m1": {"forma": "proceso", "texto": "1", "x": 195, "y": 120, "w": 70, "h": 50}, "m2": {"forma": "proceso", "texto": "2", "x": 300, "y": 120, "w": 70, "h": 50}, "m3": {"forma": "proceso", "texto": "1", "x": 405, "y": 120, "w": 70, "h": 50}, "m4": {"forma": "proceso", "texto": "1", "x": 510, "y": 120, "w": 70, "h": 50}, "m5": {"forma": "proceso", "texto": "2", "x": 615, "y": 120, "w": 70, "h": 50}, "m6": {"forma": "proceso", "texto": "2", "x": 720, "y": 120, "w": 70, "h": 50}}, "aristas": [], "lineas": [[[720, 95], [720, 50], [615, 50], [615, 93]], [[720, 95], [720, 50], [405, 50], [405, 93]], [[720, 95], [720, 50], [300, 50], [300, 93]]], "textos": [{"x": 90, "y": 175, "texto": "monto 0", "ancla": "middle", "color": "--texto-suave"}, {"x": 195, "y": 175, "texto": "monto 1", "ancla": "middle", "color": "--texto-suave"}, {"x": 300, "y": 175, "texto": "monto 2", "ancla": "middle", "color": "--texto-suave"}, {"x": 405, "y": 175, "texto": "monto 3", "ancla": "middle", "color": "--texto-suave"}, {"x": 510, "y": 175, "texto": "monto 4", "ancla": "middle", "color": "--texto-suave"}, {"x": 615, "y": 175, "texto": "monto 5", "ancla": "middle", "color": "--texto-suave"}, {"x": 720, "y": 175, "texto": "monto 6", "ancla": "middle", "color": "--texto-suave"}, {"x": 623, "y": 75, "texto": "moneda de 1", "color": "--texto-suave"}, {"x": 413, "y": 75, "texto": "moneda de 3", "color": "--texto-suave"}, {"x": 308, "y": 75, "texto": "moneda de 4", "color": "--texto-suave"}, {"x": 410, "y": 215, "texto": "menos[6] = 1 + mínimo(menos[5], menos[3], menos[2]) = 1 + 1 = 2", "ancla": "middle", "peso": 700, "color": "--aviso"}, {"x": 410, "y": 240, "texto": "Cada casilla se llena con las anteriores, que ya están calculadas.", "ancla": "middle", "color": "--texto-suave"}]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo CambioMinimo\n"
+            "    Leer monedas, monto\n"
+            "    tope <- monto + 1                // más monedas de las que pueden hacer falta\n"
+            "    menos <- ArregloDe(monto + 1, tope)\n"
+            "    menos[0] <- 0                    // pagar 0 no necesita monedas\n"
+            "    Para m <- 1 Hasta monto Hacer\n"
+            "        Para k <- 0 Hasta Longitud(monedas) - 1 Hacer\n"
+            "            c <- monedas[k]\n"
+            "            Si c <= m Y menos[m - c] + 1 < menos[m] Entonces\n"
+            "                menos[m] <- menos[m - c] + 1     // usar una moneda c y pagar lo que falta\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Si menos[monto] = tope Entonces\n"
+            "        Escribir -1                  // no se puede pagar\n"
+            "    SiNo\n"
+            "        Escribir menos[monto]\n"
+            "    FinSi\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Con monedas de 1, 3 y 4, el 6 se paga con dos de 3. Tomar siempre la moneda más grande\n"
+            "(4 + 1 + 1) usa tres: la próxima lección muestra cuándo esa estrategia sí funciona. La\n"
+            "tabla tiene `monto + 1` casillas y cada una revisa todas las monedas: del orden de\n"
+            "`monto × (número de monedas)` pasos.\n"
+            "\n"
+            "**Práctica 3 · Llenar la tabla del cambio.** Llenar una tabla de programación dinámica.\n"
+            "\n"
+            "## La mochila 0/1\n"
+            "\n"
+            "Hay objetos con peso y valor, y una mochila con capacidad limitada. ¿Qué objetos llevar\n"
+            "para obtener el **mayor valor** sin pasarse del peso? Cada objeto se lleva entero o no\n"
+            "se lleva. Probar todos los grupos cuesta `2ⁿ`; la programación dinámica usa\n"
+            "`mejor[c]` = el mayor valor que cabe en capacidad `c`, y agrega los objetos uno por uno.\n"
+            "\n"
+            "```\n"
+            "Algoritmo Mochila\n"
+            "    Leer pesos, valores, capacidad\n"
+            "    mejor <- ArregloDe(capacidad + 1, 0)     // mejor[c] = valor máximo cabiendo en c\n"
+            "    Para i <- 0 Hasta Longitud(pesos) - 1 Hacer\n"
+            "        Para c <- capacidad Hasta pesos[i] Con Paso -1 Hacer   // de mayor a menor: cada objeto, una vez\n"
+            "            Si mejor[c - pesos[i]] + valores[i] > mejor[c] Entonces\n"
+            "                mejor[c] <- mejor[c - pesos[i]] + valores[i]\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir mejor[capacidad]\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Lo mejor es llevar los objetos de peso 3 y 4 (valor 4 + 5 = 9). La capacidad se recorre\n"
+            "**de mayor a menor** para que cada objeto se use una sola vez: si se recorriera de menor a\n"
+            "mayor, `mejor[c - peso]` ya podría incluir el mismo objeto. Son unos `n × capacidad`\n"
+            "pasos.\n"
+            "\n"
+            "**Práctica 4 · Qué llevar en la mochila.** Seguir la mochila 0/1.\n"
+            "\n"
+            "## La subsecuencia común más larga\n"
+            "\n"
+            "Una **subsecuencia** se obtiene borrando letras sin cambiar el orden de las que quedan.\n"
+            "La más larga en común entre dos textos mide cuánto se parecen (así comparan versiones\n"
+            "de un archivo los programas de diferencias). La tabla `t[i][j]` guarda la respuesta para\n"
+            "los `i` primeros caracteres de `a` y los `j` primeros de `b`.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SubsecuenciaComun\n"
+            "    Leer a, b\n"
+            "    t <- MatrizDe(Longitud(a) + 1, Longitud(b) + 1, 0)   // t[i][j]: con los i primeros de a y los j primeros de b\n"
+            "    Para i <- 1 Hasta Longitud(a) Hacer\n"
+            "        Para j <- 1 Hasta Longitud(b) Hacer\n"
+            "            Si a[i - 1] = b[j - 1] Entonces\n"
+            "                t[i][j] <- t[i - 1][j - 1] + 1           // la letra común se suma\n"
+            "            SiNo\n"
+            "                Si t[i - 1][j] > t[i][j - 1] Entonces\n"
+            "                    t[i][j] <- t[i - 1][j]               // o se descarta una letra de a\n"
+            "                SiNo\n"
+            "                    t[i][j] <- t[i][j - 1]               // o una de b\n"
+            "                FinSi\n"
+            "            FinSi\n"
+            "        FinPara\n"
+            "    FinPara\n"
+            "    Escribir t[Longitud(a)][Longitud(b)]\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Una subsecuencia común de largo 4 es `BCBA`. La tabla tiene `(|a| + 1) × (|b| + 1)`\n"
+            "casillas, cada una de costo constante.\n"
+            "\n"
+            "**Práctica 5 · Subsecuencia común.** Aplicar la tabla de la subsecuencia común.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **No definir bien el subproblema.** Si no se puede decir en una frase qué guarda cada\n"
+            "  casilla, la relación sale mal.\n"
+            "- **Llenar la tabla en un orden en que falta lo que se necesita.**\n"
+            "- **Recorrer la capacidad de menor a mayor en la mochila 0/1:** cada objeto se usaría\n"
+            "  varias veces.\n"
+            "- **Olvidar los casos base** (`formas[0] = 1`, `menos[0] = 0`).\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Programación dinámica:** subproblemas que se repiten, resueltos una vez y guardados.\n"
+            "- **Memorización** (de arriba abajo) o **tabulación** (de abajo arriba).\n"
+            "- **Pasos:** definir el subproblema, la relación, los casos base y el orden de llenado.\n"
+            "- **Clásicos:** escaleras, cambio mínimo, mochila 0/1, subsecuencia común más larga.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "El cambio mínimo con memorización en Python:\n"
+            "\n"
+            "```python\n"
+            "from functools import lru_cache\n"
+            "\n"
+            "@lru_cache(maxsize=None)\n"
+            "def menos(m, monedas=(1, 3, 4)):\n"
+            "    if m == 0:\n"
+            "        return 0\n"
+            "    return 1 + min(menos(m - c) for c in monedas if c <= m)\n"
+            "\n"
+            "print(menos(6))\n"
+            "```\n"
+            "\n"
+            "Escribe `2`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-3,
+        track="track-0",
+        estimated_duration=35,
+        prerequisites_titles=["Fundamentos · Vuelta atrás (backtracking)"],
+        exercises=[
+            ExerciseTemplate(
+                title="Llamadas con memoria",
+                description="Contar las llamadas con memorización.",
+                instructions="¿Cuántas veces se llama a `fib` al calcular `fib(20, ArregloDe(21, -1))` con la versión con memoria?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Cuántas llamadas?",
+                    "opciones": ["20", "39", "21891", "6765"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: cada fib(k) con k ≥ 2 se calcula una vez y llama a dos más; en total 2 · 20 - 1 = 39 llamadas.",
+                    "pista": "Después de la primera vez, cada fib(k) ya está guardado y responde sin llamar a nadie.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Subir escaleras",
+                description="Aplicar la tabla de las escaleras.",
+                instructions="Sigue `Escaleras` con `n = 6` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Escaleras\n    Leer n                           // subir n escalones, de a 1 o de a 2\n    formas <- ArregloDe(n + 1, 0)\n    formas[0] <- 1                   // quedarse quieto: una forma\n    Para i <- 1 Hasta n Hacer\n        formas[i] <- formas[i - 1]   // el último paso fue de 1\n        Si i >= 2 Entonces\n            formas[i] <- formas[i] + formas[i - 2]   // o fue de 2\n        FinSi\n    FinPara\n    Escribir formas[n]\nFinAlgoritmo",
+                    "valores": {"n": 6},
+                    "ayuda": "formas = [1, 1, 2, 3, 5, 8, ...]",
+                },
+                answer_key={"salida": "13"},
+            ),
+            ExerciseTemplate(
+                title="Llenar la tabla del cambio",
+                description="Llenar una tabla de programación dinámica.",
+                instructions="Con monedas de 1, 3 y 4, completa `menos[m]` para cada monto.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="trace_table",
+                spec={
+                    "pseudocodigo": "Algoritmo CambioMinimo\n    Leer monedas, monto\n    tope <- monto + 1                // más monedas de las que pueden hacer falta\n    menos <- ArregloDe(monto + 1, tope)\n    menos[0] <- 0                    // pagar 0 no necesita monedas\n    Para m <- 1 Hasta monto Hacer\n        Para k <- 0 Hasta Longitud(monedas) - 1 Hacer\n            c <- monedas[k]\n            Si c <= m Y menos[m - c] + 1 < menos[m] Entonces\n                menos[m] <- menos[m - c] + 1     // usar una moneda c y pagar lo que falta\n            FinSi\n        FinPara\n    FinPara\n    Si menos[monto] = tope Entonces\n        Escribir -1                  // no se puede pagar\n    SiNo\n        Escribir menos[monto]\n    FinSi\nFinAlgoritmo",
+                    "valores": {"monedas": [1, 3, 4], "monto": 6},
+                    "columnas": ["menos"],
+                    "filas": [
+                        {"etiqueta": "monto 0", "fijas": ["0"]},
+                        {"etiqueta": "monto 1"},
+                        {"etiqueta": "monto 2"},
+                        {"etiqueta": "monto 3"},
+                        {"etiqueta": "monto 4"},
+                        {"etiqueta": "monto 5"},
+                        {"etiqueta": "monto 6"},
+                    ],
+                    "ayuda": "Cada casilla es 1 + el menor entre las casillas m - 1, m - 3 y m - 4 que existan.",
+                },
+                answer_key={
+                    "columnas": ["menos"],
+                    "etiquetas_filas": [
+                        "monto 0",
+                        "monto 1",
+                        "monto 2",
+                        "monto 3",
+                        "monto 4",
+                        "monto 5",
+                        "monto 6",
+                    ],
+                    "celdas": [["0"], ["1"], ["2"], ["1"], ["1"], ["2"], ["2"]],
+                },
+            ),
+            ExerciseTemplate(
+                title="Qué llevar en la mochila",
+                description="Seguir la mochila 0/1.",
+                instructions="Sigue `Mochila` con `pesos = [2, 3, 4]`, `valores = [3, 4, 6]` y `capacidad = 5`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo Mochila\n    Leer pesos, valores, capacidad\n    mejor <- ArregloDe(capacidad + 1, 0)     // mejor[c] = valor máximo cabiendo en c\n    Para i <- 0 Hasta Longitud(pesos) - 1 Hacer\n        Para c <- capacidad Hasta pesos[i] Con Paso -1 Hacer   // de mayor a menor: cada objeto, una vez\n            Si mejor[c - pesos[i]] + valores[i] > mejor[c] Entonces\n                mejor[c] <- mejor[c - pesos[i]] + valores[i]\n            FinSi\n        FinPara\n    FinPara\n    Escribir mejor[capacidad]\nFinAlgoritmo",
+                    "valores": {
+                        "pesos": [2, 3, 4],
+                        "valores": [3, 4, 6],
+                        "capacidad": 5,
+                    },
+                    "ayuda": "Pesos 2 y 3 caben juntos; el de peso 4 cabe solo.",
+                },
+                answer_key={"salida": "7"},
+            ),
+            ExerciseTemplate(
+                title="Subsecuencia común",
+                description="Aplicar la tabla de la subsecuencia común.",
+                instructions='Sigue `SubsecuenciaComun` con `a = "MATEO"` y `b = "TOMATE"`. Escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SubsecuenciaComun\n    Leer a, b\n    t <- MatrizDe(Longitud(a) + 1, Longitud(b) + 1, 0)   // t[i][j]: con los i primeros de a y los j primeros de b\n    Para i <- 1 Hasta Longitud(a) Hacer\n        Para j <- 1 Hasta Longitud(b) Hacer\n            Si a[i - 1] = b[j - 1] Entonces\n                t[i][j] <- t[i - 1][j - 1] + 1           // la letra común se suma\n            SiNo\n                Si t[i - 1][j] > t[i][j - 1] Entonces\n                    t[i][j] <- t[i - 1][j]               // o se descarta una letra de a\n                SiNo\n                    t[i][j] <- t[i][j - 1]               // o una de b\n                FinSi\n            FinSi\n        FinPara\n    FinPara\n    Escribir t[Longitud(a)][Longitud(b)]\nFinAlgoritmo",
+                    "valores": {"a": "MATEO", "b": "TOMATE"},
+                    "ayuda": "MATE aparece en los dos, en orden.",
+                },
+                answer_key={"salida": "4"},
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Algoritmos voraces",
+        description=(
+            "Elegir lo mejor en cada paso: cuándo funciona, cuándo falla y cómo se compara con la programación dinámica."
+        ),
+        content=(
+            "## Elegir lo mejor en cada paso\n"
+            "\n"
+            "Un algoritmo **voraz** construye la solución tomando en cada paso la opción que parece\n"
+            "mejor **en ese momento**, sin volver atrás. Es rápido y fácil de escribir. El problema es\n"
+            "que lo mejor en cada paso no siempre lleva a lo mejor al final: un algoritmo voraz puede\n"
+            "ser correcto o no según el problema, y hay que **demostrarlo**.\n"
+            "\n"
+            "El ejemplo de siempre es dar cambio: usar la moneda más grande que quepa, y repetir.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "cambio_voraz", "ancho": 820, "alto": 680, "titulo": "Diagrama de flujo: cambio voraz", "descripcion": "Inicio. Leer monedas, de mayor a menor, y monto. Proceso: i toma 0 y cuenta toma 0. Decisión: ¿monto es mayor que 0? Si es no: Escribir cuenta y Fin. Si es sí: decisión ¿monedas en i es menor o igual que monto? Si es sí: se resta la moneda del monto y cuenta aumenta en 1. Si es no: i aumenta en 1. Los dos caminos vuelven a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 300, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer monedas, monto", "x": 300, "y": 115, "w": 230}, "init": {"forma": "proceso", "texto": "i <- 0\\ncuenta <- 0", "x": 300, "y": 205}, "d1": {"forma": "decision", "texto": "¿monto > 0?", "x": 300, "y": 330, "w": 190, "h": 84}, "d2": {"forma": "decision", "texto": "¿monedas[i] <= monto?", "x": 300, "y": 455, "w": 270, "h": 86}, "usa": {"forma": "proceso", "texto": "monto <- monto - monedas[i]\\ncuenta <- cuenta + 1", "x": 170, "y": 580, "w": 270}, "sig": {"forma": "proceso", "texto": "i <- i + 1", "x": 480, "y": 580, "w": 140}, "esc": {"forma": "salida", "texto": "Escribir cuenta", "x": 650, "y": 420, "w": 190}, "fin": {"forma": "fin", "texto": "Fin", "x": 650, "y": 500}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "d2", "etiqueta": "Sí", "pos_etiqueta": [312, 395]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[650, 330]], "etiqueta": "No", "pos_etiqueta": [415, 320]}, {"de": "d2", "a": "usa", "sale": "izq", "puntos": [[170, 455]], "etiqueta": "Sí", "pos_etiqueta": [150, 445]}, {"de": "d2", "a": "sig", "sale": "der", "puntos": [[480, 455]], "etiqueta": "No", "pos_etiqueta": [450, 445]}, {"de": "usa", "a": "d1", "sale": "abajo", "puntos": [[170, 640]], "llega": [170, 640], "sin_flecha": true}, {"de": "sig", "a": "d1", "sale": "abajo", "puntos": [[480, 640], [18, 640], [18, 268]], "llega": [296, 268]}, {"de": "esc", "a": "fin"}], "uniones": [[170, 640], [300, 268]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo CambioVoraz\n"
+            "    Leer monedas, monto              // monedas de mayor a menor; monto, múltiplo de la última\n"
+            "    i <- 0\n"
+            "    cuenta <- 0\n"
+            "    Mientras monto > 0 Hacer\n"
+            "        Si monedas[i] <= monto Entonces\n"
+            "            monto <- monto - monedas[i]  // usar la más grande que cabe\n"
+            "            cuenta <- cuenta + 1\n"
+            "        SiNo\n"
+            "            i <- i + 1                   // esa ya no cabe: pasar a la siguiente\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir cuenta\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 1 · Cambio voraz.** Seguir el cambio voraz.\n"
+            "\n"
+            "## Cuándo funciona el cambio voraz y cuándo falla\n"
+            "\n"
+            "Con las monedas y billetes de pesos colombianos que hoy emite el Banco de la República\n"
+            "(monedas de 50, 100, 200, 500 y 1000; billetes de 2000 a 100 000), el cambio voraz usa\n"
+            "siempre el mínimo número de piezas: lo comprobamos para todos los montos múltiplos de 50\n"
+            "hasta 300 000, comparándolo con la programación dinámica de la lección anterior.\n"
+            "\n"
+            "Pero con monedas de 1, 3 y 4, para pagar 6 el voraz toma 4 + 1 + 1 (tres monedas),\n"
+            "mientras que 3 + 3 usa dos. La primera moneda grande «parece» buena y obliga a completar\n"
+            "con monedas pequeñas. Un sistema de monedas en el que el voraz siempre acierta se llama\n"
+            "**canónico**; no todos lo son.\n"
+            "\n"
+            "```\n"
+            "Algoritmo CambioVoraz\n"
+            "    Leer monedas, monto              // monedas de mayor a menor; monto, múltiplo de la última\n"
+            "    i <- 0\n"
+            "    cuenta <- 0\n"
+            "    Mientras monto > 0 Hacer\n"
+            "        Si monedas[i] <= monto Entonces\n"
+            "            monto <- monto - monedas[i]  // usar la más grande que cabe\n"
+            "            cuenta <- cuenta + 1\n"
+            "        SiNo\n"
+            "            i <- i + 1                   // esa ya no cabe: pasar a la siguiente\n"
+            "        FinSi\n"
+            "    FinMientras\n"
+            "    Escribir cuenta\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "**Práctica 2 · El voraz que se equivoca.** Encontrar un contraejemplo.\n"
+            "\n"
+            "## Elegir actividades\n"
+            "\n"
+            "Una sala recibe pedidos de reunión, cada uno con hora de inicio y de fin. ¿Cuántas, como\n"
+            "máximo, caben sin cruzarse? Una regla voraz que **sí** funciona: elegir siempre la\n"
+            "reunión que **termina primero** entre las que caben, y seguir.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SeleccionActividades\n"
+            "    Leer inicio, fin                 // ordenadas por hora de fin\n"
+            "    elegidas <- []\n"
+            "    libre <- 0                       // desde qué hora está libre la sala\n"
+            "    Para i <- 0 Hasta Longitud(inicio) - 1 Hacer\n"
+            "        Si inicio[i] >= libre Entonces\n"
+            "            Agregar(elegidas, i)     // la que termina antes, entre las que caben\n"
+            "            libre <- fin[i]\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir elegidas\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "¿Por qué es correcta? Tomemos cualquier selección óptima. Su primera reunión termina a la\n"
+            "misma hora o después que la que elige el voraz, así que se puede **cambiar** por la del\n"
+            "voraz sin cruzar ninguna otra y sin perder ninguna. Repitiendo el argumento con el resto,\n"
+            "la selección del voraz tiene tantas reuniones como la óptima. Este razonamiento se llama\n"
+            "**argumento de intercambio**.\n"
+            "\n"
+            "Otras reglas que parecen razonables fallan: elegir la más corta o la que empieza primero\n"
+            "puede dejar menos reuniones.\n"
+            "\n"
+            "**Práctica 3 · Las reuniones de la sala.** Seguir la selección voraz.\n"
+            "\n"
+            "**Práctica 4 · La regla que no sirve.** Reconocer una regla voraz incorrecta.\n"
+            "\n"
+            "## Voraz o programación dinámica\n"
+            "\n"
+            "En la mochila de la lección anterior, una regla voraz natural es llevar primero lo que\n"
+            "más vale **por kilo**. Con pesos 10, 20 y 30, valores 60, 100 y 120 y capacidad 50, esa\n"
+            "regla lleva los de 10 y 20 (valor 160), pero lo mejor es llevar los de 20 y 30 (220).\n"
+            "La mochila 0/1 necesita programación dinámica. (Si se pudieran llevar **pedazos** de los\n"
+            "objetos, la regla por kilo sí sería óptima.)\n"
+            "\n"
+            "| | Voraz | Programación dinámica |\n"
+            "|---|---|---|\n"
+            "| Decisiones | una por paso, sin volver atrás | considera todas las opciones de cada subproblema |\n"
+            "| Velocidad | muy rápido | más lento, usa una tabla |\n"
+            "| Correcto | solo si se demuestra para ese problema | siempre que la relación sea correcta |\n"
+            "\n"
+            "**Práctica 5 · Por kilo no basta.** Ver por qué el voraz falla en la mochila 0/1.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Suponer que el voraz es correcto porque «tiene sentido».** Hay que demostrarlo o\n"
+            "  buscar un contraejemplo.\n"
+            "- **Ordenar por el criterio equivocado** (por duración o por inicio en las actividades).\n"
+            "- **Usar el cambio voraz con cualquier sistema de monedas.** Solo sirve con sistemas\n"
+            "  canónicos.\n"
+            "- **Usar el voraz por kilo en la mochila 0/1.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Voraz:** la mejor opción del momento, sin volver atrás.\n"
+            "- **Cambio:** correcto con los pesos colombianos; falla con monedas de 1, 3 y 4.\n"
+            "- **Actividades:** elegir la que termina primero es óptimo (argumento de intercambio).\n"
+            "- **Mochila 0/1:** el voraz falla; hace falta programación dinámica.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "Con la división entera, el cambio voraz usa de una vez todas las monedas de cada tipo:\n"
+            "\n"
+            "```python\n"
+            "def cambio_voraz(monedas, monto):\n"
+            "    cuenta = 0\n"
+            "    for m in sorted(monedas, reverse=True):\n"
+            "        cuenta += monto // m\n"
+            "        monto %= m\n"
+            "    return cuenta\n"
+            "\n"
+            "print(cambio_voraz([50, 100, 200, 500, 1000], 1950), cambio_voraz([1, 3, 4], 6))\n"
+            "```\n"
+            "\n"
+            "Escribe `5 3`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-2,
+        track="track-0",
+        estimated_duration=30,
+        prerequisites_titles=["Fundamentos · Programación dinámica"],
+        exercises=[
+            ExerciseTemplate(
+                title="Cambio voraz",
+                description="Seguir el cambio voraz.",
+                instructions="Sigue `CambioVoraz` con `monedas = [1000, 500, 200, 100, 50]` y `monto = 1950`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo CambioVoraz\n    Leer monedas, monto              // monedas de mayor a menor; monto, múltiplo de la última\n    i <- 0\n    cuenta <- 0\n    Mientras monto > 0 Hacer\n        Si monedas[i] <= monto Entonces\n            monto <- monto - monedas[i]  // usar la más grande que cabe\n            cuenta <- cuenta + 1\n        SiNo\n            i <- i + 1                   // esa ya no cabe: pasar a la siguiente\n        FinSi\n    FinMientras\n    Escribir cuenta\nFinAlgoritmo",
+                    "valores": {"monedas": [1000, 500, 200, 100, 50], "monto": 1950},
+                    "ayuda": "1000 + 500 + 200 + 200 + 50.",
+                },
+                answer_key={"salida": "5"},
+            ),
+            ExerciseTemplate(
+                title="El voraz que se equivoca",
+                description="Encontrar un contraejemplo.",
+                instructions="Con monedas de 1, 5 y 6, ¿cuántas monedas usa el cambio voraz para pagar 10, y cuál es el mínimo posible?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Voraz y mínimo?",
+                    "opciones": [
+                        "Voraz 2, mínimo 2",
+                        "Voraz 5, mínimo 2",
+                        "Voraz 3, mínimo 2",
+                        "Voraz 2, mínimo 1",
+                    ],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: el voraz toma 6 y completa con cuatro de 1 (5 monedas); 5 + 5 son 2.",
+                    "pista": "El voraz empieza con la de 6.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Las reuniones de la sala",
+                description="Seguir la selección voraz.",
+                instructions="Sigue `SeleccionActividades` con `inicio = [0, 2, 1, 4, 6, 7]` y `fin = [3, 4, 5, 7, 8, 10]`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SeleccionActividades\n    Leer inicio, fin                 // ordenadas por hora de fin\n    elegidas <- []\n    libre <- 0                       // desde qué hora está libre la sala\n    Para i <- 0 Hasta Longitud(inicio) - 1 Hacer\n        Si inicio[i] >= libre Entonces\n            Agregar(elegidas, i)     // la que termina antes, entre las que caben\n            libre <- fin[i]\n        FinSi\n    FinPara\n    Escribir elegidas\nFinAlgoritmo",
+                    "valores": {
+                        "inicio": [0, 2, 1, 4, 6, 7],
+                        "fin": [3, 4, 5, 7, 8, 10],
+                    },
+                    "ayuda": "La primera termina a las 3; la siguiente que empieza a las 3 o después...",
+                },
+                answer_key={"salida": "[0, 3, 5]"},
+            ),
+            ExerciseTemplate(
+                title="La regla que no sirve",
+                description="Reconocer una regla voraz incorrecta.",
+                instructions="Hay tres reuniones: de 0 a 5, de 4 a 6 y de 5 a 10. Si siempre se elige la **más corta** que cabe, ¿cuántas reuniones quedan, y cuántas caben como máximo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Más corta y máximo?",
+                    "opciones": ["1 y 2", "2 y 2", "1 y 1", "2 y 3"],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto: la más corta, de 4 a 6, se cruza con las otras dos; en cambio, de 0 a 5 y de 5 a 10 caben juntas.",
+                    "pista": "La reunión de 4 a 6 dura solo 2 horas.",
+                },
+            ),
+            ExerciseTemplate(
+                title="Por kilo no basta",
+                description="Ver por qué el voraz falla en la mochila 0/1.",
+                instructions="En la mochila 0/1 con pesos 10, 20 y 30, valores 60, 100 y 120, y capacidad 50, ¿qué valor consigue la regla «primero lo que más vale por kilo», y cuál es el máximo?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Por kilo y máximo?",
+                    "opciones": ["160 y 220", "220 y 220", "180 y 220", "160 y 160"],
+                },
+                answer_key={
+                    "correcta": 0,
+                    "motivo": "Correcto: por kilo valen 6, 5 y 4; toma los de 10 y 20 (160) y el de 30 ya no cabe. Los de 20 y 30 dan 220.",
+                    "pista": "Calcula el valor por kilo de cada objeto.",
+                },
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Fundamentos · Problemas clásicos de entrevista",
+        description=(
+            "Un método para cualquier problema de entrevista y seis clásicos, de las dos sumas al número que no tiene pareja."
+        ),
+        content=(
+            "## Un método para cualquier problema\n"
+            "\n"
+            "En una entrevista técnica importa tanto el razonamiento como el código. Un método que\n"
+            "sirve casi siempre, inspirado en las cuatro fases de Pólya de la lección «Resolver problemas antes de escribir»:\n"
+            "\n"
+            "1. **Entender:** repetir el problema con tus palabras y preguntar por los casos raros\n"
+            "   (arreglo vacío, números negativos, repetidos).\n"
+            "2. **Fuerza bruta:** decir la solución más simple aunque sea lenta, y su costo.\n"
+            "3. **Mejorar:** preguntarse qué trabajo se repite y qué estructura lo evita: una tabla\n"
+            "   hash, dos punteros, un orden, una tabla de programación dinámica.\n"
+            "4. **Probar:** seguir el algoritmo con un ejemplo pequeño y con los casos raros.\n"
+            "\n"
+            "Los problemas de esta lección son de los más preguntados. Cada uno usa una idea de una\n"
+            "lección anterior.\n"
+            "\n"
+            "## Dos sumas, sin ordenar\n"
+            "\n"
+            "En la lección de dos punteros, el arreglo estaba ordenado. Si no lo está, ordenar cuesta\n"
+            "`n log n`. Con una **tabla hash** basta una pasada: para cada `v[i]`, la pareja que falta\n"
+            "es `objetivo - v[i]`; si ya apareció, está en la tabla.\n"
+            "\n"
+            "```diagrama\n"
+            '{"id": "dos_sumas_con_hash", "ancho": 920, "alto": 890, "titulo": "Diagrama de flujo: dos sumas con una tabla hash", "descripcion": "Inicio. Leer v y objetivo. Proceso: visto es un diccionario vacío, pi y pj toman menos 1, i toma 0. Decisión: ¿i es menor que Longitud de v y pi es menos 1? Si es no: Escribir pi y pj, y Fin. Si es sí: falta toma objetivo menos v en i. Decisión: ¿visto contiene falta? Si es sí: pi toma la posición guardada de falta y pj toma i. Si es no: se guarda que v en i apareció en la posición i. Los dos caminos se unen, i aumenta en 1 y el flujo vuelve a la primera decisión.", "nodos": {"ini": {"forma": "inicio", "texto": "Inicio", "x": 330, "y": 40}, "leer": {"forma": "entrada", "texto": "Leer v, objetivo", "x": 330, "y": 115, "w": 200}, "init": {"forma": "proceso", "texto": "visto <- Diccionario()\\npi <- -1\\npj <- -1\\ni <- 0", "x": 330, "y": 225, "w": 230, "h": 100}, "d1": {"forma": "decision", "texto": "¿i < Longitud(v) Y pi = -1?", "x": 330, "y": 370, "w": 310, "h": 90}, "falta": {"forma": "proceso", "texto": "falta <- objetivo - v[i]", "x": 330, "y": 480, "w": 240}, "d2": {"forma": "decision", "texto": "¿Contiene(visto, falta)?", "x": 330, "y": 590, "w": 280, "h": 86}, "hallo": {"forma": "proceso", "texto": "pi <- visto[falta]\\npj <- i", "x": 150, "y": 705, "w": 200}, "guarda": {"forma": "proceso", "texto": "visto[v[i]] <- i", "x": 530, "y": 705, "w": 180}, "inc": {"forma": "proceso", "texto": "i <- i + 1", "x": 330, "y": 815}, "esc": {"forma": "salida", "texto": "Escribir pi, \\" \\", pj", "x": 760, "y": 480, "w": 220}, "fin": {"forma": "fin", "texto": "Fin", "x": 760, "y": 560}}, "aristas": [{"de": "ini", "a": "leer"}, {"de": "leer", "a": "init"}, {"de": "init", "a": "d1"}, {"de": "d1", "a": "falta", "etiqueta": "Sí", "pos_etiqueta": [342, 440]}, {"de": "d1", "a": "esc", "sale": "der", "puntos": [[760, 370]], "etiqueta": "No", "pos_etiqueta": [510, 360]}, {"de": "falta", "a": "d2"}, {"de": "d2", "a": "hallo", "sale": "izq", "puntos": [[150, 590]], "etiqueta": "Sí", "pos_etiqueta": [175, 580]}, {"de": "d2", "a": "guarda", "sale": "der", "puntos": [[530, 590]], "etiqueta": "No", "pos_etiqueta": [485, 580]}, {"de": "hallo", "a": "inc", "sale": "abajo", "puntos": [[150, 765], [330, 765]], "llega": [330, 765], "sin_flecha": true}, {"de": "guarda", "a": "inc", "sale": "abajo", "puntos": [[530, 765], [330, 765]]}, {"de": "inc", "a": "d1", "sale": "abajo", "puntos": [[330, 860], [25, 860], [25, 310]], "llega": [326, 310]}, {"de": "esc", "a": "fin"}], "uniones": [[330, 765], [330, 310]]}\n'
+            "```\n"
+            "\n"
+            "```\n"
+            "Algoritmo DosSumasConHash\n"
+            "    Leer v, objetivo                 // v no necesita estar ordenado\n"
+            "    visto <- Diccionario()           // valor -> posición donde apareció\n"
+            "    pi <- -1\n"
+            "    pj <- -1\n"
+            "    i <- 0\n"
+            "    Mientras i < Longitud(v) Y pi = -1 Hacer\n"
+            "        falta <- objetivo - v[i]\n"
+            "        Si Contiene(visto, falta) Entonces\n"
+            "            pi <- visto[falta]       // su pareja ya pasó\n"
+            "            pj <- i\n"
+            "        SiNo\n"
+            "            visto[v[i]] <- i\n"
+            "        FinSi\n"
+            "        i <- i + 1\n"
+            "    FinMientras\n"
+            '    Escribir pi, " ", pj\n'
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Son `n` pasos en promedio, a cambio de la memoria de la tabla. En la plataforma:\n"
+            "Entrevista «Two Sum con hashmap».\n"
+            "\n"
+            "**Práctica 1 · Dos sumas con tabla hash.** Seguir el algoritmo con diccionario.\n"
+            "\n"
+            "## Anagramas\n"
+            "\n"
+            "Dos palabras son **anagramas** si tienen las mismas letras con la misma frecuencia\n"
+            "(`roma` y `amor`). Ordenar las dos y compararlas cuesta `n log n`; contar las letras de\n"
+            "una con un diccionario y descontarlas con la otra cuesta `n`.\n"
+            "\n"
+            "```\n"
+            "Algoritmo SonAnagramas\n"
+            "    Leer a, b\n"
+            "    bien <- Longitud(a) = Longitud(b)\n"
+            "    cuenta <- Diccionario()\n"
+            "    Para i <- 0 Hasta Longitud(a) - 1 Hacer\n"
+            "        Si Contiene(cuenta, a[i]) Entonces\n"
+            "            cuenta[a[i]] <- cuenta[a[i]] + 1\n"
+            "        SiNo\n"
+            "            cuenta[a[i]] <- 1\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Para i <- 0 Hasta Longitud(b) - 1 Hacer\n"
+            "        Si Contiene(cuenta, b[i]) Y cuenta[b[i]] > 0 Entonces   // Y no mira la cuenta si la letra no está\n"
+            "            cuenta[b[i]] <- cuenta[b[i]] - 1\n"
+            "        SiNo\n"
+            "            bien <- Falso            // b tiene una letra de más\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir bien\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "En la plataforma: Entrevista «Detectar anagramas con Counter». Los repetidos se detectan\n"
+            "con un conjunto, como en la lección de tablas hash: Entrevista «Contains Duplicate con\n"
+            "set».\n"
+            "\n"
+            "**Práctica 2 · ¿Son anagramas?.** Contar letras con un diccionario.\n"
+            "\n"
+            "## Máxima suma de un tramo (Kadane)\n"
+            "\n"
+            "Problema: el tramo de elementos **seguidos** con mayor suma, cuando hay negativos.\n"
+            "Probar todos los tramos cuesta `n²` (o `n³` si se suman desde cero). La idea de Jay\n"
+            "Kadane es de programación dinámica: `actual` es la mejor suma de un tramo que **termina\n"
+            "en `i`**; o se alarga el tramo anterior o se empieza de nuevo en `i`, lo que sea mayor.\n"
+            "\n"
+            "```\n"
+            "Algoritmo MaximaSumaDeTramo\n"
+            "    Leer v                           // al menos un elemento\n"
+            "    actual <- v[0]                   // mejor suma de un tramo que termina en i\n"
+            "    mejor <- v[0]\n"
+            "    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n"
+            "        Si actual + v[i] > v[i] Entonces\n"
+            "            actual <- actual + v[i]  // conviene alargar el tramo\n"
+            "        SiNo\n"
+            "            actual <- v[i]           // conviene empezar de nuevo en i\n"
+            "        FinSi\n"
+            "        Si actual > mejor Entonces\n"
+            "            mejor <- actual\n"
+            "        FinSi\n"
+            "    FinPara\n"
+            "    Escribir mejor\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "El mejor tramo es `[4, -1, 2, 1]`, que suma 6. Una sola pasada. En la plataforma:\n"
+            "Entrevista «Kadane: máxima suma de subarreglo».\n"
+            "\n"
+            "**Práctica 3 · El mejor tramo.** Seguir el algoritmo de Kadane.\n"
+            "\n"
+            "**Práctica 4 · Todos negativos.** Probar un caso borde.\n"
+            "\n"
+            "## Producto de todos menos uno\n"
+            "\n"
+            "Problema: para cada posición, el producto de todos los **demás** elementos, **sin usar\n"
+            "la división** (que falla si hay ceros). La respuesta en `i` es el producto de los de su\n"
+            "izquierda por el de los de su derecha: dos pasadas, una en cada sentido.\n"
+            "\n"
+            "```\n"
+            "Algoritmo ProductoExceptoSiMismo\n"
+            "    Leer v\n"
+            "    n <- Longitud(v)\n"
+            "    r <- ArregloDe(n, 1)\n"
+            "    izq <- 1\n"
+            "    Para i <- 0 Hasta n - 1 Hacer\n"
+            "        r[i] <- izq                  // producto de todos los de la izquierda de i\n"
+            "        izq <- izq * v[i]\n"
+            "    FinPara\n"
+            "    der <- 1\n"
+            "    Para i <- n - 1 Hasta 0 Con Paso -1 Hacer\n"
+            "        r[i] <- r[i] * der           // por el producto de todos los de la derecha\n"
+            "        der <- der * v[i]\n"
+            "    FinPara\n"
+            "    Escribir r\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Dos pasadas de `n` pasos, sin arreglos extra aparte del resultado. En la plataforma:\n"
+            "Entrevista «Product of Array Except Self (sin división)».\n"
+            "\n"
+            "**Práctica 5 · Producto excepto sí mismo.** Aplicar los productos de izquierda y derecha.\n"
+            "\n"
+            "## El número que no tiene pareja (XOR)\n"
+            "\n"
+            "Problema: todos los números aparecen dos veces menos uno; encontrarlo sin memoria extra.\n"
+            "El **o exclusivo** bit a bit, `XOR`, compara dos números en binario y pone 1 donde los\n"
+            "bits son distintos: `6 XOR 3` es `110 XOR 011 = 101`, es decir, 5. Cumple:\n"
+            "\n"
+            "- `a XOR a = 0` y `a XOR 0 = a`;\n"
+            "- el orden no importa (es conmutativo y asociativo).\n"
+            "\n"
+            "Así, al combinar todos con `XOR`, cada pareja se anula y queda el que está solo.\n"
+            "\n"
+            "```\n"
+            "Algoritmo NumeroUnico\n"
+            "    Leer v                           // todos aparecen dos veces, menos uno\n"
+            "    x <- 0\n"
+            "    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n"
+            "        x <- x XOR v[i]              // los pares se anulan\n"
+            "    FinPara\n"
+            "    Escribir x\n"
+            "FinAlgoritmo\n"
+            "```\n"
+            "\n"
+            "Una pasada y una sola variable. En la plataforma: Entrevista «El número único con XOR».\n"
+            "\n"
+            "**Práctica 6 · El número único.** Usar XOR para anular parejas.\n"
+            "\n"
+            "## Dónde practicar en la plataforma\n"
+            "\n"
+            "Estos ejercicios ya existen en Python y van con las lecciones de esta ruta:\n"
+            "\n"
+            "| Idea | Lección | Para practicar |\n"
+            "|---|---|---|\n"
+            "| Búsqueda binaria | 19 | Entrevista «Búsqueda binaria» |\n"
+            "| Mezcla | 23 | Reto «Ordenar por mezcla (merge sort)»; Entrevista «Merge de dos listas ordenadas» |\n"
+            "| Fibonacci con memoria | 21 y 35 | Entrevista «Fibonacci con memoización» |\n"
+            "| Euclides | 1 y 21 | Entrevista «MCD con el algoritmo de Euclides» |\n"
+            "| Paréntesis balanceados | 26 | Entrevista «Paréntesis balanceados con pila» |\n"
+            "| Dos punteros | 33 | Entrevista «Invertir string in-place con dos punteros» |\n"
+            "| Escaleras | 35 | Entrevista «Climbing Stairs (DP iterativa)» |\n"
+            "| Cambio de monedas | 35 y 36 | Reto «El cambio con monedas de pesos» |\n"
+            "| Permutaciones y subconjuntos | 34 | Retos «Permutaciones sin repetir» y «Subconjuntos que suman un valor» |\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- **Método:** entender, fuerza bruta, mejorar con la estructura adecuada, probar.\n"
+            "- **Dos sumas:** tabla hash, `n` pasos. **Anagramas:** contar letras.\n"
+            "- **Kadane:** alargar o empezar de nuevo; una pasada.\n"
+            "- **Producto excepto sí mismo:** izquierda por derecha, sin dividir.\n"
+            "- **Número único:** `XOR` de todos.\n"
+            "\n"
+            "## En Python (opcional)\n"
+            "\n"
+            "En Python el `XOR` se escribe `^`:\n"
+            "\n"
+            "```python\n"
+            "from functools import reduce\n"
+            "from operator import xor\n"
+            "\n"
+            "def kadane(v):\n"
+            "    actual = mejor = v[0]\n"
+            "    for x in v[1:]:\n"
+            "        actual = max(actual + x, x)\n"
+            "        mejor = max(mejor, actual)\n"
+            "    return mejor\n"
+            "\n"
+            "print(kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]), reduce(xor, [4, 7, 2, 4, 2]))\n"
+            "```\n"
+            "\n"
+            "Escribe `6 7`.\n"
+        ),
+        difficulty="beginner",
+        category="algoritmos",
+        order=-1,
+        track="track-0",
+        estimated_duration=40,
+        prerequisites_titles=["Fundamentos · Algoritmos voraces"],
+        exercises=[
+            ExerciseTemplate(
+                title="Dos sumas con tabla hash",
+                description="Seguir el algoritmo con diccionario.",
+                instructions="Sigue `DosSumasConHash` con `v = [3, 8, 5, 1, 6]` y `objetivo = 11`. Escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": 'Algoritmo DosSumasConHash\n    Leer v, objetivo                 // v no necesita estar ordenado\n    visto <- Diccionario()           // valor -> posición donde apareció\n    pi <- -1\n    pj <- -1\n    i <- 0\n    Mientras i < Longitud(v) Y pi = -1 Hacer\n        falta <- objetivo - v[i]\n        Si Contiene(visto, falta) Entonces\n            pi <- visto[falta]       // su pareja ya pasó\n            pj <- i\n        SiNo\n            visto[v[i]] <- i\n        FinSi\n        i <- i + 1\n    FinMientras\n    Escribir pi, " ", pj\nFinAlgoritmo',
+                    "valores": {"v": [3, 8, 5, 1, 6], "objetivo": 11},
+                    "ayuda": "Cuando llega el 8, falta un 3, que ya está en la tabla.",
+                },
+                answer_key={"salida": "0 1"},
+            ),
+            ExerciseTemplate(
+                title="¿Son anagramas?",
+                description="Contar letras con un diccionario.",
+                instructions='Sigue `SonAnagramas` con `a = "listen"` y `b = "silent"`, y escribe lo que aparece en pantalla.',
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo SonAnagramas\n    Leer a, b\n    bien <- Longitud(a) = Longitud(b)\n    cuenta <- Diccionario()\n    Para i <- 0 Hasta Longitud(a) - 1 Hacer\n        Si Contiene(cuenta, a[i]) Entonces\n            cuenta[a[i]] <- cuenta[a[i]] + 1\n        SiNo\n            cuenta[a[i]] <- 1\n        FinSi\n    FinPara\n    Para i <- 0 Hasta Longitud(b) - 1 Hacer\n        Si Contiene(cuenta, b[i]) Y cuenta[b[i]] > 0 Entonces   // Y no mira la cuenta si la letra no está\n            cuenta[b[i]] <- cuenta[b[i]] - 1\n        SiNo\n            bien <- Falso            // b tiene una letra de más\n        FinSi\n    FinPara\n    Escribir bien\nFinAlgoritmo",
+                    "valores": {"a": "listen", "b": "silent"},
+                    "ayuda": "Cuenta cada letra de las dos palabras.",
+                },
+                answer_key={"salida": "Verdadero"},
+            ),
+            ExerciseTemplate(
+                title="El mejor tramo",
+                description="Seguir el algoritmo de Kadane.",
+                instructions="Sigue `MaximaSumaDeTramo` con `v = [5, -9, 6, -2, 3]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo MaximaSumaDeTramo\n    Leer v                           // al menos un elemento\n    actual <- v[0]                   // mejor suma de un tramo que termina en i\n    mejor <- v[0]\n    Para i <- 1 Hasta Longitud(v) - 1 Hacer\n        Si actual + v[i] > v[i] Entonces\n            actual <- actual + v[i]  // conviene alargar el tramo\n        SiNo\n            actual <- v[i]           // conviene empezar de nuevo en i\n        FinSi\n        Si actual > mejor Entonces\n            mejor <- actual\n        FinSi\n    FinPara\n    Escribir mejor\nFinAlgoritmo",
+                    "valores": {"v": [5, -9, 6, -2, 3]},
+                    "ayuda": "Después del -9 conviene empezar de nuevo.",
+                },
+                answer_key={"salida": "7"},
+            ),
+            ExerciseTemplate(
+                title="Todos negativos",
+                description="Probar un caso borde.",
+                instructions="¿Qué escribe `MaximaSumaDeTramo` con `v = [-8, -3, -6]`?",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="mcq",
+                spec={
+                    "pregunta": "¿Qué escribe?",
+                    "opciones": ["0", "-3", "-17", "-8"],
+                },
+                answer_key={
+                    "correcta": 1,
+                    "motivo": "Correcto: el tramo debe tener al menos un elemento, y el mejor es el -3 solo.",
+                    "pista": "¿Cuál es el tramo de un solo elemento con mayor suma?",
+                },
+            ),
+            ExerciseTemplate(
+                title="Producto excepto sí mismo",
+                description="Aplicar los productos de izquierda y derecha.",
+                instructions="Sigue `ProductoExceptoSiMismo` con `v = [2, 0, 5, 3]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo ProductoExceptoSiMismo\n    Leer v\n    n <- Longitud(v)\n    r <- ArregloDe(n, 1)\n    izq <- 1\n    Para i <- 0 Hasta n - 1 Hacer\n        r[i] <- izq                  // producto de todos los de la izquierda de i\n        izq <- izq * v[i]\n    FinPara\n    der <- 1\n    Para i <- n - 1 Hasta 0 Con Paso -1 Hacer\n        r[i] <- r[i] * der           // por el producto de todos los de la derecha\n        der <- der * v[i]\n    FinPara\n    Escribir r\nFinAlgoritmo",
+                    "valores": {"v": [2, 0, 5, 3]},
+                    "ayuda": "Todos los productos que incluyen el 0 valen 0.",
+                },
+                answer_key={"salida": "[0, 30, 0, 0]"},
+            ),
+            ExerciseTemplate(
+                title="El número único",
+                description="Usar XOR para anular parejas.",
+                instructions="Sigue `NumeroUnico` con `v = [9, 3, 5, 3, 9]` y escribe lo que aparece en pantalla.",
+                starter_code="",
+                difficulty="easy",
+                points=10,
+                exercise_type="predict_output",
+                spec={
+                    "pseudocodigo": "Algoritmo NumeroUnico\n    Leer v                           // todos aparecen dos veces, menos uno\n    x <- 0\n    Para i <- 0 Hasta Longitud(v) - 1 Hacer\n        x <- x XOR v[i]              // los pares se anulan\n    FinPara\n    Escribir x\nFinAlgoritmo",
+                    "valores": {"v": [9, 3, 5, 3, 9]},
+                    "ayuda": "Los 9 y los 3 se anulan.",
+                },
+                answer_key={"salida": "5"},
             ),
         ],
     ),

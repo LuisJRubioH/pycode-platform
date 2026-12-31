@@ -220,7 +220,7 @@ CodeEvaluation (tutor evaluador) ── CodeQualitySnapshot (logic+general+stati
 Dataset (CSV servido a Pyodide)
 ```
 
-Contenido actual: 58 lecciones (Track 0: 10 · Track 1: 10 · Track 2: 11 · Track 3: 11 · Track 4: 5 · Track 5: 6 · Track 6: 5), ~258 ejercicios (198 de código + 60 de Track 0), 7 capstones, 85 retos, 100 puzzles curados, 3 datasets.
+Contenido actual: 85 lecciones (Track 0: 37 · Track 1: 10 · Track 2: 11 · Track 3: 11 · Track 4: 5 · Track 5: 6 · Track 6: 5), 486 ejercicios (234 de código + 252 de Track 0), 7 capstones, 85 retos, 100 puzzles curados, 3 datasets.
 
 ### 4.1 El patrón multi-track (lo que se replica)
 
