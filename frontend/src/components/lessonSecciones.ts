@@ -78,6 +78,24 @@ export function partirEnSecciones(markdown: string): { intro: string; secciones:
 }
 
 /**
+ * Reparte las practicas entre las secciones. Compara por ancla, para que las
+ * tildes no importen; si la seccion no existe, la practica va con las sueltas.
+ */
+export function repartir<T extends { section_anchor?: string | null }>(
+  practicas: T[],
+  secciones: Seccion[],
+): { porSeccion: Map<string, T[]>; sueltos: T[] } {
+  const porSeccion = new Map<string, T[]>()
+  const sueltos: T[] = []
+  for (const p of practicas) {
+    const id = p.section_anchor ? slugSeccion(p.section_anchor) : ''
+    if (!secciones.some((s) => s.id === id)) sueltos.push(p)
+    else porSeccion.set(id, [...(porSeccion.get(id) ?? []), p])
+  }
+  return { porSeccion, sueltos }
+}
+
+/**
  * Id de la seccion que se esta leyendo, para marcarla en el indice. Sin
  * IntersectionObserver (jsdom, navegadores muy viejos) simplemente no marca.
  */

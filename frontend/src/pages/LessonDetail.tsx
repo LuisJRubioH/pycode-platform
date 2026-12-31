@@ -7,7 +7,7 @@ import { esDiagrama, textoDeDiagrama } from '../components/track0/diagrama'
 import type { ContextoRutas } from '../components/rutas/contexto'
 import { cursos } from '../components/rutas/datos'
 import { LessonIndex, LessonSections } from '../components/LessonContent'
-import { partirEnSecciones } from '../components/lessonSecciones'
+import { partirEnSecciones, repartir } from '../components/lessonSecciones'
 import { useIrAlAncla } from '../services/useIrAlAncla'
 import { conDesde, leerDesde } from '../services/volver'
 import { api } from '../services/api'
@@ -31,6 +31,8 @@ interface LessonExercise {
   // corrige el backend.
   exercise_type?: string
   spec?: Record<string, unknown> | null
+  /** Titulo de la seccion `##` donde se muestra; sin el, al final. */
+  section_anchor?: string | null
 }
 
 interface LessonDetailPayload {
@@ -144,6 +146,101 @@ const LessonDetail: React.FC = () => {
   const anterior = n > 0 ? enOrden[n - 1] : undefined
   const despues = n >= 0 ? enOrden[n + 1] : undefined
 
+  // Cada practica va bajo su seccion; las que no tienen, al final.
+  const { porSeccion, sueltos } = repartir(lesson.exercises, partes.secciones)
+
+  const tarjeta = (exercise: LessonExercise) => (
+  <div
+    key={exercise.id}
+    id={`ejercicio-${exercise.id}`}
+    className="scroll-mt-6 rounded-xl border border-linea p-4 bg-fondo">
+    <div className="flex items-center justify-between flex-wrap gap-2">
+      <h3 className="text-lg font-semibold text-texto flex items-center gap-2">
+        <BookOpen className="h-4 w-4 text-enlace" />
+        {exercise.title}
+      </h3>
+      <div className="flex items-center gap-2">
+        {exercise.completed && (
+          <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
+            <CheckCircle2 className="h-3 w-3" />
+            Hecho
+          </span>
+        )}
+        <span className="text-xs px-2 py-1 rounded-full bg-superficie-2 text-enlace">
+          {exercise.difficulty} · {exercise.points} pts
+        </span>
+      </div>
+    </div>
+
+    <p className="text-sm text-texto-suave mt-2">{exercise.description}</p>
+    {/* El enunciado es Markdown, como la leccion: antes salian los
+        backticks y los ** literales. */}
+    <Markdown className="prose prose-sm prose-slate max-w-none mt-2">
+      {exercise.instructions || ''}
+    </Markdown>
+
+    {exercise.hints?.length > 0 && (
+      <div className="mt-3 text-xs text-texto-suave break-words">
+        Pistas: <TextoConCodigo>{exercise.hints.join(' · ')}</TextoConCodigo>
+      </div>
+    )}
+
+    {exercise.exercise_type && exercise.exercise_type !== 'code' ? (
+      /* Track 0: el pseudocodigo no se ejecuta, asi que el
+         ejercicio se resuelve aqui y lo corrige el backend. */
+      <div>
+        <ExerciseRunner
+          exerciseId={exercise.id}
+          exerciseType={exercise.exercise_type}
+          spec={exercise.spec ?? null}
+          completed={exercise.completed}
+          onCompleted={() => {
+            void loadLesson({ silencioso: true })
+            panel?.refrescar()
+          }}
+        />
+        <Link
+          to={conDesde(
+            '/tutor',
+            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
+          )}
+          onClick={() => rememberForTutor(exercise)}
+          onAuxClick={() => rememberForTutor(exercise)}
+          className="btn-secondary mt-3"
+        >
+          Revisar con tutor
+          <ArrowRight className="h-4 w-4 ml-2" />
+        </Link>
+      </div>
+    ) : (
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Link
+          to={conDesde(`/editor?lesson=${lesson.id}&exercise=${exercise.id}`, desde)}
+          // Tambien con el clic de la rueda, que abre otra pestana.
+          onClick={() => rememberForTutor(exercise)}
+          onAuxClick={() => rememberForTutor(exercise)}
+          className={exercise.completed ? 'btn-secondary' : 'btn-primary'}
+        >
+          <Code2 className="h-4 w-4 mr-2" />
+          {exercise.completed ? 'Revisar' : 'Practicar en editor'}
+        </Link>
+        <Link
+          to={conDesde(
+            '/tutor',
+            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
+          )}
+          onClick={() => rememberForTutor(exercise)}
+          onAuxClick={() => rememberForTutor(exercise)}
+          className="btn-secondary"
+        >
+          Revisar con tutor
+          <ArrowRight className="h-4 w-4 ml-2" />
+        </Link>
+      </div>
+    )}
+  </div>
+  )
+
   return (
     <div className="space-y-8">
       <nav aria-label="Ubicación" className="text-sm text-texto-suave">
@@ -178,116 +275,36 @@ const LessonDetail: React.FC = () => {
         <LessonIndex
           entradas={[
             ...partes.secciones.map((s) => ({ id: s.id, titulo: s.titulo })),
-            ...(lesson.exercises.length > 0 ? [{ id: 'ejercicios', titulo: 'Ejercicios' }] : []),
+            ...(sueltos.length > 0 ? [{ id: 'ejercicios', titulo: 'Ejercicios' }] : []),
           ]}
         />
         </div>
         <div className="space-y-8 min-w-0">
           <div className="card p-6 sm:p-8">
-            <LessonSections leccionId={lesson.id} intro={partes.intro} secciones={partes.secciones} />
+            <LessonSections
+              leccionId={lesson.id}
+              intro={partes.intro}
+              secciones={partes.secciones}
+              alFinal={(id) => {
+                const suyos = porSeccion.get(id)
+                return suyos && <div className="my-6 space-y-4">{suyos.map(tarjeta)}</div>
+              }}
+            />
           </div>
 
-          <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
-            <h2 className="text-xl font-semibold text-texto">Ejercicios de esta lección</h2>
+          {(sueltos.length > 0 || lesson.exercises.length === 0) && (
+            <div id="ejercicios" className="card p-6 space-y-4 scroll-mt-6">
+              <h2 className="text-xl font-semibold text-texto">Ejercicios de esta lección</h2>
 
-            {lesson.exercises.length === 0 ? (
-              <p className="text-sm text-texto-suave">No hay ejercicios asociados todavía.</p>
-            ) : (
-              <div className="space-y-4">
-                {lesson.exercises.map((exercise) => (
-                  <div
-                    key={exercise.id}
-                    id={`ejercicio-${exercise.id}`}
-                    className="scroll-mt-6 rounded-xl border border-linea p-4 bg-fondo">
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <h3 className="text-lg font-semibold text-texto flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-enlace" />
-                        {exercise.title}
-                      </h3>
-                      <div className="flex items-center gap-2">
-                        {exercise.completed && (
-                          <span className="text-[10px] uppercase tracking-wide text-exito bg-exito-fondo rounded px-1.5 py-0.5 font-semibold inline-flex items-center gap-1">
-                            <CheckCircle2 className="h-3 w-3" />
-                            Hecho
-                          </span>
-                        )}
-                        <span className="text-xs px-2 py-1 rounded-full bg-superficie-2 text-enlace">
-                          {exercise.difficulty} · {exercise.points} pts
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-texto-suave mt-2">{exercise.description}</p>
-                    {/* El enunciado es Markdown, como la leccion: antes salian los
-                        backticks y los ** literales. */}
-                    <Markdown className="prose prose-sm prose-slate max-w-none mt-2">
-                      {exercise.instructions || ''}
-                    </Markdown>
-
-                    {exercise.hints?.length > 0 && (
-                      <div className="mt-3 text-xs text-texto-suave break-words">
-                        Pistas: <TextoConCodigo>{exercise.hints.join(' · ')}</TextoConCodigo>
-                      </div>
-                    )}
-
-                    {exercise.exercise_type && exercise.exercise_type !== 'code' ? (
-                      /* Track 0: el pseudocodigo no se ejecuta, asi que el
-                         ejercicio se resuelve aqui y lo corrige el backend. */
-                      <div>
-                        <ExerciseRunner
-                          exerciseId={exercise.id}
-                          exerciseType={exercise.exercise_type}
-                          spec={exercise.spec ?? null}
-                          completed={exercise.completed}
-                          onCompleted={() => {
-                            void loadLesson({ silencioso: true })
-                            panel?.refrescar()
-                          }}
-                        />
-                        <Link
-                          to={conDesde(
-                            '/tutor',
-                            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
-                          )}
-                          onClick={() => rememberForTutor(exercise)}
-                          onAuxClick={() => rememberForTutor(exercise)}
-                          className="btn-secondary mt-3"
-                        >
-                          Revisar con tutor
-                          <ArrowRight className="h-4 w-4 ml-2" />
-                        </Link>
-                      </div>
-                    ) : (
-                      <div className="mt-4 flex flex-wrap gap-3">
-                        <Link
-                          to={conDesde(`/editor?lesson=${lesson.id}&exercise=${exercise.id}`, desde)}
-                          // Tambien con el clic de la rueda, que abre otra pestana.
-                          onClick={() => rememberForTutor(exercise)}
-                          onAuxClick={() => rememberForTutor(exercise)}
-                          className={exercise.completed ? 'btn-secondary' : 'btn-primary'}
-                        >
-                          <Code2 className="h-4 w-4 mr-2" />
-                          {exercise.completed ? 'Revisar' : 'Practicar en editor'}
-                        </Link>
-                        <Link
-                          to={conDesde(
-                            '/tutor',
-                            `${conDesde(`/lessons/${lesson.id}`, desde)}#ejercicio-${exercise.id}`
-                          )}
-                          onClick={() => rememberForTutor(exercise)}
-                          onAuxClick={() => rememberForTutor(exercise)}
-                          className="btn-secondary"
-                        >
-                          Revisar con tutor
-                          <ArrowRight className="h-4 w-4 ml-2" />
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+              {lesson.exercises.length === 0 ? (
+                <p className="text-sm text-texto-suave">No hay ejercicios asociados todavía.</p>
+              ) : (
+                <div className="space-y-4">
+                  {sueltos.map(tarjeta)}
+                </div>
+              )}
+            </div>
+          )}
 
           {(anterior || despues) && (
             <nav aria-label="Otras lecciones" className="flex justify-between gap-3">

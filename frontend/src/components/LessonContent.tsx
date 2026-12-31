@@ -58,7 +58,9 @@ export const LessonSections: React.FC<{
   leccionId: number
   intro: string
   secciones: Seccion[]
-}> = ({ leccionId, intro, secciones }) => {
+  /** Lo que va al final de cada seccion: sus practicas. */
+  alFinal?: (id: string) => React.ReactNode
+}> = ({ leccionId, intro, secciones, alFinal }) => {
   // Cuantos ejemplos van antes de cada parte.
   const bases: number[] = []
   secciones.reduce((total, s) => {
@@ -93,6 +95,7 @@ export const LessonSections: React.FC<{
             <ConEjemplos leccionId={leccionId} base={bases[i]} texto={s.cuerpo}>
               <Markdown className="prose prose-slate">{s.cuerpo}</Markdown>
             </ConEjemplos>
+            {alFinal?.(s.id)}
           </section>
         ))}
       </div>

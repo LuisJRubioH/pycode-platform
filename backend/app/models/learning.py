@@ -72,6 +72,8 @@ class Exercise(Base):
     # La respuesta correcta. NUNCA sale de la API (mismo guard rail que
     # `hidden_tests` y `reference_solution`, con su test de no-leak).
     answer_key = Column(JSON, default=dict)
+    # Titulo de la seccion `##` en la que se muestra. Nulo = al final.
+    section_anchor = Column(String(200), nullable=True)
     points = Column(Integer, default=10)
     difficulty = Column(String(50), default="easy")  # easy, medium, hard
     order = Column(Integer, default=0)
