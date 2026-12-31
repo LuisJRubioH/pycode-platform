@@ -89,6 +89,7 @@ def test_cada_track_esta_en_una_ruta():
         "analisis-datos",
         "data-science",
         "ingenieria-ia",
+        "estadistica",
     ]
     assert ruta_de_track("track-4").slug == "data-science"
     assert ruta_de_track("track-99") is None
@@ -376,7 +377,7 @@ async def test_exige_autenticacion(client):
 def test_los_titulos_visibles_llevan_tildes():
     assert TRACK_TITLES["track-2"] == "Track 2 · Python para ciencia de datos"
     assert TRACK_TITLES["track-3"] == "Track 3 · ML Clásico"
-    logica, python, analisis, _, ia = RUTAS
+    logica, python, analisis, _, ia, estadistica = RUTAS
     assert logica.titulo == "Lógica de programación y algoritmos"
     assert "Pseudocódigo" in logica.descripcion
     assert "pseudocódigo" not in python.descripcion
@@ -384,3 +385,4 @@ def test_los_titulos_visibles_llevan_tildes():
     assert "análisis exploratorio (EDA) y estadística" in analisis.descripcion
     assert ia.titulo == "Ingeniería de IA"
     assert "cómo llevarlos a producción" in ia.descripcion
+    assert estadistica.titulo == "Estadística con Python"

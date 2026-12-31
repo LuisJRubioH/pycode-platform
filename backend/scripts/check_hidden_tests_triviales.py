@@ -15,11 +15,15 @@ ejercicio por hecho (y suma sus puntos) con el codigo vacio. Paso a paso:
 4. Hace lo mismo con los capstones (`capstone_seed.py`), imitando a
    `runCapstoneTests`: los archivos starter en el directorio del test, y el
    test tal cual, sin envolver.
+   En los tracks de `TRACKS_CON_CODIGO_POR_CORREGIR` el starter es una funcion
+   con un error: ahi basta con que falle algun test de cada practica.
 5. Si algo falla, lo lista y sale con codigo 1.
 
 Es una **cota inferior**: CPython no es Pyodide (versiones de numpy/pandas
 distintas, sin paquetes que Pyodide carga solo), y un test que aqui falla por un
-import que falta cuenta como no trivial aunque en el navegador pasara.
+import que falta cuenta como no trivial aunque en el navegador pasara. Por lo
+mismo, con la solucion de un reto no se comprueban los tests que usan scipy si
+no esta instalado.
 
 Uso:
     cd backend && python scripts/check_hidden_tests_triviales.py
@@ -31,6 +35,7 @@ from __future__ import annotations
 import ast
 import asyncio
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -140,9 +145,16 @@ def _aprueba(starter: str, test: str, archivos: dict[str, str] | None = None) ->
                 pass
 
 
+def _tiene_sus_librerias(codigo: str) -> bool:
+    """scipy viene con Pyodide pero no se instala en el servidor. Un test que lo
+    use no se puede comprobar aqui con la solucion: queda sin veredicto."""
+    return "scipy" not in codigo or importlib.util.find_spec("scipy") is not None
+
+
 def _casos_retos():
     """(problema, nivel, starter, solucion, tests) de cada reto."""
     from app.services.curated_retos import CURATED_RETOS
+    from app.services.estadistica_retos import ESTADISTICA_RETOS
     from app.services.generated_bank import CHALLENGE_TEMPLATES, NIVELES
     from app.services.logica_retos import LOGICA_RETOS
     from app.services.retos_validacion import TESTS_CURADOS, VALIDACION_GENERADOS
@@ -165,7 +177,7 @@ def _casos_retos():
             reto.reference_solution,
             TESTS_CURADOS[reto.slug_suffix],
         )
-    for reto in LOGICA_RETOS:
+    for reto in [*LOGICA_RETOS, *ESTADISTICA_RETOS]:
         yield (
             reto["title"],
             reto["difficulty"],
@@ -173,6 +185,27 @@ def _casos_retos():
             reto["reference_solution"],
             reto["hidden_tests"],
         )
+
+
+#: Tracks cuyas practicas entregan una funcion con un error para corregir: ahi
+#: es normal que alguna comprobacion pase desde el principio, pero no todas.
+TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7"}
+
+
+def _marcar_triviales(resultados: list[dict]) -> None:
+    """Pone `trivial` en cada test: aprueba con el starter y eso es un problema."""
+    con_fallo = {
+        (r["leccion"], r["ejercicio"])
+        for r in resultados
+        if not r["aprueba_con_starter"]
+    }
+    for r in resultados:
+        por_corregir = (
+            r["track"] in TRACKS_CON_CODIGO_POR_CORREGIR
+            and not r["leccion"].startswith("capstone ")
+            and (r["leccion"], r["ejercicio"]) in con_fallo
+        )
+        r["trivial"] = r["aprueba_con_starter"] and not por_corregir
 
 
 def barrer() -> list[dict]:
@@ -207,7 +240,11 @@ def barrer() -> list[dict]:
                     "ejercicio": nivel,
                     "test": test["name"],
                     "aprueba_con_starter": _aprueba(starter, test["code"]),
-                    "aprueba_con_solucion": _aprueba(solucion, test["code"]),
+                    "aprueba_con_solucion": (
+                        _aprueba(solucion, test["code"])
+                        if _tiene_sus_librerias(test["code"])
+                        else None
+                    ),
                 }
             )
     # Capstones: sin solucion de referencia guardada, solo la mitad negativa.
@@ -226,12 +263,13 @@ def barrer() -> list[dict]:
                     "aprueba_con_solucion": None,
                 }
             )
+    _marcar_triviales(resultados)
     return resultados
 
 
 def main() -> int:
     resultados = barrer()
-    triviales = [r for r in resultados if r["aprueba_con_starter"]]
+    triviales = [r for r in resultados if r["trivial"]]
     rotos = [r for r in resultados if r["aprueba_con_solucion"] is False]
     fallo = bool(triviales or rotos)
 

@@ -37,6 +37,7 @@ from app.services.capstone_seed import seed_capstones_if_empty
 from app.services.dataset_seed import seed_datasets_if_empty
 from app.services.challenge_importer import import_external_challenges
 from app.services.curated_retos import seed_curated_retos
+from app.services.estadistica_retos import seed_estadistica_retos
 from app.services.generated_bank import (
     seed_generated_challenges,
     seed_generated_puzzles,
@@ -68,6 +69,7 @@ async def lifespan(app: FastAPI):
         await import_external_challenges(session)
         await seed_generated_challenges(session)
         await seed_curated_retos(session)
+        await seed_estadistica_retos(session)
         await seed_logica_retos(session)
         await seed_lessons_with_exercises(session)
         await seed_capstones_if_empty(session)

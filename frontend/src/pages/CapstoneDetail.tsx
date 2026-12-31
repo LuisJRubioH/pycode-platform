@@ -78,6 +78,7 @@ const TRACK_LABEL: Record<string, string> = {
   'track-4': 'Track 4 · Deep Learning',
   'track-5': 'Track 5 · AI Engineering',
   'track-6': 'Track 6 · MLOps',
+  'track-7': 'Estadística 1 · Estadística descriptiva con Python',
 }
 
 /** Los archivos del proyecto con lo que el alumno ya escribio encima. */
@@ -463,22 +464,24 @@ const CapstoneDetail: React.FC = () => {
                     )}
                   </span>
                   <div className="flex gap-2">
-                    <button
-                      onClick={() => toggleEdit(file.path)}
-                      className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
-                    >
-                      {editing ? (
-                        <>
-                          <Eye className="inline h-3 w-3 mr-1" />
-                          Ver
-                        </>
-                      ) : (
-                        <>
-                          <Edit3 className="inline h-3 w-3 mr-1" />
-                          Editar
-                        </>
-                      )}
-                    </button>
+                    {file.editable && (
+                      <button
+                        onClick={() => toggleEdit(file.path)}
+                        className="text-xs px-2 py-1 rounded border border-borde-control hover:bg-superficie"
+                      >
+                        {editing ? (
+                          <>
+                            <Eye className="inline h-3 w-3 mr-1" />
+                            Ver
+                          </>
+                        ) : (
+                          <>
+                            <Edit3 className="inline h-3 w-3 mr-1" />
+                            Editar
+                          </>
+                        )}
+                      </button>
+                    )}
                     {isDirty && (
                       <button
                         onClick={() => resetFile(file.path)}

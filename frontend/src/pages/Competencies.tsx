@@ -43,6 +43,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   visualizacion: 'Visualización',
   eda: 'EDA',
   estadistica: 'Estadística',
+  'estadistica-descriptiva': 'Estadística descriptiva',
   'ml-fundamentos': 'ML Fundamentos',
   'ml-evaluacion': 'ML Evaluación',
   'ml-features': 'ML Features',
@@ -81,6 +82,7 @@ const CATEGORY_TO_TRACK: Record<string, string> = {
   'dl-fundamentos': 'track-4',
   'ai-fundamentos': 'track-5',
   mlops: 'track-6',
+  'estadistica-descriptiva': 'track-7',
 }
 
 const TRACK_INFO: Record<string, { title: string; subtitle: string }> = {
@@ -112,9 +114,13 @@ const TRACK_INFO: Record<string, { title: string; subtitle: string }> = {
     title: 'Track 6 · MLOps',
     subtitle: 'Llevar modelos a producción: reproducibilidad, seguimiento, servicio y monitoreo.',
   },
+  'track-7': {
+    title: 'Estadística 1 · Estadística descriptiva con Python',
+    subtitle: 'Resumir y graficar datos: frecuencias, tendencia central, variabilidad, asociación y calidad de los datos.',
+  },
 }
 
-const TRACK_ORDER = ['track-0', 'track-1', 'track-2', 'track-3', 'track-4', 'track-5', 'track-6']
+const TRACK_ORDER = ['track-0', 'track-1', 'track-2', 'track-3', 'track-4', 'track-5', 'track-6', 'track-7']
 
 const trackOf = (category: string) => CATEGORY_TO_TRACK[category] || 'track-1'
 

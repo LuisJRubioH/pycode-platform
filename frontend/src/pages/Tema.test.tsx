@@ -67,10 +67,10 @@ describe('portada', () => {
     expect(within(menu).getByRole('link', { name: 'Entrar' })).toBeInTheDocument()
   })
 
-  it('muestra las 5 rutas', () => {
+  it('muestra las 6 rutas', () => {
     pintar(<Home />)
     const tabla = screen.getByRole('table', { name: 'Rutas de estudio' })
-    expect(within(tabla).getAllByRole('row')).toHaveLength(6)
+    expect(within(tabla).getAllByRole('row')).toHaveLength(7)
     expect(tabla).toHaveTextContent('Lógica de programación y algoritmos')
     expect(tabla).toHaveTextContent('Ingeniería de IA')
   })
