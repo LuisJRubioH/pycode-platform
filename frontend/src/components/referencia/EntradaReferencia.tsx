@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
 import Markdown from '../Markdown'
+import EjercicioReferencia from './EjercicioReferencia'
 import Texto from './Texto'
 import { idEjemplo, urlEditor } from '../../services/ejemplos'
 import { conDesde } from '../../services/volver'
@@ -129,7 +130,14 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
         )}
       </dl>
 
-      {entrada.tipo === 'ejercicio' ? (
+      {entrada.ejercicio ? (
+        <EjercicioReferencia
+          key={entrada.slug}
+          tema={tema.tema.slug}
+          slug={entrada.slug}
+          {...entrada.ejercicio}
+        />
+      ) : entrada.tipo === 'ejercicio' ? (
         <>
           <Link
             to={conDesde('/editor', rutaEntrada(tema.tema.slug, entrada.slug))}

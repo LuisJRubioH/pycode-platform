@@ -17,4 +17,9 @@ class GrupoIndice(BaseModel):
 class TemaIndice(BaseModel):
     tema: str
     titulo: str
+    bloque: str
     grupos: list[GrupoIndice]
+
+
+class SolucionEjercicio(BaseModel):
+    solucion: str

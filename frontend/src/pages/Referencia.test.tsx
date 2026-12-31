@@ -5,9 +5,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import App from '../App'
 
-const { getMock } = vi.hoisted(() => ({ getMock: vi.fn() }))
+const { getMock, runTests } = vi.hoisted(() => ({ getMock: vi.fn(), runTests: vi.fn() }))
 vi.mock('../services/api', () => ({
   api: { get: getMock, post: vi.fn(), put: vi.fn(), delete: vi.fn() },
+}))
+vi.mock('../sandbox', async (original) => ({
+  ...(await original<typeof import('../sandbox')>()),
+  getSandbox: () => ({ runTests }),
+}))
+vi.mock('../components/cuaderno/EditorCelda', () => ({
+  default: ({ valor, etiqueta, onCambio }: { valor: string; etiqueta: string; onCambio: (v: string) => void }) => (
+    <textarea aria-label={etiqueta} value={valor} onChange={(e) => onCambio(e.target.value)} />
+  ),
 }))
 // Monaco no corre en jsdom: basta saber que el codigo llego al editor.
 vi.mock('./CodeEditor', () => ({
@@ -40,6 +49,7 @@ const INDICE = [
   {
     tema: 'diccionarios',
     titulo: 'Diccionarios (dict)',
+    bloque: 'Python',
     grupos: [
       {
         titulo: 'Métodos',
@@ -126,6 +136,108 @@ describe('Referencia', () => {
       'href',
       '/editor?desde=%2Freferencia%2Fdiccionarios%2Fejercicio-contar'
     )
+  })
+
+  describe('ejercicio con comprobación', () => {
+    const ejercicio = {
+      ...entrada('ejercicio-doble', 'Ejercicio: el doble'),
+      tipo: 'ejercicio',
+      ejemplos: [],
+      ejercicio: { inicial: 'def doble(x):\n    pass\n', tests: 'assert doble(2) == 4\n' },
+    }
+    const NUMPY = {
+      tema: { slug: 'numpy', titulo: 'NumPy', resumen: '' },
+      entradas: [ejercicio],
+    }
+    const indice = [
+      ...INDICE,
+      {
+        tema: 'numpy',
+        titulo: 'NumPy',
+        bloque: 'Python para ciencia de datos',
+        grupos: [{ titulo: 'Lo básico', entradas: [ejercicio] }],
+      },
+    ]
+
+    beforeEach(() => {
+      runTests.mockReset()
+      getMock.mockImplementation(async (url: string) => ({
+        ok: true,
+        json: async () =>
+          url === '/referencia'
+            ? indice
+            : url.endsWith('/solucion')
+              ? { solucion: 'def doble(x):\n    return 2 * x\n' }
+              : NUMPY,
+      }))
+    })
+
+    it('separa los temas en dos bloques', async () => {
+      abrir('/referencia')
+
+      const datos = await screen.findByRole('list', { name: 'Python para ciencia de datos' })
+      expect(within(datos).getByRole('button', { name: 'NumPy' })).toBeInTheDocument()
+      const python = screen.getByRole('list', { name: 'Python' })
+      expect(within(python).queryByRole('button', { name: 'NumPy' })).not.toBeInTheDocument()
+    })
+
+    it('dice que falta y, con el codigo corregido, que es correcto', async () => {
+      const user = userEvent.setup()
+      runTests.mockResolvedValueOnce({
+        verdicts: [
+          {
+            passed: false,
+            errorMessage:
+              'Traceback (most recent call last):\n  File "<exec>", line 9\nAssertionError: No se cumple: doble(2) == 4',
+          },
+        ],
+      })
+      runTests.mockResolvedValueOnce({ verdicts: [{ passed: true }] })
+      abrir('/referencia/numpy/ejercicio-doble')
+
+      await user.click(await screen.findByRole('button', { name: 'Comprobar' }))
+      expect(await screen.findByText('No se cumple: doble(2) == 4')).toBeInTheDocument()
+      expect(screen.queryByText(/Traceback/)).not.toBeInTheDocument()
+
+      const editor = screen.getByRole('textbox', { name: 'Código del ejercicio' })
+      await user.clear(editor)
+      expect(screen.queryByText('Todavía no')).not.toBeInTheDocument()
+      await user.type(editor, 'doble = lambda x: 2 * x')
+      await user.click(screen.getByRole('button', { name: 'Comprobar' }))
+
+      expect(await screen.findByText('Correcto')).toBeInTheDocument()
+      expect(runTests.mock.calls[1][0]).toBe('doble = lambda x: 2 * x')
+      expect(runTests.mock.calls[1][1][0].code).toContain('assert doble(2) == 4')
+    })
+
+    it('un error del codigo se ve completo, y una ejecucion cortada tambien avisa', async () => {
+      const user = userEvent.setup()
+      runTests.mockResolvedValueOnce({
+        verdicts: [{ passed: false, errorMessage: 'File "<exec>", line 5\nNameError: y' }],
+      })
+      runTests.mockRejectedValueOnce(new Error('Se detuvo por tiempo'))
+      abrir('/referencia/numpy/ejercicio-doble')
+
+      await user.click(await screen.findByRole('button', { name: 'Comprobar' }))
+      expect(await screen.findByText(/Tu código, line 3 NameError: y/)).toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: 'Comprobar' }))
+      expect(await screen.findByText('Se detuvo por tiempo')).toBeInTheDocument()
+    })
+
+    it('pide la solucion solo al pulsar el boton', async () => {
+      const user = userEvent.setup()
+      abrir('/referencia/numpy/ejercicio-doble')
+      const boton = await screen.findByRole('button', { name: 'Ver solución' })
+      const pedidas = () => getMock.mock.calls.filter(([url]) => url.endsWith('/solucion'))
+      expect(pedidas()).toHaveLength(0)
+
+      await user.click(boton)
+
+      expect(await screen.findByRole('region', { name: 'Solución' })).toHaveTextContent(
+        'return 2 * x'
+      )
+      expect(pedidas()).toEqual([['/referencia/numpy/ejercicio-doble/solucion']])
+    })
   })
 
   it('busca "setdefault" y abre el resultado', async () => {

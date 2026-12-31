@@ -1,0 +1,1877 @@
+{
+ "tema": {
+  "slug": "numpy",
+  "titulo": "NumPy",
+  "resumen": "NumPy trae el `ndarray`: un arreglo de **n dimensiones** con elementos de **un solo tipo**, guardados uno junto a otro en memoria. Eso permite operar con todo el arreglo a la vez, sin bucles de Python (*vectorizar*), y es la base de pandas, matplotlib y scikit-learn. Se importa siempre como `import numpy as np`."
+ },
+ "paquetes": [
+  "numpy"
+ ],
+ "cobertura": {
+  "cholesky": "cholesky",
+  "cond": "cond",
+  "det": "det",
+  "eig": "eig",
+  "eigh": "eigh",
+  "eigvals": "eigvals",
+  "eigvalsh": "eigvalsh",
+  "inv": "inv",
+  "lstsq": "lstsq",
+  "matrix_power": "matrix_power",
+  "matrix_rank": "matrix_rank",
+  "multi_dot": "multi_dot",
+  "norm": "norm",
+  "pinv": "pinv",
+  "qr": "qr",
+  "slogdet": "slogdet",
+  "solve": "solve",
+  "svd": "svd",
+  "tensorinv": "tensorinv",
+  "tensorsolve": "tensorsolve",
+  "LinAlgError": "LinAlgError"
+ },
+ "grupos": [
+  {
+   "titulo": "Lo básico",
+   "entradas": [
+    "ndarray",
+    "crear",
+    "atributos",
+    "dtype"
+   ],
+   "ejercicio": {
+    "titulo": "Tabla de multiplicar como arreglo",
+    "enunciado": "Escribe `tabla(n)` que devuelva un arreglo de enteros de forma `(n, n)` cuya fila i y columna j valga `(i + 1) * (j + 1)`. Sin bucles: usa `np.arange` y broadcasting.",
+    "inicial": "import numpy as np\n\ndef tabla(n):\n    pass\n",
+    "solucion": "import numpy as np\n\ndef tabla(n):\n    k = np.arange(1, n + 1)\n    return k[:, None] * k\n",
+    "tests": "assert tabla(3).shape == (3, 3)\nassert tabla(3).tolist() == [[1, 2, 3], [2, 4, 6], [3, 6, 9]]\nassert tabla(1).tolist() == [[1]]\n"
+   }
+  },
+  {
+   "titulo": "Índices y selección",
+   "entradas": [
+    "indices",
+    "vistas",
+    "booleano",
+    "fancy",
+    "where"
+   ],
+   "ejercicio": {
+    "titulo": "Aprobados y nota máxima",
+    "enunciado": "Escribe `resumen(notas)` que reciba un arreglo de notas y devuelva una tupla `(aprobados, mejor)`: cuántas son mayores o iguales a 3.0 y la nota más alta entre las aprobadas (o `None` si no hay).",
+    "inicial": "import numpy as np\n\ndef resumen(notas):\n    pass\n",
+    "solucion": "import numpy as np\n\ndef resumen(notas):\n    notas = np.asarray(notas, dtype=float)\n    ok = notas[notas >= 3.0]\n    return int(ok.size), (float(ok.max()) if ok.size else None)\n",
+    "tests": "assert resumen(np.array([2.5, 3.0, 4.6, 1.0])) == (2, 4.6)\nassert resumen(np.array([1.0, 2.9])) == (0, None)\n"
+   }
+  },
+  {
+   "titulo": "Forma: cambiar, unir y partir",
+   "entradas": [
+    "reshape",
+    "ejes",
+    "unir",
+    "partir"
+   ],
+   "ejercicio": {
+    "titulo": "Agregar una columna de unos",
+    "enunciado": "Escribe `con_intercepto(X)` que reciba una matriz `(n, d)` y devuelva otra `(n, d + 1)` con una columna de unos **al inicio** (como se hace antes de una regresión).",
+    "inicial": "import numpy as np\n\ndef con_intercepto(X):\n    return X\n",
+    "solucion": "import numpy as np\n\ndef con_intercepto(X):\n    X = np.asarray(X, dtype=float)\n    return np.column_stack([np.ones(len(X)), X])\n",
+    "tests": "r = con_intercepto(np.array([[2.0, 3.0], [4.0, 5.0]]))\nassert r.shape == (2, 3)\nassert r.tolist() == [[1.0, 2.0, 3.0], [1.0, 4.0, 5.0]]\n"
+   }
+  },
+  {
+   "titulo": "Operaciones y broadcasting",
+   "entradas": [
+    "operaciones",
+    "ufuncs",
+    "clip",
+    "comparar",
+    "broadcasting"
+   ],
+   "ejercicio": {
+    "titulo": "Escalar al rango 0–1",
+    "enunciado": "Escribe `min_max(X)` que lleve cada **columna** de `X` al rango [0, 1]: `(x - min) / (max - min)` por columna. Si una columna es constante, déjala en 0.",
+    "inicial": "import numpy as np\n\ndef min_max(X):\n    pass\n",
+    "solucion": "import numpy as np\n\ndef min_max(X):\n    X = np.asarray(X, dtype=float)\n    lo, hi = X.min(axis=0), X.max(axis=0)\n    rango = np.where(hi > lo, hi - lo, 1.0)\n    return (X - lo) / rango\n",
+    "tests": "r = min_max(np.array([[1.0, 5.0], [3.0, 5.0], [5.0, 5.0]]))\nassert np.allclose(r[:, 0], [0.0, 0.5, 1.0])\nassert np.allclose(r[:, 1], 0.0)\n"
+   }
+  },
+  {
+   "titulo": "Reducciones y estadística",
+   "entradas": [
+    "reducciones",
+    "estadisticas",
+    "acumulados",
+    "unique",
+    "corrcoef"
+   ],
+   "ejercicio": {
+    "titulo": "Media por fila sin los faltantes",
+    "enunciado": "Escribe `promedios(m)` que devuelva el promedio de cada **fila** de `m` ignorando los `nan`.",
+    "inicial": "import numpy as np\n\ndef promedios(m):\n    return m.mean(axis=1)\n",
+    "solucion": "import numpy as np\n\ndef promedios(m):\n    return np.nanmean(m, axis=1)\n",
+    "tests": "m = np.array([[1.0, np.nan, 3.0], [4.0, 4.0, np.nan]])\nassert np.allclose(promedios(m), [2.0, 4.0])\n"
+   }
+  },
+  {
+   "titulo": "Ordenar, buscar y conjuntos",
+   "entradas": [
+    "sort",
+    "argsort",
+    "searchsorted",
+    "conjuntos"
+   ],
+   "ejercicio": {
+    "titulo": "Los k productos más vendidos",
+    "enunciado": "Escribe `top_k(nombres, ventas, k)` que devuelva una lista con los nombres de los `k` productos de más ventas, de mayor a menor.",
+    "inicial": "import numpy as np\n\ndef top_k(nombres, ventas, k):\n    return list(nombres[:k])\n",
+    "solucion": "import numpy as np\n\ndef top_k(nombres, ventas, k):\n    orden = np.argsort(np.asarray(ventas))[::-1][:k]\n    return [str(n) for n in np.asarray(nombres)[orden]]\n",
+    "tests": "n = np.array(['pan', 'café', 'té', 'leche'])\nv = np.array([30, 80, 10, 55])\nassert top_k(n, v, 2) == ['café', 'leche']\nassert top_k(n, v, 1) == ['café']\n"
+   }
+  },
+  {
+   "titulo": "Números aleatorios",
+   "entradas": [
+    "aleatorio"
+   ],
+   "ejercicio": {
+    "titulo": "Simular lanzamientos de un dado",
+    "enunciado": "Escribe `frecuencias(n, semilla)` que lance un dado `n` veces con `np.random.default_rng(semilla)` y devuelva un arreglo de 6 elementos con la proporción de cada cara (de 1 a 6).",
+    "inicial": "import numpy as np\n\ndef frecuencias(n, semilla):\n    return np.zeros(6)\n",
+    "solucion": "import numpy as np\n\ndef frecuencias(n, semilla):\n    rng = np.random.default_rng(semilla)\n    caras = rng.integers(1, 7, size=n)\n    return np.bincount(caras.astype(np.intp), minlength=7)[1:] / n\n",
+    "tests": "f = frecuencias(60_000, 0)\nassert f.shape == (6,) and np.isclose(f.sum(), 1.0)\nassert np.all(np.abs(f - 1 / 6) < 0.01)\nassert np.array_equal(frecuencias(100, 5), frecuencias(100, 5))\n"
+   }
+  },
+  {
+   "titulo": "Álgebra lineal · productos",
+   "entradas": [
+    "matmul",
+    "dot",
+    "outer",
+    "multi_dot",
+    "matrix_power",
+    "tensordot",
+    "trace"
+   ],
+   "ejercicio": {
+    "titulo": "Matriz de Gram",
+    "enunciado": "Escribe `gram(X)` que devuelva la matriz `XᵀX` (la de productos punto entre columnas) usando `@`.",
+    "inicial": "import numpy as np\n\ndef gram(X):\n    return X * X\n",
+    "solucion": "import numpy as np\n\ndef gram(X):\n    X = np.asarray(X, dtype=float)\n    return X.T @ X\n",
+    "tests": "X = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])\nG = gram(X)\nassert G.shape == (2, 2)\nassert np.allclose(G, [[35.0, 44.0], [44.0, 56.0]])\nassert np.allclose(G, G.T)\n"
+   }
+  },
+  {
+   "titulo": "Álgebra lineal · números de una matriz",
+   "entradas": [
+    "det",
+    "slogdet",
+    "matrix_rank",
+    "norm",
+    "cond"
+   ],
+   "ejercicio": {
+    "titulo": "¿Tiene inversa?",
+    "enunciado": "Escribe `invertible(A)` que devuelva `True` si la matriz cuadrada `A` tiene inversa. Usa el rango (no compares el determinante con 0).",
+    "inicial": "import numpy as np\n\ndef invertible(A):\n    return np.linalg.det(A) != 0\n",
+    "solucion": "import numpy as np\n\ndef invertible(A):\n    A = np.asarray(A, dtype=float)\n    return bool(np.linalg.matrix_rank(A) == A.shape[0])\n",
+    "tests": "assert invertible(np.array([[1.0, 2.0], [3.0, 4.0]])) is True\nassert invertible(np.array([[0.1, 0.3], [0.2, 0.6]])) is False\nassert invertible(np.eye(4)) is True\n"
+   }
+  },
+  {
+   "titulo": "Álgebra lineal · resolver e invertir",
+   "entradas": [
+    "solve",
+    "inv",
+    "pinv",
+    "lstsq",
+    "tensorsolve",
+    "tensorinv",
+    "LinAlgError"
+   ],
+   "ejercicio": {
+    "titulo": "Recta de mínimos cuadrados",
+    "enunciado": "Escribe `recta(x, y)` que devuelva `(intercepto, pendiente)` de la recta de mínimos cuadrados, usando `np.linalg.lstsq`.",
+    "inicial": "import numpy as np\n\ndef recta(x, y):\n    return (0.0, 0.0)\n",
+    "solucion": "import numpy as np\n\ndef recta(x, y):\n    x = np.asarray(x, dtype=float)\n    A = np.column_stack([np.ones_like(x), x])\n    b0, b1 = np.linalg.lstsq(A, np.asarray(y, dtype=float), rcond=None)[0]\n    return float(b0), float(b1)\n",
+    "tests": "b0, b1 = recta([0, 1, 2, 3], [1, 3, 5, 7])\nassert np.isclose(b0, 1.0) and np.isclose(b1, 2.0)\nb0, b1 = recta([0.0, 1.0, 2.0, 3.0, 4.0], [1.1, 2.9, 5.2, 7.1, 8.8])\nassert np.isclose(b1, 1.96) and np.isclose(b0, 1.1)\n"
+   }
+  },
+  {
+   "titulo": "Álgebra lineal · descomposiciones y valores propios",
+   "entradas": [
+    "eig",
+    "eigh",
+    "eigvals",
+    "eigvalsh",
+    "svd",
+    "qr",
+    "cholesky"
+   ],
+   "ejercicio": {
+    "titulo": "Varianza explicada por la primera componente",
+    "enunciado": "Escribe `varianza_primera(X)` que devuelva la fracción de la varianza total que explica la primera componente principal de `X` (filas = observaciones): el mayor valor propio de la matriz de covarianza dividido entre la suma de todos.",
+    "inicial": "import numpy as np\n\ndef varianza_primera(X):\n    return 1.0\n",
+    "solucion": "import numpy as np\n\ndef varianza_primera(X):\n    valores = np.linalg.eigvalsh(np.cov(np.asarray(X, dtype=float), rowvar=False))\n    return float(valores[-1] / valores.sum())\n",
+    "tests": "X = np.array([[1.0, 2.0], [2.0, 4.1], [3.0, 5.9], [4.0, 8.2]])\nr = varianza_primera(X)\nassert 0.99 < r < 1.0\nY = np.array([[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0], [0.0, -1.0]])\nassert np.isclose(varianza_primera(Y), 0.5)\n"
+   }
+  },
+  {
+   "titulo": "Patrones de los retos",
+   "entradas": [
+    "patron-estandarizar",
+    "patron-distancias",
+    "patron-regresion",
+    "patron-pca",
+    "patron-topk",
+    "patron-softmax",
+    "patron-split"
+   ],
+   "ejercicio": {
+    "titulo": "Vecino más cercano",
+    "enunciado": "Escribe `vecino(puntos, q)` que devuelva el **índice** del punto de `puntos` (forma `(n, d)`) más cercano a `q` (forma `(d,)`), sin bucles.",
+    "inicial": "import numpy as np\n\ndef vecino(puntos, q):\n    return 0\n",
+    "solucion": "import numpy as np\n\ndef vecino(puntos, q):\n    d = np.linalg.norm(np.asarray(puntos, dtype=float) - np.asarray(q, dtype=float), axis=1)\n    return int(d.argmin())\n",
+    "tests": "P = np.array([[0.0, 0.0], [5.0, 5.0], [1.0, 2.0]])\nassert vecino(P, [1.0, 1.5]) == 2\nassert vecino(P, [4.0, 6.0]) == 1\n"
+   }
+  },
+  {
+   "titulo": "Errores comunes y costo",
+   "entradas": [
+    "errores",
+    "costo"
+   ],
+   "ejercicio": {
+    "titulo": "Reemplazar un bucle",
+    "enunciado": "La función `suma_lenta` suma los cuadrados de los positivos con un bucle. Escribe `suma_rapida(x)` que dé lo mismo sin bucles.",
+    "inicial": "import numpy as np\n\ndef suma_lenta(x):\n    t = 0.0\n    for v in x:\n        if v > 0:\n            t += v * v\n    return t\n\ndef suma_rapida(x):\n    pass\n",
+    "solucion": "import numpy as np\n\ndef suma_lenta(x):\n    t = 0.0\n    for v in x:\n        if v > 0:\n            t += v * v\n    return t\n\ndef suma_rapida(x):\n    x = np.asarray(x, dtype=float)\n    p = x[x > 0]\n    return float(p @ p)\n",
+    "tests": "x = np.array([3.0, -1.0, 2.0, 0.0])\nassert np.isclose(suma_rapida(x), 13.0)\nrng = np.random.default_rng(1)\ny = rng.normal(size=1000)\nassert np.isclose(suma_rapida(y), suma_lenta(y))\n"
+   }
+  }
+ ],
+ "entradas": [
+  {
+   "slug": "ndarray",
+   "tipo": "concepto",
+   "titulo": "Qué es un ndarray (y por qué no una lista)",
+   "resumen": "Una lista guarda referencias a objetos de cualquier tipo; un `ndarray` guarda números de un mismo tipo, juntos. Por eso las operaciones se aplican elemento a elemento y en código compilado: `a * 2` multiplica cada elemento, mientras que `lista * 2` repite la lista.",
+   "ejemplos": [
+    {
+     "titulo": "La misma operación, dos significados",
+     "codigo": "import numpy as np\nlista = [1, 2, 3]\na = np.array([1, 2, 3])\nprint(lista * 2)\nprint(a * 2)\nprint(lista + [10])\nprint(a + 10)\nprint(type(a).__name__, a.dtype)\n",
+     "salida": "[1, 2, 3, 1, 2, 3]\n[2 4 6]\n[1, 2, 3, 10]\n[11 12 13]\nndarray int32\n"
+    }
+   ],
+   "ver_tambien": [
+    "crear",
+    "operaciones",
+    "costo"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "crear",
+   "titulo": "Crear arreglos",
+   "firma": "np.array(objeto, dtype=None)",
+   "resumen": "`np.array` convierte listas (o listas de listas) en un arreglo. Para arreglos de un tamaño dado: `zeros`, `ones`, `full`, `eye`; para secuencias: `arange` (con paso) y `linspace` (con cantidad de puntos, **incluye** el final).",
+   "ejemplos": [
+    {
+     "titulo": "Las funciones de creación más usadas",
+     "codigo": "import numpy as np\nprint(np.array([[1, 2], [3, 4]]))\nprint(np.zeros(3), np.ones((2, 2), dtype=int).tolist())\nprint(np.full(3, 7.5))\nprint(np.eye(3, dtype=int))\nprint(np.arange(0, 1, 0.25))\nprint(np.linspace(0, 1, 5))\nprint(np.zeros_like(np.array([[1, 2, 3]])))\n",
+     "salida": "[[1 2]\n [3 4]]\n[0. 0. 0.] [[1, 1], [1, 1]]\n[7.5 7.5 7.5]\n[[1 0 0]\n [0 1 0]\n [0 0 1]]\n[0.   0.25 0.5  0.75]\n[0.   0.25 0.5  0.75 1.  ]\n[[0 0 0]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "`np.arange(0, 1, 0.1)` puede dar un elemento de más o de menos por redondeo de flotantes; cuando importa cuántos puntos hay, usa `linspace`."
+   ],
+   "ver_tambien": [
+    "atributos",
+    "dtype"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "atributos",
+   "tipo": "concepto",
+   "titulo": "Atributos: shape, ndim, size, dtype",
+   "resumen": "`shape` es una tupla con el tamaño de cada eje; `ndim`, cuántos ejes; `size`, cuántos elementos en total; `dtype`, el tipo de los elementos; `nbytes`, la memoria que ocupan.",
+   "ejemplos": [
+    {
+     "titulo": "Describir un arreglo",
+     "codigo": "import numpy as np\nm = np.arange(12).reshape(3, 4)\nprint(m.shape, m.ndim, m.size)\nprint(m.dtype, m.itemsize, m.nbytes)\nv = np.array([1.5, 2.0])\nprint(v.shape, v.ndim, v.dtype)\n",
+     "salida": "(3, 4) 2 12\nint32 4 48\n(2,) 1 float64\n"
+    }
+   ],
+   "notas": [
+    "Un vector tiene `shape` `(n,)` (un eje); una columna tiene `(n, 1)` (dos ejes). No son lo mismo: ver *Errores comunes*.",
+    "En el editor de PyCode (Pyodide, en el navegador) el entero por defecto es `int32` (4 bytes); en un computador con NumPy instalado suele ser `int64` (8 bytes). Por eso aquí `dtype` dice `int32` y `itemsize` 4."
+   ],
+   "ver_tambien": [
+    "reshape",
+    "dtype"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "dtype",
+   "titulo": "Tipos de datos: dtype y astype",
+   "firma": "a.astype(dtype)",
+   "resumen": "Todo el arreglo tiene un mismo `dtype` (`int64`, `float64`, `bool`, `<U5` para texto…). Si mezclas enteros y flotantes, NumPy sube todo a flotante. `astype` devuelve una copia convertida.",
+   "ejemplos": [
+    {
+     "titulo": "Promoción y conversión",
+     "codigo": "import numpy as np\nprint(np.array([1, 2, 3]).dtype, np.array([1, 2.5]).dtype)\nprint(np.array([True, 2]).dtype, np.array(['a', 'bc']).dtype)\nx = np.array([1.7, -1.7, 2.5])\nprint(x.astype(int))\nprint(np.round(x), np.floor(x), np.trunc(x))\nprint(np.array([0, 3, 0]).astype(bool))\n",
+     "salida": "int32 float64\nint32 <U2\n[ 1 -1  2]\n[ 2. -2.  2.] [ 1. -2.  2.] [ 1. -1.  2.]\n[False  True False]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "`astype(int)` **trunca** hacia cero (1.7 → 1, −1.7 → −1); para redondear, `np.round` primero.",
+    "`np.round` redondea los empates al par más cercano: `2.5` → `2.0`."
+   ],
+   "ver_tambien": [
+    "atributos"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "indices",
+   "tipo": "operacion",
+   "titulo": "Índices y slicing en varias dimensiones",
+   "firma": "a[fila, columna]   a[i0:i1, j0:j1]",
+   "resumen": "Se pone un índice o un corte **por eje**, separados por coma. `:` toma todo el eje. Con índices sueltos se pierde ese eje; con cortes se conserva.",
+   "ejemplos": [
+    {
+     "titulo": "Filas, columnas y submatrices",
+     "codigo": "import numpy as np\nm = np.arange(1, 13).reshape(3, 4)\nprint(m)\nprint(m[1, 2], m[-1, -1])\nprint(m[0])\nprint(m[:, 1])\nprint(m[:, 1:2].shape)\nprint(m[1:, ::2])\n",
+     "salida": "[[ 1  2  3  4]\n [ 5  6  7  8]\n [ 9 10 11 12]]\n7 12\n[1 2 3 4]\n[ 2  6 10]\n(3, 1)\n[[ 5  7]\n [ 9 11]]\n"
+    }
+   ],
+   "ver_tambien": [
+    "vistas",
+    "booleano",
+    "fancy"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "vistas",
+   "tipo": "concepto",
+   "titulo": "Vistas y copias",
+   "resumen": "Un corte de un arreglo **no copia**: es una *vista* de los mismos datos, así que cambiarla cambia el original. Para independizarlo, `.copy()`. El indexado booleano y con listas sí devuelve copias.",
+   "ejemplos": [
+    {
+     "titulo": "El corte comparte memoria",
+     "codigo": "import numpy as np\na = np.arange(6)\ntrozo = a[1:4]\ntrozo[0] = 99\nprint(a)\nb = np.arange(6)\nc = b[1:4].copy()\nc[0] = 99\nprint(b)\nprint(np.shares_memory(a, trozo), np.shares_memory(b, c))\n",
+     "salida": "[ 0 99  2  3  4  5]\n[0 1 2 3 4 5]\nTrue False\n"
+    }
+   ],
+   "notas": [
+    "Es la diferencia más importante con las listas, donde `l[1:4]` sí es una copia."
+   ],
+   "ver_tambien": [
+    "indices",
+    "errores"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "booleano",
+   "tipo": "operacion",
+   "titulo": "Indexado booleano (máscaras)",
+   "firma": "a[condicion]",
+   "resumen": "Una comparación sobre el arreglo da un arreglo de `True`/`False` del mismo tamaño; usarlo como índice deja solo los elementos con `True`. Las condiciones se combinan con `&` (y), `|` (o) y `~` (no), **con paréntesis**.",
+   "ejemplos": [
+    {
+     "titulo": "Filtrar y reemplazar",
+     "codigo": "import numpy as np\nnotas = np.array([2.5, 4.0, 3.1, 4.8, 1.9])\nprint(notas >= 3)\nprint(notas[notas >= 3])\nprint(notas[(notas >= 3) & (notas < 4.5)])\nprint((notas < 3).sum(), (notas < 3).mean())\ncopia = notas.copy()\ncopia[copia < 3] = 3.0\nprint(copia)\n",
+     "salida": "[False  True  True  True False]\n[4.  3.1 4.8]\n[4.  3.1]\n2 0.4\n[3.  4.  3.1 4.8 3. ]\n"
+    }
+   ],
+   "notas": [
+    "`and`, `or` y `not` no sirven con arreglos (dan `ValueError`); hay que usar `&`, `|`, `~`.",
+    "`(mascara).mean()` da la proporción de `True`, porque `True` cuenta como 1."
+   ],
+   "ver_tambien": [
+    "where",
+    "errores"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "fancy",
+   "tipo": "operacion",
+   "titulo": "Indexado con listas de índices",
+   "firma": "a[[i, j, k]]",
+   "resumen": "Pasar una lista (o arreglo) de posiciones toma esos elementos en ese orden, con repeticiones si las hay. En dos dimensiones, dos listas emparejan fila y columna.",
+   "ejemplos": [
+    {
+     "titulo": "Elegir y reordenar",
+     "codigo": "import numpy as np\na = np.array([10, 20, 30, 40, 50])\nprint(a[[4, 0, 0, 2]])\nm = np.arange(9).reshape(3, 3)\nprint(m[[0, 2]])\nprint(m[[0, 1, 2], [2, 1, 0]])\norden = np.argsort([3, 1, 2])\nprint(a[:3][orden])\n",
+     "salida": "[50 10 10 30]\n[[0 1 2]\n [6 7 8]]\n[2 4 6]\n[20 30 10]\n"
+    }
+   ],
+   "ver_tambien": [
+    "argsort"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "where",
+   "titulo": "np.where y np.flatnonzero",
+   "firma": "np.where(condicion, x, y)   np.flatnonzero(a)",
+   "resumen": "Con tres argumentos, `where` elige elemento a elemento: `x` donde la condición es verdadera y `y` donde no. Con uno solo, devuelve las posiciones donde es verdadera; `flatnonzero` da esas posiciones como un vector.",
+   "ejemplos": [
+    {
+     "titulo": "Elegir y ubicar",
+     "codigo": "import numpy as np\nx = np.array([-2, 5, -1, 3])\nprint(np.where(x > 0, x, 0))\nprint(np.where(x > 0, 'pos', 'neg'))\nprint(np.where(x > 0))\nprint(np.flatnonzero(x > 0))\n",
+     "salida": "[0 5 0 3]\n['neg' 'pos' 'neg' 'pos']\n(array([1, 3], dtype=int32),)\n[1 3]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "booleano",
+    "clip"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "reshape",
+   "titulo": "reshape, ravel, flatten y .T",
+   "firma": "a.reshape(forma)   a.ravel()   a.flatten()   a.T",
+   "resumen": "`reshape` reorganiza los mismos elementos en otra forma (el total debe coincidir; `-1` deja que NumPy calcule un eje). `ravel` y `flatten` aplanan (`ravel` intenta no copiar, `flatten` siempre copia). `.T` transpone.",
+   "ejemplos": [
+    {
+     "titulo": "Cambiar de forma",
+     "codigo": "import numpy as np\na = np.arange(6)\nprint(a.reshape(2, 3))\nprint(a.reshape(3, -1))\nprint(a.reshape(-1, 1).shape)\nm = a.reshape(2, 3)\nprint(m.T)\nprint(m.ravel(), m.flatten())\ntry:\n    a.reshape(4, 2)\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "[[0 1 2]\n [3 4 5]]\n[[0 1]\n [2 3]\n [4 5]]\n(6, 1)\n[[0 3]\n [1 4]\n [2 5]]\n[0 1 2 3 4 5] [0 1 2 3 4 5]\nValueError: cannot reshape array of size 6 into shape (4,2)\n"
+    }
+   ],
+   "tipo": "metodo",
+   "ver_tambien": [
+    "ejes",
+    "atributos"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "ejes",
+   "titulo": "Agregar y quitar ejes: newaxis, expand_dims, squeeze",
+   "firma": "a[:, np.newaxis]   np.expand_dims(a, axis)   a.squeeze()",
+   "resumen": "Para convertir un vector `(n,)` en columna `(n, 1)` o en fila `(1, n)`, se agrega un eje de tamaño 1. `squeeze` quita los ejes de tamaño 1.",
+   "ejemplos": [
+    {
+     "titulo": "Vector, columna y fila",
+     "codigo": "import numpy as np\nv = np.array([1, 2, 3])\nprint(v[:, np.newaxis].shape, v[np.newaxis, :].shape)\nprint(np.expand_dims(v, axis=1).shape)\nprint(np.array([[[5], [6]]]).squeeze())\n",
+     "salida": "(3, 1) (1, 3)\n(3, 1)\n[5 6]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "broadcasting",
+    "reshape"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "unir",
+   "titulo": "Unir: concatenate, stack, vstack, hstack",
+   "firma": "np.concatenate([a, b], axis=0)   np.stack([a, b], axis=0)",
+   "resumen": "`concatenate` pega arreglos a lo largo de un eje que ya existe; `stack` crea un eje nuevo. `vstack` apila como filas y `hstack` pega uno al lado del otro.",
+   "ejemplos": [
+    {
+     "titulo": "Pegar y apilar",
+     "codigo": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6]])\nprint(np.concatenate([a, b], axis=0))\nprint(np.concatenate([a, a], axis=1))\nx, y = np.array([1, 2]), np.array([3, 4])\nprint(np.stack([x, y]), np.stack([x, y], axis=1).tolist())\nprint(np.vstack([x, y]).shape, np.hstack([x, y]))\n",
+     "salida": "[[1 2]\n [3 4]\n [5 6]]\n[[1 2 1 2]\n [3 4 3 4]]\n[[1 2]\n [3 4]] [[1, 3], [2, 4]]\n(2, 2) [1 2 3 4]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "partir"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "partir",
+   "titulo": "Partir: split y array_split",
+   "firma": "np.split(a, partes)   np.array_split(a, partes)",
+   "resumen": "`split` exige partes iguales; `array_split` reparte lo que sobre en las primeras. Útil para lotes y para validación cruzada.",
+   "ejemplos": [
+    {
+     "titulo": "Partes iguales y desiguales",
+     "codigo": "import numpy as np\na = np.arange(10)\nprint([p.tolist() for p in np.array_split(a, 3)])\nprint([p.tolist() for p in np.split(a, [2, 5])])\ntry:\n    np.split(a, 3)\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "[[0, 1, 2, 3], [4, 5, 6], [7, 8, 9]]\n[[0, 1], [2, 3, 4], [5, 6, 7, 8, 9]]\nValueError: array split does not result in an equal division\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "unir"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "operaciones",
+   "tipo": "operacion",
+   "titulo": "Aritmética elemento a elemento",
+   "resumen": "`+ - * / // % **` entre arreglos del mismo tamaño operan posición por posición; con un número, lo aplican a cada elemento. `*` **no** es producto de matrices: para eso es `@`.",
+   "ejemplos": [
+    {
+     "titulo": "Operar sin bucles",
+     "codigo": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([10, 20, 30])\nprint(a + b, b - a, a * b, b / a)\nprint(b // 7, b % 7, a ** 2)\nprint(1 / np.array([2, 0, 4]))\n",
+     "salida": "[11 22 33] [ 9 18 27] [10 40 90] [10. 10. 10.]\n[1 2 4] [3 6 2] [1 4 9]\n[0.5   inf 0.25]\n"
+    }
+   ],
+   "notas": [
+    "Dividir entre 0 con flotantes no lanza error: da `inf` (o `nan` para 0/0) y un aviso. Revisa con `np.isfinite`."
+   ],
+   "ver_tambien": [
+    "ufuncs",
+    "broadcasting",
+    "matmul"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "ufuncs",
+   "titulo": "Funciones universales (ufuncs)",
+   "firma": "np.sqrt(a)  np.exp(a)  np.log(a)  np.abs(a)  np.maximum(a, b)",
+   "resumen": "Las *ufuncs* aplican una función matemática a cada elemento: `sqrt`, `exp`, `log` (natural), `log10`, `abs`, `sin`, `cos`, `maximum`/`minimum` (elemento a elemento entre dos arreglos), `round`.",
+   "ejemplos": [
+    {
+     "titulo": "Las más usadas en datos",
+     "codigo": "import numpy as np\nx = np.array([1.0, 4.0, 9.0])\nprint(np.sqrt(x), np.log(x).round(3), np.exp([0, 1]).round(4))\nprint(np.abs([-3, 2]), np.maximum([1, 5, 2], [4, 3, 6]))\nz = np.array([-2.0, 0.0, 3.0])\nprint(np.maximum(z, 0))\nprint(np.round(np.pi, 4), np.log10(1000))\n",
+     "salida": "[1. 2. 3.] [0.    1.386 2.197] [1.     2.7183]\n[3 2] [4 5 6]\n[0. 0. 3.]\n3.1416 3.0\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "`np.maximum(z, 0)` es la función ReLU de las redes neuronales.",
+    "`np.max(a)` es otra cosa: el máximo de todo el arreglo (una reducción)."
+   ],
+   "ver_tambien": [
+    "reducciones",
+    "clip"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "clip",
+   "titulo": "np.clip: acotar valores",
+   "firma": "np.clip(a, minimo, maximo)",
+   "resumen": "Lleva cada valor al intervalo `[minimo, maximo]`: lo que está por debajo pasa a `minimo` y lo que está por encima a `maximo`.",
+   "ejemplos": [
+    {
+     "titulo": "Recortar notas al rango 0–5",
+     "codigo": "import numpy as np\nprint(np.clip(np.array([-1.0, 2.5, 7.0]), 0, 5))\n",
+     "salida": "[0.  2.5 5. ]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "where"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "comparar",
+   "tipo": "operacion",
+   "titulo": "Comparaciones, any, all e isclose",
+   "resumen": "Las comparaciones dan arreglos booleanos; `any` y `all` los resumen. Para flotantes nunca uses `==`: usa `np.isclose` (elemento a elemento) o `np.allclose` (todo el arreglo), que toleran el error de redondeo.",
+   "ejemplos": [
+    {
+     "titulo": "Comparar con tolerancia",
+     "codigo": "import numpy as np\nx = np.array([0.1 + 0.2, 1.0])\nprint(x == np.array([0.3, 1.0]))\nprint(np.isclose(x, [0.3, 1.0]), np.allclose(x, [0.3, 1.0]))\nprint(np.any(x > 0.9), np.all(x > 0.9))\nprint(np.array_equal([1, 2], [1, 2]))\n",
+     "salida": "[False  True]\n[ True  True] True\nTrue False\nTrue\n"
+    }
+   ],
+   "ver_tambien": [
+    "booleano",
+    "errores"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "broadcasting",
+   "tipo": "concepto",
+   "titulo": "Broadcasting",
+   "resumen": "Cuando dos arreglos tienen formas distintas, NumPy compara los ejes **desde el último**: dos tamaños son compatibles si son iguales o si uno es 1, y el de tamaño 1 se «estira». Así una fila `(3,)` se suma a cada fila de una matriz `(4, 3)`, y una columna `(4, 1)` con una fila `(3,)` da una tabla `(4, 3)`.",
+   "ejemplos": [
+    {
+     "titulo": "Fila, columna y tabla",
+     "codigo": "import numpy as np\nm = np.arange(6).reshape(2, 3)\nprint(m + np.array([10, 20, 30]))\ncol = np.array([[100], [200]])\nprint(m + col)\nprint((np.arange(1, 4)[:, None] * np.arange(1, 4)).tolist())\ntry:\n    m + np.array([1, 2])\nexcept ValueError as error:\n    print('ValueError:', error)\n",
+     "salida": "[[10 21 32]\n [13 24 35]]\n[[100 101 102]\n [203 204 205]]\n[[1, 2, 3], [2, 4, 6], [3, 6, 9]]\nValueError: operands could not be broadcast together with shapes (2,3) (2,) \n"
+    }
+   ],
+   "notas": [
+    "`(2, 3)` con `(2,)` falla porque el último eje es 3 frente a 2. Para sumar por filas hace falta la columna `(2, 1)`."
+   ],
+   "ver_tambien": [
+    "ejes",
+    "patron-estandarizar",
+    "patron-distancias"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "reducciones",
+   "titulo": "Reducciones: sum, mean, std, min, max y axis",
+   "firma": "a.sum(axis=None, keepdims=False)",
+   "resumen": "Resumen un arreglo en un número o, con `axis`, a lo largo de un eje: `axis=0` recorre las filas y da **un resultado por columna**; `axis=1` da uno por fila. `keepdims=True` conserva el eje con tamaño 1, útil para seguir operando con broadcasting.",
+   "ejemplos": [
+    {
+     "titulo": "Por columna y por fila",
+     "codigo": "import numpy as np\nm = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.sum(), m.sum(axis=0), m.sum(axis=1))\nprint(m.mean(axis=0), m.max(axis=1), m.min())\nprint(m.sum(axis=1, keepdims=True).shape)\nprint(m.argmax(), m.argmax(axis=0))\n",
+     "salida": "21 [5 7 9] [ 6 15]\n[2.5 3.5 4.5] [3 6] 1\n(2, 1)\n5 [1 1 1]\n"
+    },
+    {
+     "titulo": "std con ddof: población frente a muestra",
+     "codigo": "import numpy as np\nx = np.array([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])\nprint(x.std(), x.std(ddof=1).round(4))\nprint(x.var(), x.var(ddof=1).round(4))\n",
+     "salida": "2.0 2.1381\n4.0 4.5714\n"
+    }
+   ],
+   "tipo": "metodo",
+   "notas": [
+    "`std` y `var` dividen entre `n` por defecto (`ddof=0`). La desviación estándar **muestral** divide entre `n − 1`: `ddof=1`. pandas usa `ddof=1` por defecto: no dan lo mismo."
+   ],
+   "ver_tambien": [
+    "estadisticas",
+    "acumulados",
+    "broadcasting"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "estadisticas",
+   "titulo": "median, percentile, quantile y funciones nan",
+   "firma": "np.median(a)  np.percentile(a, q)  np.quantile(a, q)  np.nanmean(a)",
+   "resumen": "`percentile` recibe q de 0 a 100 y `quantile` de 0 a 1 (por defecto interpolan linealmente). Las versiones `nan…` (`nanmean`, `nansum`, `nanmax`…) ignoran los `nan`, que en las normales contaminan el resultado.",
+   "ejemplos": [
+    {
+     "titulo": "Cuartiles y datos faltantes",
+     "codigo": "import numpy as np\nx = np.array([1, 3, 5, 7, 9, 11])\nprint(np.median(x), np.percentile(x, [25, 75]), np.quantile(x, 0.5))\ny = np.array([1.0, np.nan, 3.0])\nprint(np.mean(y), np.nanmean(y), np.isnan(y).sum())\n",
+     "salida": "6.0 [3.5 8.5] 6.0\nnan 2.0 1\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "reducciones"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "acumulados",
+   "titulo": "cumsum, cumprod y diff",
+   "firma": "np.cumsum(a)  np.cumprod(a)  np.diff(a, n=1)",
+   "resumen": "`cumsum` da sumas acumuladas; `cumprod`, productos acumulados; `diff`, la diferencia entre cada elemento y el anterior (un elemento menos).",
+   "ejemplos": [
+    {
+     "titulo": "Totales corridos y cambios",
+     "codigo": "import numpy as np\nventas = np.array([5, 3, 8, 2])\nprint(np.cumsum(ventas), np.diff(ventas))\nprint(np.cumprod([1.1, 1.1, 1.1]).round(3))\nprint(np.diff([1, 4, 9, 16], n=2))\n",
+     "salida": "[ 5  8 16 18] [-2  5 -6]\n[1.1   1.21  1.331]\n[2 2]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "reducciones"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "unique",
+   "titulo": "np.unique y conteos",
+   "firma": "np.unique(a, return_counts=False, return_index=False)",
+   "resumen": "Devuelve los valores distintos **ordenados**; con `return_counts=True` también cuántas veces aparece cada uno. `np.bincount` cuenta enteros no negativos por posición.",
+   "ejemplos": [
+    {
+     "titulo": "Frecuencias",
+     "codigo": "import numpy as np\netiquetas = np.array([2, 0, 2, 1, 2, 0])\nvalores, conteos = np.unique(etiquetas, return_counts=True)\nprint(valores, conteos)\nprint(np.bincount(etiquetas))\nprint(np.unique(['b', 'a', 'b']))\n",
+     "salida": "[0 1 2] [2 1 3]\n[2 1 3]\n['a' 'b']\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "En el editor de PyCode (Pyodide, 32 bits), `np.bincount` no acepta enteros `int64`, que es lo que devuelve `rng.integers`: conviértelos antes con `.astype(np.intp)`."
+   ],
+   "ver_tambien": [
+    "conjuntos"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "corrcoef",
+   "titulo": "np.corrcoef y np.cov",
+   "firma": "np.corrcoef(x, y)  np.cov(x, y)",
+   "resumen": "`corrcoef` da la matriz de correlación de Pearson; `cov`, la de covarianza (con `n − 1` por defecto). Cada **fila** es una variable, salvo que pases `rowvar=False`.",
+   "ejemplos": [
+    {
+     "titulo": "Correlación entre dos variables",
+     "codigo": "import numpy as np\nhoras = np.array([1, 2, 3, 4, 5])\nnota = np.array([2.0, 2.9, 3.6, 4.1, 4.9])\nr = np.corrcoef(horas, nota)\nprint(r.round(4))\nprint(r[0, 1].round(4))\nprint(np.cov(horas, nota).round(4))\n",
+     "salida": "[[1.     0.9959]\n [0.9959 1.    ]]\n0.9959\n[[2.5   1.75 ]\n [1.75  1.235]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "reducciones"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "sort",
+   "titulo": "np.sort y a.sort",
+   "firma": "np.sort(a, axis=-1)   a.sort(axis=-1)",
+   "resumen": "`np.sort` devuelve una copia ordenada; el método `a.sort()` ordena en su lugar. En dos dimensiones ordena cada fila (el último eje) salvo que indiques `axis`. Para orden descendente: `np.sort(a)[::-1]`.",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar filas, columnas y al revés",
+     "codigo": "import numpy as np\nm = np.array([[3, 1, 2], [9, 7, 8]])\nprint(np.sort(m))\nprint(np.sort(m, axis=0))\nprint(np.sort(np.array([4, 1, 3]))[::-1])\n",
+     "salida": "[[1 2 3]\n [7 8 9]]\n[[3 1 2]\n [9 7 8]]\n[4 3 1]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "argsort"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "argsort",
+   "titulo": "argsort, argmax, argmin y top-k",
+   "firma": "np.argsort(a)  np.argmax(a)  np.argpartition(a, k)",
+   "resumen": "`argsort` devuelve las **posiciones** que ordenarían el arreglo: sirve para ordenar otro arreglo con el mismo criterio. `argmax`/`argmin` dan la posición del máximo y del mínimo.",
+   "ejemplos": [
+    {
+     "titulo": "Ordenar nombres por su nota",
+     "codigo": "import numpy as np\nnombres = np.array(['ana', 'luis', 'eva', 'bea'])\nnotas = np.array([3.8, 4.5, 2.9, 4.1])\norden = np.argsort(notas)[::-1]\nprint(nombres[orden], notas[orden])\nprint(nombres[np.argmax(notas)], nombres[np.argmin(notas)])\ntop2 = np.argsort(notas)[-2:][::-1]\nprint(nombres[top2])\n",
+     "salida": "['luis' 'bea' 'ana' 'eva'] [4.5 4.1 3.8 2.9]\nluis eva\n['luis' 'bea']\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "sort",
+    "fancy",
+    "patron-topk"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "searchsorted",
+   "titulo": "np.searchsorted: búsqueda binaria",
+   "firma": "np.searchsorted(ordenado, valores, side='left')",
+   "resumen": "En un arreglo **ordenado**, da la posición donde habría que insertar cada valor para mantener el orden. Sirve para clasificar valores en intervalos.",
+   "ejemplos": [
+    {
+     "titulo": "Asignar intervalos",
+     "codigo": "import numpy as np\ncortes = np.array([3.0, 4.0, 4.5])\nnotas = np.array([2.5, 3.0, 4.2, 4.9])\nprint(np.searchsorted(cortes, notas))\nprint(np.searchsorted(cortes, notas, side='right'))\n",
+     "salida": "[0 0 2 3]\n[0 1 2 3]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "sort"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "conjuntos",
+   "titulo": "Operaciones de conjuntos: isin, intersect1d, setdiff1d, union1d",
+   "firma": "np.isin(a, b)  np.setdiff1d(a, b)",
+   "resumen": "Para arreglos tratados como conjuntos: `isin` pregunta elemento a elemento; `intersect1d`, `union1d` y `setdiff1d` devuelven arreglos ordenados y sin repetidos.",
+   "ejemplos": [
+    {
+     "titulo": "Comparar dos grupos de ids",
+     "codigo": "import numpy as np\ninscritos = np.array([5, 1, 9, 3])\naprobados = np.array([3, 9, 7])\nprint(np.isin(inscritos, aprobados))\nprint(np.intersect1d(inscritos, aprobados), np.setdiff1d(inscritos, aprobados))\nprint(np.union1d(inscritos, aprobados))\n",
+     "salida": "[False False  True  True]\n[3 9] [1 5]\n[1 3 5 7 9]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "unique"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "aleatorio",
+   "titulo": "Números aleatorios: default_rng",
+   "firma": "rng = np.random.default_rng(semilla)",
+   "resumen": "La forma recomendada desde NumPy 1.17: un generador con semilla. Con la misma semilla se obtienen los mismos números, y el experimento es reproducible. Métodos: `integers`, `random` (uniforme en [0, 1)), `normal`, `choice`, `permutation`, `shuffle`.",
+   "ejemplos": [
+    {
+     "titulo": "Reproducible con semilla",
+     "codigo": "import numpy as np\nrng = np.random.default_rng(42)\nprint(rng.integers(1, 7, size=5))\nprint(rng.random(3).round(4))\nprint(rng.normal(loc=0, scale=1, size=3).round(4))\nprint(rng.choice(['a', 'b', 'c'], size=4, replace=True))\nprint(rng.permutation(5))\nrng2 = np.random.default_rng(42)\nprint(rng2.integers(1, 7, size=5))\n",
+     "salida": "[1 5 4 3 3]\n[0.6974 0.0942 0.9756]\n[ 0.1278 -0.3162 -0.0168]\n['c' 'c' 'b' 'b']\n[1 0 2 4 3]\n[1 5 4 3 3]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "`rng.integers(1, 7)` excluye el 7: simula un dado de 1 a 6.",
+    "El estilo viejo `np.random.seed(…)` con `np.random.rand(…)` sigue funcionando, pero la documentación recomienda `default_rng`."
+   ],
+   "ver_tambien": [
+    "patron-split"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "matmul",
+   "titulo": "Producto de matrices: @ y np.matmul",
+   "firma": "A @ B   np.matmul(A, B)",
+   "resumen": "El producto matricial: la fila i de `A` por la columna j de `B`. Exige que las columnas de `A` igualen las filas de `B`: `(m, n) @ (n, p)` da `(m, p)`. Con un vector, `A @ v` es la combinación de las columnas de `A`. Con arreglos de 3 o más ejes, multiplica cada matriz del «montón».",
+   "ejemplos": [
+    {
+     "titulo": "Matriz por matriz y por vector",
+     "codigo": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[0, 1], [1, 0]])\nprint(A @ B)\nprint(A * B)\nv = np.array([1, -1])\nprint(A @ v)\ntry:\n    A @ np.ones((3, 3))\nexcept ValueError as error:\n    print('ValueError:', error)\nlote = np.stack([A, B])\nprint((lote @ v).tolist())\n",
+     "salida": "[[2 1]\n [4 3]]\n[[0 2]\n [3 0]]\n[-1 -1]\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 2)\n[[-1, -1], [-1, 1]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "La documentación de NumPy recomienda `@` para producto de matrices 2D. `A * B` es el producto **elemento a elemento** (de Hadamard)."
+   ],
+   "ver_tambien": [
+    "dot",
+    "multi_dot",
+    "operaciones"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "dot",
+   "titulo": "np.dot, np.vdot e np.inner",
+   "firma": "np.dot(a, b)  np.vdot(a, b)  np.inner(a, b)",
+   "resumen": "Para dos vectores, `dot` es el producto punto: la suma de los productos. Para matrices 2D, `dot` coincide con `@`. `vdot` aplana sus argumentos y conjuga el primero si es complejo; `inner` suma sobre el **último** eje de ambos.",
+   "ejemplos": [
+    {
+     "titulo": "Producto punto y ángulo entre vectores",
+     "codigo": "import numpy as np\nu = np.array([1.0, 2.0, 2.0])\nw = np.array([2.0, 0.0, 1.0])\nprint(np.dot(u, w), u @ w, np.inner(u, w), np.vdot(u, w))\ncos = np.dot(u, w) / (np.linalg.norm(u) * np.linalg.norm(w))\nprint(round(float(cos), 4), round(float(np.degrees(np.arccos(cos))), 2))\nprint(np.vdot(np.array([[1, 2], [3, 4]]), np.array([[1, 0], [0, 1]])))\n",
+     "salida": "4.0 4.0 4.0 4.0\n0.5963 53.4\n5\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Con matrices, `np.inner(A, B)` no es `A @ B`: es `A @ B.T`."
+   ],
+   "ver_tambien": [
+    "matmul",
+    "outer",
+    "norm"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "outer",
+   "titulo": "np.outer y np.kron",
+   "firma": "np.outer(u, v)  np.kron(A, B)",
+   "resumen": "`outer` arma la matriz de todos los productos `u[i] * v[j]` (siempre de rango 1). `kron` es el producto de Kronecker: cada elemento de `A` multiplica a una copia entera de `B`.",
+   "ejemplos": [
+    {
+     "titulo": "Producto exterior y de Kronecker",
+     "codigo": "import numpy as np\nprint(np.outer([1, 2, 3], [10, 1]))\nprint(np.linalg.matrix_rank(np.outer([1, 2, 3], [10, 1])))\nprint(np.kron(np.eye(2, dtype=int), np.array([[1, 2], [3, 4]])))\n",
+     "salida": "[[10  1]\n [20  2]\n [30  3]]\n1\n[[1 2 0 0]\n [3 4 0 0]\n [0 0 1 2]\n [0 0 3 4]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "dot",
+    "matrix_rank"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "multi_dot",
+   "titulo": "np.linalg.multi_dot",
+   "firma": "np.linalg.multi_dot([A, B, C, ...])",
+   "resumen": "Multiplica una cadena de matrices eligiendo el orden de los paréntesis que hace menos operaciones. El resultado es el mismo que `A @ B @ C`.",
+   "ejemplos": [
+    {
+     "titulo": "Mismo resultado, menos operaciones",
+     "codigo": "import numpy as np\nrng = np.random.default_rng(0)\nA, B, C = rng.random((10, 100)), rng.random((100, 5)), rng.random((5, 50))\nprint(np.allclose(np.linalg.multi_dot([A, B, C]), A @ B @ C))\nprint(np.linalg.multi_dot([A, B, C]).shape)\n",
+     "salida": "True\n(10, 50)\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "matmul"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "matrix_power",
+   "titulo": "np.linalg.matrix_power",
+   "firma": "np.linalg.matrix_power(A, n)",
+   "resumen": "Eleva una matriz cuadrada a un entero `n` como producto matricial repetido (`A @ A @ …`). Con `n = 0` da la identidad; con `n` negativo, potencias de la inversa. No confundir con `A ** n`, que eleva cada elemento.",
+   "ejemplos": [
+    {
+     "titulo": "Fibonacci con una potencia de matriz",
+     "codigo": "import numpy as np\nF = np.array([[1, 1], [1, 0]])\nprint(np.linalg.matrix_power(F, 10))\nprint(F ** 10)\nprint(np.linalg.matrix_power(F, 0))\n",
+     "salida": "[[89 55]\n [55 34]]\n[[1 1]\n [1 0]]\n[[1 0]\n [0 1]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "La entrada `[0, 1]` de `F^n` es el n-ésimo número de Fibonacci: con n = 10, 55."
+   ],
+   "ver_tambien": [
+    "matmul",
+    "inv"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "tensordot",
+   "titulo": "np.tensordot y np.einsum",
+   "firma": "np.tensordot(a, b, axes)  np.einsum('ij,jk->ik', A, B)",
+   "resumen": "Productos generales sobre los ejes que elijas. `einsum` usa la notación de Einstein: cada letra es un eje, y las letras repetidas que no aparecen tras `->` se suman. Con ella se escriben traza, transpuesta, producto punto y producto de matrices en una sola función.",
+   "ejemplos": [
+    {
+     "titulo": "Lo mismo de siempre, con einsum",
+     "codigo": "import numpy as np\nA = np.arange(4).reshape(2, 2)\nB = np.array([[1, 0], [2, 1]])\nprint(np.einsum('ij,jk->ik', A, B), A @ B)\nprint(np.einsum('ii->', A), np.trace(A))\nprint(np.einsum('ij->ji', A))\nprint(np.einsum('i,i->', [1, 2, 3], [4, 5, 6]))\nprint(np.tensordot(A, B, axes=1))\n",
+     "salida": "[[2 1]\n [8 3]] [[2 1]\n [8 3]]\n3 3\n[[0 2]\n [1 3]]\n32\n[[2 1]\n [8 3]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "matmul",
+    "trace"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "trace",
+   "titulo": "np.trace",
+   "firma": "np.trace(A)",
+   "resumen": "Suma de la diagonal principal. Es igual a la suma de los valores propios.",
+   "ejemplos": [
+    {
+     "titulo": "Traza y valores propios",
+     "codigo": "import numpy as np\nA = np.array([[2.0, 1.0], [1.0, 3.0]])\nprint(np.trace(A), np.linalg.eigvalsh(A).sum().round(10))\n",
+     "salida": "5.0 5.0\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "eig"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "det",
+   "titulo": "np.linalg.det",
+   "firma": "np.linalg.det(A)",
+   "resumen": "El determinante de una matriz cuadrada. Si es 0, la matriz no tiene inversa (sus columnas son linealmente dependientes). Se calcula con la factorización LU, en flotantes: un resultado como `-2.0000000000000004` es error de redondeo.",
+   "ejemplos": [
+    {
+     "titulo": "Determinantes y su error de redondeo",
+     "codigo": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint(np.linalg.det(A))\nprint(round(np.linalg.det(A), 10))\nS = np.array([[1, 2], [2, 4]])\nprint(round(np.linalg.det(S), 10))\n",
+     "salida": "-2.0000000000000004\n-2.0\n0.0\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Para saber si una matriz es invertible no compares `det == 0`; mira `matrix_rank` o `cond`."
+   ],
+   "ver_tambien": [
+    "slogdet",
+    "matrix_rank",
+    "cond",
+    "inv"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "slogdet",
+   "titulo": "np.linalg.slogdet",
+   "firma": "signo, logdet = np.linalg.slogdet(A)",
+   "resumen": "Devuelve el signo y el logaritmo natural del valor absoluto del determinante. Sirve cuando el determinante es tan grande o tan pequeño que se desborda (aparece en la normal multivariada).",
+   "ejemplos": [
+    {
+     "titulo": "Un determinante que no cabe en un float",
+     "codigo": "import numpy as np\nA = np.eye(400) * 10.0\nprint(np.linalg.det(A))\nsigno, logdet = np.linalg.slogdet(A)\nprint(signo, round(logdet, 4), round(400 * np.log(10), 4))\n",
+     "salida": "inf\n1.0 921.034 921.034\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "det"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "matrix_rank",
+   "titulo": "np.linalg.matrix_rank",
+   "firma": "np.linalg.matrix_rank(A, tol=None)",
+   "resumen": "El rango: cuántas columnas (o filas) linealmente independientes tiene. Lo calcula contando los valores singulares mayores que una tolerancia, así que es robusto al redondeo.",
+   "ejemplos": [
+    {
+     "titulo": "Columnas dependientes",
+     "codigo": "import numpy as np\nA = np.array([[1, 2, 3], [2, 4, 6], [1, 0, 1]])\nprint(np.linalg.matrix_rank(A))\nprint(np.linalg.matrix_rank(np.eye(3)))\nprint(np.linalg.matrix_rank(np.array([[1, 2], [2, 4.0000000001]])))\n",
+     "salida": "2\n3\n2\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "svd",
+    "det"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "norm",
+   "titulo": "np.linalg.norm",
+   "firma": "np.linalg.norm(x, ord=None, axis=None)",
+   "resumen": "La norma (el «tamaño») de un vector o una matriz. Sin `ord`: euclidiana para vectores y de Frobenius para matrices. `ord=1` suma valores absolutos; `ord=np.inf` toma el máximo absoluto; con `axis` calcula una norma por fila o por columna.",
+   "ejemplos": [
+    {
+     "titulo": "Normas de vectores y matrices",
+     "codigo": "import numpy as np\nv = np.array([3.0, -4.0])\nprint(np.linalg.norm(v), np.linalg.norm(v, 1), np.linalg.norm(v, np.inf))\nM = np.array([[1.0, 2.0], [3.0, 4.0]])\nprint(round(np.linalg.norm(M), 4), round(np.sqrt((M ** 2).sum()), 4))\nprint(np.linalg.norm(M, axis=1).round(4))\nprint(round(np.linalg.norm(M, 2), 4))\n",
+     "salida": "5.0 7.0 4.0\n5.4772 5.4772\n[2.2361 5.    ]\n5.465\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "`norm(M, 2)` es la norma espectral: el mayor valor singular de `M`."
+   ],
+   "ver_tambien": [
+    "patron-distancias",
+    "svd"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "cond",
+   "titulo": "np.linalg.cond",
+   "firma": "np.linalg.cond(A)",
+   "resumen": "El número de condición: cuánto puede amplificar `A` los errores al resolver un sistema. Cerca de 1, la matriz es «sana»; muy grande (por ejemplo 10¹⁰), casi singular: los resultados de `solve` o `inv` pierden dígitos.",
+   "ejemplos": [
+    {
+     "titulo": "Bien y mal condicionada",
+     "codigo": "import numpy as np\nprint(np.linalg.cond(np.eye(3)))\ncasi = np.array([[1.0, 1.0], [1.0, 1.0 + 1e-10]])\nprint(f'{np.linalg.cond(casi):.2e}')\n",
+     "salida": "1.0\n4.00e+10\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "solve",
+    "det"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "solve",
+   "titulo": "np.linalg.solve",
+   "firma": "x = np.linalg.solve(A, b)",
+   "resumen": "Resuelve el sistema `A x = b` con `A` cuadrada e invertible. Es más rápido y más preciso que calcular `inv(A) @ b`. Si `A` es singular, lanza `LinAlgError`.",
+   "ejemplos": [
+    {
+     "titulo": "Un sistema de 3 × 3",
+     "codigo": "import numpy as np\n# 2x + y - z = 8 ; -3x - y + 2z = -11 ; -2x + y + 2z = -3\nA = np.array([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], dtype=float)\nb = np.array([8, -11, -3], dtype=float)\nx = np.linalg.solve(A, b)\nprint(x.round(10))\nprint(np.allclose(A @ x, b))\n",
+     "salida": "[ 2.  3. -1.]\nTrue\n"
+    },
+    {
+     "titulo": "Revisar el rango antes de resolver",
+     "codigo": "import numpy as np\n\ndef resolver(A, b):\n    if np.linalg.matrix_rank(A) < A.shape[0]:\n        return None\n    return np.linalg.solve(A, b)\n\nprint(resolver(np.array([[1.0, 2.0], [2.0, 4.0]]), np.array([1.0, 2.0])))\nprint(resolver(np.array([[1.0, 2.0], [3.0, 4.0]]), np.array([5.0, 6.0])))\n",
+     "salida": "None\n[-4.   4.5]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Con una matriz singular, en tu computador `solve` lanza `LinAlgError: Singular matrix`. En el editor de PyCode (Pyodide 0.26.4) **no lanza error**: devuelve `nan`. Para que tu código funcione igual en los dos sitios, revisa el rango (o `np.isfinite`) en vez de confiar en la excepción."
+   ],
+   "ver_tambien": [
+    "inv",
+    "lstsq",
+    "LinAlgError",
+    "cond",
+    "matrix_rank"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "inv",
+   "titulo": "np.linalg.inv",
+   "firma": "np.linalg.inv(A)",
+   "resumen": "La inversa de una matriz cuadrada: la que cumple `A @ inv(A) = I`. Si `A` es singular, lanza `LinAlgError`. Para resolver sistemas, prefiere `solve`.",
+   "ejemplos": [
+    {
+     "titulo": "Inversa y comprobación",
+     "codigo": "import numpy as np\nA = np.array([[4.0, 7.0], [2.0, 6.0]])\nAinv = np.linalg.inv(A)\nprint(Ainv)\nprint(np.allclose(A @ Ainv, np.eye(2)))\nprint((np.array([[6, -7], [-2, 4]]) / 10).tolist())\n",
+     "salida": "[[ 0.6 -0.7]\n [-0.2  0.4]]\nTrue\n[[0.6, -0.7], [-0.2, 0.4]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Para 2 × 2: la inversa de `[[a, b], [c, d]]` es `[[d, -b], [-c, a]] / (ad - bc)`. Aquí ad − bc = 10.",
+    "Igual que `solve`: con una matriz singular, en el editor de PyCode `inv` devuelve una matriz de `nan` en vez de lanzar `LinAlgError`."
+   ],
+   "ver_tambien": [
+    "solve",
+    "pinv",
+    "det"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "pinv",
+   "titulo": "np.linalg.pinv",
+   "firma": "np.linalg.pinv(A)",
+   "resumen": "La pseudoinversa de Moore–Penrose, calculada con la SVD. Existe para cualquier matriz (también rectangular o singular). `pinv(A) @ b` da la solución de mínimos cuadrados de norma mínima.",
+   "ejemplos": [
+    {
+     "titulo": "Pseudoinversa de una matriz rectangular",
+     "codigo": "import numpy as np\nA = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])\nP = np.linalg.pinv(A)\nprint(P.round(4))\nprint(np.allclose(A @ P @ A, A))\nprint(np.allclose(P, np.linalg.inv(A.T @ A) @ A.T))\n",
+     "salida": "[[ 0.6667 -0.3333  0.3333]\n [-0.3333  0.6667  0.3333]]\nTrue\nTrue\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "lstsq",
+    "inv",
+    "svd"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "lstsq",
+   "titulo": "np.linalg.lstsq: mínimos cuadrados",
+   "firma": "x, residuos, rango, s = np.linalg.lstsq(A, b, rcond=None)",
+   "resumen": "Cuando hay más ecuaciones que incógnitas, no hay solución exacta: `lstsq` busca la `x` que minimiza `‖A x − b‖²`. Devuelve también la suma de residuos al cuadrado, el rango de `A` y sus valores singulares. Es la regresión lineal.",
+   "ejemplos": [
+    {
+     "titulo": "Ajustar una recta a datos",
+     "codigo": "import numpy as np\nx = np.array([0.0, 1.0, 2.0, 3.0, 4.0])\ny = np.array([1.1, 2.9, 5.2, 7.1, 8.8])\nA = np.column_stack([np.ones_like(x), x])\ncoef, residuos, rango, s = np.linalg.lstsq(A, y, rcond=None)\nprint(coef.round(4))\nprint(residuos.round(4), rango)\nprint(np.polyfit(x, y, 1).round(4))\n",
+     "salida": "[1.1  1.96]\n[0.092] 2\n[1.96 1.1 ]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Pasa siempre `rcond=None` (el valor recomendado) para que no salga un aviso.",
+    "`np.polyfit(x, y, 1)` da los mismos coeficientes en orden inverso: pendiente primero."
+   ],
+   "ver_tambien": [
+    "patron-regresion",
+    "pinv",
+    "solve"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "tensorsolve",
+   "titulo": "np.linalg.tensorsolve",
+   "firma": "np.linalg.tensorsolve(a, b)",
+   "resumen": "Generaliza `solve` a arreglos de más dimensiones: resuelve `tensordot(a, x, axes=x.ndim) = b`. En la práctica de ciencia de datos casi no se usa; se incluye para que la referencia de `numpy.linalg` quede completa.",
+   "ejemplos": [
+    {
+     "titulo": "Equivale a solve después de aplanar",
+     "codigo": "import numpy as np\na = np.eye(6).reshape(6, 2, 3) * 2\nb = np.arange(6.0)\nx = np.linalg.tensorsolve(a, b)\nprint(x.shape)\nprint(x)\n",
+     "salida": "(2, 3)\n[[0.  0.5 1. ]\n [1.5 2.  2.5]]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "solve",
+    "tensorinv"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "tensorinv",
+   "titulo": "np.linalg.tensorinv",
+   "firma": "np.linalg.tensorinv(a, ind=2)",
+   "resumen": "La «inversa» de un tensor respecto de `tensordot`: sirve para resolver con `tensordot(ainv, b)` lo mismo que `tensorsolve(a, b)`. Como `tensorsolve`, es poco usada en análisis de datos.",
+   "ejemplos": [
+    {
+     "titulo": "Inversa de un tensor de 4 ejes",
+     "codigo": "import numpy as np\na = np.eye(4 * 6).reshape(4, 6, 8, 3)\nainv = np.linalg.tensorinv(a, ind=2)\nprint(ainv.shape)\nb = np.random.default_rng(0).random((4, 6))\nprint(np.allclose(np.tensordot(ainv, b), np.linalg.tensorsolve(a, b)))\n",
+     "salida": "(8, 3, 4, 6)\nTrue\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "tensorsolve",
+    "inv"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "LinAlgError",
+   "titulo": "np.linalg.LinAlgError",
+   "firma": "except np.linalg.LinAlgError",
+   "resumen": "La excepción de `numpy.linalg` cuando el cálculo no es posible: una matriz que no es cuadrada donde se exige cuadrada y, en un computador con NumPy instalado, una matriz singular en `inv` o `solve` o una que no es definida positiva en `cholesky`.",
+   "ejemplos": [
+    {
+     "titulo": "Capturar el error",
+     "codigo": "import numpy as np\ntry:\n    np.linalg.inv(np.ones((2, 3)))\nexcept np.linalg.LinAlgError as error:\n    print(type(error).__name__, '-', error)\n",
+     "salida": "LinAlgError - Last 2 dimensions of the array must be square\n"
+    }
+   ],
+   "tipo": "relacionado",
+   "notas": [
+    "En el editor de PyCode (Pyodide 0.26.4), `inv`, `solve` y `cholesky` **no** lanzan esta excepción con matrices singulares o no definidas positivas: devuelven `nan` o un resultado sin sentido. Comprueba antes con `matrix_rank` o `eigvalsh`."
+   ],
+   "ver_tambien": [
+    "solve",
+    "cholesky",
+    "matrix_rank"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "eig",
+   "titulo": "np.linalg.eig",
+   "firma": "valores, vectores = np.linalg.eig(A)",
+   "resumen": "Valores y vectores propios de una matriz cuadrada: `A v = λ v`. Los vectores propios vienen en las **columnas** de `vectores`, normalizados a norma 1. Pueden salir complejos aunque `A` sea real. El orden y el signo de los vectores no están garantizados.",
+   "ejemplos": [
+    {
+     "titulo": "Comprobar A v = λ v",
+     "codigo": "import numpy as np\nA = np.array([[2.0, 0.0], [1.0, 3.0]])\nvalores, vectores = np.linalg.eig(A)\norden = np.argsort(valores)\nprint(valores[orden])\nfor i in orden:\n    v = vectores[:, i]\n    print(np.allclose(A @ v, valores[i] * v), round(np.linalg.norm(v), 10))\n",
+     "salida": "[2. 3.]\nTrue 1.0\nTrue 1.0\n"
+    },
+    {
+     "titulo": "Una rotación tiene valores propios complejos",
+     "codigo": "import numpy as np\nR = np.array([[0.0, -1.0], [1.0, 0.0]])\nprint(np.sort_complex(np.linalg.eigvals(R)))\n",
+     "salida": "[0.-1.j 0.+1.j]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Para matrices simétricas (como una de covarianza) usa `eigh`: es más estable, da valores reales y ordenados de menor a mayor."
+   ],
+   "ver_tambien": [
+    "eigh",
+    "eigvals",
+    "svd"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "eigh",
+   "titulo": "np.linalg.eigh",
+   "firma": "valores, vectores = np.linalg.eigh(S)",
+   "resumen": "Valores y vectores propios de una matriz **simétrica** (o hermitiana). Los valores salen reales y en orden **ascendente**, y los vectores son ortonormales. Es lo que usa el PCA sobre la matriz de covarianza.",
+   "ejemplos": [
+    {
+     "titulo": "Matriz de covarianza",
+     "codigo": "import numpy as np\nS = np.array([[4.0, 2.0], [2.0, 3.0]])\nvalores, vectores = np.linalg.eigh(S)\nprint(valores.round(4))\nprint(np.allclose(vectores.T @ vectores, np.eye(2)))\nprint(np.allclose(vectores @ np.diag(valores) @ vectores.T, S))\n",
+     "salida": "[1.4384 5.5616]\nTrue\nTrue\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "Solo lee el triángulo inferior (por defecto): si la matriz no es simétrica, el resultado es el de otra matriz."
+   ],
+   "ver_tambien": [
+    "eig",
+    "eigvalsh",
+    "patron-pca"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "eigvals",
+   "titulo": "np.linalg.eigvals",
+   "firma": "np.linalg.eigvals(A)",
+   "resumen": "Solo los valores propios, sin los vectores (más rápido cuando no necesitas los vectores).",
+   "ejemplos": [
+    {
+     "titulo": "Valores propios de una triangular",
+     "codigo": "import numpy as np\nA = np.array([[5.0, 1.0, 2.0], [0.0, 3.0, 4.0], [0.0, 0.0, -1.0]])\nprint(np.sort(np.linalg.eigvals(A).real))\n",
+     "salida": "[-1.  3.  5.]\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "En una matriz triangular, los valores propios son los elementos de la diagonal."
+   ],
+   "ver_tambien": [
+    "eig"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "eigvalsh",
+   "titulo": "np.linalg.eigvalsh",
+   "firma": "np.linalg.eigvalsh(S)",
+   "resumen": "Solo los valores propios de una matriz simétrica, reales y en orden ascendente.",
+   "ejemplos": [
+    {
+     "titulo": "¿Es definida positiva?",
+     "codigo": "import numpy as np\nS = np.array([[2.0, -1.0], [-1.0, 2.0]])\nprint(np.linalg.eigvalsh(S), bool(np.all(np.linalg.eigvalsh(S) > 0)))\n",
+     "salida": "[1. 3.] True\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "eigh",
+    "cholesky"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "svd",
+   "titulo": "np.linalg.svd",
+   "firma": "U, s, Vt = np.linalg.svd(A, full_matrices=True)",
+   "resumen": "La descomposición en valores singulares: `A = U Σ Vᵀ`, con `U` y `V` ortogonales y los valores singulares `s` (no negativos, en orden **descendente**). Existe para cualquier matriz. `full_matrices=False` da la versión reducida, la que se usa en la práctica.",
+   "ejemplos": [
+    {
+     "titulo": "Reconstruir A y aproximarla con rango 1",
+     "codigo": "import numpy as np\nA = np.array([[3.0, 1.0, 1.0], [-1.0, 3.0, 1.0]])\nU, s, Vt = np.linalg.svd(A, full_matrices=False)\nprint(U.shape, s.round(4), Vt.shape)\nprint(np.allclose(U @ np.diag(s) @ Vt, A))\nA1 = s[0] * np.outer(U[:, 0], Vt[0])\nprint(np.linalg.matrix_rank(A1), round(np.linalg.norm(A - A1), 4), round(s[1], 4))\n",
+     "salida": "(2, 2) [3.4641 3.1623] (2, 3)\nTrue\n1 3.1623 3.1623\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "El error de la mejor aproximación de rango 1 (en norma de Frobenius) es exactamente el segundo valor singular: teorema de Eckart–Young."
+   ],
+   "ver_tambien": [
+    "patron-pca",
+    "pinv",
+    "matrix_rank"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "qr",
+   "titulo": "np.linalg.qr",
+   "firma": "Q, R = np.linalg.qr(A)",
+   "resumen": "Factoriza `A = Q R` con `Q` de columnas ortonormales y `R` triangular superior. Se usa para resolver mínimos cuadrados de forma estable.",
+   "ejemplos": [
+    {
+     "titulo": "Q ortonormal, R triangular",
+     "codigo": "import numpy as np\nA = np.array([[1.0, 1.0], [1.0, 2.0], [1.0, 3.0]])\nQ, R = np.linalg.qr(A)\nprint(Q.shape, R.shape)\nprint(np.allclose(Q.T @ Q, np.eye(2)), np.allclose(np.triu(R), R), np.allclose(Q @ R, A))\n",
+     "salida": "(3, 2) (2, 2)\nTrue True True\n"
+    }
+   ],
+   "tipo": "funcion",
+   "ver_tambien": [
+    "lstsq",
+    "cholesky"
+   ],
+   "parametros": [],
+   "notas": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "cholesky",
+   "titulo": "np.linalg.cholesky",
+   "firma": "L = np.linalg.cholesky(S)",
+   "resumen": "Para una matriz simétrica **definida positiva**, la escribe como `S = L Lᵀ` con `L` triangular inferior. Se usa para simular variables normales correlacionadas. Comprueba antes que la matriz sea definida positiva (todos sus valores propios mayores que 0).",
+   "ejemplos": [
+    {
+     "titulo": "Factorizar y simular correlación",
+     "codigo": "import numpy as np\nS = np.array([[4.0, 2.0], [2.0, 3.0]])\nL = np.linalg.cholesky(S)\nprint(L.round(4))\nprint(np.allclose(L @ L.T, S))\nrng = np.random.default_rng(1)\nz = rng.standard_normal((2, 100_000))\nx = L @ z\nprint(np.cov(x).round(1))\nM = np.array([[1.0, 2.0], [2.0, 1.0]])\nprint(np.linalg.eigvalsh(M), bool(np.all(np.linalg.eigvalsh(M) > 0)))\n",
+     "salida": "[[2.     0.    ]\n [1.     1.4142]]\nTrue\n[[4. 2.]\n [2. 3.]]\n[-1.  3.] False\n"
+    }
+   ],
+   "tipo": "funcion",
+   "notas": [
+    "En un computador con NumPy, `cholesky` de una matriz no definida positiva lanza `LinAlgError`; en el editor de PyCode no siempre lo hace. Por eso el ejemplo revisa los valores propios."
+   ],
+   "ver_tambien": [
+    "eigvalsh",
+    "qr",
+    "LinAlgError"
+   ],
+   "parametros": [],
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-estandarizar",
+   "tipo": "patron",
+   "titulo": "Estandarizar columnas (z-score)",
+   "resumen": "Restar la media de cada columna y dividir entre su desviación estándar, con `axis=0` y broadcasting. Es lo que hace `StandardScaler` de scikit-learn (que usa `ddof=0`).",
+   "ejemplos": [
+    {
+     "titulo": "Media 0 y desviación 1 por columna",
+     "codigo": "import numpy as np\nX = np.array([[1.0, 200.0], [2.0, 300.0], [3.0, 400.0]])\nZ = (X - X.mean(axis=0)) / X.std(axis=0)\nprint(Z.round(4))\nprint(Z.mean(axis=0).round(10), Z.std(axis=0))\n",
+     "salida": "[[-1.2247 -1.2247]\n [ 0.      0.    ]\n [ 1.2247  1.2247]]\n[0. 0.] [1. 1.]\n"
+    }
+   ],
+   "ver_tambien": [
+    "broadcasting",
+    "reducciones"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-distancias",
+   "tipo": "patron",
+   "titulo": "Distancias entre todos los puntos",
+   "resumen": "Con broadcasting se calcula la matriz de distancias euclidianas sin bucles: `X[:, None, :] - Y[None, :, :]` tiene forma `(n, m, d)`, y la norma sobre el último eje deja `(n, m)`. Es el corazón de KNN y de k-means.",
+   "ejemplos": [
+    {
+     "titulo": "Vecino más cercano",
+     "codigo": "import numpy as np\npuntos = np.array([[0.0, 0.0], [3.0, 4.0], [1.0, 1.0]])\nconsulta = np.array([[2.0, 2.0], [0.0, 1.0]])\nD = np.linalg.norm(consulta[:, None, :] - puntos[None, :, :], axis=2)\nprint(D.round(4))\nprint(D.argmin(axis=1))\n",
+     "salida": "[[2.8284 2.2361 1.4142]\n [1.     4.2426 1.    ]]\n[2 0]\n"
+    }
+   ],
+   "ver_tambien": [
+    "broadcasting",
+    "norm"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-regresion",
+   "tipo": "patron",
+   "titulo": "Regresión lineal: tres caminos, un resultado",
+   "resumen": "Los coeficientes de mínimos cuadrados salen de las ecuaciones normales `(XᵀX) β = Xᵀy`. Con `solve` sobre las ecuaciones normales, con `lstsq` o con `pinv` se obtiene lo mismo; `lstsq` es el más estable cuando `XᵀX` está mal condicionada.",
+   "ejemplos": [
+    {
+     "titulo": "Comparar los tres métodos",
+     "codigo": "import numpy as np\nrng = np.random.default_rng(7)\nx1, x2 = rng.random(50), rng.random(50)\ny = 1.5 + 2.0 * x1 - 3.0 * x2 + rng.normal(0, 0.1, 50)\nX = np.column_stack([np.ones(50), x1, x2])\nb_normal = np.linalg.solve(X.T @ X, X.T @ y)\nb_lstsq = np.linalg.lstsq(X, y, rcond=None)[0]\nb_pinv = np.linalg.pinv(X) @ y\nprint(b_lstsq.round(3))\nprint(np.allclose(b_normal, b_lstsq), np.allclose(b_pinv, b_lstsq))\n",
+     "salida": "[ 1.49   1.976 -2.988]\nTrue True\n"
+    }
+   ],
+   "ver_tambien": [
+    "lstsq",
+    "solve",
+    "pinv"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-pca",
+   "tipo": "patron",
+   "titulo": "PCA desde cero con SVD",
+   "resumen": "Centrar los datos y aplicar la SVD: las filas de `Vt` son las direcciones principales y `s² / (n − 1)` las varianzas que explica cada una (los valores propios de la matriz de covarianza).",
+   "ejemplos": [
+    {
+     "titulo": "Varianza explicada",
+     "codigo": "import numpy as np\nrng = np.random.default_rng(3)\nt = rng.normal(size=200)\nX = np.column_stack([t, 2 * t + rng.normal(0, 0.3, 200)])\nXc = X - X.mean(axis=0)\nU, s, Vt = np.linalg.svd(Xc, full_matrices=False)\nvar = s ** 2 / (len(X) - 1)\nprint((var / var.sum()).round(4))\nprint(np.allclose(np.sort(var), np.linalg.eigvalsh(np.cov(X, rowvar=False))))\n",
+     "salida": "[0.9969 0.0031]\nTrue\n"
+    }
+   ],
+   "ver_tambien": [
+    "svd",
+    "eigh"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-topk",
+   "tipo": "patron",
+   "titulo": "Los k mayores y one-hot",
+   "resumen": "`argsort` da las posiciones de los k mayores; `np.eye(k)[etiquetas]` convierte etiquetas enteras en vectores one-hot con indexado de listas.",
+   "ejemplos": [
+    {
+     "titulo": "Top-3 y one-hot",
+     "codigo": "import numpy as np\npuntajes = np.array([0.2, 0.9, 0.4, 0.7, 0.1])\nprint(np.argsort(puntajes)[::-1][:3])\netiquetas = np.array([0, 2, 1, 2])\nprint(np.eye(3, dtype=int)[etiquetas])\n",
+     "salida": "[1 3 2]\n[[1 0 0]\n [0 0 1]\n [0 1 0]\n [0 0 1]]\n"
+    }
+   ],
+   "ver_tambien": [
+    "argsort",
+    "fancy"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-softmax",
+   "tipo": "patron",
+   "titulo": "Softmax estable",
+   "resumen": "Para convertir puntajes en probabilidades se usa `exp(z) / sum(exp(z))`. Restar primero el máximo no cambia el resultado y evita que `exp` se desborde.",
+   "ejemplos": [
+    {
+     "titulo": "Con y sin restar el máximo",
+     "codigo": "import numpy as np\nz = np.array([1000.0, 1001.0, 1002.0])\nwith np.errstate(over='ignore', invalid='ignore'):\n    ingenuo = np.exp(z) / np.exp(z).sum()\nprint(ingenuo)\ne = np.exp(z - z.max())\np = e / e.sum()\nprint(p.round(4), round(p.sum(), 10))\n",
+     "salida": "[nan nan nan]\n[0.09   0.2447 0.6652] 1.0\n"
+    }
+   ],
+   "ver_tambien": [
+    "ufuncs",
+    "reducciones"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "patron-split",
+   "tipo": "patron",
+   "titulo": "Dividir datos en entrenamiento y prueba",
+   "resumen": "Barajar los índices con una semilla y cortar: así las filas de `X` y `y` siguen emparejadas.",
+   "ejemplos": [
+    {
+     "titulo": "80 % y 20 %, reproducible",
+     "codigo": "import numpy as np\nX = np.arange(20).reshape(10, 2)\ny = np.arange(10)\nrng = np.random.default_rng(0)\nidx = rng.permutation(len(X))\ncorte = int(0.8 * len(X))\nentrena, prueba = idx[:corte], idx[corte:]\nprint(len(entrena), len(prueba))\nprint(bool(np.all(X[prueba][:, 0] // 2 == y[prueba])))\nprint(sorted(np.concatenate([entrena, prueba]).tolist()) == list(range(10)))\n",
+     "salida": "8 2\nTrue\nTrue\n"
+    }
+   ],
+   "ver_tambien": [
+    "aleatorio",
+    "fancy"
+   ],
+   "parametros": [],
+   "notas": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "errores",
+   "tipo": "error",
+   "titulo": "Errores comunes",
+   "resumen": "Los tropiezos más frecuentes con NumPy en los retos.",
+   "ejemplos": [
+    {
+     "titulo": "1. Vector (n,) frente a columna (n, 1)",
+     "codigo": "import numpy as np\nv = np.array([1, 2, 3])\ncol = v.reshape(-1, 1)\nprint((v - col).shape)\nprint((v - v).shape)\n",
+     "salida": "(3, 3)\n(3,)\n"
+    },
+    {
+     "titulo": "2. Cambiar una vista sin querer",
+     "codigo": "import numpy as np\ndatos = np.array([5, 6, 7])\nprimeros = datos[:2]\nprimeros *= 0\nprint(datos)\n",
+     "salida": "[0 0 7]\n"
+    },
+    {
+     "titulo": "3. and/or en lugar de & y |",
+     "codigo": "import numpy as np\nx = np.array([1, 5, 9])\ntry:\n    x[(x > 2) and (x < 8)]\nexcept ValueError as error:\n    print('ValueError:', error)\nprint(x[(x > 2) & (x < 8)])\n",
+     "salida": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()\n[5]\n"
+    },
+    {
+     "titulo": "4. * no es producto de matrices",
+     "codigo": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint((A * A).tolist(), (A @ A).tolist())\n",
+     "salida": "[[1, 4], [9, 16]] [[7, 10], [15, 22]]\n"
+    },
+    {
+     "titulo": "5. Desbordamiento silencioso de enteros",
+     "codigo": "import numpy as np\na = np.array([100, 27], dtype=np.int8)\nprint(a + a)\nb = np.array([50_000], dtype=np.int32)\nprint(b * b, 50_000 * 50_000)\n",
+     "salida": "[-56  54]\n[-1794967296] 2500000000\n"
+    },
+    {
+     "titulo": "6. En el editor, una matriz singular no da error",
+     "codigo": "import numpy as np\nA = np.array([[1.0, 2.0], [2.0, 4.0]])\nprint(np.linalg.matrix_rank(A))\nprint(round(np.linalg.det(A), 10))\n",
+     "salida": "1\n0.0\n"
+    }
+   ],
+   "notas": [
+    "En el ejemplo 5, `int8` guarda de −128 a 127 y `int32` hasta 2 147 483 647: el resultado «da la vuelta» sin avisar. Los enteros de Python, en cambio, crecen lo que haga falta. En el editor de PyCode el entero por defecto es `int32`, así que esto pasa antes que en tu computador.",
+    "En el ejemplo 6: con rango 1 < 2, la matriz es singular. No esperes `LinAlgError` en el editor: ver `solve`."
+   ],
+   "ver_tambien": [
+    "atributos",
+    "vistas",
+    "booleano",
+    "matmul"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  },
+  {
+   "slug": "costo",
+   "tipo": "concepto",
+   "titulo": "Vectorizar: por qué NumPy es rápido",
+   "resumen": "Una operación de NumPy recorre los datos en código compilado, sin el costo de interpretar cada vuelta de un bucle de Python. La regla práctica: si escribes un `for` sobre los elementos de un arreglo, casi siempre existe una función o una expresión con broadcasting que lo reemplaza.",
+   "ejemplos": [
+    {
+     "titulo": "El mismo cálculo con bucle y vectorizado",
+     "codigo": "import numpy as np\nx = np.arange(1, 100_001, dtype=float)\ntotal = 0.0\nfor v in x:\n    total += v * v\nprint(total == (x * x).sum(), total == float(x @ x))\n",
+     "salida": "True True\n"
+    }
+   ],
+   "notas": [
+    "La suma de los cuadrados de 1 a n es n(n+1)(2n+1)/6; con n = 100 000 da 333 338 333 350 000, que cabe exacto en un `float64`."
+   ],
+   "ver_tambien": [
+    "ndarray",
+    "broadcasting"
+   ],
+   "parametros": [],
+   "firma": "",
+   "devuelve": "",
+   "desde": "",
+   "costo": "",
+   "usado_en": []
+  }
+ ]
+}
