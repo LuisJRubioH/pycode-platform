@@ -42,6 +42,8 @@ class ExerciseResponse(BaseModel):
     # Enunciado estructurado del ejercicio no-código. Público a propósito.
     # `answer_key` NO está aquí y no debe añadirse: hay un test de no-leak.
     spec: Optional[dict] = None
+    # Titulo de la seccion `##` en la que se muestra. Nulo = al final.
+    section_anchor: Optional[str] = None
     # Derivado de las CodeSubmission del usuario (regla única de
     # progress_service). Nunca se persiste en la tabla Exercise.
     completed: bool = False

@@ -31,6 +31,9 @@ class ExerciseTemplate:
     exercise_type: str = "code"
     spec: dict = field(default_factory=dict)
     answer_key: dict = field(default_factory=dict)
+    # Titulo exacto de la seccion `##` donde se muestra la practica. Sin el, va
+    # al final de la leccion.
+    section_anchor: str | None = None
 
 
 @dataclass(frozen=True)
@@ -39369,6 +39372,7 @@ async def seed_lessons_with_exercises(db: AsyncSession) -> int:
                         exercise_type=ex.exercise_type,
                         spec=dict(ex.spec),
                         answer_key=dict(ex.answer_key),
+                        section_anchor=ex.section_anchor,
                         order=index,
                     )
                 )
@@ -39383,6 +39387,7 @@ async def seed_lessons_with_exercises(db: AsyncSession) -> int:
                 row.exercise_type = ex.exercise_type
                 row.spec = dict(ex.spec)
                 row.answer_key = dict(ex.answer_key)
+                row.section_anchor = ex.section_anchor
                 row.order = index
 
         # Limpia ejercicios que ya no estan en el template (renombrados o
