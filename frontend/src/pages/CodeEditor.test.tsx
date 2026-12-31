@@ -106,7 +106,7 @@ function UbicacionActual() {
   return <span data-testid="ubicacion">{location.search}</span>
 }
 
-function renderEditor(url: string) {
+function renderEditor(url: string | { pathname: string; search: string; state: unknown }) {
   return render(
     <MemoryRouter initialEntries={[url]}>
       <Routes>
@@ -729,6 +729,34 @@ describe('CodeEditor — ejemplos de la leccion y la referencia', () => {
       '/lessons/7#ejemplo-1'
     )
     expect(screen.queryByText(/Ejercicio 1 de/)).not.toBeInTheDocument()
+  })
+
+  it('con el ejemplo en el enlace lo pone sin pedir nada al servidor', async () => {
+    renderEditor({
+      pathname: '/editor',
+      search: '?leccion=7&ejemplo=0',
+      state: { ejemplo: { codigo: 'x = 9', titulo: 'Pandas esencial' } },
+    })
+    await waitFor(() => expect(screen.getByTestId('monaco')).toHaveValue('x = 9'))
+    expect(screen.getByText('Ejemplo de «Pandas esencial»')).toBeInTheDocument()
+    expect(getMock).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['/editor?leccion=7&ejemplo=0', 'Cargando el ejemplo…'],
+    ['/editor?lesson=7', 'Cargando el ejercicio…'],
+    ['/editor?challenge=3', 'Cargando el reto…'],
+  ])('mientras llega lo que pide %s dice que esta cargando', (ruta, texto) => {
+    getMock.mockReturnValue(new Promise(() => {}))
+    renderEditor(ruta)
+    expect(screen.getByText(texto)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Ejecutar$/ })).toBeDisabled()
+  })
+
+  it('el aviso de carga se va cuando llega el ejemplo', async () => {
+    renderEditor('/editor?leccion=7&ejemplo=0')
+    await waitFor(() => expect(screen.getByTestId('monaco')).toHaveValue('x = 1'))
+    expect(screen.queryByText(/^Cargando/)).not.toBeInTheDocument()
   })
 
   it('avisa si el ejemplo no existe y deja volver', async () => {

@@ -56,7 +56,7 @@ describe('LessonSections e indice', () => {
     const { container } = render(
       <>
         <LessonIndex entradas={secciones.map((s) => ({ id: s.id, titulo: s.titulo }))} />
-        <LessonSections leccionId={7} intro={intro} secciones={secciones} />
+        <LessonSections leccionId={7} titulo="Bucles" intro={intro} secciones={secciones} />
       </>,
       { wrapper: MemoryRouter }
     )
@@ -71,7 +71,7 @@ describe('LessonSections e indice', () => {
 
   it('las secciones semanticas llevan su tipo y su titulo como encabezado', () => {
     const { intro, secciones } = partirEnSecciones(LECCION)
-    render(<LessonSections leccionId={7} intro={intro} secciones={secciones} />, {
+    render(<LessonSections leccionId={7} titulo="Bucles" intro={intro} secciones={secciones} />, {
       wrapper: MemoryRouter,
     })
     const errores = screen.getByRole('region', { name: 'Errores comunes' })
@@ -90,7 +90,7 @@ describe('ejemplos de la leccion', () => {
       )
     )
     const { container } = render(
-      <LessonSections leccionId={7} intro={intro} secciones={secciones} />,
+      <LessonSections leccionId={7} titulo="Bucles" intro={intro} secciones={secciones} />,
       { wrapper: MemoryRouter }
     )
     const enlaces = screen.getAllByRole('link', { name: 'Probar en el editor' })

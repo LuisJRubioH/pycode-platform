@@ -283,6 +283,7 @@ const LessonDetail: React.FC = () => {
           <div className="card p-6 sm:p-8">
             <LessonSections
               leccionId={lesson.id}
+              titulo={lesson.title}
               intro={partes.intro}
               secciones={partes.secciones}
               alFinal={(id) => {

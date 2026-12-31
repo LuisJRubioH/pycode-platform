@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import Editor, { useMonaco } from '@monaco-editor/react'
 import {
   Play,
@@ -49,7 +49,7 @@ import {
 } from '../editor/temas'
 import { useTemaStore } from '../stores/temaStore'
 import { conDesde, leerDesde } from '../services/volver'
-import { ejemplosPython, leerOrigen, urlOrigen } from '../services/ejemplos'
+import { ejemplosPython, leerEstadoEjemplo, leerOrigen, urlOrigen } from '../services/ejemplos'
 
 // El modo libre arranca vacio: es para el codigo propio del alumno (ejemplos
 // suyos o ejercicios de fuera de la plataforma), no para un ejemplo nuestro.
@@ -238,6 +238,7 @@ const CodeEditor: React.FC = () => {
     null
   )
   const [errorEjemplo, setErrorEjemplo] = useState('')
+  const { state: estadoEnlace } = useLocation()
 
   const monaco = useMonaco()
 
@@ -286,7 +287,11 @@ const CodeEditor: React.FC = () => {
     const cargar = async () => {
       let codigo: string | undefined
       let titulo: string | undefined
-      if (origen.tipo === 'leccion') {
+      const recibido = leerEstadoEjemplo(estadoEnlace)
+      if (recibido) {
+        codigo = recibido.codigo
+        titulo = recibido.titulo
+      } else if (origen.tipo === 'leccion') {
         const leccion = await api.get(`/lessons/${origen.id}`)
         if (!leccion.ok) throw new Error(`status ${leccion.status}`)
         const datos = (await leccion.json()) as { title: string; content: string }
@@ -439,6 +444,20 @@ const CodeEditor: React.FC = () => {
   }, [exercises, exerciseParam])
 
   const activeExercise = activeIndex >= 0 ? exercises[activeIndex] : null
+
+  // Lo que pide la URL aun no ha llegado. Sin avisar, el editor se veia vacio
+  // (o con el codigo del reto anterior) y parecia roto.
+  const cargando = lessonParam
+    ? !lessonError && String(lesson?.id) !== lessonParam
+      ? 'el ejercicio'
+      : null
+    : challengeParam
+      ? !challengeError && String(challenge?.id) !== challengeParam
+        ? 'el reto'
+        : null
+      : claveEjemplo && !errorEjemplo && ejemplo?.clave !== claveEjemplo
+        ? 'el ejemplo'
+        : null
 
   // Solo reseteamos editor/salida/tests cuando cambia de verdad el ejercicio
   // activo. Refrescar la lección (p.ej. tras aprobar los tests) no debe
@@ -621,8 +640,8 @@ const CodeEditor: React.FC = () => {
   // debajo" y, si le llegara antes, se tragaria el atajo cuando el foco esta
   // en el editor. El ref evita registrar el listener en cada render sin que
   // se quede con un `code` viejo.
-  const atajoRef = useRef({ runCode, isRunning })
-  atajoRef.current = { runCode, isRunning }
+  const atajoRef = useRef({ runCode, isRunning: isRunning || cargando !== null })
+  atajoRef.current = { runCode, isRunning: isRunning || cargando !== null }
   useEffect(() => {
     const alPulsar = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return
@@ -951,7 +970,7 @@ const CodeEditor: React.FC = () => {
         <div className="flex flex-wrap items-center justify-end gap-2">
           <button
             onClick={runCode}
-            disabled={isRunning}
+            disabled={isRunning || cargando !== null}
             className="btn-primary disabled:opacity-50"
             title={`Ejecutar (${ATAJO_EJECUTAR})`}
             aria-keyshortcuts="Control+Enter Meta+Enter"
@@ -1401,9 +1420,18 @@ const CodeEditor: React.FC = () => {
         {/* El fondo del tema desde antes de que cargue Monaco: sin el, el
             hueco salia en blanco hasta que llegaba el editor oscuro. */}
         <div
-          className="h-[60dvh] min-h-[18rem] min-w-0 lg:h-auto lg:min-h-0 lg:flex-1"
+          className="relative h-[60dvh] min-h-[18rem] min-w-0 lg:h-auto lg:min-h-0 lg:flex-1"
           style={{ backgroundColor: paleta.fondo }}
         >
+          {cargando && (
+            <p
+              role="status"
+              className="absolute inset-0 z-10 flex items-center justify-center p-4 text-sm"
+              style={{ backgroundColor: paleta.fondo, color: paleta.texto }}
+            >
+              Cargando {cargando}…
+            </p>
+          )}
           <Editor
             height="100%"
             defaultLanguage={PYTHON_ID}
@@ -1414,6 +1442,7 @@ const CodeEditor: React.FC = () => {
             loading={<span style={{ color: paleta.texto }}>Cargando editor...</span>}
             options={{
               ...SIN_COLORES_POR_NIVEL,
+              readOnly: cargando !== null,
               minimap: { enabled: minimap },
               fontSize,
               fontFamily: 'IBM Plex Mono, monospace',
@@ -1451,7 +1480,7 @@ const CodeEditor: React.FC = () => {
               ) : (
                 <button
                   onClick={runCode}
-                  disabled={isRunning}
+                  disabled={isRunning || cargando !== null}
                   aria-label="Ejecutar el código y ver la salida"
                   className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-principal px-3 py-1 text-xs font-semibold text-sobre-principal shadow hover:bg-principal-hover disabled:opacity-50"
                   title={`Ejecutar (${ATAJO_EJECUTAR})`}

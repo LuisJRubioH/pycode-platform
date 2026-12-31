@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
 import Markdown from '../Markdown'
 import EjercicioReferencia from './EjercicioReferencia'
 import Texto from './Texto'
-import { idEjemplo, urlEditor } from '../../services/ejemplos'
+import { idEjemplo, urlEditor, type EstadoEjemplo } from '../../services/ejemplos'
 import { conDesde } from '../../services/volver'
 import { rutaEntrada, TIPOS, type Entrada, type Tema, type TemaIndice } from './tipos'
 
@@ -45,6 +45,9 @@ export default function EntradaReferencia({ indice, tema, entrada }: Props) {
       </pre>
       <Link
         to={urlEditor({ tipo: 'referencia', tema: tema.tema.slug, entrada: entrada.slug, n })}
+        state={
+          { ejemplo: { codigo: ejemplo.codigo, titulo: entrada.titulo } } satisfies EstadoEjemplo
+        }
         className="btn-secondary inline-flex items-center gap-2 text-sm"
       >
         <Play className="h-4 w-4" aria-hidden="true" />

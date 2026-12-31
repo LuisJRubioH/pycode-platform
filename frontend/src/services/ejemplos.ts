@@ -38,6 +38,22 @@ export type Origen =
   | { tipo: 'referencia'; tema: string; entrada: string; n: number }
   | { tipo: 'leccion'; id: number; n: number }
 
+/**
+ * El ejemplo viaja tambien en el estado del enlace: la pagina de origen ya lo
+ * tiene, y pedir la leccion otra vez dejaba el editor vacio varios segundos.
+ * En otra pestana no hay estado, y entonces se pide.
+ */
+export interface EstadoEjemplo {
+  ejemplo: { codigo: string; titulo: string }
+}
+
+export function leerEstadoEjemplo(estado: unknown): EstadoEjemplo['ejemplo'] | null {
+  const ejemplo = (estado as Partial<EstadoEjemplo> | null)?.ejemplo
+  return typeof ejemplo?.codigo === 'string' && typeof ejemplo.titulo === 'string'
+    ? ejemplo
+    : null
+}
+
 export const idEjemplo = (n: number) => `ejemplo-${n}`
 
 export function urlEditor(origen: Origen): string {
