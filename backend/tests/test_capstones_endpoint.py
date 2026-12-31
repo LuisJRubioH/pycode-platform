@@ -418,3 +418,61 @@ def test_track5_capstone_structure_integrity():
     # Los tests se corrigen con un LLM falso: ninguno debe usar el real.
     for test in cap["hidden_tests"]:
         assert "llm_complete" not in test["code"], test["name"]
+
+
+@pytest.mark.asyncio
+async def test_el_seed_actualiza_un_capstone_sin_tocar_sus_entregas(
+    client, auth_headers
+):
+    """Ampliar un capstone llega a los que ya estan en la base, con su id."""
+    from sqlalchemy import select
+
+    from app.services.capstone_seed import CAPSTONES
+
+    slug = "track-0-del-pseudocodigo-al-python"
+    await _ensure_real_seeded()
+    async with async_session_maker() as session:
+        cap = (
+            await session.execute(select(Capstone).where(Capstone.slug == slug))
+        ).scalar_one()
+        cap_id, titulo = cap.id, cap.title
+        # Como estaba antes de ampliarlo.
+        cap.requirements = cap.requirements[:8]
+        cap.hidden_tests = cap.hidden_tests[:8]
+        cap.estimated_hours = 6
+        await session.commit()
+
+    enviado = await client.post(
+        f"/api/v1/capstones/{slug}/submissions",
+        headers=auth_headers,
+        json={
+            "files": [{"path": "algoritmos.py", "content": "x = 1"}],
+            "tests_passed": 8,
+            "tests_total": 8,
+            "test_results": [],
+        },
+    )
+    assert enviado.status_code == 201, enviado.text
+    assert enviado.json()["status"] == "passed"
+
+    await _ensure_real_seeded()
+
+    datos = next(c for c in CAPSTONES if c["slug"] == slug)
+    async with async_session_maker() as session:
+        cap = (
+            await session.execute(select(Capstone).where(Capstone.slug == slug))
+        ).scalar_one()
+        assert (cap.id, cap.title) == (cap_id, titulo)
+        assert cap.requirements == datos["requirements"]
+        assert cap.hidden_tests == datos["hidden_tests"]
+        assert len(cap.hidden_tests) == 10
+        assert cap.estimated_hours == 8
+        entregas = (
+            await session.execute(
+                select(CapstoneSubmission).where(
+                    CapstoneSubmission.capstone_id == cap_id,
+                    CapstoneSubmission.id == enviado.json()["id"],
+                )
+            )
+        ).scalars()
+        assert [(e.status, e.tests_total) for e in entregas] == [("passed", 8)]
