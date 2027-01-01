@@ -4,7 +4,7 @@ import PanelRutas from '../components/rutas/PanelRutas'
 import type { LeccionResumen } from '../components/rutas/datos'
 import type { ContextoRutas } from '../components/rutas/contexto'
 import { api } from '../services/api'
-import { getRutaActiva, getRutas, type Ruta } from '../services/rutas'
+import { getRutaActiva, getRutas, olvidarRutas, type Ruta } from '../services/rutas'
 import { useAuthStore } from '../stores/authStore'
 
 /** Rutas y lecciones: el panel a la izquierda y la pagina a la derecha. */
@@ -75,7 +75,14 @@ function ConPanel() {
     if (falta) rutas?.forEach((r) => void cargarRuta(r.slug))
   }, [falta, rutas, cargarRuta])
 
-  const contexto: ContextoRutas = { rutas: rutas ?? [], porRuta, refrescar }
+  const contexto: ContextoRutas = {
+    rutas: rutas ?? [],
+    porRuta,
+    refrescar: () => {
+      olvidarRutas()
+      refrescar()
+    },
+  }
 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-start">

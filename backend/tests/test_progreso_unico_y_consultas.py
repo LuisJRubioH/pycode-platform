@@ -130,6 +130,15 @@ async def test_el_estado_por_curso_no_consulta_curso_a_curso(
     assert len(consultas) <= 7, consultas
 
 
+async def test_la_lista_de_rutas_no_consulta_ruta_a_ruta(
+    client, user_a, leccion, consultas
+):
+    consultas.clear()
+    r = await client.get("/api/v1/routes", headers=user_a["headers"])
+    assert r.status_code == 200 and len(r.json()["rutas"]) > 3
+    assert len(consultas) == 3, consultas  # usuario, lecciones y avance
+
+
 @pytest.mark.parametrize(
     "ruta",
     [

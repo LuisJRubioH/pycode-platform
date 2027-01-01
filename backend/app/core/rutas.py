@@ -135,8 +135,3 @@ validar_rutas()
 
 def ruta_por_slug(slug: str) -> Ruta | None:
     return next((ruta for ruta in RUTAS if ruta.slug == slug), None)
-
-
-def ruta_de_track(track: str) -> Ruta | None:
-    """Primera ruta que contiene el track; None si no está en ninguna."""
-    return next((ruta for ruta in RUTAS if track in ruta.tracks), None)

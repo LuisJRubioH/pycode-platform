@@ -9,11 +9,7 @@ from app.core.security import get_current_active_user
 from app.core.tracks import track_title
 from app.models.user import User
 from app.schemas.rutas import RutaOut, RutasOut, RutaTrackOut
-from app.services.rutas_service import (
-    lecciones_completadas,
-    lecciones_de_ruta,
-    ruta_sugerida,
-)
+from app.services.rutas_service import rutas_con_avance
 
 router = APIRouter()
 
@@ -26,10 +22,10 @@ async def list_routes(
     current_user: User = Depends(get_current_active_user),
 ):
     """Rutas disponibles, con el avance del usuario y la ruta sugerida."""
-    hechas = await lecciones_completadas(db, current_user.id)
+    totales, sugerida = await rutas_con_avance(db, current_user.id)
     rutas = []
     for ruta in RUTAS:
-        lecciones = await lecciones_de_ruta(db, ruta)
+        total, completadas = totales[ruta.slug]
         rutas.append(
             RutaOut(
                 slug=ruta.slug,
@@ -44,8 +40,8 @@ async def list_routes(
                     )
                     for track in ruta.tracks
                 ],
-                lecciones_total=len(lecciones),
-                lecciones_completadas=sum(1 for x in lecciones if x.id in hechas),
+                lecciones_total=total,
+                lecciones_completadas=completadas,
             )
         )
-    return RutasOut(rutas=rutas, sugerida=await ruta_sugerida(db, current_user.id))
+    return RutasOut(rutas=rutas, sugerida=sugerida)
