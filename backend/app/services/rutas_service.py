@@ -2,17 +2,26 @@
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import defer
 
 from app.core.rutas import RUTAS, Ruta, ruta_de_track
 from app.core.tracks import orden_de_track
 from app.models.learning import Lesson, UserProgress
 
 
+def sin_contenido():
+    """Para los listados: el texto de todas las lecciones pesa más de 1 MB y
+    ahí solo se muestran títulos. `raiseload` avisa si alguien lo lee."""
+    return defer(Lesson.content, raiseload=True)
+
+
 async def lecciones_de_ruta(db: AsyncSession, ruta: Ruta) -> list[Lesson]:
     """Lecciones activas de la ruta: por módulo y `order`; las compartidas, al
     final."""
     result = await db.execute(
-        select(Lesson).where(
+        select(Lesson)
+        .options(sin_contenido())
+        .where(
             Lesson.is_active,
             or_(
                 Lesson.track.in_(ruta.tracks),
@@ -45,7 +54,9 @@ async def antes_de_empezar(db: AsyncSession, lecciones: list[Lesson]) -> list[Le
     if not fuera:
         return []
     result = await db.execute(
-        select(Lesson).where(Lesson.is_active, Lesson.id.in_(fuera))
+        select(Lesson)
+        .options(sin_contenido())
+        .where(Lesson.is_active, Lesson.id.in_(fuera))
     )
     return sorted(
         result.scalars().all(),

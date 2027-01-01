@@ -10,6 +10,7 @@ from jwt import InvalidTokenError
 import bcrypt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -71,6 +72,19 @@ def decode_refresh_token(token: str) -> dict:
     return payload
 
 
+async def fijar_usuario_rls(db: AsyncSession, user_id: int) -> None:
+    """Fija el usuario que filtran las políticas RLS (migración 0004).
+
+    Vale solo para la transacción en curso: hay que repetirlo tras un commit.
+    Sobre SQLite no hace nada.
+    """
+    if db.get_bind().dialect.name == "postgresql":
+        await db.execute(
+            text("SELECT set_config('app.current_user_id', :uid, true)"),
+            {"uid": str(user_id)},
+        )
+
+
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: AsyncSession = Depends(get_db),
@@ -101,14 +115,7 @@ async def get_current_user(
     except InvalidTokenError:
         raise credentials_exception
 
-    from sqlalchemy import select, text
-
-    bind = db.get_bind()
-    if bind.dialect.name == "postgresql":
-        await db.execute(
-            text("SELECT set_config('app.current_user_id', :uid, true)"),
-            {"uid": str(int(user_id))},
-        )
+    await fijar_usuario_rls(db, int(user_id))
 
     result = await db.execute(select(User).where(User.id == int(user_id)))
     user = result.scalar_one_or_none()

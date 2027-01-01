@@ -7,12 +7,15 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
+from sqlalchemy.orm import load_only
 
 from app.core.database import get_db
 from app.services.progress_service import (
     XP_POR_PUNTO,
     completed_exercise_ids,
+    guardar_progreso,
 )
+from app.services.rutas_service import lecciones_completadas, sin_contenido
 from app.core.rutas import ruta_por_slug
 from app.core.security import get_current_active_user
 from app.core.tracks import TRACK_TITLES
@@ -98,35 +101,26 @@ async def update_progress(
     current_user: User = Depends(get_current_active_user),
 ):
     """Update progress for a lesson."""
-    result = await db.execute(
-        select(UserProgress).where(
-            UserProgress.user_id == current_user.id,
-            UserProgress.lesson_id == update.lesson_id,
-        )
+    now = datetime.utcnow()
+    cambios = {
+        "status": update.status,
+        "progress": update.progress,
+        "time_spent": func.coalesce(UserProgress.time_spent, 0) + update.time_spent,
+        "last_accessed": now,
+    }
+    if update.status == "completed":
+        cambios["completed_at"] = func.coalesce(UserProgress.completed_at, now)
+    progress = await guardar_progreso(
+        db,
+        current_user.id,
+        update.lesson_id,
+        cambios,
+        al_crear={
+            "time_spent": update.time_spent,
+            "started_at": now if update.status == "in_progress" else None,
+            "completed_at": now if update.status == "completed" else None,
+        },
     )
-    progress = result.scalar_one_or_none()
-
-    if not progress:
-        # Create new progress
-        progress = UserProgress(
-            user_id=current_user.id,
-            lesson_id=update.lesson_id,
-            status=update.status,
-            progress=update.progress,
-            started_at=datetime.utcnow() if update.status == "in_progress" else None,
-            completed_at=datetime.utcnow() if update.status == "completed" else None,
-            time_spent=update.time_spent,
-        )
-        db.add(progress)
-    else:
-        # Update existing
-        progress.status = update.status
-        progress.progress = update.progress
-        progress.time_spent += update.time_spent
-        progress.last_accessed = datetime.utcnow()
-
-        if update.status == "completed" and not progress.completed_at:
-            progress.completed_at = datetime.utcnow()
 
     await db.commit()
     await db.refresh(progress)
@@ -151,7 +145,12 @@ async def get_competencies(
     Filtro por user_id en queries de progreso/submissions; un usuario
     nunca ve datos de otro.
     """
-    lessons_q = select(Lesson).where(Lesson.is_active).order_by(Lesson.order)
+    lessons_q = (
+        select(Lesson)
+        .options(sin_contenido())
+        .where(Lesson.is_active)
+        .order_by(Lesson.order)
+    )
     lessons = (await db.execute(lessons_q)).scalars().all()
 
     progress_rows = (
@@ -249,7 +248,13 @@ async def get_track_status(
         tracks = list(ruta.tracks)
 
     lessons_all = (
-        (await db.execute(select(Lesson).where(Lesson.is_active.is_(True))))
+        (
+            await db.execute(
+                select(Lesson)
+                .options(sin_contenido())
+                .where(Lesson.is_active.is_(True))
+            )
+        )
         .scalars()
         .all()
     )
@@ -261,6 +266,9 @@ async def get_track_status(
         (
             await db.execute(
                 select(Capstone)
+                .options(
+                    load_only(Capstone.slug, Capstone.title, Capstone.track),
+                )
                 .where(Capstone.is_active.is_(True))
                 .order_by(Capstone.order_index.asc())
             )
@@ -273,6 +281,28 @@ async def get_track_status(
         # order_index asc + dict.setdefault => primer capstone por track
         capstones_by_track.setdefault(cap.track, cap)
 
+    # Una consulta por dato, no por track: cada una cruza la red hasta la base.
+    lecciones_hechas = await lecciones_completadas(db, current_user.id)
+    ejercicios_por_leccion: dict[int, list[int]] = {}
+    for lesson_id, ex_id in (
+        await db.execute(select(Exercise.lesson_id, Exercise.id))
+    ).all():
+        ejercicios_por_leccion.setdefault(lesson_id, []).append(ex_id)
+    ejercicios_hechos = await completed_exercise_ids(
+        db,
+        current_user.id,
+        [ex_id for ids in ejercicios_por_leccion.values() for ex_id in ids],
+    )
+    entregas: dict[int, CapstoneSubmission] = {}
+    for entrega in (
+        await db.execute(
+            select(CapstoneSubmission)
+            .where(CapstoneSubmission.user_id == current_user.id)
+            .order_by(CapstoneSubmission.created_at.desc())
+        )
+    ).scalars():
+        entregas.setdefault(entrega.capstone_id, entrega)  # la más reciente
+
     items: list[TrackStatusItem] = []
     for track_key in tracks:
         track_title_value = TRACK_TITLES[track_key]
@@ -284,30 +314,13 @@ async def get_track_status(
         lesson_ids = [lesson.id for lesson in lessons]
         lessons_total = len(lesson_ids)
 
-        completed_lessons = 0
-        if lesson_ids:
-            result = await db.execute(
-                select(func.count(UserProgress.id)).where(
-                    UserProgress.user_id == current_user.id,
-                    UserProgress.lesson_id.in_(lesson_ids),
-                    UserProgress.status == "completed",
-                )
-            )
-            completed_lessons = result.scalar() or 0
+        completed_lessons = sum(1 for id_ in lesson_ids if id_ in lecciones_hechas)
 
-        exercise_ids: list[int] = []
-        if lesson_ids:
-            ex_rows = (
-                await db.execute(
-                    select(Exercise.id).where(Exercise.lesson_id.in_(lesson_ids))
-                )
-            ).all()
-            exercise_ids = [row[0] for row in ex_rows]
+        exercise_ids = [
+            ex_id for id_ in lesson_ids for ex_id in ejercicios_por_leccion.get(id_, [])
+        ]
         exercises_total = len(exercise_ids)
-
-        completed_exercises = len(
-            await completed_exercise_ids(db, current_user.id, exercise_ids)
-        )
+        completed_exercises = sum(1 for id_ in exercise_ids if id_ in ejercicios_hechos)
 
         capstone_slug = None
         capstone_title = None
@@ -319,16 +332,7 @@ async def get_track_status(
         if capstone is not None:
             capstone_slug = capstone.slug
             capstone_title = capstone.title
-            sub_row = await db.execute(
-                select(CapstoneSubmission)
-                .where(
-                    CapstoneSubmission.user_id == current_user.id,
-                    CapstoneSubmission.capstone_id == capstone.id,
-                )
-                .order_by(CapstoneSubmission.created_at.desc())
-                .limit(1)
-            )
-            submission = sub_row.scalar_one_or_none()
+            submission = entregas.get(capstone.id)
             if submission is not None:
                 capstone_status = submission.status
                 capstone_tests_passed = submission.tests_passed
