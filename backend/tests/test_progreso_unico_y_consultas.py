@@ -150,6 +150,7 @@ async def test_los_listados_no_piden_el_texto(client, user_a, leccion, consultas
 def test_postgres_reutiliza_conexiones_con_tope():
     args = _get_engine_args("postgresql://u:p@host:5432/db")
     assert "poolclass" not in args
+    assert POOL_ARGS["max_overflow"] == 0  # todas se conservan
     # Dos instancias a la vez (un despliegue) caben en las 15 del pooler.
     assert 2 * (POOL_ARGS["pool_size"] + POOL_ARGS["max_overflow"]) < 15
 
