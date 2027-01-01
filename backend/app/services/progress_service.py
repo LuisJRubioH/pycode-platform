@@ -23,9 +23,11 @@ por lo que el cliente nunca puede reportar ``success`` y no se auto-completan
 """
 
 from datetime import datetime
-from typing import Iterable
+from typing import Any, Iterable
 
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.learning import CodeSubmission, Exercise, UserProgress
@@ -66,52 +68,93 @@ async def completed_exercise_ids(
     return {row[0] for row in rows}
 
 
+async def guardar_progreso(
+    db: AsyncSession,
+    user_id: int,
+    lesson_id: int,
+    cambios: dict[str, Any],
+    al_crear: dict[str, Any] | None = None,
+) -> UserProgress:
+    """Crea o actualiza la única fila de progreso de la pareja.
+
+    Es una sola sentencia apoyada en el índice único: dos ventanas que abren la
+    lección a la vez acaban en la misma fila. Leer primero e insertar después
+    dejaba hueco para duplicarla. No hace commit.
+    """
+    insert: Any = (
+        pg_insert if db.get_bind().dialect.name == "postgresql" else sqlite_insert
+    )
+    valores = {
+        "user_id": user_id,
+        "lesson_id": lesson_id,
+        **cambios,
+        **(al_crear or {}),
+    }
+    sentencia = (
+        insert(UserProgress)
+        .values(**valores)
+        .on_conflict_do_update(
+            index_elements=[UserProgress.user_id, UserProgress.lesson_id],
+            set_=cambios,
+        )
+        .returning(UserProgress)
+    )
+    return (
+        await db.execute(sentencia, execution_options={"populate_existing": True})
+    ).scalar_one()
+
+
 async def recompute_lesson_progress(
-    db: AsyncSession, user_id: int, lesson_id: int
+    db: AsyncSession,
+    user_id: int,
+    lesson_id: int,
+    exercises: Iterable[Exercise] | None = None,
+    completed_ids: set[int] | None = None,
 ) -> UserProgress:
     """Recalcula y persiste el progreso de ``user_id`` en ``lesson_id``.
 
     Crea la fila ``UserProgress`` si no existe. Idempotente: llamarla N veces
     con el mismo estado de submissions produce el mismo resultado. No hace
     commit (lo decide el caller).
-    """
-    ex_rows = (
-        await db.execute(
-            select(Exercise.id, Exercise.points).where(Exercise.lesson_id == lesson_id)
-        )
-    ).all()
-    total = len(ex_rows)
-    points_by_ex = {row[0]: (row[1] or 0) for row in ex_rows}
 
-    completed_ids = await completed_exercise_ids(db, user_id, points_by_ex.keys())
+    Quien ya tenga los ejercicios de la lección y los hechos puede pasarlos
+    para no volver a consultarlos.
+    """
+    if exercises is None:
+        ex_rows = (
+            await db.execute(
+                select(Exercise.id, Exercise.points).where(
+                    Exercise.lesson_id == lesson_id
+                )
+            )
+        ).all()
+        points_by_ex = {row[0]: (row[1] or 0) for row in ex_rows}
+    else:
+        points_by_ex = {ex.id: (ex.points or 0) for ex in exercises}
+    total = len(points_by_ex)
+
+    if completed_ids is None:
+        completed_ids = await completed_exercise_ids(db, user_id, points_by_ex.keys())
 
     completed = len(completed_ids)
     score = sum(points_by_ex[eid] for eid in completed_ids)
     pct = 0 if total == 0 else round(completed / total * 100)
     is_complete = total > 0 and completed == total
 
-    progress = (
-        await db.execute(
-            select(UserProgress).where(
-                UserProgress.user_id == user_id,
-                UserProgress.lesson_id == lesson_id,
-            )
-        )
-    ).scalar_one_or_none()
-
     now = datetime.utcnow()
-    if progress is None:
-        progress = UserProgress(user_id=user_id, lesson_id=lesson_id, started_at=now)
-        db.add(progress)
-
-    progress.score = score
-    progress.progress = pct
-    progress.last_accessed = now
+    nuevos = {
+        "score": score,
+        "progress": pct,
+        "last_accessed": now,
+        "status": "completed" if is_complete else "in_progress",
+    }
     if is_complete:
-        progress.status = "completed"
-        if progress.completed_at is None:
-            progress.completed_at = now
-    else:
-        progress.status = "in_progress"
-
-    return progress
+        # La primera vez que se completó manda sobre las siguientes.
+        nuevos["completed_at"] = func.coalesce(UserProgress.completed_at, now)
+    return await guardar_progreso(
+        db,
+        user_id,
+        lesson_id,
+        nuevos,
+        al_crear={"started_at": now, "completed_at": now if is_complete else None},
+    )

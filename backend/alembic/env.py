@@ -6,7 +6,7 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.core.database import Base, _get_engine_args
+from app.core.database import POOL_ARGS, Base, _get_engine_args
 
 # Importa todos los modelos para que Base.metadata los conozca
 import app.models.user  # noqa: F401
@@ -40,7 +40,9 @@ async def run_async_migrations() -> None:
     # Reusa _get_engine_args para que la traducción sslmode→ssl (asyncpg)
     # también aplique a las migraciones. Pasar la URL cruda a
     # async_engine_from_config falla en Postgres con `sslmode=require`.
-    engine_args = _get_engine_args()
+    # Una migración usa una sola conexión: fuera las opciones del pool, que
+    # NullPool no admite.
+    engine_args = {k: v for k, v in _get_engine_args().items() if k not in POOL_ARGS}
     engine_args["poolclass"] = pool.NullPool
     connectable = create_async_engine(**engine_args)
     async with connectable.connect() as connection:

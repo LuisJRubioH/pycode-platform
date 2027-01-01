@@ -10,6 +10,7 @@ from sqlalchemy import (
     Text,
     DateTime,
     ForeignKey,
+    Index,
     Boolean,
     JSON,
 )
@@ -88,6 +89,9 @@ class UserProgress(Base):
     """User progress tracking model."""
 
     __tablename__ = "user_progress"
+    __table_args__ = (
+        Index("uq_user_progress_user_lesson", "user_id", "lesson_id", unique=True),
+    )
 
     id = Column(Integer, primary_key=True)
     user_id = Column(

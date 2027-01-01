@@ -2,13 +2,34 @@
 Database configuration. Postgres + asyncpg en prod, SQLite solo en dev/test.
 """
 
+import time
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from sqlalchemy import event
+from sqlalchemy.exc import DisconnectionError
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
-from sqlalchemy.pool import NullPool, StaticPool
+from sqlalchemy.pool import NullPool, Pool, QueuePool, StaticPool
 
 from app.core.config import settings
+
+# Reutilizar conexiones evita pagar en cada petición la apertura contra Supabase
+# (unos 2 s medidos desde Render). Los topes son bajos a propósito: durante un
+# despliegue conviven dos instancias y el modo sesión del pooler de Supabase
+# admite 15 conexiones en el plan gratuito (2 x 7 = 14).
+POOL_ARGS = {
+    "pool_size": 3,
+    "max_overflow": 4,
+    "pool_timeout": 20,
+    "pool_recycle": 300,
+}
+# Supabase puede cerrar una conexión en reposo, así que se comprueba antes de
+# reutilizarla. Solo si llevaba un rato quieta: `pool_pre_ping` lo hace siempre
+# y son tres viajes de red (medio segundo) por petición.
+SEGUNDOS_SIN_COMPROBAR = 30
+# Pooler de Supabase en modo transacción: ya reparte las conexiones y no admite
+# las sentencias preparadas que asyncpg guarda en una conexión reutilizada.
+PUERTO_POOLER_TRANSACCION = 6543
 
 
 def _normalize_pg_url(db_url: str) -> tuple[str, dict]:
@@ -58,9 +79,12 @@ def _get_engine_args(db_url: str | None = None, environment: str | None = None) 
         cleaned_url, connect_args = _normalize_pg_url(db_url)
         args: dict = {
             "url": cleaned_url,
-            "poolclass": NullPool,
             "echo": settings.DEBUG,
         }
+        if urlsplit(cleaned_url).port == PUERTO_POOLER_TRANSACCION:
+            args["poolclass"] = NullPool
+        else:
+            args.update(POOL_ARGS)
         if connect_args:
             args["connect_args"] = connect_args
         return args
@@ -70,6 +94,32 @@ def _get_engine_args(db_url: str | None = None, environment: str | None = None) 
 
 _engine_args = _get_engine_args()
 engine = create_async_engine(**_engine_args)
+
+
+def comprobar_en_reposo(pool: Pool) -> None:
+    """Descarta las conexiones cerradas antes de entregarlas."""
+
+    @event.listens_for(pool, "checkin")
+    def anotar(dbapi_connection, record):
+        record.info["devuelta"] = time.monotonic()
+
+    @event.listens_for(pool, "checkout")
+    def comprobar(dbapi_connection, record, proxy):
+        # Si el servidor avisó del cierre, asyncpg ya lo sabe sin preguntar.
+        if dbapi_connection.driver_connection.is_closed():
+            raise DisconnectionError("conexión cerrada por el servidor")
+        devuelta = record.info.get("devuelta")
+        if devuelta is None or time.monotonic() - devuelta < SEGUNDOS_SIN_COMPROBAR:
+            return
+        try:
+            dbapi_connection.ping()
+        except Exception as exc:
+            # El pool descarta la conexión y reintenta con una nueva.
+            raise DisconnectionError("conexión cerrada en reposo") from exc
+
+
+if isinstance(engine.sync_engine.pool, QueuePool):
+    comprobar_en_reposo(engine.sync_engine.pool)
 
 async_session_maker = async_sessionmaker(
     engine,

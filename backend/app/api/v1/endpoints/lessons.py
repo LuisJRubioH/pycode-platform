@@ -23,7 +23,11 @@ from app.services.progress_service import (
     completed_exercise_ids,
     recompute_lesson_progress,
 )
-from app.services.rutas_service import antes_de_empezar, lecciones_de_ruta
+from app.services.rutas_service import (
+    antes_de_empezar,
+    lecciones_de_ruta,
+    sin_contenido,
+)
 
 router = APIRouter()
 
@@ -111,7 +115,12 @@ async def list_lessons(
             "antes_de_empezar": await _con_progreso(db, current_user.id, previas),
         }
 
-    query = select(Lesson).where(Lesson.is_active).order_by(Lesson.order)
+    query = (
+        select(Lesson)
+        .options(sin_contenido())
+        .where(Lesson.is_active)
+        .order_by(Lesson.order)
+    )
 
     if category:
         query = query.where(Lesson.category == category)
@@ -158,12 +167,6 @@ async def get_lesson(
             status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
         )
 
-    # Recalcula (y crea si falta) el progreso con la regla única de
-    # progress_service: % = ejercicios_hechos / totales, en vez del 5% fijo
-    # que quedaba clavado. Abrir la lección la marca "in_progress".
-    progress = await recompute_lesson_progress(db, current_user.id, lesson_id)
-    await db.commit()
-
     sorted_exercises = sorted(lesson.exercises, key=lambda exercise: exercise.order)
 
     # Qué ejercicios tiene ya aprobados el usuario, con la regla única de
@@ -172,6 +175,14 @@ async def get_lesson(
     completed_ids = await completed_exercise_ids(
         db, current_user.id, [exercise.id for exercise in sorted_exercises]
     )
+
+    # Recalcula (y crea si falta) el progreso con la regla única de
+    # progress_service: % = ejercicios_hechos / totales, en vez del 5% fijo
+    # que quedaba clavado. Abrir la lección la marca "in_progress".
+    progress = await recompute_lesson_progress(
+        db, current_user.id, lesson_id, sorted_exercises, completed_ids
+    )
+    await db.commit()
 
     # El payload sale del propio schema, no de un dict campo por campo: así
     # un campo nuevo en ExerciseResponse no se pierde en silencio aquí.

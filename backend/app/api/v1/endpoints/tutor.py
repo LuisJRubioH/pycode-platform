@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from app.core.database import get_db
 from app.core.rate_limit import limiter
-from app.core.security import get_current_active_user
+from app.core.security import fijar_usuario_rls, get_current_active_user
 from app.models.code_evaluation import CodeEvaluation
 from app.models.code_quality import CodeQualitySnapshot
 from app.models.user import User
@@ -38,8 +38,11 @@ async def ask_tutor(
     request: Request,
     message: TutorMessage,
     current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Ask the AI tutor a question (HTTP endpoint fallback)."""
+    # Devuelve la conexión: el modelo puede tardar y el pool es pequeño.
+    await db.commit()
     try:
         response = await tutor_service.get_response(message.message, message.context)
         return {"response": response}
@@ -68,6 +71,8 @@ async def evaluate_code(
     conversacional: cada llamada produce una `CodeEvaluation` con su
     verdict, persistida en la DB para construir métricas de progreso.
     """
+    # Devuelve la conexión: el modelo puede tardar y el pool es pequeño.
+    await db.commit()
     try:
         verdict = await evaluation_service.evaluate(payload)
     except Exception as exc:
@@ -76,6 +81,7 @@ async def evaluate_code(
             detail=f"El evaluador no pudo procesar el código: {exc}",
         )
 
+    await fijar_usuario_rls(db, current_user.id)
     record = CodeEvaluation(
         user_id=current_user.id,
         exercise_id=payload.exercise_id,

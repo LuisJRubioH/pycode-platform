@@ -13,8 +13,10 @@ determinista para que las lecciones y los tests funcionen sin proveedor real.
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.core.security import get_current_active_user
 from app.models.user import User
@@ -53,6 +55,7 @@ async def complete(
     request: Request,
     payload: CompletionRequest,
     current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ) -> CompletionResponse:
     """Proxy a una completion de LLM para ejercicios del Track 5.
 
@@ -62,6 +65,8 @@ async def complete(
     if isinstance(_provider, StubProvider):
         return CompletionResponse(completion=_STUB_COMPLETION, model="stub", stub=True)
 
+    # Devuelve la conexión: el modelo puede tardar y el pool es pequeño.
+    await db.commit()
     try:
         content = await _provider.chat(
             system=payload.system,

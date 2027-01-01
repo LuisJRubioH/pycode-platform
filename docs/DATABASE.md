@@ -1,6 +1,6 @@
 # Esquema de base de datos — PyCode Platform
 
-Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0024`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
+Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con **Alembic** (migraciones `0001`→`0028`). El schema se introspectó desde la DB de producción y se completa con los modelos de las migraciones posteriores; para el diseño técnico general ver [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **23 tablas** de dominio + `alembic_version` (bookkeeping de migraciones).
 - Todas las PK son `id integer` autoincremental.
@@ -80,6 +80,8 @@ Referencia del modelo de datos. Postgres 17 (Supabase en prod), gestionado con *
 ## 3. Progreso y actividad del usuario (por-usuario, con RLS)
 
 ### `user_progress` — progreso por lección
+Una sola fila por usuario y lección (índice único `uq_user_progress_user_lesson`, migración `0028`). Se escribe con `progress_service.guardar_progreso`.
+
 `user_id` FK, `lesson_id` FK · `status` (`in_progress`/`completed`), `progress`, `score`, `time_spent`, `attempts`, `started_at`, `completed_at`, `last_accessed`.
 
 ### `code_submissions` — envíos de ejercicios
@@ -159,6 +161,10 @@ Tres capas conviven (backward-compatible):
 | 0022 | renombra_frecuencia_de_palabras | Renombra un ejercicio duplicado conservando su id |
 | 0023 | user_profiles_active_route | Columna `user_profiles.active_route` (ruta de estudio) |
 | 0024 | titulos_logica_sin_numero | Renombra las 10 lecciones de track-0 conservando su id |
+| 0025 | ortografia_de_titulos | Ortografia de titulos y puzzles |
+| 0026 | exercises_section_anchor | Seccion de la leccion en la que se muestra cada practica |
+| 0027 | numpy_en_tres_lecciones | NumPy en tres lecciones, sin perder el progreso |
+| 0028 | user_progress_unico | Índice único (`user_id`, `lesson_id`); se detiene, sin borrar, si ya hay duplicados |
 
 Los Tracks 3 a 6 (incluido el proxy LLM) **no añadieron migraciones**: el contenido nuevo son filas seedeadas y el proxy LLM no persiste datos. Track 0 solo necesitó la `0016`.
 
