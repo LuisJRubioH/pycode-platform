@@ -159,6 +159,7 @@ def _casos_retos():
     """(problema, nivel, starter, solucion, tests) de cada reto."""
     from app.services.curated_retos import CURATED_RETOS
     from app.services.estadistica_retos import (
+        BAYESIANA_RETOS,
         ESTADISTICA_RETOS,
         INFERENCIA_RETOS,
         PROBABILIDAD_RETOS,
@@ -190,6 +191,7 @@ def _casos_retos():
         *ESTADISTICA_RETOS,
         *PROBABILIDAD_RETOS,
         *INFERENCIA_RETOS,
+        *BAYESIANA_RETOS,
     ]:
         yield (
             reto["title"],
@@ -202,7 +204,7 @@ def _casos_retos():
 
 #: Tracks cuyas practicas entregan una funcion con un error para corregir: ahi
 #: es normal que alguna comprobacion pase desde el principio, pero no todas.
-TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7", "track-8", "track-9"}
+TRACKS_CON_CODIGO_POR_CORREGIR = {"track-7", "track-8", "track-9", "track-10"}
 
 
 def _marcar_triviales(resultados: list[dict]) -> None:
@@ -296,7 +298,9 @@ def main() -> int:
         cuenta[0] += 1
         cuenta[1] += r["aprueba_con_starter"]
     print("track   | tests | pasan con el starter")
-    for track in sorted(por_track):
+    from app.core.tracks import orden_de_track
+
+    for track in sorted(por_track, key=orden_de_track):
         total, pasan = por_track[track]
         print(f"{track:7} | {total:5d} | {pasan:2d}")
 

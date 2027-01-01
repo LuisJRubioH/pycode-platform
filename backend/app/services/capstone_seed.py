@@ -4691,6 +4691,470 @@ CAPSTONES: list[dict] = [
         "difficulty": "advanced",
         "order_index": 0,
     },
+    {
+        "slug": "bayesiana-proyecto-rendimiento-matematicas",
+        "track": "track-10",
+        "title": "Rendimiento en Matemáticas: un análisis bayesiano",
+        "short_description": "Posteriores conjugadas, predictiva, Gibbs para la regresión, modelo jerárquico por edad y WAIC sobre las notas de 395 estudiantes de secundaria.",
+        "description": (
+            "# Proyecto del Curso 4 · Rendimiento en Matemáticas: un análisis bayesiano\n"
+            "\n"
+            "Vuelves a los 395 estudiantes de Matemáticas del proyecto del Curso 3, ahora\n"
+            "con las herramientas bayesianas del curso: posteriores conjugadas,\n"
+            "predictivas, un muestreador de Gibbs para la regresión, un modelo jerárquico y\n"
+            "un criterio de información calculado con toda la posterior. En cada etapa\n"
+            "comparas con lo que obtuviste en el Curso 3 con métodos frecuentistas.\n"
+            "\n"
+            "Los datos están en `estudiantes_matematicas.csv`; lee `LEEME_datos.md` para su\n"
+            "origen, su licencia y qué significa cada variable. Escribe tu código en\n"
+            "`analisis.py`, completando cada función. Los tests ocultos revisan los\n"
+            "requisitos R1 a R11; el R12 lo revisa una persona.\n"
+            "\n"
+            "## Etapas\n"
+            "\n"
+            "1. **Cargar (R1)** y obtener la posterior de la proporción de aprobados\n"
+            "   (G3 ≥ 10) con previa uniforme **(R2)**. Compárala con el intervalo de Wilson\n"
+            "   del Curso 3.\n"
+            "2. **Escuelas (R3).** Posteriores independientes para GP y MS y la\n"
+            "   probabilidad de que GP apruebe más.\n"
+            "3. **Predictiva (R4).** ¿Cuántos de 30 estudiantes nuevos aprobarían?\n"
+            "4. **Regresión de G3 sobre G2 con Gibbs (R5 a R8)**, sin los ceros, como en el\n"
+            "   Curso 3: muestras, resumen de la pendiente con su HPD y su tamaño efectivo\n"
+            "   de muestra, e intervalo predictivo para un estudiante.\n"
+            "5. **Modelo jerárquico por edad (R9).** Hay edades con uno o tres estudiantes:\n"
+            "   mira cuánto se contraen sus promedios.\n"
+            "6. **WAIC (R10)** para comparar G3 ~ G2 con G3 ~ G2 + faltas + asignaturas\n"
+            "   perdidas.\n"
+            "7. **Gráfico (R11)** y **conclusiones (R12).**\n"
+            "\n"
+            "## Requisitos\n"
+            "\n"
+            "- **R1.** `cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 395 filas y 33 columnas.\n"
+            "- **R2.** `posterior_aprobacion(df, a=1.0, b=1.0)` devuelve un `dict` con `n`, `k` (número con `G3 >= 10`), `a_post` = a + k, `b_post` = b + n − k, `media` (media posterior), `ic` (tupla con los cuantiles 0,025 y 0,975 de la Beta posterior) y `prob_mayor_06` = P(p > 0,6 | datos).\n"
+            "- **R3.** `aprobacion_por_escuela(df, R=20000, semilla=0)` usa previas Beta(1, 1) en cada escuela y devuelve `GP` y `MS` (tuplas `(a, b)` de cada posterior), `prob_gp_mayor` y `ic_diferencia` (cuantiles 0,025 y 0,975 de θ_GP − θ_MS). Las muestras salen de `rng = np.random.default_rng(semilla)`: primero R de GP con `rng.beta(a, b, size=R)` y después R de MS.\n"
+            "- **R4.** `predictiva_aprobados(df, m=30)` devuelve `pmf`, el array de P(Ỹ = j | datos) para j = 0, ..., m (beta-binomial con la posterior de R2), y `prob_al_menos_20` = P(Ỹ ≥ 20 | datos).\n"
+            "- **R5.** `sin_ceros(df)` devuelve una copia de `df` sin las filas con `G3 == 0`, sin modificar el original.\n"
+            "- **R6.** `gibbs_regresion(df, S=4000, calentamiento=500, semilla=0)` ajusta `G3 = b0 + b1·G2 + ε` sobre `sin_ceros(df)` con previas β ~ N(0, 100·I) y 1/σ² ~ Gamma(1/2, 1/2) (ν₀ = σ₀² = 1), con el muestreador de Gibbs de la lección 9 y `np.random.default_rng(semilla)`. Corre `calentamiento + S` iteraciones, descarta las primeras `calentamiento` y devuelve un array S × 3 con columnas b0, b1, σ².\n"
+            "- **R7.** `resumen_pendiente(muestras)` devuelve, para la columna 1, `media`, `ic` (cuantiles 0,025 y 0,975), `hpd` (tupla del HPD del 95 % por el método de la lección 5) y `ess` (tamaño efectivo de muestra por el método de la lección 8).\n"
+            "- **R8.** `prediccion_bayesiana(muestras, g2, semilla=0)` calcula μ = b0 + b1·g2 para cada muestra y un ỹ por muestra con `np.random.default_rng(semilla).normal(mu, np.sqrt(sigma2))`; devuelve `media` (media de μ), `ic_media` e `ic_prediccion` (cuantiles 0,025 y 0,975 de μ y de ỹ).\n"
+            "- **R9.** `gibbs_jerarquico(df, S=3000, calentamiento=500, semilla=0)` ajusta el modelo jerárquico normal de la lección 9 a `G3` de `sin_ceros(df)` con los grupos de `age`, con μ₀ = 11, γ₀² = 25, η₀ = 1, τ₀² = 1, ν₀ = 1 y σ₀² = 10. Devuelve un `dict` con `edades` (array ordenado), `n` y `promedio` (tamaño y promedio de cada edad) y `muestras`, un array S × (m + 3) con las θ de cada edad seguidas de μ, τ² y σ².\n"
+            "- **R10.** `waic_modelos(df, S=2000, semilla=0)` calcula, para `G3 ~ G2` (`simple`) y `G3 ~ G2 + failures + absences` (`multiple`), en ese orden y con un mismo `rng = np.random.default_rng(semilla)`, la posterior con la previa ∝ 1/σ² como en la lección 10 (`sig2 = ssr / rng.chisquare(n - p, size=S)` y luego `beta = bhat + np.sqrt(sig2)[:, None] * (rng.standard_normal((S, p)) @ Lc.T)` con `Lc` la Cholesky de (XᵀX)⁻¹). Cada uno es un `dict` con `waic`, `p_waic` y `aic` (= −2ℓ̂ + 2(p + 1), con σ̂² = SSR/n).\n"
+            "- **R11.** `figura_bayesiana(df)` devuelve una `Figure` de matplotlib con dos ejes: el histograma de la posterior de la pendiente con una línea en el valor de mínimos cuadrados, y los promedios crudos por edad junto a sus medias posteriores del modelo jerárquico, con sus ejes rotulados.\n"
+            "- **R12.** En `conclusiones.md`, entre 300 y 450 palabras: la posterior de la aprobación y cómo se compara con el intervalo de Wilson; qué dice la probabilidad de que GP apruebe más y por qué no es un valor p; qué predice la predictiva para 30 estudiantes; la pendiente con su intervalo de credibilidad y su HPD frente al intervalo de confianza del Curso 3, y qué dice el tamaño efectivo de muestra; cuánto se contraen las edades con pocos estudiantes y por qué; qué modelo prefiere el WAIC y cómo se compara con el AIC, y qué previas usaste y cómo podrían cambiar las conclusiones.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, caps. 3, 6, 8 y 9.\n"
+            "- Gelman, A. et al. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press.\n"
+            "- Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict secondary\n"
+            "  school student performance. *Proceedings of 5th Annual Future Business\n"
+            "  Technology Conference*, 5–12.\n"
+        ),
+        "requirements": [
+            {
+                "id": "R1",
+                "text": (
+                    "`cargar(ruta)` lee el CSV con separador `;` y devuelve un `DataFrame` de 395 filas y 33 columnas."
+                ),
+            },
+            {
+                "id": "R2",
+                "text": (
+                    "`posterior_aprobacion(df, a=1.0, b=1.0)` devuelve un `dict` con `n`, `k` (número con `G3 >= 10`), `a_post` = a + k, `b_post` = b + n − k, `media` (media posterior), `ic` (tupla con los cuantiles 0,025 y 0,975 de la Beta posterior) y `prob_mayor_06` = P(p > 0,6 | datos)."
+                ),
+            },
+            {
+                "id": "R3",
+                "text": (
+                    "`aprobacion_por_escuela(df, R=20000, semilla=0)` usa previas Beta(1, 1) en cada escuela y devuelve `GP` y `MS` (tuplas `(a, b)` de cada posterior), `prob_gp_mayor` y `ic_diferencia` (cuantiles 0,025 y 0,975 de θ_GP − θ_MS). Las muestras salen de `rng = np.random.default_rng(semilla)`: primero R de GP con `rng.beta(a, b, size=R)` y después R de MS."
+                ),
+            },
+            {
+                "id": "R4",
+                "text": (
+                    "`predictiva_aprobados(df, m=30)` devuelve `pmf`, el array de P(Ỹ = j | datos) para j = 0, ..., m (beta-binomial con la posterior de R2), y `prob_al_menos_20` = P(Ỹ ≥ 20 | datos)."
+                ),
+            },
+            {
+                "id": "R5",
+                "text": (
+                    "`sin_ceros(df)` devuelve una copia de `df` sin las filas con `G3 == 0`, sin modificar el original."
+                ),
+            },
+            {
+                "id": "R6",
+                "text": (
+                    "`gibbs_regresion(df, S=4000, calentamiento=500, semilla=0)` ajusta `G3 = b0 + b1·G2 + ε` sobre `sin_ceros(df)` con previas β ~ N(0, 100·I) y 1/σ² ~ Gamma(1/2, 1/2) (ν₀ = σ₀² = 1), con el muestreador de Gibbs de la lección 9 y `np.random.default_rng(semilla)`. Corre `calentamiento + S` iteraciones, descarta las primeras `calentamiento` y devuelve un array S × 3 con columnas b0, b1, σ²."
+                ),
+            },
+            {
+                "id": "R7",
+                "text": (
+                    "`resumen_pendiente(muestras)` devuelve, para la columna 1, `media`, `ic` (cuantiles 0,025 y 0,975), `hpd` (tupla del HPD del 95 % por el método de la lección 5) y `ess` (tamaño efectivo de muestra por el método de la lección 8)."
+                ),
+            },
+            {
+                "id": "R8",
+                "text": (
+                    "`prediccion_bayesiana(muestras, g2, semilla=0)` calcula μ = b0 + b1·g2 para cada muestra y un ỹ por muestra con `np.random.default_rng(semilla).normal(mu, np.sqrt(sigma2))`; devuelve `media` (media de μ), `ic_media` e `ic_prediccion` (cuantiles 0,025 y 0,975 de μ y de ỹ)."
+                ),
+            },
+            {
+                "id": "R9",
+                "text": (
+                    "`gibbs_jerarquico(df, S=3000, calentamiento=500, semilla=0)` ajusta el modelo jerárquico normal de la lección 9 a `G3` de `sin_ceros(df)` con los grupos de `age`, con μ₀ = 11, γ₀² = 25, η₀ = 1, τ₀² = 1, ν₀ = 1 y σ₀² = 10. Devuelve un `dict` con `edades` (array ordenado), `n` y `promedio` (tamaño y promedio de cada edad) y `muestras`, un array S × (m + 3) con las θ de cada edad seguidas de μ, τ² y σ²."
+                ),
+            },
+            {
+                "id": "R10",
+                "text": (
+                    "`waic_modelos(df, S=2000, semilla=0)` calcula, para `G3 ~ G2` (`simple`) y `G3 ~ G2 + failures + absences` (`multiple`), en ese orden y con un mismo `rng = np.random.default_rng(semilla)`, la posterior con la previa ∝ 1/σ² como en la lección 10 (`sig2 = ssr / rng.chisquare(n - p, size=S)` y luego `beta = bhat + np.sqrt(sig2)[:, None] * (rng.standard_normal((S, p)) @ Lc.T)` con `Lc` la Cholesky de (XᵀX)⁻¹). Cada uno es un `dict` con `waic`, `p_waic` y `aic` (= −2ℓ̂ + 2(p + 1), con σ̂² = SSR/n)."
+                ),
+            },
+            {
+                "id": "R11",
+                "text": (
+                    "`figura_bayesiana(df)` devuelve una `Figure` de matplotlib con dos ejes: el histograma de la posterior de la pendiente con una línea en el valor de mínimos cuadrados, y los promedios crudos por edad junto a sus medias posteriores del modelo jerárquico, con sus ejes rotulados."
+                ),
+            },
+            {
+                "id": "R12",
+                "text": (
+                    "En `conclusiones.md`, entre 300 y 450 palabras: la posterior de la aprobación y cómo se compara con el intervalo de Wilson; qué dice la probabilidad de que GP apruebe más y por qué no es un valor p; qué predice la predictiva para 30 estudiantes; la pendiente con su intervalo de credibilidad y su HPD frente al intervalo de confianza del Curso 3, y qué dice el tamaño efectivo de muestra; cuánto se contraen las edades con pocos estudiantes y por qué; qué modelo prefiere el WAIC y cómo se compara con el AIC, y qué previas usaste y cómo podrían cambiar las conclusiones."
+                ),
+            },
+        ],
+        "starter_files": [
+            {
+                "path": "analisis.py",
+                "editable": True,
+                "content": (
+                    '"""Proyecto · Rendimiento en Matemáticas: un análisis bayesiano.\n'
+                    "\n"
+                    "Completa cada función. Los tests importan este módulo, así que no cambies los\n"
+                    "nombres ni los argumentos.\n"
+                    '"""\n'
+                    "import os\n"
+                    "\n"
+                    "import numpy as np\n"
+                    "import pandas as pd\n"
+                    "from scipy import stats, special\n"
+                    "\n"
+                    'RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "estudiantes_matematicas.csv")\n'
+                    "\n"
+                    "\n"
+                    "def cargar(ruta=RUTA):\n"
+                    '    """R1. Lee el CSV (separador \';\') y devuelve un DataFrame."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def posterior_aprobacion(df, a=1.0, b=1.0):\n"
+                    "    \"\"\"R2. Posterior Beta de la proporción con G3 >= 10: dict con 'n', 'k', 'a_post', 'b_post', 'media', 'ic', 'prob_mayor_06'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def aprobacion_por_escuela(df, R=20000, semilla=0):\n"
+                    "    \"\"\"R3. Dict con 'GP' y 'MS' (parámetros de cada posterior), 'prob_gp_mayor' e 'ic_diferencia'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def predictiva_aprobados(df, m=30):\n"
+                    '    """R4. Dict con \'pmf\' (array de largo m + 1) y \'prob_al_menos_20\'."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def sin_ceros(df):\n"
+                    '    """R5. Copia de df sin las filas con G3 == 0."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def gibbs_regresion(df, S=4000, calentamiento=500, semilla=0):\n"
+                    '    """R6. Array S x 3 con muestras de (b0, b1, sigma2) para G3 ~ G2 sin ceros."""\n'
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def resumen_pendiente(muestras):\n"
+                    "    \"\"\"R7. Dict con 'media', 'ic', 'hpd' y 'ess' de la columna 1 (la pendiente).\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def prediccion_bayesiana(muestras, g2, semilla=0):\n"
+                    "    \"\"\"R8. Dict con 'media', 'ic_media' e 'ic_prediccion' para un estudiante con G2 = g2.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def gibbs_jerarquico(df, S=3000, calentamiento=500, semilla=0):\n"
+                    "    \"\"\"R9. Dict con 'edades', 'n', 'promedio' y 'muestras' (S x (m + 3)) del modelo jerárquico por edad.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def waic_modelos(df, S=2000, semilla=0):\n"
+                    "    \"\"\"R10. Dict con 'simple' y 'multiple', cada uno un dict con 'waic', 'p_waic' y 'aic'.\"\"\"\n"
+                    "    raise NotImplementedError\n"
+                    "\n"
+                    "\n"
+                    "def figura_bayesiana(df):\n"
+                    '    """R11. Figure de matplotlib con la posterior de la pendiente y la contracción por edad."""\n'
+                    "    raise NotImplementedError\n"
+                ),
+            },
+            {
+                "path": "conclusiones.md",
+                "editable": True,
+                "content": ("# Conclusiones\n" "\n"),
+            },
+            {
+                "path": "LEEME_datos.md",
+                "editable": False,
+                "content": (
+                    "# Datos del proyecto\n"
+                    "\n"
+                    "`estudiantes_matematicas.csv` es el archivo de la asignatura de Matemáticas\n"
+                    "del conjunto **Student Performance** del UCI Machine Learning Repository:\n"
+                    "395 estudiantes de dos escuelas de secundaria de Portugal (GP y MS),\n"
+                    "33 variables, separador `;`. Es el mismo archivo del proyecto del Curso 3.\n"
+                    "\n"
+                    "- Datos: Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine\n"
+                    "  Learning Repository. https://doi.org/10.24432/C5TG7T\n"
+                    "- Artículo: Cortez, P. y Silva, A. M. G. (2008). Using data mining to predict\n"
+                    "  secondary school student performance. En A. Brito y J. Teixeira (Eds.),\n"
+                    "  *Proceedings of 5th Annual Future Business Technology Conference* (pp. 5–12).\n"
+                    "  EUROSIS-ETI.\n"
+                    "- Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0),\n"
+                    "  https://creativecommons.org/licenses/by/4.0/\n"
+                    "\n"
+                    "Variables que usa el proyecto (descripción de la página del conjunto en UCI):\n"
+                    "\n"
+                    "- `school`: escuela (GP o MS). `age`: edad del estudiante, de 15 a 22 años.\n"
+                    "- `failures`: número de asignaturas perdidas antes (la documentación dice\n"
+                    '  "n si 1 <= n < 3, si no 4").\n'
+                    "- `absences`: número de faltas a la escuela.\n"
+                    "- `G2`, `G3`: notas del segundo periodo y final, de 0 a 20.\n"
+                ),
+            },
+            {
+                "path": "estudiantes_matematicas.csv",
+                "editable": False,
+                "content": _archivo_de_datos("estudiantes_matematicas.csv"),
+            },
+        ],
+        "hidden_tests": [
+            {
+                "name": "R1 carga el archivo completo",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "assert df.shape == (395, 33), df.shape\n"
+                    "assert list(df.columns[-3:]) == ['G1', 'G2', 'G3']\n"
+                ),
+            },
+            {
+                "name": "R2 posterior Beta de la aprobación",
+                "code": (
+                    "from scipy import stats\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.posterior_aprobacion(df)\n"
+                    "k = int((df.G3 >= 10).sum())\n"
+                    "assert (r['n'], r['k'], r['a_post'], r['b_post']) == (395, k, 1 + k, 1 + 395 - k)\n"
+                    "d = stats.beta(1 + k, 396 - k)\n"
+                    "assert abs(r['media'] - d.mean()) < 1e-12\n"
+                    "assert abs(r['ic'][0] - d.ppf(0.025)) < 1e-10 and abs(r['ic'][1] - d.ppf(0.975)) < 1e-10\n"
+                    "assert abs(r['prob_mayor_06'] - d.sf(0.6)) < 1e-10\n"
+                    "r2 = analisis.posterior_aprobacion(df, a=2, b=8)\n"
+                    "assert r2['a_post'] == 2 + k and r2['b_post'] == 8 + 395 - k\n"
+                ),
+            },
+            {
+                "name": "R3 comparación de escuelas",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.aprobacion_por_escuela(df, R=5000, semilla=3)\n"
+                    "par = {}\n"
+                    "for e in ['GP', 'MS']:\n"
+                    "    g = df[df.school == e]\n"
+                    "    k = int((g.G3 >= 10).sum())\n"
+                    "    par[e] = (1 + k, 1 + len(g) - k)\n"
+                    "assert tuple(r['GP']) == par['GP'] and tuple(r['MS']) == par['MS']\n"
+                    "rng = np.random.default_rng(3)\n"
+                    "a = rng.beta(*par['GP'], size=5000)\n"
+                    "b = rng.beta(*par['MS'], size=5000)\n"
+                    "assert abs(r['prob_gp_mayor'] - np.mean(a - b > 0)) < 1e-12\n"
+                    "assert np.allclose(r['ic_diferencia'], np.quantile(a - b, [0.025, 0.975]))\n"
+                ),
+            },
+            {
+                "name": "R4 predictiva beta-binomial",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.predictiva_aprobados(df, m=12)\n"
+                    "k = int((df.G3 >= 10).sum())\n"
+                    "esp = stats.betabinom.pmf(np.arange(13), 12, 1 + k, 396 - k)\n"
+                    "assert len(r['pmf']) == 13 and np.allclose(r['pmf'], esp, atol=1e-12)\n"
+                    "r30 = analisis.predictiva_aprobados(df)\n"
+                    "assert abs(r30['prob_al_menos_20'] - stats.betabinom.pmf(np.arange(20, 31), 30, 1 + k, 396 - k).sum()) < 1e-10\n"
+                ),
+            },
+            {
+                "name": "R5 quita los ceros sin tocar el original",
+                "code": (
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "d = analisis.sin_ceros(df)\n"
+                    "assert len(d) == int((df.G3 > 0).sum()) and (d.G3 > 0).all()\n"
+                    "assert len(df) == 395\n"
+                ),
+            },
+            {
+                "name": "R6 Gibbs de la regresión coincide con mínimos cuadrados",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "m = analisis.gibbs_regresion(df, S=4000, calentamiento=500, semilla=1)\n"
+                    "assert m.shape == (4000, 3) and np.all(m[:, 2] > 0)\n"
+                    "m2 = analisis.gibbs_regresion(df, S=4000, calentamiento=500, semilla=1)\n"
+                    "assert np.array_equal(m, m2)\n"
+                    "d = df[df.G3 > 0]\n"
+                    "X = np.column_stack([np.ones(len(d)), d.G2.to_numpy(float)])\n"
+                    "y = d.G3.to_numpy(float)\n"
+                    "b, ssr = np.linalg.lstsq(X, y, rcond=None)[:2]\n"
+                    "s2 = ssr[0] / (len(y) - 2)\n"
+                    "ee = np.sqrt(s2 * np.linalg.inv(X.T @ X)[1, 1])\n"
+                    "assert abs(m[:, 1].mean() - b[1]) < 0.2 * ee\n"
+                    "assert abs(m[:, 1].std() / ee - 1) < 0.1\n"
+                    "assert abs(np.sqrt(m[:, 2]).mean() / np.sqrt(s2) - 1) < 0.03\n"
+                ),
+            },
+            {
+                "name": "R7 resumen de la pendiente: intervalo, HPD y ESS",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "rng = np.random.default_rng(8)\n"
+                    "x = np.empty(3000)\n"
+                    "x[0] = 0\n"
+                    "for t in range(1, 3000):\n"
+                    "    x[t] = 0.7 * x[t - 1] + rng.gamma(2.0, 1.0)\n"
+                    "m = np.column_stack([np.zeros(3000), x, np.ones(3000)])\n"
+                    "r = analisis.resumen_pendiente(m)\n"
+                    "assert abs(r['media'] - x.mean()) < 1e-12\n"
+                    "assert np.allclose(r['ic'], np.quantile(x, [0.025, 0.975]))\n"
+                    "s = np.sort(x)\n"
+                    "k = int(np.floor(0.95 * 3000))\n"
+                    "i = int(np.argmin(s[k:] - s[:3000 - k]))\n"
+                    "assert abs(r['hpd'][0] - s[i]) < 1e-12 and abs(r['hpd'][1] - s[i + k]) < 1e-12\n"
+                    "z = x - x.mean()\n"
+                    "rho = np.correlate(z, z, mode='full')[2999:]\n"
+                    "rho = rho / rho[0]\n"
+                    "corte = int(np.argmax(rho < 0))\n"
+                    "assert abs(r['ess'] - 3000 / (1 + 2 * rho[1:corte].sum())) < 1e-6\n"
+                ),
+            },
+            {
+                "name": "R8 intervalo predictivo bayesiano",
+                "code": (
+                    "import numpy as np\n"
+                    "import statsmodels.formula.api as smf\n"
+                    "import analisis\n"
+                    "rng = np.random.default_rng(2)\n"
+                    "m = np.column_stack([rng.normal(1, 0.1, 500), rng.normal(0.9, 0.01, 500), rng.uniform(1, 2, 500)])\n"
+                    "r = analisis.prediccion_bayesiana(m, 12, semilla=4)\n"
+                    "mu = m[:, 0] + 12 * m[:, 1]\n"
+                    "yn = np.random.default_rng(4).normal(mu, np.sqrt(m[:, 2]))\n"
+                    "assert abs(r['media'] - mu.mean()) < 1e-12\n"
+                    "assert np.allclose(r['ic_media'], np.quantile(mu, [0.025, 0.975]))\n"
+                    "assert np.allclose(r['ic_prediccion'], np.quantile(yn, [0.025, 0.975]))\n"
+                    "df = analisis.cargar()\n"
+                    "g = analisis.gibbs_regresion(df, S=4000, calentamiento=500, semilla=0)\n"
+                    "p = analisis.prediccion_bayesiana(g, 12, semilla=0)\n"
+                    "f = smf.ols('G3 ~ G2', data=df[df.G3 > 0]).fit().get_prediction({'G2': [12]}).summary_frame(alpha=0.05)\n"
+                    "assert abs(p['ic_prediccion'][0] - f['obs_ci_lower'].iloc[0]) < 0.15\n"
+                    "assert abs(p['ic_prediccion'][1] - f['obs_ci_upper'].iloc[0]) < 0.15\n"
+                ),
+            },
+            {
+                "name": "R9 modelo jerárquico por edad",
+                "code": (
+                    "import numpy as np\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "j = analisis.gibbs_jerarquico(df, S=3000, calentamiento=500, semilla=0)\n"
+                    "d = df[df.G3 > 0]\n"
+                    "edades = np.sort(d.age.unique())\n"
+                    "assert np.array_equal(j['edades'], edades)\n"
+                    "assert np.array_equal(j['n'], d.groupby('age').size().loc[edades].to_numpy())\n"
+                    "assert np.allclose(j['promedio'], d.groupby('age').G3.mean().loc[edades].to_numpy())\n"
+                    "m = j['muestras']\n"
+                    "k = edades.size\n"
+                    "assert m.shape == (3000, k + 3) and np.all(m[:, k + 1:] > 0)\n"
+                    "post = m[:, :k].mean(axis=0)\n"
+                    "mu = m[:, k].mean()\n"
+                    "for i in range(k):\n"
+                    "    if j['n'][i] <= 3:\n"
+                    "        assert abs(post[i] - mu) < abs(j['promedio'][i] - mu), 'un grupo pequeño no se contrae'\n"
+                    "    if j['n'][i] >= 70:\n"
+                    "        assert abs(post[i] - j['promedio'][i]) < 0.3\n"
+                    "j2 = analisis.gibbs_jerarquico(df, S=3000, calentamiento=500, semilla=0)\n"
+                    "assert np.array_equal(m, j2['muestras'])\n"
+                ),
+            },
+            {
+                "name": "R10 WAIC y AIC de dos modelos",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats, special\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "r = analisis.waic_modelos(df, S=1500, semilla=6)\n"
+                    "d = df[df.G3 > 0]\n"
+                    "y = d.G3.to_numpy(float)\n"
+                    "n = y.size\n"
+                    "rng = np.random.default_rng(6)\n"
+                    "for nombre, cols in [('simple', ['G2']), ('multiple', ['G2', 'failures', 'absences'])]:\n"
+                    "    X = np.column_stack([np.ones(n)] + [d[c].to_numpy(float) for c in cols])\n"
+                    "    p = X.shape[1]\n"
+                    "    bhat = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+                    "    ssr = float(np.sum((y - X @ bhat) ** 2))\n"
+                    "    sig2 = ssr / rng.chisquare(n - p, size=1500)\n"
+                    "    Lc = np.linalg.cholesky(np.linalg.inv(X.T @ X))\n"
+                    "    beta = bhat + np.sqrt(sig2)[:, None] * (rng.standard_normal((1500, p)) @ Lc.T)\n"
+                    "    ll = stats.norm.logpdf(y, loc=beta @ X.T, scale=np.sqrt(sig2)[:, None])\n"
+                    "    lppd = np.sum(special.logsumexp(ll, axis=0) - np.log(1500))\n"
+                    "    pw = np.sum(np.var(ll, axis=0, ddof=1))\n"
+                    "    assert abs(r[nombre]['p_waic'] - pw) < 1e-8 and abs(r[nombre]['waic'] + 2 * (lppd - pw)) < 1e-8\n"
+                    "    llf = -n / 2 * (np.log(2 * np.pi * ssr / n) + 1)\n"
+                    "    assert abs(r[nombre]['aic'] - (-2 * llf + 2 * (p + 1))) < 1e-8\n"
+                ),
+            },
+            {
+                "name": "R11 figura con dos ejes rotulados",
+                "code": (
+                    "import matplotlib\n"
+                    "matplotlib.use('Agg')\n"
+                    "import analisis\n"
+                    "df = analisis.cargar()\n"
+                    "fig = analisis.figura_bayesiana(df)\n"
+                    "ejes = fig.get_axes()\n"
+                    "assert len(ejes) == 2\n"
+                    "for a in ejes:\n"
+                    "    assert a.get_xlabel() and a.get_ylabel()\n"
+                    "assert len(ejes[0].patches) >= 10, 'falta el histograma'\n"
+                    "assert len(ejes[0].lines) >= 1, 'falta la línea de mínimos cuadrados'\n"
+                    "assert len(ejes[1].collections) >= 2, 'faltan los promedios crudos y los posteriores'\n"
+                ),
+            },
+        ],
+        "estimated_hours": 8,
+        "difficulty": "advanced",
+        "order_index": 0,
+    },
 ]
 
 

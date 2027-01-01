@@ -9,11 +9,12 @@ submission + evaluacion via Pyodide va en D.3.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import asc, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.security import get_current_active_user
+from app.core.tracks import orden_de_track
 from app.models.capstone import Capstone, CapstoneSubmission
 from app.models.user import User
 from app.schemas.capstone import (
@@ -52,12 +53,11 @@ async def list_capstones(
     current_user: User = Depends(get_current_active_user),
 ):
     """Lista todos los capstones activos ordenados por track + order_index."""
-    result = await db.execute(
-        select(Capstone)
-        .where(Capstone.is_active.is_(True))
-        .order_by(asc(Capstone.track), asc(Capstone.order_index))
+    result = await db.execute(select(Capstone).where(Capstone.is_active.is_(True)))
+    capstones = sorted(
+        result.scalars().all(),
+        key=lambda c: (orden_de_track(c.track), c.order_index),
     )
-    capstones = result.scalars().all()
 
     completed_ids = await _completed_capstone_ids(
         db, current_user.id, [c.id for c in capstones]

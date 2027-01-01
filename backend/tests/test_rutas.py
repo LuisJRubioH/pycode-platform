@@ -12,7 +12,7 @@ from sqlalchemy import delete, select
 
 from app.core.database import async_session_maker
 from app.core.rutas import RUTAS, ruta_de_track, ruta_por_slug, validar_rutas
-from app.core.tracks import TRACK_TITLES
+from app.core.tracks import TRACK_TITLES, orden_de_track
 from app.models.learning import Lesson, UserProgress
 from app.models.user import UserProfile
 from app.services import profile_service
@@ -87,10 +87,15 @@ def test_cada_track_esta_en_una_ruta():
         "logica-algoritmos",
         "python",
         "analisis-datos",
+        "estadistica",
         "data-science",
         "ingenieria-ia",
-        "estadistica",
     ]
+    # Ninguna ruta pide otra que va después.
+    vistas: set[str | None] = {None}
+    for ruta in RUTAS:
+        assert ruta.requiere in vistas
+        vistas.add(ruta.slug)
     assert ruta_de_track("track-4").slug == "data-science"
     assert ruta_de_track("track-99") is None
     assert ruta_por_slug("nada") is None
@@ -255,6 +260,12 @@ async def test_antes_de_empezar(client, user_a):
     analisis = await previas("analisis-datos")
     assert analisis[COMPRENSIONES]["status"] == "completed"
     assert ESTADISTICA in await previas("data-science")
+    # Estadística usa las librerías que enseña la ruta anterior.
+    assert set(await previas("estadistica")) == {
+        "NumPy 2 · Operar con arrays: vectorización, agregaciones y broadcasting",
+        "Pandas esencial: Series, DataFrame e indexing",
+        "Visualización 1: matplotlib esencial",
+    }
     assert await previas("python") == {}
     assert await previas("ingenieria-ia") == {}
 
@@ -377,7 +388,7 @@ async def test_exige_autenticacion(client):
 def test_los_titulos_visibles_llevan_tildes():
     assert TRACK_TITLES["track-2"] == "Track 2 · Python para ciencia de datos"
     assert TRACK_TITLES["track-3"] == "Track 3 · ML Clásico"
-    logica, python, analisis, _, ia, estadistica = RUTAS
+    logica, python, analisis, estadistica, _, ia = RUTAS
     assert logica.titulo == "Lógica de programación y algoritmos"
     assert "Pseudocódigo" in logica.descripcion
     assert "pseudocódigo" not in python.descripcion
@@ -386,3 +397,12 @@ def test_los_titulos_visibles_llevan_tildes():
     assert ia.titulo == "Ingeniería de IA"
     assert "cómo llevarlos a producción" in ia.descripcion
     assert estadistica.titulo == "Estadística con Python"
+
+
+def test_los_tracks_se_ordenan_por_numero_y_no_como_texto():
+    assert sorted(TRACK_TITLES, key=orden_de_track) == list(TRACK_TITLES)
+    assert sorted(["otro", "track-10", "track-2"], key=orden_de_track) == [
+        "track-2",
+        "track-10",
+        "otro",
+    ]

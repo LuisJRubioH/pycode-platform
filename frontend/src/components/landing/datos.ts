@@ -86,6 +86,13 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
     requiere: 'python',
   },
   {
+    slug: 'estadistica',
+    titulo: 'Estadística con Python',
+    descripcion:
+      'Describir, resumir y graficar datos con Python, y entender qué mide cada número. Estadística descriptiva, probabilidad, inferencia y estadística bayesiana.',
+    requiere: 'analisis-datos',
+  },
+  {
     slug: 'data-science',
     titulo: 'Data Science',
     descripcion: 'Modelos de Machine Learning y Deep Learning sobre datos.',
@@ -96,12 +103,5 @@ export const RUTAS_PUBLICAS: FilaRuta[] = [
     titulo: 'Ingeniería de IA',
     descripcion: 'Sistemas con LLM y cómo llevarlos a producción (MLOps).',
     requiere: 'data-science',
-  },
-  {
-    slug: 'estadistica',
-    titulo: 'Estadística con Python',
-    descripcion:
-      'Describir, resumir y graficar datos con Python, y entender qué mide cada número. Estadística descriptiva, probabilidad e inferencia.',
-    requiere: 'python',
   },
 ]

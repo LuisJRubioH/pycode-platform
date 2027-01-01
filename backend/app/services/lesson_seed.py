@@ -41765,7 +41765,11 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
         order=51,
         track="track-7",
         estimated_duration=50,
-        prerequisites_titles=["Comprensiones y Manejo de Errores"],
+        prerequisites_titles=[
+            "NumPy 2 · Operar con arrays: vectorización, agregaciones y broadcasting",
+            "Pandas esencial: Series, DataFrame e indexing",
+            "Visualización 1: matplotlib esencial",
+        ],
         exercises=[
             ExerciseTemplate(
                 title="Leer un CSV y contar faltantes",
@@ -56491,6 +56495,3499 @@ LESSON_TEMPLATES: list[LessonTemplate] = [
                             "y = rng.poisson(np.exp(1 + 0.7 * x))\n"
                             "r = sm.GLM(y, sm.add_constant(x), family=sm.families.Poisson()).fit()\n"
                             "assert abs(dispersion_poisson(x, y) - r.pearson_chi2 / r.df_resid) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 1 · Herramientas en Python para la estadística bayesiana",
+        description="Tres maneras de obtener una posterior (fórmula, malla y muestras) con scipy y NumPy, y por qué PyMC no corre en el navegador.",
+        content=(
+            "## Tres maneras de obtener una posterior\n"
+            "\n"
+            "En estadística bayesiana el parámetro θ es incierto y esa incertidumbre se\n"
+            "describe con una distribución de probabilidad. Antes de los datos se tiene una\n"
+            "**previa** p(θ); después de observar y, la **posterior** p(θ | y), que se\n"
+            "obtiene con el teorema de Bayes (lección 2). Casi todo el trabajo consiste en\n"
+            "calcular o aproximar la posterior. En el editor de la plataforma hay tres\n"
+            "maneras, y este curso usa las tres:\n"
+            "\n"
+            "- **Exacta**, cuando la previa es **conjugada**: la posterior es de la misma\n"
+            "  familia y scipy.stats la da directamente (`stats.beta`, `stats.gamma`...).\n"
+            "- **En una malla**: evaluar previa × verosimilitud en muchos valores de θ con\n"
+            "  NumPy y normalizar. Sirve con uno o dos parámetros.\n"
+            "- **Por simulación (MCMC)**: generar una cadena cuyos valores se distribuyen\n"
+            "  como la posterior, programada con NumPy (lecciones 6 y 8).\n"
+            "\n"
+            "Prerrequisitos: distribuciones beta y gamma (Probabilidad 7), máxima\n"
+            "verosimilitud (Inferencia 2) e intervalos y pruebas (Inferencia 4 a 6).\n"
+            "\n"
+            "Ejemplo: de 20 clientes contactados, 7 compraron. Con una previa uniforme\n"
+            "Beta(1, 1) para la proporción p, la posterior exacta es Beta(1 + 7, 1 + 13) =\n"
+            "Beta(8, 14). Las tres maneras deben dar lo mismo.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "k, n = 7, 20\n"
+            "exacta = stats.beta(1 + k, 1 + n - k)\n"
+            'print("exacta:     media", round(exacta.mean(), 4), "| P(p > 0.5) =", round(exacta.sf(0.5), 4))\n'
+            "\n"
+            "malla = np.linspace(0, 1, 2001)\n"
+            "no_normalizada = malla**k * (1 - malla)**(n - k)       # previa uniforme x verosimilitud\n"
+            "dens = no_normalizada / np.trapz(no_normalizada, malla)\n"
+            'print("malla:      media", round(np.trapz(malla * dens, malla), 4),\n'
+            '      "| P(p > 0.5) =", round(np.trapz(dens[malla >= 0.5], malla[malla >= 0.5]), 4))\n'
+            "\n"
+            "muestras = exacta.rvs(size=100_000, random_state=np.random.default_rng(1))\n"
+            'print("simulacion: media", round(muestras.mean(), 4), "| P(p > 0.5) =", round(np.mean(muestras > 0.5), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exacta:     media 0.3636 | P(p > 0.5) = 0.0946\n"
+            "malla:      media 0.3636 | P(p > 0.5) = 0.0946\n"
+            "simulacion: media 0.3637 | P(p > 0.5) = 0.0942\n"
+            "```\n"
+            "\n"
+            "La malla integra con la regla del trapecio y la simulación tiene error de Monte\n"
+            "Carlo; las dos coinciden con la exacta en los decimales que su precisión\n"
+            "permite. La simulación aquí usa `rvs` de la posterior exacta; con MCMC (lección\n"
+            "8) se obtienen muestras sin conocer la fórmula.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué proporción de clientes compraría, y es creíble que sea más de la mitad?\n"
+            "- **Qué muestran los números.** La media posterior es 0,3636 y P(p > 0,5) = 0,0946. La malla da lo mismo y la simulación se aparta 0,0004.\n"
+            "- **Qué se concluye.** Con estos datos y una previa uniforme, hay cerca de un 9 % de probabilidad de que compre más de la mitad. La diferencia de la simulación es menor que su error estándar, 0,0009.\n"
+            "- **Qué no se concluye.** Que 0,0946 sea un valor p: es una probabilidad sobre p, y depende de la previa. Que los tres métodos coincidan comprueba el cálculo, no que el modelo describa bien a los clientes.\n"
+            "\n"
+            "**Práctica 1 · Posterior Beta conjugada.** Actualiza una previa Beta con datos binomiales.\n"
+            "\n"
+            "## La posterior en una malla\n"
+            "\n"
+            "Si la previa no es conjugada, la posterior se calcula en una malla de valores\n"
+            "θ₁ < ... < θₘ:\n"
+            "\n"
+            "    p(θᵢ | y) ∝ p(θᵢ)·p(y | θᵢ),\n"
+            "\n"
+            "y se divide entre la integral del producto (con `np.trapz`) para que la\n"
+            "densidad integre 1. Conviene trabajar con logaritmos y restar el máximo antes\n"
+            "de exponenciar, para que la verosimilitud de muchos datos no se redondee a 0.\n"
+            "\n"
+            "Ejemplo: la misma proporción, ahora con una previa triangular con moda en 0,2\n"
+            "(un experto cree que la tasa de compra suele ser baja), que no es conjugada.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "k, n = 7, 20\n"
+            "malla = np.linspace(0.0005, 0.9995, 2000)\n"
+            "log_previa = stats.triang.logpdf(malla, c=0.2)          # triangular en [0, 1] con moda 0.2\n"
+            "log_veros = stats.binom.logpmf(k, n, malla)\n"
+            "log_post = log_previa + log_veros\n"
+            "post = np.exp(log_post - log_post.max())\n"
+            "post /= np.trapz(post, malla)\n"
+            "media = np.trapz(malla * post, malla)\n"
+            'print("media posterior con previa triangular:", round(media, 4))\n'
+            'print("moda posterior:", round(malla[np.argmax(post)], 4), "| proporcion observada:", k / n)\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior con previa triangular: 0.3498\n"
+            "moda posterior: 0.3333 | proporcion observada: 0.35\n"
+            "```\n"
+            "\n"
+            "La previa triangular acerca la posterior a valores bajos: su media es 0,350,\n"
+            "frente a 0,364 con la previa uniforme, y su moda queda por debajo de la\n"
+            "proporción observada.\n"
+            "\n"
+            "![Previa triangular con moda en 0,2 y la posterior calculada en la malla, con moda en 0,333, un poco a la izquierda de la proporción observada 0,35](/lecciones/estadistica-4/b01_malla.png)\n"
+            "\n"
+            "*Previa, posterior y proporción observada del ejemplo. La moda de la posterior, 0,333, queda a la izquierda de 0,35.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuánto cambia la conclusión si un experto cree que la tasa es baja?\n"
+            "- **Qué muestran los números.** La media posterior es 0,3498 y la moda, 0,3333. Con la previa uniforme la media era 0,3636.\n"
+            "- **Qué se concluye.** La opinión del experto baja la media 0,014, muy poco comparado con la incertidumbre que queda. Con 20 clientes, los datos ya pesan más que esta previa.\n"
+            "- **Qué no se concluye.** Que la previa no influya porque la media quedó casi en 0,35: es una coincidencia, y la moda sí se movió. Tampoco que el experto tenga razón; eso no lo decide el cálculo.\n"
+            "\n"
+            "**Práctica 2 · Media posterior en una malla.** Normaliza previa × verosimilitud y calcula la media.\n"
+            "\n"
+            "## Resumir una posterior a partir de muestras\n"
+            "\n"
+            "Cuando la posterior se conoce por S muestras θ⁽¹⁾, ..., θ⁽ˢ⁾ (independientes o\n"
+            "de una cadena), cualquier resumen es un promedio o un cuantil de las muestras:\n"
+            "\n"
+            "- E[g(θ) | y] ≈ (1/S)·Σ g(θ⁽ˢ⁾), con error de Monte Carlo sd/√S si las muestras\n"
+            "  son independientes.\n"
+            "- P(θ > c | y) ≈ proporción de muestras mayores que c.\n"
+            "- Un intervalo de credibilidad del 95 % con colas iguales: los cuantiles 0,025\n"
+            "  y 0,975 de las muestras.\n"
+            "\n"
+            "La posterior de cualquier función de θ sale gratis: basta transformar las\n"
+            "muestras. Ejemplo: los odds p/(1 − p) de la posterior Beta(8, 14).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "p = stats.beta(8, 14).rvs(size=200_000, random_state=np.random.default_rng(2))\n"
+            "odds = p / (1 - p)\n"
+            'print("media posterior de los odds:", round(odds.mean(), 4), "| exacta 8/13 =", round(8 / 13, 4))\n'
+            'print("intervalo del 95 % para los odds:", np.round(np.quantile(odds, [0.025, 0.975]), 4))\n'
+            'print("P(odds > 1) = P(p > 0.5):", round(np.mean(odds > 1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior de los odds: 0.6153 | exacta 8/13 = 0.6154\n"
+            "intervalo del 95 % para los odds: [0.2215 1.3229]\n"
+            "P(odds > 1) = P(p > 0.5): 0.0944\n"
+            "```\n"
+            "\n"
+            "La media exacta de los odds es a/(b − 1) = 8/13 para una Beta(a, b) con b > 1;\n"
+            "no es la media de p dividida entre 1 menos la media de p (8/14), porque la\n"
+            "media de una función no es la función de la media.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuántas compras se esperan por cada cliente que no compra?\n"
+            "- **Qué muestran los números.** La media posterior de los odds es 0,6153 y el intervalo del 95 % va de 0,2215 a 1,3229.\n"
+            "- **Qué se concluye.** Se esperan unas 62 compras por cada 100 rechazos, con mucha incertidumbre: desde 22 hasta 132. El 1 está dentro del intervalo, así que no se descarta que compre la mitad.\n"
+            "- **Qué no se concluye.** Que la probabilidad de compra sea 62 %: 0,62 son los odds, y la probabilidad media es 0,36. Transformar la media de una cantidad tampoco da la media de la otra.\n"
+            "\n"
+            "**Práctica 3 · Probabilidad posterior con su error.** Estima P(θ > c | y) con muestras y su error de Monte Carlo.\n"
+            "\n"
+            "## Por qué PyMC no corre aquí y cómo se vería\n"
+            "\n"
+            "PyMC es la librería más usada en Python para modelos bayesianos: se describe\n"
+            "el modelo y ella genera la cadena MCMC (con el algoritmo NUTS). No está en la\n"
+            "distribución de Pyodide 0.26.4 que usa el editor, ni la instalan sus\n"
+            "herramientas (lo comprobé con PyMC 5.10.4 y con la versión más reciente; su\n"
+            "compañera ArviZ tampoco instala). Por eso este curso programa los algoritmos\n"
+            "con NumPy, lo que además obliga a entender qué hacen.\n"
+            "\n"
+            "Para referencia, el modelo de los 20 clientes en PyMC, que corre en una\n"
+            "instalación normal de Python pero no en el editor, se escribe así:\n"
+            "\n"
+            "    import pymc as pm\n"
+            "\n"
+            "    with pm.Model() as modelo:\n"
+            '        p = pm.Beta("p", alpha=1, beta=1)                # previa\n'
+            '        y = pm.Binomial("y", n=20, p=p, observed=7)      # verosimilitud\n'
+            "        traza = pm.sample(2000, tune=1000, chains=4)     # MCMC (NUTS)\n"
+            "\n"
+            "La librería emcee (un muestreador MCMC escrito en Python puro) sí se pudo\n"
+            "instalar en Pyodide con micropip; este curso no la necesita.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Olvidar normalizar la malla** y leer el producto previa × verosimilitud\n"
+            "  como una densidad.\n"
+            "- **Exponenciar la log-posterior sin restar su máximo**: con muchos datos todo\n"
+            "  se redondea a 0.\n"
+            "- **Resumir la posterior de una función aplicando la función a la media**: se\n"
+            "  transforman las muestras.\n"
+            "- **Reportar un resumen de simulación sin su error de Monte Carlo.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Exacta (conjugada con scipy.stats), en malla (NumPy y `np.trapz`) o por\n"
+            "  simulación (MCMC con NumPy).\n"
+            "- Beta(a, b) con k éxitos en n ensayos da Beta(a + k, b + n − k).\n"
+            "- Con muestras: medias, proporciones y cuantiles, con error sd/√S.\n"
+            "- PyMC no corre en el editor; el curso programa los métodos.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Introducción*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1274436\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, caps. 1 y 2.\n"
+            "- Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin,\n"
+            "  D. B. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press, cap. 1.\n"
+            "- Documentación de scipy.stats (`beta`, `triang`) y de PyMC (`pm.Model`,\n"
+            "  `pm.sample`).\n"
+        ),
+        difficulty="intermediate",
+        category="bayesiana",
+        order=88,
+        track="track-10",
+        estimated_duration=35,
+        prerequisites_titles=[
+            "Probabilidad 11 · Las distribuciones χ², t y F",
+            "Inferencia 6 · Lógica de las pruebas de hipótesis",
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Posterior Beta conjugada",
+                section_anchor="Tres maneras de obtener una posterior",
+                description=("Actualiza una previa Beta con datos binomiales."),
+                instructions=(
+                    "Implementa `posterior_beta(a, b, k, n)` que devuelva la distribución congelada `stats.beta(a + k, b + n - k)`: la posterior de p con previa Beta(a, b) tras k éxitos en n ensayos."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def posterior_beta(a, b, k, n):\n"
+                    "    return stats.beta(a + k, b + n)\n"
+                ),
+                hints=[
+                    "El segundo parámetro suma los fracasos, no los ensayos.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media del ejemplo",
+                        "code": (
+                            "assert abs(posterior_beta(1, 1, 7, 20).mean() - 8 / 22) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "otra previa",
+                        "code": (
+                            "d = posterior_beta(2, 5, 0, 10)\n"
+                            "assert abs(d.mean() - 2 / 17) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media posterior en una malla",
+                section_anchor="La posterior en una malla",
+                description=("Normaliza previa × verosimilitud y calcula la media."),
+                instructions=(
+                    "Implementa `media_malla(malla, log_previa, log_veros)` que, a partir de los arrays de log-previa y log-verosimilitud en los puntos de `malla`, normalice la posterior con `np.trapz` (restando el máximo del logaritmo antes de exponenciar) y devuelva su media ∫θ·p(θ | y)dθ."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def media_malla(malla, log_previa, log_veros):\n"
+                    "    post = np.exp(log_previa + log_veros)\n"
+                    "    return float(np.sum(malla * post))\n"
+                ),
+                hints=[
+                    "Sin normalizar, la suma no es una media.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "coincide con la conjugada",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "m = np.linspace(0.0005, 0.9995, 4000)\n"
+                            "v = media_malla(m, stats.beta.logpdf(m, 2, 3), stats.binom.logpmf(9, 30, m))\n"
+                            "assert abs(v - 11 / 35) < 1e-4"
+                        ),
+                    },
+                    {
+                        "name": "no se desborda con muchos datos",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "m = np.linspace(0.0005, 0.9995, 4000)\n"
+                            "v = media_malla(m, np.zeros_like(m), stats.binom.logpmf(3000, 10000, m))\n"
+                            "assert abs(v - 3001 / 10002) < 1e-4"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad posterior con su error",
+                section_anchor="Resumir una posterior a partir de muestras",
+                description=(
+                    "Estima P(θ > c | y) con muestras y su error de Monte Carlo."
+                ),
+                instructions=(
+                    "Implementa `prob_posterior(muestras, c)` que devuelva la tupla `(prob, ee)`: la proporción de muestras mayores que c y su error estándar √(prob(1 − prob)/S)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_posterior(muestras, c):\n"
+                    "    m = np.asarray(muestras)\n"
+                    "    return float(np.mean(m >= c)), 0.0\n"
+                ),
+                hints=[
+                    "Es una proporción de Bernoulli: su error estándar es √(p(1 − p)/S).",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "cerca del valor exacto",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "m = stats.beta(8, 14).rvs(size=100000, random_state=np.random.default_rng(3))\n"
+                            "p, ee = prob_posterior(m, 0.5)\n"
+                            "assert abs(p - stats.beta(8, 14).sf(0.5)) < 4 * ee and ee > 0"
+                        ),
+                    },
+                    {
+                        "name": "valores a mano",
+                        "code": (
+                            "p, ee = prob_posterior([0.1, 0.6, 0.7, 0.5], 0.5)\n"
+                            "assert p == 0.5 and abs(ee - 0.25) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 2 · Inferencia bayesiana: previa, verosimilitud y posterior",
+        description="Teorema de Bayes para un parámetro, la posterior como compromiso entre previa y datos, actualización secuencial e intercambiabilidad.",
+        content=(
+            "## El teorema de Bayes para un parámetro\n"
+            "\n"
+            "El teorema de Bayes (Probabilidad 3) aplicado a un parámetro θ y a los datos y\n"
+            "da\n"
+            "\n"
+            "    p(θ | y) = p(y | θ)·p(θ) / p(y),   p(y) = Σ p(y | θ)·p(θ)  (o ∫ si θ es continuo).\n"
+            "\n"
+            "- p(θ) es la **previa**: lo que se cree de θ antes de ver los datos.\n"
+            "- p(y | θ), vista como función de θ, es la **verosimilitud** (Inferencia 2).\n"
+            "- p(θ | y) es la **posterior**.\n"
+            "- p(y) es la **verosimilitud marginal**: no depende de θ y solo normaliza.\n"
+            "\n"
+            "Por eso se escribe posterior ∝ verosimilitud × previa. A diferencia del\n"
+            "enfoque frecuentista, aquí θ tiene una distribución, y una afirmación como\n"
+            '"P(θ > 0,5 | y) = 0,09" tiene sentido directo.\n'
+            "\n"
+            "Ejemplo con θ discreto: una moneda puede tener probabilidad de cara 0,3, 0,5 o\n"
+            "0,7, con previa uniforme; en 10 lanzamientos salen 7 caras.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "valores = np.array([0.3, 0.5, 0.7])\n"
+            "previa = np.array([1, 1, 1]) / 3\n"
+            "veros = stats.binom.pmf(7, 10, valores)\n"
+            "marginal = np.sum(veros * previa)\n"
+            "posterior = veros * previa / marginal\n"
+            "for v, p in zip(valores, posterior):\n"
+            '    print(f"P(theta = {v} | 7 caras de 10) = {p:.4f}")\n'
+            'print("verosimilitud marginal p(y):", round(marginal, 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(theta = 0.3 | 7 caras de 10) = 0.0229\n"
+            "P(theta = 0.5 | 7 caras de 10) = 0.2982\n"
+            "P(theta = 0.7 | 7 caras de 10) = 0.6789\n"
+            "verosimilitud marginal p(y): 0.13101\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** Después de ver 7 caras en 10 lanzamientos, ¿qué se cree de la moneda?\n"
+            "- **Qué muestran los números.** La probabilidad de θ = 0,7 sube de 0,33 a 0,6789. La de θ = 0,5 queda en 0,2982 y la de θ = 0,3, en 0,0229.\n"
+            "- **Qué se concluye.** Los datos favorecen 0,7, que es 2,28 veces más creíble que la moneda equilibrada. El valor 0,3 queda casi descartado.\n"
+            "- **Qué no se concluye.** Que la moneda esté cargada: queda un 30 % de probabilidad de que sea equilibrada. Tampoco se sabe nada de valores como 0,6, porque la previa les dio probabilidad 0 y ningún dato puede cambiarlo.\n"
+            "\n"
+            "**Práctica 1 · Posterior de un parámetro discreto.** Aplica el teorema de Bayes a una lista de valores posibles.\n"
+            "\n"
+            "## La posterior como compromiso entre la previa y los datos\n"
+            "\n"
+            "Con previa Beta(a, b) y k éxitos en n ensayos, la posterior es\n"
+            "Beta(a + k, b + n − k) (se demuestra en la lección 3) y su media es\n"
+            "\n"
+            "    (a + k)/(a + b + n) = w·a/(a + b) + (1 − w)·k/n,   w = (a + b)/(a + b + n).\n"
+            "\n"
+            "Es un promedio ponderado de la media de la previa y la proporción observada.\n"
+            "\n"
+            'La previa pesa como a + b observaciones "imaginarias"; cuando n crece, w → 0 y\n'
+            "los datos dominan. Comparar varias previas razonables muestra cuánto depende la\n"
+            "conclusión de la elección (**análisis de sensibilidad**).\n"
+            "\n"
+            "```python\n"
+            "from scipy import stats\n"
+            "\n"
+            "k, n = 7, 20\n"
+            'for nombre, a, b in [("uniforme", 1, 1), ("escéptica", 2, 18), ("optimista", 12, 8)]:\n'
+            "    post = stats.beta(a + k, b + n - k)\n"
+            "    w = (a + b) / (a + b + n)\n"
+            '    print(f"{nombre:<10} previa media {a/(a+b):.2f}  peso de la previa {w:.3f}  "\n'
+            '          f"media posterior {post.mean():.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "uniforme   previa media 0.50  peso de la previa 0.091  media posterior 0.3636\n"
+            "escéptica  previa media 0.10  peso de la previa 0.500  media posterior 0.2250\n"
+            "optimista  previa media 0.60  peso de la previa 0.500  media posterior 0.4750\n"
+            "```\n"
+            "\n"
+            "![Previa, verosimilitud y posterior para tres previas Beta con 7 éxitos en 20](/lecciones/estadistica-4/b02_tres_previas.png)\n"
+            "\n"
+            "*Los mismos 7 éxitos en 20 con las tres previas de la tabla. La posterior queda entre la previa (punteada) y la verosimilitud: con la uniforme casi coincide con los datos (0,3636); las otras dos pesan como 20 observaciones y la mueven a 0,2250 y 0,4750.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Depende la conclusión de la previa que se elija?\n"
+            "- **Qué muestran los números.** Con los mismos 7 éxitos en 20, la media posterior es 0,3636, 0,2250 o 0,4750 según la previa.\n"
+            "- **Qué se concluye.** Sí, y mucho: con previas que pesan como 20 observaciones, la diferencia llega a 0,25. Con 20 datos la conclusión no es robusta, y eso se debe informar.\n"
+            "- **Qué no se concluye.** Que el método sea arbitrario: con 2000 datos esas previas pesarían solo un 1 %. Tampoco que haya que elegir la previa que dé el resultado preferido; se justifica antes de ver los datos.\n"
+            "\n"
+            "**Práctica 2 · Media posterior como promedio ponderado.** Comprueba que la media posterior combina previa y datos.\n"
+            "\n"
+            "## Actualizar con datos que llegan en orden\n"
+            "\n"
+            "La posterior de hoy es la previa de mañana. Si los datos llegan uno por uno y\n"
+            "son independientes dado θ, actualizar después de cada dato da exactamente la\n"
+            "misma posterior que usar todos de una vez:\n"
+            "\n"
+            "    p(θ | y₁, y₂) ∝ p(y₂ | θ)·p(y₁ | θ)·p(θ) ∝ p(y₂ | θ)·p(θ | y₁).\n"
+            "\n"
+            "Con la Beta, cada éxito suma 1 a a y cada fracaso suma 1 a b.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "datos = np.array([1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0])\n"
+            "a, b = 1, 1\n"
+            "for i, y in enumerate(datos, start=1):\n"
+            "    a, b = a + y, b + (1 - y)\n"
+            "    if i in (5, 10, 20):\n"
+            '        print(f"tras {i:>2} datos: Beta({a}, {b}), media {a / (a + b):.4f}")\n'
+            'print("todos de una vez: Beta(%d, %d)" % (1 + datos.sum(), 1 + (1 - datos).sum()))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "tras  5 datos: Beta(4, 3), media 0.5714\n"
+            "tras 10 datos: Beta(5, 7), media 0.4167\n"
+            "tras 20 datos: Beta(8, 14), media 0.3636\n"
+            "todos de una vez: Beta(8, 14)\n"
+            "```\n"
+            "\n"
+            "![Posteriores Beta tras 0, 5, 10 y 20 datos](/lecciones/estadistica-4/b02_secuencial.png)\n"
+            "\n"
+            "*Cada curva es la posterior de la tabla después de 0, 5, 10 y 20 datos. La de 20 es la misma Beta(8, 14) que se obtiene usando todos los datos de una vez.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cambia el resultado si los datos llegan poco a poco?\n"
+            "- **Qué muestran los números.** La media pasa por 0,5714 con 5 datos, 0,4167 con 10 y 0,3636 con 20. Usar todos a la vez da la misma Beta(8, 14).\n"
+            "- **Qué se concluye.** No: el resultado final es idéntico. Lo que cambia es la estimación en el camino, que con 5 datos era alta porque 3 de ellos fueron éxitos.\n"
+            "- **Qué no se concluye.** Que la primera estimación estuviera mal calculada: era la correcta con lo que se sabía entonces, y muy incierta. La igualdad exige que los datos sean independientes dado θ y que θ no cambie con el tiempo.\n"
+            "\n"
+            "**Práctica 3 · Actualización secuencial.** Actualiza una Beta dato por dato.\n"
+            "\n"
+            "## Intercambiabilidad\n"
+            "\n"
+            "Una sucesión Y₁, Y₂, ... es **intercambiable** si la probabilidad conjunta de\n"
+            "cualquier grupo de valores no cambia al reordenarlos:\n"
+            "P(Y₁ = 1, Y₂ = 1, Y₃ = 0) = P(Y₁ = 0, Y₂ = 1, Y₃ = 1), etc. Es más débil que la\n"
+            "independencia: saber Y₁ puede cambiar la probabilidad de Y₂.\n"
+            "\n"
+            "El **teorema de De Finetti** (para sucesiones infinitas de ceros y unos) dice\n"
+            "que toda sucesión intercambiable se comporta como si existiera un θ con una\n"
+            "distribución p(θ) y, dado θ, las Yᵢ fueran Bernoulli(θ) independientes. Es la\n"
+            'justificación del modelo "previa + datos i.i.d. dado θ": basta creer que el\n'
+            "orden de los datos no importa.\n"
+            "\n"
+            "Ejemplo: con θ ~ Beta(a, b) y Yᵢ | θ Bernoulli(θ) independientes, la\n"
+            "probabilidad de una secuencia con k unos y n − k ceros es\n"
+            "B(a + k, b + n − k)/B(a, b), que solo depende de k: es intercambiable. Pero\n"
+            "P(Y₂ = 1 | Y₁ = 1) = (a + 1)/(a + b + 1) ≠ a/(a + b) = P(Y₂ = 1).\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "\n"
+            "def prob_secuencia(seq, a, b):\n"
+            "    k, n = sum(seq), len(seq)\n"
+            "    log_b = lambda x, y: math.lgamma(x) + math.lgamma(y) - math.lgamma(x + y)\n"
+            "    return math.exp(log_b(a + k, b + n - k) - log_b(a, b))\n"
+            "\n"
+            "a, b = 2, 3\n"
+            "for seq in [(1, 1, 0), (1, 0, 1), (0, 1, 1)]:\n"
+            "    print(seq, round(prob_secuencia(seq, a, b), 6))\n"
+            'print("P(Y2 = 1) =", a / (a + b), "| P(Y2 = 1 | Y1 = 1) =", round((a + 1) / (a + b + 1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "(1, 1, 0) 0.085714\n"
+            "(1, 0, 1) 0.085714\n"
+            "(0, 1, 1) 0.085714\n"
+            "P(Y2 = 1) = 0.4 | P(Y2 = 1 | Y1 = 1) = 0.5\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Informa el primer resultado sobre el segundo?\n"
+            "- **Qué muestran los números.** Las tres secuencias con dos unos tienen la misma probabilidad, 0,085714. Pero P(Y₂ = 1) pasa de 0,4 a 0,5 al saber que Y₁ = 1.\n"
+            "- **Qué se concluye.** Sí. El orden no importa, pero ver un éxito hace más creíble un θ alto y sube la probabilidad del siguiente. Así se aprende de los datos.\n"
+            "- **Qué no se concluye.** Que un éxito provoque otro: si θ se conociera, los resultados serían independientes. Intercambiable e independiente no son lo mismo.\n"
+            "\n"
+            "**Práctica 4 · Probabilidad de una secuencia intercambiable.** Calcula la probabilidad de una secuencia bajo el modelo Beta–Bernoulli.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Confundir p(y | θ) con p(θ | y)**: la verosimilitud no es la posterior.\n"
+            "- **Elegir la previa después de ver los datos** para obtener la conclusión que\n"
+            "  se quiere. La previa se justifica antes y se acompaña de un análisis de\n"
+            "  sensibilidad.\n"
+            "- **Creer que intercambiable es lo mismo que independiente.**\n"
+            "- **Olvidar que la previa pesa como a + b datos**: con pocos datos, una previa\n"
+            "  fuerte domina.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Posterior ∝ verosimilitud × previa; p(y) normaliza.\n"
+            "- Media posterior Beta: promedio ponderado de la media previa y k/n, con peso\n"
+            "  (a + b)/(a + b + n) para la previa.\n"
+            "- Actualizar secuencialmente da la misma posterior que en bloque.\n"
+            '- De Finetti: intercambiabilidad justifica "θ con previa y datos i.i.d. dado θ".\n'
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Introducción* e *Intercambiabilidad*. Notas\n"
+            "  de clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1274436 y https://rpubs.com/jstats1702/1291090\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, caps. 1 y 2 (intercambiabilidad y teorema de De Finetti).\n"
+            "- Bernardo, J. M. y Smith, A. F. M. (1994). *Bayesian Theory*. Wiley, cap. 4.\n"
+            "- de Finetti, B. (1937). La prévision : ses lois logiques, ses sources\n"
+            "  subjectives. *Annales de l'Institut Henri Poincaré*, 7(1), 1–68.\n"
+        ),
+        difficulty="intermediate",
+        category="bayesiana",
+        order=89,
+        track="track-10",
+        estimated_duration=40,
+        prerequisites_titles=[
+            "Bayesiana 1 · Herramientas en Python para la estadística bayesiana"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Posterior de un parámetro discreto",
+                section_anchor="El teorema de Bayes para un parámetro",
+                description=(
+                    "Aplica el teorema de Bayes a una lista de valores posibles."
+                ),
+                instructions=(
+                    "Implementa `posterior_discreta(previa, verosimilitud)` que reciba dos arrays del mismo largo (la previa de cada valor de θ y la verosimilitud de los datos en cada uno) y devuelva el array de probabilidades posteriores, que suma 1."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def posterior_discreta(previa, verosimilitud):\n"
+                    "    return np.asarray(previa) * np.asarray(verosimilitud)\n"
+                ),
+                hints=[
+                    "Divide entre la verosimilitud marginal, que es la suma de los productos.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma 1 y valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "p = posterior_discreta([0.5, 0.5], [0.2, 0.6])\n"
+                            "assert np.allclose(p, [0.25, 0.75])"
+                        ),
+                    },
+                    {
+                        "name": "previa no uniforme",
+                        "code": (
+                            "import numpy as np\n"
+                            "p = posterior_discreta([0.9, 0.1], [0.05, 0.8])\n"
+                            "assert np.isclose(p[0], 0.045 / 0.125)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Media posterior como promedio ponderado",
+                section_anchor="La posterior como compromiso entre la previa y los datos",
+                description=(
+                    "Comprueba que la media posterior combina previa y datos."
+                ),
+                instructions=(
+                    "Implementa `media_posterior_beta(a, b, k, n)` que devuelva la tupla `(media, w)`, con w = (a + b)/(a + b + n) y media = w·a/(a + b) + (1 − w)·k/n."
+                ),
+                starter_code=(
+                    "def media_posterior_beta(a, b, k, n):\n" "    return k / n, 0.0\n"
+                ),
+                hints=[
+                    "Con n = 0 la media posterior es la de la previa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual a la media de la Beta posterior",
+                        "code": (
+                            "from scipy import stats\n"
+                            "m, w = media_posterior_beta(2, 18, 7, 20)\n"
+                            "assert abs(m - stats.beta(9, 31).mean()) < 1e-12 and abs(w - 0.5) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Actualización secuencial",
+                section_anchor="Actualizar con datos que llegan en orden",
+                description=("Actualiza una Beta dato por dato."),
+                instructions=(
+                    "Implementa `actualizar_secuencial(a, b, datos)` que recorra la lista de ceros y unos y devuelva la tupla `(a, b)` final: cada 1 suma 1 a `a` y cada 0 suma 1 a `b`."
+                ),
+                starter_code=(
+                    "def actualizar_secuencial(a, b, datos):\n"
+                    "    for y in datos:\n"
+                    "        a += y\n"
+                    "    return a, b\n"
+                ),
+                hints=[
+                    "Cada fracaso también actualiza un parámetro.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual que en bloque",
+                        "code": (
+                            "d = [1, 0, 0, 1, 1, 0, 1]\n"
+                            "assert actualizar_secuencial(2, 3, d) == (2 + 4, 3 + 3)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de una secuencia intercambiable",
+                section_anchor="Intercambiabilidad",
+                description=(
+                    "Calcula la probabilidad de una secuencia bajo el modelo Beta–Bernoulli."
+                ),
+                instructions=(
+                    "Implementa `prob_secuencia(seq, a, b)` que devuelva B(a + k, b + n − k)/B(a, b), con k el número de unos y n el largo de `seq`. Usa `math.lgamma` para la función beta: log B(x, y) = lgamma(x) + lgamma(y) − lgamma(x + y)."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def prob_secuencia(seq, a, b):\n"
+                    "    p = a / (a + b)\n"
+                    "    k, n = sum(seq), len(seq)\n"
+                    "    return p**k * (1 - p)**(n - k)\n"
+                ),
+                hints=[
+                    "Con θ desconocido las Yᵢ no son independientes: no es pᵏ(1 − p)ⁿ⁻ᵏ.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valor exacto",
+                        "code": (
+                            "assert abs(prob_secuencia((1, 1, 0), 2, 3) - (2 * 3 * 3) / (5 * 6 * 7)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "no depende del orden",
+                        "code": (
+                            "import itertools\n"
+                            "v = {round(prob_secuencia(s, 1.5, 2.5), 12) for s in set(itertools.permutations((1, 1, 0, 0, 1)))}\n"
+                            "assert len(v) == 1"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 3 · El modelo Beta–Binomial",
+        description="Conjugación Beta–Binomial demostrada y comprobada, predictiva beta-binomial y probabilidad de que una proporción supere a otra.",
+        content=(
+            "## Conjugación: la demostración\n"
+            "\n"
+            "Si Y | θ ~ Bin(n, θ) y θ ~ Beta(a, b), entonces\n"
+            "\n"
+            "    p(θ | y) ∝ θʸ(1 − θ)ⁿ⁻ʸ · θᵃ⁻¹(1 − θ)ᵇ⁻¹ = θ^(a + y − 1)·(1 − θ)^(b + n − y − 1),\n"
+            "\n"
+            "que es el núcleo de una Beta(a + y, b + n − y). Los factores que no dependen de\n"
+            "θ (el coeficiente binomial y 1/B(a, b)) se van al normalizar. Se dice que la\n"
+            "familia Beta es **conjugada** para la binomial: previa y posterior son de la\n"
+            "misma familia, y actualizar es sumar éxitos a a y fracasos a b.\n"
+            "\n"
+            "La comprobación numérica: la posterior calculada en una malla y la Beta\n"
+            "conjugada coinciden punto a punto.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a, b, y, n = 2, 5, 9, 30\n"
+            "malla = np.linspace(0.0005, 0.9995, 3000)\n"
+            "no_norm = stats.beta.pdf(malla, a, b) * stats.binom.pmf(y, n, malla)\n"
+            "dens_malla = no_norm / np.trapz(no_norm, malla)\n"
+            "dens_conj = stats.beta.pdf(malla, a + y, b + n - y)\n"
+            'print("diferencia máxima menor que 1e-10:", np.max(np.abs(dens_malla - dens_conj)) < 1e-10)\n'
+            'print("posterior: Beta(%d, %d), media %.4f" % (a + y, b + n - y, (a + y) / (a + b + n)))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "diferencia máxima menor que 1e-10: True\n"
+            "posterior: Beta(11, 26), media 0.2973\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué se sabe de θ después de 9 éxitos en 30 ensayos?\n"
+            "- **Qué muestran los números.** La posterior es Beta(11, 26), con media 0,2973. La malla y la fórmula coinciden.\n"
+            "- **Qué se concluye.** La media queda entre la de la previa, 0,2857, y la proporción observada, 0,30. Los datos pesan un 81 % y la previa un 19 %.\n"
+            "- **Qué no se concluye.** Que la Beta sea la previa correcta porque simplifica el cálculo: la conjugación es una comodidad matemática. Que la malla coincida tampoco dice nada del modelo.\n"
+            "\n"
+            "**Práctica 1 · Comprobar la conjugación en una malla.** Mide la diferencia entre la posterior en malla y la Beta conjugada.\n"
+            "\n"
+            "## La predictiva posterior: Beta–Binomial\n"
+            "\n"
+            "¿Cuántos éxitos habrá en m ensayos nuevos? Promediando la binomial sobre la\n"
+            "posterior,\n"
+            "\n"
+            "    P(Ỹ = j | y) = ∫ C(m, j) θʲ(1 − θ)ᵐ⁻ʲ · p(θ | y) dθ\n"
+            "                 = C(m, j)·B(a' + j, b' + m − j)/B(a', b'),\n"
+            "\n"
+            "con a' = a + y y b' = b + n − y. Es la distribución **beta-binomial**\n"
+            "(`stats.betabinom(m, a', b')`). Tiene más varianza que una binomial con θ fijo\n"
+            "en su media, porque incluye la incertidumbre sobre θ. Se comprueba simulando\n"
+            "primero θ de la posterior y después Ỹ de la binomial.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "a2, b2, m = 8, 14, 10                       # posterior de los 20 clientes\n"
+            "pred = stats.betabinom(m, a2, b2)\n"
+            "rng = np.random.default_rng(4)\n"
+            "theta = rng.beta(a2, b2, size=200_000)\n"
+            "sim = rng.binomial(m, theta)\n"
+            "for j in [0, 3, 6]:\n"
+            '    print(f"P(Y~ = {j}) exacta {pred.pmf(j):.4f}  simulada {np.mean(sim == j):.4f}")\n'
+            'print("varianza predictiva:", round(pred.var(), 4), "| binomial con theta = media:", round(m * (8/22) * (14/22), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(Y~ = 0) exacta 0.0258  simulada 0.0254\n"
+            "P(Y~ = 3) exacta 0.2097  simulada 0.2099\n"
+            "P(Y~ = 6) exacta 0.0921  simulada 0.0915\n"
+            "varianza predictiva: 3.2195 | binomial con theta = media: 2.314\n"
+            "```\n"
+            "\n"
+            "![Probabilidades de la predictiva Beta-Binomial frente a la binomial con theta igual a la media posterior](/lecciones/estadistica-4/b03_predictiva.png)\n"
+            "\n"
+            "*Reemplazar θ por su media subestima la incertidumbre: la binomial tiene varianza 2,314 y la predictiva, que promedia sobre la posterior Beta(8, 14), 3,2195.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuántos de los próximos 10 clientes comprarán?\n"
+            "- **Qué muestran los números.** Se esperan 3,64 compras. La probabilidad de que no compre nadie es 0,0258. La varianza predictiva es 3,2195 frente a 2,314 si θ se supone conocido.\n"
+            "- **Qué se concluye.** Lo razonable es prever entre 1 y 7 compras, que ocurre el 95 % de las veces. Ignorar que θ es incierto reduce la varianza y hace creer que se predice mejor de lo que se puede.\n"
+            "- **Qué no se concluye.** Que vayan a ser 3 o 4: esos dos resultados juntos tienen probabilidad 0,41. La predicción supone además que los próximos clientes se parecen a los 20 anteriores.\n"
+            "\n"
+            "**Práctica 2 · Predictiva beta-binomial.** Calcula la predictiva posterior de m ensayos nuevos.\n"
+            "\n"
+            "## Comparar dos proporciones: P(θ₁ > θ₂ | y)\n"
+            "\n"
+            "Dos versiones de una página web: A convirtió 45 de 400 visitas y B, 62 de 410.\n"
+            "Con previas Beta(1, 1) independientes, las posteriores son independientes:\n"
+            "θ_A | y ~ Beta(46, 356) y θ_B | y ~ Beta(63, 349). La pregunta que interesa,\n"
+            "\n"
+            '"¿cuál es la probabilidad de que B convierta más que A?", se responde\n'
+            "directamente simulando de las dos posteriores. La posterior de la diferencia o\n"
+            "del cociente sale de las mismas muestras.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(5)\n"
+            "a = rng.beta(1 + 45, 1 + 355, size=200_000)\n"
+            "b = rng.beta(1 + 62, 1 + 348, size=200_000)\n"
+            'print("P(theta_B > theta_A | datos):", round(np.mean(b > a), 4))\n'
+            'print("intervalo del 95 % para theta_B - theta_A:", np.round(np.quantile(b - a, [0.025, 0.975]), 4))\n'
+            'print("media posterior del aumento relativo (B/A - 1):", round(np.mean(b / a - 1), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(theta_B > theta_A | datos): 0.9472\n"
+            "intervalo del 95 % para theta_B - theta_A: [-0.008   0.0852]\n"
+            "media posterior del aumento relativo (B/A - 1): 0.3626\n"
+            "```\n"
+            "\n"
+            "Esta probabilidad no es un valor p: es una probabilidad posterior sobre los\n"
+            "parámetros, que depende de las previas (aquí uniformes) y responde la pregunta\n"
+            "tal como se formuló.\n"
+            "\n"
+            "![Posteriores Beta de las tasas de conversión de las versiones A y B](/lecciones/estadistica-4/b03_ab.png)\n"
+            "\n"
+            "*Las dos posteriores se solapan, pero la de B está a la derecha. La fracción de muestras con θ_B > θ_A es 0,9472: es la probabilidad posterior de que B sea mejor, algo que un valor p no da.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Convierte más la versión B que la A?\n"
+            "- **Qué muestran los números.** A convirtió el 11,25 % y B el 15,12 %. P(θ_B > θ_A) = 0,9472 y el intervalo de la diferencia va de −0,008 a 0,0852.\n"
+            "- **Qué se concluye.** Es probable que B sea mejor: 95 a 5, con estas previas. La ganancia puede ir desde casi nada hasta 8,5 puntos porcentuales.\n"
+            "- **Qué no se concluye.** Que B aumente las conversiones un 36 %: es la media de una cantidad muy incierta. Adoptar B depende también de lo que cuesta el cambio y equivocarse, no solo de esa probabilidad.\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de que una proporción supere a otra.** Simula dos posteriores Beta y compara.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Sumar n (en lugar de n − y) al segundo parámetro.**\n"
+            "- **Predecir con la binomial en la media posterior**: subestima la variabilidad\n"
+            "  de los datos futuros.\n"
+            "- **Leer P(θ_B > θ_A | y) como un valor p.**\n"
+            "- **Olvidar que una previa Beta(a, b) equivale a a + b observaciones.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Beta(a, b) + Bin(n, θ) con y éxitos ⇒ Beta(a + y, b + n − y).\n"
+            "- Predictiva posterior de m ensayos: beta-binomial(m, a + y, b + n − y).\n"
+            "- Comparaciones entre grupos: simular de las posteriores y contar.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Modelo Binomial*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1295459\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, §3.1.\n"
+            "- Gelman, A. et al. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press,\n"
+            "  §2.1 a §2.4.\n"
+            "- Documentación de scipy.stats: `beta` y `betabinom`.\n"
+        ),
+        difficulty="intermediate",
+        category="bayesiana",
+        order=90,
+        track="track-10",
+        estimated_duration=30,
+        prerequisites_titles=[
+            "Bayesiana 2 · Inferencia bayesiana: previa, verosimilitud y posterior"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Comprobar la conjugación en una malla",
+                section_anchor="Conjugación: la demostración",
+                description=(
+                    "Mide la diferencia entre la posterior en malla y la Beta conjugada."
+                ),
+                instructions=(
+                    "Implementa `diferencia_conjugada(a, b, y, n, m=3000)` que calcule la posterior en `np.linspace(0.0005, 0.9995, m)` (previa Beta(a, b) por verosimilitud binomial, normalizada con `np.trapz`) y devuelva el máximo de |densidad en malla − densidad Beta(a + y, b + n − y)|."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def diferencia_conjugada(a, b, y, n, m=3000):\n"
+                    "    malla = np.linspace(0.0005, 0.9995, m)\n"
+                    "    d = stats.beta.pdf(malla, a, b)\n"
+                    "    return float(np.max(np.abs(d - stats.beta.pdf(malla, a + y, b + n - y))))\n"
+                ),
+                hints=[
+                    "Falta multiplicar por la verosimilitud y normalizar.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "diferencia pequeña",
+                        "code": (
+                            "assert diferencia_conjugada(2, 5, 9, 30) < 1e-3 and diferencia_conjugada(1, 1, 3, 10) < 1e-3"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Predictiva beta-binomial",
+                section_anchor="La predictiva posterior: Beta–Binomial",
+                description=("Calcula la predictiva posterior de m ensayos nuevos."),
+                instructions=(
+                    "Implementa `predictiva(a, b, y, n, m)` que devuelva el array de probabilidades P(Ỹ = j | y), j = 0, ..., m, con la previa Beta(a, b), y éxitos en n ensayos y m ensayos nuevos. Usa `stats.betabinom`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def predictiva(a, b, y, n, m):\n"
+                    "    p = (a + y) / (a + b + n)\n"
+                    "    return stats.binom.pmf(np.arange(m + 1), m, p)\n"
+                ),
+                hints=[
+                    "La binomial con θ fijo ignora la incertidumbre sobre θ.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "suma 1 y coincide con la fórmula",
+                        "code": (
+                            "import math\n"
+                            "import numpy as np\n"
+                            "p = predictiva(1, 1, 7, 20, 4)\n"
+                            "lb = lambda x, y: math.lgamma(x) + math.lgamma(y) - math.lgamma(x + y)\n"
+                            "f = [math.comb(4, j) * math.exp(lb(8 + j, 14 + 4 - j) - lb(8, 14)) for j in range(5)]\n"
+                            "assert np.allclose(p, f) and abs(p.sum() - 1) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de que una proporción supere a otra",
+                section_anchor="Comparar dos proporciones: P(θ₁ > θ₂ | y)",
+                description=("Simula dos posteriores Beta y compara."),
+                instructions=(
+                    "Implementa `prob_mayor(k1, n1, k2, n2, R, semilla)` con previas Beta(1, 1): genera con `rng = np.random.default_rng(semilla)` primero R valores de `rng.beta(1 + k1, 1 + n1 - k1)` y después R de `rng.beta(1 + k2, 1 + n2 - k2)`, y devuelve la proporción de veces que el segundo supera al primero."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_mayor(k1, n1, k2, n2, R, semilla):\n"
+                    "    return float(k2 / n2 > k1 / n1)\n"
+                ),
+                hints=[
+                    "Comparar las proporciones observadas da 0 o 1, no una probabilidad.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor con semilla",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(7)\n"
+                            "t1 = rng.beta(46, 356, size=50000)\n"
+                            "t2 = rng.beta(63, 349, size=50000)\n"
+                            "assert abs(prob_mayor(45, 400, 62, 410, 50000, 7) - np.mean(t2 > t1)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "simetría",
+                        "code": (
+                            "p = prob_mayor(10, 50, 10, 50, 100000, 1)\n"
+                            "assert abs(p - 0.5) < 0.01"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 4 · El modelo Poisson–Gamma",
+        description="Conjugación Poisson–Gamma, la trampa de la escala en scipy, predictiva binomial negativa y comparación de tasas.",
+        content=(
+            "## Conjugación de la Gamma con la Poisson\n"
+            "\n"
+            "Si Y₁, ..., Yₙ | λ son Poisson(λ) independientes y λ ~ Gamma(α, β), con β la\n"
+            "**tasa** (media α/β), entonces\n"
+            "\n"
+            "    p(λ | y) ∝ λ^(Σyᵢ)·e^(−nλ) · λ^(α − 1)·e^(−βλ) = λ^(α + Σyᵢ − 1)·e^(−(β + n)λ),\n"
+            "\n"
+            'el núcleo de una Gamma(α + Σyᵢ, β + n). La previa pesa como β "horas"\n'
+            "imaginarias con α solicitudes en total.\n"
+            "\n"
+            "Trampa de scipy: `stats.gamma(a, scale=...)` usa la **escala**, que es 1/β. La\n"
+            "posterior es `stats.gamma(alfa + suma, scale=1 / (beta + n))`; escribir\n"
+            "`scale=beta + n` da una distribución con otra media.\n"
+            "\n"
+            "Ejemplo: solicitudes de servicio técnico por hora; un supervisor cree que la\n"
+            "tasa ronda 4 por hora y le da el peso de media hora de datos: Gamma(2; 0,5).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "conteos = np.array([4, 6, 3, 5, 7, 2, 5, 4, 6, 3])   # solicitudes por hora en 10 horas\n"
+            "\n"
+            "alfa, beta = 2.0, 0.5\n"
+            "post = stats.gamma(alfa + conteos.sum(), scale=1 / (beta + conteos.size))\n"
+            'print("posterior: Gamma(%.0f, tasa %.1f)" % (alfa + conteos.sum(), beta + conteos.size))\n'
+            'print("media posterior:", round(post.mean(), 4), "| media de los datos:", conteos.mean())\n'
+            'print("intervalo del 95 %:", np.round(post.interval(0.95), 4))\n'
+            "mal = stats.gamma(alfa + conteos.sum(), scale=beta + conteos.size)\n"
+            'print("media con scale mal puesta:", round(mal.mean(), 1))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "posterior: Gamma(47, tasa 10.5)\n"
+            "media posterior: 4.4762 | media de los datos: 4.5\n"
+            "intervalo del 95 %: [3.2889 5.8436]\n"
+            "media con scale mal puesta: 493.5\n"
+            "```\n"
+            "\n"
+            "![Previa Gamma y posterior Gamma de la tasa de una Poisson, con el intervalo del 95 %](/lecciones/estadistica-4/b04_gamma.png)\n"
+            "\n"
+            "*La previa es muy abierta; tras 45 solicitudes en 10 horas la posterior es Gamma(47, 10,5), con media 4,4762 e intervalo [3,2889; 5,8436] (sombreado).*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuántas solicitudes llegan por hora en promedio?\n"
+            "- **Qué muestran los números.** La media posterior es 4,4762 y el intervalo del 95 %, de 3,2889 a 5,8436. La media de los datos es 4,5.\n"
+            "- **Qué se concluye.** La tasa está entre 3,3 y 5,8 solicitudes por hora con probabilidad 0,95. La previa pesa menos del 5 %, así que el resultado lo determinan las 10 horas observadas.\n"
+            "- **Qué no se concluye.** Que cada hora lleguen entre 3 y 6 solicitudes: el intervalo es para la tasa media, y en los datos hubo horas con 2 y con 7. El 493,5 muestra que un parámetro mal puesto no da error, solo un resultado absurdo.\n"
+            "\n"
+            "**Práctica 1 · Posterior Gamma con la escala correcta.** Actualiza una previa Gamma con conteos de Poisson.\n"
+            "\n"
+            "## La predictiva posterior es binomial negativa\n"
+            "\n"
+            "El número de solicitudes en una hora nueva, Ỹ, tiene predictiva\n"
+            "\n"
+            "    P(Ỹ = j | y) = ∫ Poisson(j; λ)·Gamma(λ; α', β') dλ,\n"
+            "\n"
+            "con α' = α + Σyᵢ y β' = β + n. La integral da una **binomial negativa** con\n"
+            "parámetros r = α' y p = β'/(β' + 1): en scipy, `stats.nbinom(α', β'/(β' + 1))`.\n"
+            "Su media es α'/β' (la media posterior de λ) y su varianza\n"
+            "α'/β' + α'/β'², mayor que la de una Poisson con la misma media: el término\n"
+            "extra es la incertidumbre sobre λ.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "conteos = np.array([4, 6, 3, 5, 7, 2, 5, 4, 6, 3])   # solicitudes por hora en 10 horas\n"
+            "\n"
+            "a2, b2 = 2.0 + conteos.sum(), 0.5 + conteos.size\n"
+            "pred = stats.nbinom(a2, b2 / (b2 + 1))\n"
+            "rng = np.random.default_rng(6)\n"
+            "lam = rng.gamma(a2, 1 / b2, size=200_000)\n"
+            "sim = rng.poisson(lam)\n"
+            "for j in [2, 4, 8]:\n"
+            '    print(f"P(Y~ = {j}) exacta {pred.pmf(j):.4f}  simulada {np.mean(sim == j):.4f}")\n'
+            'print("media", round(pred.mean(), 4), "| varianza", round(pred.var(), 4),\n'
+            '      "| varianza de una Poisson con esa media", round(a2 / b2, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(Y~ = 2) exacta 0.1186  simulada 0.1180\n"
+            "P(Y~ = 4) exacta 0.1831  simulada 0.1828\n"
+            "P(Y~ = 8) exacta 0.0473  simulada 0.0481\n"
+            "media 4.4762 | varianza 4.9025 | varianza de una Poisson con esa media 4.4762\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Es raro recibir 8 solicitudes en la próxima hora?\n"
+            "- **Qué muestran los números.** Exactamente 8 tiene probabilidad 0,0473. La media predictiva es 4,4762 y la varianza, 4,9025.\n"
+            "- **Qué se concluye.** Es poco frecuente, pero hay que contar con ello: recibir 8 o más ocurre el 9,4 % de las horas, casi una de cada diez.\n"
+            "- **Qué no se concluye.** Que baste con preparar personal para la media: el 46 % de las horas llegan 5 o más solicitudes. La predicción supone la misma tasa a toda hora; si hay horas pico, subestima los picos.\n"
+            "\n"
+            "**Práctica 2 · Predictiva Poisson–Gamma.** Arma la binomial negativa de la predictiva posterior.\n"
+            "\n"
+            "## Comparar dos tasas\n"
+            "\n"
+            "Dos técnicos atienden zonas distintas: en 10 horas uno recibió 45 solicitudes\n"
+            "y el otro, en 12 horas, 70. Con la misma previa para las dos tasas y datos\n"
+            "independientes, las posteriores son independientes y P(λ₂ > λ₁ | y) se estima\n"
+            "simulando, igual que con las proporciones. El cociente λ₂/λ₁ tiene una\n"
+            "interpretación directa: cuántas veces más solicitudes por hora.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(7)\n"
+            "alfa, beta = 2.0, 0.5\n"
+            "lam1 = rng.gamma(alfa + 45, 1 / (beta + 10), size=200_000)\n"
+            "lam2 = rng.gamma(alfa + 70, 1 / (beta + 12), size=200_000)\n"
+            'print("P(lambda2 > lambda1 | datos):", round(np.mean(lam2 > lam1), 4))\n'
+            'print("intervalo del 95 % para lambda2 / lambda1:", np.round(np.quantile(lam2 / lam1, [0.025, 0.975]), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "P(lambda2 > lambda1 | datos): 0.9139\n"
+            "intervalo del 95 % para lambda2 / lambda1: [0.896 1.873]\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Recibe más solicitudes por hora el segundo técnico?\n"
+            "- **Qué muestran los números.** Las tasas observadas son 4,5 y 5,83 por hora. P(λ₂ > λ₁) = 0,9139 y el cociente está entre 0,896 y 1,873.\n"
+            "- **Qué se concluye.** Probablemente sí, con una probabilidad del 91 %. El cociente admite desde un 10 % menos hasta un 87 % más, así que la magnitud se conoce mal.\n"
+            "- **Qué no se concluye.** Que uno trabaje mejor o peor que el otro: atienden zonas distintas y la diferencia puede ser de la zona. Con el 1 dentro del intervalo tampoco se puede dar la diferencia por segura.\n"
+            "\n"
+            "**Práctica 3 · Probabilidad de que una tasa supere a otra.** Simula dos posteriores Gamma y compara.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Pasar la tasa como `scale`** en `stats.gamma` o `rng.gamma`.\n"
+            "- **Predecir con una Poisson en la media posterior**: subestima la variabilidad.\n"
+            "- **Olvidar que la previa pesa como β periodos**: con pocos periodos observados\n"
+            "  una previa con β grande domina.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Gamma(α, β) + Poisson con Σyᵢ en n periodos ⇒ Gamma(α + Σyᵢ, β + n).\n"
+            "- Predictiva: binomial negativa con r = α', p = β'/(β' + 1); varianza\n"
+            "  α'/β' + α'/β'².\n"
+            "- Comparar tasas: simular de las posteriores.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Modelo Poisson*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1291093\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, §3.2.\n"
+            "- Gelman, A. et al. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press,\n"
+            "  §2.6.\n"
+            "- Documentación de scipy.stats: `gamma` (parámetro `scale`) y `nbinom`.\n"
+        ),
+        difficulty="intermediate",
+        category="bayesiana",
+        order=91,
+        track="track-10",
+        estimated_duration=30,
+        prerequisites_titles=["Bayesiana 3 · El modelo Beta–Binomial"],
+        exercises=[
+            ExerciseTemplate(
+                title="Posterior Gamma con la escala correcta",
+                section_anchor="Conjugación de la Gamma con la Poisson",
+                description=("Actualiza una previa Gamma con conteos de Poisson."),
+                instructions=(
+                    "Implementa `posterior_gamma(alfa, beta, conteos)` que devuelva la distribución congelada de scipy para la posterior Gamma(α + Σyᵢ, tasa β + n). Recuerda que `stats.gamma` recibe `scale` = 1/tasa."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def posterior_gamma(alfa, beta, conteos):\n"
+                    "    y = np.asarray(conteos)\n"
+                    "    return stats.gamma(alfa + y.sum(), scale=beta + y.size)\n"
+                ),
+                hints=[
+                    "La escala es el inverso de la tasa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "media y varianza",
+                        "code": (
+                            "d = posterior_gamma(2, 0.5, [4, 6, 3, 5, 7, 2, 5, 4, 6, 3])\n"
+                            "assert abs(d.mean() - 47 / 10.5) < 1e-12 and abs(d.var() - 47 / 10.5**2) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Predictiva Poisson–Gamma",
+                section_anchor="La predictiva posterior es binomial negativa",
+                description=("Arma la binomial negativa de la predictiva posterior."),
+                instructions=(
+                    "Implementa `predictiva_poisson(alfa, beta, conteos)` que devuelva `stats.nbinom(a2, b2 / (b2 + 1))` con a2 = α + Σyᵢ y b2 = β + n."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def predictiva_poisson(alfa, beta, conteos):\n"
+                    "    y = np.asarray(conteos)\n"
+                    "    return stats.poisson((alfa + y.sum()) / (beta + y.size))\n"
+                ),
+                hints=[
+                    "La Poisson en la media posterior ignora la incertidumbre sobre λ.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "media y varianza",
+                        "code": (
+                            "d = predictiva_poisson(1, 1, [2, 3, 1, 4])\n"
+                            "a2, b2 = 11, 5\n"
+                            "assert abs(d.mean() - a2 / b2) < 1e-12 and abs(d.var() - (a2 / b2 + a2 / b2**2)) < 1e-12"
+                        ),
+                    },
+                    {
+                        "name": "coincide con la integral",
+                        "code": (
+                            "from scipy import stats, integrate\n"
+                            "d = predictiva_poisson(2, 0.5, [4, 6, 3])\n"
+                            "f = lambda l: stats.poisson.pmf(5, l) * stats.gamma.pdf(l, 15, scale=1 / 3.5)\n"
+                            "v, _ = integrate.quad(f, 0, 60)\n"
+                            "assert abs(d.pmf(5) - v) < 1e-8"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad de que una tasa supere a otra",
+                section_anchor="Comparar dos tasas",
+                description=("Simula dos posteriores Gamma y compara."),
+                instructions=(
+                    "Implementa `prob_tasa_mayor(alfa, beta, s1, n1, s2, n2, R, semilla)` (s = suma de conteos, n = número de periodos): genera con `rng = np.random.default_rng(semilla)` primero R valores `rng.gamma(alfa + s1, 1 / (beta + n1))` y luego R `rng.gamma(alfa + s2, 1 / (beta + n2))`, y devuelve la proporción de veces que el segundo supera al primero."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_tasa_mayor(alfa, beta, s1, n1, s2, n2, R, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    l1 = rng.gamma(alfa + s1, beta + n1, size=R)\n"
+                    "    l2 = rng.gamma(alfa + s2, beta + n2, size=R)\n"
+                    "    return float(np.mean(l2 > l1))\n"
+                ),
+                hints=[
+                    "`rng.gamma(forma, escala)`: la escala es 1/tasa.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valor con semilla",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(3)\n"
+                            "l1 = rng.gamma(47, 1 / 10.5, size=40000)\n"
+                            "l2 = rng.gamma(72, 1 / 12.5, size=40000)\n"
+                            "assert abs(prob_tasa_mayor(2, 0.5, 45, 10, 70, 12, 40000, 3) - np.mean(l2 > l1)) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 5 · Intervalos de credibilidad y verificación del modelo",
+        description="Intervalos de colas iguales y HPD, cobertura frecuentista exacta de un intervalo de credibilidad y valor p predictivo posterior.",
+        content=(
+            "## Intervalo de colas iguales\n"
+            "\n"
+            "Un **intervalo de credibilidad** del 95 % es un intervalo [l, u] con\n"
+            "P(l ≤ θ ≤ u | y) = 0,95. La forma más común toma los cuantiles 0,025 y 0,975\n"
+            "de la posterior (**colas iguales**). Su lectura es la que muchos dan por error\n"
+            "al intervalo de confianza (Inferencia 4): dados estos datos y esta previa, θ\n"
+            "está en el intervalo con probabilidad 0,95.\n"
+            "\n"
+            "Se puede calcular con la distribución exacta (`.interval` o `.ppf`) o con\n"
+            "cuantiles de una muestra de la posterior.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "post = stats.beta(3, 19)          # 2 éxitos en 20 con previa uniforme\n"
+            'print("exacto:   ", np.round(post.ppf([0.025, 0.975]), 4))\n'
+            "muestra = np.random.default_rng(8).beta(3, 19, size=400_000)\n"
+            'print("muestras: ", np.round(np.quantile(muestra, [0.025, 0.975]), 4))\n'
+            "l, u = post.ppf([0.025, 0.975])\n"
+            'print("probabilidad posterior del intervalo:", round(post.cdf(u) - post.cdf(l), 6))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "exacto:    [0.0305 0.3038]\n"
+            "muestras:  [0.0306 0.3035]\n"
+            "probabilidad posterior del intervalo: 0.95\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué valores de θ son creíbles tras 2 éxitos en 20 ensayos?\n"
+            "- **Qué muestran los números.** El intervalo del 95 % va de 0,0305 a 0,3038. Con muestras sale casi igual: de 0,0306 a 0,3035.\n"
+            "- **Qué se concluye.** Dados los datos y la previa uniforme, θ está en ese intervalo con probabilidad 0,95. Con 20 ensayos la proporción se conoce mal: el extremo superior es 10 veces el inferior.\n"
+            "- **Qué no se concluye.** Que el intervalo valga con cualquier previa: con otra cambiaría. Tampoco que el punto medio del intervalo sea el valor más creíble; la moda está en 0,10, más cerca del extremo inferior.\n"
+            "\n"
+            "**Práctica 1 · Intervalo de colas iguales de una Beta.** Calcula un intervalo de credibilidad exacto.\n"
+            "\n"
+            "## Intervalo de máxima densidad (HPD)\n"
+            "\n"
+            "Cuando la posterior es asimétrica, el intervalo de colas iguales incluye\n"
+            "valores de baja densidad y deja fuera otros de densidad mayor. El **intervalo\n"
+            "de máxima densidad posterior** (HPD, por *highest posterior density*) es el\n"
+            "más corto entre todos los intervalos con probabilidad 0,95; en una posterior\n"
+            "unimodal, la densidad es la misma en sus dos extremos.\n"
+            "\n"
+            "Con muestras ordenadas θ₍₁₎ ≤ ... ≤ θ₍ₘ₎ se aproxima así: con k = ⌊0,95·m⌋, se\n"
+            "comparan todos los intervalos [θ₍ᵢ₎, θ₍ᵢ₊ₖ₎], que contienen la misma fracción\n"
+            "de muestras, y se elige el más corto. Es el método de Chen y Shao (1999) y el\n"
+            "que usa ArviZ en `az.hdi`. Con muestras, las densidades en los dos extremos\n"
+            "solo coinciden de forma aproximada.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "def hpd(muestras, nivel=0.95):\n"
+            "    x = np.sort(np.asarray(muestras))\n"
+            "    k = int(np.floor(nivel * x.size))\n"
+            "    anchos = x[k:] - x[:x.size - k]\n"
+            "    i = int(np.argmin(anchos))\n"
+            "    return x[i], x[i + k]\n"
+            "\n"
+            "post = stats.beta(3, 19)\n"
+            "muestra = np.random.default_rng(8).beta(3, 19, size=400_000)\n"
+            "l, u = hpd(muestra)\n"
+            "lc, uc = post.ppf([0.025, 0.975])\n"
+            'print("HPD:          ", round(l, 4), round(u, 4), "ancho", round(u - l, 4))\n'
+            'print("colas iguales:", round(lc, 4), round(uc, 4), "ancho", round(uc - lc, 4))\n'
+            'print("densidad en los extremos del HPD:", round(post.pdf(l), 3), round(post.pdf(u), 3))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "HPD:           0.0172 0.2755 ancho 0.2583\n"
+            "colas iguales: 0.0305 0.3038 ancho 0.2733\n"
+            "densidad en los extremos del HPD: 0.862 0.917\n"
+            "```\n"
+            "\n"
+            "![Posterior Beta(3, 19) con el intervalo HPD y el de colas iguales](/lecciones/estadistica-4/b05_hpd.png)\n"
+            "\n"
+            "*Los dos contienen 95 % de probabilidad. El HPD (la barra de arriba) toma los valores de mayor densidad, por eso empieza más cerca de 0 y mide 0,2583 frente a 0,2733 del de colas iguales (la de abajo).*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuál es el intervalo más corto con probabilidad 0,95?\n"
+            "- **Qué muestran los números.** El HPD va de 0,0172 a 0,2755 y mide 0,2583. El de colas iguales mide 0,2733.\n"
+            "- **Qué se concluye.** El HPD es un 5,5 % más corto porque se desplaza hacia los valores pequeños, que son los más creíbles en esta posterior asimétrica.\n"
+            "- **Qué no se concluye.** Que el de colas iguales esté mal: los dos tienen probabilidad 0,95. El HPD tiene además una desventaja: si se pasa de θ a los odds, el intervalo transformado ya no es el HPD de los odds.\n"
+            "\n"
+            "**Práctica 2 · HPD desde muestras.** Encuentra el intervalo más corto que contiene una fracción dada de las muestras.\n"
+            "\n"
+            "## Cobertura frecuentista de un intervalo de credibilidad\n"
+            "\n"
+            "Un intervalo de credibilidad no promete una cobertura frecuentista del 95 %,\n"
+            "pero se puede medir de forma exacta para la binomial: para un θ fijo, se suma\n"
+            "la probabilidad binomial de cada y cuyo intervalo posterior contiene θ. Con la\n"
+            "previa uniforme y n = 20, la cobertura del intervalo de colas iguales queda\n"
+            "cerca de 0,95 o por encima para θ intermedios, y baja de 0,95 para algunos θ\n"
+            "cercanos a 0.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "n = 20\n"
+            "y = np.arange(n + 1)\n"
+            "l = stats.beta.ppf(0.025, 1 + y, 1 + n - y)\n"
+            "u = stats.beta.ppf(0.975, 1 + y, 1 + n - y)\n"
+            "for theta in [0.02, 0.1, 0.3, 0.5]:\n"
+            "    cubre = (l <= theta) & (theta <= u)\n"
+            '    print(f"theta = {theta:<4}: cobertura exacta {stats.binom.pmf(y, n, theta)[cubre].sum():.4f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "theta = 0.02: cobertura exacta 0.9401\n"
+            "theta = 0.1 : cobertura exacta 0.9568\n"
+            "theta = 0.3 : cobertura exacta 0.9752\n"
+            "theta = 0.5 : cobertura exacta 0.9586\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Acierta el intervalo bayesiano el 95 % de las veces al repetir el estudio?\n"
+            "- **Qué muestran los números.** Con n = 20 la cobertura es 0,9401 para θ = 0,02, 0,9568 para 0,1, 0,9752 para 0,3 y 0,9586 para 0,5.\n"
+            "- **Qué se concluye.** Con previa uniforme se comporta bien también desde el punto de vista frecuentista: en estos cuatro casos queda entre 94 % y 97,5 %.\n"
+            "- **Qué no se concluye.** Que eso esté garantizado: el intervalo promete probabilidad posterior, no cobertura. Con una previa muy concentrada lejos del valor real, la cobertura puede bajar mucho.\n"
+            "\n"
+            "**Práctica 3 · Cobertura exacta.** Calcula la cobertura frecuentista del intervalo de credibilidad con previa uniforme.\n"
+            "\n"
+            "## Verificar el modelo con la predictiva posterior\n"
+            "\n"
+            "Un modelo puede dar una posterior razonable y aun así no describir los datos.\n"
+            "La **verificación predictiva posterior** (Gelman, Meng y Stern, 1996) simula\n"
+            "conjuntos de datos replicados yʳᵉᵖ a partir de la posterior y compara un\n"
+            "estadístico T(yʳᵉᵖ) con T(y). El **valor p predictivo posterior**\n"
+            "P(T(yʳᵉᵖ) ≥ T(y) | y) cercano a 0 o a 1 indica que el modelo no reproduce ese\n"
+            "aspecto de los datos.\n"
+            "\n"
+            "Ejemplo: conteos con muchos ceros y algunos valores grandes, ajustados con el\n"
+            "modelo Poisson–Gamma. Como T se usa la varianza muestral; la Poisson impone\n"
+            "varianza igual a la media.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "y = np.array([0, 0, 1, 0, 7, 0, 2, 9, 0, 1, 0, 6, 0, 0, 8])\n"
+            "rng = np.random.default_rng(9)\n"
+            "R = 4000\n"
+            "lam = rng.gamma(1 + y.sum(), 1 / (0.01 + y.size), size=R)\n"
+            "rep = rng.poisson(lam[:, None], size=(R, y.size))\n"
+            "t_obs = y.var(ddof=1)\n"
+            "t_rep = rep.var(axis=1, ddof=1)\n"
+            'print("media de los datos:", round(y.mean(), 3), "| varianza:", round(t_obs, 3))\n'
+            'print("valor p predictivo posterior de la varianza:", round(np.mean(t_rep >= t_obs), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media de los datos: 2.267 | varianza: 11.352\n"
+            "valor p predictivo posterior de la varianza: 0.0\n"
+            "```\n"
+            "\n"
+            "Ninguna réplica alcanza la varianza observada: los datos están sobredispersos\n"
+            "respecto a la Poisson. Una salida es un modelo con más variabilidad, como la\n"
+            "binomial negativa o un modelo jerárquico (lección 9).\n"
+            "\n"
+            "![Histograma de la varianza de 4000 réplicas del modelo de Poisson, todas por debajo de la varianza observada, 11,352](/lecciones/estadistica-4/b05_predictiva.png)\n"
+            "\n"
+            "*Si el modelo describiera bien los datos, la línea caería dentro del histograma.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Describe una Poisson estos conteos?\n"
+            "- **Qué muestran los números.** La media es 2,267 y la varianza 11,352, cinco veces mayor. Ninguna de las 4000 réplicas alcanza esa varianza.\n"
+            "- **Qué se concluye.** No: el modelo no puede generar datos tan dispersos como los observados. Los intervalos que dé para la tasa serán demasiado estrechos.\n"
+            "- **Qué no se concluye.** Que la probabilidad sea exactamente 0: es menor que 1 en 4000, aproximadamente. La verificación tampoco dice cuál es el modelo correcto; solo muestra en qué falla este.\n"
+            "\n"
+            "**Práctica 4 · Valor p predictivo posterior.** Compara un estadístico observado con sus réplicas.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Leer un intervalo de confianza como uno de credibilidad**, o al revés.\n"
+            "- **Usar colas iguales para una posterior muy asimétrica** y decir que es el\n"
+            "  intervalo más corto.\n"
+            "- **Calcular el HPD como un rango de cuantiles**: el HPD no se obtiene\n"
+            "  quitando 2,5 % a cada lado.\n"
+            "- **Creer que un buen valor p predictivo en un estadístico valida el modelo**:\n"
+            "  solo dice que el modelo reproduce ese aspecto.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Colas iguales: cuantiles (1 − nivel)/2 y (1 + nivel)/2 de la posterior.\n"
+            "- HPD: el intervalo más corto con la probabilidad dada; con muestras, el\n"
+            "  menor de los anchos x₍ᵢ₊ₖ₎ − x₍ᵢ₎.\n"
+            "- La cobertura frecuentista de un intervalo bayesiano se puede calcular\n"
+            "  exactamente en modelos discretos.\n"
+            "- Valor p predictivo posterior: P(T(yʳᵉᵖ) ≥ T(y) | y).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Chen, M.-H. y Shao, Q.-M. (1999). Monte Carlo estimation of Bayesian credible\n"
+            "  and HPD intervals. *Journal of Computational and Graphical Statistics*,\n"
+            "  8(1), 69–92.\n"
+            "- Gelman, A., Meng, X.-L. y Stern, H. (1996). Posterior predictive assessment\n"
+            "  of model fitness via realized discrepancies. *Statistica Sinica*, 6,\n"
+            "  733–807.\n"
+            "- Gelman, A. et al. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press,\n"
+            "  §2.3 y cap. 6.\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, §3.1 y §4.4.\n"
+        ),
+        difficulty="intermediate",
+        category="bayesiana",
+        order=92,
+        track="track-10",
+        estimated_duration=35,
+        prerequisites_titles=["Bayesiana 4 · El modelo Poisson–Gamma"],
+        exercises=[
+            ExerciseTemplate(
+                title="Intervalo de colas iguales de una Beta",
+                section_anchor="Intervalo de colas iguales",
+                description=("Calcula un intervalo de credibilidad exacto."),
+                instructions=(
+                    "Implementa `intervalo_colas(a, b, nivel=0.95)` que devuelva la tupla `(l, u)` con los cuantiles (1 − nivel)/2 y (1 + nivel)/2 de la Beta(a, b)."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def intervalo_colas(a, b, nivel=0.95):\n"
+                    "    return stats.beta(a, b).ppf(1 - nivel), stats.beta(a, b).ppf(nivel)\n"
+                ),
+                hints=[
+                    "Cada cola deja la mitad de 1 − nivel.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "probabilidad 0,95 y colas iguales",
+                        "code": (
+                            "from scipy import stats\n"
+                            "l, u = intervalo_colas(3, 19)\n"
+                            "d = stats.beta(3, 19)\n"
+                            "assert abs(d.cdf(l) - 0.025) < 1e-9 and abs(d.sf(u) - 0.025) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="HPD desde muestras",
+                section_anchor="Intervalo de máxima densidad (HPD)",
+                description=(
+                    "Encuentra el intervalo más corto que contiene una fracción dada de las muestras."
+                ),
+                instructions=(
+                    "Implementa `hpd(muestras, nivel=0.95)`: ordena las muestras, toma k = ⌊nivel·m⌋, calcula los anchos x[k:] − x[:m − k] y devuelve la tupla `(x[i], x[i + k])` del ancho mínimo."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def hpd(muestras, nivel=0.95):\n"
+                    "    x = np.asarray(muestras)\n"
+                    "    return tuple(np.quantile(x, [(1 - nivel) / 2, (1 + nivel) / 2]))\n"
+                ),
+                hints=[
+                    "El intervalo de colas iguales no es el más corto si la posterior es asimétrica.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "datos pequeños",
+                        "code": (
+                            "l, u = hpd([0, 1, 2, 3, 10, 11, 1.5, 2.5, 0.5, 2.2], nivel=0.5)\n"
+                            "assert (l, u) == (0.5, 2.5)"
+                        ),
+                    },
+                    {
+                        "name": "más corto que colas iguales en una Gamma",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = np.random.default_rng(2).gamma(2, 1, size=100000)\n"
+                            "l, u = hpd(x)\n"
+                            "lc, uc = np.quantile(x, [0.025, 0.975])\n"
+                            "assert u - l < uc - lc - 0.2 and abs(np.mean((x >= l) & (x <= u)) - 0.95) < 0.001"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Cobertura exacta",
+                section_anchor="Cobertura frecuentista de un intervalo de credibilidad",
+                description=(
+                    "Calcula la cobertura frecuentista del intervalo de credibilidad con previa uniforme."
+                ),
+                instructions=(
+                    "Implementa `cobertura(theta, n, nivel=0.95)`: para cada y = 0, ..., n calcula el intervalo de colas iguales de la Beta(1 + y, 1 + n − y) y devuelve la suma de `stats.binom.pmf(y, n, theta)` sobre los y cuyo intervalo contiene θ."
+                ),
+                starter_code=(
+                    "from scipy import stats\n"
+                    "\n"
+                    "def cobertura(theta, n, nivel=0.95):\n"
+                    "    return nivel\n"
+                ),
+                hints=[
+                    "Recorre todos los resultados posibles y, no una simulación.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valor exacto",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "y = np.arange(11)\n"
+                            "l = stats.beta.ppf(0.025, 1 + y, 11 - y)\n"
+                            "u = stats.beta.ppf(0.975, 1 + y, 11 - y)\n"
+                            "c = (l <= 0.3) & (0.3 <= u)\n"
+                            "assert abs(cobertura(0.3, 10) - stats.binom.pmf(y, 10, 0.3)[c].sum()) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Valor p predictivo posterior",
+                section_anchor="Verificar el modelo con la predictiva posterior",
+                description=("Compara un estadístico observado con sus réplicas."),
+                instructions=(
+                    "Implementa `p_predictivo(t_obs, t_rep)` que devuelva la proporción de valores de `t_rep` mayores o iguales que `t_obs`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def p_predictivo(t_obs, t_rep):\n"
+                    "    return float(np.mean(np.asarray(t_rep) > t_obs))\n"
+                ),
+                hints=[
+                    "La desigualdad es ≥, no >.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "con empates",
+                        "code": ("assert p_predictivo(3, [1, 3, 3, 5]) == 0.75"),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 6 · Aproximación por malla y Monte Carlo",
+        description="Monte Carlo con su error estándar, funciones de θ, muestreo desde una malla y la maldición de la dimensión.",
+        content=(
+            "## Monte Carlo y su error estándar\n"
+            "\n"
+            "Si θ⁽¹⁾, ..., θ⁽ˢ⁾ son muestras independientes de la posterior, la ley de los\n"
+            "grandes números (Probabilidad 10) da\n"
+            "\n"
+            "    (1/S)·Σ g(θ⁽ˢ⁾) → E[g(θ) | y]   cuando S → ∞,\n"
+            "\n"
+            "y el teorema central del límite da el **error estándar de Monte Carlo**\n"
+            "sd(g(θ))/√S. Ese error mide la imprecisión de la aproximación numérica, no la\n"
+            "incertidumbre sobre θ: se reduce aumentando S, mientras que la desviación\n"
+            "estándar posterior no cambia con S.\n"
+            "\n"
+            "Ejemplo: la posterior Beta(8, 14) de la lección 1; se aproxima E[θ | y] = 8/22\n"
+            "con varios tamaños de muestra.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(10)\n"
+            "for S in [100, 10_000, 1_000_000]:\n"
+            "    th = rng.beta(8, 14, size=S)\n"
+            "    ee = th.std(ddof=1) / np.sqrt(S)\n"
+            '    print(f"S = {S:>9,}: media {th.mean():.5f}  error estándar MC {ee:.5f}  sd posterior {th.std(ddof=1):.4f}")\n'
+            'print("valor exacto:", round(8 / 22, 5))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "S =       100: media 0.36148  error estándar MC 0.01000  sd posterior 0.1000\n"
+            "S =    10,000: media 0.36616  error estándar MC 0.00101  sd posterior 0.1006\n"
+            "S = 1,000,000: media 0.36360  error estándar MC 0.00010  sd posterior 0.1003\n"
+            "valor exacto: 0.36364\n"
+            "```\n"
+            "\n"
+            "![Media acumulada de muestras de la posterior con la banda de dos errores estándar](/lecciones/estadistica-4/b06_error_mc.png)\n"
+            "\n"
+            "*La media de las muestras se acerca a 8/22 dentro de la banda ± 2 sd/√S. Como en la tabla, pasar de 100 a 10 000 muestras divide el error estándar por 10.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué mejora al tomar más muestras de la posterior?\n"
+            "- **Qué muestran los números.** El error de Monte Carlo baja de 0,01 a 0,001 y a 0,0001. La desviación posterior sigue en 0,10.\n"
+            "- **Qué se concluye.** Mejora el cálculo, no el conocimiento de θ. Con 10 000 muestras el error ya es 100 veces menor que la desviación posterior: seguir simulando casi no aporta.\n"
+            "- **Qué no se concluye.** Que un millón de simulaciones equivalga a más datos: la incertidumbre sobre θ solo baja observando más clientes. Tampoco que la estimación quede siempre a menos de un error estándar: con 10 000 muestras quedó a 2,5, algo que pasa cerca del 1 % de las veces.\n"
+            "\n"
+            "**Práctica 1 · Estimación Monte Carlo con su error estándar.** Estima una esperanza posterior y su error de Monte Carlo.\n"
+            "\n"
+            "## Funciones de θ y probabilidades\n"
+            "\n"
+            "Con las muestras se aproxima la posterior de cualquier función de θ sin hacer\n"
+            "cambios de variable: basta transformar cada muestra. Una probabilidad\n"
+            "P(θ ∈ A | y) es la esperanza de la indicadora, así que se estima con la\n"
+            "proporción de muestras en A y su error estándar es √(p̂(1 − p̂)/S).\n"
+            "\n"
+            "Ejemplo: el logit log(θ/(1 − θ)) y la probabilidad P(θ < 0,25 | y).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "rng = np.random.default_rng(11)\n"
+            "S = 200_000\n"
+            "th = rng.beta(8, 14, size=S)\n"
+            "logit = np.log(th / (1 - th))\n"
+            'print("media posterior del logit:", round(logit.mean(), 4))\n'
+            "p = np.mean(th < 0.25)\n"
+            'print("P(theta < 0.25 | y):", round(p, 4), "+/-", round(np.sqrt(p * (1 - p) / S), 4),\n'
+            '      "| exacta:", round(stats.beta.cdf(0.25, 8, 14), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior del logit: -0.5873\n"
+            "P(theta < 0.25 | y): 0.1291 +/- 0.0007 | exacta: 0.1299\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Es creíble que compre menos de la cuarta parte de los clientes?\n"
+            "- **Qué muestran los números.** P(θ < 0,25) = 0,1291, con un error de 0,0007. El valor exacto es 0,1299.\n"
+            "- **Qué se concluye.** Es posible, pero poco probable: cerca de un 13 %. La diferencia con el valor exacto es del tamaño del error de Monte Carlo.\n"
+            "- **Qué no se concluye.** Que la media del logit, −0,5873, dé la media de θ al invertirla: da 0,357 y la media es 0,3636. Las medias no se conservan al transformar.\n"
+            "\n"
+            "**Práctica 2 · Probabilidad posterior por Monte Carlo.** Estima P(θ < c | y) con su error estándar.\n"
+            "\n"
+            "## Muestrear de una posterior calculada en malla\n"
+            "\n"
+            "Si la posterior no tiene forma conocida pero el parámetro es de dimensión 1,\n"
+            "se calcula en una malla θ₁, ..., θ_K como en la lección 1 y se muestrea: se\n"
+            "elige el punto θₖ con probabilidad proporcional a su densidad no normalizada\n"
+            "(`rng.choice` con `p=`). Con estas muestras se calculan medias, cuantiles o\n"
+            "funciones de θ igual que antes. La resolución de la malla limita la precisión.\n"
+            "\n"
+            "Ejemplo: una previa que no es conjugada, la mezcla 0,5·Beta(2, 8) + 0,5·Beta(8, 2)\n"
+            "(dos opiniones opuestas), con 7 éxitos en 20.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "malla = np.linspace(0.0005, 0.9995, 2000)\n"
+            "previa = 0.5 * stats.beta.pdf(malla, 2, 8) + 0.5 * stats.beta.pdf(malla, 8, 2)\n"
+            "no_norm = previa * stats.binom.pmf(7, 20, malla)\n"
+            "pesos = no_norm / no_norm.sum()\n"
+            "rng = np.random.default_rng(12)\n"
+            "muestra = rng.choice(malla, size=100_000, p=pesos)\n"
+            'print("media posterior (malla):  ", round(np.sum(malla * pesos), 4))\n'
+            'print("media posterior (muestras):", round(muestra.mean(), 4))\n'
+            'print("intervalo del 95 % (muestras):", np.round(np.quantile(muestra, [0.025, 0.975]), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior (malla):   0.3144\n"
+            "media posterior (muestras): 0.3141\n"
+            "intervalo del 95 % (muestras): [0.1549 0.5417]\n"
+            "```\n"
+            "\n"
+            "![Previa con dos picos, posterior calculada en la malla e histograma de 100 000 muestras que coincide con la posterior](/lecciones/estadistica-4/b06_malla_muestras.png)\n"
+            "\n"
+            "*Con 7 éxitos en 20 la posterior se queda casi por completo con la opinión de una θ baja.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** Con dos opiniones opuestas sobre θ, ¿cuál apoyan los datos?\n"
+            "- **Qué muestran los números.** La media posterior es 0,3144 y el intervalo del 95 % va de 0,1549 a 0,5417.\n"
+            "- **Qué se concluye.** La opinión de que θ es bajo pasa de una probabilidad de 0,5 a 0,93. La media queda entre lo que decía esa opinión, 0,2, y la proporción observada, 0,35.\n"
+            "- **Qué no se concluye.** Que la otra opinión quede descartada: conserva un 7 %. Con 7 éxitos en 20 ninguna de las dos acertaba; la mezcla solo reparte la credibilidad entre ellas.\n"
+            "\n"
+            "**Práctica 3 · Muestras desde una malla.** Genera muestras de una posterior discretizada.\n"
+            "\n"
+            "## La maldición de la dimensión\n"
+            "\n"
+            "Una malla de K puntos por parámetro tiene Kᵈ puntos en d dimensiones. Con\n"
+            "K = 100 y d = 5 son 10¹⁰ evaluaciones de la posterior; además, casi todos esos\n"
+            "puntos caen donde la posterior es despreciable. Por eso, desde unas pocas\n"
+            "dimensiones, la malla deja de ser práctica y se usan métodos que generan\n"
+            "muestras directamente de la posterior: muestreo exacto en modelos conjugados\n"
+            "(lección 7) o cadenas de Markov (lección 8).\n"
+            "\n"
+            "El cálculo de abajo muestra qué fracción de un cubo [−6, 6]ᵈ ocupa la región\n"
+            "donde una normal estándar d-dimensional tiene el 99 % de su probabilidad: la\n"
+            "bola centrada en 0 cuyo radio es la raíz cuadrada del cuantil 0,99 de una χ²\n"
+            "con d grados de libertad (para d ≤ 10 esa bola cabe dentro del cubo).\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "from scipy import stats\n"
+            "\n"
+            "for d in [1, 2, 5, 10]:\n"
+            "    r = math.sqrt(stats.chi2.ppf(0.99, d))\n"
+            "    vol_bola = math.pi ** (d / 2) / math.gamma(d / 2 + 1) * r ** d\n"
+            '    print(f"d = {d:>2}: puntos de malla con K = 100: {100 ** d:.0e}   fracción útil del cubo {vol_bola / 12 ** d:.2e}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "d =  1: puntos de malla con K = 100: 1e+02   fracción útil del cubo 4.29e-01\n"
+            "d =  2: puntos de malla con K = 100: 1e+04   fracción útil del cubo 2.01e-01\n"
+            "d =  5: puntos de malla con K = 100: 1e+10   fracción útil del cubo 1.87e-02\n"
+            "d = 10: puntos de malla con K = 100: 1e+20   fracción útil del cubo 2.77e-04\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Por qué no usar una malla con muchos parámetros?\n"
+            "- **Qué muestran los números.** Con 100 puntos por eje, 5 parámetros exigen 10¹⁰ evaluaciones. La parte útil del cubo baja del 42,9 % en una dimensión al 0,0277 % en diez.\n"
+            "- **Qué se concluye.** En diez dimensiones, de cada 10 000 puntos de la malla menos de 3 caen donde está la probabilidad. El costo crece sin aportar información, y por eso se usa MCMC.\n"
+            "- **Qué no se concluye.** Que la malla sea un mal método: con uno o dos parámetros es sencilla y muy precisa. MCMC tampoco elimina la dificultad de las dimensiones altas; la reduce, y hay que comprobar que la cadena funcione.\n"
+            "\n"
+            "**Práctica 4 · Tamaño de una malla.** Cuenta los puntos de una malla en varias dimensiones.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Confundir el error de Monte Carlo con la desviación estándar posterior.**\n"
+            "- **Olvidar `p=` en `rng.choice`** al muestrear de una malla.\n"
+            "- **Usar una malla demasiado gruesa** o que no cubre la región de alta\n"
+            "  densidad.\n"
+            "- **Intentar una malla en muchas dimensiones.**\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Muestras de la posterior ⇒ medias, probabilidades y funciones de θ por\n"
+            "  promedios; error de Monte Carlo sd/√S.\n"
+            "- En dimensión 1, malla + `rng.choice` con los pesos da muestras de cualquier\n"
+            "  posterior.\n"
+            "- Kᵈ puntos: la malla no escala; en más dimensiones se usan métodos que\n"
+            "  generan muestras.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Aproximación por Monte Carlo*. Notas de\n"
+            "  clase en R, Universidad Nacional de Colombia.\n"
+            "  https://rpubs.com/jstats1702/1291094\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, cap. 4.\n"
+            "- Robert, C. P. y Casella, G. (2004). *Monte Carlo Statistical Methods*\n"
+            "  (2.ª ed.). Springer, cap. 3.\n"
+            "- Documentación de NumPy: `Generator.choice`.\n"
+        ),
+        difficulty="advanced",
+        category="bayesiana",
+        order=93,
+        track="track-10",
+        estimated_duration=35,
+        prerequisites_titles=[
+            "Bayesiana 5 · Intervalos de credibilidad y verificación del modelo"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="Estimación Monte Carlo con su error estándar",
+                section_anchor="Monte Carlo y su error estándar",
+                description=(
+                    "Estima una esperanza posterior y su error de Monte Carlo."
+                ),
+                instructions=(
+                    "Implementa `mc_media(muestras)` que devuelva la tupla `(media, error_estandar)`, con error_estandar = desviación estándar muestral (ddof=1) dividida entre √S."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def mc_media(muestras):\n"
+                    "    x = np.asarray(muestras)\n"
+                    "    return x.mean(), x.std(ddof=1)\n"
+                ),
+                hints=[
+                    "El error de Monte Carlo baja como 1/√S.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "m, e = mc_media([1, 2, 3, 4])\n"
+                            "assert m == 2.5 and abs(e - np.std([1, 2, 3, 4], ddof=1) / 2) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Probabilidad posterior por Monte Carlo",
+                section_anchor="Funciones de θ y probabilidades",
+                description=("Estima P(θ < c | y) con su error estándar."),
+                instructions=(
+                    "Implementa `prob_mc(muestras, c)` que devuelva la tupla `(p, ee)` con p la proporción de muestras menores que c y ee = √(p(1 − p)/S)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def prob_mc(muestras, c):\n"
+                    "    x = np.asarray(muestras)\n"
+                    "    return float(np.mean(x < c)), 0.0\n"
+                ),
+                hints=[
+                    "Es la fórmula del error estándar de una proporción.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "p, e = prob_mc([0.1, 0.2, 0.3, 0.4], 0.25)\n"
+                            "assert p == 0.5 and abs(e - 0.25) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Muestras desde una malla",
+                section_anchor="Muestrear de una posterior calculada en malla",
+                description=("Genera muestras de una posterior discretizada."),
+                instructions=(
+                    "Implementa `muestrear_malla(malla, no_norm, S, semilla)` que normalice `no_norm` para que sume 1 y devuelva `np.random.default_rng(semilla).choice(malla, size=S, p=pesos)`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def muestrear_malla(malla, no_norm, S, semilla):\n"
+                    "    rng = np.random.default_rng(semilla)\n"
+                    "    return rng.choice(malla, size=S)\n"
+                ),
+                hints=[
+                    "Sin `p=`, todos los puntos de la malla salen con la misma probabilidad.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual a choice con pesos",
+                        "code": (
+                            "import numpy as np\n"
+                            "m = np.array([0.1, 0.5, 0.9])\n"
+                            "w = np.array([1.0, 6.0, 3.0])\n"
+                            "x = muestrear_malla(m, w, 1000, 5)\n"
+                            "y = np.random.default_rng(5).choice(m, size=1000, p=w / 10)\n"
+                            "assert np.array_equal(x, y)"
+                        ),
+                    },
+                    {
+                        "name": "frecuencias",
+                        "code": (
+                            "import numpy as np\n"
+                            "x = muestrear_malla(np.array([0.0, 1.0]), np.array([1.0, 3.0]), 100000, 1)\n"
+                            "assert abs(x.mean() - 0.75) < 0.01"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Tamaño de una malla",
+                section_anchor="La maldición de la dimensión",
+                description=("Cuenta los puntos de una malla en varias dimensiones."),
+                instructions=(
+                    "Implementa `puntos_malla(K, d)` que devuelva el número de puntos de una malla con K puntos por cada una de d dimensiones."
+                ),
+                starter_code=("def puntos_malla(K, d):\n" "    return K * d\n"),
+                hints=[
+                    "Es un producto cartesiano de d mallas.",
+                ],
+                difficulty="easy",
+                points=5,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "assert puntos_malla(100, 3) == 10**6 and puntos_malla(50, 1) == 50"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 7 · El modelo normal",
+        description="Modelo normal con varianza conocida y desconocida, previa de referencia y el intervalo t, y la predictiva t.",
+        content=(
+            "## Media desconocida, varianza conocida\n"
+            "\n"
+            "Si Y₁, ..., Yₙ | θ son N(θ, σ²) independientes con σ² conocida y la previa es\n"
+            "θ ~ N(μ₀, τ₀²), la posterior es normal. Conviene pensar en **precisiones**\n"
+            "(inversos de varianzas), porque se suman:\n"
+            "\n"
+            "    1/τₙ² = 1/τ₀² + n/σ²,\n"
+            "    μₙ = (μ₀/τ₀² + n·ȳ/σ²) / (1/τ₀² + n/σ²).\n"
+            "\n"
+            "La media posterior es un promedio ponderado de μ₀ y ȳ, con pesos\n"
+            "proporcionales a la precisión de la previa y a la de ȳ (que es n/σ²).\n"
+            "\n"
+            "Ejemplo: tiempos de reacción de 12 personas, con σ = 20 ms conocida por\n"
+            "estudios previos y previa N(280, 15²).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310])  # tiempos de reacción (ms)\n"
+            "\n"
+            "sigma, mu0, tau0 = 20.0, 280.0, 15.0\n"
+            "prec = 1 / tau0**2 + y.size / sigma**2\n"
+            "mu_n = (mu0 / tau0**2 + y.size * y.mean() / sigma**2) / prec\n"
+            "tau_n = np.sqrt(1 / prec)\n"
+            'print("media muestral:", round(y.mean(), 3))\n'
+            'print("posterior: N(%.3f, %.3f^2)" % (mu_n, tau_n))\n'
+            'print("peso de la previa:", round((1 / tau0**2) / prec, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media muestral: 308.167\n"
+            "posterior: N(304.532, 5.388^2)\n"
+            "peso de la previa: 0.129\n"
+            "```\n"
+            "\n"
+            "![Previa normal, verosimilitud de la media y posterior normal del tiempo de reacción](/lecciones/estadistica-4/b07_normal.png)\n"
+            "\n"
+            "*Las precisiones se suman, por eso la posterior es más angosta que las otras dos curvas. Su media, 304,532, es el promedio de 280 y 308,167 con peso 0,129 para la previa.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuál es el tiempo medio de reacción?\n"
+            "- **Qué muestran los números.** La posterior es normal, con media 304,532 ms y desviación 5,388. La previa pesa un 12,9 % y los datos, un 87,1 %.\n"
+            "- **Qué se concluye.** Con probabilidad 0,95 la media está entre 294 y 315 ms. La previa, centrada en 280, baja la estimación 3,6 ms respecto a la media muestral.\n"
+            "- **Qué no se concluye.** Que el 95 % de las personas reaccione en ese intervalo: es para la media. El resultado depende de que σ = 20 ms sea correcto; si no lo es, la precisión está mal calculada.\n"
+            "\n"
+            "**Práctica 1 · Posterior normal con varianza conocida.** Combina las precisiones de la previa y de los datos.\n"
+            "\n"
+            "## Media y varianza desconocidas: el modelo conjugado\n"
+            "\n"
+            "Con σ² desconocida, una previa conjugada (Hoff, 2009, §5.3) es\n"
+            "\n"
+            "    1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2),    θ | σ² ~ N(μ₀, σ²/κ₀),\n"
+            "\n"
+            'donde κ₀ y ν₀ son "tamaños de muestra previos" para θ y para σ². La posterior\n'
+            "es de la misma forma con\n"
+            "\n"
+            "    κₙ = κ₀ + n,   μₙ = (κ₀μ₀ + n·ȳ)/κₙ,   νₙ = ν₀ + n,\n"
+            "    νₙσₙ² = ν₀σ₀² + (n − 1)s² + (κ₀n/κₙ)(ȳ − μ₀)².\n"
+            "\n"
+            "Para muestrear de la posterior conjunta no hace falta ninguna cadena: primero\n"
+            "1/σ² de su Gamma y luego θ de la normal dado ese σ². Cada par es una muestra\n"
+            "exacta e independiente.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310])  # tiempos de reacción (ms)\n"
+            "\n"
+            "mu0, k0, nu0, s20 = 280.0, 1.0, 2.0, 400.0\n"
+            "n, ybar, s2 = y.size, y.mean(), y.var(ddof=1)\n"
+            "kn, nun = k0 + n, nu0 + n\n"
+            "mun = (k0 * mu0 + n * ybar) / kn\n"
+            "s2n = (nu0 * s20 + (n - 1) * s2 + k0 * n / kn * (ybar - mu0) ** 2) / nun\n"
+            'print("kappa_n =", kn, "| mu_n =", round(mun, 3), "| nu_n =", nun, "| sigma2_n =", round(s2n, 3))\n'
+            "rng = np.random.default_rng(13)\n"
+            "sig2 = 1 / rng.gamma(nun / 2, 2 / (nun * s2n), size=100_000)\n"
+            "theta = rng.normal(mun, np.sqrt(sig2 / kn))\n"
+            'print("media posterior de theta:", round(theta.mean(), 3))\n'
+            'print("intervalo del 95 % para theta:", np.round(np.quantile(theta, [0.025, 0.975]), 2))\n'
+            'print("intervalo del 95 % para sigma:", np.round(np.quantile(np.sqrt(sig2), [0.025, 0.975]), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "kappa_n = 13.0 | mu_n = 306.0 | nu_n = 14.0 | sigma2_n = 378.143\n"
+            "media posterior de theta: 306.013\n"
+            "intervalo del 95 % para theta: [294.42 317.65]\n"
+            "intervalo del 95 % para sigma: [14.25 30.66]\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué se sabe de la media y de la variabilidad a la vez?\n"
+            "- **Qué muestran los números.** La media posterior de θ es 306,013 ms, con intervalo de 294,42 a 317,65. Para σ el intervalo va de 14,25 a 30,66.\n"
+            "- **Qué se concluye.** La media se conoce con un margen de unos 12 ms. La variabilidad se conoce mucho peor: el extremo superior es más del doble del inferior.\n"
+            "- **Qué no se concluye.** Que σ sea 20 ms, aunque ese valor esté dentro: con 12 personas caben valores muy distintos. El intervalo de θ tampoco predice el tiempo de una persona nueva.\n"
+            "\n"
+            "**Práctica 2 · Parámetros de la posterior normal–gamma inversa.** Actualiza los cuatro parámetros del modelo conjugado.\n"
+            "\n"
+            "## La previa de referencia y el intervalo t\n"
+            "\n"
+            "Con la previa impropia p(θ, σ²) ∝ 1/σ² (que no integra 1 pero da una\n"
+            "posterior propia si n ≥ 2), la posterior marginal de θ es\n"
+            "\n"
+            "    (θ − ȳ)/(s/√n) | y ~ t con n − 1 grados de libertad.\n"
+            "\n"
+            "Su intervalo de credibilidad de colas iguales coincide **numéricamente** con\n"
+            "el intervalo de confianza t de Inferencia 4, ȳ ± t₀,₉₇₅;ₙ₋₁·s/√n. Los números\n"
+            "son los mismos y las interpretaciones distintas. Se comprueba muestreando:\n"
+            "σ² = (n − 1)s²/X con X ~ χ²ₙ₋₁, y θ | σ² ~ N(ȳ, σ²/n).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310])  # tiempos de reacción (ms)\n"
+            "\n"
+            "n, ybar, s = y.size, y.mean(), y.std(ddof=1)\n"
+            "t_int = stats.t.interval(0.95, n - 1, loc=ybar, scale=s / np.sqrt(n))\n"
+            "rng = np.random.default_rng(14)\n"
+            "sig2 = (n - 1) * s**2 / rng.chisquare(n - 1, size=400_000)\n"
+            "theta = rng.normal(ybar, np.sqrt(sig2 / n))\n"
+            'print("intervalo t (Inferencia 4):", np.round(t_int, 2))\n'
+            'print("intervalo de credibilidad: ", np.round(np.quantile(theta, [0.025, 0.975]), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "intervalo t (Inferencia 4): [296.42 319.92]\n"
+            "intervalo de credibilidad:  [296.49 319.89]\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Coinciden el intervalo bayesiano y el de confianza?\n"
+            "- **Qué muestran los números.** El intervalo t va de 296,42 a 319,92 y el de credibilidad, por simulación, de 296,49 a 319,89.\n"
+            "- **Qué se concluye.** Con esta previa son el mismo intervalo; las diferencias, de menos de 0,1 ms, son error de simulación. Aquí los datos deciden todo.\n"
+            "- **Qué no se concluye.** Que signifiquen lo mismo: uno habla de la probabilidad de θ con estos datos y el otro, del acierto del método al repetirlo. Con una previa informativa tampoco coincidirían.\n"
+            "\n"
+            "**Práctica 3 · Intervalo bayesiano con la previa de referencia.** Calcula el intervalo exacto de la posterior marginal t.\n"
+            "\n"
+            "## La predictiva posterior de una observación nueva\n"
+            "\n"
+            "En el modelo conjugado, la predictiva de una observación nueva es una t con νₙ\n"
+            "grados de libertad, ubicación μₙ y escala σₙ·√(1 + 1/κₙ): la incertidumbre\n"
+            "combina la variabilidad de una observación (el 1) y la de θ (el 1/κₙ). Por\n"
+            "simulación basta tomar, para cada par (θ, σ²) de la posterior, un ỹ ~ N(θ, σ²).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310])  # tiempos de reacción (ms)\n"
+            "\n"
+            "mu0, k0, nu0, s20 = 280.0, 1.0, 2.0, 400.0\n"
+            "n, ybar, s2 = y.size, y.mean(), y.var(ddof=1)\n"
+            "kn, nun = k0 + n, nu0 + n\n"
+            "mun = (k0 * mu0 + n * ybar) / kn\n"
+            "s2n = (nu0 * s20 + (n - 1) * s2 + k0 * n / kn * (ybar - mu0) ** 2) / nun\n"
+            "pred = stats.t(nun, loc=mun, scale=np.sqrt(s2n * (1 + 1 / kn)))\n"
+            "rng = np.random.default_rng(15)\n"
+            "sig2 = 1 / rng.gamma(nun / 2, 2 / (nun * s2n), size=200_000)\n"
+            "theta = rng.normal(mun, np.sqrt(sig2 / kn))\n"
+            "ynuevo = rng.normal(theta, np.sqrt(sig2))\n"
+            'print("intervalo predictivo exacto:  ", np.round(pred.interval(0.95), 2))\n'
+            'print("intervalo predictivo simulado:", np.round(np.quantile(ynuevo, [0.025, 0.975]), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "intervalo predictivo exacto:   [262.72 349.28]\n"
+            "intervalo predictivo simulado: [263.01 349.18]\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué tiempo tendrá la próxima persona?\n"
+            "- **Qué muestran los números.** El intervalo predictivo del 95 % va de 262,72 a 349,28 ms.\n"
+            "- **Qué se concluye.** Una persona nueva estará en ese rango con probabilidad 0,95. Mide 86,6 ms, 3,7 veces más que el intervalo de la media, porque las personas varían mucho entre sí.\n"
+            "- **Qué no se concluye.** Que con más datos se pueda predecir con toda precisión: la media se conocería mejor, pero cada persona seguiría variando. Alguien fuera del rango tampoco es un error; se espera en 1 de cada 20.\n"
+            "\n"
+            "**Práctica 4 · Predictiva t de una observación nueva.** Arma la distribución predictiva del modelo conjugado.\n"
+            "\n"
+            "## La previa semiconjugada\n"
+            "\n"
+            "En el modelo conjugado la previa de θ depende de σ² (su varianza es σ²/κ₀).\n"
+            "Muchas veces es más natural una previa **semiconjugada**, con θ y σ²\n"
+            "independientes a priori:\n"
+            "\n"
+            "    θ ~ N(μ₀, τ₀²),    1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2).\n"
+            "\n"
+            "Cada condicional sigue siendo conocida (θ | σ² normal, 1/σ² | θ Gamma; se usan\n"
+            "en la lección 8), pero la posterior conjunta ya no es normal–gamma inversa y la\n"
+            "marginal de θ no tiene forma estándar. Con dos parámetros todavía se puede\n"
+            "calcular en una malla bidimensional sobre (θ, φ), con φ = 1/σ² la precisión:\n"
+            "\n"
+            "    log p(θ, φ | y) = log N(θ; μ₀, τ₀²) + log Gamma(φ; ν₀/2, ν₀σ₀²/2)\n"
+            "                      + Σ log N(yᵢ; θ, 1/φ) + constante.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310])  # tiempos de reacción (ms)\n"
+            "\n"
+            "mu0, t20, nu0, s20 = 280.0, 15.0**2, 2.0, 400.0\n"
+            "th = np.linspace(250, 360, 600)\n"
+            "phi = np.linspace(1e-4, 0.02, 600)\n"
+            'T, F = np.meshgrid(th, phi, indexing="ij")\n'
+            "lp = (stats.norm.logpdf(T, mu0, np.sqrt(t20))\n"
+            "      + stats.gamma.logpdf(F, nu0 / 2, scale=2 / (nu0 * s20))\n"
+            "      + np.sum(stats.norm.logpdf(y[None, None, :], T[..., None], 1 / np.sqrt(F[..., None])), axis=2))\n"
+            "w = np.exp(lp - lp.max())\n"
+            "w = w / w.sum()\n"
+            'print("media posterior de theta (malla 2D):", round(np.sum(w * T), 2))\n'
+            'print("P(theta > 300 | y):", round(np.sum(w[th > 300, :]), 4))\n'
+            'print("media posterior de sigma:", round(np.sum(w / np.sqrt(F)), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior de theta (malla 2D): 304.42\n"
+            "P(theta > 300 | y): 0.7949\n"
+            "media posterior de sigma: 20.16\n"
+            "```\n"
+            "\n"
+            "Con más parámetros la malla deja de ser viable (lección 6); la lección 8\n"
+            "obtiene estas mismas cantidades con el muestreador de Gibbs.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Es creíble que el tiempo medio supere los 300 ms?\n"
+            "- **Qué muestran los números.** P(θ > 300) = 0,7949, con media posterior de 304,42 ms y σ media de 20,16.\n"
+            "- **Qué se concluye.** Es lo más probable, casi 4 a 1, pero no es seguro: queda un 20 % de probabilidad de que la media no llegue a 300.\n"
+            "- **Qué no se concluye.** Que el 79 % de las personas tarde más de 300 ms: la probabilidad es sobre la media, y en la muestra lo superan 8 de 12. Aumentar los puntos de la malla tampoco reduciría esa incertidumbre.\n"
+            "\n"
+            "**Práctica 5 · Log-posterior no normalizada del modelo semiconjugado.** Escribe la log-posterior sumando previa y verosimilitud.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Sumar varianzas en lugar de precisiones** al combinar previa y datos.\n"
+            "- **Confundir la escala de θ con la de una observación nueva** en la\n"
+            "  predictiva.\n"
+            '- **Decir que el intervalo t "es" bayesiano**: coincide numéricamente con el\n'
+            "  de la previa de referencia, pero su interpretación es frecuentista.\n"
+            "- **Usar `rng.gamma(forma, tasa)`**: NumPy recibe la escala.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Varianza conocida: precisiones suman; la media posterior pondera μ₀ y ȳ.\n"
+            "- Varianza desconocida: modelo normal–gamma inversa, con muestreo exacto\n"
+            "  σ² → θ.\n"
+            "- Previa ∝ 1/σ²: la marginal de θ es t y el intervalo coincide con el t.\n"
+            "- Previa semiconjugada (θ y σ² independientes): condicionales conocidas, pero\n"
+            "  la conjunta no; malla 2D o Gibbs.\n"
+            "- Predictiva: t con νₙ grados de libertad y escala σₙ√(1 + 1/κₙ).\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Modelo Normal*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1291096\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, cap. 5.\n"
+            "- Gelman, A. et al. (2013). *Bayesian Data Analysis* (3.ª ed.). CRC Press,\n"
+            "  §2.5 y §3.2 a §3.3.\n"
+        ),
+        difficulty="advanced",
+        category="bayesiana",
+        order=94,
+        track="track-10",
+        estimated_duration=45,
+        prerequisites_titles=["Bayesiana 6 · Aproximación por malla y Monte Carlo"],
+        exercises=[
+            ExerciseTemplate(
+                title="Posterior normal con varianza conocida",
+                section_anchor="Media desconocida, varianza conocida",
+                description=("Combina las precisiones de la previa y de los datos."),
+                instructions=(
+                    "Implementa `posterior_normal(mu0, tau0, sigma, y)` que devuelva la tupla `(mu_n, tau_n)` con la media y la desviación estándar posteriores."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def posterior_normal(mu0, tau0, sigma, y):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    return (mu0 + y.mean()) / 2, np.sqrt(tau0**2 + sigma**2 / y.size)\n"
+                ),
+                hints=[
+                    "Suma precisiones, no varianzas.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "m, t = posterior_normal(0, 1, 1, [2, 2, 2])\n"
+                            "assert abs(m - 1.5) < 1e-12 and abs(t - 0.5) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Parámetros de la posterior normal–gamma inversa",
+                section_anchor="Media y varianza desconocidas: el modelo conjugado",
+                description=("Actualiza los cuatro parámetros del modelo conjugado."),
+                instructions=(
+                    "Implementa `actualizar_normal(mu0, k0, nu0, s20, y)` que devuelva la tupla `(mun, kn, nun, s2n)` con las fórmulas de la sección (s² es la varianza muestral con ddof=1)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def actualizar_normal(mu0, k0, nu0, s20, y):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    n = y.size\n"
+                    "    return y.mean(), k0 + n, nu0 + n, y.var(ddof=1)\n"
+                ),
+                hints=[
+                    "La varianza posterior también recoge la distancia entre ȳ y μ₀.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "m, k, v, s = actualizar_normal(0, 1, 1, 1, [1, 3])\n"
+                            "assert (m, k, v) == (4 / 3, 3, 3) and abs(s - (1 + 2 + 2 / 3 * 4) / 3) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Intervalo bayesiano con la previa de referencia",
+                section_anchor="La previa de referencia y el intervalo t",
+                description=("Calcula el intervalo exacto de la posterior marginal t."),
+                instructions=(
+                    "Implementa `intervalo_referencia(y, nivel=0.95)` que devuelva la tupla `(l, u)` del intervalo de colas iguales de la t con n − 1 grados de libertad, ubicación ȳ y escala s/√n."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def intervalo_referencia(y, nivel=0.95):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    return stats.norm.interval(nivel, loc=y.mean(), scale=y.std(ddof=1) / np.sqrt(y.size))\n"
+                ),
+                hints=[
+                    "Con σ desconocida la marginal es t, no normal.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "igual al intervalo t",
+                        "code": (
+                            "from scipy import stats\n"
+                            "import numpy as np\n"
+                            "y = np.array([1.0, 2.0, 4.0, 7.0])\n"
+                            "l, u = intervalo_referencia(y)\n"
+                            "m, s = y.mean(), y.std(ddof=1)\n"
+                            "q = stats.t.ppf(0.975, 3)\n"
+                            "assert abs(l - (m - q * s / 2)) < 1e-10 and abs(u - (m + q * s / 2)) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Predictiva t de una observación nueva",
+                section_anchor="La predictiva posterior de una observación nueva",
+                description=("Arma la distribución predictiva del modelo conjugado."),
+                instructions=(
+                    "Implementa `predictiva_normal(mun, kn, nun, s2n)` que devuelva `stats.t(nun, loc=mun, scale=√(s2n·(1 + 1/kn)))`."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def predictiva_normal(mun, kn, nun, s2n):\n"
+                    "    return stats.t(nun, loc=mun, scale=np.sqrt(s2n / kn))\n"
+                ),
+                hints=[
+                    "σₙ/√κₙ es la escala de θ, no la de una observación nueva.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "parámetros",
+                        "code": (
+                            "import numpy as np\n"
+                            "d = predictiva_normal(10, 4, 6, 9)\n"
+                            "assert abs(d.std() - np.sqrt(9 * 1.25 * 6 / 4)) < 1e-10 and d.mean() == 10"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Log-posterior no normalizada del modelo semiconjugado",
+                section_anchor="La previa semiconjugada",
+                description=(
+                    "Escribe la log-posterior sumando previa y verosimilitud."
+                ),
+                instructions=(
+                    "Implementa `log_post(theta, phi, y, mu0, t20, nu0, s20)` que devuelva log N(θ; μ₀, τ₀²) + log Gamma(φ; ν₀/2, tasa ν₀σ₀²/2) + Σ log N(yᵢ; θ, varianza 1/φ). Usa `stats.norm.logpdf` y `stats.gamma.logpdf` (con `scale` = 1/tasa)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "\n"
+                    "def log_post(theta, phi, y, mu0, t20, nu0, s20):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    return stats.norm.logpdf(theta, mu0, np.sqrt(t20)) + np.sum(stats.norm.logpdf(y, theta, 1 / np.sqrt(phi)))\n"
+                ),
+                hints=[
+                    "Falta la previa de la precisión φ.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "diferencias entre dos puntos",
+                        "code": (
+                            "import numpy as np\n"
+                            "from scipy import stats\n"
+                            "y = np.array([1.0, 2.5, 0.5])\n"
+                            "def ref(t, f):\n"
+                            "    return stats.norm.logpdf(t, 0, 2) + stats.gamma.logpdf(f, 1.5, scale=2 / 6) + np.sum(stats.norm.logpdf(y, t, 1 / np.sqrt(f)))\n"
+                            "d1 = log_post(1.0, 0.5, y, 0, 4, 3, 2) - log_post(1.5, 2.0, y, 0, 4, 3, 2)\n"
+                            "assert abs(d1 - (ref(1.0, 0.5) - ref(1.5, 2.0))) < 1e-10"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 8 · Cadenas de Markov: Metropolis y Gibbs",
+        description="Balance detallado, Metropolis de paseo aleatorio y su tasa de aceptación, Gibbs para el modelo normal y tamaño efectivo de muestra.",
+        content=(
+            "## La idea: una cadena cuya distribución estacionaria es la posterior\n"
+            "\n"
+            "Cuando no se puede muestrear la posterior directamente y la malla es\n"
+            "impracticable, se construye una **cadena de Markov** θ⁽¹⁾, θ⁽²⁾, ... cuya\n"
+            "distribución estacionaria es p(θ | y). Tras un periodo inicial (el\n"
+            "**calentamiento** o *burn-in*), los valores de la cadena se usan como muestras\n"
+            "de la posterior, con una diferencia: son dependientes.\n"
+            "\n"
+            "Una condición suficiente para que π sea estacionaria es el **balance\n"
+            "detallado**: π(a)·P(a → b) = π(b)·P(b → a) para todo par de estados. Sumando\n"
+            "sobre a se obtiene Σₐ π(a)P(a → b) = π(b), es decir, πP = π.\n"
+            "\n"
+            "El algoritmo de **Metropolis** con propuesta simétrica q(a → b) = q(b → a)\n"
+            "acepta el paso a b con probabilidad min(1, π(b)/π(a)). Abajo se arma su\n"
+            "matriz de transición en tres estados y se comprueban las dos igualdades.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "pi = np.array([0.2, 0.5, 0.3])\n"
+            "q = np.full((3, 3), 0.5) - 0.5 * np.eye(3)      # propone uno de los otros dos estados\n"
+            "P = np.zeros((3, 3))\n"
+            "for a in range(3):\n"
+            "    for b in range(3):\n"
+            "        if a != b:\n"
+            "            P[a, b] = q[a, b] * min(1, pi[b] / pi[a])\n"
+            "    P[a, a] = 1 - P[a].sum()\n"
+            "print(np.round(P, 4))\n"
+            "flujo = pi[:, None] * P\n"
+            'print("balance detallado:", np.allclose(flujo, flujo.T), "| pi P =", np.round(pi @ P, 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "[[0.     0.5    0.5   ]\n"
+            " [0.2    0.5    0.3   ]\n"
+            " [0.3333 0.5    0.1667]]\n"
+            "balance detallado: True | pi P = [0.2 0.5 0.3]\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Pasa la cadena por cada estado con la frecuencia deseada?\n"
+            "- **Qué muestran los números.** Se cumplen el balance detallado y πP = [0,2; 0,5; 0,3], la distribución objetivo.\n"
+            "- **Qué se concluye.** Sí: a la larga la cadena está el 20 %, el 50 % y el 30 % del tiempo en cada estado. Para construirla bastaron los cocientes entre probabilidades.\n"
+            "- **Qué no se concluye.** Que los valores seguidos sean independientes: el siguiente estado depende del actual. Tampoco que los primeros pasos sigan ya la distribución; depende de dónde empiece la cadena.\n"
+            "\n"
+            "**Práctica 1 · Matriz de transición de Metropolis.** Construye la matriz de un algoritmo de Metropolis en estados discretos.\n"
+            "\n"
+            "## Metropolis de paseo aleatorio\n"
+            "\n"
+            "Para un parámetro continuo, la propuesta típica es θ* = θ + ε con\n"
+            "ε ~ N(0, δ²), y se acepta con probabilidad min(1, p(θ* | y)/p(θ | y)). La\n"
+            "constante p(y) se cancela en el cociente: basta la posterior no normalizada,\n"
+            "y conviene trabajar con logaritmos para no tener desbordes.\n"
+            "\n"
+            "El paso δ controla la **tasa de aceptación**: muy pequeño, casi todo se\n"
+            "acepta pero la cadena avanza poco; muy grande, casi todo se rechaza. En una\n"
+            "dimensión se suele buscar entre 0,3 y 0,5 aproximadamente (Gelman, Roberts y\n"
+            "Gilks, 1996, recomiendan cerca de 0,44 para una objetivo normal).\n"
+            "\n"
+            "Ejemplo: la posterior de la lección 6 con previa mezcla de dos Beta y 7 éxitos\n"
+            "en 20, cuya media en malla es 0,3144.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "LB28 = math.lgamma(2) + math.lgamma(8) - math.lgamma(10)      # log B(2, 8) = log B(8, 2)\n"
+            "\n"
+            "def log_post(t):\n"
+            "    if t <= 0 or t >= 1:\n"
+            "        return -math.inf\n"
+            "    a = math.exp(math.log(t) + 7 * math.log(1 - t) - LB28)    # densidad Beta(2, 8)\n"
+            "    b = math.exp(7 * math.log(t) + math.log(1 - t) - LB28)    # densidad Beta(8, 2)\n"
+            "    return math.log(0.5 * a + 0.5 * b) + 7 * math.log(t) + 13 * math.log(1 - t)\n"
+            "\n"
+            "def metropolis(log_post, inicio, delta, S, rng):\n"
+            "    cadena = np.empty(S)\n"
+            "    actual, lp = inicio, log_post(inicio)\n"
+            "    acept = 0\n"
+            "    z, u = rng.standard_normal(S), rng.uniform(size=S)\n"
+            "    for s in range(S):\n"
+            "        prop = actual + delta * z[s]\n"
+            "        lp_prop = log_post(prop)\n"
+            "        if math.log(u[s]) < lp_prop - lp:\n"
+            "            actual, lp = prop, lp_prop\n"
+            "            acept += 1\n"
+            "        cadena[s] = actual\n"
+            "    return cadena, acept / S\n"
+            "\n"
+            "def ess(x):                       # se explica en la última sección\n"
+            "    x = x - x.mean()\n"
+            '    rho = np.correlate(x, x, mode="full")[x.size - 1:]\n'
+            "    rho = rho / rho[0]\n"
+            "    corte = np.argmax(rho < 0)\n"
+            "    return x.size / (1 + 2 * rho[1:corte].sum())\n"
+            "\n"
+            "rng = np.random.default_rng(16)\n"
+            "for delta in [0.01, 0.2, 2.0]:\n"
+            "    cad, tasa = metropolis(log_post, 0.5, delta, 6000, rng)\n"
+            "    c = cad[1000:]\n"
+            '    print(f"delta = {delta:<4}: aceptación {tasa:.3f}  media {c.mean():.4f}  ESS de 5000: {ess(c):.0f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "delta = 0.01: aceptación 0.965  media 0.2826  ESS de 5000: 35\n"
+            "delta = 0.2 : aceptación 0.474  media 0.3156  ESS de 5000: 1082\n"
+            "delta = 2.0 : aceptación 0.053  media 0.3108  ESS de 5000: 163\n"
+            "```\n"
+            "\n"
+            "El término binomial se escribe sin el coeficiente C(20, 7), que es constante y\n"
+            "se cancela. Las tres medias se acercan a 0,3144 (la de la malla), la de\n"
+            "δ = 0,2 más que las otras, y la diferencia en precisión es grande: el tamaño efectivo de muestra (ESS,\n"
+            "última sección) dice a cuántas muestras independientes equivalen las 5000. Con\n"
+            "δ = 0,01 la cadena se mueve a pasos diminutos y con δ = 2 casi no se mueve; el\n"
+            "paso intermedio es el más eficiente.\n"
+            "\n"
+            "![Trazas de tres cadenas de Metropolis con pasos de 0,01, 0,2 y 2](/lecciones/estadistica-4/b08_trazas.png)\n"
+            "\n"
+            "*Las tres cadenas de la tabla (semilla 16). Con δ = 0,01 acepta 0,965 pero avanza a pasitos; con δ = 2 rechaza casi todo (0,053) y se queda quieta en escalones; con δ = 0,2 la traza parece ruido y el ESS es 1082.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué tamaño de paso aprovecha mejor las 6000 iteraciones?\n"
+            "- **Qué muestran los números.** Con δ = 0,2 el ESS es 1082. Con δ = 0,01 es 35, aunque acepta el 96,5 % de las propuestas, y con δ = 2, 163.\n"
+            "- **Qué se concluye.** El intermedio. Con δ = 0,01, las 5000 muestras valen por 35 independientes y la media, 0,2826, se aparta 0,032 de la correcta, 0,3144.\n"
+            "- **Qué no se concluye.** Que aceptar mucho sea buena señal: indica pasos demasiado cortos. Un ESS tan bajo tampoco es fiable como número; solo avisa de que la cadena no sirve todavía.\n"
+            "\n"
+            "**Práctica 2 · Un paso de Metropolis.** Implementa la regla de aceptación en escala logarítmica.\n"
+            "\n"
+            "## El muestreador de Gibbs\n"
+            "\n"
+            "Si el parámetro tiene varias componentes y cada **distribución condicional\n"
+            "completa** (la de una componente dados los datos y las demás) se puede\n"
+            "muestrear, el **muestreador de Gibbs** las actualiza por turnos. Cada paso deja\n"
+            "invariante la posterior conjunta.\n"
+            "\n"
+            "Modelo normal **semiconjugado**: θ ~ N(μ₀, τ₀²) y 1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2)\n"
+            "independientes a priori. Las condicionales son\n"
+            "\n"
+            "    θ | σ², y ~ N(μₙ, τₙ²), con 1/τₙ² = 1/τ₀² + n/σ² y\n"
+            "                μₙ = (μ₀/τ₀² + nȳ/σ²)·τₙ²  (lección 7);\n"
+            "    1/σ² | θ, y ~ Gamma((ν₀ + n)/2, (ν₀σ₀² + Σ(yᵢ − θ)²)/2).\n"
+            "\n"
+            "Ejemplo con los tiempos de reacción de la lección 7.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310], float)\n"
+            "n, ybar = y.size, y.mean()\n"
+            "mu0, t20, nu0, s20 = 280.0, 15.0**2, 2.0, 400.0\n"
+            "rng = np.random.default_rng(17)\n"
+            "S = 6000\n"
+            "theta, sig2 = ybar, y.var(ddof=1)\n"
+            "muestras = np.empty((S, 2))\n"
+            "for s in range(S):\n"
+            "    prec = 1 / t20 + n / sig2\n"
+            "    theta = rng.normal((mu0 / t20 + n * ybar / sig2) / prec, np.sqrt(1 / prec))\n"
+            "    tasa = (nu0 * s20 + np.sum((y - theta) ** 2)) / 2\n"
+            "    sig2 = 1 / rng.gamma((nu0 + n) / 2, 1 / tasa)\n"
+            "    muestras[s] = theta, sig2\n"
+            "m = muestras[500:]\n"
+            'print("media posterior de theta:", round(m[:, 0].mean(), 2))\n'
+            'print("intervalo del 95 % para theta:", np.round(np.quantile(m[:, 0], [0.025, 0.975]), 2))\n'
+            'print("intervalo del 95 % para sigma:", np.round(np.quantile(np.sqrt(m[:, 1]), [0.025, 0.975]), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "media posterior de theta: 304.46\n"
+            "intervalo del 95 % para theta: [292.19 314.92]\n"
+            "intervalo del 95 % para sigma: [13.62 30.95]\n"
+            "```\n"
+            "\n"
+            "La media posterior de θ coincide con la de la malla bidimensional de la\n"
+            "lección 7 (304,42) dentro del error de Monte Carlo, y el muestreador no\n"
+            "necesitó evaluar la posterior en 360 000 puntos.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Da Gibbs la misma respuesta que la malla?\n"
+            "- **Qué muestran los números.** La media posterior de θ es 304,46 ms, frente a 304,42 de la malla. El intervalo va de 292,19 a 314,92.\n"
+            "- **Qué se concluye.** Sí, con una diferencia de 0,04 ms. El tiempo medio de reacción está entre 292 y 315 ms con probabilidad 0,95, y σ entre 14 y 31.\n"
+            "- **Qué no se concluye.** Que la cadena se pueda usar sin revisarla: aquí había una malla para comparar, y en modelos grandes no la hay. Por eso se miran la traza, el ESS y varias cadenas.\n"
+            "\n"
+            "**Práctica 3 · Condicional de la varianza.** Calcula los parámetros de la condicional completa de 1/σ².\n"
+            "\n"
+            "## Diagnóstico: autocorrelación y tamaño efectivo de muestra\n"
+            "\n"
+            "Las muestras de una cadena están correlacionadas, así que S muestras valen\n"
+            "menos que S independientes. El **tamaño efectivo de muestra** es\n"
+            "\n"
+            "    ESS = S / (1 + 2·Σₖ ρₖ),\n"
+            "\n"
+            "con ρₖ la autocorrelación de orden k. En la práctica la suma se corta cuando\n"
+            "la autocorrelación estimada se vuelve negativa por primera vez (una versión\n"
+            "simple del criterio de Geyer, 1992). El error de Monte Carlo de la media es\n"
+            "aproximadamente sd/√ESS.\n"
+            "\n"
+            "Se comprueba con un proceso AR(1), xₜ = φxₜ₋₁ + εₜ, cuyo valor teórico es\n"
+            "ESS = S(1 − φ)/(1 + φ). Otras herramientas de diagnóstico son el gráfico de\n"
+            "traza y el estadístico R̂ de Gelman y Rubin con varias cadenas, que ArviZ\n"
+            "calcula con `az.ess` y `az.rhat`.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "def ess(x):\n"
+            "    x = np.asarray(x, float) - np.mean(x)\n"
+            "    S = x.size\n"
+            '    acov = np.correlate(x, x, mode="full")[S - 1:] / S\n'
+            "    rho = acov / acov[0]\n"
+            "    suma = 0.0\n"
+            "    for k in range(1, S):\n"
+            "        if rho[k] < 0:\n"
+            "            break\n"
+            "        suma += rho[k]\n"
+            "    return S / (1 + 2 * suma)\n"
+            "\n"
+            "rng = np.random.default_rng(18)\n"
+            "S, phi = 5000, 0.8\n"
+            "x = np.empty(S)\n"
+            "x[0] = rng.standard_normal()\n"
+            "for t in range(1, S):\n"
+            "    x[t] = phi * x[t - 1] + rng.standard_normal()\n"
+            'print("ESS estimado:", round(ess(x)), "| teórico:", round(S * (1 - phi) / (1 + phi)))\n'
+            'print("ESS de muestras independientes:", round(ess(rng.standard_normal(S))))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "ESS estimado: 526 | teórico: 556\n"
+            "ESS de muestras independientes: 4892\n"
+            "```\n"
+            "\n"
+            "![Autocorrelación estimada de una cadena AR(1) con phi 0,8 y la teórica](/lecciones/estadistica-4/b08_autocorrelacion.png)\n"
+            "\n"
+            "*La autocorrelación baja como 0,8ᵏ. El ESS es S/(1 + 2Σρₖ): 526 con la suma estimada y 556 con la teórica, la décima parte de 5000.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿A cuántas muestras independientes equivalen 5000 de la cadena?\n"
+            "- **Qué muestran los números.** A unas 526 según la estimación y a 556 según la teoría. Con muestras independientes el ESS estimado es 4892.\n"
+            "- **Qué se concluye.** A la décima parte, aproximadamente. El error de Monte Carlo es 3 veces mayor que con 5000 muestras independientes, y debe calcularse con el ESS.\n"
+            "- **Qué no se concluye.** Que un ESS alto garantice que la cadena recorrió toda la posterior: si quedó atrapada en una zona, no lo muestra. Tampoco hace falta descartar muestras; quitar las correlacionadas pierde información.\n"
+            "\n"
+            "**Práctica 4 · Tamaño efectivo de muestra.** Estima el ESS con las autocorrelaciones hasta la primera negativa.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Usar la cadena sin calentamiento**, desde un valor inicial alejado.\n"
+            "- **Mirar solo la tasa de aceptación** sin revisar la autocorrelación.\n"
+            "- **Tratar S muestras de una cadena como independientes** al calcular el error\n"
+            "  de Monte Carlo.\n"
+            "- **Comparar densidades en lugar de log-densidades**: con muchos datos los\n"
+            "  productos se vuelven 0 en punto flotante.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Balance detallado ⇒ π es estacionaria.\n"
+            "- Metropolis: proponer θ + ε y aceptar con min(1, cociente de densidades).\n"
+            "- Gibbs: muestrear cada condicional completa por turnos.\n"
+            "- Diagnóstico: calentamiento, traza, ESS = S/(1 + 2Σρₖ), R̂ con varias cadenas.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Muestreador de Gibbs*. Notas de clase en R,\n"
+            "  Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1291098\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, caps. 6 y 10.\n"
+            "- Metropolis, N. et al. (1953). Equation of state calculations by fast\n"
+            "  computing machines. *Journal of Chemical Physics*, 21(6), 1087–1092.\n"
+            "- Gelman, A., Roberts, G. O. y Gilks, W. R. (1996). Efficient Metropolis\n"
+            "  jumping rules. En *Bayesian Statistics 5*, Oxford University Press, 599–607.\n"
+            "- Geyer, C. J. (1992). Practical Markov chain Monte Carlo. *Statistical\n"
+            "  Science*, 7(4), 473–483.\n"
+        ),
+        difficulty="advanced",
+        category="bayesiana",
+        order=95,
+        track="track-10",
+        estimated_duration=40,
+        prerequisites_titles=["Bayesiana 7 · El modelo normal"],
+        exercises=[
+            ExerciseTemplate(
+                title="Matriz de transición de Metropolis",
+                section_anchor="La idea: una cadena cuya distribución estacionaria es la posterior",
+                description=(
+                    "Construye la matriz de un algoritmo de Metropolis en estados discretos."
+                ),
+                instructions=(
+                    "Implementa `matriz_metropolis(pi, q)` con `pi` la distribución objetivo (array de largo k) y `q` una matriz de propuesta simétrica con ceros en la diagonal. Para a ≠ b, P[a, b] = q[a, b]·min(1, pi[b]/pi[a]); la diagonal completa cada fila a 1."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def matriz_metropolis(pi, q):\n"
+                    "    return np.array(q, float)\n"
+                ),
+                hints=[
+                    "Los rechazos se quedan en el mismo estado: van a la diagonal.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "estacionaria",
+                        "code": (
+                            "import numpy as np\n"
+                            "pi = np.array([0.1, 0.2, 0.3, 0.4])\n"
+                            "q = (np.ones((4, 4)) - np.eye(4)) / 3\n"
+                            "P = matriz_metropolis(pi, q)\n"
+                            "assert np.allclose(P.sum(axis=1), 1) and np.allclose(pi @ P, pi)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Un paso de Metropolis",
+                section_anchor="Metropolis de paseo aleatorio",
+                description=(
+                    "Implementa la regla de aceptación en escala logarítmica."
+                ),
+                instructions=(
+                    "Implementa `paso_metropolis(actual, lp_actual, propuesta, lp_propuesta, u)` que devuelva la tupla `(nuevo, lp_nuevo)`: si log(u) < lp_propuesta − lp_actual se acepta la propuesta; si no, se queda el valor actual."
+                ),
+                starter_code=(
+                    "def paso_metropolis(actual, lp_actual, propuesta, lp_propuesta, u):\n"
+                    "    return propuesta, lp_propuesta\n"
+                ),
+                hints=[
+                    "Si la propuesta tiene mayor densidad, siempre se acepta.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "acepta y rechaza",
+                        "code": (
+                            "import math\n"
+                            "assert paso_metropolis(0.5, -2.0, 0.6, -1.0, 0.99) == (0.6, -1.0)\n"
+                            "assert paso_metropolis(0.5, -2.0, 0.6, -3.0, 0.5) == (0.5, -2.0)\n"
+                            "assert paso_metropolis(0.5, -2.0, 0.6, -3.0, 0.3) == (0.6, -3.0)"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Condicional de la varianza",
+                section_anchor="El muestreador de Gibbs",
+                description=(
+                    "Calcula los parámetros de la condicional completa de 1/σ²."
+                ),
+                instructions=(
+                    "Implementa `condicional_precision(theta, y, nu0, s20)` que devuelva la tupla `(forma, tasa)` de la Gamma de 1/σ² | θ, y: forma = (ν₀ + n)/2 y tasa = (ν₀σ₀² + Σ(yᵢ − θ)²)/2."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def condicional_precision(theta, y, nu0, s20):\n"
+                    "    y = np.asarray(y, float)\n"
+                    "    return (nu0 + y.size) / 2, (nu0 * s20 + np.sum((y - y.mean()) ** 2)) / 2\n"
+                ),
+                hints=[
+                    "Se condiciona en el θ actual de la cadena, no en ȳ.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "f, t = condicional_precision(1.0, [0.0, 2.0, 4.0], 2, 3)\n"
+                            "assert f == 2.5 and abs(t - (6 + 1 + 1 + 9) / 2) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Tamaño efectivo de muestra",
+                section_anchor="Diagnóstico: autocorrelación y tamaño efectivo de muestra",
+                description=(
+                    "Estima el ESS con las autocorrelaciones hasta la primera negativa."
+                ),
+                instructions=(
+                    "Implementa `ess(x)`: centra x, calcula las autocorrelaciones ρₖ con `np.correlate(x, x, mode='full')[S - 1:] / S` dividido entre su primer valor, suma ρ₁, ρ₂, ... hasta antes de la primera negativa y devuelve S/(1 + 2·suma)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def ess(x):\n"
+                    "    return float(len(x))\n"
+                ),
+                hints=[
+                    "Una cadena muy autocorrelacionada tiene ESS mucho menor que S.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "AR(1)",
+                        "code": (
+                            "import numpy as np\n"
+                            "rng = np.random.default_rng(1)\n"
+                            "x = np.empty(20000)\n"
+                            "x[0] = 0\n"
+                            "for t in range(1, 20000):\n"
+                            "    x[t] = 0.9 * x[t - 1] + rng.standard_normal()\n"
+                            "e = ess(x)\n"
+                            "assert 0.6 * 20000 * 0.1 / 1.9 < e < 1.4 * 20000 * 0.1 / 1.9"
+                        ),
+                    },
+                    {
+                        "name": "serie pequeña",
+                        "code": (
+                            "assert abs(ess([1.0, -1.0, 1.0, -1.0]) - 4.0) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 9 · Regresión bayesiana y modelos jerárquicos",
+        description="Regresión bayesiana con Gibbs, contracción en grupos y Gibbs para el modelo jerárquico normal.",
+        content=(
+            "## Regresión lineal: las condicionales completas\n"
+            "\n"
+            "En el modelo y = Xβ + ε, ε ~ N(0, σ²I), con previas independientes\n"
+            "β ~ N(b₀, Σ₀) y 1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2), las condicionales completas son\n"
+            "(Hoff, 2009, §9.2)\n"
+            "\n"
+            "    β | σ², y ~ N(m, V),  V = (Σ₀⁻¹ + XᵀX/σ²)⁻¹,  m = V·(Σ₀⁻¹b₀ + Xᵀy/σ²),\n"
+            "    1/σ² | β, y ~ Gamma((ν₀ + n)/2, (ν₀σ₀² + ‖y − Xβ‖²)/2).\n"
+            "\n"
+            'La primera es la versión multivariada de "las precisiones se suman" (lección\n'
+            "7): Σ₀⁻¹ es la precisión de la previa y XᵀX/σ², la de los datos. Con ellas se\n"
+            "arma un muestreador de Gibbs. Para muestrear N(m, V) se usa la factorización\n"
+            "de Cholesky V = LLᵀ: m + Lz con z normal estándar.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(19)\n"
+            "n = 60\n"
+            "x = rng.uniform(0, 10, n)\n"
+            "y = 3.0 + 1.5 * x + rng.normal(0, 2.0, n)\n"
+            "X = np.column_stack([np.ones(n), x])\n"
+            "\n"
+            "b0, S0inv = np.zeros(2), np.eye(2) / 100.0          # previa N(0, 100 I), poco informativa\n"
+            "nu0, s20 = 1.0, 1.0\n"
+            "S = 4000\n"
+            "beta, sig2 = np.zeros(2), 1.0\n"
+            "muestras = np.empty((S, 3))\n"
+            "XtX, Xty = X.T @ X, X.T @ y\n"
+            "for s in range(S):\n"
+            "    V = np.linalg.inv(S0inv + XtX / sig2)\n"
+            "    m = V @ (S0inv @ b0 + Xty / sig2)\n"
+            "    beta = m + np.linalg.cholesky(V) @ rng.standard_normal(2)\n"
+            "    ssr = np.sum((y - X @ beta) ** 2)\n"
+            "    sig2 = 1 / rng.gamma((nu0 + n) / 2, 2 / (nu0 * s20 + ssr))\n"
+            "    muestras[s] = beta[0], beta[1], sig2\n"
+            "m = muestras[500:]\n"
+            "mco = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            'print("MCO:               ", np.round(mco, 4))\n'
+            'print("medias posteriores:", np.round(m[:, :2].mean(axis=0), 4))\n'
+            'print("intervalo del 95 % para la pendiente:", np.round(np.quantile(m[:, 1], [0.025, 0.975]), 4))\n'
+            'print("media posterior de sigma:", round(np.sqrt(m[:, 2]).mean(), 4))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "MCO:                [2.5092 1.6281]\n"
+            "medias posteriores: [2.5077 1.6284]\n"
+            "intervalo del 95 % para la pendiente: [1.4127 1.8466]\n"
+            "media posterior de sigma: 2.2948\n"
+            "```\n"
+            "\n"
+            "Con una previa poco informativa las medias posteriores quedan muy cerca de los\n"
+            "coeficientes de mínimos cuadrados (Inferencia 14), como era de esperar: la\n"
+            "precisión de la previa, 1/100, es despreciable frente a la de los datos.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuánto aumenta y cuando x aumenta en 1?\n"
+            "- **Qué muestran los números.** La media posterior de la pendiente es 1,6284, con intervalo de 1,4127 a 1,8466. Mínimos cuadrados da 1,6281.\n"
+            "- **Qué se concluye.** Aumenta entre 1,41 y 1,85 con probabilidad 0,95, y el valor con que se simularon los datos, 1,5, está dentro. Con una previa tan abierta, los dos métodos coinciden.\n"
+            "- **Qué no se concluye.** Que coincidan siempre: con una previa informativa o pocos datos se separarían. El intervalo es para la pendiente; un dato nuevo se aparta de la recta con una desviación cercana a 2,3.\n"
+            "\n"
+            "**Práctica 1 · Condicional completa de β.** Calcula la media y la covarianza de β | σ², y.\n"
+            "\n"
+            "## Grupos y contracción\n"
+            "\n"
+            "Con datos de varios grupos (colegios, hospitales, municipios) hay tres\n"
+            "opciones: un promedio común para todos (**agrupar**), un promedio por grupo\n"
+            "estimado aparte (**no agrupar**) o un punto intermedio. El **modelo\n"
+            "jerárquico** toma el punto intermedio:\n"
+            "\n"
+            "    yᵢⱼ | θⱼ, σ² ~ N(θⱼ, σ²),    θⱼ | μ, τ² ~ N(μ, τ²).\n"
+            "\n"
+            "Dados μ, τ² y σ², la media posterior de cada θⱼ es\n"
+            "\n"
+            "    E[θⱼ | ...] = (nⱼȳⱼ/σ² + μ/τ²)/(nⱼ/σ² + 1/τ²),\n"
+            "\n"
+            "un promedio ponderado entre ȳⱼ y μ: la **contracción** (*shrinkage*). Los\n"
+            "grupos con pocos datos (nⱼ pequeño) se acercan más a μ, y los grupos grandes\n"
+            "casi conservan su promedio.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "ybar = np.array([62.0, 48.0, 55.0, 71.0, 50.0])\n"
+            "nj = np.array([40, 3, 25, 4, 60])\n"
+            "sigma2, mu, tau2 = 100.0, 56.0, 25.0\n"
+            "peso = (nj / sigma2) / (nj / sigma2 + 1 / tau2)\n"
+            "contraida = peso * ybar + (1 - peso) * mu\n"
+            "for a, n, w, c in zip(ybar, nj, peso, contraida):\n"
+            '    print(f"n = {n:>2}: promedio {a:5.1f}  peso de los datos {w:.3f}  media contraída {c:.2f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n = 40: promedio  62.0  peso de los datos 0.909  media contraída 61.45\n"
+            "n =  3: promedio  48.0  peso de los datos 0.429  media contraída 52.57\n"
+            "n = 25: promedio  55.0  peso de los datos 0.862  media contraída 55.14\n"
+            "n =  4: promedio  71.0  peso de los datos 0.500  media contraída 63.50\n"
+            "n = 60: promedio  50.0  peso de los datos 0.938  media contraída 50.38\n"
+            "```\n"
+            "\n"
+            "![Flechas desde el promedio de cada grupo hasta su media contraída hacia 56](/lecciones/estadistica-4/b09_contraccion.png)\n"
+            "\n"
+            "*Cada flecha va del promedio crudo a la media contraída de la tabla. Con n = 3 y n = 4 (las flechas largas) el peso de los datos es 0,429 y 0,500 y el cambio es grande (48 → 52,57; 71 → 63,50); con n = 60 casi no se mueve.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué promedio es más creíble para cada grupo?\n"
+            "- **Qué muestran los números.** El grupo con 4 datos pasa de 71 a 63,50 y el de 3 datos, de 48 a 52,57. El de 60 datos casi no cambia: de 50 a 50,38.\n"
+            "- **Qué se concluye.** Los promedios extremos de grupos pequeños se corrigen más, porque pueden deberse al azar. La ventaja del primero sobre el grupo de 40 baja de 9 puntos a 2.\n"
+            "- **Qué no se concluye.** Que los grupos pequeños rindan peor o mejor: solo se conocen con menos precisión. Tampoco que cada media contraída sea más exacta que su promedio; la mejora es para el conjunto de los grupos.\n"
+            "\n"
+            "**Práctica 2 · Contracción hacia la media global.** Calcula la media posterior de cada grupo dados los hiperparámetros.\n"
+            "\n"
+            "## Gibbs para el modelo jerárquico normal\n"
+            "\n"
+            "Con previas μ ~ N(μ₀, γ₀²), 1/τ² ~ Gamma(η₀/2, η₀τ₀²/2) y\n"
+            "1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2), todas las condicionales completas tienen forma\n"
+            "conocida (Hoff, 2009, §8.3); con m grupos y N datos en total:\n"
+            "\n"
+            "    θⱼ | ... ~ N((nⱼȳⱼ/σ² + μ/τ²)/(nⱼ/σ² + 1/τ²), 1/(nⱼ/σ² + 1/τ²)),\n"
+            "    μ | ... ~ N((m·θ̄/τ² + μ₀/γ₀²)/(m/τ² + 1/γ₀²), 1/(m/τ² + 1/γ₀²)),\n"
+            "    1/τ² | ... ~ Gamma((η₀ + m)/2, (η₀τ₀² + Σⱼ(θⱼ − μ)²)/2),\n"
+            "    1/σ² | ... ~ Gamma((ν₀ + N)/2, (ν₀σ₀² + ΣⱼΣᵢ(yᵢⱼ − θⱼ)²)/2).\n"
+            "\n"
+            "Aquí μ, τ² y σ² se estiman con los datos en lugar de fijarse, y la\n"
+            "incertidumbre sobre ellos pasa a las θⱼ. Datos simulados: 8 grupos de tamaños\n"
+            "muy distintos.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "\n"
+            "rng = np.random.default_rng(20)\n"
+            "nj = np.array([5, 50, 8, 30, 3, 20, 60, 10])\n"
+            "theta_real = rng.normal(50, 5, nj.size)\n"
+            "grupos = [rng.normal(t, 10, n) for t, n in zip(theta_real, nj)]\n"
+            "ybar = np.array([g.mean() for g in grupos])\n"
+            "m, N = nj.size, nj.sum()\n"
+            "mu0, g20, eta0, t20, nu0, s20 = 50.0, 100.0, 1.0, 25.0, 1.0, 100.0\n"
+            "\n"
+            "S = 3000\n"
+            "theta, mu, tau2, sig2 = ybar.copy(), ybar.mean(), 25.0, 100.0\n"
+            "guardar = np.empty((S, m + 3))\n"
+            "for s in range(S):\n"
+            "    prec = nj / sig2 + 1 / tau2\n"
+            "    theta = rng.normal((nj * ybar / sig2 + mu / tau2) / prec, np.sqrt(1 / prec))\n"
+            "    pm = m / tau2 + 1 / g20\n"
+            "    mu = rng.normal((m * theta.mean() / tau2 + mu0 / g20) / pm, np.sqrt(1 / pm))\n"
+            "    tau2 = 1 / rng.gamma((eta0 + m) / 2, 2 / (eta0 * t20 + np.sum((theta - mu) ** 2)))\n"
+            "    ssr = sum(np.sum((g - t) ** 2) for g, t in zip(grupos, theta))\n"
+            "    sig2 = 1 / rng.gamma((nu0 + N) / 2, 2 / (nu0 * s20 + ssr))\n"
+            "    guardar[s] = *theta, mu, tau2, sig2\n"
+            "g = guardar[500:]\n"
+            'print("n por grupo:     ", nj)\n'
+            'print("promedio crudo:  ", np.round(ybar, 1))\n'
+            'print("media posterior: ", np.round(g[:, :m].mean(axis=0), 1))\n'
+            'print("media posterior de mu:", round(g[:, m].mean(), 2), "| de tau:", round(np.sqrt(g[:, m + 1]).mean(), 2),\n'
+            '      "| de sigma:", round(np.sqrt(g[:, m + 2]).mean(), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "n por grupo:      [ 5 50  8 30  3 20 60 10]\n"
+            "promedio crudo:   [46.9 54.1 51.3 50.7 51.1 45.4 42.8 46.1]\n"
+            "media posterior:  [47.7 53.3 50.  50.3 49.2 46.2 43.4 47.1]\n"
+            "media posterior de mu: 48.39 | de tau: 4.44 | de sigma: 10.85\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Cuánto difieren los grupos entre sí?\n"
+            "- **Qué muestran los números.** La desviación entre grupos es 4,44 y dentro de cada grupo, 10,85. El grupo de 3 datos pasa de 51,1 a 49,2 y el de 60, de 42,8 a 43,4.\n"
+            "- **Qué se concluye.** Los grupos difieren, pero la mayor parte de la variación está dentro de ellos: solo cerca del 14 % de la varianza se debe al grupo.\n"
+            "- **Qué no se concluye.** Que el orden de los promedios sea el orden real: con tan pocos datos en algunos grupos, varios podrían intercambiarse. Con 8 grupos, además, la desviación entre ellos se estima con poca precisión.\n"
+            "\n"
+            "**Práctica 3 · Condicional completa de μ.** Calcula los parámetros de μ dados los θⱼ y τ².\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Ignorar la previa en la condicional de β**, usando solo XᵀX/σ² como\n"
+            "  precisión.\n"
+            "- **Creer que la contracción es un sesgo que hay que evitar**: reduce el error\n"
+            "  de los grupos pequeños a cambio de un sesgo hacia μ.\n"
+            "- **Fijar τ² sin justificarlo**: τ² decide cuánto se contrae.\n"
+            "- **Olvidar el calentamiento y el diagnóstico** (lección 8) también aquí.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- Regresión bayesiana: β | σ² normal con precisión Σ₀⁻¹ + XᵀX/σ²; 1/σ² | β\n"
+            "  Gamma. Con previa difusa ≈ mínimos cuadrados.\n"
+            "- Modelo jerárquico: θⱼ ~ N(μ, τ²); la media de cada grupo se contrae hacia μ\n"
+            "  con peso (nⱼ/σ²)/(nⱼ/σ² + 1/τ²) para sus datos.\n"
+            "- Todas las condicionales del modelo jerárquico normal son conocidas: Gibbs.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Regresión lineal*, *Modelo normal\n"
+            "  multivariado* y *Modelos multinivel*. Notas de clase en R, Universidad\n"
+            "  Nacional de Colombia. https://rpubs.com/jstats1702/1322492,\n"
+            "  https://rpubs.com/jstats1702/1291101 y https://rpubs.com/jstats1702/1313294\n"
+            "- Hoff, P. D. (2009). *A First Course in Bayesian Statistical Methods*.\n"
+            "  Springer, caps. 7, 8 y 9.\n"
+            "- Gelman, A. y Hill, J. (2007). *Data Analysis Using Regression and\n"
+            "  Multilevel/Hierarchical Models*. Cambridge University Press.\n"
+            "- Efron, B. y Morris, C. (1977). Stein's paradox in statistics. *Scientific\n"
+            "  American*, 236(5), 119–127.\n"
+        ),
+        difficulty="advanced",
+        category="bayesiana",
+        order=96,
+        track="track-10",
+        estimated_duration=35,
+        prerequisites_titles=["Bayesiana 8 · Cadenas de Markov: Metropolis y Gibbs"],
+        exercises=[
+            ExerciseTemplate(
+                title="Condicional completa de β",
+                section_anchor="Regresión lineal: las condicionales completas",
+                description=("Calcula la media y la covarianza de β | σ², y."),
+                instructions=(
+                    "Implementa `condicional_beta(X, y, sig2, b0, S0inv)` que devuelva la tupla `(m, V)` con V = (S0inv + XᵀX/σ²)⁻¹ y m = V·(S0inv·b0 + Xᵀy/σ²)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def condicional_beta(X, y, sig2, b0, S0inv):\n"
+                    "    m = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+                    "    return m, sig2 * np.linalg.inv(X.T @ X)\n"
+                ),
+                hints=[
+                    "El código inicial ignora la previa: es el resultado con S0inv = 0.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "X = np.column_stack([np.ones(4), [0.0, 1.0, 2.0, 3.0]])\n"
+                            "y = np.array([1.0, 2.0, 2.0, 4.0])\n"
+                            "m, V = condicional_beta(X, y, 2.0, np.array([1.0, 0.0]), np.eye(2))\n"
+                            "V2 = np.linalg.inv(np.eye(2) + X.T @ X / 2)\n"
+                            "assert np.allclose(V, V2) and np.allclose(m, V2 @ (np.array([1.0, 0.0]) + X.T @ y / 2))"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Contracción hacia la media global",
+                section_anchor="Grupos y contracción",
+                description=(
+                    "Calcula la media posterior de cada grupo dados los hiperparámetros."
+                ),
+                instructions=(
+                    "Implementa `contraccion(ybar, nj, sigma2, mu, tau2)` que devuelva el array de medias (nⱼȳⱼ/σ² + μ/τ²)/(nⱼ/σ² + 1/τ²)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def contraccion(ybar, nj, sigma2, mu, tau2):\n"
+                    "    return np.asarray(ybar, float)\n"
+                ),
+                hints=[
+                    "Con τ² → ∞ no hay contracción; con τ² → 0 todos van a μ.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import numpy as np\n"
+                            "c = contraccion([10.0, 0.0], [1, 3], 1.0, 4.0, 1.0)\n"
+                            "assert np.allclose(c, [7.0, 1.0])"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Condicional completa de μ",
+                section_anchor="Gibbs para el modelo jerárquico normal",
+                description=("Calcula los parámetros de μ dados los θⱼ y τ²."),
+                instructions=(
+                    "Implementa `condicional_mu(theta, tau2, mu0, g20)` que devuelva la tupla `(media, varianza)` de μ | θ, τ²: varianza = 1/(m/τ² + 1/γ₀²) y media = (m·θ̄/τ² + μ₀/γ₀²)·varianza, con m el número de grupos."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def condicional_mu(theta, tau2, mu0, g20):\n"
+                    "    theta = np.asarray(theta, float)\n"
+                    "    return theta.mean(), tau2 / theta.size\n"
+                ),
+                hints=[
+                    "Es la lección 7 con los θⱼ en el papel de los datos y τ² en el de σ².",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "m, v = condicional_mu([1.0, 3.0], 2.0, 0.0, 1.0)\n"
+                            "assert abs(v - 0.5) < 1e-12 and abs(m - 1.0) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+        ],
+    ),
+    LessonTemplate(
+        title="Bayesiana 10 · Comparación de modelos",
+        description="AIC y BIC con el conteo de parámetros de statsmodels, factor de Bayes exacto y su sensibilidad a la previa, y WAIC.",
+        content=(
+            "## AIC y BIC\n"
+            "\n"
+            "Para un modelo con log-verosimilitud maximizada ℓ̂, k parámetros y n datos,\n"
+            "\n"
+            "    AIC = −2ℓ̂ + 2k,        BIC = −2ℓ̂ + k·log n.\n"
+            "\n"
+            "Menor es mejor. Los dos penalizan la complejidad; el BIC más cuando\n"
+            "log n > 2, es decir, n ≥ 8. El AIC estima el error de predicción fuera de la\n"
+            "muestra (Akaike, 1974); el BIC aproxima, para n grande, −2 veces el logaritmo\n"
+            "de la verosimilitud marginal p(y | M), que se usa en la sección siguiente\n"
+            "(Schwarz, 1978).\n"
+            "\n"
+            "Cuidado con k: `statsmodels` cuenta en OLS solo los coeficientes de la media,\n"
+            "sin σ². Las diferencias entre modelos no cambian, porque los dos tienen σ²,\n"
+            "pero los valores absolutos sí. Ejemplo con datos que tienen curvatura.\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "import statsmodels.api as sm\n"
+            "\n"
+            "rng = np.random.default_rng(21)\n"
+            "n = 50\n"
+            "x = rng.uniform(-2, 2, n)\n"
+            "y = 1.0 + 0.5 * x + 0.8 * x**2 + rng.normal(0, 1.0, n)\n"
+            "X1 = np.column_stack([np.ones(n), x])\n"
+            "X2 = np.column_stack([np.ones(n), x, x**2])\n"
+            "\n"
+            'for nombre, X in [("lineal", X1), ("cuadrático", X2)]:\n'
+            "    r = sm.OLS(y, X).fit()\n"
+            "    k = X.shape[1]\n"
+            "    aic, bic = -2 * r.llf + 2 * k, -2 * r.llf + k * np.log(n)\n"
+            '    print(f"{nombre:<10} log-veros {r.llf:8.3f}  AIC {aic:7.2f} (statsmodels {r.aic:7.2f})  BIC {bic:7.2f}")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "lineal     log-veros  -72.552  AIC  149.10 (statsmodels  149.10)  BIC  152.93\n"
+            "cuadrático log-veros  -57.560  AIC  121.12 (statsmodels  121.12)  BIC  126.86\n"
+            "```\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Vale la pena añadir el término cuadrático?\n"
+            "- **Qué muestran los números.** El AIC baja de 149,10 a 121,12 y el BIC, de 152,93 a 126,86.\n"
+            "- **Qué se concluye.** Sí: la mejora, de 28 puntos en el AIC y 26 en el BIC, supera con mucho la penalización por un parámetro más. Los dos criterios coinciden.\n"
+            "- **Qué no se concluye.** Que el modelo cuadrático sea el verdadero o que ajuste bien: solo es mejor que el otro candidato. Un AIC de 121,12 no dice nada por sí solo, ni se compara con el de otros datos.\n"
+            "\n"
+            "**Práctica 1 · AIC y BIC desde la log-verosimilitud.** Calcula los dos criterios de información.\n"
+            "\n"
+            "## El factor de Bayes\n"
+            "\n"
+            "Para dos modelos M₀ y M₁, el **factor de Bayes** es el cociente de\n"
+            "verosimilitudes marginales\n"
+            "\n"
+            "    BF₁₀ = p(y | M₁)/p(y | M₀),   p(y | M) = ∫ p(y | θ, M)·p(θ | M) dθ,\n"
+            "\n"
+            "y convierte las probabilidades previas de los modelos en posteriores:\n"
+            "P(M₁ | y)/P(M₀ | y) = BF₁₀·P(M₁)/P(M₀). Kass y Raftery (1995) proponen leer\n"
+            "2·log BF₁₀ entre 2 y 6 como evidencia positiva, entre 6 y 10 fuerte y mayor\n"
+            "que 10 muy fuerte.\n"
+            "\n"
+            "Ejemplo exacto: ¿moneda justa? M₀: θ = 0,5; M₁: θ ~ Beta(a, b). Con y caras en\n"
+            "n lanzamientos,\n"
+            "\n"
+            "    p(y | M₀) = C(n, y)·0,5ⁿ,   p(y | M₁) = C(n, y)·B(a + y, b + n − y)/B(a, b),\n"
+            "\n"
+            "y el coeficiente binomial se cancela en el cociente.\n"
+            "\n"
+            "```python\n"
+            "import math\n"
+            "\n"
+            "def log_b(x, y):\n"
+            "    return math.lgamma(x) + math.lgamma(y) - math.lgamma(x + y)\n"
+            "\n"
+            "def bf10(y, n, a=1.0, b=1.0):\n"
+            "    return math.exp(log_b(a + y, b + n - y) - log_b(a, b) - n * math.log(0.5))\n"
+            "\n"
+            "for y in [10, 14, 17]:\n"
+            "    bf = bf10(y, 20)\n"
+            '    print(f"{y} caras de 20: BF10 = {bf:7.3f}  P(M1 | y) con previas 1/2 = {bf / (1 + bf):.4f}")\n'
+            'print("sensibilidad a la previa (17 de 20): Beta(1,1)", round(bf10(17, 20), 2),\n'
+            '      "| Beta(20,20)", round(bf10(17, 20, 20, 20), 2), "| Beta(0.1,0.1)", round(bf10(17, 20, 0.1, 0.1), 2))\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "10 caras de 20: BF10 =   0.270  P(M1 | y) con previas 1/2 = 0.2128\n"
+            "14 caras de 20: BF10 =   1.288  P(M1 | y) con previas 1/2 = 0.5630\n"
+            "17 caras de 20: BF10 =  43.800  P(M1 | y) con previas 1/2 = 0.9777\n"
+            "sensibilidad a la previa (17 de 20): Beta(1,1) 43.8 | Beta(20,20) 4.36 | Beta(0.1,0.1) 14.68\n"
+            "```\n"
+            "\n"
+            "Con 10 de 20 el factor favorece a M₀: los datos son más probables con la\n"
+            "moneda justa que con un θ cualquiera. El factor de Bayes depende de la previa\n"
+            "de θ en M₁ mucho más que la posterior de θ, y con previas impropias no está\n"
+            "definido; por eso se usa con previas pensadas para la comparación.\n"
+            "\n"
+            "![Factor de Bayes entre moneda sesgada y moneda justa según el número de caras en 20](/lecciones/estadistica-4/b10_factor_bayes.png)\n"
+            "\n"
+            "*Con 10 caras BF₁₀ = 0,27: los datos favorecen la moneda justa, cosa que una prueba de hipótesis no puede afirmar. Con 14 apenas pasa de 1 y con 17 llega a 43,8.*\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Es justa la moneda?\n"
+            "- **Qué muestran los números.** Con 10 caras de 20, BF₁₀ = 0,27. Con 14, 1,288. Con 17, 43,8.\n"
+            "- **Qué se concluye.** Con 10 caras los datos favorecen 3,7 veces a la moneda justa. Con 14 no permiten decidir. Con 17 la evidencia contra la moneda justa es fuerte según la escala de Kass y Raftery.\n"
+            "- **Qué no se concluye.** Que 43,8 sea un número objetivo: con otras previas de θ sería 4,36 o 14,68. La probabilidad 0,9777 supone además que antes de lanzar los dos modelos eran igual de creíbles.\n"
+            "\n"
+            "**Práctica 2 · Factor de Bayes Beta–Binomial.** Compara θ = 0,5 contra una previa Beta.\n"
+            "\n"
+            "## WAIC: criterio con toda la posterior\n"
+            "\n"
+            "El AIC usa un solo valor de θ. El **WAIC** (Watanabe, 2010) usa las S muestras\n"
+            "de la posterior. Con la matriz ℓₛᵢ = log p(yᵢ | θ⁽ˢ⁾), de S filas y n columnas,\n"
+            "\n"
+            "    lppd = Σᵢ log((1/S)·Σₛ exp(ℓₛᵢ)),   p_WAIC = Σᵢ varₛ(ℓₛᵢ),\n"
+            "    WAIC = −2·(lppd − p_WAIC).\n"
+            "\n"
+            "p_WAIC es el **número efectivo de parámetros**. El logaritmo del promedio de\n"
+            "exponenciales se calcula con `scipy.special.logsumexp` menos log S, para no\n"
+            "tener desbordes. Gelman, Hwang y Vehtari (2014) usan la varianza con\n"
+            "denominador S − 1, como aquí. En la práctica ArviZ lo calcula con `az.waic`.\n"
+            "\n"
+            "Un criterio anterior es el **DIC** (Spiegelhalter et al., 2002): con θ̄ la\n"
+            "media posterior,\n"
+            "\n"
+            "    p_DIC = 2·(log p(y | θ̄) − (1/S)·Σₛ log p(y | θ⁽ˢ⁾)),\n"
+            "    DIC = −2·log p(y | θ̄) + 2·p_DIC.\n"
+            "\n"
+            "Usa un solo valor de θ en el primer término, así que depende de cómo se\n"
+            "parametriza el modelo; el WAIC no. Los dos aproximan el error de predicción\n"
+            "fuera de la muestra, que también se puede estimar directamente con validación\n"
+            "cruzada dejando uno fuera (LOO; Vehtari, Gelman y Gabry, 2017).\n"
+            "\n"
+            "Ejemplo: los dos modelos de la primera sección, con la previa de referencia\n"
+            "∝ 1/σ², cuya posterior se muestrea de forma exacta: σ² = SSR/X con\n"
+            "X ~ χ²ₙ₋ₚ y β | σ² ~ N(β̂, σ²(XᵀX)⁻¹).\n"
+            "\n"
+            "```python\n"
+            "import numpy as np\n"
+            "from scipy import stats, special\n"
+            "\n"
+            "rng = np.random.default_rng(21)\n"
+            "n = 50\n"
+            "x = rng.uniform(-2, 2, n)\n"
+            "y = 1.0 + 0.5 * x + 0.8 * x**2 + rng.normal(0, 1.0, n)\n"
+            "X1 = np.column_stack([np.ones(n), x])\n"
+            "X2 = np.column_stack([np.ones(n), x, x**2])\n"
+            "\n"
+            "def waic(ll):\n"
+            "    S = ll.shape[0]\n"
+            "    lppd = np.sum(special.logsumexp(ll, axis=0) - np.log(S))\n"
+            "    p = np.sum(np.var(ll, axis=0, ddof=1))\n"
+            "    return -2 * (lppd - p), p\n"
+            "\n"
+            "def loglik_posterior(X, y, S, rng):\n"
+            "    p = X.shape[1]\n"
+            "    bhat = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "    ssr = np.sum((y - X @ bhat) ** 2)\n"
+            "    sig2 = ssr / rng.chisquare(y.size - p, size=S)\n"
+            "    Lc = np.linalg.cholesky(np.linalg.inv(X.T @ X))\n"
+            "    beta = bhat + np.sqrt(sig2)[:, None] * (rng.standard_normal((S, p)) @ Lc.T)\n"
+            "    ll = stats.norm.logpdf(y, loc=beta @ X.T, scale=np.sqrt(sig2)[:, None])\n"
+            "    return ll, beta, sig2\n"
+            "\n"
+            "def dic(X, y, beta, sig2):\n"
+            "    media_b, media_s = beta.mean(axis=0), sig2.mean()\n"
+            "    ll_media = np.sum(stats.norm.logpdf(y, X @ media_b, np.sqrt(media_s)))\n"
+            "    ll = stats.norm.logpdf(y, loc=beta @ X.T, scale=np.sqrt(sig2)[:, None]).sum(axis=1)\n"
+            "    p = 2 * (ll_media - ll.mean())\n"
+            "    return -2 * ll_media + 2 * p, p\n"
+            "\n"
+            'for nombre, X in [("lineal", X1), ("cuadrático", X2)]:\n'
+            "    ll, beta, sig2 = loglik_posterior(X, y, 4000, rng)\n"
+            "    w, p = waic(ll)\n"
+            "    d, pd_ = dic(X, y, beta, sig2)\n"
+            '    print(f"{nombre:<10} WAIC {w:7.2f} (p_WAIC {p:.2f})   DIC {d:7.2f} (p_DIC {pd_:.2f})")\n'
+            "```\n"
+            "\n"
+            "Salida:\n"
+            "```text\n"
+            "lineal     WAIC  151.92 (p_WAIC 3.43)   DIC  151.10 (p_DIC 2.91)\n"
+            "cuadrático WAIC  123.35 (p_WAIC 3.75)   DIC  123.05 (p_DIC 3.83)\n"
+            "```\n"
+            "\n"
+            "El WAIC y el DIC prefieren el modelo cuadrático, como el AIC, y dan valores\n"
+            "parecidos. Los parámetros efectivos (p_WAIC 3,43 y 3,75; p_DIC 2,91 y 3,83)\n"
+            "son del orden de los 3 y 4 parámetros de cada modelo (coeficientes más σ²),\n"
+            "porque la previa es poco informativa. En un modelo jerárquico, en cambio,\n"
+            "suelen ser mucho menores que el número de parámetros, por la contracción.\n"
+            "\n"
+            "**Interpretación estadística**\n"
+            "\n"
+            "- **Pregunta.** ¿Qué modelo predice mejor si se usa toda la posterior?\n"
+            "- **Qué muestran los números.** El WAIC es 151,92 para el lineal y 123,35 para el cuadrático. El DIC da 151,10 y 123,05.\n"
+            "- **Qué se concluye.** El cuadrático, con una ventaja de 28,6 en el WAIC y 28,1 en el DIC, casi igual que con el AIC. Los criterios concuerdan porque la previa informa poco.\n"
+            "- **Qué no se concluye.** Que cualquier diferencia de WAIC sea concluyente: tiene su propio error estándar, y las diferencias pequeñas no deciden. Tampoco que el modelo elegido sea adecuado; eso se revisa con la predictiva posterior.\n"
+            "\n"
+            "**Práctica 3 · WAIC desde una matriz de log-verosimilitudes.** Calcula el WAIC y los parámetros efectivos.\n"
+            "\n"
+            "## Errores comunes\n"
+            "\n"
+            "- **Comparar AIC de programas distintos** sin revisar cómo cuentan k o si\n"
+            "  omiten constantes de la verosimilitud.\n"
+            "- **Comparar criterios calculados con datos distintos** (por ejemplo, tras\n"
+            "  quitar filas con faltantes en un solo modelo).\n"
+            "- **Calcular un factor de Bayes con previas impropias o muy vagas** sin\n"
+            "  reportar su sensibilidad.\n"
+            "- **Promediar las log-verosimilitudes** en lugar de las verosimilitudes en el\n"
+            "  lppd.\n"
+            "\n"
+            "## Resumen\n"
+            "\n"
+            "- AIC = −2ℓ̂ + 2k; BIC = −2ℓ̂ + k log n; menor es mejor.\n"
+            "- Factor de Bayes: cociente de verosimilitudes marginales; sensible a la\n"
+            "  previa dentro de cada modelo.\n"
+            "- WAIC = −2(lppd − p_WAIC), calculado con todas las muestras de la posterior;\n"
+            "  DIC = −2 log p(y | θ̄) + 2p_DIC, que depende de la parametrización.\n"
+            "\n"
+            "## Para profundizar\n"
+            "\n"
+            "- Sosa, J. *Estadística Bayesiana: Criterios de información*. Notas de clase\n"
+            "  en R, Universidad Nacional de Colombia. https://rpubs.com/jstats1702/1317978\n"
+            "- Akaike, H. (1974). A new look at the statistical model identification.\n"
+            "  *IEEE Transactions on Automatic Control*, 19(6), 716–723.\n"
+            "- Schwarz, G. (1978). Estimating the dimension of a model. *The Annals of\n"
+            "  Statistics*, 6(2), 461–464.\n"
+            "- Kass, R. E. y Raftery, A. E. (1995). Bayes factors. *Journal of the\n"
+            "  American Statistical Association*, 90(430), 773–795.\n"
+            "- Watanabe, S. (2010). Asymptotic equivalence of Bayes cross validation and\n"
+            "  widely applicable information criterion in singular learning theory.\n"
+            "  *Journal of Machine Learning Research*, 11, 3571–3594.\n"
+            "- Spiegelhalter, D. J., Best, N. G., Carlin, B. P. y van der Linde, A. (2002).\n"
+            "  Bayesian measures of model complexity and fit. *Journal of the Royal\n"
+            "  Statistical Society: Series B*, 64(4), 583–639.\n"
+            "- Vehtari, A., Gelman, A. y Gabry, J. (2017). Practical Bayesian model\n"
+            "  evaluation using leave-one-out cross-validation and WAIC. *Statistics and\n"
+            "  Computing*, 27, 1413–1432.\n"
+            "- Gelman, A., Hwang, J. y Vehtari, A. (2014). Understanding predictive\n"
+            "  information criteria for Bayesian models. *Statistics and Computing*, 24,\n"
+            "  997–1016.\n"
+        ),
+        difficulty="advanced",
+        category="bayesiana",
+        order=97,
+        track="track-10",
+        estimated_duration=35,
+        prerequisites_titles=[
+            "Bayesiana 9 · Regresión bayesiana y modelos jerárquicos"
+        ],
+        exercises=[
+            ExerciseTemplate(
+                title="AIC y BIC desde la log-verosimilitud",
+                section_anchor="AIC y BIC",
+                description=("Calcula los dos criterios de información."),
+                instructions=(
+                    "Implementa `aic_bic(loglik, k, n)` que devuelva la tupla `(aic, bic)` con AIC = −2·loglik + 2k y BIC = −2·loglik + k·log n."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def aic_bic(loglik, k, n):\n"
+                    "    return -2 * loglik + 2 * k, -2 * loglik + 2 * k\n"
+                ),
+                hints=[
+                    "El BIC usa log n en lugar de 2.",
+                ],
+                difficulty="easy",
+                points=10,
+                hidden_tests=[
+                    {
+                        "name": "valores",
+                        "code": (
+                            "import math\n"
+                            "a, b = aic_bic(-10.0, 3, 100)\n"
+                            "assert a == 26.0 and abs(b - (20 + 3 * math.log(100))) < 1e-12"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="Factor de Bayes Beta–Binomial",
+                section_anchor="El factor de Bayes",
+                description=("Compara θ = 0,5 contra una previa Beta."),
+                instructions=(
+                    "Implementa `factor_bayes(y, n, a, b)` que devuelva BF₁₀ = B(a + y, b + n − y)/(B(a, b)·0,5ⁿ). Usa `math.lgamma` para la función beta."
+                ),
+                starter_code=(
+                    "import math\n"
+                    "\n"
+                    "def factor_bayes(y, n, a, b):\n"
+                    "    return (y / n) / 0.5\n"
+                ),
+                hints=[
+                    "Con la previa uniforme, p(y | M₁) = 1/(n + 1).",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "previa uniforme",
+                        "code": (
+                            "import math\n"
+                            "bf = factor_bayes(7, 20, 1, 1)\n"
+                            "assert abs(bf - (1 / 21) / (math.comb(20, 7) * 0.5**20)) < 1e-9"
+                        ),
+                    },
+                ],
+            ),
+            ExerciseTemplate(
+                title="WAIC desde una matriz de log-verosimilitudes",
+                section_anchor="WAIC: criterio con toda la posterior",
+                description=("Calcula el WAIC y los parámetros efectivos."),
+                instructions=(
+                    "Implementa `waic(ll)` con `ll` un array S × n. Devuelve la tupla `(waic, p_waic)`: lppd = Σᵢ (logsumexp de la columna i − log S), p_waic = Σᵢ var de la columna i con ddof=1, waic = −2·(lppd − p_waic)."
+                ),
+                starter_code=(
+                    "import numpy as np\n"
+                    "\n"
+                    "def waic(ll):\n"
+                    "    ll = np.asarray(ll, float)\n"
+                    "    lppd = np.sum(ll.mean(axis=0))\n"
+                    "    return -2 * lppd, 0.0\n"
+                ),
+                hints=[
+                    "El promedio va dentro del logaritmo: log de la media de exp(ℓ), no la media de ℓ.",
+                ],
+                difficulty="medium",
+                points=15,
+                hidden_tests=[
+                    {
+                        "name": "valores pequeños",
+                        "code": (
+                            "import numpy as np\n"
+                            "ll = np.log(np.array([[0.2, 0.5], [0.4, 0.5]]))\n"
+                            "w, p = waic(ll)\n"
+                            "lppd = np.log(0.3) + np.log(0.5)\n"
+                            "pp = np.var(np.log([0.2, 0.4]), ddof=1)\n"
+                            "assert abs(p - pp) < 1e-12 and abs(w + 2 * (lppd - pp)) < 1e-12"
                         ),
                     },
                 ],

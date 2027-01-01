@@ -4,6 +4,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rutas import RUTAS, Ruta, ruta_de_track
+from app.core.tracks import orden_de_track
 from app.models.learning import Lesson, UserProgress
 
 
@@ -44,11 +45,12 @@ async def antes_de_empezar(db: AsyncSession, lecciones: list[Lesson]) -> list[Le
     if not fuera:
         return []
     result = await db.execute(
-        select(Lesson)
-        .where(Lesson.is_active, Lesson.id.in_(fuera))
-        .order_by(Lesson.track, Lesson.order, Lesson.id)
+        select(Lesson).where(Lesson.is_active, Lesson.id.in_(fuera))
     )
-    return list(result.scalars().all())
+    return sorted(
+        result.scalars().all(),
+        key=lambda t: (orden_de_track(t.track), t.order or 0, t.id),
+    )
 
 
 async def lecciones_completadas(db: AsyncSession, user_id: int) -> set[int]:
