@@ -11,7 +11,7 @@ import pytest_asyncio
 from sqlalchemy import delete, select
 
 from app.core.database import async_session_maker
-from app.core.rutas import RUTAS, ruta_de_track, ruta_por_slug, validar_rutas
+from app.core.rutas import RUTAS, ruta_por_slug, validar_rutas
 from app.core.tracks import TRACK_TITLES, orden_de_track
 from app.models.learning import Lesson, UserProgress
 from app.models.user import UserProfile
@@ -96,8 +96,6 @@ def test_cada_track_esta_en_una_ruta():
     for ruta in RUTAS:
         assert ruta.requiere in vistas
         vistas.add(ruta.slug)
-    assert ruta_de_track("track-4").slug == "data-science"
-    assert ruta_de_track("track-99") is None
     assert ruta_por_slug("nada") is None
 
 

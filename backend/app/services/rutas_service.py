@@ -4,7 +4,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import defer
 
-from app.core.rutas import RUTAS, Ruta, ruta_de_track
+from app.core.rutas import RUTAS, Ruta
 from app.core.tracks import orden_de_track
 from app.models.learning import Lesson, UserProgress
 
@@ -64,6 +64,45 @@ async def antes_de_empezar(db: AsyncSession, lecciones: list[Lesson]) -> list[Le
     )
 
 
+async def rutas_con_avance(
+    db: AsyncSession, user_id: int
+) -> tuple[dict[str, tuple[int, int]], str | None]:
+    """Por ruta, cuántas lecciones tiene y cuántas completó el usuario; y la
+    ruta sugerida. Son dos consultas, no una por ruta: cada una cruza la red.
+
+    La sugerida es la más avanzada (por posición en `RUTAS`) con avance real.
+    Abrir una lección sin resolver nada no cuenta.
+    """
+    lecciones = (
+        await db.execute(
+            select(Lesson.id, Lesson.track, Lesson.title).where(Lesson.is_active)
+        )
+    ).all()
+    avance = {
+        fila.lesson_id: fila
+        for fila in await db.execute(
+            select(
+                UserProgress.lesson_id, UserProgress.status, UserProgress.progress
+            ).where(UserProgress.user_id == user_id)
+        )
+    }
+    hechas = {id_ for id_, fila in avance.items() if fila.status == "completed"}
+    empezadas = hechas | {id_ for id_, fila in avance.items() if fila.progress}
+
+    totales: dict[str, tuple[int, int]] = {}
+    sugerida = None
+    for ruta in RUTAS:
+        de_la_ruta = {
+            x.id
+            for x in lecciones
+            if x.track in ruta.tracks or x.title in ruta.lecciones_compartidas
+        }
+        totales[ruta.slug] = (len(de_la_ruta), len(de_la_ruta & hechas))
+        if any(x.track in ruta.tracks and x.id in empezadas for x in lecciones):
+            sugerida = ruta.slug
+    return totales, sugerida
+
+
 async def lecciones_completadas(db: AsyncSession, user_id: int) -> set[int]:
     result = await db.execute(
         select(UserProgress.lesson_id).where(
@@ -71,24 +110,3 @@ async def lecciones_completadas(db: AsyncSession, user_id: int) -> set[int]:
         )
     )
     return set(result.scalars().all())
-
-
-async def ruta_sugerida(db: AsyncSession, user_id: int) -> str | None:
-    """Ruta más avanzada (por posición en `RUTAS`) en la que el usuario tiene
-    avance real. Abrir una lección sin resolver nada no cuenta."""
-    result = await db.execute(
-        select(Lesson.track)
-        .join(UserProgress, UserProgress.lesson_id == Lesson.id)
-        .where(
-            UserProgress.user_id == user_id,
-            Lesson.is_active,
-            or_(UserProgress.progress > 0, UserProgress.status == "completed"),
-        )
-        .distinct()
-    )
-    posiciones = [
-        RUTAS.index(ruta)
-        for track in result.scalars().all()
-        if (ruta := ruta_de_track(track)) is not None
-    ]
-    return RUTAS[max(posiciones)].slug if posiciones else None

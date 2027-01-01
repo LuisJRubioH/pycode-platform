@@ -20,7 +20,10 @@ export default function Lessons() {
       setLoading(true)
       setError('')
       try {
-        const res = await api.get(route ? `/lessons?route=${route}` : '/lessons')
+        const [res, rutas] = await Promise.all([
+          api.get(route ? `/lessons?route=${route}` : '/lessons'),
+          route ? getRutas() : null,
+        ])
         if (!res.ok) {
           setError('No pudimos cargar las lecciones por ahora.')
           setItems([])
@@ -30,7 +33,6 @@ export default function Lessons() {
         if (route) {
           setItems(data.lessons || [])
           setPrevias(data.antes_de_empezar || [])
-          const rutas = await getRutas()
           setRuta(rutas?.rutas.find((r) => r.slug === route) ?? null)
         } else {
           setItems((data as LeccionResumen[]) || [])
