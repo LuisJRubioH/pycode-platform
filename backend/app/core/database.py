@@ -16,10 +16,12 @@ from app.core.config import settings
 # Reutilizar conexiones evita pagar en cada petición la apertura contra Supabase
 # (unos 2 s medidos desde Render). Los topes son bajos a propósito: durante un
 # despliegue conviven dos instancias y el modo sesión del pooler de Supabase
-# admite 15 conexiones en el plan gratuito (2 x 7 = 14).
+# admite 15 conexiones en el plan gratuito (2 x 7 = 14). Se conservan las siete:
+# una página lanza hasta siete peticiones a la vez, y las de `max_overflow` se
+# cierran al terminar, con lo que la siguiente página las vuelve a pagar.
 POOL_ARGS = {
-    "pool_size": 3,
-    "max_overflow": 4,
+    "pool_size": 7,
+    "max_overflow": 0,
     "pool_timeout": 20,
     "pool_recycle": 300,
 }
