@@ -27,7 +27,7 @@ class FakeWorker {
 }
 
 import { PyodideSandbox } from './PyodideSandbox'
-import { SandboxAbortedError, SandboxTimeoutError } from './watchdog'
+import { DescargaError, SandboxAbortedError, SandboxTimeoutError } from './watchdog'
 
 describe('PyodideSandbox — limite duro (issue #32)', () => {
   beforeEach(() => {
@@ -100,5 +100,31 @@ describe('PyodideSandbox — limite duro (issue #32)', () => {
 
     await sandbox.init()
     expect(kernels[1].setAuthToken).toHaveBeenCalledWith('tok-123')
+  })
+})
+
+describe('PyodideSandbox — descargas que fallan', () => {
+  beforeEach(() => {
+    vi.stubGlobal('Worker', FakeWorker)
+    kernels.length = 0
+    terminados.length = 0
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('tira el worker a medias y la siguiente ejecucion empieza limpia', async () => {
+    const sandbox = new PyodideSandbox()
+    await sandbox.init()
+    const kernel = kernels[0] as unknown as { run: ReturnType<typeof vi.fn> }
+    kernel.run.mockRejectedValueOnce(
+      Object.assign(new Error('sin red'), { name: 'DescargaError' }),
+    )
+
+    await expect(sandbox.run('import numpy')).rejects.toBeInstanceOf(DescargaError)
+    expect(terminados).toHaveLength(1)
+
+    void sandbox.run('print(1)').catch(() => {})
+    await Promise.resolve()
+    expect(kernels).toHaveLength(2)
+    sandbox.dispose()
   })
 })

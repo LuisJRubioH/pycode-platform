@@ -37,6 +37,17 @@ export class SandboxAbortedError extends Error {
   }
 }
 
+/** No se pudo bajar Python o una libreria. El nombre viaja tal cual por Comlink. */
+export class DescargaError extends Error {
+  constructor(que = "las librerías que usa tu código") {
+    super(
+      `No se pudieron descargar ${que}. Revisa tu conexión a internet y vuelve ` +
+        `a ejecutar. Tu código no tiene la culpa.`,
+    );
+    this.name = "DescargaError";
+  }
+}
+
 /**
  * Corre `operacion` vigilada por un limite duro que se rearma con cada latido.
  *

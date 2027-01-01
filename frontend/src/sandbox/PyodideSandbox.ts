@@ -11,8 +11,10 @@ import type {
   CapstoneFileInput,
   HiddenTest,
 } from "./types";
+import { avisar } from "./avisos";
 import {
   conWatchdog,
+  DescargaError,
   SandboxAbortedError,
   SandboxTimeoutError,
 } from "./watchdog";
@@ -37,7 +39,7 @@ function estadoTrasCorte(e: unknown): RunStatus {
 export class PyodideSandbox {
   private worker: Worker | null = null;
   private kernel: Comlink.Remote<{
-    init(): Promise<KernelInfo>;
+    init(avisar?: (texto: string) => void): Promise<KernelInfo>;
     run(
       req: RunRequest,
       latido?: () => void,
@@ -87,6 +89,7 @@ export class PyodideSandbox {
   async init(): Promise<void> {
     if (this.kernel) return;
     this.setStatus("loading");
+    avisar("Preparando Python en tu navegador");
     this.worker = new Worker(
       new URL("./pyodideWorker.ts", import.meta.url),
       { type: "module", name: "pyodide-kernel" },
@@ -99,11 +102,24 @@ export class PyodideSandbox {
     });
     this.enVuelo.add(rechazar);
     try {
-      await Promise.race([this.kernel.init(), cortada]);
+      // Un worker ya matado puede tener avisos en camino: no cuentan.
+      const worker = this.worker;
+      const alAvisar = Comlink.proxy((texto: string) => {
+        if (this.worker === worker) avisar(texto);
+      });
+      await Promise.race([this.kernel.init(alAvisar), cortada]);
+    } catch (e) {
+      // Sin esto el editor se quedaba con un worker a medio cargar para siempre.
+      if (e instanceof SandboxAbortedError) throw e;
+      console.error("No se pudo iniciar Pyodide:", e);
+      const motivo = new DescargaError("los archivos de Python");
+      this.dispose(motivo);
+      throw motivo;
     } finally {
       this.enVuelo.delete(rechazar);
     }
     if (this.authToken) await this.kernel.setAuthToken(this.authToken);
+    avisar("");
     this.setStatus("ready");
   }
 
@@ -146,6 +162,13 @@ export class PyodideSandbox {
         }),
         cortada,
       ]);
+    } catch (e) {
+      if (!(e instanceof Error) || e.name !== "DescargaError") throw e;
+      // Pudo quedar una libreria sin sus dependencias, y Pyodide no la vuelve a
+      // pedir: la proxima vez se empieza con un worker limpio.
+      const motivo = new DescargaError();
+      if (this.worker === vigilado) this.dispose(motivo);
+      throw motivo;
     } finally {
       this.enVuelo.delete(rechazar);
     }
@@ -282,6 +305,7 @@ export class PyodideSandbox {
     const pendientes = [...this.enVuelo];
     this.enVuelo.clear();
     pendientes.forEach((rechazar) => rechazar(motivo));
+    avisar("");
     this.setStatus("idle");
   }
 }
