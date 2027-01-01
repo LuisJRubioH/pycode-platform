@@ -36,6 +36,7 @@ es un suelo, no un techo.
 import re
 import sys
 
+from app.core.tracks import orden_de_track
 from app.services.lesson_seed import (
     LESSON_TEMPLATES,
     ExerciseTemplate,
@@ -82,7 +83,9 @@ def detectar_huecos() -> set[tuple[str, str, str]]:
     vistos: set[str] = set()
     huecos: set[tuple[str, str, str]] = set()
 
-    for leccion in sorted(LESSON_TEMPLATES, key=lambda t: (t.track, t.order)):
+    for leccion in sorted(
+        LESSON_TEMPLATES, key=lambda t: (orden_de_track(t.track), t.order)
+    ):
         # Lo que enseña ESTA lección ya está disponible para sus propios
         # ejercicios: el alumno lee la teoría antes de resolverlos.
         disponibles = vistos | _conceptos_en(ejemplos_ejecutables(leccion.content))

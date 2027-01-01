@@ -246,6 +246,7 @@ Una **ruta** es lo que el estudiante elige; sus **módulos** son tracks. Se defi
 | `logica-algoritmos` | track-0 | — |
 | `python` | track-1 | — |
 | `analisis-datos` | track-2 | `python` |
+| `estadistica` | track-7 a track-10 | `analisis-datos` |
 | `data-science` | track-3, track-4 | `analisis-datos` |
 | `ingenieria-ia` | track-5, track-6 | `data-science` |
 

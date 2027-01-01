@@ -1,7 +1,7 @@
 """
 Retos de la ruta Estadistica con Python: 8 del curso 1, estadistica descriptiva
-(tarea E1), 8 del curso 2, probabilidad (tarea E2), y 10 del curso 3, inferencia
-(tarea E3).
+(tarea E1), 8 del curso 2, probabilidad (tarea E2), 10 del curso 3, inferencia
+(tarea E3), y 6 del curso 4, bayesiana (tarea E4).
 
 Como los curados, se completan pasando sus tests ocultos en el editor, y la
 `reference_solution` no sale nunca por la API.
@@ -18,6 +18,7 @@ from app.services.logica_retos import sincronizar_retos
 ESTADISTICA_SOURCE = "pycode-estadistica-descriptiva"
 PROBABILIDAD_SOURCE = "pycode-probabilidad"
 INFERENCIA_SOURCE = "pycode-inferencia"
+BAYESIANA_SOURCE = "pycode-bayesiana"
 
 # Cada entrada lleva los campos de `coding_challenges` menos `source`.
 ESTADISTICA_RETOS: list[dict] = [
@@ -2039,6 +2040,382 @@ INFERENCIA_RETOS: list[dict] = [
     },
 ]
 
+BAYESIANA_RETOS: list[dict] = [
+    {
+        "slug": "pycode-bayesiana-resumen-beta",
+        "title": "Resumen completo de una posterior Beta",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "easy",
+        "topic": "bayesiana",
+        "prompt": (
+            "Con previa Beta(a, b) y k éxitos en n ensayos, la posterior es\n"
+            "Beta(a' , b') con a' = a + k y b' = b + n − k. Sin usar scipy, escribe\n"
+            "`resumen_beta(a, b, k, n)` que devuelva el diccionario\n"
+            "\n"
+            '    {"a": a\', "b": b\', "media": ..., "moda": ..., "varianza": ...}\n'
+            "\n"
+            "con media a'/(a' + b'), moda (a' − 1)/(a' + b' − 2) (definida si a', b' > 1;\n"
+            "si no, devuelve None en \"moda\") y varianza a'b'/((a' + b')²(a' + b' + 1)).\n"
+        ),
+        "starter_code": (
+            "def resumen_beta(a, b, k, n):\n"
+            "    a2, b2 = a + k, b + n\n"
+            "    # TODO: media, moda (o None) y varianza\n"
+            '    return {"a": a2, "b": b2}\n'
+        ),
+        "reference_solution": (
+            "def resumen_beta(a, b, k, n):\n"
+            "    a2, b2 = a + k, b + n - k\n"
+            "    s = a2 + b2\n"
+            "    moda = (a2 - 1) / (s - 2) if a2 > 1 and b2 > 1 else None\n"
+            '    return {"a": a2, "b": b2, "media": a2 / s, "moda": moda,\n'
+            '            "varianza": a2 * b2 / (s**2 * (s + 1))}\n'
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con scipy",
+                "code": (
+                    "from scipy import stats, optimize\n"
+                    "r = resumen_beta(2, 3, 7, 20)\n"
+                    "d = stats.beta(9, 16)\n"
+                    'assert (r["a"], r["b"]) == (9, 16)\n'
+                    'assert abs(r["media"] - d.mean()) < 1e-12 and abs(r["varianza"] - d.var()) < 1e-12\n'
+                    'm = optimize.minimize_scalar(lambda t: -d.pdf(t), bounds=(0, 1), method="bounded", options={"xatol": 1e-10}).x\n'
+                    'assert abs(r["moda"] - m) < 1e-6\n'
+                ),
+            },
+            {
+                "name": "moda no definida",
+                "code": (
+                    "r = resumen_beta(1, 1, 0, 5)\n"
+                    'assert r["moda"] is None and r["a"] == 1 and r["b"] == 6\n'
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-bayesiana-predictiva-poisson-gamma",
+        "title": "Predictiva Poisson–Gamma a mano",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "medium",
+        "topic": "bayesiana",
+        "prompt": (
+            "Con previa Gamma(α, β) (β tasa) y conteos Poisson y₁, ..., yₙ, la predictiva\n"
+            "posterior de un conteo nuevo es\n"
+            "\n"
+            "    P(Ỹ = j | y) = Γ(α' + j)/(Γ(α')·j!) · (β'/(β' + 1))^α' · (1/(β' + 1))^j,\n"
+            "\n"
+            "con α' = α + Σyᵢ y β' = β + n. Escribe `predictiva_pg(alfa, beta, y, j_max)`\n"
+            "que devuelva el array de probabilidades para j = 0, ..., j_max calculadas con\n"
+            "esta fórmula en escala logarítmica (`math.lgamma`), sin usar scipy.stats.\n"
+        ),
+        "starter_code": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def predictiva_pg(alfa, beta, y, j_max):\n"
+            "    y = np.asarray(y)\n"
+            "    lam = (alfa + y.sum()) / (beta + y.size)\n"
+            "    # TODO: esto es una Poisson en la media posterior, no la predictiva\n"
+            "    return np.array([math.exp(-lam) * lam**j / math.factorial(j) for j in range(j_max + 1)])\n"
+        ),
+        "reference_solution": (
+            "import math\n"
+            "import numpy as np\n"
+            "\n"
+            "def predictiva_pg(alfa, beta, y, j_max):\n"
+            "    y = np.asarray(y)\n"
+            "    a2, b2 = alfa + y.sum(), beta + y.size\n"
+            "    out = []\n"
+            "    for j in range(j_max + 1):\n"
+            "        lp = (math.lgamma(a2 + j) - math.lgamma(a2) - math.lgamma(j + 1)\n"
+            "              + a2 * math.log(b2 / (b2 + 1)) - j * math.log(b2 + 1))\n"
+            "        out.append(math.exp(lp))\n"
+            "    return np.array(out)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con nbinom",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "p = predictiva_pg(2.0, 0.5, [4, 6, 3, 5, 7, 2, 5, 4, 6, 3], 30)\n"
+                    "a2, b2 = 47, 10.5\n"
+                    "assert np.allclose(p, stats.nbinom.pmf(np.arange(31), a2, b2 / (b2 + 1)), atol=1e-12)\n"
+                ),
+            },
+            {
+                "name": "coincide con la simulación",
+                "code": (
+                    "import numpy as np\n"
+                    "rng = np.random.default_rng(3)\n"
+                    "lam = rng.gamma(1 + 9, 1 / (1 + 4), size=400000)\n"
+                    "sim = rng.poisson(lam)\n"
+                    "p = predictiva_pg(1, 1, [2, 3, 1, 3], 6)\n"
+                    "frec = np.array([np.mean(sim == j) for j in range(7)])\n"
+                    "assert np.max(np.abs(p - frec)) < 0.004\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-bayesiana-hpd-beta-exacto",
+        "title": "Intervalo HPD exacto de una Beta",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "hard",
+        "topic": "bayesiana",
+        "prompt": (
+            "Para una Beta(a, b) unimodal (a, b > 1), el intervalo HPD de nivel γ es el más\n"
+            "corto entre los intervalos [l, u] con F(u) − F(l) = γ. Si se fija la\n"
+            "probabilidad que queda a la izquierda, c = F(l) ∈ [0, 1 − γ], entonces\n"
+            "l = F⁻¹(c) y u = F⁻¹(c + γ). Escribe `hpd_beta(a, b, nivel=0.95)` que encuentre\n"
+            "el c que minimiza el ancho u − l con\n"
+            '`scipy.optimize.minimize_scalar(..., bounds=(0, 1 - nivel), method="bounded",\n'
+            'options={"xatol": 1e-12})` y devuelva la tupla `(l, u)`.\n'
+        ),
+        "starter_code": (
+            "from scipy import stats, optimize\n"
+            "\n"
+            "def hpd_beta(a, b, nivel=0.95):\n"
+            "    d = stats.beta(a, b)\n"
+            "    # TODO: este es el intervalo de colas iguales, no el más corto\n"
+            "    return d.ppf((1 - nivel) / 2), d.ppf((1 + nivel) / 2)\n"
+        ),
+        "reference_solution": (
+            "from scipy import stats, optimize\n"
+            "\n"
+            "def hpd_beta(a, b, nivel=0.95):\n"
+            "    d = stats.beta(a, b)\n"
+            "    ancho = lambda c: d.ppf(c + nivel) - d.ppf(c)\n"
+            '    c = optimize.minimize_scalar(ancho, bounds=(0, 1 - nivel), method="bounded",\n'
+            '                                 options={"xatol": 1e-12}).x\n'
+            "    return d.ppf(c), d.ppf(c + nivel)\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "probabilidad y densidades iguales en los extremos",
+                "code": (
+                    "from scipy import stats\n"
+                    "l, u = hpd_beta(3, 19)\n"
+                    "d = stats.beta(3, 19)\n"
+                    "assert abs(d.cdf(u) - d.cdf(l) - 0.95) < 1e-9\n"
+                    "assert abs(d.pdf(l) - d.pdf(u)) < 1e-4 * d.pdf(l)\n"
+                ),
+            },
+            {
+                "name": "más corto que colas iguales",
+                "code": (
+                    "from scipy import stats\n"
+                    "l, u = hpd_beta(2, 9, 0.9)\n"
+                    "lc, uc = stats.beta(2, 9).ppf([0.05, 0.95])\n"
+                    "assert u - l < uc - lc - 1e-3\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-bayesiana-gibbs-normal",
+        "title": "Gibbs para el modelo normal semiconjugado",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "hard",
+        "topic": "bayesiana",
+        "prompt": (
+            "Modelo: yᵢ | θ, σ² ~ N(θ, σ²), con θ ~ N(μ₀, τ₀²) y 1/σ² ~ Gamma(ν₀/2, ν₀σ₀²/2)\n"
+            "independientes. Escribe `gibbs_normal(y, mu0, t20, nu0, s20, S, semilla)` que\n"
+            "empiece en θ = ȳ, σ² = varianza muestral (ddof=1) y repita S veces, con\n"
+            "`rng = np.random.default_rng(semilla)`:\n"
+            "\n"
+            "1. θ ~ N(μₙ, τₙ²) con 1/τₙ² = 1/τ₀² + n/σ² y μₙ = (μ₀/τ₀² + nȳ/σ²)·τₙ²;\n"
+            "2. 1/σ² ~ Gamma((ν₀ + n)/2, tasa (ν₀σ₀² + Σ(yᵢ − θ)²)/2).\n"
+            "\n"
+            "Devuelve un array S × 2 con (θ, σ²) en cada fila. Recuerda que\n"
+            "`rng.gamma(forma, escala)` recibe la escala = 1/tasa.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def gibbs_normal(y, mu0, t20, nu0, s20, S, semilla):\n"
+            "    y = np.asarray(y, float)\n"
+            "    n, ybar = y.size, y.mean()\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    theta, sig2 = ybar, y.var(ddof=1)\n"
+            "    out = np.empty((S, 2))\n"
+            "    for s in range(S):\n"
+            "        # TODO: muestrear theta y sigma2 de sus condicionales\n"
+            "        out[s] = theta, sig2\n"
+            "    return out\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def gibbs_normal(y, mu0, t20, nu0, s20, S, semilla):\n"
+            "    y = np.asarray(y, float)\n"
+            "    n, ybar = y.size, y.mean()\n"
+            "    rng = np.random.default_rng(semilla)\n"
+            "    theta, sig2 = ybar, y.var(ddof=1)\n"
+            "    out = np.empty((S, 2))\n"
+            "    for s in range(S):\n"
+            "        prec = 1 / t20 + n / sig2\n"
+            "        theta = rng.normal((mu0 / t20 + n * ybar / sig2) / prec, np.sqrt(1 / prec))\n"
+            "        tasa = (nu0 * s20 + np.sum((y - theta) ** 2)) / 2\n"
+            "        sig2 = 1 / rng.gamma((nu0 + n) / 2, 1 / tasa)\n"
+            "        out[s] = theta, sig2\n"
+            "    return out\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "media de theta igual a la de una malla 2D",
+                "code": (
+                    "import numpy as np\n"
+                    "from scipy import stats\n"
+                    "y = np.array([312, 287, 341, 298, 305, 330, 276, 319, 301, 295, 324, 310], float)\n"
+                    "mu0, t20, nu0, s20 = 280.0, 225.0, 2.0, 400.0\n"
+                    "m = gibbs_normal(y, mu0, t20, nu0, s20, 20000, 5)[1000:]\n"
+                    "th = np.linspace(250, 360, 600)\n"
+                    "pr = np.linspace(1e-4, 0.02, 600)\n"
+                    'T, R = np.meshgrid(th, pr, indexing="ij")\n'
+                    "lp = (stats.norm.logpdf(T, mu0, np.sqrt(t20)) + stats.gamma.logpdf(R, nu0 / 2, scale=2 / (nu0 * s20))\n"
+                    "      + np.sum(stats.norm.logpdf(y[None, None, :], T[..., None], 1 / np.sqrt(R[..., None])), axis=2))\n"
+                    "w = np.exp(lp - lp.max())\n"
+                    "media_malla = np.sum(w * T) / w.sum()\n"
+                    "ee = m[:, 0].std() / np.sqrt(m.shape[0]) * 3\n"
+                    "assert abs(m[:, 0].mean() - media_malla) < 4 * ee\n"
+                ),
+            },
+            {
+                "name": "cadena que se mueve y varianza positiva",
+                "code": (
+                    "import numpy as np\n"
+                    "m = gibbs_normal([1.0, 2.0, 3.0, 4.0], 0.0, 100.0, 1.0, 1.0, 500, 2)\n"
+                    "assert m.shape == (500, 2) and np.all(m[:, 1] > 0) and np.unique(m[:, 0]).size > 400\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-bayesiana-contraccion-jerarquica",
+        "title": "Contracción con hiperparámetros estimados",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "medium",
+        "topic": "bayesiana",
+        "prompt": (
+            "Varios grupos tienen promedios ȳⱼ con tamaños nⱼ y una varianza σ² conocida\n"
+            "dentro de los grupos. Un enfoque de **Bayes empírico** estima los\n"
+            "hiperparámetros con los propios datos:\n"
+            "\n"
+            "    μ̂ = promedio simple de los ȳⱼ,\n"
+            "    τ̂² = max(0, varianza muestral (ddof=1) de los ȳⱼ − promedio de σ²/nⱼ),\n"
+            "\n"
+            "y después contrae: θ̂ⱼ = (nⱼȳⱼ/σ² + μ̂/τ̂²)/(nⱼ/σ² + 1/τ̂²). Si τ̂² = 0, todos\n"
+            "los θ̂ⱼ son μ̂. Escribe `contraer(ybar, nj, sigma2)` que devuelva la tupla\n"
+            "`(theta, mu, tau2)` con el array de medias contraídas.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def contraer(ybar, nj, sigma2):\n"
+            "    ybar, nj = np.asarray(ybar, float), np.asarray(nj, float)\n"
+            "    mu = ybar.mean()\n"
+            "    tau2 = ybar.var(ddof=1)\n"
+            "    # TODO: restar el ruido de muestreo, truncar en 0 y contraer\n"
+            "    return ybar, mu, tau2\n"
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def contraer(ybar, nj, sigma2):\n"
+            "    ybar, nj = np.asarray(ybar, float), np.asarray(nj, float)\n"
+            "    mu = ybar.mean()\n"
+            "    tau2 = max(0.0, ybar.var(ddof=1) - np.mean(sigma2 / nj))\n"
+            "    if tau2 == 0:\n"
+            "        return np.full(ybar.size, mu), mu, 0.0\n"
+            "    theta = (nj * ybar / sigma2 + mu / tau2) / (nj / sigma2 + 1 / tau2)\n"
+            "    return theta, mu, tau2\n"
+        ),
+        "hidden_tests": [
+            {
+                "name": "valores",
+                "code": (
+                    "import numpy as np\n"
+                    "yb = np.array([62.0, 48.0, 55.0, 71.0, 50.0])\n"
+                    "nj = np.array([40, 3, 25, 4, 60])\n"
+                    "th, mu, t2 = contraer(yb, nj, 100.0)\n"
+                    "t2e = np.var(yb, ddof=1) - np.mean(100 / nj)\n"
+                    "assert abs(mu - 57.2) < 1e-12 and abs(t2 - t2e) < 1e-10\n"
+                    "w = (nj / 100) / (nj / 100 + 1 / t2e)\n"
+                    "assert np.allclose(th, w * yb + (1 - w) * 57.2)\n"
+                ),
+            },
+            {
+                "name": "sin variación entre grupos",
+                "code": (
+                    "import numpy as np\n"
+                    "th, mu, t2 = contraer([10.0, 11.0, 9.0], [2, 2, 2], 50.0)\n"
+                    "assert t2 == 0.0 and np.allclose(th, 10.0)\n"
+                ),
+            },
+        ],
+    },
+    {
+        "slug": "pycode-bayesiana-bic-regresion",
+        "title": "Log-verosimilitud, AIC y BIC de una regresión",
+        "source_path": "estadistica/curso4_bayesiana/retos_curso4.py",
+        "difficulty": "medium",
+        "topic": "bayesiana",
+        "prompt": (
+            "En la regresión normal y = Xβ + ε, el máximo de la log-verosimilitud se\n"
+            "alcanza en β̂ de mínimos cuadrados y σ̂² = SSR/n (no SSR/(n − p)), y vale\n"
+            "\n"
+            "    ℓ̂ = −(n/2)·(log(2π σ̂²) + 1).\n"
+            "\n"
+            "Escribe `criterios_regresion(X, y)` que devuelva el diccionario\n"
+            '`{"llf": ℓ̂, "aic": ..., "bic": ...}` contando k = p + 1 parámetros (los p\n'
+            "coeficientes y σ²). Ojo: `statsmodels` usa k = p, así que sus AIC y BIC son\n"
+            "2 y log n menores que los tuyos.\n"
+        ),
+        "starter_code": (
+            "import numpy as np\n"
+            "\n"
+            "def criterios_regresion(X, y):\n"
+            "    X, y = np.asarray(X, float), np.asarray(y, float)\n"
+            "    n, p = X.shape\n"
+            "    b = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "    s2 = np.sum((y - X @ b) ** 2) / (n - p)     # TODO: ¿es el estimador de máxima verosimilitud?\n"
+            "    llf = -n / 2 * (np.log(2 * np.pi * s2) + 1)\n"
+            '    return {"llf": llf}\n'
+        ),
+        "reference_solution": (
+            "import numpy as np\n"
+            "\n"
+            "def criterios_regresion(X, y):\n"
+            "    X, y = np.asarray(X, float), np.asarray(y, float)\n"
+            "    n, p = X.shape\n"
+            "    b = np.linalg.lstsq(X, y, rcond=None)[0]\n"
+            "    s2 = np.sum((y - X @ b) ** 2) / n\n"
+            "    llf = -n / 2 * (np.log(2 * np.pi * s2) + 1)\n"
+            "    k = p + 1\n"
+            '    return {"llf": llf, "aic": -2 * llf + 2 * k, "bic": -2 * llf + k * np.log(n)}\n'
+        ),
+        "hidden_tests": [
+            {
+                "name": "coincide con statsmodels",
+                "code": (
+                    "import numpy as np\n"
+                    "import statsmodels.api as sm\n"
+                    "rng = np.random.default_rng(4)\n"
+                    "x = rng.uniform(0, 5, 40)\n"
+                    "y = 2 + 0.7 * x + rng.normal(0, 1, 40)\n"
+                    "X = sm.add_constant(x)\n"
+                    "r = sm.OLS(y, X).fit()\n"
+                    "c = criterios_regresion(X, y)\n"
+                    'assert abs(c["llf"] - r.llf) < 1e-9\n'
+                    'assert abs(c["aic"] - (r.aic + 2)) < 1e-9 and abs(c["bic"] - (r.bic + np.log(40))) < 1e-9\n'
+                ),
+            },
+        ],
+    },
+]
+
 
 async def seed_estadistica_retos(db: AsyncSession) -> int:
     """Sincroniza los retos de estadistica (idempotente por slug)."""
@@ -2047,6 +2424,7 @@ async def seed_estadistica_retos(db: AsyncSession) -> int:
         (ESTADISTICA_RETOS, ESTADISTICA_SOURCE),
         (PROBABILIDAD_RETOS, PROBABILIDAD_SOURCE),
         (INFERENCIA_RETOS, INFERENCIA_SOURCE),
+        (BAYESIANA_RETOS, BAYESIANA_SOURCE),
     ):
         nuevos += await sincronizar_retos(db, retos, source)
     return nuevos

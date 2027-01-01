@@ -30,6 +30,8 @@ class Ruta:
     lecciones_compartidas: tuple[str, ...] = ()
 
 
+#: En el orden en que se recomiendan. «SQL con Python» irá después de
+#: `analisis-datos`, y «Matemáticas con Python», antes de `estadistica`.
 RUTAS: tuple[Ruta, ...] = (
     Ruta(
         slug="logica-algoritmos",
@@ -58,6 +60,17 @@ RUTAS: tuple[Ruta, ...] = (
         requiere="python",
     ),
     Ruta(
+        slug="estadistica",
+        titulo="Estadística con Python",
+        descripcion=(
+            "Describir, resumir y graficar datos con Python, y entender qué mide "
+            "cada número. Estadística descriptiva, probabilidad, inferencia y "
+            "estadística bayesiana."
+        ),
+        tracks=("track-7", "track-8", "track-9", "track-10"),
+        requiere="analisis-datos",
+    ),
+    Ruta(
         slug="data-science",
         titulo="Data Science",
         descripcion="Modelos de Machine Learning y Deep Learning sobre datos.",
@@ -70,16 +83,6 @@ RUTAS: tuple[Ruta, ...] = (
         descripcion="Sistemas con LLM y cómo llevarlos a producción (MLOps).",
         tracks=("track-5", "track-6"),
         requiere="data-science",
-    ),
-    Ruta(
-        slug="estadistica",
-        titulo="Estadística con Python",
-        descripcion=(
-            "Describir, resumir y graficar datos con Python, y entender qué mide "
-            "cada número. Estadística descriptiva, probabilidad e inferencia."
-        ),
-        tracks=("track-7", "track-8", "track-9"),
-        requiere="python",
     ),
 )
 
