@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import AvisoSandbox from '../components/AvisoSandbox'
 import Markdown from '../components/Markdown'
 import { leerDesde } from '../services/volver'
 import { api } from '../services/api'
@@ -557,6 +558,7 @@ const CapstoneDetail: React.FC = () => {
             </>
           )}
         </button>
+        {submitting && <AvisoSandbox />}
 
         <p role="status" className="sr-only">
           {submitting

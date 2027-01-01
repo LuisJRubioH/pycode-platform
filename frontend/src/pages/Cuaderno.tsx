@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Download, Play, Plus, RefreshCw, Square } from 'lucide-react'
+import AvisoSandbox from '../components/AvisoSandbox'
+import { useAvisoSandbox } from '../sandbox/avisos'
 import CeldaCuaderno from '../components/cuaderno/CeldaCuaderno'
 import {
   aIpynb,
@@ -24,6 +26,7 @@ const Cuaderno: React.FC = () => {
   const [celdas, setCeldas] = useState<Celda[]>([])
   const [resultados, setResultados] = useState<Resultados>({})
   const [ocupado, setOcupado] = useState(false)
+  const avisoSandbox = useAvisoSandbox()
   const [aviso, setAviso] = useState('')
   // Como deshacer lo ultimo que se borro o se restablecio.
   const [deshacer, setDeshacer] = useState<{
@@ -244,12 +247,9 @@ const Cuaderno: React.FC = () => {
           Descargar
         </button>
         <p role="status" className="text-sm text-texto-suave">
-          {enCurso
-            ? ejecutadas.current === 0
-              ? 'Preparando Python. La primera vez puede tardar.'
-              : 'Ejecutando...'
-            : aviso}
+          {enCurso ? !avisoSandbox && 'Ejecutando...' : aviso}
         </p>
+        {enCurso && <AvisoSandbox consejo="o pulsa Detener y vuelve a ejecutar" />}
         {deshacer && (
           <p className="flex items-center gap-2 text-sm text-texto-suave">
             {deshacer.texto}
