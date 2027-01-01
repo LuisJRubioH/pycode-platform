@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import EditorCelda from '../cuaderno/EditorCelda'
+import AvisoSandbox from '../AvisoSandbox'
 import Markdown from '../Markdown'
 import { getSandbox } from '../../sandbox'
 import { api } from '../../services/api'
@@ -128,12 +129,8 @@ export default function EjercicioReferencia({ tema, slug, inicial, tests }: Prop
         )}
       </div>
 
+      {corriendo && <AvisoSandbox />}
       <div role="status">
-        {corriendo && (
-          <p className="text-sm text-texto-suave">
-            La primera vez tarda unos segundos: se carga Python en tu navegador.
-          </p>
-        )}
         {estado.tipo === 'correcto' && (
           <p className="rounded-lg bg-exito-fondo p-3 font-semibold text-exito">Correcto</p>
         )}

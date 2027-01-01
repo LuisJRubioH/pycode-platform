@@ -14,6 +14,8 @@ import type {
   TestVerdict,
 } from "./types";
 import { limpiarTraceback } from "./traceback";
+import { textoDescarga } from "./descarga";
+import { DescargaError } from "./watchdog";
 
 const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 
@@ -62,15 +64,14 @@ async def _pycode_celda(codigo, espacio):
     finally:
         plt = _sys.modules.get('matplotlib.pyplot')
         if plt:
-            for numero in plt.get_fignums():
-                plt.figure(numero)
-                plt.show()
+            plt.show()
             plt.close('all')
         _sys.stdout.flush()
 `;
 
 class Kernel {
   private py: PyodideInterface | null = null;
+  private avisar: (texto: string) => void = () => {};
   private stdoutBuf: string[] = [];
   private stderrBuf: string[] = [];
   private stdoutOmitidas = 0;
@@ -81,7 +82,8 @@ class Kernel {
   /** Variables que comparten las celdas de un cuaderno. */
   private celdas: PyProxy | null = null;
 
-  async init(): Promise<KernelInfo> {
+  async init(avisar?: (texto: string) => void): Promise<KernelInfo> {
+    if (avisar) this.avisar = avisar;
     if (this.py) return { ready: true, pyodideVersion: this.py.version };
     this.py = await loadPyodide({
       indexURL: PYODIDE_INDEX_URL,
@@ -163,6 +165,28 @@ if 'pycode' not in sys.modules:
     return { ready: true, pyodideVersion: this.py.version };
   }
 
+  /**
+   * Baja las librerias que importa el codigo, avisando de cuales son. Pyodide no
+   * lanza si una falla: solo lo dice por `errorCallback` y el alumno acababa
+   * viendo un "No module named 'matplotlib'" que no es error suyo.
+   */
+  private async cargarLibrerias(codigo: string): Promise<void> {
+    let fallo = "";
+    await this.py!.loadPackagesFromImports(codigo, {
+      messageCallback: (m) => {
+        const texto = textoDescarga(m);
+        if (texto) this.avisar(texto);
+      },
+      errorCallback: (m) => {
+        fallo = m;
+      },
+    });
+    if (fallo) {
+      console.error("No se pudo cargar una libreria:", fallo);
+      throw new DescargaError();
+    }
+  }
+
   private alEscribir(line: string): void {
     this.stdoutBuf.push(line);
     if (this.stdoutBuf.length > 2 * MAX_LINEAS_STDOUT) {
@@ -212,6 +236,7 @@ if 'pycode' not in sys.modules:
    * estudiante importa matplotlib (detectado por loadPackagesFromImports).
    * Idempotente — re-ejecutar no rompe nada.
    */
+  private graficasListas = false;
   private async setupMatplotlibHookIfLoaded(): Promise<void> {
     if (!this.py) return;
     // Solo aplica el hook si matplotlib quedo cargado (sino, no perdamos
@@ -219,6 +244,7 @@ if 'pycode' not in sys.modules:
     const loaded = (this.py as unknown as { loadedPackages?: Record<string, string> })
       .loadedPackages;
     if (!loaded || !("matplotlib" in loaded)) return;
+    if (!this.graficasListas) this.avisar("Preparando las gráficas");
     await this.py.runPythonAsync(`
 import matplotlib
 matplotlib.use('Agg')
@@ -228,18 +254,22 @@ import base64 as _b64
 
 if not getattr(_plt.show, '_pycode_patched', False):
     def _pycode_show(*args, **kwargs):
-        fig = _plt.gcf()
-        if not fig.get_axes():
-            return
-        buf = _io.BytesIO()
-        fig.savefig(buf, format='png', bbox_inches='tight', dpi=100)
-        _plt.close(fig)
-        buf.seek(0)
-        encoded = _b64.b64encode(buf.read()).decode('ascii')
-        print(f'<<MATPLOTLIB_PNG:{encoded}>>')
+        # Como el show() de verdad: todas las figuras abiertas, en su orden.
+        for _numero in _plt.get_fignums():
+            fig = _plt.figure(_numero)
+            if fig.get_axes():
+                buf = _io.BytesIO()
+                fig.savefig(buf, format='png', bbox_inches='tight', dpi=150)
+                encoded = _b64.b64encode(buf.getvalue()).decode('ascii')
+                print(f'<<MATPLOTLIB_PNG:{encoded}>>')
+            _plt.close(fig)
     _pycode_show._pycode_patched = True
     _plt.show = _pycode_show
+
+# Las que dejo abiertas una ejecucion que fallo no son de esta.
+_plt.close('all')
 `);
+    this.graficasListas = true;
   }
 
   async run(
@@ -247,7 +277,17 @@ if not getattr(_plt.show, '_pycode_patched', False):
     latido?: () => void,
     salida?: (lineas: string[]) => void,
   ): Promise<RunResult> {
-    return this.ejecutar(() => this.py!.runPythonAsync(code), code, timeoutMs, latido, salida);
+    return this.ejecutar(
+      async () => {
+        await this.py!.runPythonAsync(code);
+        // Quien olvida plt.show() tambien ve su grafica, como en los cuadernos.
+        if (this.graficasListas) await this.py!.runPythonAsync("_plt.show()", { filename: "/_pyodide/show.py" });
+      },
+      code,
+      timeoutMs,
+      latido,
+      salida,
+    );
   }
 
   async runCell(
@@ -302,14 +342,16 @@ if not getattr(_plt.show, '_pycode_patched', False):
     let timedOut = false;
     let timer: number | undefined;
 
+    // Carga numpy/pandas/etc desde el CDN de Pyodide si el codigo los importa.
+    // Fuera del try: si falla, no es un error del codigo del alumno.
+    await this.cargarLibrerias(code);
     try {
-      // Carga numpy/pandas/etc desde el CDN de Pyodide si el codigo los importa.
-      await this.py!.loadPackagesFromImports(code);
       // Si matplotlib quedo cargado, monta el hook de plt.show().
       await this.setupMatplotlibHookIfLoaded();
       // Ultimo aviso antes de meternos en el codigo del alumno: si es sincrono
       // y no termina, este hilo no vuelve y el limite duro lo aplica el hilo
       // principal (issue #32).
+      this.avisar("");
       latido?.();
       // El limite cuenta desde aqui: descargar las librerias depende de la
       // conexion, no del codigo del alumno.
@@ -366,7 +408,8 @@ if not getattr(_plt.show, '_pycode_patched', False):
     // sesion; los namespaces frescos por test no los pierden.
     const allCode =
       studentCode + "\n" + tests.map((t) => t.code).join("\n");
-    await this.py!.loadPackagesFromImports(allCode);
+    await this.cargarLibrerias(allCode);
+    this.avisar("");
 
     // Cada test corre en un namespace fresco para aislar efectos
     // secundarios entre tests. Concatenamos studentCode + test.code y
@@ -471,8 +514,9 @@ if not getattr(_plt.show, '_pycode_patched', False):
     // Pre-carga paquetes (numpy/pandas/etc.) desde los archivos del
     // estudiante + los tests, antes de empezar el loop.
     for (const codigo of codigoConImports(files, tests)) {
-      await this.py!.loadPackagesFromImports(codigo);
+      await this.cargarLibrerias(codigo);
     }
+    this.avisar("");
 
     for (const test of tests) {
       const ns = this.py!.toPy({});

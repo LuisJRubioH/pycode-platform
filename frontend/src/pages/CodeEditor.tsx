@@ -37,6 +37,9 @@ import { api } from '../services/api'
 import EvaluationHistoryModal from '../components/EvaluationHistoryModal'
 import EvaluacionSocratica from '../components/EvaluacionSocratica'
 import Markdown from '../components/Markdown'
+import GraficaSalida from '../components/GraficaSalida'
+import AvisoSandbox from '../components/AvisoSandbox'
+import { useAvisoSandbox } from '../sandbox/avisos'
 import type { HiddenTest, RunStatus, RunTestsResult } from '@/sandbox'
 import { PYTHON_ID } from '../editor/python'
 import {
@@ -65,13 +68,6 @@ const CLAVE_CONTEXTO_PLEGADO = 'pycode:editor:contexto-plegado'
 
 const PLACEHOLDER_PROBLEM =
   'Describe aquí qué debería hacer tu código. Mientras más claro sea el objetivo, mejor será la evaluación del tutor.'
-
-// Detecta si el codigo importa un paquete que Pyodide carga lazy desde el
-// CDN (numpy, pandas, scipy, scikit-learn, matplotlib). El primer test que
-// los use tarda ~3-5s adicionales mientras se descarga; despues queda
-// cacheado en el browser. Usamos esto para mostrar un hint al usuario.
-const HEAVY_PYODIDE_PACKAGES = /\b(?:import|from)\s+(numpy|pandas|scipy|sklearn|matplotlib)\b/
-const usesHeavyImport = (code: string) => HEAVY_PYODIDE_PACKAGES.test(code)
 
 interface EvaluationVerdict {
   raw: string
@@ -619,7 +615,7 @@ const CodeEditor: React.FC = () => {
       setErrorOutput(result.stderr || (result.ok ? '' : 'Error de ejecución'))
       setOutputImages(result.images || [])
       if (!result.stdout && !result.stderr && result.ok) {
-        setOutputNote(hasImages ? '(plot generado)' : '(sin salida)')
+        setOutputNote(hasImages ? '' : '(sin salida)')
       }
     } catch (err) {
       // Un corte del sandbox (bucle infinito o "Detener") trae un mensaje ya
@@ -851,6 +847,11 @@ const CodeEditor: React.FC = () => {
 
   // Los resultados de los tests van dentro del panel de Salida: como franja
   // a todo el ancho le quitaban al editor ~150px justo al ejecutarlos.
+  const avisoSandbox = useAvisoSandbox()
+  const sePuedeDetener =
+    sandboxStatus === 'running' ||
+    (sandboxStatus === 'loading' && (isRunning || isRunningTests))
+
   const panelTests = testsResult && (
     <div
       className={`rounded-lg border px-3 py-2 text-texto ${
@@ -962,7 +963,7 @@ const CodeEditor: React.FC = () => {
             {sandboxStatus === 'idle' && 'Sandbox sin iniciar'}
             {sandboxStatus === 'loading' && 'Cargando Pyodide...'}
             {sandboxStatus === 'ready' && 'Listo (Pyodide)'}
-            {sandboxStatus === 'running' && 'Ejecutando...'}
+            {sandboxStatus === 'running' && (avisoSandbox ? 'Descargando...' : 'Ejecutando...')}
             {sandboxStatus === 'error' && 'Error en ejecución previa'}
           </span>
         </div>
@@ -984,9 +985,8 @@ const CodeEditor: React.FC = () => {
             )}
           </button>
 
-          {/* Solo con codigo del alumno corriendo: durante la carga de Pyodide
-              no hay nada que detener y matar el worker dejaria la carga colgada. */}
-          {sandboxStatus === 'running' && (
+          {/* Tambien mientras se descarga: si la red se cuelga, es la salida. */}
+          {sePuedeDetener && (
             <button
               onClick={abortExecution}
               className="btn-secondary text-error"
@@ -1020,11 +1020,6 @@ const CodeEditor: React.FC = () => {
                 <TestTube2 className="h-4 w-4 mr-2" />
                 {isRunningTests ? 'Ejecutando tests...' : 'Ejecutar tests'}
               </button>
-              {isRunningTests && usesHeavyImport(code) && (
-                <span className="text-xs text-aviso italic">
-                  Primera vez: ~5s mientras Pyodide carga numpy/pandas del CDN
-                </span>
-              )}
             </div>
           )}
 
@@ -1456,8 +1451,16 @@ const CodeEditor: React.FC = () => {
         </div>
 
         {/* El ancho de la Salida crece con la pantalla (30%, entre 20 y 36rem):
-            fija en 24rem se quedaba estrecha en un monitor grande. */}
-        <div data-panel="salida" className="flex h-[45dvh] min-h-[15rem] w-full min-w-0 flex-col bg-superficie text-texto border-linea border-t lg:border-t-0 lg:border-l lg:h-auto lg:min-h-0 lg:w-[clamp(20rem,30%,36rem)] lg:shrink-0">
+            fija en 24rem se quedaba estrecha en un monitor grande. Con graficas
+            se ensancha: en el 30% no se leian los ejes. */}
+        <div
+          data-panel="salida"
+          className={`flex min-h-[15rem] w-full min-w-0 flex-col bg-superficie text-texto border-linea border-t lg:border-t-0 lg:border-l lg:h-auto lg:min-h-0 lg:shrink-0 ${
+            outputImages.length > 0
+              ? 'h-[70dvh] lg:w-[clamp(20rem,45%,52rem)]'
+              : 'h-[45dvh] lg:w-[clamp(20rem,30%,36rem)]'
+          }`}
+        >
           <div className="p-3 bg-superficie-2 border-b border-linea flex items-center gap-2">
             <Terminal className="h-4 w-4" />
             <span className="text-sm font-medium">Salida</span>
@@ -1468,7 +1471,7 @@ const CodeEditor: React.FC = () => {
                 accesible es distinto del de la barra ("Ejecutar") para que
                 no haya dos botones con el mismo nombre. */}
             <div className="ml-auto flex items-center gap-2">
-              {sandboxStatus === 'running' ? (
+              {sePuedeDetener ? (
                 <button
                   onClick={abortExecution}
                   className="inline-flex min-h-[2rem] items-center gap-1 rounded-md bg-error px-3 py-1 text-xs font-bold text-superficie hover:underline"
@@ -1507,6 +1510,7 @@ const CodeEditor: React.FC = () => {
           </div>
 
           <div ref={salidaRef} className="flex-1 min-h-0 p-4 overflow-auto space-y-3">
+            <AvisoSandbox consejo="o pulsa Detener y vuelve a ejecutar" />
             {panelTests}
             {output || errorOutput || outputNote || outputImages.length > 0 ? (
               <div className="space-y-3">
@@ -1532,15 +1536,10 @@ const CodeEditor: React.FC = () => {
                   <p className="text-sm font-mono text-texto-suave">{outputNote}</p>
                 )}
                 {outputImages.map((b64, i) => (
-                  <img
-                    key={i}
-                    src={`data:image/png;base64,${b64}`}
-                    alt={`Plot ${i + 1}`}
-                    className="max-w-full bg-superficie rounded shadow"
-                  />
+                  <GraficaSalida key={i} png={b64} numero={i + 1} />
                 ))}
               </div>
-            ) : testsResult ? null : (
+            ) : testsResult || avisoSandbox ? null : (
               <p className="text-texto-suave text-sm">
                 {isRunning
                   ? 'Ejecutando... lo que imprima tu código aparecerá aquí en cuanto lo imprima.'

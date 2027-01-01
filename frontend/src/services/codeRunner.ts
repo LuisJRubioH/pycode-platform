@@ -1,4 +1,5 @@
 import {
+  DescargaError,
   getSandbox,
   SandboxAbortedError,
   SandboxTimeoutError,
@@ -41,11 +42,15 @@ export function abortExecution(): void {
 }
 
 /**
- * True si el error viene del propio sandbox (limite de tiempo o detenido por
- * el alumno). Su mensaje ya esta escrito para el alumno y se muestra tal cual.
+ * True si el error viene del propio sandbox (limite de tiempo, detenido por
+ * el alumno o sin poder descargar). Su mensaje ya esta escrito para el alumno y se muestra tal cual.
  */
 export function isSandboxInterruption(err: unknown): err is Error {
-  return err instanceof SandboxTimeoutError || err instanceof SandboxAbortedError;
+  return (
+    err instanceof SandboxTimeoutError ||
+    err instanceof SandboxAbortedError ||
+    err instanceof DescargaError
+  );
 }
 
 export function getCodeRunner() {

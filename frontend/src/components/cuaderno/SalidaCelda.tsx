@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import DOMPurify from 'dompurify'
+import GraficaSalida from '../GraficaSalida'
 import type { Resultado } from './cuaderno'
 
 // Solo lo que trae una tabla de pandas: nada de estilos, imagenes ni enlaces.
@@ -18,12 +19,7 @@ const SalidaCelda: React.FC<{ resultado: Resultado }> = ({ resultado }) => {
     <div className="space-y-3 border-t border-linea p-4 text-sm text-texto">
       {texto && <pre className="overflow-x-auto whitespace-pre font-mono">{texto}</pre>}
       {imagenes.map((png, i) => (
-        <img
-          key={i}
-          src={`data:image/png;base64,${png}`}
-          alt={`Gráfica ${i + 1} de la celda`}
-          className="h-auto max-w-full rounded bg-white"
-        />
+        <GraficaSalida key={i} png={png} numero={i + 1} nombre={`Gráfica ${i + 1} de la celda`} />
       ))}
       {tabla ? (
         <div
